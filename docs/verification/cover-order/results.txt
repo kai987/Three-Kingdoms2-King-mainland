@@ -1,0 +1,158 @@
+[before-final]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.144s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 806210602, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "d92310d08955b7c8c61a984acd2b458d891067ca8ebb949cfb9a0becffa873c8"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.9s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (11.0s)
+  2 passed (23.7s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (17.3s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (41.4s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (20.1s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (43.4s)
+  4 passed (2.1m)
+
+[straight]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.063s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 805950724, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "81fc6a4c7bdeaa09366ff8105065a2542f368343ac9b37e256713f67ed4402f7"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.9s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (11.2s)
+  2 passed (24.1s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (17.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (42.1s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (20.6s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (43.3s)
+  4 passed (2.1m)
+
+[forward]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.056s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 805918261, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "3316e5a65a22dd4828816a6f58e639eb65d06449e66325862795fb395bf185c9"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.7s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.8s)
+  2 passed (23.3s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (17.3s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (42.6s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (19.5s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (43.4s)
+  4 passed (2.1m)
+
+[reclined]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.003s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 805890665, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "4ffeccf3905d9d64e3005f3fa083582f43b5281f1bf23bb3e7974b70c516bba3"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.9s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (11.0s)
+  2 passed (23.8s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (16.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (41.7s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (19.8s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (44.2s)
+  4 passed (2.1m)
+
+[portrait]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.033s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 805744331, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "6b0735628e81cece975e11e2590026db48eabb5a214ed4888fc64a2506cc262b"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.5s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (11.3s)
+  2 passed (23.7s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (17.1s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (40.9s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (20.0s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (48.0s)
+  4 passed (2.1m)
+
+[final]
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.109s
+
+OK
+{"output": "build/web", "files": 5710, "bytes": 805376537, "commit": "b0a688f54d4cfd12b785e0b53b97869a8f2e0e8b", "content_sha256": "22a15a946c89ce8b0f6b180a458b111c7ad20bf74e9b1233109a519a088524a8"}
+Running 2 tests using 1 worker
+desktop-chromium baima 200年・白馬之戰，萬眾取首
+desktop-chromium eight-formations 227年・漢中演兵，推演八陣圖
+desktop-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  1 [desktop-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.9s)
+touch-chromium baima 200年・白馬之戰，萬眾取首
+touch-chromium eight-formations 227年・漢中演兵，推演八陣圖
+touch-chromium wooden-ox 231–234年・巧思，連弩與木牛流馬
+  ✓  2 [touch-chromium] › docs/verification/cover-order/carousel.spec.mjs:3:1 › Chronological paintings on the static title screen (10.8s)
+  2 passed (23.6s)
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (16.9s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (41.5s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (20.0s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (46.8s)
+  4 passed (2.1m)
+
+generated_images/exec-474c53db-f63d-47a2-8f9b-7611b3f6d43e.png
+x 1175 1185 1195 1205 1215 1265 1275 1295 1315 1345 1375 1395 1415
+y 405 395 385.1 375.7 366.1 316.1 307.1 287.9 268 238.6 209.5 189.2 169.1
+maximum perpendicular deviation 0.49 px
+game/assets/loading/history/baima.webp
+x 1175 1185 1195 1205 1215 1265 1275 1295 1315 1345 1375 1395 1415
+y 405 396.1 385.4 375.7 365.6 316.1 307.1 288.5 267.6 238.8 209.6 189.4 169.1
+maximum perpendicular deviation 0.72 px

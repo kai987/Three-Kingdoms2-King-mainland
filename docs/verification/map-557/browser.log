@@ -1,0 +1,45 @@
+storm preset [ 'mainland188-06', '156' ]
+ja [
+  'ja',
+  [ 'Shippori Mincho' ],
+  [ 'Noto Serif JP' ],
+  '"Court Brush JP", "Court Inscription", "Court Inscription Text", "Hiragino Mincho ProN", "Yu Mincho", serif'
+]
+preview [
+  '1200%',
+  'realm_zhouhu',
+  '<use data-landing="zhouhu@126.46394,33.52292" data-port-kind="sea" href="#port-samhan" transform="translate(1416.0625 494.4375) scale(0.028 0.028)"></use>',
+  4,
+  'mainland208-10'
+]
+play [
+  '2400%',
+  'realm_zhouhu',
+  '<use data-landing="zhouhu@126.46394,33.52292" data-port-kind="sea" href="#port-samhan" transform="translate(1416.0625 494.4375) scale(0.028 0.028)"></use>',
+  2,
+  undefined
+]
+phone 1199 [
+  '1199%',
+  'realm_zhouhu',
+  '<use data-landing="zhouhu@126.46394,33.52292" data-port-kind="sea" href="#port-samhan" transform="translate(1416.0625 494.4375) scale(0.028 0.028)"></use>',
+  0,
+  undefined
+]
+phone 1200 [
+  '1200%',
+  'realm_zhouhu',
+  '<use data-landing="zhouhu@126.46394,33.52292" data-port-kind="sea" href="#port-samhan" transform="translate(1416.0625 494.4375) scale(0.028 0.028)"></use>',
+  8,
+  undefined
+]
+event type [
+  '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif',
+  '"Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif'
+]
+storm [1,[{"id":"156-3-pearl","stage":0,"center":[118,16],"affected":6,"diameter_km":327,"opacity":0.35}],2]
+storm [2,[{"id":"156-3-pearl","stage":1,"center":[115,19.6],"affected":6,"diameter_km":608,"opacity":0.68}],2]
+storm [3,[{"id":"156-3-pearl","stage":2,"center":[113,22.45],"affected":6,"diameter_km":760,"opacity":0.86}],2]
+storm [4,[{"id":"156-3-pearl","stage":3,"center":[111.6,23.6],"affected":6,"diameter_km":570,"opacity":0.5}],2]
+storm [5,[{"id":"156-3-pearl","stage":4,"center":[110.6,24],"affected":6,"diameter_km":365,"opacity":0.21}],2]
+storm [6,[],0]

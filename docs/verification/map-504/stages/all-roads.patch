@@ -1,0 +1,22 @@
+--- a/survey.py
++++ b/survey.py
+@@ -149,17 +149,11 @@
+     revised = north_bank(data)
+     before = sum(f for r in original()["roads"] for f,_ in r[2])
+     after = 0
+-    # Only invariant roads can clear the shared atlas. The SVG road-underlay
+-    # already follows the active seat, opened canal and visible port in each era.
+-    common = set.intersection(*(set(epoch["roads"]) for epoch in data["dates"].values()))
+-    permanent = {i for i in common if not data["roads"][i][3]}
+-    print("Fixed road beds",len(permanent),"scenario/port beds",len(data["roads"])-len(permanent))
+-    for i,road in enumerate(data["roads"]):
++    for road in data["roads"]:
+         p = [v for _,part in road[2] for v in part]
+         road[2] = split(p,wet)
+         after += sum(flag for flag,_ in road[2])
+-        if i in permanent:
+-            track(road[2])
++        track(road[2])
+     assert len(revised[2])==1 and revised[2][0][0]==0
+     # Move each ferry landing to the new bank along its original track.
+     for ferry in data["ferries"]:

@@ -1,0 +1,1 @@
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed

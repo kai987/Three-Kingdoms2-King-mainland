@@ -1,0 +1,22 @@
+all 207 58
+minerals 44 58
+ores 35 45
+salts 12 13
+herds 75 0
+materials 182 0
+crafts 98 0
+sea_salt 6 6
+well_salt 3 4
+rock_salt 2 2
+lake_salt 1 1
+iron_ore 21 24
+horses 46 0
+oxen 63 0
+shipwright 15 0
+brocade 3 0
+salts 12 13
+Punjab 5
+salts 12 13
+ores 35 45
+ores 35 45
+no revision change, page exceptions or overflow

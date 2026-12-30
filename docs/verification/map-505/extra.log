@@ -1,0 +1,11 @@
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+Harbour overlays, dates, projections, relay and cache reuse verified
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 32.604s
+
+OK

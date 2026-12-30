@@ -1,0 +1,5 @@
+48 sheets including 33 occupied, water cells match. GeoPackage OK.
+30 openings {'seats': 5890, 'roads': 13526} unpaired seats 0 []
+145 ports, 324 continuous voyages. Permanent lanes stay in water.
+569 continuous roads, no unregistered wet samples. {'津口': 410, '过水待核': 37, '开渠后复核': 41, '规划津渡': 40, '短跨待核': 37}
+144 tiles. Clear road buffer pixels 5082237

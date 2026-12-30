@@ -1,0 +1,923 @@
+{
+  "schema": "map-extent-v1",
+  "bounds": [
+    72,
+    -10,
+    144,
+    50
+  ],
+  "dry": [
+    "anding",
+    "jingzhao",
+    "nanjun",
+    "bajun",
+    "lelang",
+    "fufeng",
+    "zhangye",
+    "julu",
+    "jiameng",
+    "fuxian"
+  ],
+  "stats": {
+    "ridges": [
+      58,
+      6,
+      77,
+      21,
+      70,
+      38,
+      253,
+      92,
+      36
+    ],
+    "masterPixels": [
+      14976,
+      14400
+    ],
+    "northernPeaks": [
+      [
+        412,
+        26,
+        3614,
+        1251,
+        0,
+        -4
+      ],
+      [
+        448,
+        44,
+        3372,
+        1101,
+        3,
+        -44
+      ],
+      [
+        505,
+        17,
+        3155,
+        1438,
+        3,
+        12
+      ],
+      [
+        565,
+        17,
+        2471,
+        1340,
+        2,
+        11
+      ],
+      [
+        601,
+        17,
+        2165,
+        713,
+        2,
+        5
+      ],
+      [
+        628,
+        44,
+        2688,
+        692,
+        2,
+        10
+      ],
+      [
+        694,
+        29,
+        2547,
+        636,
+        7,
+        -3
+      ],
+      [
+        733,
+        44,
+        2607,
+        1025,
+        3,
+        33
+      ],
+      [
+        796,
+        29,
+        1866,
+        670,
+        7,
+        -33
+      ],
+      [
+        826,
+        5,
+        1907,
+        752,
+        7,
+        0
+      ],
+      [
+        907,
+        35,
+        1612,
+        638,
+        7,
+        -33
+      ],
+      [
+        937,
+        44,
+        2433,
+        746,
+        7,
+        -43
+      ],
+      [
+        970,
+        14,
+        1881,
+        910,
+        7,
+        -43
+      ],
+      [
+        1009,
+        5,
+        1830,
+        657,
+        7,
+        -32
+      ],
+      [
+        472,
+        83,
+        2951,
+        1506,
+        3,
+        -31
+      ],
+      [
+        508,
+        92,
+        3474,
+        1585,
+        0,
+        35
+      ],
+      [
+        550,
+        95,
+        2819,
+        1380,
+        3,
+        21
+      ],
+      [
+        607,
+        89,
+        2338,
+        1295,
+        2,
+        29
+      ],
+      [
+        664,
+        71,
+        3253,
+        996,
+        3,
+        -42
+      ],
+      [
+        712,
+        77,
+        3133,
+        692,
+        2,
+        42
+      ],
+      [
+        748,
+        89,
+        2994,
+        1047,
+        3,
+        -31
+      ],
+      [
+        778,
+        83,
+        2097,
+        497,
+        7,
+        14
+      ],
+      [
+        841,
+        92,
+        1981,
+        597,
+        7,
+        -47
+      ],
+      [
+        910,
+        65,
+        2067,
+        712,
+        7,
+        12
+      ],
+      [
+        958,
+        62,
+        1902,
+        479,
+        7,
+        -41
+      ],
+      [
+        979,
+        62,
+        1596,
+        350,
+        7,
+        -17
+      ],
+      [
+        1027,
+        50,
+        1387,
+        303,
+        7,
+        -24
+      ],
+      [
+        1264,
+        80,
+        1412,
+        611,
+        7,
+        -29
+      ],
+      [
+        478,
+        131,
+        1492,
+        458,
+        2,
+        28
+      ],
+      [
+        568,
+        134,
+        2135,
+        1006,
+        2,
+        37
+      ],
+      [
+        601,
+        128,
+        2911,
+        1394,
+        3,
+        -6
+      ],
+      [
+        646,
+        131,
+        3232,
+        1940,
+        3,
+        21
+      ],
+      [
+        697,
+        143,
+        3112,
+        1424,
+        3,
+        9
+      ],
+      [
+        721,
+        107,
+        2560,
+        548,
+        2,
+        3
+      ],
+      [
+        775,
+        113,
+        2439,
+        412,
+        2,
+        -28
+      ],
+      [
+        817,
+        98,
+        1915,
+        299,
+        7,
+        17
+      ],
+      [
+        868,
+        143,
+        1550,
+        337,
+        2,
+        -16
+      ],
+      [
+        958,
+        110,
+        1513,
+        295,
+        2,
+        23
+      ],
+      [
+        430,
+        191,
+        2759,
+        2799,
+        3,
+        10
+      ],
+      [
+        520,
+        188,
+        2260,
+        1064,
+        2,
+        19
+      ],
+      [
+        565,
+        188,
+        3377,
+        2217,
+        3,
+        24
+      ],
+      [
+        628,
+        170,
+        1797,
+        521,
+        2,
+        3
+      ],
+      [
+        736,
+        152,
+        3393,
+        2172,
+        3,
+        17
+      ],
+      [
+        778,
+        161,
+        2193,
+        1398,
+        2,
+        12
+      ],
+      [
+        826,
+        191,
+        2446,
+        1006,
+        2,
+        22
+      ],
+      [
+        895,
+        179,
+        1387,
+        289,
+        2,
+        -4
+      ],
+      [
+        1054,
+        167,
+        1375,
+        276,
+        2,
+        -17
+      ],
+      [
+        1117,
+        149,
+        1373,
+        268,
+        2,
+        -28
+      ],
+      [
+        1183,
+        188,
+        1840,
+        724,
+        2,
+        -24
+      ],
+      [
+        1219,
+        161,
+        1444,
+        860,
+        2,
+        -17
+      ],
+      [
+        430,
+        227,
+        1834,
+        1323,
+        2,
+        10
+      ],
+      [
+        466,
+        197,
+        3872,
+        2220,
+        0,
+        1
+      ],
+      [
+        646,
+        200,
+        1877,
+        826,
+        2,
+        13
+      ],
+      [
+        685,
+        212,
+        1969,
+        825,
+        2,
+        18
+      ],
+      [
+        742,
+        203,
+        2279,
+        684,
+        2,
+        -1
+      ],
+      [
+        775,
+        203,
+        2114,
+        759,
+        2,
+        4
+      ],
+      [
+        856,
+        212,
+        1688,
+        471,
+        2,
+        15
+      ],
+      [
+        874,
+        206,
+        1663,
+        292,
+        2,
+        28
+      ],
+      [
+        997,
+        239,
+        1388,
+        288,
+        2,
+        3
+      ],
+      [
+        1042,
+        236,
+        1518,
+        347,
+        2,
+        -1
+      ],
+      [
+        1102,
+        239,
+        1551,
+        271,
+        2,
+        -22
+      ],
+      [
+        1147,
+        224,
+        1518,
+        275,
+        2,
+        -19
+      ],
+      [
+        1180,
+        224,
+        1790,
+        530,
+        2,
+        28
+      ],
+      [
+        466,
+        257,
+        1411,
+        393,
+        2,
+        0
+      ],
+      [
+        619,
+        254,
+        2261,
+        383,
+        2,
+        -3
+      ],
+      [
+        634,
+        260,
+        2235,
+        438,
+        2,
+        2
+      ],
+      [
+        910,
+        260,
+        1957,
+        1100,
+        2,
+        -29
+      ],
+      [
+        964,
+        245,
+        1721,
+        281,
+        2,
+        1
+      ],
+      [
+        1036,
+        260,
+        1985,
+        463,
+        2,
+        -44
+      ],
+      [
+        1072,
+        257,
+        1519,
+        310,
+        2,
+        21
+      ],
+      [
+        1147,
+        257,
+        2005,
+        692,
+        2,
+        -37
+      ],
+      [
+        1171,
+        245,
+        1422,
+        465,
+        2,
+        -36
+      ],
+      [
+        1207,
+        260,
+        1462,
+        809,
+        2,
+        40
+      ],
+      [
+        448,
+        14,
+        2625,
+        636,
+        2,
+        -46
+      ],
+      [
+        467,
+        11,
+        2849,
+        1713,
+        3,
+        35
+      ],
+      [
+        632,
+        2,
+        2106,
+        718,
+        2,
+        -27
+      ],
+      [
+        660,
+        2,
+        2659,
+        536,
+        2,
+        -37
+      ],
+      [
+        691,
+        5,
+        2268,
+        644,
+        7,
+        46
+      ],
+      [
+        710,
+        5,
+        2254,
+        833,
+        7,
+        -3
+      ],
+      [
+        732,
+        17,
+        2281,
+        1002,
+        7,
+        8
+      ],
+      [
+        763,
+        29,
+        2018,
+        554,
+        7,
+        -44
+      ],
+      [
+        791,
+        5,
+        1787,
+        835,
+        7,
+        6
+      ],
+      [
+        819,
+        29,
+        1613,
+        655,
+        7,
+        23
+      ],
+      [
+        847,
+        17,
+        1738,
+        919,
+        7,
+        -28
+      ],
+      [
+        651,
+        45,
+        2508,
+        541,
+        7,
+        -4
+      ],
+      [
+        700,
+        51,
+        2651,
+        699,
+        2,
+        19
+      ],
+      [
+        822,
+        51,
+        1802,
+        546,
+        7,
+        35
+      ],
+      [
+        884,
+        51,
+        1729,
+        686,
+        7,
+        14
+      ],
+      [
+        411,
+        61,
+        1608,
+        1379,
+        2,
+        17
+      ],
+      [
+        638,
+        82,
+        2354,
+        572,
+        2,
+        47
+      ],
+      [
+        760,
+        61,
+        2253,
+        742,
+        7,
+        -37
+      ],
+      [
+        803,
+        58,
+        1734,
+        611,
+        7,
+        38
+      ],
+      [
+        504,
+        141,
+        1404,
+        1292,
+        2,
+        19
+      ],
+      [
+        533,
+        145,
+        1770,
+        1057,
+        2,
+        8
+      ],
+      [
+        657,
+        166,
+        1895,
+        674,
+        2,
+        23
+      ],
+      [
+        800,
+        194,
+        2067,
+        647,
+        2,
+        13
+      ],
+      [
+        875,
+        226,
+        1523,
+        526,
+        2,
+        31
+      ],
+      [
+        654,
+        254,
+        2414,
+        726,
+        2,
+        10
+      ]
+    ],
+    "pixels": [
+      5616,
+      5400
+    ],
+    "sea": 446474,
+    "water": 24031
+  },
+  "grid": "bdf69a240992e038bc2d4b1662373489c54f2733afe814835de6aaeedad29a8e",
+  "inputs": {
+    "build_extent.py": "789e4dae26f0053820aa3c7c0c6e84e3ad9e795b0ccb5af0306573b931cca63f",
+    "render_extent.cjs": "40369988123ff3aa1af58ab5c3f719e70c713fc4695c82848659f057b2114160",
+    "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
+    "geographic_routes.py": "335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4",
+    "river_widths.py": "5da5d790d7de9c5db0d273ad82d141a3bf5fa427dad84ac620099c1bd6df59d0",
+    "river_curves.py": "81707c3dcce9c2eed7b78e28442b1fec5352b0e572e1ff40d2382cb6599fe751",
+    "map-river-curves.js": "71bf9eff9d7b2174d719e311c4a37b7c45c818d3dc898e923b49fa7e510f1d0c",
+    "config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90",
+    "config/river-bends-29.json": "cb3ee93d263c5c557f98ec2359450b92be72f5554303bc446ea7f24a9a2ffa90",
+    "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
+    "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
+    "config/maritime-211.json": "3069bf7a5860c2a781d139773fa2e9f6201a04278f6d2a7959eac794d82619d9",
+    "build_map_bridges.cjs": "1c5cea482dfe78cbd9b7ff05775d5cc3995cf2c465dcd788e148cc1ffa1a7a24",
+    "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
+    "build_geography.py": "e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c",
+    "render_regional_map.cjs": "e893fa77811f8f0cdad061b09e922677455bda912b55fead7cc60dcf56f9e26d",
+    "render_seasons.cjs": "5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af",
+    "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
+    "config/geographic-216.json": "2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce",
+    "map-source/extent-tiles.sha256": "2e092c13b858fbba4bc4c7bf789f488044b508c973aa73d274fc259a4bca421e",
+    "map-source/geographic-vectors.json": "2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d",
+    "map-source/regional-land.png": "e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7",
+    "map-source/valleys.png": "0416fae90b00165dcf97ee200be4a9ca4d688a34750b4771abc6644c0437e73d",
+    "map-source/woodlands.png": "020600cddab92d58c372653d7506a958663d98b421b7261c303db4ef33688ae2",
+    "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
+    "world-chart.js": "5fee15608944724817a4080bb36ae6b8c3002049b3a50b36ae0fdff34d747a55",
+    "land-chart.js": "08c461f5032b50941977da990d882a8dea2ad02849d483a3de7a6561af53254e",
+    "map-geo-bridges.js": "32508d162adbfa87cbea6d1737ffa502d1b1a25029afb8514126ffb428075495",
+    "map-source/ridges.png": "cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8",
+    "map-source/riparian.png": "6b6a2756d1effacfa6dcdf0caeb3557435f3f7b4c20466657cecdce330e0ddff"
+  },
+  "outputs": {
+    "assets/map-wide.webp": "96a9b89273b11796d450c60e1fa54d437e7ad3e22c04d656bcbf23d4b35cfda2",
+    "assets/map-wide-spring.webp": "df8802ed6ba20bf14e86394aa1f6b5ed168c2027e285bfb3ba6b76dfcd241a22",
+    "assets/map-wide-summer.webp": "425f7768a421530c95e8ebd14c02564b0c3990ccd9d267f56044cfc659a9d9a3",
+    "assets/map-wide-autumn.webp": "eb37b7eb0d4c27c2216997b391486d925407a6a6dc91fbddd70a8a1320707f07",
+    "assets/map-wide-winter.webp": "89eacdf35dcd91df14338971ecd518e7a6fe22c4554d39da624c02629639881e",
+    "assets/map-wide-land.png": "9b810f3bb8c0b187a6cd89ec8a9f0d97dc189aa923149634b8e28ac43c3098c7",
+    "assets/map-detail/eqc-0-0.webp": "4eaa71c6346b2707b237c153f22a6d0ff5bdc80638b21471e7aabd5a294e6625",
+    "assets/map-detail/eqc-1-0.webp": "acfbf2c19748e3f3d84b0712055d58376876379721378dc6b3762e016f1b365b",
+    "assets/map-detail/eqc-2-0.webp": "75218b88ec4a4dc3b02739db697e092927d88f744e1229879285f0c4beee7ebe",
+    "assets/map-detail/eqc-3-0.webp": "f99daca2b721432f3edeef5b37f378532724f618e8e66af77bc352ba3b02d977",
+    "assets/map-detail/eqc-4-0.webp": "91b86ebc5a87787a3e35aa1c23aae252a2dbca2c4ea73ebb9be9eb517ec02689",
+    "assets/map-detail/eqc-5-0.webp": "fcbdb5af419fd5d1d9d5acaceacaa99c3543caaa072b70c584de2e9cb784f6b5",
+    "assets/map-detail/eqc-0-1.webp": "328e23c39ce6a7439316b3b99468280d5d04d3c0454e2b91cd451eecd1ef49cd",
+    "assets/map-detail/eqc-1-1.webp": "b950c5810cbdabad3a3ec20952c016c5cc90e0da036b9438eb056ee0fd5c16fa",
+    "assets/map-detail/eqc-2-1.webp": "7fcc47279c22bd38e4ad342ceeda17bd96de22d9514b85009123426df705bd7b",
+    "assets/map-detail/eqc-3-1.webp": "4bdfbcbfec47f46efa6eac3d1fc89e1752a0b26908389a41d161897304ad526d",
+    "assets/map-detail/eqc-4-1.webp": "2a79a41117c2c2194c226f97719e03aac61e5d5419b32a0c4c2f4cf03c63d68d",
+    "assets/map-detail/eqc-5-1.webp": "8de852c6fedc5c141659561b0362c3ea87503ec7716b61208d61bfb362e44c84",
+    "assets/map-detail/eqc-0-2.webp": "8ec5f711e145a955ff9397aee035271def5ebfa5d04122a2fa6b9eac1ce514fc",
+    "assets/map-detail/eqc-1-2.webp": "4440058c85f66cdac0220ca645105ece3bfa13eea447a7f72fc05393fce42023",
+    "assets/map-detail/eqc-2-2.webp": "2c601e5a57334e796b3f2fd8a489f17a0a2572ba7aa77d37b48ab3e68b57f4bb",
+    "assets/map-detail/eqc-3-2.webp": "0dd80a0f26cb3f82d72e9968f22d195cc3d28ed3e5347f38dc5738955d73c84a",
+    "assets/map-detail/eqc-4-2.webp": "21fa3e7ee010f9919e7fa1e6f425559f8e2dfa6abe2659a31438cf122f1532d4",
+    "assets/map-detail/eqc-5-2.webp": "1466351ebecc07672b42ac45556916375fcd18e1b40ebe4fe962dc36b7643794",
+    "assets/map-detail/eqc-0-3.webp": "89544033f5c14b18b0eb53c8aaf34c05af1ec614b5f86ce361bba8c848dfe3aa",
+    "assets/map-detail/eqc-1-3.webp": "eacb32f16591cf9f0561aa143d52c6353fd427f778c89f6a8ff2e50ee1a37e3c",
+    "assets/map-detail/eqc-2-3.webp": "1bd6b0aff9c1394891cde81fa8c9f12267532faa782aeb2e11c4f691fb42c761",
+    "assets/map-detail/eqc-3-3.webp": "016ee6bfb52f20ad3f15dc814908c0b48ad73b6d54d8342362474881f71fb2fa",
+    "assets/map-detail/eqc-4-3.webp": "8823b98942ef154d5f8ea085a54f1ac9d909c4b2e4e8ce8ef2834d19133b68f0",
+    "assets/map-detail/eqc-5-3.webp": "c024230e93c11403d6c7dcdcc7ad8eb0ceff7cf38620fdc24515e4c4d5acdb03",
+    "assets/map-detail/eqc-0-4.webp": "3038a3f862eb68c87c45bdb2fe22ffd0df29b42b2726abeb4196029291602f72",
+    "assets/map-detail/eqc-1-4.webp": "0947a491e7c0afa4c712fec1a793b6781e27f06d1a02e5403b004e055c378b70",
+    "assets/map-detail/eqc-2-4.webp": "6922bbcc2eac0318ab7a953afb033e86c0cdefe89d3034d1d924ae54e99411bc",
+    "assets/map-detail/eqc-3-4.webp": "44dc2e62153173272502cf62dd28a6f8d0e1732590825b846e5f82931cd1e7ce",
+    "assets/map-detail/eqc-4-4.webp": "ab4d6930175f1910f61df6f5fa14d0056cc86ba91a66d6ab2f2b6c8313fb5fac",
+    "assets/map-detail/eqc-5-4.webp": "e09349a46a028fc6e211d5acfdf6374a2f4c83b0a4272f8980a882bc3dad15da",
+    "assets/map-detail/eqc-0-5.webp": "6889d8ac43345b982f70d06742dae033836d46e77c070795e28c89f69ccb13e4",
+    "assets/map-detail/eqc-1-5.webp": "a53785ac2b84d46b6cbeec57308ed1ca76ea114b728f38328eb794d915354a6b",
+    "assets/map-detail/eqc-2-5.webp": "785a260228c8efeb31808fde076bf55be80b802322c49cd61a31409d5ded7078",
+    "assets/map-detail/eqc-3-5.webp": "5bef6596fb656dfda394514821af2fbba81ab44aec8e391e20e950e14a1d5953",
+    "assets/map-detail/eqc-4-5.webp": "cb6b1449579eac145398b22cf4ce8b185148b369ebb1d39cbdcac5a4ca1aee8f",
+    "assets/map-detail/eqc-5-5.webp": "a5643cbd49ae4135d8476e9af8ff602f0d89e9607a91420a6a038b12f373bb1f",
+    "assets/map-detail/laea-0-0.webp": "fd1733bcd8ecb26208e8dfe0f7f57f7c16be952cedaa5362fdaaad7b0dedc997",
+    "assets/map-detail/laea-1-0.webp": "53954c047952e029744c061d11dbce69a7d5edf54ea38d783488a04348dd6e80",
+    "assets/map-detail/laea-2-0.webp": "e53100baa597f390384483e03a4481f1999a98038edd42a444544d0b62aa8b6b",
+    "assets/map-detail/laea-3-0.webp": "5c853f5bfe99e0273b05b90bdc61eec4457d380e69705360a3c5ff962098b252",
+    "assets/map-detail/laea-0-1.webp": "4683b1721676b699b9936f1f38e0e75fa30ee54193ff95aa6668fa03eb080e07",
+    "assets/map-detail/laea-1-1.webp": "b4e034ee6c6634c5adc24faf59ac988799a52e5e792fd66017aadf5048f1f423",
+    "assets/map-detail/laea-2-1.webp": "217df428bdaf2e0941a1dc0d9e0f57fbeef3b1afd61281d5f441d36ed198498a",
+    "assets/map-detail/laea-3-1.webp": "e43eb971735139fa1d325db891b30187bf270a6dc0d09e55a20cc01023a05869",
+    "assets/map-detail/laea-0-2.webp": "6adbed84deab58c9c3ebda2bf86683da4a653237c671dd8ab37276298abacdf0",
+    "assets/map-detail/laea-1-2.webp": "5d9976d48b0fb044177a01fdbf1d403b75d1104123aa9cbc8dd93d757b21f1cc",
+    "assets/map-detail/laea-2-2.webp": "93dae7196110b50c5f84cb2aaa0e0a3ec97bdffc6e77c5be963c2654e6dba8df",
+    "assets/map-detail/laea-3-2.webp": "506fdc71e5dd0568e04ee915cbebf8b8103054e9f584675e9dd7c79392763b47",
+    "assets/map-detail/laea-0-3.webp": "76a7987d31888566e96202deab625a370ce980b8258bb18c3ee3b34590e6733b",
+    "assets/map-detail/laea-1-3.webp": "248aa14d7c57ad306055afe0c778ba4996d0de3865f94e62de1a0cc9bca5a7f5",
+    "assets/map-detail/laea-2-3.webp": "0262f9df65274f232a17e2c0c404d5a2e5b69b4d4d82744d67ee65a2394ae149",
+    "assets/map-detail/laea-3-3.webp": "1ce22dd119586b8a4115d8cf32f7585c94c848442eb5ef847593f63609ad4f9a"
+  }
+}

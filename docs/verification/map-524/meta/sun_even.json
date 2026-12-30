@@ -1,0 +1,27 @@
+{
+ "key": "sun_even",
+ "sha": "a4fd54c01125f85a8079f22cf18e50b6443f49e4fa0dbba9a4769ccd854177d8",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1222,
+   "id": "san14-candidate-0553",
+   "side": 1254,
+   "path": "build/m524/tiles/sun_even-1222.webp",
+   "hash": "45c44fccb4776cd711215750a7f782e84ab3d622376cff9b26fb61a83e155e29"
+  }
+ ]
+}

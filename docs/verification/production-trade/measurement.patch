@@ -1,0 +1,64 @@
+--- a/source/remake/agriculture.py
++++ b/source/remake/agriculture.py
+@@ -468,3 +467,0 @@
+-            if 'freight' in pool and output['oxen']['shortage']:
+-                from . import cattle_routes
+-                output['oxen']['excluded'] = cattle_routes.excluded(game,state,city)
+--- a/source/remake/cattle_freight.py
++++ b/source/remake/cattle_freight.py
+@@ -3 +3 @@
+-               command_books, dynamic_diplomacy, route_hazards, route_network)
++               command_books, dynamic_diplomacy, route_hazards)
+@@ -220,10 +219,0 @@
+-    if pool['held']:
+-        # Pay outstanding balances only to their original faction, never to
+-        # the new owner of a conquered town.
+-        for city in state.cities.values():
+-            held = pool['held'].get(city.owner,0)
+-            if held and city.gold<100000000:
+-                pool['held'].pop(city.owner)
+-                _credit(state,city.owner,city.id,held)
+-                if not pool['held']:
+-                    break
+@@ -258,2 +248 @@
+-        routes_in_map = game.catalog.data['travel_routes']+game.catalog.data.get('exploration_routes',[])
+-        edges = {e['id']:e for e in route_network.variants(routes_in_map)}
++        edges = {e['id']:e for e in game.catalog.data['travel_routes']+game.catalog.data.get('exploration_routes',[])}
+@@ -322 +311 @@
+-    return dict(enabled=True,markets=markets,held=pool['held'].get(state.player,0),contracts=[
++    return dict(enabled=True,markets=markets,contracts=[
+--- a/source/remake/cattle_routes.py
++++ b/source/remake/cattle_routes.py
+@@ -101,26 +100,0 @@
+-def excluded(game,state,city):
+-    """Explain denied direct approaches, grouped once per buyer for the entire city panel."""
+-    memo = ag.batch_cache(game,state)
+-    key = ('refused',city.owner)
+-    if key not in memo:
+-        graph = network(game,state,city.owner)
+-        records = defaultdict(list)
+-        names = game.catalog.map_cities
+-        controls = game.catalog.data.get('transit_control',{})
+-        for r in route_network.variants(game.catalog.data['travel_routes']):
+-            reason = graph.refusals.get(r['id'])
+-            if not reason:
+-                continue
+-            for a,b in ((r['from'],r['to']),(r['to'],r['from'])):
+-                if (b not in state.cities or state.cities[b].owner!=city.owner or
+-                        a not in ag.OX_DISTRICTS or a not in state.cities or
+-                        state.cities[a].owner in ('neutral',city.owner) or
+-                        not route_hazards._python_route_allowed(game.catalog.data,r,a,b)):
+-                    continue
+-                via = [names[k]['name'] for k in controls.get(r['id'],[])[2:] if k in state.cities
+-                       and state.cities[k].owner not in graph.transit|{'neutral'}] if reason=='passage' else []
+-                records[b].append(dict(name=names[a]['name'],mode=r['mode'],reason=reason,via=via))
+-        memo[key] = records
+-    return memo[key].get(city.id,[])
+-
+-
+--- a/source/remake/specialists.py
++++ b/source/remake/specialists.py
+@@ -72,2 +72 @@
+-        unchanged = k==post.get('specialists',{}).get(j)
+-        if type(k) not in (int,str) or k in taken or not (unchanged or any(i==k for i,_ in scores[j])):
++        if type(k) not in (int,str) or k in taken or not any(i==k for i,_ in scores[j]):

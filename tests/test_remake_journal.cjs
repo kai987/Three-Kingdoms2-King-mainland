@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('game/app.js','utf8');
+const cities=[{id:'yan',administrative_name:'燕郡'},{id:'lu',administrative_name:'魯國'}];
+const labels={yan:'燕',lu:'魯'};
+let reads=0;
+const ctx={view:{catalog:{cities}},cityName:id=>{reads++;return labels[id];}};
+vm.runInNewContext(source.slice(source.indexOf('const escapeHtml='),source.indexOf('\n',source.indexOf('const escapeHtml=')))+
+ '\n'+source.slice(source.indexOf('function journalRows('),source.indexOf('function expandJournal(')),ctx);
+assert.equal(ctx.journalRows([]),'');
+assert.equal(reads,0);
+const log=Object.freeze(Array.from({length:200},(_,i)=>'184年2月上旬　燕郡至魯國 '+i+' <x>'));
+const list=ctx.journalRows(log);
+assert.equal(reads,cities.length);
+assert.equal((list.match(/class="journal-date"/g)||[]).length,200);
+assert.equal((list.match(/燕至魯 /g)||[]).length,200);
+assert(list.endsWith('燕至魯 199 &lt;x&gt;</span></li>'));
+labels.yan='薊';
+assert.equal(ctx.journalRows(['燕郡出兵']),'<li><span class="journal-text">薊出兵</span></li>');
+assert.equal(reads,2*cities.length);
+console.log('journal: 200 rows, one label resolution per city per render, escaped text, fresh labels');

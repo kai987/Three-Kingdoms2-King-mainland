@@ -1,0 +1,254 @@
+{
+ "style": "Create one sumptuous cinematic 16:9 full-bleed historical oil and gouache painting, a widescreen title card for a Chinese Three Kingdoms strategy game. As detailed as possible. Hand-painted luminous realism, rich textured fine brushwork, lifelike human faces, deep layered landscape, like romantic history painting. Deep petrol jade shadows, burnished bronze, ink blue, warm ochres and accents of cinnabar. One coherent narrative scene. Late Eastern Han / Three Kingdoms China AD 184–280, period accurate Han cross collar robes, lacquered wood, tiled roofs, iron lamellar, horses and spears as appropriate. Strongly asymmetrical. Leftmost 28 percent natural very dark jade foreground shadow (for future game menu), no straight divider. Focus vivid storytelling, expressive figures and faces in the middle-right, safe away from edges, heads fully visible. Excellent correct anatomy, restrained gestures. No text, writing or lettering on objects, no logos, captions, borders, diagram, collage, fantasy, modern objects or gore. ",
+ "firstStyle": "Create a single sumptuous, cinematic 16:9 full-bleed historical oil and gouache painting for a Three Kingdoms Chinese strategy game title screen, ultra wide landscape, as large and finely detailed as possible. Hand-painted luminous realism, flowing, tactile fine bristle brushwork, intricate realistic human faces, sophisticated atmospheric depth, like a classic romantic history painting. Palette of deep petrol jade shadows, burnished bronze, ink blue, warm ochres and accents of cinnabar. One unified narrative scene. Late Eastern Han China, ca 190–280 CE, period-accurate Han robes, dark lacquered timber architecture and roof tiles or iron lamellar and long spears when appropriate. Strong asymmetrical composition. Reserve leftmost 28 percent as natural deep forest-green near-black shadow in a foreground element (for a future left-aligned game menu); no straight divider. Entire story action and emotive focal figures clearly visible in middle-right half, far enough from edges. Strong readable silhouettes and natural correct anatomy, figures in different poses, never cropped heads. No typography, writing, lettering, logos or GUI, no borders, no cartouches, no collage, no diagram, no fantasy, no modern objects, no gore. ",
+ "scenes": {
+  "3": {
+   "prompt": "The Liangzhou revolt. Han Sui, hawkish middle-aged frontier general wearing a rawhide scale coat and fur mantle on a chestnut charger, raises a spear from a stony ridge, whipping plain ochre pennants and masses of northwest tribal horsemen pouring across dry loess hills and dust clouds under orange slanting light. Wind-twisted pine in left shadow.",
+   "source": "exec-1f89e6d4-091b-44fd-81df-d4eee48630be.png"
+  },
+  "4": {
+   "prompt": "Liu Yan's 188 CE historic proposal for empowered regional governors. From behind a dark jade silk curtain and lacquer pillar at the left of the imperial audience hall, see an elderly Han statesman in tall black official headdress and broad wine-red robe, grizzled pointed beard, solemnly offering a long ivory audience tablet in both hands to his ruler, shown in profile in the right foreground. Receding lines of courtiers on polished floors, incense smoke, raised distant golden throne in sunlight, red silk draperies streaming in morning light. His lined face drawn carefully, the most expressive part of the painting.",
+   "source": "exec-dd99547a-279b-4cae-a592-1d0495de6780.png"
+  },
+  "5": {
+   "prompt": "Liu Yu arrives in Youzhou to pacify the northern frontier with diplomacy. Upright older official with court headgear and dark blue wide sleeves on the right, no weapon, greeting wary fur-clad steppe elders and accepting their respectful salute under a wooden gate. Ponies, shepherd families returning, green undulating plains and distant ochre fortifications under a clear cool sky after rain.",
+   "source": "exec-17eac537-6209-4b18-a4a4-39f48a56042c.png"
+  },
+  "6": {
+   "prompt": "Palace coup of 189, general He Jin walks into a trap at Luoyang. In gorgeously painted red palace corridors, a severe bearded man in an embroidered dark crimson official robe and formal headdress whirls in surprise as clean shaven palace attendants in black push the enormous studded gates closed behind him. Foreground left door in deep shadow, fallen bronze oil lamp and fluttering curtain, golden blaze of late sun against dark silk. Suspense just BEFORE combat, no injury.",
+   "source": "exec-4dec5db8-2548-41d7-9c1b-45bb534da07e.png"
+  },
+  "7": {
+   "prompt": "Dong Zhuo deposes the young emperor. In a spacious dark red throne room, the burly, bearded, intimidating Dong Zhuo in heavy black lamellar and crimson cape stands in profile blocking the steps to the throne. A small dethroned teenage ruler in ceremonial robe is respectfully led down the steps by attendants in the middle distance. Courtiers bowed low, shafts of dusty white light through carved shutters, a black silk curtain on left.",
+   "source": "exec-49d0b197-c46b-4f82-ba1f-a331069fe0da.png"
+  },
+  "9": {
+   "prompt": "Rout on the Bian River at Xingyang. A comparatively young, narrow-eyed and thin-bearded Cao Cao on a struggling wet chestnut horse is helped across turbulent shallow water by a young armored retainer on foot at twilight; pursued by Xu Rong's many distant mounted silhouettes down a steep riverbank. Flying spray catches the last cold gold light, inky reeds at left.",
+   "source": "exec-533b0d5d-80bb-4557-b8db-2fe5d1cd8b1c.png"
+  },
+  "10": {
+   "prompt": "Sun Jian enters the smoldering ruins of Luoyang. Dynamic low view of a black-bearded Han general in distinctive crimson headcloth and bronze armor on horseback surveying the burned city of ruined palace rooftops from a broken gate. Infantry enter through shafts of wintry daylight. Silent awe, orange embers, blackened timber in deep shade on the left.",
+   "source": "exec-19fc7a1a-f74b-404c-ad12-04c964f84bf5.png"
+  },
+  "11": {
+   "prompt": "Sun Jian at Xiangyang. Windy grey dawn high in a narrow wooded gorge beside the Han River, a vigorous general with short black beard, crimson head cloth and dark scale armor on a bay horse looks up sharply as arrows streak from concealed archers in the forest high above the cliff. A distant fortified city on a blue bend of water, mist and swirling early autumn leaves, dark twisting cedars on left. Moment before tragedy.",
+   "source": "exec-a99dd993-aca8-4cbf-8c5e-7337e4c095d5.png"
+  },
+  "12": {
+   "prompt": "Wang Yun and Lü Bu move against Dong Zhuo. At a Han palace gate in spring, tall imposing young general Lü Bu in ornate bronze armor with two long pheasant plumes and red cape pivots with a long Chinese ji polearm across his body to intercept the shocked heavyset black-bearded warlord arriving by carriage in the courtyard. Armed guards closing gates. Dust and sharp sunlight. Freeze a moment of betrayal without blood.",
+   "source": "exec-4dbe7b2a-a7d9-4bb1-8c42-eca8ba37a22c.png"
+  },
+  "13": {
+   "prompt": "Cao Cao accepts the surrender of the Qingzhou troops. Golden stubble plain at sunrise, in the foreground right a dignified youthful commander with black beard in deep indigo and bronze armor on horse nods to a kneeling ragged former rebel placing a yellow cloth beside surrendered spears on the ground. Endless ranks of recruits and carts with families in the distance, shadowed tent fringe left.",
+   "source": "exec-7097bd0b-e552-43de-8541-2afbfdc46e70.png"
+  },
+  "14": {
+   "prompt": "Chen Gong welcomes Lü Bu to Yan Province. A terse, slender scholar in a storm-blue silk gown and black headwrap, seen in profile gesturing a visiting cavalry lord through a fortress gate. Towering mounted Lü Bu in gilt scale armor and very long paired pheasant plumes on a red chestnut horse calmly surveys his new allies. Plain red banners, steady ranks of mounted followers, afternoon sun on the gatehouse roofs casting long shadows.",
+   "source": "exec-4b473a43-1632-4af5-9aba-d8c3d81364b1.png"
+  },
+  "15": {
+   "prompt": "194, plague of locusts over the central plains. An elderly peasant and an adult daughter under an ancient mulberry tree at right clutch ears of devastated barley, gazing in disbelief at the light blotted out by a dark cloud of countless small locusts over a ruined yellow crop. Several sharply detailed locusts close to the viewer on stems, a farm cart, deserted country road and a thin orange sun. Tender, epic landscape storytelling.",
+   "source": "exec-c722e878-65ac-4d8e-9030-05969c7d90da.png"
+  },
+  "16": {
+   "prompt": "Liu Bei takes charge of Xu Province. Autumn palace courtyard in a provincial walled town. A slim thirty-something Liu Bei in elegant dark green robe with sparse beard and scholar cap respectfully receives a red knotted cord and a small bronze seal on a tray from a white-haired elderly local official before gathered elders. Beyond them in gentle morning light a roofscape, pink peach-tinted clouds and yellow leaves, near left shadow of a lacquered column.",
+   "source": "exec-2450b3c0-9ee9-4c54-b695-9e2001908037.png"
+  },
+  "18": {
+   "prompt": "Farming settlements at Xu, 196 CE. Luminous flooded fields at the edge of a Han town, an ox pulling a simple wooden plow, soldiers planting in rolled sleeves, two civil officers on the right discussing the harvest on the embankment, one in deep red robe indicating the furrows. Pale sunlight mirrored in water, vibrant young shoots, deep teal willow bough framing the left.",
+   "source": "exec-ea2a40a4-cfef-403e-a1e0-61642aa89c69.png"
+  },
+  "19": {
+   "prompt": "The night attack at Wan Castle. Massive broad-shouldered loyal warrior Dian Wei, disheveled black hair and thick beard, defending a timber camp gate with a single long halberd as mounted allies race to safety beyond him. Focus right on his resolute face. Sculptural dark armor, flames and sparks on blowing red tents, moonlit blue dust in deep field. Dramatic defiance without injury.",
+   "source": "exec-ca292f99-0999-45f0-a3b0-030e3f9b35a1.png"
+  },
+  "20": {
+   "prompt": "Yuan Shu proclaims himself emperor in Shouchun. From a low angle looking past the silhouette of a ceremonial bronze crane, see a proud middle-aged monarch with neat moustache and thin long goatee in imperial black and gold brocade with beaded crown, two hands resting on a carved armrest and lap, on a dark lacquer throne in the right half. A few anxious uneasy ministers bowing, high scarlet drapery and orange sunlight. Grandeur tinged with isolation.",
+   "source": "exec-f65b307c-9e44-4403-99de-ebfe2d1686ac.png"
+  },
+  "22": {
+   "prompt": "The siege of Yijing, 199. A northern commander with greying beard in silver lamellar and white scarf, Gongsun Zan standing high on a characteristic tall square timber watchtower above a beleaguered fortified camp. He looks down at the smoke rising as a wall collapses over a siege tunnel. Distant white horses loose below. Flame sparks borne on a cold wind, thick timber post in left shadow. One unified perspective.",
+   "source": "exec-41e755d2-f694-41ce-8918-76afca6e7c51.png"
+  },
+  "23": {
+   "prompt": "Liu Bei reclaims Xuzhou, 199. A middle-aged general with delicate neat black moustache and long sideburns in dark green cloak rides a dun horse through broad open southern Chinese Han city gates, accompanied by two armed followers. Residents holding lanterns peer from shops and soldiers lower their weapons. Snow before dawn, luminous amber torch reflections in wet mud. Profile of the green-cloaked rider right.",
+   "source": "exec-10b46f28-3dd1-4cb7-8c8f-ec6ab3da7081.png"
+  },
+  "26": {
+   "prompt": "Sun Quan inherits Jiangdong. A grave young man of eighteen with thick brows in a plum silk robe and mourning headband kneels at a lacquered bedside, receiving a small bronze commander seal on a crimson cord from the hand of his reclining older brother Sun Ce, a slightly older man in white silk, awake but weak. Senior minister in the background. Quiet intimate emotions, pale silk screens, lamps and first light on the Yangtze beyond the window. No wounds.",
+   "source": "exec-84b8afa4-68c8-49e7-841f-12bc36f2175b.png"
+  },
+  "27": {
+   "prompt": "Liu Bei seeks refuge with Liu Biao, 201. Outside the gate of Xiangyang in soft sunset, a tired travel-stained middle-aged lord in dark forest green respectfully clasps his hands in greeting to a taller dignified grey-bearded provincial governor wearing a high black silk cap, deep blue and ochre gown. Exhausted horses and a few dusty mounted retainers with travel packs, silver river and green hills in the distance.",
+   "source": "exec-f161b538-17b7-4616-88f1-56420217c815.png"
+  },
+  "28": {
+   "prompt": "Death of Yuan Shao and disputed succession. Deep inside the Hebei residence, a tired older warlord with streaks of grey in his beard lies eyes closed in a silk bed, an unsmiling court adviser rolls a silk scroll in his lap, a young noble and his mother confer quietly beyond a gauze screen. One solitary bronze oil lamp, fallen peony petals, moonlit courtyard, elegiac, restrained and quiet.",
+   "source": "exec-d7d8065b-b745-4316-b4cc-a21980ba02fc.png"
+  },
+  "30": {
+   "prompt": "Cao Cao's siege of Ye city, 204. On an earthen levee in the right foreground a composed middle-aged general with a dark angular beard and plain iron helmet watches his sappers breach an earthen dam. Rushing frothy water tumbles down toward a giant moated grey Han city under distant heavy rain clouds. Men with wooden spades and stakes, distant campfires, theatrical shafts of light through blue-grey storm sky.",
+   "source": "exec-ebc79037-57d5-44f7-ae67-14d44bb9b59f.png"
+  },
+  "31": {
+   "prompt": "The Pinglu Canal being opened for Cao Cao's northern expedition. Broad landscape, rolls of sunlit yellow earth, a line of laborers using baskets and wooden shovels complete the towpath at right, a cargo barge with square cream sail and sacks of grain entering a freshly cut winding canal, military overseer and distant wagons. Early peach sunrise reflected on teal water. Dark tool shed to the left.",
+   "source": "exec-87e4ecf5-7cb0-465e-85aa-6d2cc2de335f.png"
+  },
+  "33": {
+   "prompt": "Sun Quan attacks Jiangxia by river, spring 208. Rugged bareheaded Wu marine Gan Ning wearing Chinese iron scale vest over red linen, seen from right clutching a hooked boarding pole on the prow of a fast river skiff, leads a flotilla toward a defended barrier of lashed-together tower ships at the river mouth. Other warriors raising shields under incoming arrows. Spring green hills, glowing mist and splashing turquoise waves, fast low tracking view.",
+   "source": "exec-7e01ec52-a0a3-4f01-9142-1f601996705f.png"
+  },
+  "34": {
+   "prompt": "Liu Bei leads civilians in the flight south from Fancheng toward Changban. A grieving forty-something governor with thin moustache in a green travel cloak on horseback looks back over an enormous column of refugees carrying bamboo baskets and pushing handcarts with family possessions along the winding valley road. Distant cavalry dust under a peach storm sky, heavy tree on left, warm and humane. No combat.",
+   "source": "exec-0f47a14b-360f-437e-9de1-3a07289f5918.png"
+  },
+  "36": {
+   "prompt": "The surrender of Jingzhou to Cao Cao in 208. A youthful governor Liu Cong in a plain white mourning robe and tall black scholar hat stands on the stone terrace of a Han riverside city offering a ceremonial vermilion box containing a seal, hands under the box. Opposite him at the right, a grizzled Cao Cao in black lamellar and dark red cloak calmly accepts the submission. Autumn river, rows of soldiers, tied boats, sallow mist, solemn atmosphere.",
+   "source": "exec-b93dc74c-b540-457f-938d-ab6c684be693.png"
+  },
+  "38": {
+   "prompt": "The Sun–Liu alliance, a decisive audience at the court of Wu. Young Zhuge Liang in pale grey silk, dark cloth cap, delicate beard and a folded white feather fan explains his strategy face to face with an intent young lord Sun Quan, purple overrobe, neatly trimmed beard, leaning forward over a low campaign table on the right. Counselor Lu Su looks on. Through open carved screens the Yangtze shines in evening gold, sail silhouettes. Intimate, intelligent drama.",
+   "source": "exec-82763061-693f-4ef2-8e73-476daa6b106d.png"
+  },
+  "40": {
+   "prompt": "Disease in Cao Cao's river fleet before Red Cliffs. In a winter riverside field hospital tent, a compassionate old Chinese physician with grey beard in tan robe crouches at right, checking the wrist pulse of a feverish young soldier reclining on rolled bedding, exhausted comrades nearby. Bronze kettle steaming, flickering oil lamp, beyond the canvas opening a great armada of silent moored boats shrouded in clammy cold mist. No wounds.",
+   "source": "exec-6908f8c4-efe3-485d-b5ce-ad12de09b67c.png"
+  },
+  "42": {
+   "prompt": "Cao Cao retreats through the mud of Huarong after defeat. The worn middle-aged lord in dull red cloak and black iron armor sagging in the saddle of a steaming muddy white horse looks toward the road ahead. Right foreground soldiers place tied bundles of reeds and straw across rain-flooded ruts to haul a sunken cart, long bedraggled retreating column. Marsh reeds frame the left. Cold blue dawn, distant red glow over the river, no Guan Yu.",
+   "source": "exec-d05395fa-e0c2-4f4a-baca-a69273e09a72.png"
+  },
+  "43": {
+   "prompt": "Zhou Yu and Cheng Pu besiege Jiangling after Chibi. High vantage from a ridge under the eaves of a red siege pavilion, a handsome young commander in red silk mantle and elaborate silver armor in profile at right, a veteran officer of grey beard beside him. Before them dozens of wooden mantlets and siege ladders advance to a vast walled city beside a wide river in rolling morning fog, distant fire arrows, orange sunlight breaking the clouds.",
+   "source": "exec-e8a20473-72ba-4cd1-9e28-7b91365b0202.png"
+  },
+  "44": {
+   "prompt": "Liu Bei receives the submission of the southern Jing provinces. A bearded man in his late forties wearing a green traveling cloak on a sandy horse is greeted by a delegation of local officials and village elders with gifts in bamboo baskets outside a small gatehouse. The road passes through luminous stepped rice fields, bamboo, palms and misty karst hills, crowds watching in hopeful anticipation. Dark green bamboo framing left.",
+   "source": "exec-580dfa02-b9ca-461f-b629-a964621e3e80.png"
+  },
+  "45": {
+   "prompt": "Diplomatic marriage uniting the Sun and Liu houses. An adult noblewoman of Wu in embroidered dark crimson Han wedding robes with delicate gilded hairpins faces a dignified middle-aged groom Liu Bei with neatly kept black moustache and short beard in formal black and red ceremonial brocade. Respectful mutual bow, sleeves folded in the right half. Wedding bronze ritual vessels in foreground, lamps glowing through red curtains and drifting petals, sophisticated not modern.",
+   "source": "exec-8b40ce5b-e843-4523-a455-a1e17da84ba2.png"
+  },
+  "47": {
+   "prompt": "Cao Cao and Han Sui converse on horseback between the two hostile armies near Tong Pass under a brilliant dry ochre sky. The younger bearded Cao Cao in dark bronze lamellar laughs in recognition while an older grey-haired Han Sui in fur-lined frontier gear leans toward him. Ma Chao, younger in silver and a white mantle, watches suspiciously at a distance from his cavalry. Horses facing each other on dusty bank, shadowed horse neck on left.",
+   "source": "exec-b8003e30-4816-475e-8d83-cf1ed9dd7660.png"
+  },
+  "48": {
+   "prompt": "Liu Bei accepts Liu Zhang's invitation to enter Shu. Shu envoy Fa Zheng in a blue travel robe and black cap presents a silk-wrapped letter from Liu Zhang to Liu Bei, kindly weathered commander in a pine green cloak, on a pavilion overlooking the immense misty mountain gate leading to Sichuan. Rows of soldiers and laden boats in the gorge below, luminous green landscape and shafts of sunlight.",
+   "source": "exec-b8e6315e-0a38-4713-a274-2a3ab54d6cc0.png"
+  },
+  "50": {
+   "prompt": "Pang Tong at the siege of Luo city. A middle-aged stout unassuming scholar strategist with dark brows and rough beard in muted ochre over armor, on horseback in the right middle ground pressing on with his escort beneath great earth walls and tiled watchtowers. A hail of arrows just begins streaking down around him, banners billow, a shield raised in warning, dust illuminated by sudden sunlight. No graphic harm, not a fantasy ambush.",
+   "source": "exec-b94d09cd-61dd-4b63-96a4-37eb64e998f0.png"
+  },
+  "51": {
+   "prompt": "The Ruxu naval standoff early 213. An assured dark-haired young Sun Quan in purple cloak and black bronze armor on a small fast reconnaissance ship in the right foreground surveys the opposing northern army in immense ranks on the far bank. Oars beat pale-green river; triangular waves, arrows skimming water, low snow-grey clouds opening to pink sky, rope coils and deep shadow of sail frame the left.",
+   "source": "exec-98b5f80f-2554-4722-8b3c-ca5a6d50b527.png"
+  },
+  "52": {
+   "prompt": "Yangping Pass, 215. Dramatic night advance of Cao Cao's infantry scaling steep wooded slopes to reach an imposing Han pass in the mountains near Hanzhong. Seen from a deep pine shadow, a bearded vanguard captain in dark leather and iron plate with a sword in its scabbard crouches at the right looking toward alert torchlit watchtowers. Thin night fog, bold cobalt and copper light, trails of men and small fires in the valley.",
+   "source": "exec-3dbee823-311c-430a-bfc6-89663451727b.png"
+  },
+  "53": {
+   "prompt": "The agreement at the Xiang river dividing Jingzhou. A plainly dressed Lu Su in dark red and a formidable stately Guan Yu with long flowing black beard and forest green overrobe meet on a gravel spit between two guarded skiffs. Only a few attendants. Two plain army banners stand apart, the distant camps on opposite forested banks separated by an enormous still sunlit river. Diplomatic tension, golden afternoon.",
+   "source": "exec-af28b863-5405-4ffb-9399-8ddbb402a74f.png"
+  },
+  "55": {
+   "prompt": "Zhang Lu submits to Cao Cao. White-robed dignitary with silver beard and bundled scholar's cap surrenders an intact bronze key and seal casket in the courtyard of the Hanzhong granaries. The ageing Cao Cao, dark armor and red cape, gestures open-handed in welcome. Massive carved doors and tiled roofs, crates of preserved grain, rolling blue mountains, deep slanting winter light.",
+   "source": "exec-c8257d4f-1c3c-4ad3-83ab-597d35772084.png"
+  },
+  "56": {
+   "prompt": "Liu Bei and Fa Zheng plan the Hanzhong campaign. A man in his fifties with long ears and gentle strong features in a moss-green robe and a shrewd young adviser in linen bending over a raised wooden scale model of the Qinling Mountains, wooden markers along the ridges. Right side campaign pavilion at sunrise with diagonal eaves and a view of green cliffs, pack mules and soldiers at the mountain road below.",
+   "source": "exec-bcd3acb8-1e5a-404b-ba22-53fd21377a26.png"
+  },
+  "58": {
+   "prompt": "The recapture of Wan by Cao Ren. Looming gate of a Han winter garrison town seen from the dim gate tunnel as a stalwart older commander in plain dark iron scale cuirass, snow-dusted helmet and blue cloak rides through the gate on a large black horse, troops retaking the outer wall. Pale snowflakes against warm orange torches and a deep violet dusk, a discarded rebel banner in the street, no injuries.",
+   "source": "exec-a3ffb427-4d4b-499b-8864-668099b1b590.png"
+  },
+  "61": {
+   "prompt": "Liu Bei is acclaimed King of Hanzhong at Mianyang, 219. Dignified older commander in black Han ceremonial cap and deep green, red-lined silk robes stands at the right on an open-air earthen ritual dais with a simple bronze incense vessel, solemnly facing massed kneeling officers with banners. Soft sun lifting fog from a blue-green valley of the Han River. Broad mountain sunrise, radiant atmosphere.",
+   "source": "exec-393c15e2-a3c6-498c-a1ce-4f1929ee4c8e.png"
+  },
+  "62": {
+   "prompt": "Cao Pi receives the abdication of the Han in 220. Handsome reserved thirty-something new ruler in formal black-and-gold ritual robes with flat ceremonial crown faces a grey court envoy carrying the imperial seal on a lacquer tray atop a broad raised outdoor altar. Ranks of solemn Han court officials line the stairs. A huge plain vermilion canopy with golden tassels billows above a pale autumn plain, evening light reflected on bronze.",
+   "source": "exec-55411a64-c9e9-4548-8f5b-1fde9b08f39a.png"
+  },
+  "64": {
+   "prompt": "Liu Bei entrusts his heir to Zhuge Liang at Yong'an, 223. Inside a dim pavilion above the Three Gorges, elderly Liu Bei, grey-bearded, frail but alert in white bedclothes, propped up on a couch, extends his hand to an emotional middle-aged Zhuge Liang kneeling to his right in dark blue headcloth and pale robe. Close profile, one quiet witness, bronze lamp, snow-white gauze and distant evening cliffs.",
+   "source": "exec-32d8694a-6a9d-4f1b-81b9-cfc066d425d5.png"
+  },
+  "65": {
+   "prompt": "Deng Zhi restores friendship between Wu and Shu after war. An upright and unarmed Shu diplomat in a plain blue silk robe with tall court headdress stands his ground, meeting the eyes of the imposing middle-aged Sun Quan, ruddy beard, dark plum and gold robe, on a carved dais at the right. A row of guards with halberds, autumn sunlight through a pillared hall and bronze vessel. Sharp facial expressions of wary respect.",
+   "source": "exec-78faf7d0-7223-4289-9c60-073145dc7e7b.png"
+  },
+  "67": {
+   "prompt": "The release of Meng Huo in the lush mountainous southwest. A calm Zhuge Liang with black head scarf and white feather fan instructs an attendant to untie the wrists of a resolute powerful adult southern chieftain with dark hair, bronze ornaments and a richly woven red patterned mantle, who stands looking back in disbelief. Vivid banyan trees and light mist around a tented camp, sunlight cutting through tropical leaves. Human dignity.",
+   "source": "exec-c927fc3f-eb3f-4568-acec-4e0d2bf014fb.png"
+  },
+  "68": {
+   "prompt": "Cao Rui's succession to the throne in 226. Thoughtful, grave young emperor in his twenties, slim with neatly kept moustache, in black gold-trimmed ceremonial robe and flat-topped beaded crown at the right, pauses by a lattice window as though contemplating enormous responsibilities. Behind him mourning-white silk streamers, rows of bowing court ministers and a vivid crimson and black palace. Dawn, cold pale rooftops.",
+   "source": "exec-1f3a6ab7-ae2f-4504-8e9c-0b404331760c.png"
+  },
+  "70": {
+   "prompt": "Siege of Chen Cang. View from the battlements down on a huge wooden siege tower rolling through blowing early winter sleet toward a Han mountain fortress. On the right Hao Zhao the stocky Wei commander in dark iron scale armor signals to his archers who aim fiery arrows over grey crenellations. Braziers, smoke on a snow-dusted mountain pass, warm light on faces against cold blue.",
+   "source": "exec-e614a9ed-2ff5-4ab6-a665-104fe254251d.png"
+  },
+  "71": {
+   "prompt": "Shi Ting, 228. At sunset Lu Xun, refined young commander in lacquer armor, light crimson sash and plain elegant cloth cap, on the right from behind a wooded rise signals his hidden troops to spring the trap as Cao Xiu's disordered long column winds across an Anhui valley. Several bright red signal flags whip up in sea-green foliage, open shafts of gold dust, late summer clouds.",
+   "source": "exec-8f56c3c1-441e-4f19-84f7-c5e8f19eae31.png"
+  },
+  "72": {
+   "prompt": "Wu fleet sets sail into the open sea under Wei Wen and Zhuge Zhi in 230. A heroic seascape. On the right foreground, windblown helmsman and a tall Wu officer steady against a lashed wooden rail of an early Chinese ocean-going junk. Several distinct high-stern wooden ships under broad battened ochre sails pushing over huge cobalt swells toward a horizon of amber light. A few gulls; rigging, canvas shadow at left.",
+   "source": "exec-666d5dc7-cc09-4c7a-bd21-b58323ce3eb0.png"
+  },
+  "74": {
+   "prompt": "Soldiers and farmers alongside the Wei River below Wuzhang Plains, 234. Grey-bearded Zhuge Liang in a plain charcoal headwrap and pale robe on the far right watches soldiers in rolled-up dark linen sleeves till long furrows alongside local farmers. A single ox and plow, rows of spears and stacked armor at field edge. Two enormous rival fortified camps on opposite riverbanks, distant tawny plateau at sunrise, peaceful yet expectant.",
+   "source": "exec-2454d7e8-f9dc-42e5-8173-cd03270dcb82.png"
+  },
+  "75": {
+   "prompt": "Gongsun Yuan proclaims himself king of Yan in 237. A stern northern warlord in dark red silk and silver scale with fur trim and a simple regal headpiece above a neat black beard stands on the terrace of his walled Liaodong seat accepting allegiance from lesser officials, viewed against distant horsemen and a grey roofscape under threatening clouds, first few large snowflakes. Lacquer columns and crimson silk standards.",
+   "source": "exec-49320c28-f22a-4f15-ba52-550e53e736a5.png"
+  },
+  "77": {
+   "prompt": "The diplomatic mission of Himiko to Wei. Two emissaries from the ancient Japanese archipelago in finely woven pale linen wrap garments and side hair knots bow as a gold seal with a purple cord is displayed on a vermilion tray by an elegant Wei official in the court at Luoyang. A few round bronze mirrors and silks as gifts on a low lacquer table at right, sunbeams illuminate bronze and gold. No modern Japanese symbols or samurai. Do not depict the queen herself.",
+   "source": "exec-41ce6143-bcc9-4c11-a8af-e98b2c6a5a45.png"
+  },
+  "78": {
+   "prompt": "Jiang Wei receives and escorts the tribal chief Zhiwudai and his people in the northwest. A graceful, vigorous Shu general in dark jade lamellar, thirty-something with neat moustache removes his helmet, greeting a proud elderly Qiang chieftain in weathered wool and fur. A large migrating caravan of horses, tents and sheep threading through a sunlit yellow plateau, blue snowy peaks, clear evening light.",
+   "source": "exec-70415366-972e-42c9-9da1-61918d053bbf.png"
+  },
+  "79": {
+   "prompt": "Battle of Xingshi, 244. Wang Ping defends the narrow Hanzhong approach. From behind a rough strengthened wooden palisade on the right, a weathered dark armored commander and alert archers observe Wei columns stalled on a thin forest trail below a formidable cliff, supply carriers and pack animals stretched out for miles. Sun shafts in deep wet green mountains, white waterfalls, dramatic downward perspective.",
+   "source": "exec-7fdfffee-f780-4d80-84ce-bf5d023be693.png"
+  },
+  "81": {
+   "prompt": "Jiang Wei's later campaigns in the northwest. Now a lean older Shu general with greying beard and a deep green mantle, at right mounted on a tired bay horse, looks back over weary troops withdrawing across the rocky windswept plateau near Houhe under immense purple rain clouds. Ragged banners stream sideways, raking golden light on rough ochre uplands and distant ridge forts. Reflective melancholy.",
+   "source": "exec-601a40e9-0a48-47eb-b403-65bf394fc16c.png"
+  },
+  "82": {
+   "prompt": "Battle of Dongxing, 252. Veteran general Ding Feng leads a winter surprise attack. Lightly equipped Wu warriors in short padded tunics and caps with short sabres and small shields scramble up a snow-covered dam from their wooden landing craft into the startled camp. Bold older figure right charging forward, snow swirling horizontally beneath a pale sky, dark blue winter lake and fortified levee, hot embers on the wind.",
+   "source": "exec-339cffd2-be14-478e-8948-f9f4779cea59.png"
+  },
+  "85": {
+   "prompt": "Jiang Wei holds Jianmen Pass, 263. Extraordinary soaring vertical rock pillars with a small fortified timber gatehouse spanning the narrow cleft, the Shu army defending at dizzying elevation. Late-middle-aged resolute grey-bearded Jiang Wei in jade-green cloak and worn dark armor in right profile watching the distant Wei army at the bottom of a seemingly impassable canyon. Silver mist, red and ochre foliage, early sunrise.",
+   "source": "exec-ec175681-1c83-4a98-b68f-b1cf22a8db67.png"
+  },
+  "86": {
+   "prompt": "Rebellion of Zhong Hui at Chengdu, 264. A proud, startled young northern commander with narrow features in elegant blue-grey brocade and scale cuirass on the right inside a commandeered palace, overturned campaign table, bronze tally on the floor, silk curtain blowing in, turns to see mutinous soldiers forcing open the great red doors, urgent torchlight. Refined, dramatic moment before combat, no graphic violence.",
+   "source": "exec-d7ea9209-ca58-4df0-acb8-7996e37e756c.png"
+  },
+  "87": {
+   "prompt": "Lu Kang's siege at Xiling, 272. A composed late-middle-aged general of Wu with slender moustache in dark crimson and bronze lamellar on right, standing on a watch platform with two engineers. Concentric lines of fresh wooden palisades, siege camps and trenches curve away around a hilltop walled stronghold beside a great blue bend of the Yangtze. Earthworks in the warm low light, layered cliffs.",
+   "source": "exec-80a21c19-719f-4f4f-b1a3-31b48c0ceebc.png"
+  },
+  "89": {
+   "prompt": "Jin fleet breaks the iron chains across the Yangtze, 280. Dramatically low over water, enormous black iron chain stretching across the river suspended just over the water, in the middle-right burning rafts of pitch and straw against the heated iron, sparks, snapped chain plunges into foam. Huge multi-storeyed wooden Jin battle barges with pale square sails and bronze prows emerge through smoke in a deep gorge. Spectacular cobalt and orange scene, small armed crew for scale.",
+   "source": "exec-b698b51e-dac7-43e2-8fe8-94c4795bf8b0.png"
+  },
+  "90": {
+   "prompt": "Sun Hao surrenders at Jianye, 280, end of the Three Kingdoms. A weary former ruler of Wu, dignified in plain white linen robe, bows low in submission on a stone quay before elderly Jin commander Wang Jun in gold-colored armor and red cape. Army witnesses lower their spears. Behind them a forest of tall masts, decorated tower ships and peaceful city walls, a glowing sunrise spills across the river. Poignant quiet finale.",
+   "source": "exec-b0d7c25f-49f7-4c71-b04f-a660fc9da642.png"
+  }
+ }
+}

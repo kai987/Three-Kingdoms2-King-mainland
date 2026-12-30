@@ -1,0 +1,366 @@
+{
+  "schema": "tk2-v3053-formal-protocol-v1",
+  "product": "V3.0.5.3",
+  "previous_engine": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "previous_archive": "13ec4575b889b80990c90e33de07b573274cac5a",
+  "initial_diagnostic_plan": {
+    "commit": "aedc4962",
+    "sha256": "c29fbdf047af51a0ce64f8ecdb35a34fa998c362f38559900821188f427e65a8"
+  },
+  "diagnostic_amendment": {
+    "commit": "b2f67627",
+    "sha256": "00d827b9174f08e87d8066383a9900fd10a57e6363d0ceada703409d1312b3e6"
+  },
+  "exploratory_inputs": {
+    "ordinary": "e2bc9b52285a7be8728fb2d707c6178b83fb4a9c01c1c6f949d32e8198d0f985",
+    "pengcheng": "22d17efe0741ef9f4956285d69fadf71adea1d9c73a20bebf6d1dae5104abd44",
+    "donghai": "0f668972b53ba30e862c78901a2b7d829f26e047856dbecb4e6a4869b8866300"
+  },
+  "selection": {
+    "name": "safe_rear_refuge",
+    "admitted_once": true,
+    "reason": "At the same live entry it selected the recorded Pengcheng option. Actual receiving had zero additional escort hunger. Missing grain 1494 to 1245, hunger days 23 to 18, losses 804 to 711 and city shortage remained 0 over the frozen local window. Donghai was a legal exploration but does not match the frozen rule choice.",
+    "approved_focus": "Additional owned low-pressure refuge on the same safe exit; existing home preference when independently funded remains higher priority. Move through actual roads and consume actual grain.",
+    "negative_outcome_policy": "Report every fixed case and every alert. No second candidate parameter tuning, regeneration or tail."
+  },
+  "variants": {
+    "off": 0,
+    "compatibility": [
+      305,
+      3051,
+      3052
+    ],
+    "candidate": 3053,
+    "defaults_off": true,
+    "ordinary_legacy_saved_rules_never_upgraded": true,
+    "event_schema": 2,
+    "derived_schema": "tk2-road-demand-endpoint-v2"
+  },
+  "cases": [
+    {
+      "id": "B0-184-02-2026-211",
+      "group": "B0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-184-02-2026-211",
+      "group": "B1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-184-02-2026-211",
+      "group": "B2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-207-09-2034-211",
+      "group": "B0",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-207-09-2034-211",
+      "group": "B1",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-207-09-2034-211",
+      "group": "B2",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-208-10-2026-211",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-208-10-2026-211",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-208-10-2026-211",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-208-10-2026-212",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-208-10-2026-212",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-208-10-2026-212",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-263-05-2026-211",
+      "group": "B0",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-263-05-2026-211",
+      "group": "B1",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-263-05-2026-211",
+      "group": "B2",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    }
+  ],
+  "history_sources": {
+    "B1-184-02-2026-211": {
+      "opening": "869b323c023d4525985d0dd5f7325f46823ca417b0ad3c665450b89f6f43081f",
+      "commands": "67358454e6bd767377fe791fb27a2032f53c8d4bed3ea193fd63d92d1a73f3ab",
+      "events": "52fc5db70bfe3ce08a98fdea9b7431ccf27d942fe2d5d1c95b40534cb9c5b4cf",
+      "identity": "224f1097f57c9d15b508d59fe4c7838c52c68e8da53bd825958568ec7044e995"
+    },
+    "B1-207-09-2034-211": {
+      "opening": "b25536f0a4689639ff2cdbf27a8dd2e9170102bc5d9644d568365c18944dc9aa",
+      "commands": "89c4592d3370b13f46361102656e9385c9d9bacb4d41274a2ba560d112d6a3c5",
+      "events": "08f6f8d1b734f9ce58e6928a8750d6812ae4cb23a30bbd5520a08f5b04efd824",
+      "identity": "6b0c94fe50b37b841ec5c5b6b975ee5aaafe0f3696f0b6ae81cc7668718d80b1"
+    },
+    "B1-208-10-2026-211": {
+      "opening": "e877fc9413cae0f460b6d8e03c7f1d1ed437c4b0e8346fce8dd1d26798ab0685",
+      "commands": "4b317a2b8d10881918463ff8da65ddaf14da9a46f851b1d92acc84727dd8bcb1",
+      "events": "f39b87aec4dd26810efe4639fa1f93c9d449d7ce8787235d9c25929cc4c0b3ce",
+      "identity": "62b9a836a8a6a4ca91e986c080a6d940c3d82e8acd23e1cb8b279bced2bc670f"
+    },
+    "B1-208-10-2026-212": {
+      "opening": "5eb603ab266364b3a9519f2aee4e99b558c9ab182303a7805f51e9e1173511ae",
+      "commands": "fc3b553c9d0126ed3d4a0bb8fd17b3fa993df35abf9fc92e0434dca096e2fa36",
+      "events": "407c7c028f9ed4e08ac3eb608c25afbf0021a72036a1e06bd4d28ceffb5fa61f",
+      "identity": "b9042dc19383535fc69ce56d03135a76c640757f34050f0bc67a88143909d6c4"
+    },
+    "B1-263-05-2026-211": {
+      "opening": "9b58b5cef00396c8bacf532803112d93018e352ecbb8ac1668b3a26072cbc242",
+      "commands": "25728c9c91db81ab14932b57daf9edd8ebd5a082b0dd7603419d8f661ec9c1fb",
+      "events": "d6ad5402a6c471a66d7c713bbebc25c09c0dd1e60fed2d907260ffa97d8055e0",
+      "identity": "44723cf5f5ab653ce3f0b3f4a003f72fc3467fca61c3481e7e708272f7f534b9"
+    },
+    "B2-184-02-2026-211": {
+      "opening": "f6bd7fda54930affcad78c19ae8cc4b554482489ff1491727cd200b035efbd8b",
+      "commands": "a3e0afa9314d927789bd0f7dc983510c2736200bc6ec5c2da42112a60cd16100",
+      "events": "6e34a50941f299b66924391eab6fc7529f46fde1f52abfb5ba68e4a8d73007a4",
+      "identity": "54eb1cd6130b031c68f2eac7d7a3a32f7d13a08485b83c9c0bbb515b9d776989"
+    },
+    "B2-207-09-2034-211": {
+      "opening": "8e38721b54b288169822fe8fc33ee9cbf8f844ae406c71076e8d9cd1bb5d31c0",
+      "commands": "64f563a36a303661cb17522589c403895ffa65c27bc6b375e27b3d37631f9d9c",
+      "events": "8e0a2893bb796920fa2fbf10b58f1821038d3823a8f8611c07a0190808b0641e",
+      "identity": "db244ad5079a0c2d8c1cf9d7a793bf23fcfa473dc49856e7bee3f35db9d73d9c"
+    },
+    "B2-208-10-2026-211": {
+      "opening": "c41da24fe01d5302b8b838588582b8873313d6cd7087dbf1661084b61e363c3b",
+      "commands": "bf627a1e8d5df258ba0e879f7029d3efe23251b3b68a93466846a64c694c8b39",
+      "events": "142a90de98d6f1fb44c09988f71ddb5ca8eaab269c8c14e35bf8a9be643424fd",
+      "identity": "4baf766425ea52a8eccc37beb71b4bf132a238daacf8b82a6d454f707980d4fd"
+    },
+    "B2-208-10-2026-212": {
+      "opening": "72ba423a8d1f2dfb978aae9d14c27a636719dcea3e82936e6e9ba095fcd42af5",
+      "commands": "69c40a83226a53b918c251926c9b61fec1b598963b191d225d1247645d5244a1",
+      "events": "21c7b15a56e3095b4efef098e4aa0dddc5ddc80cfb7edb4d78a7b8689441f753",
+      "identity": "e249d4e99fbbff9bfbb22c89ca5d3bc6417300189bcf66c60bcb9a7a929adcfa"
+    },
+    "B2-263-05-2026-211": {
+      "opening": "a927cf2d15b3dc150a2e9627a437163847859ec2baa5d3f94ff7a95cf0012640",
+      "commands": "dc17001396eca6b4f5a4e72ed2398f4ee983a772af84594e409c91b5c24a3a1f",
+      "events": "2c75c0e22f419c89777fa03d0629ba771537897e7e1ffd35b36d25471d93af60",
+      "identity": "ea0d08e8eeeb50784039720296db76af18a232cf749d52d08be8246e2cb868f4"
+    }
+  },
+  "history_provenance": {
+    "v3052_protocol_sha256": "e198cb80f11f9d3dd0e846b6579e6dbcfd5316153574e1df798425308b164a80",
+    "historical_catalogs_map_and_config": {
+      "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+      "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+      "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+    },
+    "options": {
+      "starts": 15,
+      "planned_turns": 1080,
+      "workers_max": 4,
+      "base_options": {
+        "economy_rules_version": 2,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222
+      },
+      "disabled": [
+        "transport_coordination_rules_version",
+        "transport_capacity_rules_version",
+        "transshipment_rules_version",
+        "transport_infrastructure_rules_version",
+        "exceptional_cold_wave"
+      ],
+      "short_case": "Report separately, only equal exposure and complete 72-turn arms qualify for 24-month admission. Technical or raw evidence failure stops the affected set."
+    },
+    "stable_rule_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "B0_original_executed": "57939de908562d7a0f6e3ae06f24100642755dc9"
+  },
+  "execution": {
+    "new_natural_runs": 10,
+    "new_turns": 720,
+    "historical_B0_reuse": 5,
+    "historical_B0_turns": 360,
+    "existing_trace_supplement": "One 72-turn B0 event identity supplement with original 72 complete digests compared",
+    "fixed_new": 10,
+    "fixed_B0_reused": 5,
+    "historical_repeat": [
+      "111",
+      "1860",
+      "3634"
+    ],
+    "historical_missing": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634 pure D2"
+    ],
+    "escort_cases": [
+      "580",
+      "291"
+    ]
+  },
+  "checks": {
+    "branch_CI": "Full nonpublishing workflow on exact commit because production rule, version and UI changed",
+    "preflight": [
+      "four archived native choice and receipt tests through commands on both backends",
+      "off historical trajectory is bitwise stable",
+      "independent historical correction verifies raw events and terminal save",
+      "controlled escrow and no duplicate command costs",
+      "verify raw first receipts on each archived boundary and technical historical/fixed cases"
+    ],
+    "protected": [
+      "Guangling 211 lawful fully funded physical refuge and zero escort starvation",
+      "Guangling 212 funding continuity and B0 economy",
+      "Ba Dong local receipt",
+      "Jiameng custody and Shu protection",
+      "Yellow Turban and Three Visits",
+      "verified original road-demand lifecycles",
+      "580/291"
+    ],
+    "frozen_figures": {
+      "count_alarm_strict_gt": 20,
+      "time_alarm_strict_drop_points": 5,
+      "small_faction_alarm_strict_drop_points": 10,
+      "positive_after_zero_alarm": true,
+      "time_grain_winter_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "performance_relative_separate_strict_gt_percent": 30,
+      "fixed_p95_seconds": 3,
+      "active_p95_seconds": 10,
+      "probe_peak_mib": 512
+    },
+    "performance": {
+      "cases": [
+        "north-snow",
+        "chibi-late",
+        "guangling-211"
+      ],
+      "repeats": 10,
+      "warmup_turns": 1,
+      "measured_turns": 3,
+      "versions": [
+        3052,
+        3053
+      ],
+      "backend": "rust",
+      "scope": "current exact engine 3052 versus 3053, captures actual decisions/orders on fixed two and affected decision; no shared hot path or new production observer outside gated version",
+      "comparison": "same start and machine, alternating order; verify bounds and publish raw samples"
+    }
+  },
+  "rust_native_sha256": "a471fcf903611e37ae17b0873004b90063e9b64f0f8143c793b9810daf662192",
+  "prohibited": [
+    "five-year",
+    "twenty-year",
+    "new holdout seeds",
+    "deployment"
+  ],
+  "comparisons": [
+    "B0",
+    "same-arm V305",
+    "same-arm V3051",
+    "same-arm V3052",
+    "V3053 B2 minus B1"
+  ]
+}

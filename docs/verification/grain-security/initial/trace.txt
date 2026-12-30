@@ -1,0 +1,9 @@
+start forecast 20810/210-11
+5 210-11 36 34.1
+5 210-11 72 65.3
+{"city": "wudu", "turn": 78, "day": 21, "old": {"private": 92, "procured": 601, "cost": 0, "borrowed": 7, "processed": 27, "sold": 0, "earned": 0, "repaid": 0, "sent": 0, "ordered": 0, "freight": 0, "due": 12, "fraction": 0, "month": 2556, "debtAid": 0, "debtSent": 0, "payGrain": 0, "payCost": 0, "payAid": 0, "paySent": 0, "raised": 0, "freightAid": 0, "freightSent": 0}, "now": {"private": 0, "procured": 0, "cost": 0, "borrowed": 0, "processed": 0, "sold": 0, "earned": 0, "repaid": 0, "sent": 0, "ordered": 0, "freight": 0, "due": 12, "fraction": 0, "month": 2556, "debtAid": 0, "debtSent": 0, "payGrain": 0, "payCost": 0, "payAid": 0, "paySent": 0, "raised": 0, "freightAid": 0, "freightSent": 0}}
+5 210-11 108 108.0
+5 210-11 144 166.6
+5 210-11 180 238.5
+5 210-11 180 complete
+end forecast 20810/210-11 False

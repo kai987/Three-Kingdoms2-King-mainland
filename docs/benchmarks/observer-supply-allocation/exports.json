@@ -1,0 +1,73 @@
+{
+  "A": {
+    "commit": "7b6af27902db6e7f07d5bbbc4e403b55958f5e05",
+    "content": "0b95a82114c8f6ef73e41c35d662e07706e2e096d05e2a6b65fbc711337f0d99",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "19dffdfe589e17e7c0c3b9a1e8cd4bee685f47b003b4c947cf0b457ec89f96bf",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "70cdbd912d4fcb3cd8663037e2807e5d7ee7de9d94ad885d046afd599e4bdd20",
+      "runtime/build.json": "8e887d2198b7621a1267a89b501bfda64a8a3f54173c5f96f599a36126167925",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [],
+    "pyodide": "314.0.7"
+  },
+  "R": {
+    "commit": "7ccd67018419ed03ea724130c3e4df293fdc531a",
+    "content": "41bbf3a15cfedad13e390dfbbfe0e7532755cf5b6e38855b0bbfdcee3468d42d",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "b0fe4f95e65bc68e2b89e649ff317d7d1b116fa4236ce8cdd1d891c761928b6e",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "d793a44ab0334c8b5c7cdeade2c4d7917c5836c50a961eea58cd6a7fffc15be6",
+      "runtime/build.json": "ec163d3614af8bdb70a47760dc2973ba3284af8d9027b6e9cd2bddacd795d766",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/grain_dispatch.py",
+      "source/remake/granary_planning.py",
+      "source/remake/logistics_rules.py",
+      "source/remake/regional_procurement.py",
+      "source/remake/supply_batch.py",
+      "source/remake/transport_candidates.py",
+      "source/remake/transport_capacity.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pyodide": "314.0.7"
+  },
+  "C": {
+    "commit": "af3a0a8379d50ac302a40f089b108f9adc8de511",
+    "content": "c18191bfe8d14e4ebb7a6331c244c589b2fd94632407aad22ff29dedb39a84ce",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "00736688d38ed1465c2de1ba2fde81d4401bd7d517e068306c1d764eb251881f",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "ebc2230239a56b09f1a4adb2e40af682f124ede102898c47b285273b2ec39f48",
+      "runtime/build.json": "903c8dc79df527ae303a341745a6f769fee0a91dcdef26d23b50b73721768f3e",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/grain_dispatch.py",
+      "source/remake/granary_planning.py",
+      "source/remake/logistics.py",
+      "source/remake/logistics_rules.py",
+      "source/remake/regional_procurement.py",
+      "source/remake/supply_batch.py",
+      "source/remake/supply_sources.py",
+      "source/remake/transport_candidates.py",
+      "source/remake/transport_capacity.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pyodide": "314.0.7"
+  }
+}

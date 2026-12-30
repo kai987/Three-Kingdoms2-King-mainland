@@ -1,0 +1,60 @@
+[
+  {
+    "map": "core",
+    "city": "yan",
+    "owner": "liu_yan",
+    "seat": "蓟",
+    "map_alias": "燕郡",
+    "ruler": "刘焉",
+    "roster": [
+      "关羽",
+      "简雍",
+      "邹靖",
+      "张飞",
+      "刘焉",
+      "刘璋",
+      "刘备",
+      "刘瑁"
+    ],
+    "basis": "reviewed_SAN14_opening_adapted_to_expanded_board"
+  },
+  {
+    "map": "core",
+    "city": "fanyang",
+    "owner": "neutral",
+    "seat": "涿县",
+    "map_alias": "涿郡",
+    "ruler": null,
+    "roster": [],
+    "basis": "unmapped_local_han_administration"
+  },
+  {
+    "map": "world",
+    "city": "yan",
+    "owner": "liu_yan",
+    "seat": "蓟",
+    "map_alias": "燕郡",
+    "ruler": "刘焉",
+    "roster": [
+      "关羽",
+      "简雍",
+      "邹靖",
+      "张飞",
+      "刘焉",
+      "刘璋",
+      "刘备",
+      "刘瑁"
+    ],
+    "basis": "reviewed_SAN14_opening_adapted_to_expanded_board"
+  },
+  {
+    "map": "world",
+    "city": "fanyang",
+    "owner": "neutral",
+    "seat": "涿县",
+    "map_alias": "涿郡",
+    "ruler": null,
+    "roster": [],
+    "basis": "unmapped_local_han_administration"
+  }
+]

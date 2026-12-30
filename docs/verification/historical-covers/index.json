@@ -1,0 +1,217 @@
+{
+  "schema": "tk2-historical-covers-v1",
+  "styleReferences": [
+    {
+      "name": "red-fleet",
+      "sha256": "11e9f50d38d8d2afe814018ff7ab39c4eda0044fbe38a21163237ae7ac5b8e03"
+    },
+    {
+      "name": "spring-town",
+      "sha256": "f0cb4a4c839892cb61faa44b44d9259e8d7c89550a392fa4ae352cb87f8540e7"
+    }
+  ],
+  "originalBrief": "Create one new richly detailed panoramic 16:9 landscape game cover, edge to edge. Use the two provided Three Kingdoms game covers ONLY as references for this series' brushwork, rich lighting, believable proportions, and asymmetrical composition. A different, original scene in late Eastern Han or Three Kingdoms China. Naturalistic historical oil and gouache illustration, atmospheric perspective, vivid local colors, beautiful fine tangible brushstrokes in sky, fabric, foliage and wood. Essential composition: the entire LEFT 33% is deep almost black petrol green painterly negative space in a natural foreground shadow like the sample covers, merging organically into light and depth across the RIGHT two thirds. Main focal point at 69% across. Keep faces and key objects clear of edges. No typography of any kind, no words, lettering, logos, seals, recognizable characters from other games, no interface or borders. No fantasy, no modern objects. Plain banners with no writing. ",
+  "detailBrief": "Perform a painstaking HIGH-FIDELITY DETAIL RESTORATION of the supplied original historical painting for its 4K UHD 3840x2160 edition. Work on THIS EXACT image, preserving full 16:9 frame, scene layout, individual identities, silhouettes, positions, palette, exposure, natural oil and gouache painting style and the deep near-black petrol-green negative space on left. NO zoom or crop. Do NOT redesign or add objects. Deliver maximum possible native resolution. Make visible new micro-detail WITHIN the existing subjects: paint in finely resolved thin, crisp, elegant brushstrokes at close viewing distance, anatomically clear silhouettes and facial features, layered confident edges, physically plausible texture, correct period materials, legible shapes even in the distance with atmospheric falloff. Retain luminous painterly light. No harsh digital sharpen halos, artificial grain, added text, numbers, words, logos or borders. Carefully resolve specifically the following motifs already present: ",
+  "export": {
+    "native": [
+      1672,
+      941
+    ],
+    "preview": [
+      1672,
+      941
+    ],
+    "full": [
+      3840,
+      2160
+    ],
+    "filter": "scale=3838:2160:flags=lanczos,format=rgb24,pad=3840:2160:1:0,fillborders=left=1:right=1:mode=smear",
+    "encoder": "cwebp 1.6.0 -m 5 -metadata none, q86 preview, q90 full"
+  },
+  "scenes": [
+    {
+      "id": "184-02",
+      "brief": "The Yellow Turban uprising. From inside a thatched farm shed, early spring. A peasant standard bearer in a knotted yellow headcloth and rough linen tunic seen three-quarter back lifting a long saffron banner in the wind on the right; beyond him a vast tide of rebels in ochre scarves streaming along raised paths across golden stubble fields toward a distant fortified city, plumes of grey smoke catching pale gold morning sun. Straw and flecks in air, stirring yet human.",
+      "detail": "yellow silk streaming in wind, rolled linen seams, yellow headbands, straw and reeds, individual marching figures in sunlit dust, flag halyard and distant Han tile roofs",
+      "original_sha256": "edd2eb92f8776a77be0f9d6b925040fe11f6f7d7b75872820c4cbfd3cf88137e",
+      "enhanced_sha256": "3165cad3fc3e984fb505060b1f3714fc88d3eed10955338e741d6b26be93e780",
+      "png_sha256": "2fd8b6170c79f0b8c2b732e24e11394e14b2ea24044a0522c2be8eb3aec8d303"
+    },
+    {
+      "id": "188-06",
+      "brief": "The Han court falters. A rain-darkened vermilion palace in Luoyang, seen from the shadows of a pillared audience hall. A splendid but vacant Han lacquer throne with a deep crimson silk canopy to the right and a single dislodged court tablet on reflective black floor, two small uneasy groups of dark-robed court officials whispering in the open courtyard beyond. Cold jade storm and a blade of honey sunlight, fluttering curtains.",
+      "detail": "lacquered gilt carvings on the empty throne and steps, red silk brocade, exquisite bronze vessel, raindrop patterns in the stone reflections, courtier hats and palace eaves",
+      "original_sha256": "49081953f8362878a38b885ff42e634eeb6f3f8e641424f14ac7420a8f0f6f81",
+      "enhanced_sha256": "04d1c7c03d3148a4ed9d7a4446d4d452a35bdbc428329c58c16e79d883bd7e55",
+      "png_sha256": "4c5b98e0bf0a62dfcb5677fbbc0ed1b849625b57bae1bf57083179b041b608e1"
+    },
+    {
+      "id": "190-01",
+      "brief": "The coalition against Dong Zhuo assembles. On a high earthen dais a circle of armored lords and their horses at an open-air oath ceremony around a tall bronze tripod incense burner. An imposing maroon-cloaked lord raises a ceremonial bronze cup, his face in sharp profile. Multi-coloured long standards and ranks of tents across a frost-covered valley under a brilliant winter sky. Warm brazier smoke wafts through blue mountain air.",
+      "detail": "carved bronze tripod and fine smoke wisps, silk capes, glints of iron scale armor, distinct faces and banners of the gathered leaders, white snow on twigs and distant encampment",
+      "original_sha256": "19b785abaf64a003aefda62bb3bd4db3394bc144a49ff02c7b91fb713cc3b88e",
+      "enhanced_sha256": "a97caeae0d7db866e3ca20acc332443914f1f0497a0978169b8908432d01a11f",
+      "png_sha256": "99b1e953242dbb75659a9d3727646313e664c94c56d29e51e1ada0cdc52c0d9c"
+    },
+    {
+      "id": "191-10",
+      "brief": "The ambitions of the two Yuan lords. Intimate moonlit command hall overlooking distant amber campfires. Two contrasting carved wooden tiger tally pieces and two opposing lacquer red and blue miniature standards on an expensive silk terrain map with purely pictorial terrain. Two aristocratic Han lords facing each other across the low war table, one mature and solemn in purple brocade, the other younger and haughty in gold, formal black court hats. Bronze oil lamp, autumn leaves. A symbolic portrait of rivalry.",
+      "detail": "two rival princes' distinct eyes and beards, silk embroidery and gold-thread trims, carved wood miniature markers and paper map textures with no text, glowing coals and distant river fires",
+      "original_sha256": "eaffe35da4e17ffe66c2dafb413f37438760e85fcd44e0e1f69099a9084fbd61",
+      "enhanced_sha256": "f04bc50ac7524d56964298c780a11fcd1ef5c0202b1849f7e123d20496ac703c",
+      "png_sha256": "da3f4c1e7c5e72a1cdd669ae60c97b1627ffd4dbc743bb534673fc123d6ef8c8"
+    },
+    {
+      "id": "194-06",
+      "brief": "An age of rival warlords. Sweeping early summer panorama framed from the shade under an ancient pine on a cliff. A mounted scout holds his reins looking down on several separated walled cities in a huge patchwork of green farmland, winding streams and luminous haze. A different solid-coloured military standard over each camp, scouts racing in different directions on branching roads. Shafts of sunlight breaking through storm clouds, emerald and cobalt.",
+      "detail": "armored rider and horse harness, horses mane, leaves filtering sunlight, farm plots and levees, distant gatehouses, tiles, winding roads",
+      "original_sha256": "69a6cd7611d6ad8f7e15a4b11dd2e7c9a56f65e6f0776262dfb7edcef093b7cd",
+      "enhanced_sha256": "75809425b93b826642a5ab58a664231725bdc691108cfc8af3a18a84656ce6af",
+      "png_sha256": "04814264c2c6f20f1fb9a70e0c22e604dc170230c144190510a8f3c50688d0d8"
+    },
+    {
+      "id": "196-06",
+      "brief": "Cao Cao's ascendancy: escorting the young emperor to Xu. Ceremonial procession in golden haze through twin Han gate towers. Middle-aged, short-bearded military governor Cao Cao with a knowing expression, black lacquer lamellar armor and wine-red mantle, rides a powerful dark horse in the right foreground; a gold-canopied imperial carriage and guards with ceremonial parasols recede behind him. Red palace columns and sunlit fluttering silk.",
+      "detail": "commander's eyes and beard, gilt lamellar armor, individual leather bridle buckles on the horse, imperial carriage carvings, gatehouse roof brackets and crimson silk in sunlight",
+      "original_sha256": "e541ed614c36b1a36a842d6e1c7018b6167c439fbf33925511bf4135d27aeafd",
+      "enhanced_sha256": "da2a323bb3dca51a72d45dfbf1698351c8fca0b43326bcb6be87e5da5e212292",
+      "png_sha256": "0d852aeea478ed5a5410bbc4189e5a9cde8c6a3d5706b78bd6439cd6d8da08c3"
+    },
+    {
+      "id": "198-03",
+      "brief": "Siege of Xiapi. A lone imposing cavalry commander in ornate dark lamellar armor, two very long pheasant plumes curving from his helmet, stands with a polearm at a battered battlement on the right overlooking a flooded plain and besieging armies under iron-grey storm clouds. Wind and cold rain on crenellations, turbulent brown water, ice-blue distant light and solitary red cloak. No graphic injury.",
+      "detail": "individual pheasant plume strands, armor plates bound by cords, halberd edges, windblown wet cloak, storm clouds, flooded encampment and reflections",
+      "original_sha256": "5f659fd21db6d1fbb4d1175908d0ba6d83b7bde7b72a9239c9d13a3f4f8a3cac",
+      "enhanced_sha256": "b74bcc50a1fd24f5d582a83a692aacb2ecbd31e85bd7a5c80608d2154e87f0d1",
+      "png_sha256": "deb36f459e25ddce54eb7263c1cabbb1a955fba52936c8e3ba69c03a85d52e52"
+    },
+    {
+      "id": "200-01",
+      "brief": "Guandu, night raid on the Wuchao grain depot. Low viewpoint from behind a line of stacked wicker grain baskets on the left. Blue-black night lit by a blazing row of wooden granaries in the right distance, sparks, a runaway wooden wagon with broken grain sacks spilling millet, a small band of dark armored riders sweeping toward the fire seen from behind. Brilliant amber reflected in muddy ruts, suspense and speed.",
+      "detail": "woven baskets, grain sacks, bridles, spoked wooden wheels in wet ruts, mounted raiders, firelit timber warehouses, starry sparks and reflections",
+      "original_sha256": "1d93727c46fe45d7daf3f4e3e229f9ae2624d6aed7e2f139cbe2734bc2b925b0",
+      "enhanced_sha256": "8cf295bd02347bcfdf2408fcea7b3eca454ff8576402693417ad245c46943b12",
+      "png_sha256": "937eae4c85511af53c37fc6d89a36083bbf646408cad523a5dcc768121242307"
+    },
+    {
+      "id": "202-06",
+      "brief": "The struggle for Hebei. Inside the gate of Ye after the old lord dies: a grieving young noble in white mourning robes faces a stern armored rival prince with a plumed helmet at the broad stone steps. Long ivory mourning streamers swirling between them, two tense groups of retainers drawing apart, a pale June sky above monumental grey Han towers. Sunlight after a shower, white, ink and plum.",
+      "detail": "white mourning banners and fabric folds, rival brothers' faces and costumes, mourning attendants, rain-puddled palace stairs, roof tiles, flowering shrubs",
+      "original_sha256": "3d08c2900f09c7c3f7e95be4c5ceba6c8735e5b402f94ed75470a23056674102",
+      "enhanced_sha256": "d046f3f6f0858efc2976e54a34ef36b4a4749f78741342e97fd607db3123d3b1",
+      "png_sha256": "3f44c384d0fea0a7c8162550f8ad81ad345172cdf2d04515ce83fde7133c8947"
+    },
+    {
+      "id": "207-09",
+      "brief": "Three visits to the thatched cottage at Longzhong. Quiet winter garden of bamboo, plum blossom and mountain mist. At right the middle aged bearded lord Liu Bei in a fine sage green travel cloak bows with clasped hands outside a humble rustic thatched gate, a small attendant welcoming him. Two sworn brothers wait beside three tethered horses further down a meandering stone path, traces of melting snow, yellow light from a window. Tender, contemplative.",
+      "detail": "gentle expressions, hands, humble woven garments, bamboo and woven thatch, cherry and plum blossoms, snow on cobbles, village in the hills",
+      "original_sha256": "3a5b930ca5591036e77295ef750b429c8ef8ed1032927db3559ed0b084f6e7d5",
+      "enhanced_sha256": "e74892b1c81ea28987a02b403739cffb50737b9a67733d3b74e879737c014473",
+      "png_sha256": "4a7cd3c8050c579e8f7653cdc0e9d1094d4b56eedb700032ba354f866f879622"
+    },
+    {
+      "id": "208-10",
+      "brief": "The battle of Red Cliffs. A totally new close-up view from just above the Yangtze water at night: a small fast unmanned fire ship piled with blazing reeds surges diagonally across the foreground toward the towering broadside of a chained fleet, orange sparks in a fierce east wind. Firelight cutting across indigo churning waves and wet rigging, massive Chibi cliffs in blue distance, burning sails like glowing lanterns. No scholar, no fan, no pavilion. Left in deep shadow of a nearby ship's prow.",
+      "detail": "ropes and rigging, oars and gunwales, individual planks breaking under flame, rolling dark waves and sparks, cliff faces in cold lighting, deep red flags",
+      "original_sha256": "c4afc229e928f2fd944d5f8034eea93103c853358074b910b4f855fcc60396d1",
+      "enhanced_sha256": "04ccceca5268422bbe19244b365f3bbf99c8942cbaaf48dbfbb3e7c017f60ae5",
+      "png_sha256": "621f6132a011e2d7a397a07994ec6a166b3c61b802e8ed37706320615b1c344d"
+    },
+    {
+      "id": "211-07-tongguan",
+      "brief": "Tong Pass in midsummer. A fierce young northwest cavalry commander in silver-grey lamellar armor and a pale tasselled helmet charges on a white horse through shallow yellow river water across the right, long spear angled toward the center. Dust clouds behind galloping cavalry, immense ochre fortress between steep loess cliffs and the winding Yellow River. Clear turquoise sky, sunlit splashes, dramatic ground-level perspective.",
+      "detail": "white horse musculature and tack, rider's helmet and silver lamellar plates, splashing hooves, river ripples, rocks, gatehouse battlements and marching horsemen",
+      "original_sha256": "ec708db50d238fd686db9d1ddb019f47e595e6680bddfa1b343861215a3e8e79",
+      "enhanced_sha256": "d7f1ecc73e68f6d0e88f3997148745a8f206dfe4586a64bd2b58c5ef6c969824",
+      "png_sha256": "551a256a6c3576a9840b730088ada7427e4416db15f0e767f49a45c3f8921180"
+    },
+    {
+      "id": "212-12",
+      "brief": "The struggle to enter Shu. Looking down into a colossal wintry Sichuan gorge. A file of green-cloaked soldiers in conical rain hats and heavily laden pack mules traverses a precarious wooden gallery road clinging to the vertical cliff on the right. Rope railings, wooden struts, blue-green torrent far below, thin waterfalls and pines through cloud, tiny mountain fort high in a shaft of pearl light. Dark rock wall framing the left.",
+      "detail": "high mountain plankway trestles and planks, knotted rope rails, pack mules' harnesses and baskets, pine needles, ravine rock layers and mist",
+      "original_sha256": "3d4d7cb46f7fca003f2db39f80e44677284cc8154a7cad55c28f1aa201e78311",
+      "enhanced_sha256": "579254e9c030ab6edc9c7d77cdae1b365ac58f608711d99173328fe990d0e76c",
+      "png_sha256": "ce0767312a98a308d1de856ad7ecae8e64f3599a49323fa6fbbe8a951ac9c868"
+    },
+    {
+      "id": "215-08",
+      "brief": "Battle of Hefei at Xiaoyao ford. A purple-cloaked mounted southern lord leaps his bay horse across a broken wooden bridge on the right, splintered beams over a clear reed-lined river. Pursuing dark armored horsemen in a spray of dust emerging from the fortress gate on the far bank, small rescue boats, white herons startled into flight, bright August summer light and dramatic diagonal motion. No gore.",
+      "detail": "horse's airborne hooves, rider's helmet and purple cloak, reins, splintered bridge beams, water spray, reeds, gatehouse masonry, distant soldiery",
+      "original_sha256": "323da628f121c10ee61adbbed63e6281b1bc68584fa8c33629078f876ecbd280",
+      "enhanced_sha256": "02645c62af6732a96345013bc053830fde0b655d88722f232a4d185504176a0b",
+      "png_sha256": "c63927c15841f14bb6f02057158491950732e97dc3bcc516e3c241094faafbae"
+    },
+    {
+      "id": "217-07",
+      "brief": "The struggle for Hanzhong, southern slopes of Mount Dingjun. A veteran white-bearded archer in weathered bronze lamellar armor and dark green scarf in the right foreground draws an authentic recurved bow toward an opposing banner on the lower ridge. Far below, mountain strongholds, columns of pikemen winding across ridge lines, a green river basin, steep forested blue ranges opening into warm sunshine and cloud. Viewed through shadowy pines. Crisp summer air.",
+      "detail": "archer's weathered face and white beard, fingers on bowstring, fletching, bow horn, leather bracer, knotted armor scales, distant mountain fortress",
+      "original_sha256": "63a82f0b566e1b13a107736319de828072eafe5fb920021f5623f067272fc151",
+      "enhanced_sha256": "3623327a9575a240f1960dc7d5544561dde8148f4c80aba042430abb62ec3185",
+      "png_sha256": "3bd076072a3948ae7f748ba8606f4b1bcd4364e45ba2ad133843cbc1098a140d"
+    },
+    {
+      "id": "219-07",
+      "brief": "Encirclement of Guan Yu at Fan Castle. Seen from a rain-lashed wooden command boat, a tall commander in an emerald cloak with a majestic long black beard and dark green headwrap stands on the right, facing a partially flooded walled city, his plain long crescent polearm upright beside him. Muddy swirling Han River floods, willow treetops poking out, broken flagpoles, two fleets emerging from different directions through bands of white rain. Silver and jade light, powerful and ominous.",
+      "detail": "green-cloaked commander's dark beard and rain-drenched silk, long polearm, deck rigging and posts, whitewater and willow trees, inundated city walls",
+      "original_sha256": "77e4acf80f9b6f9454183c24462ddc620f0a355f1f59627547ab53902b3c122f",
+      "enhanced_sha256": "a14d36c377ee7c5a59f53dfe9cc2b147aa18875bbbaf920ca4f32eec48471911",
+      "png_sha256": "e97ee29820e0542aa6d8be6f295e478d9c16b08f7848d3211626b7eb7fd9c2c8"
+    },
+    {
+      "id": "221-07",
+      "brief": "Eve of Yiling. Long line of riverside encampments of the Shu army lining a bend in the Yangtze Gorge, like a golden ribbon winding below cliffs, in the last lilac light of a hot day. From the shade of a cliff camp a grieving older lord in white mourning band and dark robes seen from behind on right stares at small glowing watchfires among trees. Blank white funeral pennants catch the evening breeze, column of baggage carts. Quiet foreboding before the coming battle, no conflagration.",
+      "detail": "mourning band, windblown white pennants, Shu soldiers' tents, firelight and rising smoke, winding river reflections, evening mist, autumn leaves",
+      "original_sha256": "ce46b68d3354825ee1f86d6cf60cfba88a1fdf10f1578fe869638abb4c188d5e",
+      "enhanced_sha256": "368a27466f3a9ded584feed7a7a84c44c031f42fd3f23587379b26c762c65433",
+      "png_sha256": "ff38c1bc6a9619e250990a4756c061c53575c0c538c1606bc1bdac5b1bc20bfb"
+    },
+    {
+      "id": "225-07",
+      "brief": "Southern expedition into Nanzhong. Enormous rain-wet leaves and ancient mossy banyan trunk in shadow at left frame a brilliant tropical valley. Shu troops led by a scout in a broad woven hat and an indigenous guide in a woven indigo mantle with copper ornaments crossing a slender bamboo suspension bridge over a foaming river toward hillside villages on stilts. Sunbeams illuminate drifting clouds, steep green mountains and a single waterfall. Distant birds, vivid peacock green and warm rust.",
+      "detail": "guides' woven textiles and sun hats, bamboo bridge cords, moist foliage and veins, village stilts, distant waterfall, broken sunlight",
+      "original_sha256": "681a17779c40093eb025a2e49b5e466460e8077a8985dd924fde127e2af0e38f",
+      "enhanced_sha256": "88b3bcf87778a6c4de04523616cb7f78eb54fbb9c7912683fc221d313835245a",
+      "png_sha256": "5839f7269df7b9bb8ae93c5fe3f020506f638ea8d4053af0a73ee88e97b91004"
+    },
+    {
+      "id": "227-02",
+      "brief": "The memorial on embarking on campaign. Inside an early Shu court in Chengdu, an elegant middle-aged bearded military chancellor in formal deep blue-black court robes and a tall black gauze cap kneels in dignified side profile on the right presenting a rolled ivory silk memorial with both hands. A young emperor beneath a lacquer canopy in middle distance, ranks of robed officials, incense smoke and a shaft of morning sunlight across a polished floor, vermilion and imperial gold. The document is rolled closed so nothing can be read.",
+      "detail": "rolled silk memorial in the chancellor's hands, black gauze cap, intricate formal dark blue robe textures, gold court regalia and officials, lacquered pillars and reflecting floor",
+      "original_sha256": "58758f27280bf8819c42b1b01bcb7bc481196298fa9edb995e2bba463debd72a",
+      "enhanced_sha256": "8066e32ef55410c3383a9a236ea45414625207476b2794392f8a6ed61e45e419",
+      "png_sha256": "617a2a31d8cf854e08aae5b9992c0d6a6c1b3aed5baacf928fe863fb7c75512e"
+    },
+    {
+      "id": "234-02",
+      "brief": "Autumn wind at Wuzhang Plains. An exhausted aging strategist with greying beard and soft black headscarf sits quietly beside a single flickering bronze lamp and a white feather fan on a low desk at the opening of a dark field tent. Seen in intimate three-quarter profile at right. Looking over pale autumn grasses and ranks of distant camp lights toward the silent Wei river and violet mountain peaks. First stars of the Big Dipper in twilight, wind carrying dry ochre leaves. Melancholy, moving, deep ultramarine night and golden lamplight.",
+      "detail": "strategist's grey beard, profile, headscarf fibers, white feather fan, bronze oil lamp, bamboo slips, scattered leaves, rows of tiny campfires and distant mountain ridges",
+      "original_sha256": "9caf59ac47dbce2e44de2e3b7a0b8ed980bcec5528c022ea157576c20e07c46a",
+      "enhanced_sha256": "1200a42e84468a76eca248e9778bfaea4e0d3011c7215300c93a639c2c2ab5e1",
+      "png_sha256": "b48d6694a3d30a78f46e46d4473725292430439d332ba1143da57877a5d04afe"
+    },
+    {
+      "id": "238-01",
+      "brief": "The expedition to Liaodong. Severe winter dawn along the Liao river. A marching column of northern soldiers in fur-lined capes with long low plain black-and-wine banners crosses a snowbound river plain toward a remote fortified town. At the right a weathered scout on a shaggy horse seen from behind raises a hand shading his eyes in drifting powder snow. A small flock of wild geese against pale apricot sky. Steel blue, ivory white and vermilion. Framed by dark snowy rocks on the left.",
+      "detail": "weathered fur and armor, cold vapor and snow, horse tack, maroon cloak and windblown banners, soldiers marching across the icy river plain, distant fortifications",
+      "original_sha256": "6e2f20505a596d27e3769c4e045ae2380c9a5d759f30c06b8033feb407b26beb",
+      "enhanced_sha256": "72a2e49be32ad92551a4d095731f13430f1b44c5c23482f85e00f2da4adb82e8",
+      "png_sha256": "3029ece492e114c5ad2fa770c927abaf18c3d7052f8b7b874221120696a7fd8b"
+    },
+    {
+      "id": "249-01",
+      "brief": "The Gaoping Tombs coup, Luoyang. Cinematic view from inside a closing monumental black-studded city gate at blue dawn. A stern elderly statesman with silver beard in plain black court robes with a dark maroon collar on the right raises a hand to signal armored palace guards to secure the gate with a massive wooden bar. Brittle torchlight, bright tiled watchtowers and empty capital avenue in thin winter mist glimpsed through the gap, palace intrigue, strong shaft of light. No vacant throne.",
+      "detail": "stern elderly statesman's face and beard, raised hand, court robes, palace guards' iron armor and swords, bronze door bosses, timber bolts and winter capital street",
+      "original_sha256": "283458ce0a184d54acd0ab8a515e737c464f8f4b07ef8af6fa4d869c1a37ae49",
+      "enhanced_sha256": "775a24d30130b646a511a1e459ab45d03e69b360fcb814aba5ec725356659e3a",
+      "png_sha256": "ec4f933033c0316e8c8582d636ad9e5259af92810adff888b0a977ed0947c0b2"
+    },
+    {
+      "id": "263-05",
+      "brief": "The end of Shu Han. Dizzying aerial view of the surprise march through the Yinping mountains. A daring advance party of Wei soldiers with coiled ropes and felt bundles descending a near-vertical granite cliff on the right along a barely visible ledge, a vast precipitous drop into brilliant cloud below. Far in the distance the peaceful sunlit checkerboard fields of the Chengdu plain surrounded by blue mountain ridges. Windblown pines, warm shafts of light, mist, awe and danger. No developed roads or bridges.",
+      "detail": "descending soldiers' coils of hemp rope, tense hands, backpack straps, granite cliff textures, wind-swept pine branches and distant patchwork fields beyond the sunlit clouds",
+      "original_sha256": "631a1218240c26ca2fc86f9a21704ab9b31ffafe49f4c21f069fbc0079ee6c74",
+      "enhanced_sha256": "50e6e02bde8d359182388bc5a89e80d0bf0b40ba3b3cc01ea811f7ce056bbf44",
+      "png_sha256": "abae5eb44940db8b735fbac0368377eb2573dad537e00e5f6179a86ef5f07842"
+    }
+  ]
+}

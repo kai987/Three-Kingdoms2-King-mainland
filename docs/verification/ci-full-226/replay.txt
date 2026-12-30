@@ -1,0 +1,10 @@
+50642610930 largest assignment in seconds, old / recalibrated / with parallelism
+python 769.8 612.7 325.6
+rust 1277.8 955.8 482.7
+desktop-chromium 1951.8 1749.2 1319.3
+touch-chromium 2202.1 1713.2 1276.7
+50649189043 largest assignment in seconds, old / recalibrated / with parallelism
+python 657.3 592.4 304.0
+rust 1159.5 963.6 490.9
+desktop-chromium 2215.8 1806.9 1363.7
+touch-chromium 2172.4 1658.4 1237.6

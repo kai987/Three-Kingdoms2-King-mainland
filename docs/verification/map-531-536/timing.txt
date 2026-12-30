@@ -1,0 +1,22 @@
+battle_grid.py 2ec33e0b62a87e69adfc360270269a926104e3ba969afe4b466074106f093bf6
+battle_allegiance.py f011324d422ee0f26b6a23417957f258b3fb1b210d97de9526bd473efba7d929
+GIS 2026 view b111dd16a5da1c500e69c36e9c9324a4e5bf47f340daa88e95b81122f71185ce
+before eligibility 16 distance 8
+0 before 40 4881667 ns
+after eligibility 1 distance 1
+0 after 40 2841750 ns
+1 after 40 2802833 ns
+1 before 40 4819042 ns
+2 before 40 4834625 ns
+2 after 40 2825709 ns
+median_us 120.87 70.64 reduction_pct 41.55
+original 10x10 view 201eb55b4359fdcc4619d4c4cc80bd9be2f15d06487ddc8f08238d405aa6ea44
+before eligibility 1600 distance 1500
+0 before 40 696515291 ns
+after eligibility 100 distance 100
+0 after 40 137931500 ns
+1 after 40 127078208 ns
+1 before 40 698516834 ns
+2 before 40 701926000 ns
+2 after 40 127911417 ns
+median_us 17462.92 3197.79 reduction_pct 81.69

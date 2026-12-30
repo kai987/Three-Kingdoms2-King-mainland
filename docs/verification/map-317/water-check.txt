@@ -1,0 +1,25 @@
+EQC estuary 1203.9 375.6 confluence 1099.2799999999997 583.1999999999998 tidal cells 528
+eqc yellow:wei-jin-mouth 69 dry vertices 0
+eqc 964 199:995 186 69 dry vertices 0
+eqc han:upper 611 dry vertices 0
+eqc 710 426:845 525 208 dry vertices 0
+eqc xia:huarong 118 dry vertices 0
+eqc yong:marsh 68 dry vertices 0
+eqc yunmeng:west 53 dry vertices 0
+eqc yunmeng:east 68 dry vertices 0
+eqc yunmeng:south 63 dry vertices 0
+eqc yunmeng:north 18 dry vertices 0
+eqc yunmeng:shoal 17 dry vertices 0
+eqc 2 tidal samples, 5 floodplain land samples passed
+laea yellow:wei-jin-mouth 69 dry vertices 0
+laea 964 199:995 186 69 dry vertices 0
+laea han:upper 611 dry vertices 0
+laea 710 426:845 525 208 dry vertices 0
+laea xia:huarong 118 dry vertices 0
+laea yong:marsh 68 dry vertices 0
+laea yunmeng:west 53 dry vertices 0
+laea yunmeng:east 68 dry vertices 0
+laea yunmeng:south 63 dry vertices 0
+laea yunmeng:north 18 dry vertices 0
+laea yunmeng:shoal 17 dry vertices 0
+laea 2 tidal samples, 5 floodplain land samples passed

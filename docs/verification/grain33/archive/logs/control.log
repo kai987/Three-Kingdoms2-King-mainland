@@ -1,0 +1,74 @@
+test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) ... 
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='badong') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-211') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-212') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='jiameng') ... FAIL
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='badong')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 47, 'sta[112 chars]386}} != {'turn': 47, 'action': 'observe_turn', 'sta[112 chars]386}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 2386, 'state': 1548656693},
+-  'state': '18f3607449bec59e8a67a0b85b81a86f89cafbd1cc12b16d4156b3ced67fd570',
++  'state': '20e0e17f525fe45a1ce406743a501f69560c6dede6f4962838712f16ef0c57fe',
+   'turn': 47}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-211')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 13, 'sta[110 chars]584}} != {'turn': 13, 'action': 'observe_turn', 'sta[110 chars]584}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 584, 'state': 791627278},
+-  'state': '8215acbe994de3bf4737419a0672f948bbfbc0770b4bdd8f0e6b31fc41aafbff',
++  'state': '3ce89beaa16e4fb1b1c659b74280ef6d414ecbbd4f4030a4d0f633a404369fb7',
+   'turn': 13}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-212')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 9, 'stat[110 chars]306}} != {'turn': 9, 'action': 'observe_turn', 'stat[110 chars]306}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 306, 'state': 2320218954},
+-  'state': '706c04f9df0ede43f7378eecf7b08f1e005701c7569cf1fae0d36a8c8b386f68',
++  'state': '391ad1c008fcfeb3e4f116f1500ec4a375eea0bc8430331f43671c389332ab9d',
+   'turn': 9}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='jiameng')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 6, 'stat[110 chars]205}} != {'turn': 6, 'action': 'observe_turn', 'stat[110 chars]205}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 205, 'state': 3353227441},
+-  'state': 'a3bb6ae4a816be32f3ce3411db3d9566add4fc24c7f2474d38450d2d7f49137b',
++  'state': '885badb2ba7b653d155706c99ccb07d1c0feec75c75307b198c5cb0666633fed',
+   'turn': 6}
+
+----------------------------------------------------------------------
+Ran 1 test in 15.903s
+
+FAILED (failures=4)

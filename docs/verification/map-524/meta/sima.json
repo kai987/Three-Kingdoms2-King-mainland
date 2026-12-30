@@ -1,0 +1,27 @@
+{
+ "key": "sima",
+ "sha": "ebcd2b32f0d3919dfba0b4663f15cefe45ac0c296cbfc421c5add937f979ad1a",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 6,
+   "id": "san14-candidate-0344",
+   "side": 1254,
+   "path": "build/m524/tiles/sima-6.webp",
+   "hash": "f4ac62514957b4ff03faf8e6d0e2422cee8c137be7ee0fc66b16177e84cafc8e"
+  }
+ ]
+}

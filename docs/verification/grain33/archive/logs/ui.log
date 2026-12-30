@@ -1,0 +1,8 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-grain-age]') to be visible[22m
+
+    at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/grain33/ui.cjs:49:32 {
+  log: [ "  - waiting for locator('[data-grain-age]') to be visible" ],
+  name: 'TimeoutError'
+}

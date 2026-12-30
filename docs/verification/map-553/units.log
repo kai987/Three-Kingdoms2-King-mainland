@@ -1,0 +1,11 @@
+test_cyclone_corridors (test_remake_world_climate.WorldWeather.test_cyclone_corridors) ... ok
+test_fronts_once_and_exposure (test_remake_world_climate.WorldWeather.test_fronts_once_and_exposure) ... ok
+test_observations (test_remake_world_climate.WorldWeather.test_observations) ... ok
+test_old_versions_and_domestic (test_remake_world_climate.WorldWeather.test_old_versions_and_domestic) ... ok
+test_turn_once_save_and_view (test_remake_world_climate.WorldWeather.test_turn_once_save_and_view) ... ok
+test_wet_deficit_and_thaw (test_remake_world_climate.WorldWeather.test_wet_deficit_and_thaw) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.005s
+
+OK

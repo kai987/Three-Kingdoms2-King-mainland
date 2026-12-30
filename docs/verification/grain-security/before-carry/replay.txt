@@ -1,0 +1,26 @@
+start final 18402/197-07
+5 197-07 36 32.8
+refund qianwei 79568 160
+refund guiyang 80000 15
+{"turn": 56, "city": "guiyang", "owner": "yuan_shao", "grain": 80015, "capacity": 80000, "level": null, "carry": null}
+Traceback (most recent call last):
+  File "tools/tax-long/run.py", line 73, in run
+    game.command('observe_turn',{},game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 977, in command
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "source/remake/campaign.py", line 1577, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "source/remake/campaign.py", line 1587, in _validate_state
+    public_granary.validate(self, state)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "tools/grain-security/carry.py", line 12, in watch
+    valid(game,state)
+    ~~~~~^^^^^^^^^^^^
+  File "source/remake/public_granary.py", line 160, in validate
+    raise ValueError('Invalid public grain stock')
+ValueError: Invalid public grain stock
+5 197-07 54 error ValueError Invalid public grain stock
+end final 18402/197-07 True

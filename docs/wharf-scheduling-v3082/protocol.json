@@ -1,0 +1,16 @@
+{
+  "engine_base": "5d62767b7d6dd026f94003a3f6bbb2e6e48f6979",
+  "v3081_archive": "9dfdff44875a16c8bb61249a89957a891ff15312",
+  "opening": "docs/personnel-competition-v3075/opening.json",
+  "corridor_order": [["cangwu","nanhai"],["fuling","badong"],["wei","dongjun"]],
+  "screen_version": 308,
+  "screen_horizon_turns": 9,
+  "screen_phases": ["urgent","followup","elective"],
+  "holdout": {
+    "seeds": [82300867,82300893],
+    "scenarios": ["200-01","208-10","221-07","227-02"],
+    "turns": 108,
+    "reference_versions": [3043,308]
+  },
+  "pair_alert_fraction": 0.20
+}

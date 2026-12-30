@@ -1,0 +1,2161 @@
+{
+  "schema": "tk2-ci-python-groups-v1",
+  "policy": {
+    "global": "Closed CI helper tests, shipped static media/publication routes, and a separate raw-catalog identity/reference pass; no AI replay",
+    "related": "explicit domain modules; optional scenario_ids narrow dated regressions",
+    "compatibility": "always retained when native or selected catalogs can affect save checksums",
+    "full": "complete historical/soak/publication matrices; full mode delegates every file without filters"
+  },
+  "modules": {
+    "tests/test_remake_194_frontier_review.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland194-06"
+      ]
+    },
+    "tests/test_remake_ability_review.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "scenarios",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_aftershocks.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_ai_council.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_ai_deployment.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_ai_deployment_reference.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_allied_settlement.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_allied_travel.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_army_ration_budget.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_audio_assets.py": {
+      "tier": "global",
+      "groups": [
+        "audio"
+      ]
+    },
+    "tests/test_remake_auto_allocation.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_auto_deployment_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_assets.py": {
+      "tier": "global",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_battle_command.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_deployment_reference.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map"
+      ]
+    },
+    "tests/test_remake_battle_enhanced_static.py": {
+      "tier": "related",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_battle_experience_v1.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_grid.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_markers.py": {
+      "tier": "global",
+      "groups": [
+        "battle",
+        "map"
+      ]
+    },
+    "tests/test_remake_battle_objectives.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "economy",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_presentation.py": {
+      "tier": "related",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_battle_siege.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_battle_supply.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_battlefield_bindings.py": {
+      "tier": "global",
+      "groups": [
+        "battle",
+        "map"
+      ]
+    },
+    "tests/test_remake_battlefields.py": {
+      "tier": "global",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_browser_runtime.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_campaign_balance.py": {
+      "tier": "global",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_campaign_soak.py": {
+      "tier": "full",
+      "groups": [
+        "battle",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_chain_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_chain_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_chain_condition.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_ci_gate.py": {
+      "tier": "global",
+      "groups": []
+    },
+    "tests/test_remake_ci_scope.py": {
+      "tier": "global",
+      "groups": []
+    },
+    "tests/test_remake_ci_scoped_runner.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland194-06"
+      ]
+    },
+    "tests/test_remake_ci_shards.py": {
+      "tier": "global",
+      "groups": []
+    },
+    "tests/test_remake_city_development.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "save"
+      ]
+    },
+    "tests/test_remake_city_expansion.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_city_lifecycles.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_city_preview.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_city_progression.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_city_timeline.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_civil_portrait_static.py": {
+      "tier": "global",
+      "groups": [
+        "people"
+      ]
+    },
+    "tests/test_remake_civil_staff.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy"
+      ]
+    },
+    "tests/test_remake_civil_staff_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy"
+      ]
+    },
+    "tests/test_remake_clerk_pool.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy"
+      ]
+    },
+    "tests/test_remake_cloud_config.py": {
+      "tier": "related",
+      "groups": [
+        "cloud"
+      ]
+    },
+    "tests/test_remake_command_books.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_command_books_services.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_commandery_history.py": {
+      "tier": "global",
+      "groups": [
+        "map",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_company_orders.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_convoy_rescue.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_dated_events.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland184-02",
+        "mainland188-06"
+      ]
+    },
+    "tests/test_remake_default_scenario.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_delegation_replay.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_deployment_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "save",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_diplomacy.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_directional_deployment.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_disaster_costs.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_disaster_response.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_dlc_campaigns.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_domestic.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_duel_desperate.py": {
+      "tier": "related",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_east_jiang_corridor.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_economic_dependencies.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_economy_v2.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "save"
+      ]
+    },
+    "tests/test_remake_economy_supply_events.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_effect_assets.py": {
+      "tier": "global",
+      "groups": [
+        "audio"
+      ]
+    },
+    "tests/test_remake_equipment.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_equipment_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_equipment_icons.py": {
+      "tier": "global",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_event_transitions.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save",
+        "economy"
+      ]
+    },
+    "tests/test_remake_events.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save",
+        "economy"
+      ]
+    },
+    "tests/test_remake_facilities.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_facility_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_faction_counts.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_faction_domestic.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_faction_palette.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_field_ambush.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_fire_supply_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_frontier_chronology.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_frontier_economy.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_fu_corridor.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_fu_river.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_garrison_postings.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_general_tactic_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_general_tactic_gate.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_generated_officers.py": {
+      "tier": "related",
+      "groups": [
+        "people"
+      ]
+    },
+    "tests/test_remake_goguryeo.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "map"
+      ]
+    },
+    "tests/test_remake_grain_delivery.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_economy.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_flow.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_market.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_recovery.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_grain_relief.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_security.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_granary_resilience.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_han_autonomy.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_historic_roads.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "battle",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_seasonal_pay.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_han_sui_if.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland188-06",
+        "mainland197-07",
+        "mainland201-05",
+        "mainland209-06",
+        "mainland210-11",
+        "mainland212-06"
+      ]
+    },
+    "tests/test_remake_hazard_json.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_hazard_marches.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_history_arc.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "battle",
+        "save",
+        "event-scenes"
+      ]
+    },
+    "tests/test_remake_jin_opening.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "map",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_historical_campaigns.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "battle",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland188-06",
+        "mainland190-01",
+        "mainland191-10",
+        "mainland194-06",
+        "mainland196-06",
+        "mainland198-03",
+        "mainland200-01",
+        "mainland202-06",
+        "mainland207-09",
+        "mainland208-10",
+        "mainland211-07-tongguan",
+        "mainland212-12",
+        "mainland215-08",
+        "mainland217-07",
+        "mainland219-07",
+        "mainland221-07",
+        "mainland225-07",
+        "mainland227-02",
+        "mainland234-02",
+        "mainland238-01",
+        "mainland249-01",
+        "mainland263-05"
+      ]
+    },
+    "tests/test_remake_historical_disasters.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_historical_fronts.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "map",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_historical_governors.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "people",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_historical_scenarios.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_han_court.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "save",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_historical_succession.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "save",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_http_server.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_island_history.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_island_weather.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_jingnan_prefects.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_jingzhou_chronology.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_json_boundary.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_linked_weather.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_locales.py": {
+      "tier": "related",
+      "groups": [
+        "boot"
+      ]
+    },
+    "tests/test_remake_logistics.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_logistics_v2.py": {
+      "tier": "related",
+      "groups": ["economy", "logistics", "battle", "save"]
+    },
+    "tests/test_remake_logistics_v21.py": {
+      "tier": "related",
+      "groups": ["economy", "logistics", "battle", "save"]
+    },
+    "tests/test_remake_logistics_v211.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_logistics_v212.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_luzon_settlement.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_manual_deployment.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_manual_deployment_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_map_military.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_map_presentation.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_march_core.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_march_preview.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_march_save_compat.py": {
+      "tier": "compatibility",
+      "groups": [
+        "save",
+        "logistics",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_march_supply.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_message_locales.py": {
+      "tier": "related",
+      "groups": [
+        "boot"
+      ]
+    },
+    "tests/test_remake_nanzhong_225_setup.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland225-07"
+      ]
+    },
+    "tests/test_remake_natural_checkpoints.py": {
+      "tier": "compatibility",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_neutral_transfers.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_node_refill.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_node_refill_affordability.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_node_wait.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_northern_route_pairs.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_officer_relations.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "scenarios",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_officers.py": {
+      "tier": "related",
+      "groups": [
+        "people"
+      ]
+    },
+    "tests/test_remake_operations.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_original_stats.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_original_ui_assets.py": {
+      "tier": "global",
+      "groups": [
+        "boot"
+      ]
+    },
+    "tests/test_remake_phantom_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people"
+      ]
+    },
+    "tests/test_remake_phantom_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save",
+        "people",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_phantom_condition.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_placement_completion.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_politics.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy",
+        "save",
+        "battle"
+      ]
+    },
+    "tests/test_remake_portrait_static.py": {
+      "tier": "global",
+      "groups": [
+        "people"
+      ]
+    },
+    "tests/test_remake_portraits.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "portraits"
+      ]
+    },
+    "tests/test_remake_preview_transport.py": {
+      "tier": "global",
+      "groups": [
+        "boot",
+        "scenarios",
+        "map"
+      ]
+    },
+    "tests/test_remake_public_granary.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_qimen_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_qimen_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_qimen_condition.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_quake_losses.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_canals.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "economy",
+        "save",
+        "event-scenes"
+      ]
+    },
+    "tests/test_remake_maritime.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_map_221.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_coastal_passage.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_plateau_march.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_rim.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_supply_contracts.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_world_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_india.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_xiyu.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_industry.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_city_revenue.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_tax_stages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_fiscal.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_reserves.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_tax_service.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_food.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_mining.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_production_trade.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_ages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_ai.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_changes.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_officer_bonds.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "battle",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_payroll_defense.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_households.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_strategy.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "battle",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_strategy_lab.py": {
+      "tier": "related",
+      "groups": [
+        "boot",
+        "map",
+        "economy",
+        "logistics",
+        "save",
+        "battle"
+      ]
+    },
+    "tests/test_remake_epidemics.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_refugees.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_regional_hazards.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_regional_market.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_strategic_granary.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_strategic_granary_v3021.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_supply_route_batch.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "map"
+      ]
+    },
+    "tests/test_remake_retainer_audit.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios",
+        "people"
+      ]
+    },
+    "tests/test_remake_retainer_openings.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios",
+        "people"
+      ]
+    },
+    "tests/test_remake_retainer_portraits.py": {
+      "tier": "global",
+      "groups": [
+        "people"
+      ]
+    },
+    "tests/test_remake_river_network.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_river_routes.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_road_centers.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_road_disasters.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_road_history.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_road_history_sources.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_route_corridors.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_route_hazards.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_route_render_source.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_route_timing.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_route_transit.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_ruler_late_review.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_save_transfer.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_scenario_economy.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_monsoon_cargo.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_timing.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_personnel_reservation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_transport_coordination.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_transport_capacity.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_transport_emergency.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_transport_infrastructure.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "economy",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_transport_safety.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save",
+        "map"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ]
+    },
+    "tests/test_remake_transshipment.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_winter_agriculture.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_winter_forecast.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_winter_supply.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_winter_transport.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_coastal_ice.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_world_climate.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_winter_weather.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_segment_supply.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_segment_supply_security.py": {
+      "tier": "related",
+      "groups": [
+        "logistics"
+      ]
+    },
+    "tests/test_remake_seismic_damage.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_seismic_recovery.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_session_cache.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_siege_assets.py": {
+      "tier": "global",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_site_icon.py": {
+      "tier": "global",
+      "groups": [
+        "boot"
+      ]
+    },
+    "tests/test_remake_hot_lookups.py": {
+      "tier": "related",
+      "groups": ["battle", "economy", "logistics"]
+    },
+    "tests/test_remake_runtime_properties.py": {
+      "tier": "related",
+      "groups": ["battle", "logistics", "scenarios", "save"]
+    },
+    "tests/test_remake_soldier_pathfinding.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_soldier_rules.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_songjian_luxing.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland184-02",
+        "mainland188-06",
+        "mainland190-01",
+        "mainland191-10",
+        "mainland194-06",
+        "mainland196-06",
+        "mainland197-07",
+        "mainland198-03",
+        "mainland200-01",
+        "mainland201-05",
+        "mainland202-06",
+        "mainland207-09",
+        "mainland208-10",
+        "mainland209-06",
+        "mainland210-11",
+        "mainland211-07-tongguan",
+        "mainland212-06",
+        "mainland212-12",
+        "mainland263-05"
+      ]
+    },
+    "tests/test_remake_southern_mission.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_southern_route_pairs.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_stat_policy.py": {
+      "tier": "full",
+      "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_strategic_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_succession_depositions.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "save",
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_survey_march.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_tactic_effects.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "people",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_tactic_event_snapshots.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_tactical_ai.py": {
+      "tier": "related",
+      "groups": [
+        "battle"
+      ]
+    },
+    "tests/test_remake_tactical_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_ten_day_calendar.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "economy"
+      ]
+    },
+    "tests/test_remake_terrain_art.py": {
+      "tier": "related",
+      "groups": [
+        "map"
+      ]
+    },
+    "tests/test_remake_terrain_fields.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_training.py": {
+      "tier": "related",
+      "groups": [
+        "economy"
+      ]
+    },
+    "tests/test_remake_treasure_transport.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_treasures.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_treasury_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "battle"
+      ]
+    },
+    "tests/test_remake_troop_types.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_view_transport.py": {
+      "tier": "related",
+      "groups": [
+        "save",
+        "cloud"
+      ]
+    },
+    "tests/test_remake_web_build.py": {
+      "tier": "related",
+      "groups": [
+        "event-scenes"
+      ]
+    },
+    "tests/test_remake_youzhou.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_yangtze_headwaters.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics"
+      ]
+    },
+    "tests/test_remake_civic.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_diannong.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_frontier_seats.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "map",
+        "logistics",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_irrigation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_public_works.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    }
+  }
+}

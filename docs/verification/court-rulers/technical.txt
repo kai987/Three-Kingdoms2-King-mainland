@@ -1,0 +1,10 @@
+30 openings, 76 selectable + 1 scheduled + 45 world rulers. 122/122 identity matches, 244 unique decoded images, 610/610 view bindings, fallback OK.
+46 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 30.017s
+
+OK

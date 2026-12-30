@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长江与淮河 · 河宽实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 53% 0%,#153f37,#061f1c 68%,#041411);color:#f9e6bc;font:16px/1.55 "PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1500px;padding:22px 32px 14px;margin:auto}
+header,.bar,footer,nav,.control{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid #997646}
+h1,h2,button,a,.label{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:600;letter-spacing:.05em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(24px,2.35vw,36px);line-height:1.3;color:#ffdc90}
+nav{gap:4px}
+button,a{color:inherit;text-decoration:none;padding:6px 13px;background:#0e3029;border:1px solid #a2814d;font-size:17px;cursor:pointer}
+button:hover,a:hover{background:#285146}
+button[aria-pressed=true],a{background:linear-gradient(135deg,#d2a355,#ffe2a1 52%,#cba35d);color:#291e0d;box-shadow:inset 0 0 0 2px #89684188}
+a:hover{color:#ffdc90}
+.bar{margin:16px 0 14px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{position:relative;isolation:isolate;overflow:hidden;outline:1px solid #9e7b48;outline-offset:3px;border:1px solid #c59856;background:#04221f;margin:4px;aspect-ratio:1.45}
+img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.label{position:absolute;top:10px;left:10px;background:#041915eb;color:#fce7bc;padding:3px 13px;border:1px solid #e8bc73;font-size:18px}
+#new .label{right:10px;left:auto;color:#fee6a6}
+#compare.wipe{display:block;position:relative;width:min(100%,calc(148vh - 375px));min-width:min(100%,620px);margin:0 auto;cursor:ew-resize;touch-action:pan-y}
+.wipe figure{margin:0;width:100%;aspect-ratio:auto}
+.wipe #old{position:absolute;inset:0}
+.wipe #new img{clip-path:inset(0 0 0 var(--x))}
+.wipe #new{background:none}
+.wipe #new:before{content:'';background:#ffeaaf;width:2px;height:100%;position:absolute;left:var(--x);z-index:3;box-shadow:0 0 4px #101810}
+.wipe #new:after{content:'‹　›';background:#ffe6a4;position:absolute;color:#1b170e;z-index:4;font-size:18px;line-height:36px;width:36px;text-align:center;top:50%;left:var(--x);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 6px #101810}
+#wiper{width:100%;accent-color:#efce82;height:13px;margin:13px 0 0;cursor:ew-resize}
+footer{padding-top:14px;gap:6px}
+#desc{color:#e5dbbb;font-size:16px}
+small{font-size:14px;color:#afc5b7}
+#back{border:none;color:#e9c680;padding:0;background:none;box-shadow:none;font-size:16px}
+@media(max-width:940px){main{padding:15px}.bar{gap:8px}header{gap:8px}a,button{padding:6px 10px;font-size:16px}.control{gap:6px}#compare{gap:12px}}
+@media(max-width:700px){#compare{grid-template-columns:1fr}.label{font-size:15px;top:6px;padding:2px 10px}main{padding:12px}h1{font-size:23px}a,button{font-size:15px;padding:5px 8px}.control{justify-content:space-between;width:100%}.bar{margin:12px 0}.bar nav:first-child{width:100%}.bar nav:first-child button{flex:1;padding:6px 3px}#desc{font-size:15px}#compare.wipe{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>长江与淮河 · 河宽实机对照</h1>
+<div class="control"><nav id="basin" aria-label="水系"><button>长江</button><button>淮河</button></nav>
+<a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet" target="_blank" rel="noopener">进入游戏 ↗</a></div></header>
+<div class="bar"><nav id="areas" aria-label="实机取景"></nav><nav id="style" aria-label="对照方式"><button>并排看</button><button>拖动对照</button></nav></div>
+<div id="compare">
+<figure id="old"><img alt="修改前"><span class="label">原版</span></figure>
+<figure id="new"><img alt="修改后"><span class="label">新版</span></figure>
+</div>
+<input id="wiper" aria-label="原版所占比例" type="range" min="1" max="99" value="50" hidden>
+<footer><p id="desc" aria-live="polite"></p><a id="back" href="jiangxia-new.png" rel="noopener" target="_blank">新版原尺寸 ↗</a></footer>
+<small>取自赤壁之战全域开局，关闭势力色。两版取景位置、缩放、城址和线路相同，河宽按水系与河段分级绘制。</small>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const subjects=[
+ [['bajun','江州','嘉陵江在江州汇入长江，干流比两侧支流更宽。'],['badong','巴东','峡谷段随地形收束。上庸与巴东仍分属汉水和长江两条水路。'],['nanjun','江陵','长江出峡后在江陵一带展宽，南侧保留洞庭湖的湖岸。'],['jiangxia','江夏','汉水从西北汇入长江。可对照支流和干流的河宽。'],['chaisang','柴桑','彭蠡泽与长江相接，保留原湖面和入江口。'],['danyang','秣陵','从秣陵至广陵观察长江下游，邗沟保持独立的河宽。']],
+ [['runan','汝南 · 上游','淮河上游从较窄的河床起步，沿原有弯道逐渐加宽。'],['jiujiang','寿春 · 中游','淮河与颍水、涡水等支流在寿春一带汇合。'],['guangling','淮泗 · 下游','淮河下游向东北入海。淮河和长江之间的邗沟仍按运河单独绘制。']]
+];
+const buttons=(id,idx)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));
+let river=0;
+function focusArea(n){
+ buttons('#areas',n);const [id,name,desc]=subjects[river][n];
+ for(const side of ['old','new'])$('#'+side+' img').src=id+'-'+side+'.png';
+ $('#desc').textContent=desc;
+ $('#back').href=id+'-new.png';
+}
+function basin(i){
+ river=i;buttons('#basin',i);
+ $('#areas').replaceChildren(...subjects[i].map((r,j)=>{const b=document.createElement('button');b.textContent=r[1];b.onclick=()=>focusArea(j);return b}));
+ focusArea(i===0?3:1);
+}
+function mode(i){
+ $('#compare').classList.toggle('wipe',!!i);buttons('#style',i);$('#wiper').hidden=!i;
+}
+function move(n){n=Math.max(1,Math.min(99,n));$('#wiper').value=n;$('#compare').style.setProperty('--x',n+'%')}
+[...$('#basin').children].forEach((b,i)=>b.onclick=()=>basin(i));
+[...$('#style').children].forEach((b,i)=>b.onclick=()=>mode(i));
+$('#wiper').oninput=e=>move(e.target.value);
+const c=$('#compare');
+function drag(e){const box=c.getBoundingClientRect();move((e.clientX-box.left)/box.width*100)}
+c.onpointerdown=e=>{if(!c.classList.contains('wipe')||e.button!==0)return;c.setPointerCapture(e.pointerId);drag(e)};
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
+basin(location.hash==='#huai'?1:0);mode(innerWidth<700?1:0);move(50);
+</script>
+</body></html>

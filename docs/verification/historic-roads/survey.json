@@ -1,0 +1,133 @@
+{
+  "sha256": "d414071bf7f58c1844e77ac4073b8ceab773b10f687432dbc7655a8735e9b65d",
+  "inputs": {
+    "docs/verification/map-554/water.tif": "b98bfc0d7d1bcc631847fb4c29ecc35588690a6c0b5a4e953d4ec7dd69491913",
+    "docs/verification/map-564/guangxin.tif": "1a1055e0f644d7f49951b7c2b30fb7b1f74a781bcd5f55aacbeab898e4b4a454",
+    "docs/verification/punjab/punjab.tif": "e9a8e5cff639756feec93e8188a993aca26a4d9c19f398d3d8b2490421c62631",
+    "game/map-gis-data.js": "6a7cd97d2e826b8ceae34f6ceeb870dc8ec04b1766e44a2dd9f8a98197255789",
+    "build/m507/height.bin": "3edf5799d57d24eb5e26ba7aea1d51df093f09a219d036cbb838ec2e73d0e444",
+    "build/m553/climate/wc2.1_10m_tavg.zip": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405",
+    "build/m553/climate/wc2.1_10m_prec.zip": "1090f578f6402672a2b6438e252156f6cf867a25002a8ad6ffcbfa19e516ddc6",
+    "docs/verification/map-554/world.gpkg": "b8a4b3f1e2a98fc3bd009151db42d88f312722d6d10b70724c8c4a07514ec718"
+  },
+  "roads": {
+    "baxi:hanzhong:land": {
+      "km": 256.8,
+      "peak": 1542,
+      "crossings": 3,
+      "segments": 58
+    },
+    "hanzhong:jingzhao:ziwu": {
+      "km": 285.4,
+      "peak": 1971,
+      "crossings": 0,
+      "segments": 50
+    },
+    "hanzhong:jingzhao:tangluo": {
+      "km": 250.5,
+      "peak": 2262,
+      "crossings": 0,
+      "segments": 46
+    },
+    "jingzhao:nanyang:wuguan": {
+      "km": 402.6,
+      "peak": 1599,
+      "crossings": 2,
+      "segments": 90
+    },
+    "henei:shangdang:baixing": {
+      "km": 161.9,
+      "peak": 1361,
+      "crossings": 0,
+      "segments": 31
+    },
+    "fanyang:dai:puyin": {
+      "km": 188.0,
+      "peak": 1736,
+      "crossings": 1,
+      "segments": 39
+    },
+    "kuaiji:jianan:minyue": {
+      "km": 458.4,
+      "peak": 899,
+      "crossings": 0,
+      "segments": 91
+    },
+    "guiyang:nanhai:qitian": {
+      "km": 366.7,
+      "peak": 1412,
+      "crossings": 1,
+      "segments": 77
+    },
+    "hanjia:yuexi:maoniu": {
+      "km": 306.8,
+      "peak": 3264,
+      "crossings": 1,
+      "segments": 68
+    },
+    "qianwei:yuexi:anshang": {
+      "km": 377.6,
+      "peak": 3499,
+      "crossings": 2,
+      "segments": 70
+    },
+    "dunhuang:cheshi:xindao": {
+      "km": 766.5,
+      "peak": 3513,
+      "crossings": 1,
+      "segments": 145
+    },
+    "dunhuang:shanshan:nandao": {
+      "km": 625.0,
+      "peak": 2145,
+      "crossings": 1,
+      "segments": 110
+    }
+  },
+  "ruxu": {
+    "access": [
+      30.8,
+      8.34833,
+      0,
+      0,
+      0,
+      7.774045
+    ],
+    "wet": [
+      [
+        93.1,
+        25.365131,
+        0,
+        0,
+        1,
+        20.488847
+      ],
+      [
+        141.1,
+        38.327801,
+        0,
+        0,
+        1,
+        32.399982
+      ]
+    ],
+    "docks": {
+      "1215.24": [
+        125.3,
+        33.858704,
+        0,
+        0,
+        0,
+        31.857757
+      ],
+      "1218.007": [
+        5.8,
+        1.583802,
+        0,
+        0,
+        0,
+        1.580368
+      ]
+    }
+  }
+}

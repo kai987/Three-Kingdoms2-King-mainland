@@ -1,0 +1,54 @@
+{
+  "version": "3.0.9.4",
+  "base": "a241061c1260d4054af2e39b27e1344bf5f32ed0",
+  "input_archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+  "return_archive": "90eafb2bd01e1dcbf9abe86a285f616b89f86554",
+  "fixed": [
+    {
+      "name": "shu-221",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "observed",
+      "checkpoint": 58,
+      "id": 221,
+      "end": 77
+    },
+    {
+      "name": "shu-221-advance",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "advance",
+      "checkpoint": 58,
+      "id": 221,
+      "end": 77
+    },
+    {
+      "name": "shi-346",
+      "scenario": "208-10",
+      "seed": 931101,
+      "lane": "advance",
+      "checkpoint": 91,
+      "id": 346,
+      "end": 118
+    }
+  ],
+  "seeds": [
+    {
+      "scenario": "208-10",
+      "seed": 934101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 934102,
+      "turns": 180
+    }
+  ],
+  "modes": [
+    "normal",
+    "one",
+    "two"
+  ],
+  "rules": "Keep the 3093 protected-early real payments and original objectives. For two, protect both scheduled city meals and senior commitments at both loading stops. Recompute core food from current residents, active troops, reserves, known inbound personnel and monthly reserve accrual, retain known payroll before meals. Only physically funded, lawful, sufficiently reliable receipts before the corresponding bill may reduce the floor. Uncredited speculative revenue remains visible. Freeze before running new seeds. Require both fixed meals, current booked claims, troop benefit on both holdouts, and no new or worsened actual city hunger versus the normal control. Account for divergent owners and incomparable bills, no netting away local failures. Failures stay research-only.",
+  "previous": "918e530ea025bcd43530fd0b29984990436b6b71"
+}

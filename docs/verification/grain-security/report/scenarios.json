@@ -1,0 +1,6282 @@
+{
+ "184-02": {
+  "audit": {
+   "covered": 16682,
+   "goldDue": 391336,
+   "goldMissing": 7711,
+   "grainDue": 798401,
+   "grainMissing": 13,
+   "inKind": 18787,
+   "inKindGrain": 3426581,
+   "issued": 13274,
+   "mines": 70,
+   "paid": 16682,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7056,
+   "routine": 878,
+   "routineBooks": 0,
+   "shuCovered": 1688,
+   "shuMissing": 0,
+   "surrenders": 25,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 8418,
+   "cities": 97433,
+   "days": 1230910,
+   "gold": 38601497,
+   "grain": 2496266466,
+   "hidden": 0,
+   "hungry": 66,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 2725137983,
+   "private": 67962221,
+   "returns": 0,
+   "shortage": 0,
+   "small": 180,
+   "smallLost": 114,
+   "wages": 4156,
+   "winterCities": 24797,
+   "winterHungry": 21
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 35,
+   "carrierGrant": 1518,
+   "cost": 90,
+   "debtAid": 35,
+   "debtSent": 35,
+   "delivered": 876,
+   "earlyBooked": 224,
+   "earlyReceived": 59900,
+   "earlyShipped": 66500,
+   "earned": 5309,
+   "exportIncome": 3169,
+   "external": 119,
+   "externalDelivered": 34300,
+   "externalPending": 1200,
+   "externalShipped": 35500,
+   "freight": 16090,
+   "freightAid": 1518,
+   "freightSent": 1518,
+   "internal": 810,
+   "internalDelivered": 225400,
+   "internalPending": 6900,
+   "internalReturned": 7500,
+   "internalShipped": 239800,
+   "ordered": 275300,
+   "payAid": 2,
+   "payCost": 17,
+   "payGrain": 790,
+   "paySent": 2,
+   "pending": 27,
+   "private": 2605,
+   "processed": 1928529,
+   "procured": 8840,
+   "raised": 1075,
+   "repaid": 35,
+   "returned": 26,
+   "sent": 275300,
+   "smallEarned": 793,
+   "smallSold": 150641,
+   "sold": 976778
+  },
+  "loss": {
+   "12": {
+    "base": 49,
+    "delta": 0.0,
+    "size": 180,
+    "trial": 49
+   },
+   "180": {
+    "base": 114,
+    "delta": -2.2222222222222223,
+    "size": 180,
+    "trial": 110
+   },
+   "36": {
+    "base": 72,
+    "delta": 0.5555555555555556,
+    "size": 180,
+    "trial": 73
+   },
+   "90": {
+    "base": 91,
+    "delta": 2.2222222222222223,
+    "size": 180,
+    "trial": 95
+   }
+  },
+  "medianFinal": {
+   "gold": -17.19735,
+   "grain": 4.7483,
+   "population": 2.6842
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17726,
+  "peak": {
+   "gold": 29.48959,
+   "grain": 25.55342,
+   "population": 8.82183
+  },
+  "rates": {
+   "hunger": [
+    0.06773885644494165,
+    0.03363948664104629,
+    -0.034099369803895364
+   ],
+   "loss": [
+    63.333333333333336,
+    61.111111111111114,
+    -2.2222222222222214
+   ],
+   "pay": [
+    8.639783235659376,
+    9.80947818020571,
+    1.1696949445463343
+   ],
+   "winter": [
+    0.08468766383030206,
+    0.028111320830488735,
+    -0.056576342999813324
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3249,
+   "realm": 18186,
+   "smallLoss": 1,
+   "world": 757
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 119,
+    "cityTurns": 3253,
+    "officerTurns": 0,
+    "present": 313,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 3253,
+    "officerTurns": 0,
+    "present": 313,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 2518,
+    "officerTurns": 0,
+    "present": 313,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 4333,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 9623,
+   "cities": 98099,
+   "days": 1367930,
+   "gold": 36706340,
+   "grain": 2590908487,
+   "hidden": 0,
+   "hungry": 33,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 2787876865,
+   "private": 67509296,
+   "returns": 0,
+   "shortage": 0,
+   "small": 180,
+   "smallLost": 110,
+   "wages": 4696,
+   "winterCities": 24901,
+   "winterHungry": 7
+  }
+ },
+ "188-06": {
+  "audit": {
+   "covered": 10553,
+   "goldDue": 404613,
+   "goldMissing": 3313,
+   "grainDue": 821404,
+   "grainMissing": 0,
+   "inKind": 15365,
+   "inKindGrain": 2795145,
+   "issued": 11651,
+   "mines": 70,
+   "paid": 10553,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6527,
+   "routine": 826,
+   "routineBooks": 0,
+   "surrenders": 23,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2413,
+   "cities": 101661,
+   "days": 1443720,
+   "gold": 41000046,
+   "grain": 2513793336,
+   "hidden": 0,
+   "hungry": 34,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 2850742904,
+   "private": 63255883,
+   "returns": 0,
+   "shortage": 0,
+   "small": 189,
+   "smallLost": 112,
+   "wages": 5830,
+   "winterCities": 25820,
+   "winterHungry": 11
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 50,
+   "carrierGrant": 2304,
+   "cost": 83,
+   "debtAid": 50,
+   "debtSent": 50,
+   "delivered": 869,
+   "earlyBooked": 213,
+   "earlyReceived": 55300,
+   "earlyShipped": 62300,
+   "earned": 5102,
+   "exportIncome": 3777,
+   "external": 141,
+   "externalDelivered": 40600,
+   "externalReturned": 1200,
+   "externalShipped": 41800,
+   "freight": 16068,
+   "freightAid": 2304,
+   "freightSent": 2304,
+   "internal": 753,
+   "internalDelivered": 215700,
+   "internalReturned": 6000,
+   "internalShipped": 221700,
+   "ordered": 263500,
+   "payAid": 12,
+   "payCost": 29,
+   "payGrain": 1225,
+   "paySent": 12,
+   "private": 2411,
+   "processed": 2011723,
+   "procured": 9090,
+   "raised": 1731,
+   "repaid": 50,
+   "returned": 25,
+   "sent": 263500,
+   "smallEarned": 893,
+   "smallSold": 170634,
+   "sold": 922372
+  },
+  "loss": {
+   "12": {
+    "base": 44,
+    "delta": 0.0,
+    "size": 189,
+    "trial": 44
+   },
+   "180": {
+    "base": 112,
+    "delta": -6.349206349206349,
+    "size": 189,
+    "trial": 100
+   },
+   "36": {
+    "base": 60,
+    "delta": -1.5873015873015872,
+    "size": 189,
+    "trial": 57
+   },
+   "90": {
+    "base": 83,
+    "delta": -1.5873015873015872,
+    "size": 189,
+    "trial": 80
+   }
+  },
+  "medianFinal": {
+   "gold": 3.56383,
+   "grain": -5.59844,
+   "population": 0.395
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 20467,
+  "peak": {
+   "gold": 43.26261,
+   "grain": 16.63881,
+   "population": 7.31692
+  },
+  "rates": {
+   "hunger": [
+    0.0334444870697711,
+    0.06732206678745037,
+    0.03387757971767927
+   ],
+   "loss": [
+    59.25925925925926,
+    52.91005291005291,
+    -6.349206349206348
+   ],
+   "pay": [
+    2.373574920569343,
+    4.962032334392666,
+    2.588457413823323
+   ],
+   "winter": [
+    0.042602633617350893,
+    0.02737904329800133,
+    -0.015223590319349563
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 2,
+   "oneSided": 4430,
+   "realm": 20125,
+   "smallLoss": 1,
+   "world": 477
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 2,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 5012,
+   "cities": 101007,
+   "days": 1323210,
+   "gold": 42773773,
+   "grain": 2522344955,
+   "hidden": 0,
+   "hungry": 68,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 2841111106,
+   "private": 62413635,
+   "returns": 0,
+   "shortage": 0,
+   "small": 189,
+   "smallLost": 100,
+   "wages": 6394,
+   "winterCities": 25567,
+   "winterHungry": 7
+  }
+ },
+ "190-01": {
+  "audit": {
+   "covered": 19867,
+   "goldDue": 470419,
+   "goldMissing": 6951,
+   "grainDue": 956180,
+   "grainMissing": 451,
+   "inKind": 21998,
+   "inKindGrain": 3906855,
+   "issued": 14164,
+   "mines": 79,
+   "paid": 19867,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7121,
+   "routine": 899,
+   "routineBooks": 0,
+   "shuCovered": 293,
+   "shuMissing": 0,
+   "surrenders": 44,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 4994,
+   "cities": 108053,
+   "days": 1455590,
+   "gold": 56329407,
+   "grain": 2844890192,
+   "hidden": 0,
+   "hungry": 21,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3082017573,
+   "private": 71604528,
+   "returns": 0,
+   "shortage": 0,
+   "small": 213,
+   "smallLost": 150,
+   "wages": 6030,
+   "winterCities": 26860,
+   "winterHungry": 6
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 1,
+   "borrowed": 32,
+   "carrierGrant": 2479,
+   "cost": 48,
+   "debtAid": 31,
+   "debtSent": 31,
+   "delivered": 1062,
+   "earlyBooked": 280,
+   "earlyReceived": 74500,
+   "earlyShipped": 83500,
+   "earned": 5433,
+   "exportIncome": 3228,
+   "external": 126,
+   "externalDelivered": 34800,
+   "externalPending": 900,
+   "externalReturned": 2100,
+   "externalShipped": 37800,
+   "freight": 19928,
+   "freightAid": 2479,
+   "freightSent": 2479,
+   "internal": 996,
+   "internalDelivered": 279700,
+   "internalPending": 8700,
+   "internalReturned": 6300,
+   "internalShipped": 294700,
+   "ordered": 332500,
+   "payAid": 0,
+   "payCost": 9,
+   "payGrain": 457,
+   "paySent": 0,
+   "pending": 32,
+   "private": 2469,
+   "processed": 2151141,
+   "procured": 5989,
+   "raised": 1364,
+   "repaid": 31,
+   "returned": 28,
+   "sent": 332500,
+   "smallEarned": 931,
+   "smallSold": 178312,
+   "sold": 983484
+  },
+  "loss": {
+   "12": {
+    "base": 55,
+    "delta": 0.0,
+    "size": 213,
+    "trial": 55
+   },
+   "180": {
+    "base": 150,
+    "delta": 1.408450704225352,
+    "size": 213,
+    "trial": 153
+   },
+   "36": {
+    "base": 88,
+    "delta": 1.408450704225352,
+    "size": 213,
+    "trial": 91
+   },
+   "90": {
+    "base": 128,
+    "delta": 1.408450704225352,
+    "size": 213,
+    "trial": 131
+   }
+  },
+  "medianFinal": {
+   "gold": -19.94397,
+   "grain": -8.02528,
+   "population": -2.57697
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 21735,
+  "peak": {
+   "gold": 53.82199,
+   "grain": 15.20579,
+   "population": 4.92808
+  },
+  "rates": {
+   "hunger": [
+    0.019434906943814608,
+    0.05284334266590028,
+    0.03340843572208567
+   ],
+   "loss": [
+    70.4225352112676,
+    71.83098591549296,
+    1.4084507042253591
+   ],
+   "pay": [
+    4.62180596559096,
+    7.550108467913893,
+    2.928302502322933
+   ],
+   "winter": [
+    0.022338049143708117,
+    0.022358026531524817,
+    1.9977387816699776e-05
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3544,
+   "realm": 22781,
+   "smallLoss": 1,
+   "world": 503
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 118,
+    "cityTurns": 1224,
+    "officerTurns": 0,
+    "present": 314,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 1224,
+    "officerTurns": 0,
+    "present": 314,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 2040,
+    "officerTurns": 0,
+    "present": 314,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 117,
+    "cityTurns": 2041,
+    "officerTurns": 0,
+    "present": 315,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 8144,
+   "cities": 107866,
+   "days": 1166110,
+   "gold": 53430071,
+   "grain": 2773265717,
+   "hidden": 0,
+   "hungry": 57,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3065678161,
+   "private": 74195161,
+   "returns": 0,
+   "shortage": 0,
+   "small": 213,
+   "smallLost": 153,
+   "wages": 7156,
+   "winterCities": 26836,
+   "winterHungry": 6
+  }
+ },
+ "191-10": {
+  "audit": {
+   "covered": 22989,
+   "goldDue": 475547,
+   "goldMissing": 7356,
+   "grainDue": 967138,
+   "grainMissing": 1856,
+   "inKind": 24494,
+   "inKindGrain": 4367784,
+   "issued": 16865,
+   "mines": 76,
+   "paid": 22989,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7648,
+   "routine": 935,
+   "routineBooks": 0,
+   "surrenders": 38,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 6921,
+   "cities": 109151,
+   "days": 1260600,
+   "gold": 44123537,
+   "grain": 2814443340,
+   "hidden": 0,
+   "hungry": 32,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3021815723,
+   "private": 74461915,
+   "returns": 0,
+   "shortage": 0,
+   "small": 201,
+   "smallLost": 138,
+   "wages": 6959,
+   "winterCities": 26962,
+   "winterHungry": 3
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 6,
+   "borrowed": 38,
+   "carrierGrant": 3185,
+   "cost": 0,
+   "debtAid": 32,
+   "debtSent": 32,
+   "delivered": 1045,
+   "earlyBooked": 301,
+   "earlyReceived": 79500,
+   "earlyShipped": 89400,
+   "earned": 5294,
+   "exportIncome": 1560,
+   "external": 62,
+   "externalDelivered": 16700,
+   "externalPending": 1200,
+   "externalReturned": 300,
+   "externalShipped": 18200,
+   "freight": 19026,
+   "freightAid": 3185,
+   "freightSent": 3185,
+   "internal": 1050,
+   "internalDelivered": 291200,
+   "internalPending": 11700,
+   "internalReturned": 6900,
+   "internalShipped": 309800,
+   "ordered": 328000,
+   "payAid": 6,
+   "payCost": 14,
+   "payGrain": 988,
+   "paySent": 6,
+   "pending": 43,
+   "private": 2935,
+   "processed": 2057019,
+   "procured": 3356,
+   "raised": 2009,
+   "repaid": 32,
+   "returned": 24,
+   "sent": 328000,
+   "smallEarned": 736,
+   "smallSold": 146393,
+   "sold": 978498
+  },
+  "loss": {
+   "12": {
+    "base": 60,
+    "delta": 2.487562189054726,
+    "size": 201,
+    "trial": 65
+   },
+   "180": {
+    "base": 138,
+    "delta": 1.492537313432836,
+    "size": 201,
+    "trial": 141
+   },
+   "36": {
+    "base": 95,
+    "delta": 2.985074626865672,
+    "size": 201,
+    "trial": 101
+   },
+   "90": {
+    "base": 125,
+    "delta": 0.9950248756218906,
+    "size": 201,
+    "trial": 127
+   }
+  },
+  "medianFinal": {
+   "gold": -3.65686,
+   "grain": 0.23224,
+   "population": -2.97651
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17872,
+  "peak": {
+   "gold": 100.27982,
+   "grain": 21.11143,
+   "population": 6.03696
+  },
+  "rates": {
+   "hunger": [
+    0.029317184450898297,
+    0.058181415193661,
+    0.0288642307427627
+   ],
+   "loss": [
+    68.65671641791045,
+    70.14925373134328,
+    1.492537313432834
+   ],
+   "pay": [
+    6.340757299520847,
+    6.551412053711605,
+    0.21065475419075774
+   ],
+   "winter": [
+    0.011126771011052592,
+    0.003730647267300877,
+    -0.007396123743751715
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 7157,
+   "realm": 25028,
+   "smallLoss": 1,
+   "world": 501
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 7094,
+   "cities": 108282,
+   "days": 1618700,
+   "gold": 43969428,
+   "grain": 2736835601,
+   "hidden": 0,
+   "hungry": 63,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3007416989,
+   "private": 76231597,
+   "returns": 0,
+   "shortage": 0,
+   "small": 201,
+   "smallLost": 141,
+   "wages": 6675,
+   "winterCities": 26805,
+   "winterHungry": 1
+  }
+ },
+ "194-06": {
+  "audit": {
+   "covered": 25349,
+   "goldDue": 483605,
+   "goldMissing": 1512,
+   "grainDue": 984186,
+   "grainMissing": 204,
+   "inKind": 27566,
+   "inKindGrain": 4897775,
+   "issued": 17565,
+   "mines": 70,
+   "paid": 25349,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7960,
+   "routine": 976,
+   "routineBooks": 0,
+   "surrenders": 37,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 5991,
+   "cities": 112053,
+   "days": 1225960,
+   "gold": 32127025,
+   "grain": 2927212482,
+   "hidden": 0,
+   "hungry": 71,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3014513746,
+   "private": 76574031,
+   "returns": 0,
+   "shortage": 0,
+   "small": 198,
+   "smallLost": 114,
+   "wages": 4832,
+   "winterCities": 28180,
+   "winterHungry": 11
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 73,
+   "carrierGrant": 2614,
+   "cost": 87,
+   "debtAid": 73,
+   "debtSent": 73,
+   "delivered": 1167,
+   "earlyBooked": 302,
+   "earlyReceived": 81500,
+   "earlyShipped": 88800,
+   "earned": 5785,
+   "exportIncome": 3678,
+   "external": 139,
+   "externalDelivered": 39500,
+   "externalReturned": 1200,
+   "externalShipped": 40700,
+   "freight": 21332,
+   "freightAid": 2614,
+   "freightSent": 2614,
+   "internal": 1072,
+   "internalDelivered": 304100,
+   "internalReturned": 11600,
+   "internalShipped": 315700,
+   "ordered": 356400,
+   "payAid": 17,
+   "payCost": 39,
+   "payGrain": 2167,
+   "paySent": 17,
+   "private": 4436,
+   "processed": 2084205,
+   "procured": 11673,
+   "raised": 1687,
+   "repaid": 73,
+   "returned": 44,
+   "sent": 356400,
+   "smallEarned": 1024,
+   "smallSold": 194989,
+   "sold": 1060184
+  },
+  "loss": {
+   "12": {
+    "base": 56,
+    "delta": 0.0,
+    "size": 198,
+    "trial": 56
+   },
+   "180": {
+    "base": 114,
+    "delta": 6.0606060606060606,
+    "size": 198,
+    "trial": 126
+   },
+   "36": {
+    "base": 78,
+    "delta": 0.5050505050505051,
+    "size": 198,
+    "trial": 79
+   },
+   "90": {
+    "base": 100,
+    "delta": 1.0101010101010102,
+    "size": 198,
+    "trial": 102
+   }
+  },
+  "medianFinal": {
+   "gold": -8.82596,
+   "grain": -8.07094,
+   "population": -2.03468
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 22684,
+  "peak": {
+   "gold": 57.82973,
+   "grain": 14.80327,
+   "population": 2.18281
+  },
+  "rates": {
+   "hunger": [
+    0.06336287292620456,
+    0.07831968672125311,
+    0.014956813795048554
+   ],
+   "loss": [
+    57.57575757575758,
+    63.63636363636363,
+    6.060606060606055
+   ],
+   "pay": [
+    5.34657706620974,
+    2.092381630473478,
+    -3.254195435736262
+   ],
+   "winter": [
+    0.03903477643718949,
+    0.028312570781426953,
+    -0.01072220565576254
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 5862,
+   "realm": 28214,
+   "smallLoss": 3,
+   "world": 390
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 2351,
+   "cities": 112360,
+   "days": 1163070,
+   "gold": 33588821,
+   "grain": 2890085616,
+   "hidden": 0,
+   "hungry": 88,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3004551356,
+   "private": 77230841,
+   "returns": 0,
+   "shortage": 0,
+   "small": 198,
+   "smallLost": 126,
+   "wages": 5853,
+   "winterCities": 28256,
+   "winterHungry": 8
+  }
+ },
+ "196-06": {
+  "audit": {
+   "covered": 13552,
+   "goldDue": 495033,
+   "goldMissing": 3171,
+   "grainDue": 1006076,
+   "grainMissing": 0,
+   "inKind": 25204,
+   "inKindGrain": 4486508,
+   "issued": 19305,
+   "mines": 81,
+   "paid": 13552,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 8163,
+   "routine": 969,
+   "routineBooks": 0,
+   "shuCovered": 223,
+   "shuMissing": 153,
+   "surrenders": 42,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 5173,
+   "cities": 113268,
+   "days": 1308600,
+   "gold": 34301180,
+   "grain": 2823363064,
+   "hidden": 0,
+   "hungry": 288,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3030943794,
+   "private": 78090059,
+   "returns": 0,
+   "shortage": 0,
+   "small": 192,
+   "smallLost": 111,
+   "wages": 6300,
+   "winterCities": 28428,
+   "winterHungry": 49
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 52,
+   "carrierGrant": 3101,
+   "cost": 38,
+   "debtAid": 52,
+   "debtSent": 52,
+   "delivered": 1058,
+   "earlyBooked": 272,
+   "earlyReceived": 71800,
+   "earlyShipped": 80100,
+   "earned": 5760,
+   "exportIncome": 4653,
+   "external": 178,
+   "externalDelivered": 50600,
+   "externalReturned": 1500,
+   "externalShipped": 52100,
+   "freight": 19518,
+   "freightAid": 3101,
+   "freightSent": 3101,
+   "internal": 917,
+   "internalDelivered": 261400,
+   "internalPending": 300,
+   "internalReturned": 9200,
+   "internalShipped": 270900,
+   "ordered": 323000,
+   "payAid": 21,
+   "payCost": 32,
+   "payGrain": 1888,
+   "paySent": 21,
+   "pending": 1,
+   "private": 2651,
+   "processed": 2117588,
+   "procured": 7103,
+   "raised": 1860,
+   "repaid": 52,
+   "returned": 36,
+   "sent": 323000,
+   "smallEarned": 1274,
+   "smallSold": 236920,
+   "sold": 1054092
+  },
+  "loss": {
+   "12": {
+    "base": 40,
+    "delta": 0.0,
+    "size": 192,
+    "trial": 40
+   },
+   "180": {
+    "base": 111,
+    "delta": 1.5625,
+    "size": 192,
+    "trial": 114
+   },
+   "36": {
+    "base": 61,
+    "delta": 1.5625,
+    "size": 192,
+    "trial": 64
+   },
+   "90": {
+    "base": 89,
+    "delta": 3.6458333333333335,
+    "size": 192,
+    "trial": 96
+   }
+  },
+  "medianFinal": {
+   "gold": 0.85935,
+   "grain": 6.51711,
+   "population": -1.0613
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 23538,
+  "peak": {
+   "gold": 21.5403,
+   "grain": 16.69634,
+   "population": 1.68624
+  },
+  "rates": {
+   "hunger": [
+    0.25426422290496875,
+    0.027299786885534635,
+    -0.2269644360194341
+   ],
+   "loss": [
+    57.8125,
+    59.375,
+    1.5625
+   ],
+   "pay": [
+    4.567044531553484,
+    2.9237191116120966,
+    -1.6433254199413874
+   ],
+   "winter": [
+    0.1723652736738427,
+    0.01052927137442089,
+    -0.1618360022994218
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 5594,
+   "realm": 27486,
+   "smallLoss": 2,
+   "world": 485
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 2,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 93,
+    "cityTurns": 2388,
+    "officerTurns": 1023,
+    "present": 339,
+    "rate": 42.8391959798995
+   },
+   "pairedLeft": {
+    "cityTurns": 2388,
+    "officerTurns": 1023,
+    "present": 339,
+    "rate": 42.8391959798995
+   },
+   "pairedRight": {
+    "cityTurns": 2118,
+    "officerTurns": 225,
+    "present": 339,
+    "rate": 10.623229461756374
+   },
+   "right": {
+    "absent": 27,
+    "cityTurns": 2390,
+    "officerTurns": 225,
+    "present": 405,
+    "rate": 9.414225941422593
+   }
+  },
+  "trial": {
+   "arrears": 3320,
+   "cities": 113554,
+   "days": 1467110,
+   "gold": 33558011,
+   "grain": 2875261095,
+   "hidden": 0,
+   "hungry": 31,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3028424822,
+   "private": 76622768,
+   "returns": 0,
+   "shortage": 0,
+   "small": 192,
+   "smallLost": 114,
+   "wages": 6848,
+   "winterCities": 28492,
+   "winterHungry": 3
+  }
+ },
+ "197-07": {
+  "audit": {
+   "covered": 13654,
+   "goldDue": 480608,
+   "goldMissing": 2594,
+   "grainDue": 976398,
+   "grainMissing": 473,
+   "inKind": 25920,
+   "inKindGrain": 4624418,
+   "issued": 18662,
+   "mines": 72,
+   "paid": 13654,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7971,
+   "routine": 940,
+   "routineBooks": 0,
+   "shuCovered": 429,
+   "shuMissing": 16,
+   "surrenders": 34,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 3368,
+   "cities": 112851,
+   "days": 1256450,
+   "gold": 33023576,
+   "grain": 2869628487,
+   "hidden": 0,
+   "hungry": 33,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3000147625,
+   "private": 78286808,
+   "returns": 0,
+   "shortage": 0,
+   "small": 195,
+   "smallLost": 131,
+   "wages": 5755,
+   "winterCities": 28250,
+   "winterHungry": 10
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 1,
+   "borrowed": 126,
+   "carrierGrant": 3151,
+   "cost": 41,
+   "debtAid": 118,
+   "debtSent": 118,
+   "delivered": 1003,
+   "earlyBooked": 284,
+   "earlyReceived": 64600,
+   "earlyShipped": 84700,
+   "earned": 5797,
+   "exportIncome": 2733,
+   "external": 104,
+   "externalDelivered": 29100,
+   "externalPending": 1500,
+   "externalReturned": 600,
+   "externalShipped": 31200,
+   "freight": 20290,
+   "freightAid": 3151,
+   "freightSent": 3151,
+   "internal": 961,
+   "internalDelivered": 266500,
+   "internalPending": 7500,
+   "internalReturned": 9000,
+   "internalShipped": 283000,
+   "ordered": 314200,
+   "payAid": 19,
+   "payCost": 51,
+   "payGrain": 2533,
+   "paySent": 19,
+   "pending": 30,
+   "private": 7175,
+   "processed": 2124061,
+   "procured": 12715,
+   "raised": 1723,
+   "repaid": 125,
+   "returned": 32,
+   "sent": 314200,
+   "smallEarned": 1309,
+   "smallSold": 244113,
+   "sold": 1052445
+  },
+  "loss": {
+   "12": {
+    "base": 43,
+    "delta": 0.5128205128205128,
+    "size": 195,
+    "trial": 44
+   },
+   "180": {
+    "base": 131,
+    "delta": -8.717948717948717,
+    "size": 195,
+    "trial": 114
+   },
+   "36": {
+    "base": 80,
+    "delta": -4.615384615384615,
+    "size": 195,
+    "trial": 71
+   },
+   "90": {
+    "base": 105,
+    "delta": -4.615384615384615,
+    "size": 195,
+    "trial": 96
+   }
+  },
+  "medianFinal": {
+   "gold": -6.60258,
+   "grain": 6.91607,
+   "population": 1.47674
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 20772,
+  "peak": {
+   "gold": 25.17391,
+   "grain": 27.8034,
+   "population": 3.06933
+  },
+  "rates": {
+   "hunger": [
+    0.029242097987611983,
+    0.0760705155988784,
+    0.04682841761126641
+   ],
+   "loss": [
+    67.17948717948718,
+    58.46153846153846,
+    -8.717948717948723
+   ],
+   "pay": [
+    2.984466243099308,
+    3.123313843949298,
+    0.13884760084998993
+   ],
+   "winter": [
+    0.035398230088495575,
+    0.02472449844588867,
+    -0.010673731642606904
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 7923,
+   "realm": 25666,
+   "world": 475
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 87,
+    "cityTurns": 402,
+    "officerTurns": 552,
+    "present": 345,
+    "rate": 137.3134328358209
+   },
+   "pairedLeft": {
+    "cityTurns": 322,
+    "officerTurns": 90,
+    "present": 265,
+    "rate": 27.950310559006212
+   },
+   "pairedRight": {
+    "cityTurns": 875,
+    "officerTurns": 48,
+    "present": 265,
+    "rate": 5.485714285714286
+   },
+   "right": {
+    "absent": 167,
+    "cityTurns": 875,
+    "officerTurns": 48,
+    "present": 265,
+    "rate": 5.485714285714286
+   }
+  },
+  "trial": {
+   "arrears": 3531,
+   "cities": 113053,
+   "days": 1437060,
+   "gold": 32190470,
+   "grain": 2911627768,
+   "hidden": 0,
+   "hungry": 86,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3017661755,
+   "private": 79132376,
+   "returns": 0,
+   "shortage": 0,
+   "small": 195,
+   "smallLost": 114,
+   "wages": 5479,
+   "winterCities": 28312,
+   "winterHungry": 7
+  }
+ },
+ "198-03": {
+  "audit": {
+   "covered": 17477,
+   "goldDue": 488582,
+   "goldMissing": 2945,
+   "grainDue": 994291,
+   "grainMissing": 880,
+   "inKind": 26976,
+   "inKindGrain": 4851962,
+   "issued": 18220,
+   "mines": 75,
+   "paid": 17477,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7714,
+   "routine": 967,
+   "routineBooks": 0,
+   "surrenders": 34,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 7473,
+   "cities": 112957,
+   "days": 1548520,
+   "gold": 34589716,
+   "grain": 2794718336,
+   "hidden": 0,
+   "hungry": 127,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 2998160780,
+   "private": 72055883,
+   "returns": 0,
+   "shortage": 600,
+   "small": 189,
+   "smallLost": 119,
+   "wages": 7085,
+   "winterCities": 28416,
+   "winterHungry": 32
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 10,
+   "borrowed": 49,
+   "carrierGrant": 2200,
+   "cost": 0,
+   "debtAid": 39,
+   "debtSent": 39,
+   "delivered": 1091,
+   "earlyBooked": 274,
+   "earlyReceived": 71200,
+   "earlyShipped": 81100,
+   "earned": 5475,
+   "exportIncome": 4852,
+   "external": 177,
+   "externalDelivered": 52400,
+   "externalShipped": 52400,
+   "freight": 20518,
+   "freightAid": 2200,
+   "freightSent": 2200,
+   "internal": 958,
+   "internalDelivered": 271200,
+   "internalPending": 3300,
+   "internalReturned": 9900,
+   "internalShipped": 284400,
+   "ordered": 336800,
+   "payAid": 3,
+   "payCost": 4,
+   "payGrain": 329,
+   "paySent": 3,
+   "pending": 11,
+   "private": 836,
+   "processed": 2055110,
+   "procured": 4343,
+   "raised": 2393,
+   "repaid": 39,
+   "returned": 33,
+   "sent": 336800,
+   "smallEarned": 952,
+   "smallSold": 177850,
+   "sold": 1004040
+  },
+  "loss": {
+   "12": {
+    "base": 53,
+    "delta": 0.0,
+    "size": 189,
+    "trial": 53
+   },
+   "180": {
+    "base": 119,
+    "delta": 2.1164021164021163,
+    "size": 189,
+    "trial": 123
+   },
+   "36": {
+    "base": 79,
+    "delta": 1.5873015873015872,
+    "size": 189,
+    "trial": 82
+   },
+   "90": {
+    "base": 106,
+    "delta": -2.6455026455026456,
+    "size": 189,
+    "trial": 101
+   }
+  },
+  "medianFinal": {
+   "gold": -6.29749,
+   "grain": 2.56247,
+   "population": 0.5108
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 20748,
+  "peak": {
+   "gold": 31.43322,
+   "grain": 15.67119,
+   "population": 2.06247
+  },
+  "rates": {
+   "hunger": [
+    0.1124321644519596,
+    0.04578835214764983,
+    -0.06664381230430977
+   ],
+   "loss": [
+    62.96296296296296,
+    65.07936507936508,
+    2.1164021164021136
+   ],
+   "pay": [
+    6.615791849996016,
+    3.0871915890319284,
+    -3.528600260964088
+   ],
+   "winter": [
+    0.11261261261261261,
+    0.05593818830192637,
+    -0.05667442431068624
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 4391,
+   "realm": 21467,
+   "smallLoss": 1,
+   "world": 451
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 3506,
+   "cities": 113566,
+   "days": 1171110,
+   "gold": 32288769,
+   "grain": 2815955866,
+   "hidden": 0,
+   "hungry": 52,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3005296939,
+   "private": 70516551,
+   "returns": 0,
+   "shortage": 0,
+   "small": 189,
+   "smallLost": 123,
+   "wages": 5696,
+   "winterCities": 28603,
+   "winterHungry": 16
+  }
+ },
+ "200-01": {
+  "audit": {
+   "covered": 35685,
+   "goldDue": 537727,
+   "goldMissing": 1264,
+   "grainDue": 1091798,
+   "grainMissing": 61,
+   "inKind": 23566,
+   "inKindGrain": 4200397,
+   "issued": 18610,
+   "mines": 68,
+   "paid": 35685,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 8235,
+   "routine": 836,
+   "routineBooks": 0,
+   "shuCovered": 0,
+   "shuMissing": 0,
+   "surrenders": 31,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 4224,
+   "cities": 113199,
+   "days": 2253120,
+   "gold": 57194647,
+   "grain": 2969544270,
+   "hidden": 0,
+   "hungry": 88,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3032617783,
+   "private": 70874232,
+   "returns": 0,
+   "shortage": 0,
+   "small": 174,
+   "smallLost": 119,
+   "wages": 6985,
+   "winterCities": 28234,
+   "winterHungry": 15
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 36,
+   "carrierGrant": 2808,
+   "cost": 172,
+   "debtAid": 36,
+   "debtSent": 36,
+   "delivered": 894,
+   "earlyBooked": 249,
+   "earlyReceived": 67300,
+   "earlyShipped": 73000,
+   "earned": 5589,
+   "exportIncome": 3462,
+   "external": 132,
+   "externalDelivered": 37200,
+   "externalPending": 300,
+   "externalReturned": 600,
+   "externalShipped": 38100,
+   "freight": 16415,
+   "freightAid": 2808,
+   "freightSent": 2808,
+   "internal": 811,
+   "internalDelivered": 225800,
+   "internalPending": 10200,
+   "internalReturned": 3600,
+   "internalShipped": 239600,
+   "ordered": 277700,
+   "payAid": 30,
+   "payCost": 69,
+   "payGrain": 4005,
+   "paySent": 30,
+   "pending": 35,
+   "private": 5296,
+   "processed": 2084377,
+   "procured": 12324,
+   "raised": 2878,
+   "repaid": 36,
+   "returned": 14,
+   "sent": 277700,
+   "smallEarned": 902,
+   "smallSold": 170197,
+   "sold": 1007706
+  },
+  "loss": {
+   "12": {
+    "base": 36,
+    "delta": 0.0,
+    "size": 174,
+    "trial": 36
+   },
+   "180": {
+    "base": 119,
+    "delta": -9.770114942528735,
+    "size": 174,
+    "trial": 102
+   },
+   "36": {
+    "base": 53,
+    "delta": -0.5747126436781609,
+    "size": 174,
+    "trial": 52
+   },
+   "90": {
+    "base": 82,
+    "delta": 1.7241379310344827,
+    "size": 174,
+    "trial": 85
+   }
+  },
+  "medianFinal": {
+   "gold": -33.81899,
+   "grain": -7.10559,
+   "population": 0.3938
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 19070,
+  "peak": {
+   "gold": 39.63065,
+   "grain": 19.90326,
+   "population": 2.38747
+  },
+  "rates": {
+   "hunger": [
+    0.07773920264313289,
+    0.10109090269780853,
+    0.023351700054675642
+   ],
+   "loss": [
+    68.39080459770115,
+    58.62068965517241,
+    -9.770114942528735
+   ],
+   "pay": [
+    3.7314817268703786,
+    1.9057832786856423,
+    -1.8256984481847363
+   ],
+   "winter": [
+    0.05312743500743784,
+    0.04936182215640646,
+    -0.0037656128510313858
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 5228,
+   "realm": 18737,
+   "smallLoss": 1,
+   "world": 538
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 231,
+    "cityTurns": 934,
+    "officerTurns": 0,
+    "present": 201,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 524,
+    "officerTurns": 0,
+    "present": 145,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 506,
+    "officerTurns": 0,
+    "present": 145,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 248,
+    "cityTurns": 559,
+    "officerTurns": 0,
+    "present": 184,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 2168,
+   "cities": 113759,
+   "days": 2111760,
+   "gold": 50256908,
+   "grain": 2873014318,
+   "hidden": 0,
+   "hungry": 115,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3018045576,
+   "private": 69675231,
+   "returns": 0,
+   "shortage": 0,
+   "small": 174,
+   "smallLost": 102,
+   "wages": 7140,
+   "winterCities": 28362,
+   "winterHungry": 14
+  }
+ },
+ "201-05": {
+  "audit": {
+   "covered": 12593,
+   "goldDue": 474656,
+   "goldMissing": 7080,
+   "grainDue": 965698,
+   "grainMissing": 0,
+   "inKind": 18288,
+   "inKindGrain": 3221731,
+   "issued": 14632,
+   "mines": 79,
+   "paid": 12593,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6385,
+   "routine": 746,
+   "routineBooks": 0,
+   "shuCovered": 0,
+   "shuMissing": 0,
+   "surrenders": 20,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 4555,
+   "cities": 114475,
+   "days": 2047090,
+   "gold": 61557489,
+   "grain": 3111698305,
+   "hidden": 0,
+   "hungry": 83,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3036510168,
+   "private": 76462096,
+   "returns": 0,
+   "shortage": 900,
+   "small": 171,
+   "smallLost": 113,
+   "wages": 6761,
+   "winterCities": 28644,
+   "winterHungry": 21
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 14,
+   "carrierGrant": 1582,
+   "cost": 47,
+   "debtAid": 14,
+   "debtSent": 14,
+   "delivered": 763,
+   "earlyBooked": 202,
+   "earlyReceived": 54200,
+   "earlyShipped": 59600,
+   "earned": 6150,
+   "exportIncome": 3542,
+   "external": 138,
+   "externalDelivered": 38800,
+   "externalReturned": 2100,
+   "externalShipped": 40900,
+   "freight": 14761,
+   "freightAid": 1582,
+   "freightSent": 1582,
+   "internal": 658,
+   "internalDelivered": 186200,
+   "internalReturned": 7600,
+   "internalShipped": 193800,
+   "ordered": 234700,
+   "payAid": 0,
+   "payCost": 13,
+   "payGrain": 447,
+   "paySent": 0,
+   "private": 1713,
+   "processed": 2095191,
+   "procured": 3691,
+   "raised": 2436,
+   "repaid": 14,
+   "returned": 33,
+   "sent": 234700,
+   "smallEarned": 896,
+   "smallSold": 170287,
+   "sold": 1094165
+  },
+  "loss": {
+   "12": {
+    "base": 43,
+    "delta": 0.0,
+    "size": 171,
+    "trial": 43
+   },
+   "180": {
+    "base": 113,
+    "delta": -1.1695906432748537,
+    "size": 171,
+    "trial": 111
+   },
+   "36": {
+    "base": 67,
+    "delta": 0.5847953216374269,
+    "size": 171,
+    "trial": 68
+   },
+   "90": {
+    "base": 87,
+    "delta": -0.5847953216374269,
+    "size": 171,
+    "trial": 86
+   }
+  },
+  "medianFinal": {
+   "gold": 11.62486,
+   "grain": -1.7461,
+   "population": 0.60482
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 19127,
+  "peak": {
+   "gold": 71.25552,
+   "grain": 18.57458,
+   "population": 3.61914
+  },
+  "rates": {
+   "hunger": [
+    0.07250491373662371,
+    0.014862738240951216,
+    -0.05764217549567249
+   ],
+   "loss": [
+    66.08187134502924,
+    64.91228070175438,
+    -1.1695906432748586
+   ],
+   "pay": [
+    3.9790347237388075,
+    7.282741738066095,
+    3.3037070143272875
+   ],
+   "winter": [
+    0.07331378299120235,
+    0.017469079728879882,
+    -0.055844703262322465
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3677,
+   "realm": 19471,
+   "world": 437
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 266,
+    "cityTurns": 643,
+    "officerTurns": 0,
+    "present": 166,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 155,
+    "officerTurns": 0,
+    "present": 47,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 76,
+    "officerTurns": 0,
+    "present": 47,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 331,
+    "cityTurns": 266,
+    "officerTurns": 0,
+    "present": 101,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 8330,
+   "cities": 114380,
+   "days": 2132410,
+   "gold": 65395007,
+   "grain": 3139074813,
+   "hidden": 0,
+   "hungry": 17,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3031918245,
+   "private": 74126056,
+   "returns": 0,
+   "shortage": 0,
+   "small": 171,
+   "smallLost": 111,
+   "wages": 5577,
+   "winterCities": 28622,
+   "winterHungry": 5
+  }
+ },
+ "202-06": {
+  "audit": {
+   "covered": 18197,
+   "goldDue": 501358,
+   "goldMissing": 2352,
+   "grainDue": 1020038,
+   "grainMissing": 92,
+   "inKind": 24709,
+   "inKindGrain": 4337728,
+   "issued": 19168,
+   "mines": 77,
+   "paid": 18197,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 8018,
+   "routine": 900,
+   "routineBooks": 0,
+   "surrenders": 41,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 6797,
+   "cities": 114511,
+   "days": 1343840,
+   "gold": 41269768,
+   "grain": 3057906947,
+   "hidden": 0,
+   "hungry": 54,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3130533119,
+   "private": 79056217,
+   "returns": 0,
+   "shortage": 0,
+   "small": 174,
+   "smallLost": 115,
+   "wages": 5291,
+   "winterCities": 28672,
+   "winterHungry": 4
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 13,
+   "carrierGrant": 2354,
+   "cost": 40,
+   "debtAid": 13,
+   "debtSent": 13,
+   "delivered": 983,
+   "earlyBooked": 250,
+   "earlyReceived": 69400,
+   "earlyShipped": 74200,
+   "earned": 6110,
+   "exportIncome": 2988,
+   "external": 111,
+   "externalDelivered": 31800,
+   "externalReturned": 1200,
+   "externalShipped": 33000,
+   "freight": 17675,
+   "freightAid": 2354,
+   "freightSent": 2354,
+   "internal": 900,
+   "internalDelivered": 257200,
+   "internalReturned": 7200,
+   "internalShipped": 264400,
+   "ordered": 297400,
+   "payAid": 3,
+   "payCost": 5,
+   "payGrain": 234,
+   "paySent": 3,
+   "private": 1904,
+   "processed": 2176616,
+   "procured": 3447,
+   "raised": 3410,
+   "repaid": 13,
+   "returned": 28,
+   "sent": 297400,
+   "smallEarned": 910,
+   "smallSold": 177305,
+   "sold": 1104137
+  },
+  "loss": {
+   "12": {
+    "base": 36,
+    "delta": -1.1494252873563218,
+    "size": 174,
+    "trial": 34
+   },
+   "180": {
+    "base": 115,
+    "delta": -4.022988505747127,
+    "size": 174,
+    "trial": 108
+   },
+   "36": {
+    "base": 65,
+    "delta": -4.597701149425287,
+    "size": 174,
+    "trial": 57
+   },
+   "90": {
+    "base": 89,
+    "delta": -2.8735632183908044,
+    "size": 174,
+    "trial": 84
+   }
+  },
+  "medianFinal": {
+   "gold": 21.9083,
+   "grain": 5.5959,
+   "population": -1.60581
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 20055,
+  "peak": {
+   "gold": 58.18893,
+   "grain": 12.97699,
+   "population": 2.66683
+  },
+  "rates": {
+   "hunger": [
+    0.047157041681585174,
+    0.020172607353353914,
+    -0.02698443432823126
+   ],
+   "loss": [
+    66.0919540229885,
+    62.06896551724138,
+    -4.022988505747122
+   ],
+   "pay": [
+    5.935674302032119,
+    3.2881349985966883,
+    -2.6475393034354306
+   ],
+   "winter": [
+    0.013950892857142858,
+    0.007011147724882563,
+    -0.0069397451322602945
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 5890,
+   "realm": 25858,
+   "smallLoss": 1,
+   "world": 343
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 3749,
+   "cities": 114016,
+   "days": 1576850,
+   "gold": 43933967,
+   "grain": 3089780213,
+   "hidden": 0,
+   "hungry": 23,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3130851821,
+   "private": 78924909,
+   "returns": 0,
+   "shortage": 0,
+   "small": 174,
+   "smallLost": 108,
+   "wages": 7605,
+   "winterCities": 28526,
+   "winterHungry": 2
+  }
+ },
+ "207-09": {
+  "audit": {
+   "covered": 44479,
+   "goldDue": 513573,
+   "goldMissing": 6005,
+   "grainDue": 1041925,
+   "grainMissing": 1164,
+   "inKind": 22957,
+   "inKindGrain": 3985493,
+   "issued": 15395,
+   "mines": 74,
+   "paid": 44479,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6495,
+   "routine": 760,
+   "routineBooks": 0,
+   "shuCovered": 303,
+   "shuMissing": 39,
+   "surrenders": 37,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 8057,
+   "cities": 114546,
+   "days": 2341330,
+   "gold": 64322202,
+   "grain": 3199345116,
+   "hidden": 0,
+   "hungry": 191,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3192024916,
+   "private": 83303871,
+   "returns": 0,
+   "shortage": 0,
+   "small": 171,
+   "smallLost": 120,
+   "wages": 5731,
+   "winterCities": 28595,
+   "winterHungry": 25
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 127,
+   "carrierGrant": 2623,
+   "cost": 24,
+   "debtAid": 126,
+   "debtSent": 126,
+   "delivered": 770,
+   "earlyBooked": 222,
+   "earlyReceived": 55600,
+   "earlyShipped": 65100,
+   "earned": 6536,
+   "exportIncome": 2055,
+   "external": 77,
+   "externalDelivered": 22300,
+   "externalPending": 300,
+   "externalReturned": 300,
+   "externalShipped": 22900,
+   "freight": 15056,
+   "freightAid": 2623,
+   "freightSent": 2623,
+   "internal": 752,
+   "internalDelivered": 204400,
+   "internalPending": 8800,
+   "internalReturned": 7400,
+   "internalShipped": 220600,
+   "ordered": 243500,
+   "payAid": 51,
+   "payCost": 53,
+   "payGrain": 4158,
+   "paySent": 51,
+   "pending": 32,
+   "private": 6623,
+   "processed": 2200893,
+   "procured": 13408,
+   "raised": 2675,
+   "repaid": 127,
+   "returned": 27,
+   "sent": 243500,
+   "smallEarned": 719,
+   "smallSold": 141577,
+   "sold": 1168380
+  },
+  "loss": {
+   "12": {
+    "base": 55,
+    "delta": 0.0,
+    "size": 171,
+    "trial": 55
+   },
+   "180": {
+    "base": 120,
+    "delta": 1.1695906432748537,
+    "size": 171,
+    "trial": 122
+   },
+   "36": {
+    "base": 79,
+    "delta": 0.0,
+    "size": 171,
+    "trial": 79
+   },
+   "90": {
+    "base": 102,
+    "delta": 0.5847953216374269,
+    "size": 171,
+    "trial": 103
+   }
+  },
+  "medianFinal": {
+   "gold": -3.08252,
+   "grain": 2.46144,
+   "population": -0.05415
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17015,
+  "peak": {
+   "gold": 69.87707,
+   "grain": 14.62301,
+   "population": 2.24516
+  },
+  "rates": {
+   "hunger": [
+    0.1667452377210902,
+    0.10418746798405931,
+    -0.0625577697370309
+   ],
+   "loss": [
+    70.17543859649123,
+    71.34502923976608,
+    1.1695906432748444
+   ],
+   "pay": [
+    7.033855394339392,
+    5.851862785104665,
+    -1.1819926092347268
+   ],
+   "winter": [
+    0.08742787200559539,
+    0.048677027919752446,
+    -0.03875084408584294
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3411,
+   "realm": 16752,
+   "smallLoss": 1,
+   "world": 481
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 281,
+    "cityTurns": 450,
+    "officerTurns": 25,
+    "present": 151,
+    "rate": 5.555555555555555
+   },
+   "pairedLeft": {
+    "cityTurns": 364,
+    "officerTurns": 25,
+    "present": 103,
+    "rate": 6.868131868131868
+   },
+   "pairedRight": {
+    "cityTurns": 259,
+    "officerTurns": 111,
+    "present": 103,
+    "rate": 42.857142857142854
+   },
+   "right": {
+    "absent": 294,
+    "cityTurns": 296,
+    "officerTurns": 111,
+    "present": 138,
+    "rate": 37.5
+   }
+  },
+  "trial": {
+   "arrears": 6740,
+   "cities": 115177,
+   "days": 2487580,
+   "gold": 66044302,
+   "grain": 3273894041,
+   "hidden": 0,
+   "hungry": 120,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3195733329,
+   "private": 79459364,
+   "returns": 0,
+   "shortage": 0,
+   "small": 171,
+   "smallLost": 122,
+   "wages": 7392,
+   "winterCities": 28761,
+   "winterHungry": 14
+  }
+ },
+ "208-10": {
+  "audit": {
+   "covered": 45538,
+   "goldDue": 526546,
+   "goldMissing": 4976,
+   "grainDue": 1067490,
+   "grainMissing": 0,
+   "inKind": 21790,
+   "inKindGrain": 3794125,
+   "issued": 16581,
+   "mines": 73,
+   "paid": 45538,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7625,
+   "routine": 749,
+   "routineBooks": 0,
+   "surrenders": 44,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 3176,
+   "cities": 116615,
+   "days": 2216020,
+   "gold": 63848203,
+   "grain": 3286527456,
+   "hidden": 0,
+   "hungry": 129,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3258275802,
+   "private": 73359618,
+   "returns": 0,
+   "shortage": 0,
+   "small": 183,
+   "smallLost": 137,
+   "wages": 5532,
+   "winterCities": 29049,
+   "winterHungry": 12
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 36,
+   "carrierGrant": 3160,
+   "cost": 50,
+   "debtAid": 36,
+   "debtSent": 36,
+   "delivered": 682,
+   "earlyBooked": 198,
+   "earlyReceived": 50500,
+   "earlyShipped": 58900,
+   "earned": 6675,
+   "exportIncome": 2715,
+   "external": 102,
+   "externalDelivered": 29300,
+   "externalPending": 900,
+   "externalReturned": 300,
+   "externalShipped": 30500,
+   "freight": 14177,
+   "freightAid": 3160,
+   "freightSent": 3160,
+   "internal": 622,
+   "internalDelivered": 172300,
+   "internalPending": 7500,
+   "internalReturned": 3900,
+   "internalShipped": 183700,
+   "ordered": 214200,
+   "payAid": 8,
+   "payCost": 26,
+   "payGrain": 1201,
+   "paySent": 8,
+   "pending": 28,
+   "private": 5028,
+   "processed": 2247260,
+   "procured": 6006,
+   "raised": 1721,
+   "repaid": 36,
+   "returned": 14,
+   "sent": 214200,
+   "smallEarned": 822,
+   "smallSold": 159005,
+   "sold": 1176962
+  },
+  "loss": {
+   "12": {
+    "base": 51,
+    "delta": 0.546448087431694,
+    "size": 183,
+    "trial": 52
+   },
+   "180": {
+    "base": 137,
+    "delta": -0.546448087431694,
+    "size": 183,
+    "trial": 136
+   },
+   "36": {
+    "base": 86,
+    "delta": -4.371584699453552,
+    "size": 183,
+    "trial": 78
+   },
+   "90": {
+    "base": 107,
+    "delta": -1.092896174863388,
+    "size": 183,
+    "trial": 105
+   }
+  },
+  "medianFinal": {
+   "gold": -8.35237,
+   "grain": 5.50789,
+   "population": 1.06339
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 16043,
+  "peak": {
+   "gold": 22.28282,
+   "grain": 10.79477,
+   "population": 2.65081
+  },
+  "rates": {
+   "hunger": [
+    0.11062041761351456,
+    0.04220136077857204,
+    -0.06841905683494251
+   ],
+   "loss": [
+    74.86338797814207,
+    74.31693989071039,
+    -0.5464480874316848
+   ],
+   "pay": [
+    2.7234918320970714,
+    4.257169925071054,
+    1.5336780929739824
+   ],
+   "winter": [
+    0.041309511515026334,
+    0.01728429203539823,
+    -0.024025219479628105
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 2,
+   "oneSided": 4445,
+   "realm": 15995,
+   "world": 407
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 2,
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 4943,
+   "cities": 116110,
+   "days": 2422470,
+   "gold": 60704535,
+   "grain": 3281204132,
+   "hidden": 0,
+   "hungry": 49,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3248664043,
+   "private": 75404268,
+   "returns": 0,
+   "shortage": 0,
+   "small": 183,
+   "smallLost": 136,
+   "wages": 6116,
+   "winterCities": 28928,
+   "winterHungry": 5
+  }
+ },
+ "209-06": {
+  "audit": {
+   "covered": 44523,
+   "goldDue": 533015,
+   "goldMissing": 15031,
+   "grainDue": 1077522,
+   "grainMissing": 616,
+   "inKind": 21745,
+   "inKindGrain": 3899994,
+   "issued": 12099,
+   "mines": 60,
+   "paid": 44523,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5871,
+   "routine": 665,
+   "routineBooks": 0,
+   "shuCovered": 107,
+   "shuMissing": 9870,
+   "surrenders": 32,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 19538,
+   "cities": 116578,
+   "days": 3379280,
+   "gold": 81818488,
+   "grain": 3441454216,
+   "hidden": 0,
+   "hungry": 275,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3260504628,
+   "private": 73535657,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 108,
+   "wages": 6120,
+   "winterCities": 29174,
+   "winterHungry": 55
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 327,
+   "carrierGrant": 3219,
+   "cost": 272,
+   "debtAid": 327,
+   "debtSent": 327,
+   "delivered": 717,
+   "earlyBooked": 203,
+   "earlyReceived": 53900,
+   "earlyShipped": 59700,
+   "earned": 6790,
+   "exportIncome": 3832,
+   "external": 145,
+   "externalDelivered": 41400,
+   "externalReturned": 1500,
+   "externalShipped": 42900,
+   "freight": 13288,
+   "freightAid": 3219,
+   "freightSent": 3219,
+   "internal": 592,
+   "internalDelivered": 168200,
+   "internalReturned": 4500,
+   "internalShipped": 172700,
+   "ordered": 215600,
+   "payAid": 105,
+   "payCost": 169,
+   "payGrain": 10236,
+   "paySent": 105,
+   "private": 33044,
+   "processed": 2258429,
+   "procured": 47789,
+   "raised": 3081,
+   "repaid": 327,
+   "returned": 20,
+   "sent": 215600,
+   "smallEarned": 847,
+   "smallSold": 161889,
+   "sold": 1194962
+  },
+  "loss": {
+   "12": {
+    "base": 45,
+    "delta": 0.0,
+    "size": 162,
+    "trial": 45
+   },
+   "180": {
+    "base": 108,
+    "delta": -1.2345679012345678,
+    "size": 162,
+    "trial": 106
+   },
+   "36": {
+    "base": 61,
+    "delta": 0.0,
+    "size": 162,
+    "trial": 61
+   },
+   "90": {
+    "base": 78,
+    "delta": -0.6172839506172839,
+    "size": 162,
+    "trial": 77
+   }
+  },
+  "medianFinal": {
+   "gold": -0.55585,
+   "grain": 16.19697,
+   "population": -0.43957
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17630,
+  "peak": {
+   "gold": 13.07393,
+   "grain": 19.93257,
+   "population": 2.63714
+  },
+  "rates": {
+   "hunger": [
+    0.23589356482355162,
+    0.31138981359620826,
+    0.07549624877265665
+   ],
+   "loss": [
+    66.66666666666667,
+    65.4320987654321,
+    -1.2345679012345698
+   ],
+   "pay": [
+    16.75959443462746,
+    14.323071232570342,
+    -2.436523202057117
+   ],
+   "winter": [
+    0.18852402824432715,
+    0.12027491408934708,
+    -0.06824911415498007
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3722,
+   "realm": 15250,
+   "smallLoss": 1,
+   "world": 379
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 237,
+    "cityTurns": 205,
+    "officerTurns": 9969,
+    "present": 195,
+    "rate": 4862.926829268293
+   },
+   "pairedLeft": {
+    "cityTurns": 180,
+    "officerTurns": 8844,
+    "present": 170,
+    "rate": 4913.333333333333
+   },
+   "pairedRight": {
+    "cityTurns": 199,
+    "officerTurns": 8458,
+    "present": 170,
+    "rate": 4250.251256281407
+   },
+   "right": {
+    "absent": 195,
+    "cityTurns": 266,
+    "officerTurns": 11283,
+    "present": 237,
+    "rate": 4241.729323308271
+   }
+  },
+  "trial": {
+   "arrears": 16651,
+   "cities": 116253,
+   "days": 3470480,
+   "gold": 82189549,
+   "grain": 3492775252,
+   "hidden": 0,
+   "hungry": 362,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3247425753,
+   "private": 75050807,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 106,
+   "wages": 5846,
+   "winterCities": 29100,
+   "winterHungry": 35
+  }
+ },
+ "210-11": {
+  "audit": {
+   "covered": 42746,
+   "goldDue": 517785,
+   "goldMissing": 22875,
+   "grainDue": 1049155,
+   "grainMissing": 711,
+   "inKind": 19545,
+   "inKindGrain": 3382251,
+   "issued": 10713,
+   "mines": 71,
+   "paid": 42746,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5728,
+   "routine": 729,
+   "routineBooks": 0,
+   "shuCovered": 4255,
+   "shuMissing": 19905,
+   "surrenders": 24,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 30302,
+   "cities": 117036,
+   "days": 2690090,
+   "gold": 79055501,
+   "grain": 3305100681,
+   "hidden": 0,
+   "hungry": 281,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3256585297,
+   "private": 80730981,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 115,
+   "wages": 6563,
+   "winterCities": 29164,
+   "winterHungry": 36
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 198,
+   "carrierGrant": 3100,
+   "cost": 89,
+   "debtAid": 198,
+   "debtSent": 198,
+   "delivered": 736,
+   "earlyBooked": 205,
+   "earlyReceived": 52700,
+   "earlyShipped": 60100,
+   "earned": 5857,
+   "exportIncome": 1153,
+   "external": 43,
+   "externalDelivered": 12400,
+   "externalPending": 300,
+   "externalShipped": 12700,
+   "freight": 13972,
+   "freightAid": 3100,
+   "freightSent": 3100,
+   "internal": 743,
+   "internalDelivered": 204300,
+   "internalPending": 8700,
+   "internalReturned": 5500,
+   "internalShipped": 218500,
+   "ordered": 231200,
+   "payAid": 43,
+   "payCost": 84,
+   "payGrain": 5574,
+   "paySent": 43,
+   "pending": 31,
+   "private": 19435,
+   "processed": 2217320,
+   "procured": 23304,
+   "raised": 2899,
+   "repaid": 198,
+   "returned": 19,
+   "sent": 231200,
+   "smallEarned": 567,
+   "smallSold": 114442,
+   "sold": 1059855
+  },
+  "loss": {
+   "12": {
+    "base": 41,
+    "delta": 0.0,
+    "size": 162,
+    "trial": 41
+   },
+   "180": {
+    "base": 115,
+    "delta": -3.0864197530864197,
+    "size": 162,
+    "trial": 110
+   },
+   "36": {
+    "base": 71,
+    "delta": 0.6172839506172839,
+    "size": 162,
+    "trial": 72
+   },
+   "90": {
+    "base": 101,
+    "delta": -3.7037037037037037,
+    "size": 162,
+    "trial": 95
+   }
+  },
+  "medianFinal": {
+   "gold": -4.73551,
+   "grain": -0.57548,
+   "population": 0.35387
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15933,
+  "peak": {
+   "gold": 19.73336,
+   "grain": 11.5592,
+   "population": 3.47213
+  },
+  "rates": {
+   "hunger": [
+    0.24009706415120133,
+    0.1802479049384509,
+    -0.05984915921275044
+   ],
+   "loss": [
+    70.98765432098766,
+    67.90123456790124,
+    -3.0864197530864175
+   ],
+   "pay": [
+    25.891178782596807,
+    17.226061625989868,
+    -8.66511715660694
+   ],
+   "winter": [
+    0.12343985735838706,
+    0.09941720946177579,
+    -0.024022647896611266
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3466,
+   "realm": 16521,
+   "smallLoss": 1,
+   "world": 280
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 110,
+    "cityTurns": 2059,
+    "officerTurns": 23809,
+    "present": 322,
+    "rate": 1156.338028169014
+   },
+   "pairedLeft": {
+    "cityTurns": 1921,
+    "officerTurns": 18792,
+    "present": 261,
+    "rate": 978.2404997397189
+   },
+   "pairedRight": {
+    "cityTurns": 2510,
+    "officerTurns": 17275,
+    "present": 261,
+    "rate": 688.2470119521912
+   },
+   "right": {
+    "absent": 163,
+    "cityTurns": 2525,
+    "officerTurns": 17846,
+    "present": 269,
+    "rate": 706.7722772277227
+   }
+  },
+  "trial": {
+   "arrears": 20165,
+   "cities": 117061,
+   "days": 3115630,
+   "gold": 76152189,
+   "grain": 3260438177,
+   "hidden": 0,
+   "hungry": 211,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3259572707,
+   "private": 81866223,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 110,
+   "wages": 6508,
+   "winterCities": 29170,
+   "winterHungry": 29
+  }
+ },
+ "211-07-tongguan": {
+  "audit": {
+   "covered": 36539,
+   "goldDue": 569497,
+   "goldMissing": 2834,
+   "grainDue": 1155469,
+   "grainMissing": 53,
+   "inKind": 25937,
+   "inKindGrain": 4536460,
+   "issued": 16888,
+   "mines": 73,
+   "paid": 36539,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7239,
+   "routine": 860,
+   "routineBooks": 0,
+   "shuCovered": 11661,
+   "shuMissing": 16,
+   "surrenders": 31,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2304,
+   "cities": 117696,
+   "days": 1588100,
+   "gold": 51264322,
+   "grain": 3186534947,
+   "hidden": 0,
+   "hungry": 77,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3395335585,
+   "private": 81890533,
+   "returns": 0,
+   "shortage": 0,
+   "small": 165,
+   "smallLost": 93,
+   "wages": 6354,
+   "winterCities": 29441,
+   "winterHungry": 23
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 28,
+   "carrierGrant": 3584,
+   "cost": 127,
+   "debtAid": 28,
+   "debtSent": 28,
+   "delivered": 1005,
+   "earlyBooked": 283,
+   "earlyReceived": 66400,
+   "earlyShipped": 83500,
+   "earned": 6305,
+   "exportIncome": 4747,
+   "external": 175,
+   "externalDelivered": 50900,
+   "externalPending": 900,
+   "externalReturned": 300,
+   "externalShipped": 52100,
+   "freight": 20613,
+   "freightAid": 3584,
+   "freightSent": 3584,
+   "internal": 891,
+   "internalDelivered": 247500,
+   "internalPending": 7800,
+   "internalReturned": 9300,
+   "internalShipped": 264600,
+   "ordered": 316700,
+   "payAid": 6,
+   "payCost": 39,
+   "payGrain": 1800,
+   "paySent": 6,
+   "pending": 29,
+   "private": 6996,
+   "processed": 2373682,
+   "procured": 9990,
+   "raised": 2660,
+   "repaid": 28,
+   "returned": 32,
+   "sent": 316700,
+   "smallEarned": 854,
+   "smallSold": 165534,
+   "sold": 1122881
+  },
+  "loss": {
+   "12": {
+    "base": 40,
+    "delta": 0.0,
+    "size": 165,
+    "trial": 40
+   },
+   "180": {
+    "base": 93,
+    "delta": 3.6363636363636362,
+    "size": 165,
+    "trial": 99
+   },
+   "36": {
+    "base": 57,
+    "delta": 0.6060606060606061,
+    "size": 165,
+    "trial": 58
+   },
+   "90": {
+    "base": 67,
+    "delta": 3.6363636363636362,
+    "size": 165,
+    "trial": 73
+   }
+  },
+  "medianFinal": {
+   "gold": -6.54318,
+   "grain": -2.80225,
+   "population": 0.4336
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 21094,
+  "peak": {
+   "gold": 35.55056,
+   "grain": 16.80062,
+   "population": 5.72756
+  },
+  "rates": {
+   "hunger": [
+    0.06542278412180533,
+    0.05604571972045074,
+    -0.009377064401354586
+   ],
+   "loss": [
+    56.36363636363637,
+    60.0,
+    3.636363636363633
+   ],
+   "pay": [
+    1.9575856443719413,
+    2.14757007837909,
+    0.1899844340071486
+   ],
+   "winter": [
+    0.07812234638769064,
+    0.02037143924218246,
+    -0.05775090714550818
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 2426,
+   "realm": 16472,
+   "smallLoss": 1,
+   "world": 442
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 7069,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 7069,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 7015,
+    "officerTurns": 48,
+    "present": 432,
+    "rate": 0.684248039914469
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 7015,
+    "officerTurns": 48,
+    "present": 432,
+    "rate": 0.684248039914469
+   }
+  },
+  "trial": {
+   "arrears": 2529,
+   "cities": 117761,
+   "days": 1737950,
+   "gold": 49158330,
+   "grain": 3137280527,
+   "hidden": 0,
+   "hungry": 66,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3403385980,
+   "private": 83314826,
+   "returns": 0,
+   "shortage": 0,
+   "small": 165,
+   "smallLost": 99,
+   "wages": 8117,
+   "winterCities": 29453,
+   "winterHungry": 6
+  }
+ },
+ "212-06": {
+  "audit": {
+   "covered": 52378,
+   "goldDue": 588700,
+   "goldMissing": 10484,
+   "grainDue": 1195681,
+   "grainMissing": 5158,
+   "inKind": 33335,
+   "inKindGrain": 5763870,
+   "issued": 18693,
+   "mines": 65,
+   "paid": 52378,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7378,
+   "routine": 925,
+   "routineBooks": 0,
+   "shuCovered": 6086,
+   "shuMissing": 207,
+   "surrenders": 27,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 7752,
+   "cities": 117744,
+   "days": 1741370,
+   "gold": 48084140,
+   "grain": 3089295582,
+   "hidden": 0,
+   "hungry": 169,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3388072645,
+   "private": 84817381,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 105,
+   "wages": 7433,
+   "winterCities": 29487,
+   "winterHungry": 29
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 14,
+   "borrowed": 150,
+   "carrierGrant": 2917,
+   "cost": 64,
+   "debtAid": 117,
+   "debtSent": 117,
+   "delivered": 997,
+   "earlyBooked": 255,
+   "earlyReceived": 66300,
+   "earlyShipped": 75700,
+   "earned": 6363,
+   "exportIncome": 4451,
+   "external": 168,
+   "externalDelivered": 48500,
+   "externalPending": 300,
+   "externalReturned": 1200,
+   "externalShipped": 50000,
+   "freight": 18803,
+   "freightAid": 2917,
+   "freightSent": 2917,
+   "internal": 867,
+   "internalDelivered": 247000,
+   "internalReturned": 9800,
+   "internalShipped": 256800,
+   "ordered": 306800,
+   "payAid": 20,
+   "payCost": 53,
+   "payGrain": 2316,
+   "paySent": 20,
+   "pending": 1,
+   "private": 18414,
+   "processed": 2366172,
+   "procured": 17695,
+   "raised": 2656,
+   "repaid": 136,
+   "returned": 37,
+   "sent": 306800,
+   "smallEarned": 986,
+   "smallSold": 183197,
+   "sold": 1145061
+  },
+  "loss": {
+   "12": {
+    "base": 50,
+    "delta": -0.6172839506172839,
+    "size": 162,
+    "trial": 49
+   },
+   "180": {
+    "base": 105,
+    "delta": -5.555555555555555,
+    "size": 162,
+    "trial": 96
+   },
+   "36": {
+    "base": 71,
+    "delta": 0.0,
+    "size": 162,
+    "trial": 71
+   },
+   "90": {
+    "base": 85,
+    "delta": -3.0864197530864197,
+    "size": 162,
+    "trial": 80
+   }
+  },
+  "medianFinal": {
+   "gold": -7.70228,
+   "grain": 20.76584,
+   "population": -0.6269
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 18830,
+  "peak": {
+   "gold": 28.37317,
+   "grain": 26.51869,
+   "population": 7.09719
+  },
+  "rates": {
+   "hunger": [
+    0.1435317298545998,
+    0.11525716755510733,
+    -0.028274562299492476
+   ],
+   "loss": [
+    64.81481481481481,
+    59.25925925925926,
+    -5.55555555555555
+   ],
+   "pay": [
+    6.5837749694251935,
+    8.75700229666856,
+    2.1732273272433664
+   ],
+   "winter": [
+    0.09834842472954183,
+    0.10157096424702058,
+    0.0032225395174787508
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 2,
+   "oneSided": 3545,
+   "realm": 20866,
+   "world": 569
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 2,
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 4929,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 4929,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 6792,
+    "officerTurns": 387,
+    "present": 432,
+    "rate": 5.6978798586572434
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 6792,
+    "officerTurns": 387,
+    "present": 432,
+    "rate": 5.6978798586572434
+   }
+  },
+  "trial": {
+   "arrears": 10333,
+   "cities": 117997,
+   "days": 1560360,
+   "gold": 44997036,
+   "grain": 3145933286,
+   "hidden": 0,
+   "hungry": 136,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3399224559,
+   "private": 80046874,
+   "returns": 0,
+   "shortage": 0,
+   "small": 162,
+   "smallLost": 96,
+   "wages": 7754,
+   "winterCities": 29536,
+   "winterHungry": 30
+  }
+ },
+ "212-12": {
+  "audit": {
+   "covered": 50583,
+   "goldDue": 551235,
+   "goldMissing": 5089,
+   "grainDue": 1118517,
+   "grainMissing": 623,
+   "inKind": 26621,
+   "inKindGrain": 4610964,
+   "issued": 17238,
+   "mines": 68,
+   "paid": 50583,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7000,
+   "routine": 764,
+   "routineBooks": 0,
+   "shuCovered": 5901,
+   "shuMissing": 4996,
+   "surrenders": 35,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2453,
+   "cities": 117206,
+   "days": 1740290,
+   "gold": 65759428,
+   "grain": 3181901339,
+   "hidden": 0,
+   "hungry": 177,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3300460856,
+   "private": 86112666,
+   "returns": 0,
+   "shortage": 0,
+   "small": 165,
+   "smallLost": 122,
+   "wages": 5356,
+   "winterCities": 29199,
+   "winterHungry": 16
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 132,
+   "carrierGrant": 3232,
+   "cost": 235,
+   "debtAid": 132,
+   "debtSent": 132,
+   "delivered": 764,
+   "earlyBooked": 210,
+   "earlyReceived": 56100,
+   "earlyShipped": 61700,
+   "earned": 6562,
+   "exportIncome": 2303,
+   "external": 89,
+   "externalDelivered": 25200,
+   "externalPending": 1200,
+   "externalShipped": 26400,
+   "freight": 14816,
+   "freightAid": 3232,
+   "freightSent": 3232,
+   "internal": 720,
+   "internalDelivered": 199500,
+   "internalPending": 9300,
+   "internalReturned": 2800,
+   "internalShipped": 211600,
+   "ordered": 238000,
+   "payAid": 120,
+   "payCost": 143,
+   "payGrain": 10422,
+   "paySent": 120,
+   "pending": 35,
+   "private": 27674,
+   "processed": 2286577,
+   "procured": 27313,
+   "raised": 2445,
+   "repaid": 132,
+   "returned": 10,
+   "sent": 238000,
+   "smallEarned": 551,
+   "smallSold": 111318,
+   "sold": 1158105
+  },
+  "loss": {
+   "12": {
+    "base": 47,
+    "delta": 0.0,
+    "size": 165,
+    "trial": 47
+   },
+   "180": {
+    "base": 122,
+    "delta": -2.4242424242424243,
+    "size": 165,
+    "trial": 118
+   },
+   "36": {
+    "base": 81,
+    "delta": 0.6060606060606061,
+    "size": 165,
+    "trial": 82
+   },
+   "90": {
+    "base": 101,
+    "delta": 1.2121212121212122,
+    "size": 165,
+    "trial": 103
+   }
+  },
+  "medianFinal": {
+   "gold": 14.36477,
+   "grain": 11.10762,
+   "population": 0.67269
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15097,
+  "peak": {
+   "gold": 36.41412,
+   "grain": 13.65109,
+   "population": 3.29221
+  },
+  "rates": {
+   "hunger": [
+    0.15101615958227393,
+    0.20574902034439482,
+    0.05473286076212089
+   ],
+   "loss": [
+    73.93939393939394,
+    71.51515151515152,
+    -2.424242424242422
+   ],
+   "pay": [
+    2.092896268109141,
+    5.456190825813391,
+    3.36329455770425
+   ],
+   "winter": [
+    0.05479639713688825,
+    0.027440488440694244,
+    -0.027355908696194003
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 2,
+   "oneSided": 2649,
+   "realm": 11627,
+   "world": 396
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 2,
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 3382,
+    "officerTurns": 648,
+    "present": 432,
+    "rate": 19.16026020106446
+   },
+   "pairedLeft": {
+    "cityTurns": 3128,
+    "officerTurns": 648,
+    "present": 399,
+    "rate": 20.71611253196931
+   },
+   "pairedRight": {
+    "cityTurns": 2954,
+    "officerTurns": 6097,
+    "present": 399,
+    "rate": 206.39810426540285
+   },
+   "right": {
+    "absent": 33,
+    "cityTurns": 2954,
+    "officerTurns": 6097,
+    "present": 399,
+    "rate": 206.39810426540285
+   }
+  },
+  "trial": {
+   "arrears": 6391,
+   "cities": 117133,
+   "days": 2016910,
+   "gold": 64917466,
+   "grain": 3219649691,
+   "hidden": 0,
+   "hungry": 241,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3312370584,
+   "private": 80123153,
+   "returns": 0,
+   "shortage": 0,
+   "small": 165,
+   "smallLost": 118,
+   "wages": 5924,
+   "winterCities": 29154,
+   "winterHungry": 8
+  }
+ },
+ "215-08": {
+  "audit": {
+   "covered": 83262,
+   "goldDue": 596249,
+   "goldMissing": 82,
+   "grainDue": 1208190,
+   "grainMissing": 0,
+   "inKind": 24583,
+   "inKindGrain": 4348425,
+   "issued": 14063,
+   "mines": 64,
+   "paid": 83262,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7077,
+   "routine": 802,
+   "routineBooks": 0,
+   "shuCovered": 38632,
+   "shuMissing": 0,
+   "surrenders": 38,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2280,
+   "cities": 118608,
+   "days": 2186650,
+   "gold": 65904558,
+   "grain": 3080585563,
+   "hidden": 0,
+   "hungry": 159,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3216325626,
+   "private": 109643172,
+   "returns": 0,
+   "shortage": 0,
+   "small": 159,
+   "smallLost": 88,
+   "wages": 6530,
+   "winterCities": 29623,
+   "winterHungry": 32
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 155,
+   "carrierGrant": 2940,
+   "cost": 66,
+   "debtAid": 155,
+   "debtSent": 155,
+   "delivered": 733,
+   "earlyBooked": 223,
+   "earlyReceived": 52600,
+   "earlyShipped": 66400,
+   "earned": 6020,
+   "exportIncome": 4270,
+   "external": 165,
+   "externalDelivered": 46200,
+   "externalPending": 1200,
+   "externalReturned": 1500,
+   "externalShipped": 48900,
+   "freight": 14205,
+   "freightAid": 2940,
+   "freightSent": 2940,
+   "internal": 622,
+   "internalDelivered": 170400,
+   "internalPending": 6300,
+   "internalReturned": 7200,
+   "internalShipped": 183900,
+   "ordered": 232800,
+   "payAid": 28,
+   "payCost": 54,
+   "payGrain": 2985,
+   "paySent": 28,
+   "pending": 25,
+   "private": 9300,
+   "processed": 2223132,
+   "procured": 17940,
+   "raised": 3943,
+   "repaid": 155,
+   "returned": 29,
+   "sent": 232800,
+   "smallEarned": 834,
+   "smallSold": 162669,
+   "sold": 1104596
+  },
+  "loss": {
+   "12": {
+    "base": 33,
+    "delta": 0.0,
+    "size": 159,
+    "trial": 33
+   },
+   "180": {
+    "base": 88,
+    "delta": 7.547169811320755,
+    "size": 159,
+    "trial": 100
+   },
+   "36": {
+    "base": 53,
+    "delta": -1.2578616352201257,
+    "size": 159,
+    "trial": 51
+   },
+   "90": {
+    "base": 67,
+    "delta": 5.660377358490566,
+    "size": 159,
+    "trial": 76
+   }
+  },
+  "medianFinal": {
+   "gold": 5.10467,
+   "grain": -3.83983,
+   "population": -2.75326
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17712,
+  "peak": {
+   "gold": 20.14901,
+   "grain": 14.95043,
+   "population": 3.82249
+  },
+  "rates": {
+   "hunger": [
+    0.1340550384459733,
+    0.09773359170949532,
+    -0.03632144673647798
+   ],
+   "loss": [
+    55.34591194968554,
+    62.893081761006286,
+    7.5471698113207495
+   ],
+   "pay": [
+    1.9222986645082962,
+    0.10363130845058556,
+    -1.8186673560577107
+   ],
+   "winter": [
+    0.10802417040812883,
+    0.047241437489455036,
+    -0.06078273291867379
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 2886,
+   "realm": 14408,
+   "smallLoss": 3,
+   "world": 444
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 20269,
+    "officerTurns": 288,
+    "present": 432,
+    "rate": 1.4208890423799891
+   },
+   "pairedLeft": {
+    "cityTurns": 20269,
+    "officerTurns": 288,
+    "present": 432,
+    "rate": 1.4208890423799891
+   },
+   "pairedRight": {
+    "cityTurns": 21043,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 21043,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 123,
+   "cities": 118690,
+   "days": 2670210,
+   "gold": 66548000,
+   "grain": 3106538488,
+   "hidden": 0,
+   "hungry": 116,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3198398185,
+   "private": 98702659,
+   "returns": 0,
+   "shortage": 0,
+   "small": 159,
+   "smallLost": 100,
+   "wages": 6828,
+   "winterCities": 29635,
+   "winterHungry": 14
+  }
+ },
+ "217-07": {
+  "audit": {
+   "covered": 83140,
+   "goldDue": 560575,
+   "goldMissing": 5576,
+   "grainDue": 1132673,
+   "grainMissing": 0,
+   "inKind": 17067,
+   "inKindGrain": 2988852,
+   "issued": 10927,
+   "mines": 79,
+   "paid": 83140,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5957,
+   "routine": 667,
+   "routineBooks": 0,
+   "shuCovered": 20196,
+   "shuMissing": 5185,
+   "surrenders": 28,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 12906,
+   "cities": 119245,
+   "days": 3227730,
+   "gold": 77848188,
+   "grain": 3378425772,
+   "hidden": 0,
+   "hungry": 502,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3103138228,
+   "private": 87561191,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 103,
+   "wages": 7215,
+   "winterCities": 29827,
+   "winterHungry": 107
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 879,
+   "carrierGrant": 3174,
+   "cost": 178,
+   "debtAid": 879,
+   "debtSent": 879,
+   "delivered": 692,
+   "earlyBooked": 199,
+   "earlyReceived": 45700,
+   "earlyShipped": 59200,
+   "earned": 5813,
+   "exportIncome": 1991,
+   "external": 80,
+   "externalDelivered": 21500,
+   "externalPending": 1200,
+   "externalReturned": 900,
+   "externalShipped": 23600,
+   "freight": 13854,
+   "freightAid": 3174,
+   "freightSent": 3174,
+   "internal": 660,
+   "internalDelivered": 182100,
+   "internalPending": 6000,
+   "internalReturned": 6200,
+   "internalShipped": 194300,
+   "ordered": 217900,
+   "payAid": 190,
+   "payCost": 226,
+   "payGrain": 14460,
+   "paySent": 190,
+   "pending": 24,
+   "private": 53376,
+   "processed": 2151764,
+   "procured": 98771,
+   "raised": 4088,
+   "repaid": 879,
+   "returned": 24,
+   "sent": 217900,
+   "smallEarned": 886,
+   "smallSold": 168923,
+   "sold": 1055685
+  },
+  "loss": {
+   "12": {
+    "base": 45,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 45
+   },
+   "180": {
+    "base": 103,
+    "delta": 1.9230769230769231,
+    "size": 156,
+    "trial": 106
+   },
+   "36": {
+    "base": 66,
+    "delta": -0.6410256410256411,
+    "size": 156,
+    "trial": 65
+   },
+   "90": {
+    "base": 78,
+    "delta": -1.2820512820512822,
+    "size": 156,
+    "trial": 76
+   }
+  },
+  "medianFinal": {
+   "gold": -15.10068,
+   "grain": -0.14014,
+   "population": -0.03716
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 16280,
+  "peak": {
+   "gold": 27.42171,
+   "grain": 22.15331,
+   "population": 3.44599
+  },
+  "rates": {
+   "hunger": [
+    0.42098201182439515,
+    0.36974620821490556,
+    -0.051235803609489594
+   ],
+   "loss": [
+    66.02564102564102,
+    67.94871794871794,
+    1.9230769230769198
+   ],
+   "pay": [
+    10.82309530797937,
+    5.243521057088479,
+    -5.579574250890891
+   ],
+   "winter": [
+    0.35873537399000904,
+    0.1408639656560236,
+    -0.21787140833398544
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3523,
+   "realm": 15644,
+   "smallLoss": 1,
+   "world": 338
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 5536,
+    "officerTurns": 5524,
+    "present": 432,
+    "rate": 99.78323699421965
+   },
+   "pairedLeft": {
+    "cityTurns": 5536,
+    "officerTurns": 5524,
+    "present": 432,
+    "rate": 99.78323699421965
+   },
+   "pairedRight": {
+    "cityTurns": 6142,
+    "officerTurns": 5924,
+    "present": 432,
+    "rate": 96.45066753500488
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 6142,
+    "officerTurns": 5924,
+    "present": 432,
+    "rate": 96.45066753500488
+   }
+  },
+  "trial": {
+   "arrears": 6254,
+   "cities": 119271,
+   "days": 2901120,
+   "gold": 74052448,
+   "grain": 3381184759,
+   "hidden": 0,
+   "hungry": 441,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3127942207,
+   "private": 89182889,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 106,
+   "wages": 8293,
+   "winterCities": 29816,
+   "winterHungry": 42
+  }
+ },
+ "219-07": {
+  "audit": {
+   "covered": 54150,
+   "goldDue": 535943,
+   "goldMissing": 13026,
+   "grainDue": 1084337,
+   "grainMissing": 0,
+   "inKind": 18396,
+   "inKindGrain": 3155517,
+   "issued": 11868,
+   "mines": 74,
+   "paid": 54150,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5309,
+   "routine": 677,
+   "routineBooks": 0,
+   "shuCovered": 15336,
+   "shuMissing": 12026,
+   "surrenders": 20,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 15652,
+   "cities": 119587,
+   "days": 2225970,
+   "gold": 77535860,
+   "grain": 3386043051,
+   "hidden": 0,
+   "hungry": 124,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3517777714,
+   "private": 91095266,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 105,
+   "wages": 6605,
+   "winterCities": 29911,
+   "winterHungry": 7
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 468,
+   "carrierGrant": 2952,
+   "cost": 385,
+   "debtAid": 468,
+   "debtSent": 468,
+   "delivered": 702,
+   "earlyBooked": 208,
+   "earlyReceived": 46900,
+   "earlyShipped": 61700,
+   "earned": 6625,
+   "exportIncome": 2972,
+   "external": 117,
+   "externalDelivered": 32200,
+   "externalPending": 1500,
+   "externalReturned": 900,
+   "externalShipped": 34600,
+   "freight": 13696,
+   "freightAid": 2952,
+   "freightSent": 2952,
+   "internal": 632,
+   "internalDelivered": 175500,
+   "internalPending": 6400,
+   "internalReturned": 5100,
+   "internalShipped": 187000,
+   "ordered": 221600,
+   "payAid": 64,
+   "payCost": 88,
+   "payGrain": 5313,
+   "paySent": 64,
+   "pending": 27,
+   "private": 37803,
+   "processed": 2496587,
+   "procured": 68738,
+   "raised": 3016,
+   "repaid": 468,
+   "returned": 20,
+   "sent": 221600,
+   "smallEarned": 853,
+   "smallSold": 165998,
+   "sold": 1176503
+  },
+  "loss": {
+   "12": {
+    "base": 33,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 33
+   },
+   "180": {
+    "base": 105,
+    "delta": -2.5641025641025643,
+    "size": 156,
+    "trial": 101
+   },
+   "36": {
+    "base": 56,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 60
+   },
+   "90": {
+    "base": 72,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 72
+   }
+  },
+  "medianFinal": {
+   "gold": 12.754,
+   "grain": -9.90063,
+   "population": 0.44839
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17079,
+  "peak": {
+   "gold": 35.31726,
+   "grain": 31.76328,
+   "population": 2.46927
+  },
+  "rates": {
+   "hunger": [
+    0.10369020043984714,
+    0.23656809662640566,
+    0.13287789618655851
+   ],
+   "loss": [
+    67.3076923076923,
+    64.74358974358974,
+    -2.564102564102569
+   ],
+   "pay": [
+    13.088379171649093,
+    9.955851728446481,
+    -3.132527443202612
+   ],
+   "winter": [
+    0.02340276152586005,
+    0.09328668998833917,
+    0.06988392846247912
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3806,
+   "realm": 16642,
+   "world": 507
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 7067,
+    "officerTurns": 15250,
+    "present": 432,
+    "rate": 215.7917079383048
+   },
+   "pairedLeft": {
+    "cityTurns": 7067,
+    "officerTurns": 15250,
+    "present": 432,
+    "rate": 215.7917079383048
+   },
+   "pairedRight": {
+    "cityTurns": 6922,
+    "officerTurns": 9618,
+    "present": 432,
+    "rate": 138.9482808436868
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 6922,
+    "officerTurns": 9618,
+    "present": 432,
+    "rate": 138.9482808436868
+   }
+  },
+  "trial": {
+   "arrears": 11952,
+   "cities": 120050,
+   "days": 3430650,
+   "gold": 80949198,
+   "grain": 3377152661,
+   "hidden": 0,
+   "hungry": 284,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3538559709,
+   "private": 87265876,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 101,
+   "wages": 7459,
+   "winterCities": 30015,
+   "winterHungry": 28
+  }
+ },
+ "221-07": {
+  "audit": {
+   "covered": 63077,
+   "goldDue": 536260,
+   "goldMissing": 0,
+   "grainDue": 1085304,
+   "grainMissing": 0,
+   "inKind": 17817,
+   "inKindGrain": 3114755,
+   "issued": 13212,
+   "mines": 62,
+   "paid": 63077,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6361,
+   "routine": 670,
+   "routineBooks": 0,
+   "shuCovered": 21294,
+   "shuMissing": 0,
+   "surrenders": 25,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 5252,
+   "cities": 120193,
+   "days": 3370340,
+   "gold": 94680862,
+   "grain": 3753870273,
+   "hidden": 0,
+   "hungry": 383,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3564131655,
+   "private": 77961621,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 102,
+   "wages": 7623,
+   "winterCities": 30053,
+   "winterHungry": 76
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 301,
+   "carrierGrant": 2668,
+   "cost": 357,
+   "debtAid": 301,
+   "debtSent": 301,
+   "delivered": 705,
+   "earlyBooked": 192,
+   "earlyReceived": 45300,
+   "earlyShipped": 57000,
+   "earned": 8077,
+   "exportIncome": 3443,
+   "external": 133,
+   "externalDelivered": 37300,
+   "externalPending": 1500,
+   "externalReturned": 900,
+   "externalShipped": 39700,
+   "freight": 13135,
+   "freightAid": 2668,
+   "freightSent": 2668,
+   "internal": 615,
+   "internalDelivered": 169700,
+   "internalPending": 5400,
+   "internalReturned": 5100,
+   "internalShipped": 180200,
+   "ordered": 219900,
+   "payAid": 70,
+   "payCost": 96,
+   "payGrain": 6074,
+   "paySent": 70,
+   "pending": 23,
+   "private": 31095,
+   "processed": 2533114,
+   "procured": 52246,
+   "raised": 2898,
+   "repaid": 301,
+   "returned": 20,
+   "sent": 219900,
+   "smallEarned": 849,
+   "smallSold": 163557,
+   "sold": 1397827
+  },
+  "loss": {
+   "12": {
+    "base": 40,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 40
+   },
+   "180": {
+    "base": 102,
+    "delta": 1.2820512820512822,
+    "size": 156,
+    "trial": 104
+   },
+   "36": {
+    "base": 62,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 62
+   },
+   "90": {
+    "base": 76,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 80
+   }
+  },
+  "medianFinal": {
+   "gold": -8.05395,
+   "grain": 6.95436,
+   "population": 1.79023
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 16216,
+  "peak": {
+   "gold": 13.08871,
+   "grain": 17.1152,
+   "population": 4.78166
+  },
+  "rates": {
+   "hunger": [
+    0.3186541645520122,
+    0.20016943803053208,
+    -0.1184847265214801
+   ],
+   "loss": [
+    65.38461538461539,
+    66.66666666666667,
+    1.2820512820512846
+   ],
+   "pay": [
+    4.3696388308803344,
+    0.0,
+    -4.3696388308803344
+   ],
+   "winter": [
+    0.2528865670648521,
+    0.0731018441601595,
+    -0.17978472290469258
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3923,
+   "realm": 16743,
+   "smallLoss": 1,
+   "world": 432
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 11082,
+    "officerTurns": 269,
+    "present": 432,
+    "rate": 2.4273596823678036
+   },
+   "pairedLeft": {
+    "cityTurns": 11082,
+    "officerTurns": 269,
+    "present": 432,
+    "rate": 2.4273596823678036
+   },
+   "pairedRight": {
+    "cityTurns": 10770,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 10770,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 120398,
+   "days": 3419630,
+   "gold": 92336474,
+   "grain": 3861513016,
+   "hidden": 0,
+   "hungry": 241,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3586692252,
+   "private": 73364300,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 104,
+   "wages": 7026,
+   "winterCities": 30095,
+   "winterHungry": 22
+  }
+ },
+ "225-07": {
+  "audit": {
+   "covered": 26714,
+   "goldDue": 481440,
+   "goldMissing": 324,
+   "grainDue": 975264,
+   "grainMissing": 120,
+   "inKind": 17013,
+   "inKindGrain": 3004721,
+   "issued": 12734,
+   "mines": 68,
+   "paid": 26714,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6203,
+   "routine": 682,
+   "routineBooks": 0,
+   "shuCovered": 7422,
+   "shuMissing": 0,
+   "surrenders": 30,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 1760,
+   "cities": 119974,
+   "days": 2643940,
+   "gold": 102093130,
+   "grain": 4088984843,
+   "hidden": 0,
+   "hungry": 327,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3675959439,
+   "private": 79616746,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 101,
+   "wages": 7336,
+   "winterCities": 29992,
+   "winterHungry": 70
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 263,
+   "carrierGrant": 2757,
+   "cost": 391,
+   "debtAid": 263,
+   "debtSent": 263,
+   "delivered": 745,
+   "earlyBooked": 214,
+   "earlyReceived": 54000,
+   "earlyShipped": 63600,
+   "earned": 8105,
+   "exportIncome": 2858,
+   "external": 105,
+   "externalDelivered": 30800,
+   "externalPending": 300,
+   "externalShipped": 31100,
+   "freight": 13853,
+   "freightAid": 2757,
+   "freightSent": 2757,
+   "internal": 677,
+   "internalDelivered": 190300,
+   "internalPending": 5400,
+   "internalReturned": 5400,
+   "internalShipped": 201100,
+   "ordered": 232200,
+   "payAid": 45,
+   "payCost": 81,
+   "payGrain": 3829,
+   "paySent": 45,
+   "pending": 19,
+   "private": 23957,
+   "processed": 2590776,
+   "procured": 46975,
+   "raised": 4018,
+   "repaid": 263,
+   "returned": 18,
+   "sent": 232200,
+   "smallEarned": 828,
+   "smallSold": 159084,
+   "sold": 1420313
+  },
+  "loss": {
+   "12": {
+    "base": 33,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 33
+   },
+   "180": {
+    "base": 101,
+    "delta": -0.6410256410256411,
+    "size": 156,
+    "trial": 100
+   },
+   "36": {
+    "base": 53,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 57
+   },
+   "90": {
+    "base": 68,
+    "delta": 1.2820512820512822,
+    "size": 156,
+    "trial": 70
+   }
+  },
+  "medianFinal": {
+   "gold": -14.05642,
+   "grain": -6.93125,
+   "population": -0.25743
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17291,
+  "peak": {
+   "gold": 24.14307,
+   "grain": 12.2116,
+   "population": 2.89432
+  },
+  "rates": {
+   "hunger": [
+    0.27255905446180007,
+    0.19053641408804614,
+    -0.08202264037375392
+   ],
+   "loss": [
+    64.74358974358974,
+    64.1025641025641,
+    -0.6410256410256352
+   ],
+   "pay": [
+    1.4669845133112174,
+    0.39854559977368603,
+    -1.0684389135375314
+   ],
+   "winter": [
+    0.23339557215257403,
+    0.07992806474173245,
+    -0.15346750741084159
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3611,
+   "realm": 14227,
+   "smallLoss": 1,
+   "world": 510
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 9972,
+    "officerTurns": 301,
+    "present": 432,
+    "rate": 3.018451664661051
+   },
+   "pairedLeft": {
+    "cityTurns": 9972,
+    "officerTurns": 301,
+    "present": 432,
+    "rate": 3.018451664661051
+   },
+   "pairedRight": {
+    "cityTurns": 9536,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 9536,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 479,
+   "cities": 120187,
+   "days": 3716300,
+   "gold": 96124413,
+   "grain": 3917986580,
+   "hidden": 0,
+   "hungry": 229,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3657756526,
+   "private": 86184841,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 100,
+   "wages": 8347,
+   "winterCities": 30027,
+   "winterHungry": 24
+  }
+ },
+ "227-02": {
+  "audit": {
+   "covered": 55132,
+   "goldDue": 534712,
+   "goldMissing": 688,
+   "grainDue": 1086131,
+   "grainMissing": 966,
+   "inKind": 21112,
+   "inKindGrain": 3705282,
+   "issued": 13491,
+   "mines": 70,
+   "paid": 55132,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6913,
+   "routine": 759,
+   "routineBooks": 0,
+   "shuCovered": 18990,
+   "shuMissing": 262,
+   "surrenders": 32,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 1442,
+   "cities": 120505,
+   "days": 2494670,
+   "gold": 74917498,
+   "grain": 3664660993,
+   "hidden": 0,
+   "hungry": 99,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3703323242,
+   "private": 94932361,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 96,
+   "wages": 6397,
+   "winterCities": 30165,
+   "winterHungry": 10
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 12,
+   "borrowed": 101,
+   "carrierGrant": 2841,
+   "cost": 172,
+   "debtAid": 89,
+   "debtSent": 89,
+   "delivered": 798,
+   "earlyBooked": 206,
+   "earlyReceived": 52100,
+   "earlyShipped": 61400,
+   "earned": 8392,
+   "exportIncome": 3171,
+   "external": 118,
+   "externalDelivered": 34200,
+   "externalPending": 900,
+   "externalReturned": 300,
+   "externalShipped": 35400,
+   "freight": 15321,
+   "freightAid": 2841,
+   "freightSent": 2841,
+   "internal": 731,
+   "internalDelivered": 202100,
+   "internalPending": 9100,
+   "internalReturned": 4600,
+   "internalShipped": 215800,
+   "ordered": 251200,
+   "payAid": 36,
+   "payCost": 58,
+   "payGrain": 3279,
+   "paySent": 36,
+   "pending": 34,
+   "private": 8118,
+   "processed": 2626579,
+   "procured": 18714,
+   "raised": 2904,
+   "repaid": 89,
+   "returned": 17,
+   "sent": 251200,
+   "smallEarned": 794,
+   "smallSold": 151997,
+   "sold": 1443248
+  },
+  "loss": {
+   "12": {
+    "base": 48,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 48
+   },
+   "180": {
+    "base": 96,
+    "delta": 1.2820512820512822,
+    "size": 156,
+    "trial": 98
+   },
+   "36": {
+    "base": 56,
+    "delta": 0.6410256410256411,
+    "size": 156,
+    "trial": 57
+   },
+   "90": {
+    "base": 84,
+    "delta": -0.6410256410256411,
+    "size": 156,
+    "trial": 83
+   }
+  },
+  "medianFinal": {
+   "gold": -14.87138,
+   "grain": 5.57,
+   "population": -0.95352
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15842,
+  "peak": {
+   "gold": 38.55157,
+   "grain": 17.15377,
+   "population": 4.00311
+  },
+  "rates": {
+   "hunger": [
+    0.08215426745778183,
+    0.1237048352816153,
+    0.04155056782383347
+   ],
+   "loss": [
+    61.53846153846154,
+    62.82051282051282,
+    1.2820512820512775
+   ],
+   "pay": [
+    1.1966308451931456,
+    0.4782146652497343,
+    -0.7184161799434112
+   ],
+   "winter": [
+    0.03315100281783524,
+    0.016585398215411152,
+    -0.01656560460242409
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3189,
+   "realm": 14094,
+   "smallLoss": 2,
+   "world": 419
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 2,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 14626,
+    "officerTurns": 54,
+    "present": 432,
+    "rate": 0.36920552440858745
+   },
+   "pairedLeft": {
+    "cityTurns": 14626,
+    "officerTurns": 54,
+    "present": 432,
+    "rate": 0.36920552440858745
+   },
+   "pairedRight": {
+    "cityTurns": 12519,
+    "officerTurns": 240,
+    "present": 432,
+    "rate": 1.917086029235562
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 12519,
+    "officerTurns": 240,
+    "present": 432,
+    "rate": 1.917086029235562
+   }
+  },
+  "trial": {
+   "arrears": 576,
+   "cities": 120448,
+   "days": 2639000,
+   "gold": 74143568,
+   "grain": 3645930784,
+   "hidden": 0,
+   "hungry": 149,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3701643513,
+   "private": 90342862,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 98,
+   "wages": 6607,
+   "winterCities": 30147,
+   "winterHungry": 5
+  }
+ },
+ "234-02": {
+  "audit": {
+   "covered": 48765,
+   "goldDue": 493539,
+   "goldMissing": 234,
+   "grainDue": 1003540,
+   "grainMissing": 0,
+   "inKind": 19822,
+   "inKindGrain": 3479220,
+   "issued": 14596,
+   "mines": 68,
+   "paid": 48765,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7448,
+   "routine": 718,
+   "routineBooks": 0,
+   "shuCovered": 19026,
+   "shuMissing": 0,
+   "surrenders": 23,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2385,
+   "cities": 120329,
+   "days": 3304340,
+   "gold": 84434620,
+   "grain": 4049019242,
+   "hidden": 0,
+   "hungry": 177,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3893271459,
+   "private": 98147767,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 99,
+   "wages": 5860,
+   "winterCities": 30104,
+   "winterHungry": 53
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 114,
+   "carrierGrant": 2717,
+   "cost": 158,
+   "debtAid": 114,
+   "debtSent": 114,
+   "delivered": 669,
+   "earlyBooked": 175,
+   "earlyReceived": 46900,
+   "earlyShipped": 52300,
+   "earned": 9336,
+   "exportIncome": 1855,
+   "external": 79,
+   "externalDelivered": 19700,
+   "externalPending": 1500,
+   "externalReturned": 2100,
+   "externalShipped": 23300,
+   "freight": 13349,
+   "freightAid": 2717,
+   "freightSent": 2717,
+   "internal": 637,
+   "internalDelivered": 179100,
+   "internalPending": 6000,
+   "internalReturned": 4200,
+   "internalShipped": 189300,
+   "ordered": 212600,
+   "payAid": 16,
+   "payCost": 44,
+   "payGrain": 2050,
+   "paySent": 16,
+   "pending": 25,
+   "private": 10549,
+   "processed": 2780239,
+   "procured": 19389,
+   "raised": 2468,
+   "repaid": 114,
+   "returned": 22,
+   "sent": 212600,
+   "smallEarned": 774,
+   "smallSold": 146776,
+   "sold": 1599881
+  },
+  "loss": {
+   "12": {
+    "base": 41,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 41
+   },
+   "180": {
+    "base": 99,
+    "delta": 1.9230769230769231,
+    "size": 156,
+    "trial": 102
+   },
+   "36": {
+    "base": 55,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 55
+   },
+   "90": {
+    "base": 80,
+    "delta": -1.2820512820512822,
+    "size": 156,
+    "trial": 78
+   }
+  },
+  "medianFinal": {
+   "gold": -6.36203,
+   "grain": -12.91296,
+   "population": -0.55403
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17093,
+  "peak": {
+   "gold": 46.01933,
+   "grain": 18.15909,
+   "population": 2.06371
+  },
+  "rates": {
+   "hunger": [
+    0.14709670985381745,
+    0.07041378453381933,
+    -0.07668292531999812
+   ],
+   "loss": [
+    63.46153846153846,
+    65.38461538461539,
+    1.923076923076927
+   ],
+   "pay": [
+    1.9820658361658454,
+    0.17479186513689268,
+    -1.8072739710289527
+   ],
+   "winter": [
+    0.176056338028169,
+    0.046349942062572425,
+    -0.12970639596559658
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 2242,
+   "realm": 13955,
+   "smallLoss": 1,
+   "world": 418
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 12680,
+    "officerTurns": 93,
+    "present": 432,
+    "rate": 0.7334384858044164
+   },
+   "pairedLeft": {
+    "cityTurns": 12680,
+    "officerTurns": 93,
+    "present": 432,
+    "rate": 0.7334384858044164
+   },
+   "pairedRight": {
+    "cityTurns": 13533,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 13533,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 211,
+   "cities": 120715,
+   "days": 2923660,
+   "gold": 81701172,
+   "grain": 4019591572,
+   "hidden": 0,
+   "hungry": 85,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3887965288,
+   "private": 99346068,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 102,
+   "wages": 6436,
+   "winterCities": 30205,
+   "winterHungry": 14
+  }
+ },
+ "235-01": {
+  "audit": {
+   "covered": 37321,
+   "goldDue": 504269,
+   "goldMissing": 2182,
+   "grainDue": 1026640,
+   "grainMissing": 254,
+   "inKind": 22248,
+   "inKindGrain": 3864189,
+   "issued": 17323,
+   "mines": 67,
+   "paid": 37321,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 8270,
+   "routine": 778,
+   "routineBooks": 0,
+   "shuCovered": 20727,
+   "shuMissing": 119,
+   "surrenders": 41,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 2243,
+   "cities": 120806,
+   "days": 2564730,
+   "gold": 73507417,
+   "grain": 3819479485,
+   "hidden": 0,
+   "hungry": 68,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3845222820,
+   "private": 104477802,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 106,
+   "wages": 6788,
+   "winterCities": 30199,
+   "winterHungry": 17
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 10,
+   "borrowed": 257,
+   "carrierGrant": 3052,
+   "cost": 99,
+   "debtAid": 247,
+   "debtSent": 247,
+   "delivered": 670,
+   "earlyBooked": 178,
+   "earlyReceived": 47700,
+   "earlyShipped": 53000,
+   "earned": 9469,
+   "exportIncome": 2397,
+   "external": 95,
+   "externalDelivered": 25700,
+   "externalPending": 900,
+   "externalReturned": 1500,
+   "externalShipped": 28100,
+   "freight": 13455,
+   "freightAid": 3052,
+   "freightSent": 3052,
+   "internal": 618,
+   "internalDelivered": 173200,
+   "internalPending": 6100,
+   "internalReturned": 4200,
+   "internalShipped": 183500,
+   "ordered": 211600,
+   "payAid": 50,
+   "payCost": 76,
+   "payGrain": 3997,
+   "paySent": 50,
+   "pending": 24,
+   "private": 15156,
+   "processed": 2737226,
+   "procured": 29106,
+   "raised": 2446,
+   "repaid": 247,
+   "returned": 19,
+   "sent": 211600,
+   "smallEarned": 780,
+   "smallSold": 148676,
+   "sold": 1619406
+  },
+  "loss": {
+   "12": {
+    "base": 36,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 36
+   },
+   "180": {
+    "base": 106,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 110
+   },
+   "36": {
+    "base": 56,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 56
+   },
+   "90": {
+    "base": 83,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 87
+   }
+  },
+  "medianFinal": {
+   "gold": 26.85701,
+   "grain": 7.23243,
+   "population": 0.96087
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15329,
+  "peak": {
+   "gold": 66.58894,
+   "grain": 60.01561,
+   "population": 3.91439
+  },
+  "rates": {
+   "hunger": [
+    0.05628859493733755,
+    0.16261646574683272,
+    0.10632787080949517
+   ],
+   "loss": [
+    67.94871794871794,
+    70.51282051282051,
+    2.564102564102569
+   ],
+   "pay": [
+    1.8566958594771783,
+    1.5573015622796174,
+    -0.29939429719756094
+   ],
+   "winter": [
+    0.056293254743534554,
+    0.08964441050499684,
+    0.03335115576146229
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 3098,
+   "realm": 13726,
+   "smallLoss": 1,
+   "world": 440
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 20367,
+    "officerTurns": 1289,
+    "present": 432,
+    "rate": 6.328865321353169
+   },
+   "pairedLeft": {
+    "cityTurns": 20367,
+    "officerTurns": 1289,
+    "present": 432,
+    "rate": 6.328865321353169
+   },
+   "pairedRight": {
+    "cityTurns": 20483,
+    "officerTurns": 64,
+    "present": 432,
+    "rate": 0.3124542303373529
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 20483,
+    "officerTurns": 64,
+    "present": 432,
+    "rate": 0.3124542303373529
+   }
+  },
+  "trial": {
+   "arrears": 1877,
+   "cities": 120529,
+   "days": 2550500,
+   "gold": 75604488,
+   "grain": 3995616960,
+   "hidden": 0,
+   "hungry": 196,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3853889778,
+   "private": 99019969,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 110,
+   "wages": 6601,
+   "winterCities": 30119,
+   "winterHungry": 27
+  }
+ },
+ "238-01": {
+  "audit": {
+   "covered": 34449,
+   "goldDue": 502461,
+   "goldMissing": 3287,
+   "grainDue": 1020749,
+   "grainMissing": 0,
+   "inKind": 24598,
+   "inKindGrain": 4303519,
+   "issued": 15978,
+   "mines": 73,
+   "paid": 34449,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 7756,
+   "routine": 743,
+   "routineBooks": 0,
+   "shuCovered": 18252,
+   "shuMissing": 479,
+   "surrenders": 27,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 1405,
+   "cities": 120123,
+   "days": 3151300,
+   "gold": 85052605,
+   "grain": 4165899507,
+   "hidden": 0,
+   "hungry": 104,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3944973258,
+   "private": 92136552,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 102,
+   "wages": 6082,
+   "winterCities": 30026,
+   "winterHungry": 11
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 13,
+   "borrowed": 87,
+   "carrierGrant": 3026,
+   "cost": 62,
+   "debtAid": 74,
+   "debtSent": 74,
+   "delivered": 751,
+   "earlyBooked": 194,
+   "earlyReceived": 51800,
+   "earlyShipped": 57200,
+   "earned": 10303,
+   "exportIncome": 4612,
+   "external": 177,
+   "externalDelivered": 49900,
+   "externalPending": 900,
+   "externalReturned": 1200,
+   "externalShipped": 52000,
+   "freight": 14273,
+   "freightAid": 3026,
+   "freightSent": 3026,
+   "internal": 614,
+   "internalDelivered": 172100,
+   "internalPending": 6000,
+   "internalReturned": 3900,
+   "internalShipped": 182000,
+   "ordered": 234000,
+   "payAid": 9,
+   "payCost": 35,
+   "payGrain": 1564,
+   "paySent": 9,
+   "pending": 23,
+   "private": 7954,
+   "processed": 2869584,
+   "procured": 12006,
+   "raised": 2459,
+   "repaid": 74,
+   "returned": 17,
+   "sent": 234000,
+   "smallEarned": 929,
+   "smallSold": 176181,
+   "sold": 1739312
+  },
+  "loss": {
+   "12": {
+    "base": 37,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 37
+   },
+   "180": {
+    "base": 102,
+    "delta": -4.487179487179487,
+    "size": 156,
+    "trial": 95
+   },
+   "36": {
+    "base": 52,
+    "delta": -0.6410256410256411,
+    "size": 156,
+    "trial": 51
+   },
+   "90": {
+    "base": 81,
+    "delta": -4.487179487179487,
+    "size": 156,
+    "trial": 74
+   }
+  },
+  "medianFinal": {
+   "gold": -12.8471,
+   "grain": 1.40134,
+   "population": 2.04686
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 17198,
+  "peak": {
+   "gold": 26.71877,
+   "grain": 12.1192,
+   "population": 5.9688
+  },
+  "rates": {
+   "hunger": [
+    0.08657792429426504,
+    0.0672388889811233,
+    -0.01933903531314174
+   ],
+   "loss": [
+    65.38461538461539,
+    60.8974358974359,
+    -4.487179487179489
+   ],
+   "pay": [
+    1.1696344580138691,
+    2.458785051383793,
+    1.2891505933699239
+   ],
+   "winter": [
+    0.036634916405781655,
+    0.046508537638695106,
+    0.009873621232913452
+   ]
+  },
+  "rowsByViolation": {
+   "arrears": 1,
+   "oneSided": 2717,
+   "realm": 14345,
+   "smallLoss": 1,
+   "world": 299
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "arrears": 1,
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 19930,
+    "officerTurns": 295,
+    "present": 432,
+    "rate": 1.4801806322127447
+   },
+   "pairedLeft": {
+    "cityTurns": 19930,
+    "officerTurns": 295,
+    "present": 432,
+    "rate": 1.4801806322127447
+   },
+   "pairedRight": {
+    "cityTurns": 17628,
+    "officerTurns": 390,
+    "present": 432,
+    "rate": 2.2123893805309733
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 17628,
+    "officerTurns": 390,
+    "present": 432,
+    "rate": 2.2123893805309733
+   }
+  },
+  "trial": {
+   "arrears": 2962,
+   "cities": 120466,
+   "days": 2723490,
+   "gold": 80719360,
+   "grain": 4206872828,
+   "hidden": 0,
+   "hungry": 81,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 3971134852,
+   "private": 97742129,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 95,
+   "wages": 5951,
+   "winterCities": 30102,
+   "winterHungry": 14
+  }
+ },
+ "249-01": {
+  "audit": {
+   "covered": 34221,
+   "goldDue": 427440,
+   "goldMissing": 6,
+   "grainDue": 869625,
+   "grainMissing": 0,
+   "inKind": 18377,
+   "inKindGrain": 3134340,
+   "issued": 13041,
+   "mines": 79,
+   "paid": 34221,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 6144,
+   "routine": 695,
+   "routineBooks": 0,
+   "shuCovered": 9901,
+   "shuMissing": 0,
+   "surrenders": 24,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 178,
+   "cities": 120031,
+   "days": 2659650,
+   "gold": 104768631,
+   "grain": 4703016078,
+   "hidden": 0,
+   "hungry": 43,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 4192642600,
+   "private": 86942063,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 109,
+   "wages": 4556,
+   "winterCities": 29988,
+   "winterHungry": 12
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 102,
+   "carrierGrant": 3090,
+   "cost": 44,
+   "debtAid": 102,
+   "debtSent": 102,
+   "delivered": 649,
+   "earlyBooked": 167,
+   "earlyReceived": 45600,
+   "earlyShipped": 49500,
+   "earned": 11617,
+   "exportIncome": 2212,
+   "external": 86,
+   "externalDelivered": 23800,
+   "externalPending": 900,
+   "externalReturned": 600,
+   "externalShipped": 25300,
+   "freight": 12002,
+   "freightAid": 3090,
+   "freightSent": 3090,
+   "internal": 593,
+   "internalDelivered": 167200,
+   "internalPending": 5000,
+   "internalReturned": 2200,
+   "internalShipped": 174400,
+   "ordered": 199700,
+   "payAid": 17,
+   "payCost": 28,
+   "payGrain": 1742,
+   "paySent": 17,
+   "pending": 20,
+   "private": 9121,
+   "processed": 3029119,
+   "procured": 12281,
+   "raised": 1816,
+   "repaid": 102,
+   "returned": 10,
+   "sent": 199700,
+   "smallEarned": 798,
+   "smallSold": 154714,
+   "sold": 1951919
+  },
+  "loss": {
+   "12": {
+    "base": 56,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 56
+   },
+   "180": {
+    "base": 109,
+    "delta": -1.2820512820512822,
+    "size": 156,
+    "trial": 107
+   },
+   "36": {
+    "base": 67,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 67
+   },
+   "90": {
+    "base": 84,
+    "delta": 2.5641025641025643,
+    "size": 156,
+    "trial": 88
+   }
+  },
+  "medianFinal": {
+   "gold": -0.118,
+   "grain": -5.45928,
+   "population": -0.39919
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15425,
+  "peak": {
+   "gold": 45.98326,
+   "grain": 12.2027,
+   "population": 1.91936
+  },
+  "rates": {
+   "hunger": [
+    0.03582407877964859,
+    0.0682082848111795,
+    0.032384206031530915
+   ],
+   "loss": [
+    69.87179487179488,
+    68.58974358974359,
+    -1.2820512820512846
+   ],
+   "pay": [
+    0.14829502378552206,
+    0.014972550324405257,
+    -0.1333224734611168
+   ],
+   "winter": [
+    0.040016006402561026,
+    0.009989344698987747,
+    -0.03002666170357328
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 1857,
+   "realm": 10883,
+   "smallLoss": 1,
+   "world": 197
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 11681,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedLeft": {
+    "cityTurns": 11681,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "pairedRight": {
+    "cityTurns": 12291,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 12291,
+    "officerTurns": 0,
+    "present": 432,
+    "rate": 0.0
+   }
+  },
+  "trial": {
+   "arrears": 18,
+   "cities": 120220,
+   "days": 2737570,
+   "gold": 106284458,
+   "grain": 4702072454,
+   "hidden": 0,
+   "hungry": 82,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 4190362361,
+   "private": 89063976,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 107,
+   "wages": 5957,
+   "winterCities": 30032,
+   "winterHungry": 3
+  }
+ },
+ "263-05": {
+  "audit": {
+   "covered": 7342,
+   "goldDue": 340261,
+   "goldMissing": 122,
+   "grainDue": 693435,
+   "grainMissing": 0,
+   "inKind": 13992,
+   "inKindGrain": 2417352,
+   "issued": 11174,
+   "mines": 71,
+   "paid": 7342,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5827,
+   "routine": 661,
+   "routineBooks": 0,
+   "shuCovered": 1255,
+   "shuMissing": 91,
+   "surrenders": 37,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 1538,
+   "cities": 123626,
+   "days": 2673200,
+   "gold": 96797794,
+   "grain": 4776620495,
+   "hidden": 0,
+   "hungry": 235,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 4545124614,
+   "private": 95030078,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 120,
+   "wages": 4715,
+   "winterCities": 30970,
+   "winterHungry": 48
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 22,
+   "carrierGrant": 1282,
+   "cost": 92,
+   "debtAid": 22,
+   "debtSent": 22,
+   "delivered": 630,
+   "earlyBooked": 149,
+   "earlyReceived": 40700,
+   "earlyShipped": 44000,
+   "earned": 13971,
+   "exportIncome": 1539,
+   "external": 57,
+   "externalDelivered": 16500,
+   "externalReturned": 300,
+   "externalShipped": 16800,
+   "freight": 10976,
+   "freightAid": 1282,
+   "freightSent": 1282,
+   "internal": 580,
+   "internalDelivered": 170200,
+   "internalReturned": 1800,
+   "internalShipped": 172000,
+   "ordered": 188800,
+   "payAid": 5,
+   "payCost": 29,
+   "payGrain": 1236,
+   "paySent": 5,
+   "private": 3610,
+   "processed": 3288338,
+   "procured": 6846,
+   "raised": 954,
+   "repaid": 22,
+   "returned": 7,
+   "sent": 188800,
+   "smallEarned": 825,
+   "smallSold": 155425,
+   "sold": 2297208
+  },
+  "loss": {
+   "12": {
+    "base": 45,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 45
+   },
+   "180": {
+    "base": 120,
+    "delta": -5.128205128205129,
+    "size": 156,
+    "trial": 112
+   },
+   "36": {
+    "base": 66,
+    "delta": -0.6410256410256411,
+    "size": 156,
+    "trial": 65
+   },
+   "90": {
+    "base": 88,
+    "delta": 5.769230769230769,
+    "size": 156,
+    "trial": 97
+   }
+  },
+  "medianFinal": {
+   "gold": -3.67775,
+   "grain": 4.19803,
+   "population": -0.98426
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 13734,
+  "peak": {
+   "gold": 34.58349,
+   "grain": 21.14249,
+   "population": 2.68445
+  },
+  "rates": {
+   "hunger": [
+    0.19008946338148933,
+    0.038123357451088545,
+    -0.15196610593040077
+   ],
+   "loss": [
+    76.92307692307692,
+    71.7948717948718,
+    -5.128205128205124
+   ],
+   "pay": [
+    1.2440748709818323,
+    0.08679147334609519,
+    -1.157283397635737
+   ],
+   "winter": [
+    0.15498869874071683,
+    0.032387614976033166,
+    -0.12260108376468366
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 4157,
+   "realm": 14140,
+   "world": 349
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 0,
+    "cityTurns": 12602,
+    "officerTurns": 15,
+    "present": 432,
+    "rate": 0.11902872559911125
+   },
+   "pairedLeft": {
+    "cityTurns": 12602,
+    "officerTurns": 15,
+    "present": 432,
+    "rate": 0.11902872559911125
+   },
+   "pairedRight": {
+    "cityTurns": 13371,
+    "officerTurns": 73,
+    "present": 432,
+    "rate": 0.5459576695834268
+   },
+   "right": {
+    "absent": 0,
+    "cityTurns": 13371,
+    "officerTurns": 73,
+    "present": 432,
+    "rate": 0.5459576695834268
+   }
+  },
+  "trial": {
+   "arrears": 107,
+   "cities": 123284,
+   "days": 2731430,
+   "gold": 97192606,
+   "grain": 4875873834,
+   "hidden": 0,
+   "hungry": 47,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 4550661516,
+   "private": 86321335,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 112,
+   "wages": 4079,
+   "winterCities": 30876,
+   "winterHungry": 10
+  }
+ },
+ "279-11": {
+  "audit": {
+   "covered": 1873,
+   "goldDue": 241767,
+   "goldMissing": 0,
+   "grainDue": 493705,
+   "grainMissing": 0,
+   "inKind": 11022,
+   "inKindGrain": 1884947,
+   "issued": 9370,
+   "mines": 70,
+   "paid": 1873,
+   "paidLevyBooks": 0,
+   "policyBooks": 0,
+   "rotatingCities": 5565,
+   "routine": 596,
+   "routineBooks": 0,
+   "surrenders": 32,
+   "unfunded": 0
+  },
+  "base": {
+   "arrears": 69,
+   "cities": 124361,
+   "days": 1744370,
+   "gold": 134476519,
+   "grain": 6431182994,
+   "hidden": 0,
+   "hungry": 13,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 5255022557,
+   "private": 76987619,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 109,
+   "wages": 2042,
+   "winterCities": 31041,
+   "winterHungry": 0
+  },
+  "failed": 3,
+  "flow": {
+   "balance": 0,
+   "borrowed": 52,
+   "carrierGrant": 595,
+   "cost": 105,
+   "debtAid": 52,
+   "debtSent": 52,
+   "delivered": 518,
+   "earlyBooked": 143,
+   "earlyReceived": 36800,
+   "earlyShipped": 42200,
+   "earned": 18976,
+   "exportIncome": 2724,
+   "external": 109,
+   "externalDelivered": 29400,
+   "externalPending": 1500,
+   "externalReturned": 1500,
+   "externalShipped": 32400,
+   "freight": 10046,
+   "freightAid": 595,
+   "freightSent": 595,
+   "internal": 444,
+   "internalDelivered": 123100,
+   "internalPending": 5100,
+   "internalReturned": 2400,
+   "internalShipped": 130600,
+   "ordered": 163000,
+   "payAid": 8,
+   "payCost": 20,
+   "payGrain": 566,
+   "paySent": 8,
+   "pending": 22,
+   "private": 17332,
+   "processed": 3878301,
+   "procured": 11860,
+   "raised": 568,
+   "repaid": 52,
+   "returned": 13,
+   "sent": 163000,
+   "smallEarned": 1066,
+   "smallSold": 194555,
+   "sold": 3108522
+  },
+  "loss": {
+   "12": {
+    "base": 31,
+    "delta": 0.0,
+    "size": 156,
+    "trial": 31
+   },
+   "180": {
+    "base": 109,
+    "delta": 0.6410256410256411,
+    "size": 156,
+    "trial": 110
+   },
+   "36": {
+    "base": 55,
+    "delta": 0.6410256410256411,
+    "size": 156,
+    "trial": 56
+   },
+   "90": {
+    "base": 78,
+    "delta": 5.128205128205129,
+    "size": 156,
+    "trial": 86
+   }
+  },
+  "medianFinal": {
+   "gold": -17.89033,
+   "grain": 0.00692,
+   "population": 0.3725
+  },
+  "pairedFrames": 543,
+  "pairedRealms": 15101,
+  "peak": {
+   "gold": 19.87227,
+   "grain": 16.23742,
+   "population": 1.68118
+  },
+  "rates": {
+   "hunger": [
+    0.01045343797492783,
+    0.03462687528687963,
+    0.024173437311951804
+   ],
+   "loss": [
+    69.87179487179488,
+    70.51282051282051,
+    0.6410256410256352
+   ],
+   "pay": [
+    0.0554836323284631,
+    0.0,
+    -0.0554836323284631
+   ],
+   "winter": [
+    0.0,
+    0.006449324433265615,
+    0.006449324433265615
+   ]
+  },
+  "rowsByViolation": {
+   "oneSided": 3425,
+   "realm": 13187,
+   "smallLoss": 1,
+   "world": 384
+  },
+  "scenarios": 3,
+  "scenariosByViolation": {
+   "oneSided": 3,
+   "realm": 3,
+   "smallLoss": 1,
+   "world": 3
+  },
+  "shu": {
+   "left": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedLeft": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "pairedRight": {
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   },
+   "right": {
+    "absent": 432,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0,
+    "rate": null
+   }
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 124181,
+   "days": 2083770,
+   "gold": 128616424,
+   "grain": 6452260716,
+   "hidden": 0,
+   "hungry": 43,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 5245976315,
+   "private": 77805122,
+   "returns": 0,
+   "shortage": 0,
+   "small": 156,
+   "smallLost": 110,
+   "wages": 2499,
+   "winterCities": 31011,
+   "winterHungry": 2
+  }
+ }
+}

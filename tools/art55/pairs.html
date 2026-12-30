@@ -1,0 +1,40 @@
+<header><h1>相似画像逐对复核 <small>按原清单编号检索</small></h1>
+<nav><input type="search" id="q" placeholder="姓名或原序号" aria-label="姓名或原序号">
+<select id="result" aria-label="复核结论"><option value="">全部 2,776 对</option><option value="redraw">特别相似 · 重绘</option><option value="kin">血亲保留</option><option value="distinct">面相可区分</option><option value="remaining">现仍达 0.85</option></select>
+<select id="version" aria-label="对照方式"><option value="both">修改前后</option><option value="old">只看原图</option><option value="new">只看现图</option></select>
+<button id="prev">上一页</button><span id="total" aria-live="polite"></span><button id="next">下一页</button><a href="./index.html">重绘对照</a> <a href="./pairs.csv" download>下载明细</a></nav></header>
+<p style="margin:1em 4vw">SFace 分数只用于筛查。先列特别相似组，再列血亲和其余配对。一人出现在多对时，按整组决定保留谁。筛选「现仍达 0.85」会按现图得分从高到低排列。点图查看原尺寸。</p>
+<main></main><footer><button id="more">下一页</button></footer>
+<script>
+const {faces,review}=__DATA__,by=id=>document.getElementById(id);
+const labels={redraw:'重绘',kin:'血亲保留',distinct:'可区分'};
+const priority=r=>Object.keys(labels).indexOf(r.status);
+review.sort((a,b)=>priority(a)-priority(b)||a.group-b.group||a.original-b.original);
+let page=0;
+function portrait(id,now){
+ const [name,look,flip,changed]=faces[id],url=(now&&changed?'new/':'old/')+id+'.webp';
+ return '<figure><a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+name+'" style="transform:scaleX('+(flip?-1:1)+')"></a><figcaption style="white-space:normal">'+name+' · '+look+(now&&changed?'（新）':'')+'</figcaption></figure>';
+}
+function card(r){
+ const v=by('version').value;
+ const section=now=>'<p>'+(now?'现图':'原图')+' · '+(now?r.after:r.before).toFixed(4)+'</p><section>'+portrait(r.i,now)+portrait(r.j,now)+'</section>';
+ return '<article><h2><small>#'+r.original+'</small> '+labels[r.status]+(r.keep?' · 第 '+r.group+' 组保留'+r.keep:'')+'</h2>'+
+ (r.why?'<p>'+r.why+'</p>':'')+(v==='new'?'':section(false))+(v==='new'||(v==='both'&&r.changed)?section(true):'')+
+ (r.changed?'<p>本对重绘 · '+r.changed+'</p>':'<p>两张原图均保留</p>')+'</article>';
+}
+function draw(delta=0){
+ const query=by('q').value.trim(),f=by('result').value;
+ const pairs=review.filter(r=>(!query||r.original===+query||faces[r.i][0].includes(query)||faces[r.j][0].includes(query))&&(!f||(f==='remaining'?r.after>=.85:f===r.status)));
+ if(f==='remaining')pairs.sort((a,b)=>b.after-a.after||a.original-b.original);
+ const pages=Math.max(1,Math.ceil(pairs.length/24));page=Math.max(0,Math.min(page+delta,pages-1));
+ by('total').textContent=pairs.length+' 对 · '+(page+1)+' / '+pages;
+ by('prev').disabled=!page;by('more').disabled=by('next').disabled=page===pages-1;
+ document.querySelector('main').innerHTML=pairs.slice(page*24,page*24+24).map(card).join('')||'未找到配对';
+ window.scrollTo(0,0);
+}
+by('next').onclick=by('more').onclick=()=>draw(1);by('prev').onclick=()=>draw(-1);
+by('q').oninput=by('result').onchange=()=>{page=0;draw()};
+by('version').onchange=()=>draw();
+const params=new URLSearchParams(location.search);
+by('q').value=params.get('q')||'';by('result').value=params.get('show')||'';draw();
+</script></html>

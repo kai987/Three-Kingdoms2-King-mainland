@@ -1,0 +1,51 @@
+..........................................................FF........................................................F.......................
+======================================================================
+FAIL: test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions (test_remake_march_preview.MarchPreviewTests.test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions) (source='qiao', target='xiapi')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_march_preview.py", line 54, in test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions
+    self.assertEqual(option['days'], {'land': 9, 'river': river_days}[mode])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 9
+
+======================================================================
+FAIL: test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions (test_remake_march_preview.MarchPreviewTests.test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions) (source='xiapi', target='qiao')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_march_preview.py", line 54, in test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions
+    self.assertEqual(option['days'], {'land': 9, 'river': river_days}[mode])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 9
+
+======================================================================
+FAIL: test_zone_partition_physical_index_and_independent_calendar (test_remake_road_disasters.RoadDisasters.test_zone_partition_physical_index_and_independent_calendar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_road_disasters.py", line 90, in test_zone_partition_physical_index_and_independent_calendar
+    self.assertEqual(len(index.curves), 514)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 530 != 514
+
+----------------------------------------------------------------------
+Ran 139 tests in 106.984s
+
+FAILED (failures=3)
+
+...
+----------------------------------------------------------------------
+Ran 3 tests in 4.729s
+
+OK
+
+[WebServer] (node:78234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:78235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (1ms)
+
+  1 interrupted
+    [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera
+  3 did not run

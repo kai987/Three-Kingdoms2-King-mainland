@@ -1,0 +1,19 @@
+test_battle_arrival_short_interval_and_recovery (test_remake_plateau_march.PlateauMarch.test_battle_arrival_short_interval_and_recovery) ... ok
+test_convoy_with_friendly_destination (test_remake_plateau_march.PlateauMarch.test_convoy_with_friendly_destination) ... ok
+test_existing_world_v5_march_is_not_retimed (test_remake_plateau_march.PlateauMarch.test_existing_world_v5_march_is_not_retimed) ... ok
+test_five_profiles_bridges_and_read_only_preview (test_remake_plateau_march.PlateauMarch.test_five_profiles_bridges_and_read_only_preview) ... ok
+test_ledger_once_per_crossing_reload_and_forgery (test_remake_plateau_march.PlateauMarch.test_ledger_once_per_crossing_reload_and_forgery) ... ok
+test_observer_same_service_and_ai_forecast (test_remake_plateau_march.PlateauMarch.test_observer_same_service_and_ai_forecast) ... ok
+test_shortage_snow_and_round_once (test_remake_plateau_march.PlateauMarch.test_shortage_snow_and_round_once) ... ok
+test_speed_setting_reprices_risk_without_changing_catalog (test_remake_plateau_march.PlateauMarch.test_speed_setting_reprices_risk_without_changing_catalog) ... ok
+test_weather_work_units_have_one_checkpoint (test_remake_plateau_march.PlateauMarch.test_weather_work_units_have_one_checkpoint) ... ok
+----------------------------------------------------------------------
+Ran 154 tests in 185.339s
+
+OK
+
+{"output": "build/web", "files": 5720, "bytes": 809584355, "commit": "1608e3b9d7dd1ceb1bba04c7b194d78fec9e25af", "content_sha256": "5850c4d946f6d0701702d0f49e1484a91dfad0cc955aa5377b54cd657bcaa436"}
+高原山路 · 分段海拔最高約 5694 米 · 載量 45% · 平時估計折損 10.47%，出山口時約 4% 暫時不適。雪阻、缺糧會加重折損。
+  ✓  1 [desktop-chromium] › docs/verification/march-20/pass.spec.mjs:2:1 › Hotan to Zhangzhung in the standalone Pyodide campaign (9.9s)
+
+  1 passed (11.1s)

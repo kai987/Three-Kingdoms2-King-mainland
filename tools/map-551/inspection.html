@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>河道连通核查 · 华氏城及三处河口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e6;color:#163a36;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:1170px;margin:auto;padding:28px 4vw}small,footer{font-size:13px;color:#496961}h1,h2{font-family:serif;line-height:1.25;margin:8px 0 16px}h1{font-size:clamp(24px,3vw,35px)}nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #b9c5ba}button{border:0;color:#214f49;cursor:pointer;background:transparent;padding:10px 14px;font:inherit;font-size:15px;border-bottom:3px solid transparent}button:hover{background:#e2e7dc}button[aria-pressed=true]{color:#083831;font-weight:650;border-color:#a96b28;background:#ece3cf}section{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr);gap:32px;margin:20px 0}figure{margin:0}#map{background:#203734;border-radius:5px;overflow:hidden;padding:0 10px}svg{display:block;width:100%;height:clamp(345px,57vh,560px)}#status{font-weight:650;color:#88410e}#status.ok{color:#126357}#versions{margin:8px 0 16px;gap:3px;font-variant-numeric:tabular-nums}#versions button{padding:6px 11px;font-size:14px}figcaption{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:13px}i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}p{margin:10px 0}label{display:block;font-size:14px;margin-top:14px}input{accent-color:#176b62}footer{border-top:1px solid #b9c5ba;padding-top:12px}a{color:inherit}#hint{font-size:14px;color:#546e68}aside{padding-top:10px}@media(max-width:760px){main{padding:16px}section{display:flex;flex-direction:column;gap:8px}h2{font-size:22px}svg{height:39vh}button{padding:8px;font-size:14px}#versions button{font-size:13px;padding:6px 8px}}
+</style>
+<main><small>全域地图　/　GIS 核查　·　Map 5.51</small><h1>恒河中断与三处封闭河口</h1>
+<nav id="rivers" aria-label="河段"></nav>
+<section><figure><nav id="versions" aria-label="水面版本"></nav><div id="map"></div>
+<figcaption><span><i style="background:#e8a24c"></i>未连通的上游</span><span><i style="background:#55c7d4"></i>下游或海域</span><span><i style="background:#708982"></i>其他水体</span></figcaption>
+</figure><aside><small id="location"></small><h2 id="title"></h2><div role="status" id="status"></div><p id="story"></p><p id="explain"></p>
+<label id="toggle"><input type="checkbox" id="lines"> 叠加 5.0 城墙留地和 5.48 参考线</label><p id="hint"></p>
+</aside></section>
+<footer>比较范围为相同经纬度窗口内的水面栅格，沿横、竖、斜八个方向检查连通。图中海岸和河宽来自各版游戏勘察数据，不能据此认定公元 208 年的精确岸线。实验不改变实机、城址或行军规则。<br>数据取自 Map 4.26、5.0、5.48 的水面及 Natural Earth 参考线。原始地理资料已另行封存为 physical-v1。</footer></main>
+<script>
+const data=__DATA__;
+const info=[
+['恒河中段','华氏城东侧','85.28°E　25.65°N','4.26 的河道连通。5.0 样板为城墙和进城道路留出陆地，再平滑河岸。这里没有单独受保护的主河线，最窄的水道消失了。','切换到「对照实验」，仅取消样板城墙留地，保留道路。主河道恢复连通。5.48 调宽时继承了旧缺口。'],
+['湄公河','湄公河三角洲','越南南部　·　南海','旧水面上的干流止于内陆。主入海点与最近一段采用的河线相距 15.91 个地图单位，超过自动匹配的 10 单位上限。','另外两处出口也超出匹配距离，因此没有进入短距离补接清单。'],
+['伊洛瓦底江','伊洛瓦底江三角洲','缅甸南部　·　安达曼海','史地优先区原本用于保护考证过的水系。矩形范围也覆盖了缅甸三角洲，五条参考分汊均未采用。','河口筛选沿用了同一矩形，未再补接到海。南端看似只差一线，水面网格中仍隔着陆地。'],
+['恒河口','恒河与布拉马普特拉河三角洲','孟加拉湾北岸','有一条分汊进入候选，但匹配的是较细的河汊。模拟补接路线长 14.93 个地图单位，超过 13 的上限而被跳过。','该长度是候选路线的长度，不代表主河口与海岸之间的直线距离。']
+];
+let i=0,j=2;const $=s=>document.getElementById(s);
+function choices(id,labels,sel,choose){$(id).replaceChildren(...labels.map((v,k)=>{let b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k===sel);b.onclick=()=>{choose(k);draw();$(id).children[k].focus({preventScroll:true})};return b}))}
+function draw(){let d=data[i],v=d.versions[j];choices('rivers',info.map(a=>a[0]),i,k=>{i=k;j=i?1:2});choices('versions',d.versions.map(s=>s.stage),j,k=>j=k);
+let [name,title,loc,text,exp]=info[i];$('title').textContent=title;$('location').textContent=loc;$('story').textContent=text;$('explain').textContent=exp;
+$('toggle').style.display=i?'none':'block';$('hint').textContent=i?'可切换版本比较同一地点的旧水面与当前水面。':'橙色虚线圈表示原样板城墙留地。白线为参考线上采用了河宽值的部分，黄色线段未采用。';
+$('status').className=v.connected?'ok':'';$('status').textContent=v.stage+'　·　'+(v.connected?'上下游相通':i?'河流未通海':'上下游分离');
+$('map').innerHTML='<svg viewBox="0 0 '+d.w+' '+d.h+'" role="img" aria-label="'+title+' '+$('status').textContent+'">'+v.paths.map((p,k)=>p?'<path fill-rule="evenodd" fill="'+['','#e8a24c','#55c7d4','#708982'][k]+'" d="'+p+'"/>':'').join('')+($('lines').checked?d.extra:'')+'</svg>'}
+$('lines').onchange=draw;draw();
+</script></html>

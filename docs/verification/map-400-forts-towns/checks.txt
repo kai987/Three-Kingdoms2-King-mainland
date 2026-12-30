@@ -1,0 +1,29 @@
+[
+  {
+    "name": "normal.png",
+    "w": 1545,
+    "h": 1018,
+    "clear": 393312,
+    "solid": 1153622,
+    "edge": 0,
+    "mirrorIoU": 0.9907058449984815
+  },
+  {
+    "name": "large.png",
+    "w": 1462,
+    "h": 1076,
+    "clear": 428747,
+    "solid": 1105570,
+    "edge": 0,
+    "mirrorIoU": 0.9977268374128591
+  },
+  {
+    "name": "../axis/giant.png",
+    "w": 1463,
+    "h": 1075,
+    "clear": 363792,
+    "solid": 1181206,
+    "edge": 0,
+    "mirrorIoU": 0.9986818783656307
+  }
+]

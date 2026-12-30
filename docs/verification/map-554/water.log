@@ -1,0 +1,21 @@
+patna ganges 1185 locked 20 at ends 1 1
+reaches patna (71, 64) (150, 103) True
+mekong hau 5940 locked 0 at ends 1 1
+mekong tien 2164 locked 0 at ends 1 1
+mekong cua-dai 1965 locked 0 at ends 1 1
+mekong co-chien 1839 locked 0 at ends 1 1
+reaches mekong (330, 423) (645, 679) True
+irrawaddy central 1849 locked 46 at ends 1 1
+irrawaddy east 765 locked 0 at ends 1 1
+irrawaddy yangon 2290 locked 0 at ends 1 1
+reaches irrawaddy (420, 176) (391, 692) True
+bengal meghna 10539 locked 0 at ends 1 1
+bengal east 654 locked 0 at ends 1 1
+bengal west 1691 locked 0 at ends 1 1
+bengal sundarbans 909 locked 0 at ends 1 1
+bengal matla 909 locked 0 at ends 1 1
+bengal central 1341 locked 0 at ends 1 1
+bengal saptamukhi 1242 locked 0 at ends 1 1
+bengal hooghly 4106 locked 12 at ends 1 1
+reaches bengal (416, 152) (686, 824) True
+panels [88, 102, 103, 117, 118, 131, 133, 147]

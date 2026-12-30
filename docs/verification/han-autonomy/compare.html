@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>边界柔化对照 · 三国</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d1b;color:#efead8;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(11px,3vw,32px)}
+h1{font:600 clamp(22px,4vw,34px)/1.4 serif;margin:0}small,p{font-size:14px;color:#bbcbbe}p{margin:.7rem 0 1.2rem}
+nav,header,footer{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}nav{margin:16px 0}nav div{display:flex;gap:5px}button,a{font:inherit;color:#eed496}button{cursor:pointer;min-height:44px;padding:6px 13px;border:1px solid #906f42;background:#182b26;border-radius:5px}button[aria-pressed=true]{background:#edcd87;color:#1f2921}
+figure{position:relative;overflow:hidden;margin:0;aspect-ratio:1280/940;isolation:isolate;border:1px solid #907f58;--x:50%}img{width:100%;position:absolute;inset:0;display:block}#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}figure:after{content:"";position:absolute;inset:0 auto 0 var(--x);width:2px;background:#fff2b4;box-shadow:0 0 6px #000}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}figure:focus-within{outline:2px solid white}#handle{pointer-events:none;position:absolute;left:var(--x);top:50%;transform:translate(-50%,-50%);z-index:2;background:#fff2b4;color:#182822;border-radius:50%;height:33px;width:33px;text-align:center;font:22px/33px system-ui}b{font-weight:500;color:#efcf8a}footer{margin:.3rem 0}
+@media(max-width:600px){figure{aspect-ratio:4/5}img{height:100%;object-fit:cover;object-position:center}button{padding:6px 10px}}
+</style>
+<main><header><h1>势力与城池边界</h1><a href="portraits.html">查看 24 人画像</a></header>
+<p>拖动分隔线，比对同一视角下的边界。右侧固定为游戏当前画面。左侧百分比表示原始边界向现行曲线移动的比例。</p>
+<nav><div id="layers"><button value="realm">势力</button><button value="district">城池</button></div>
+<div id="amount"><button value="0">原始折线</button><button value="50">50%</button><button value="75">75%</button></div></nav>
+<footer><b id="label"></b><b>现行 100%</b></footer>
+<figure><img id="right" alt="游戏现行边界"><img id="left" alt="对照边界"><span id="handle">↔</span><input type="range" value="50" aria-label="移动分隔线"></figure>
+<footer><a id="raw">查看左图原图</a><a id="actual">查看现行原图</a></footer>
+<p>同一组共边控制势力填色和城池轮廓。当前内陆与近岸的平滑参数 σ 分别为 15 和 3.4 个采样点，最大位移分别限制在 0.85 和 0.19 个地图单位。对照图只改变显示曲线，点击范围、水系和实际归属保持原样。</p></main>
+<script>
+let layer='realm',amount='50';
+const q=s=>document.querySelector(s);
+function update(){
+ for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',b.value===layer||b.value===amount);
+ q('#label').textContent=amount==='0'?'原始折线':amount+'% 柔化';
+ q('#raw').href=q('#left').src=layer+'-'+amount+'.jpg';
+ q('#actual').href=q('#right').src=layer+'-100.jpg';
+}
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{if(b.parentNode.id==='layers')layer=b.value;else amount=b.value;update()};
+q('input').oninput=e=>q('figure').style.setProperty('--x',e.target.value+'%');
+update();
+</script></html>

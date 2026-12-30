@@ -1,0 +1,64 @@
+[
+  'city',
+  {
+    policy: 'auto',
+    bands: [ 140750, 0, 0, 0, 0, 0 ],
+    rice: 140750,
+    capacity: 480000,
+    age: 0,
+    oldest: [ 234, 1 ],
+    projected: 832,
+    monthly: 7292,
+    loss: 0,
+    sold: 0,
+    bought: 0,
+    sell: 0,
+    transfer: 52506,
+    automatic: false,
+    humidity: 100,
+    fire: 100,
+    durability: 100,
+    fort: 0
+  },
+  false
+]
+[
+  true,
+  '戰略糧倉\n' +
+    '語言\n' +
+    '繁體中文\n' +
+    '日本語\n' +
+    '成都\n' +
+    '官倉總糧\n' +
+    '140,750\n' +
+    '普通可動用\n' +
+    '140,750\n' +
+    '戰略儲備\n' +
+    '0\n' +
+    '儲備目標\n' +
+    '7,312\n' +
+    '儲備容量\n' +
+    '37,887\n' +
+    '已承諾調出\n' +
+    '0\n' +
+    '行軍預留\n' +
+    '0\n' +
+    '九旬內規劃計入的到貨\n' +
+    '0\n' +
+    '九旬內風險到貨\n' +
+    '0\n' +
+    '冬季儲備目標增額\n' +
+    '0\n' +
+    '到貨前九旬缺口\n' +
+    '0\n' +
+    '按計入量可覆蓋\n' +
+    '0\n' +
+    '未覆蓋缺口\n' +
+    '0\n' +
+    '視到貨條件可'
+]
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/grain33/ui.cjs:67:15 {
+  log: [],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,13 @@
+{
+  "baseline": "43359f9d2db4bd3ab28fee21f987f02b71cb5ed9",
+  "cases": ["controlled", "208-10", "184-02"],
+  "seeds": [2026, 20810],
+  "scope": ["household rules and authority", "descent, pregnancy, remarriage, AI budgets", "compact save and legacy", "zh-Hant and ja browser orders"],
+  "limits": {
+    "gold": {"separate": 50, "repudiate": 100, "dismiss": 30, "promote": 50, "break_treaty": 0},
+    "booksPerOrder": 1, "repudiationBond": -20, "foreignRelations": -10,
+    "rejectedMutations": 0, "lostParentLinks": 0, "duplicateBirths": 0, "duplicatePrimaryWives": 0,
+    "forcedServingTransfers": 0, "failedReloads": 0
+  },
+  "scopeNote": "No change to default family setting or AI authority to end a marriage. No economic admission."
+}

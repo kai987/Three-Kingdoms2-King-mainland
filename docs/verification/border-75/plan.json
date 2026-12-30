@@ -1,0 +1,9 @@
+{
+  "base": "06f96054cbf29e73640a814848c47a1f0583ceb1",
+  "branch": "codex/border-75",
+  "scope": "Select the original 75% preview on every game display mesh. Preserve survey, hit paths, ownership, river ink and all 101 slider levels.",
+  "baseline": "baseline.sha256",
+  "openings": 30, "projections": ["core","full"], "cities": 10862,
+  "expected": {"controls":812,"unmatched":0,"endpointChanges":0,"hitChanges":0,"riverInkChanges":0,"crossings":0,"consoleErrors":0,"layoutOverflow":0},
+  "screenWidths": [1440,390,320]
+}

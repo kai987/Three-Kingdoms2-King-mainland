@@ -1,0 +1,192 @@
+opening monthly forecast changes 24
+188-06-0 taishan 31 32
+188-06-1 taishan 31 32
+202-06-0 taishan 29 30
+202-06-1 taishan 29 30
+209-06-0 taishan 29 30
+209-06-1 taishan 29 30
+211-07-tongguan-0 taishan 33 34
+211-07-tongguan-1 taishan 33 34
+212-06-0 taishan 33 34
+212-06-1 taishan 33 34
+215-08-0 taishan 33 34
+215-08-1 taishan 33 34
+217-07-0 taishan 33 34
+217-07-1 taishan 33 34
+219-07-0 taishan 33 34
+219-07-0 yanmen 26 27
+219-07-1 taishan 33 34
+219-07-1 yanmen 26 27
+221-07-0 taishan 36 37
+221-07-0 yanmen 26 27
+221-07-1 taishan 36 37
+221-07-1 yanmen 26 27
+225-07-0 taishan 36 37
+225-07-1 taishan 36 37
+openings 60 pairs 9620 unmatched 0 opening cash discrepancies 0
+184-02/1 [100843, 3949508, 118] [100843, 3949508, 118] {}
+184-02/2 [98176, 3966742, 121] [98176, 3966735, 121] {}
+184-02/3 [95831, 4065108, 123] [95849, 4065110, 123] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 3424, 'local': 0, 'mine': 0, 'rural': 18, 'salt': 0, 'transport': 0}
+184-02/4 [91604, 4015945, 124] [91622, 4015940, 124] {}
+184-02/5 [89542, 3992929, 125] [89765, 3992859, 125] {}
+184-02/6 [90968, 4132611, 127] [90870, 4139234, 127] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 3654, 'local': 0, 'mine': 0, 'rural': 6, 'salt': 0, 'transport': 0}
+208-10/1 [203826, 7794165, 205] [203826, 7794165, 205] {}
+208-10/2 [192507, 7691752, 206] [192507, 7691742, 206] {}
+208-10/3 [190938, 7959189, 207] [190961, 7959161, 207] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 6665, 'local': 0, 'mine': 0, 'rural': 15, 'salt': 0, 'transport': 0}
+208-10/4 [185407, 7860276, 208] [185430, 7860222, 208] {}
+208-10/5 [180756, 7743949, 208] [180752, 7743968, 208] {}
+208-10/6 [182138, 7935872, 208] [182490, 7942282, 209] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 6799, 'local': 0, 'mine': 0, 'rural': 0, 'salt': 3, 'transport': 0}
+208-10/7 [177916, 7759259, 208] [179464, 7778231, 210] {}
+208-10/8 [173269, 7513532, 208] [176084, 7576559, 210] {}
+208-10/9 [175324, 7756296, 208] [178741, 7873010, 210] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 6871, 'local': 0, 'mine': 3, 'rural': 12, 'salt': 5, 'transport': 0}
+208-10/10 [172002, 7700080, 209] [174979, 7755951, 210] {}
+208-10/11 [168602, 7478537, 209] [172185, 7558822, 211] {}
+208-10/12 [172382, 7806930, 210] [175049, 7815866, 211] {'batches': 0, 'contracts': 0, 'craft': 0, 'exports': 0, 'gold': 6938, 'local': 0, 'mine': 3, 'rural': 6, 'salt': 7, 'transport': 0}
+flags 147
+184-02/5 realm_jinlin gold 108 261
+184-02/5 realm_panpan gold 1057 861
+184-02/5 realm_sogd gold 385 462
+184-02/5 realm_yediao gold 192 273
+184-02/5 realm_zhouhu gold 154 237
+184-02/6 realm_fumi gold 122 213
+184-02/6 realm_funan gold 1155 938
+184-02/6 realm_jinlin gold 113 216
+184-02/6 realm_kangju gold 367 307
+184-02/6 realm_panpan gold 1048 849
+184-02/6 realm_qiuci grain 29073 39338
+184-02/6 realm_saro gold 392 462
+184-02/6 realm_sidiao gold 122 184
+184-02/6 realm_sogd gold 339 269
+184-02/6 realm_yediao gold 146 235
+184-02/6 realm_zhouhu gold 127 205
+208-10/5 ma_teng grain 113315 136258
+208-10/5 realm_yanqi grain 19044 27045
+208-10/5 song_jian gold 1063 625
+208-10/5 song_jian grain 41496 18638
+208-10/6 gongsun grain 122720 167192
+208-10/6 ma_teng gold 4071 5079
+208-10/6 ma_teng grain 117351 144960
+208-10/6 realm_liangshao gold 189 126
+208-10/6 realm_mokji gold 648 151
+208-10/6 realm_mokji grain 66172 23658
+208-10/6 realm_yanqi grain 18897 26898
+208-10/6 realm_yediao gold 328 410
+208-10/6 song_jian gold 1004 342
+208-10/6 song_jian grain 41360 20650
+208-10/7 gongsun gold 3326 3828
+208-10/7 gongsun grain 125465 170245
+208-10/7 ma_teng gold 3647 5756
+208-10/7 ma_teng grain 105386 158824
+208-10/7 realm_buyeo absent
+208-10/7 realm_langyaxiu gold 198 289
+208-10/7 realm_matsura gold 245 297
+208-10/7 realm_mokji gold 647 151
+208-10/7 realm_mokji grain 63120 20627
+208-10/7 realm_yanqi grain 18501 26227
+208-10/7 realm_yediao gold 257 339
+208-10/7 realm_zhouhu gold 288 166
+208-10/7 song_jian absent
+208-10/8 gongsun gold 3275 3878
+208-10/8 gongsun grain 121720 190327
+208-10/8 ma_teng gold 3265 5875
+208-10/8 ma_teng grain 111531 173780
+208-10/8 realm_buyeo absent
+208-10/8 realm_khwarazm grain 33635 19248
+208-10/8 realm_langyaxiu gold 171 254
+208-10/8 realm_langyaxiu grain 17742 23078
+208-10/8 realm_mokji absent
+208-10/8 realm_paithan gold 818 547
+208-10/8 realm_paithan grain 60598 25262
+208-10/8 realm_yanqi grain 18109 25720
+208-10/8 realm_yediao gold 188 268
+208-10/8 realm_zhouhu gold 288 104
+208-10/9 goguryeo gold 2187 3549
+208-10/9 goguryeo grain 69482 124991
+208-10/9 gongsun gold 3269 2757
+208-10/9 gongsun grain 123448 171709
+208-10/9 ma_teng gold 4640 5958
+208-10/9 realm_buyeo absent
+208-10/9 realm_cheshi gold 417 338
+208-10/9 realm_dayuan gold 952 1227
+208-10/9 realm_dayuan grain 98145 140620
+208-10/9 realm_fumi gold 269 344
+208-10/9 realm_khwarazm gold 580 676
+208-10/9 realm_khwarazm grain 33501 20278
+208-10/9 realm_langyaxiu gold 525 241
+208-10/9 realm_langyaxiu grain 34594 23401
+208-10/9 realm_mokji absent
+208-10/9 realm_paithan gold 679 558
+208-10/9 realm_paithan grain 63309 26857
+208-10/9 realm_yanqi gold 198 137
+208-10/9 realm_yanqi grain 17955 25912
+208-10/9 realm_yediao gold 153 227
+208-10/9 realm_yutian gold 442 360
+208-10/9 realm_zhouhu gold 201 137
+208-10/10 goguryeo gold 2069 3490
+208-10/10 goguryeo grain 69372 124336
+208-10/10 gongsun grain 101707 186841
+208-10/10 ma_teng gold 4913 5807
+208-10/10 realm_arsacid absent
+208-10/10 realm_buyeo absent
+208-10/10 realm_cheshi gold 371 203
+208-10/10 realm_dayuan gold 894 1224
+208-10/10 realm_dayuan grain 96577 132173
+208-10/10 realm_khwarazm gold 530 639
+208-10/10 realm_khwarazm grain 32455 20143
+208-10/10 realm_langyaxiu gold 596 213
+208-10/10 realm_langyaxiu grain 49556 22292
+208-10/10 realm_liangshao gold 100 119
+208-10/10 realm_mokji absent
+208-10/10 realm_paithan grain 63068 26732
+208-10/10 realm_saro absent
+208-10/10 realm_yanqi grain 17559 25840
+208-10/10 realm_yediao gold 110 155
+208-10/10 realm_yutian gold 380 300
+208-10/10 realm_zhouhu gold 188 103
+208-10/11 goguryeo gold 1519 3405
+208-10/11 goguryeo grain 46631 120793
+208-10/11 gongsun absent
+208-10/11 ma_teng gold 4847 6018
+208-10/11 realm_arsacid absent
+208-10/11 realm_buyeo absent
+208-10/11 realm_dayuan absent
+208-10/11 realm_khwarazm gold 474 768
+208-10/11 realm_khwarazm grain 30351 68688
+208-10/11 realm_langyaxiu absent
+208-10/11 realm_liangshao gold 100 119
+208-10/11 realm_matsura gold 105 122
+208-10/11 realm_mokji absent
+208-10/11 realm_paithan grain 61310 28729
+208-10/11 realm_saro absent
+208-10/11 realm_tsushima absent
+208-10/11 realm_wucha grain 34081 27131
+208-10/11 realm_yanqi grain 17163 25772
+208-10/11 realm_yueban gold 211 150
+208-10/11 realm_yutian gold 335 232
+208-10/11 realm_yutian grain 30375 36823
+208-10/11 realm_zhangzhung grain 20088 27107
+208-10/11 realm_zhouhu gold 137 103
+208-10/12 goguryeo gold 1523 2364
+208-10/12 goguryeo grain 45033 86774
+208-10/12 gongsun absent
+208-10/12 ma_teng grain 304468 183032
+208-10/12 realm_arsacid absent
+208-10/12 realm_buyeo absent
+208-10/12 realm_dayuan absent
+208-10/12 realm_khwarazm gold 261 772
+208-10/12 realm_khwarazm grain 30678 68791
+208-10/12 realm_langyaxiu absent
+208-10/12 realm_liangshao gold 116 145
+208-10/12 realm_mokji absent
+208-10/12 realm_paithan gold 471 251
+208-10/12 realm_paithan grain 62534 29789
+208-10/12 realm_saro absent
+208-10/12 realm_shanshan gold 153 129
+208-10/12 realm_sidiao gold 132 206
+208-10/12 realm_tsushima absent
+208-10/12 realm_yanqi grain 16885 25871
+208-10/12 realm_yueban gold 245 186
+208-10/12 realm_yutian gold 252 153
+208-10/12 realm_yutian grain 23792 30227
+208-10/12 realm_zhangzhung grain 20016 27036
+208-10/12 realm_zhouhu absent

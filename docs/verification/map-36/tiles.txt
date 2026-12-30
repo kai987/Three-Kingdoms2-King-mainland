@@ -1,0 +1,14 @@
+{
+  projection: 'eqc',
+  weak: [ 5.365, 8.267 ],
+  regular: [ 14.338, 19.155 ],
+  bias: 0.448,
+  improved: 36
+}
+{
+  projection: 'laea',
+  weak: [ 5.257, 7.654 ],
+  regular: [ 15.635, 19.473 ],
+  bias: 0.478,
+  improved: 16
+}

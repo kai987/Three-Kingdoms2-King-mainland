@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国 · 封面画廊</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#0b1514;color:#f6f1e4;--gold:#dbb679}
+body{margin:0 auto;padding:0 clamp(14px,3vw,52px) 6vw;max-width:2020px}
+h1,h2{font-family:"Songti SC",serif;font-weight:600;line-height:1.35}
+h1{font-size:clamp(24px,2.7vw,45px);margin:0 0 .25em}
+p{margin:0;color:#c5cfc7;font-size:.95em}
+header{display:flex;align-items:center;gap:2.2em;padding:2em 0}
+header img{display:block;width:clamp(150px,19vw,390px);border:1px solid #8e734d}
+header a{color:var(--gold);font-size:.85em}
+nav{position:sticky;top:0;display:flex;align-items:center;gap:.55em;flex-wrap:wrap;background:#0b1514f5;padding:14px 0;border-block:1px solid #344540;z-index:1}
+button,input,select,a{font:inherit;color:inherit}
+a{color:var(--gold);text-underline-offset:4px}
+button,input,select{border:1px solid #43524b;background:#142320;padding:.4em .75em;border-radius:5px}
+button,select{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{background:#e7c892;color:#14231f;border-color:#efce98}
+input{min-width:9em;max-width:100%;width:15em;margin-left:auto}
+output{font-variant-numeric:tabular-nums;color:var(--gold);min-width:4.7em;text-align:right}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));gap:25px 18px;margin-top:22px}
+article{min-width:0}
+article[hidden]{display:none}
+figure{position:relative;margin:0;min-width:0}
+figure button{border:none;border-radius:0;display:block;width:100%;padding:0;overflow:hidden}
+figure img{width:100%;height:auto;display:block;cursor:zoom-in;aspect-ratio:1672/941}
+figure button:hover img{filter:brightness(1.06)}
+figcaption{position:absolute;top:8px;left:8px;font-size:13px;background:#0b1514df;color:#f5e6c7;padding:.15em .6em;pointer-events:none}
+article>div{display:grid;gap:8px}
+h2{font-size:clamp(17px,1.24vw,22px);margin:.5em 0 .16em}
+small{color:#9ab1a8}
+main.compare{grid-template-columns:1fr}
+.compare article>div{grid-template-columns:1fr 1fr}
+@media(min-width:731px){.compare article>div.triple{grid-template-columns:repeat(3,1fr)}}
+dialog{padding:0;border:none;width:min(96vw,1840px);max-width:none;max-height:98dvh;background:#0b1514}
+dialog::backdrop{background:#020605f2}
+dialog img{max-height:80dvh;width:100%;object-fit:contain;display:block}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px}
+footer strong{margin-right:auto;color:var(--gold)}
+@media(max-width:730px){
+ header{gap:12px;display:grid;padding:16px 0}header img{width:125px}
+ nav{font-size:14px;padding:8px 0;gap:5px}input{margin-left:0;flex:1}button,select{padding:.38em .55em}
+ .compare article>div{grid-template-columns:1fr}footer strong{width:100%}
+}
+</style>
+<header>
+ <a href="master.webp"><img src="master.webp" alt="253年诸葛恪围新城"></a>
+ <div><h1>三国 · 写实历史油画</h1><p>以 <a href="master.webp">《诸葛恪围新城》</a> 为画风参照。点击画面放大，可用左右方向键翻页。</p>
+ <p>标准版 1672 × 941，4K 版为放大输出。截图与细节分组优先对照修正前的首稿，其他分组对照改绘前的游戏图。</p></div>
+</header>
+<nav aria-label="画廊选项">
+ <button id="all" aria-pressed="true">全部</button>
+ <button id="heroes" aria-pressed="false">长坂与白马</button>
+ <button id="weapons" aria-pressed="false">长坂兵器</button>
+ <button id="crowns" aria-pressed="false">冕冠修订 12 幅</button>
+ <button id="reported" aria-pressed="false">截图 7 幅</button>
+ <button id="special" aria-pressed="false">点名的 15 幅</button>
+ <button id="fixes" aria-pressed="false">细节修正 25 幅</button>
+ <select id="mode" aria-label="显示方式"><option value="now">现用</option><option value="compare">新旧对照</option><option value="before">修改前</option></select>
+ <input type="search" placeholder="搜索年份、名称或编号" aria-label="查找封面">
+ <output></output>
+</nav>
+<main></main>
+<dialog aria-label="大图"><img alt=""><footer><strong></strong><button id="prev">上一幅</button><button id="toggle">原版</button><button id="next">下一幅</button><a id="large" target="_blank" rel="noopener">现用 4K</a><button id="close">关闭</button></footer></dialog>
+<script>
+const rows=@ROWS@;
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog'),search=$('input'),mode=$('select');
+let group='all',active,side,visible;
+const reported=new Set(['249-01','234-02','record-012','211-07-tongguan','198-03','red-fleet','record-169']);
+const groups={all:()=>true,heroes:r=>r.hero,weapons:r=>['changban','record-134'].includes(r.id),crowns:r=>r.crown,
+ special:r=>r.special,fixes:r=>r.revision,reported:r=>reported.has(r.id)};
+const previous=row=>(group==='fixes'||group==='reported')&&row.draft?'draft':'before';
+const label=(row,src)=>row.movingRegalia?(src==='now'?'十二旒修订':'旧版原图'):src==='now'?'定稿':src==='draft'?'油画首稿':previous(row)==='draft'?'修正前':'原版';
+const sequence=row=>group==='heroes'&&row.hero?['before','draft','now']:['before','now'];
+const url=(row,src)=>(src==='before'?previous(row):src)+'/'+row.id+'.webp';
+const fold=s=>s.normalize('NFKC').toLowerCase();
+function draw(){
+ main.classList.toggle('compare',mode.value==='compare');
+ main.replaceChildren(...rows.map(row=>{
+  const article=document.createElement('article'),pair=document.createElement('div');
+  const sources=mode.value==='compare'?sequence(row):[mode.value];
+  if(sources.length===3)pair.className='triple';
+  for(const src of sources){
+   const fig=document.createElement('figure'),button=document.createElement('button'),img=new Image(),caption=document.createElement('figcaption');
+   img.alt=row.title;img.loading='lazy';img.src=url(row,src);
+   button.onclick=()=>openArt(row,src);button.append(img);fig.append(button);
+   if(mode.value==='compare'){caption.textContent=label(row,src);fig.append(caption)}
+   pair.append(fig);
+  }
+  const h=document.createElement('h2'),small=document.createElement('small');h.textContent=row.title;small.textContent=row.id+(row.movingRegalia?' · 沿用旧版构图，修订十二旒':'')+(row.revision?' · '+row.revision:'');
+  article.append(pair,h,small);return article;
+ }));filter();
+}
+function filter(){
+ visible=rows.filter((r,i)=>{
+  const ok=groups[group](r)&&fold(r.title+' '+r.cn+' '+r.id+' '+(r.revision||'')).includes(fold(search.value.trim()));
+  main.children[i].hidden=!ok;return ok;
+ });
+ $('output').value=visible.length+' / '+rows.length;
+ for(const id of Object.keys(groups))$('#'+id).setAttribute('aria-pressed',group===id);
+}
+function openArt(row,src){
+ active=row;side=src;
+ $('dialog img').src=url(row,src);$('dialog img').alt=row.title;
+ $('strong').textContent=row.title+' · '+label(row,src);
+ $('#large').href='4k/'+row.id+'.webp';
+ const sources=sequence(row),next=sources[(sources.indexOf(src)+1)%sources.length];
+ $('#toggle').textContent='看'+label(row,next);
+ $('#toggle').onclick=()=>openArt(row,next);
+ if(!dialog.open)dialog.showModal();
+}
+function move(n){openArt(visible[(visible.indexOf(active)+n+visible.length)%visible.length],side)}
+for(const id of Object.keys(groups))$('#'+id).onclick=()=>{
+ group=id;if(group!=='all')mode.value='compare';draw();
+};
+search.oninput=filter;mode.onchange=draw;
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#close').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};
+if(Object.hasOwn(groups,location.hash.slice(1))){group=location.hash.slice(1);mode.value='compare'}
+if(location.hash==='#compare')mode.value='compare';
+draw();
+const initial=rows.find(r=>'#'+r.id===location.hash);
+if(initial)openArt(initial,'now');
+</script>
+</html>

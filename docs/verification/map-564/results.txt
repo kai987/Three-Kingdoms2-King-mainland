@@ -1,0 +1,80 @@
+[portraits]
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+
+[portrait_eras]
+841 roster appearances, 143 later portraits.
+30 opening dates, 41 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+
+[imperial_portraits]
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+
+[survey_art]
+54 distinct repainted covers, both sizes, 53 event references and Cao Rui verified
+
+[mian]
+13 formal paintings, material, dated full preview and 39 matching compact crops verified
+
+[paintings]
+30 campaigns, 1226 distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+
+[water]
+106 6 5 5.77s
+extra wet cells 114
+new crossing [1024.78578692, 797.375] [1024.68239888, 798.375] channel vertices 80
+
+[wet]
+spring eqc-6-5 59429 true true
+spring world 2021 true true
+spring expanded 2029 true true
+summer eqc-6-5 59442 true true
+summer world 2052 true true
+summer expanded 2079 true true
+autumn eqc-6-5 59380 true true
+autumn world 2012 true true
+autumn expanded 2010 true true
+winter eqc-6-5 59426 true true
+winter world 2010 true true
+winter expanded 2021 true true
+
+[measure]
+baseline passages {'crossings': 653, 'control': 283}
+marine samples on dry land / all samples (0, 232566)
+
+[browser]
+cao-pi san14-candidate-0526.webp 318 310 1254 50% 0% true
+liu-shan san14-candidate-0945.webp 318 310 1254 50% 0% true
+cao-rui san14-candidate-0501.webp 318 310 1254 50% 0% true
+directions 1
+navigation [
+  'jincheng:shuofang:river',
+  11,
+  'inline',
+  'matrix(0.10723, 0, 0, 0.10723, 0, 0)'
+]
+visible arrow width, closure and restoration 11.609333038330078 true inline
+mobile san14-candidate-0945.webp 297 205 1254 50% 0% true
+
+[tests]
+...........................................................................................
+----------------------------------------------------------------------
+Ran 91 tests in 81.419s
+
+OK
+
+[winter]
+..............................................
+----------------------------------------------------------------------
+Ran 46 tests in 14.524s
+
+OK
+
+[compat]
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 36.584s
+
+OK
+
+[final-pack]
+packaged and verified 12 assets.tsv
+packaged and verified 13 portraits.json

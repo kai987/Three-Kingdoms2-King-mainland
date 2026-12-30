@@ -1,0 +1,6 @@
+1 72 0 []
+[('depart', 22), ('develop_town', 5), ('diplomacy', 28), ('improve_prevention', 19), ('organize_city', 13), ('persuade_officer', 98), ('recruit', 90), ('recruit_officer', 3), ('relieve_city', 4), ('transfer', 14)]
+2 70 0 []
+[('depart', 15), ('develop_industry', 1), ('diplomacy', 18), ('dispatch_transport', 2), ('hire_staff', 1), ('improve_prevention', 46), ('organize_city', 25), ('persuade_officer', 56), ('recruit', 113), ('recruit_officer', 6), ('relieve_city', 5), ('transfer', 1), ('treat_officer', 1)]
+3 66 0 []
+[('depart', 15), ('develop_industry', 7), ('develop_land', 5), ('develop_population', 4), ('develop_town', 1), ('diplomacy', 16), ('hire_staff', 2), ('improve_prevention', 38), ('organize_city', 30), ('persuade_officer', 24), ('recruit', 108), ('recruit_officer', 5), ('relieve_city', 12), ('reward_officer', 4), ('search_treasure', 1), ('trade_grain', 1), ('transfer', 3), ('treat_officer', 3)]

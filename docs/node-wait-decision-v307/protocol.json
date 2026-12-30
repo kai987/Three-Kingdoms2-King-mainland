@@ -1,0 +1,194 @@
+{
+  "schema": "tk2-v307-frozen-study-v1",
+  "base": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+  "source_tree": "3fd99ea7d135c7df556bdc02a45c403071a46422",
+  "game_tree": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731",
+  "archives": {
+    "v3062": {
+      "commit": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+      "root": "validation/v3062",
+      "members": {
+        "raw/N2/boundary-64.save.json.gz": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+        "raw/N2/boundary-64-assets.json": "de6200f931d747b8d312485c4889218cfeb374fef44f15cceb17ed41a2268790",
+        "raw/N2/boundary-64-observer.json": "82fa3aa97afcb92398d6534034a2f04b3c6fea8c7408e1083388d83a8f3c3eb3",
+        "raw/N3/boundary-64.save.json.gz": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+        "raw/N3/boundary-64-assets.json": "4cd24f127d80e6fd7863de784b159e589d0b2cb9e04eb6e769574e991e036314",
+        "raw/N3/boundary-64-observer.json": "e9365cb68b346e4806d7b8daca923a244745edac9c8cccab8ed854dafca9cbe4",
+        "summary/checks/protocol.json": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+        "summary/checks/effects.json": "312d5e5aea168853026a0530dcaf898aa5bc73d1fbe762c5e928523afc851a37",
+        "summary/checks/stage-status.json": "f6399c7b7d68b013354c028b141bf698bdbaa69f3b0cacb945af87fb2ebe65fa",
+        "summary/sources/v3062_run.py": "63969be85f445cc9a231b06719ba1484d81f5ca98e03f2e2e0d62e25412ec086",
+        "summary/sources/evaluate_v3062.py": "7dd277cf15292613a58a444244722c36d44040da2a46fed4ec3fd8ee00f0232e"
+      }
+    },
+    "v3063": {
+      "commit": "7cc5ad0cdb36fb0ddc4f1dd9cdf9f985b5498037",
+      "root": "validation/v3063",
+      "members": {
+        "summary/docs/mechanism.md": "8f5d6669a24b045291cf89d538fc23c3f86aff7671ee71222a0a7161f911dadc",
+        "summary/docs/corrections.md": "8cbcb21ed26f296dd5188c703bf473e8e65ccd4d6d1f1086588e1bf90ad73cde",
+        "summary/docs/impact-and-reuse.md": "e6b7d997d5aae0216b35f02a9a862b524b145cafd8fc2c63b30ebc12e78d4264",
+        "summary/checks/github-acceptance.json": "3cdfd7c842360449592ee1c88d33b0b787754d51bd49d379ee0ee68f5a102291",
+        "summary/checks/source-identities.json": "76133f0ba9c9028d402b13bdfaa4389e4c4bec29b23183595339e8bf420d724d"
+      }
+    },
+    "v306": {
+      "commit": "9b50bc8f4593481128293afdf250884710207d93",
+      "root": "validation/v306",
+      "members": {
+        "summary/checks/frozen-protocol.json": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab"
+      }
+    }
+  },
+  "scenario": "208-10",
+  "configurations": {
+    "economy_rules_version": 2,
+    "regional_market_rules_version": 301,
+    "strategic_granary_rules_version": 302,
+    "weather_rules_version": 23,
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "faction": "observer",
+    "difficulty": "normal",
+    "route_safety_rules_version": 3053,
+    "weather_options": {
+      "monthly_snow_probability": true,
+      "regional_snow_severity": true,
+      "regional_snow_depth": true,
+      "revised_cold_profile": true,
+      "exceptional_cold_wave": false,
+      "spring_cold_exposure": true,
+      "agricultural_climate": true,
+      "agricultural_risk_planning": true
+    },
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": false
+    },
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306
+  },
+  "cases": {
+    "N2": {
+      "seed": 2026,
+      "target": "fufeng",
+      "strategy": 211,
+      "local_commands": [
+        65,
+        72
+      ],
+      "natural_commands": [
+        1,
+        72
+      ]
+    },
+    "N3": {
+      "seed": 3,
+      "target": "jiameng",
+      "strategy": 211,
+      "local_commands": [
+        65,
+        72
+      ],
+      "natural_commands": [
+        1,
+        72
+      ]
+    }
+  },
+  "input_hashes": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+  },
+  "arms": {
+    "B": {},
+    "P": {
+      "node_refill_rules_version": 3062
+    },
+    "D": {
+      "node_refill_rules_version": 3062,
+      "node_wait_rules_version": 307
+    }
+  },
+  "policy": {
+    "observe_zero_days": 10,
+    "lookahead_days": 10,
+    "convoy_combine": false,
+    "stagnation_from_day": 5,
+    "opening_history": "carried daily book only; no reconstructed observer",
+    "anchor": "command-64"
+  },
+  "budget": {
+    "local": 48,
+    "performance": 28,
+    "natural": 288,
+    "normal": 364,
+    "one_technical_retry_max": 72,
+    "hard": 436,
+    "synthetic_max_calls": 24,
+    "synthetic_per_fixture": {
+      "calendar_commands": 6,
+      "other_commands": 10,
+      "official_loads": 12,
+      "microdays": 40
+    },
+    "synthetic_max_openings_total_per_call": 32
+  },
+  "performance": {
+    "warmups": 1,
+    "samples": 6,
+    "cpu_median_max_ratio_percent": 130,
+    "rss_max_delta_bytes": 134217728,
+    "scope": "restore + actual full observe_turn + compact JSON",
+    "observer": false
+  },
+  "metrics": {
+    "costs": [
+      "march_missing",
+      "march_losses",
+      "outbound_stagnation",
+      "convoy_missing",
+      "convoy_losses",
+      "convoy_cargo_loss"
+    ],
+    "per_city": [
+      "missing",
+      "people_lost",
+      "active_lost",
+      "reserve_lost"
+    ],
+    "strict_march": [
+      "march_missing",
+      "march_losses",
+      "outbound_stagnation"
+    ],
+    "natural_activity": [
+      "new_tasks",
+      "outbound_movement",
+      "outbound_physical",
+      "outbound_received",
+      "battles",
+      "active_factions"
+    ],
+    "city_targets": [
+      "fufeng",
+      "jiameng"
+    ],
+    "thresholds": "evaluate.py"
+  },
+  "backend": "rust",
+  "hash_seed": "0",
+  "default_rules": {
+    "306": 0,
+    "3062": 0,
+    "307": 0
+  },
+  "historical_admission": {
+    "306": "rejected",
+    "3062": "rejected",
+    "natural": "not_run",
+    "full_economy": "not_evaluated"
+  }
+}

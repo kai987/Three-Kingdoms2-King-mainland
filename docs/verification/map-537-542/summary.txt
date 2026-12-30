@@ -1,0 +1,4 @@
+desktop and touch results [(4276, 388, 3888), (6726, 18, 6708), (4276, 388, 3888), (6726, 18, 6708)]
+paired-first.txt · redraw 60.650 ms · reuse 28.100 ms · median reduction 53.7%
+542.txt · redraw 112.400 ms · reuse 64.650 ms · median reduction 42.5%
+runtime art bytes 5232372

@@ -1,0 +1,75 @@
+UI 3.7 · Chromium · 1672 x 941 · zh-Hant · #red-fleet
+build/restore37/base {
+  '#game-loading-start': { x: 79, y: 303.09375, width: 404.28125, height: 71.03125 },
+  '#begin': { x: 1395.78125, y: 842.265625, width: 255.21875, height: 77.734375 },
+  '#begin-observation': { x: 1255, y: 842.265625, width: 134.78125, height: 77.734375 },
+  '#court-choose': { x: 1253, y: 761.265625, width: 400, height: 42 },
+  '.court-city .portrait-frame': { x: 25, y: 192.75, width: 174.390625, height: 174.390625 },
+  '#map-topics': { x: 485, y: 830.171875, width: 1176, height: 51.828125 },
+  '#end-turn': { x: 25, y: 871, width: 436, height: 52 },
+  '#recruit': { x: 246, y: 802.890625, width: 215, height: 44 }
+} []
+build/restore37/candidate {
+  '#game-loading-start': { x: 77.96875, y: 302.953125, width: 402.203125, height: 73.015625 },
+  '#begin': { x: 1279.125, y: 849.03125, width: 339.078125, height: 70.21875 },
+  '#begin-observation': { x: 1145.1875, y: 849.03125, width: 123.90625, height: 70.21875 },
+  '#court-choose': { x: 1240.96875, y: 761.265625, width: 412.03125, height: 42 },
+  '.court-city .portrait-frame': { x: 25, y: 192.75, width: 203, height: 237.65625 },
+  '#map-topics': { x: 520.265625, y: 807.9375, width: 859.90625, height: 74.0625 },
+  '#end-turn': { x: 1418.625, y: 801, width: 222.03125, height: 81 },
+  '#recruit': { x: 246, y: 845.59375, width: 215, height: 44 }
+} []
+{
+  logo: [ 20.304, 7.447 ],
+  start: [ 48.455, 16.457 ],
+  campaign: [ 74.028, 12.662 ]
+}
+Viewport audit [document overflow, overflowing controls, examples]
+zh-Hant 1672 [0,0,[]]
+zh-Hant 1920 [0,0,[]]
+zh-Hant 1500 [0,0,[]]
+zh-Hant 1440 [0,0,[]]
+zh-Hant 1350 [0,0,[]]
+zh-Hant 1280 [0,0,[]]
+zh-Hant 1024 [0,0,[]]
+zh-Hant 390 [0,0,[]]
+zh-Hant 375 [0,0,[]]
+ja 1672 [0,0,[]]
+ja 1920 [0,0,[]]
+ja 1500 [0,0,[]]
+ja 1440 [0,0,[]]
+ja 1350 [0,0,[]]
+ja 1280 [0,0,[]]
+ja 1024 [0,0,[]]
+ja 390 [0,0,[]]
+ja 375 [0,0,[]]
+Browser checks
+{"width":1672,"height":941,"orders":303.1875,"clearance":40.40625,"overflow":0,"anchored":true}
+{"width":1920,"height":1080,"orders":354.0625,"clearance":113.890625,"overflow":0,"anchored":true}
+{"width":1500,"height":820,"orders":181.96875,"clearance":140.0625,"overflow":0,"anchored":true}
+{"width":1440,"height":900,"orders":158,"clearance":173.1875,"overflow":0,"anchored":false}
+{"width":1280,"height":800,"orders":147.1875,"clearance":64.46875,"overflow":0,"anchored":false}
+{"width":1280,"height":720,"orders":92,"clearance":49.65625,"overflow":0,"anchored":false}
+{"width":1024,"height":820,"orders":158,"clearance":64.53125,"overflow":0,"anchored":false}
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (23.9s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (9.1s)
+  2 passed (34.2s)
+  ✓  2 [desktop-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (12.8s)
+  ✓  1 [touch-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (13.2s)
+  2 passed (14.1s)
+  ✓  1 [desktop-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (12.6s)
+  ✓  2 [touch-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (13.0s)
+  2 passed (14.0s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4663:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (25.6s)
+  1 passed (26.6s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (37.6s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1657:1 › Map 2.0 switches live topics without resetting the camera or changing saves (18.6s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (34.9s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1657:1 › Map 2.0 switches live topics without resetting the camera or changing saves (16.0s)
+  4 passed (1.8m)
+Node checks
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed

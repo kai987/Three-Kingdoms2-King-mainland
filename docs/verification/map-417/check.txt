@@ -1,0 +1,11 @@
+existing on-road ferry spans 4
+yanjin-0 land 2644 wet 0 join 21.1 degrees root dongjun:jiyin:land
+yanjin-1 land 3151 wet 0 join 18.4 degrees root wei
+baima-0 land 2850 wet 0 join 26.5 degrees root dongjun:jiyin:land
+baima-1 land 2017 wet 0 join 29.5 degrees root dongjun:wei:land
+cangting-0 land 1916 wet 0 join 27.6 degrees root dongping:pingyuan:land
+cangting-1 land 4376 wet 0 join 24.8 degrees root dongping:pingyuan:land
+sea and exploration segments 211 in sheet 108 samples 1390604 dry 0
+old_sea entry deflection 149.5 deg samples 8124 outside sea 0
+sea entry deflection 0.5 deg samples 8340 outside sea 0
+journeys 267 disconnected 0, GeoJSON features 17

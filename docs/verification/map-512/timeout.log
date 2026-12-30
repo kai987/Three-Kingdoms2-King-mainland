@@ -1,0 +1,42 @@
+locator.click: Timeout 170000ms exceeded.
+Call log:
+  - waiting for locator('#game-loading-start')
+    - locator resolved to <button disabled hidden="" type="button" id="game-loading-start" class="loading-cover-start">開始遊戲</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    44 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+
+    at visit (tools/map-512/live.cjs:17:65)
+    at async tools/map-512/live.cjs:49:15
+    at async run (docs/verification/map-400/browser.cjs:42:6) {
+  log: [
+    "  - waiting for locator('#game-loading-start')",
+    '    - locator resolved to <button disabled hidden="" type="button" id="game-loading-start" class="loading-cover-start">開始遊戲</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    44 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable'
+  ],
+  name: 'TimeoutError'
+}

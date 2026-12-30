@@ -1,0 +1,93 @@
+{
+ "key": "p5",
+ "sha": "2c1a36a8f6e1e9f5177c1f0284a5b0fd07f265a72ed8c9f7b0afb91a5ec07023",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   48,
+   51
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   62,
+   56
+  ]
+ },
+ "tiles": [
+  {
+   "num": 34,
+   "id": "san14-candidate-0518",
+   "side": 410,
+   "path": "build/m522/tiles/p5-34.webp",
+   "hash": "d4983ae0b542a21232cfc02f2db8d2e599786b7f5c8f80050689abad872c0b8c"
+  },
+  {
+   "num": 60,
+   "id": "san14-candidate-0830",
+   "side": 410,
+   "path": "build/m522/tiles/p5-60.webp",
+   "hash": "0c2211278591fd67223fa4eac38aa3e013c4df6b2e4540eed19a4d2ef1004d1e"
+  },
+  {
+   "num": 245,
+   "id": "san14-candidate-0445",
+   "side": 410,
+   "path": "build/m522/tiles/p5-245.webp",
+   "hash": "1fb2199f8dfebb471ad03d060f3086040fe020d219ae02c7b13c7faca9d64092"
+  },
+  {
+   "num": 287,
+   "id": "san14-candidate-0123",
+   "side": 410,
+   "path": "build/m522/tiles/p5-287.webp",
+   "hash": "0d86cca0e055202046221667a0b2133365de6638340732e564dd0c566e715fcc"
+  },
+  {
+   "num": 359,
+   "id": "san14-candidate-0169",
+   "side": 410,
+   "path": "build/m522/tiles/p5-359.webp",
+   "hash": "c351d78e08973d35b504b1af19f267ef745b24bc366dc434b3f18c1a60db9ee3"
+  },
+  {
+   "num": 487,
+   "id": "san14-candidate-0776",
+   "side": 410,
+   "path": "build/m522/tiles/p5-487.webp",
+   "hash": "e66200c5f0825dc5649d69ab2330dab6fe4e50fc0f4f3d736ccce0d28105722c"
+  },
+  {
+   "num": 509,
+   "id": "san14-candidate-0281",
+   "side": 410,
+   "path": "build/m522/tiles/p5-509.webp",
+   "hash": "4daa1a30ebb7c9bdf3c2bc9d9ef856e6f704bdd29e3a34aee84d19145b3396fb"
+  },
+  {
+   "num": 531,
+   "id": "san14-candidate-0505",
+   "side": 410,
+   "path": "build/m522/tiles/p5-531.webp",
+   "hash": "8bcf3d5aa4db33d76cb4b1980cda75de25bfb5a7c14f9898d85a2fb8b40a4807"
+  },
+  {
+   "num": 769,
+   "id": "san14-candidate-0116",
+   "side": 410,
+   "path": "build/m522/tiles/p5-769.webp",
+   "hash": "89ad4b0d01b99c03d64797163e7eff7242d71162b39cb06a69f10399a99fb3d8"
+  }
+ ]
+}

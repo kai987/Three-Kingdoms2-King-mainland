@@ -1,0 +1,32 @@
+--- fit.js
++++ round4-fit.js
+@@ -1520 +1520 @@
+-  function fillet(v,arms,folded){
++  function fillet(v,arms){
+@@ -1523,3 +1523 @@
+-   // Folded spurs often double back along the same road. Cut farther
+-   // back on both arms to clear the overlap before fitting the return.
+-   const span=Math.min(folded?2.6:1.9,...arms.map(e=>distance(v.p,other(e,v).p)*(folded ? .96 : .78)));
++   const span=Math.min(1.9,...arms.map(e=>distance(v.p,other(e,v).p)*.78));
+@@ -1531,4 +1529,2 @@
+-   const trims=folded?[1,.91,.84,.78,.7,.64,.54,.4].flatMap(t=>[.48,.32,.65,.82].map(w=>[t,t,w]))
+-    .concat([[.54,.351,.82],[.351,.54,.82]]):[[1,1,.64],[.76,.76,.64],[.52,.52,.64],[.32,.32,.64],[.22,.22,.64],
+-    [1,.62,.28],[.62,1,.28],[1,.84,.22],[.84,1,.22],[1,1,.22],[.32,.32,.22]];
+-   for(const [left,right,weight] of trims){
++   for(const [left,right,weight] of [[1,1,.64],[.76,.76,.64],[.52,.52,.64],[.32,.32,.64],[.22,.22,.64],
++    [1,.62,.28],[.62,1,.28],[1,.84,.22],[.84,1,.22],[1,1,.22],[.32,.32,.22]]){
+@@ -1538 +1534 @@
+-    if(distance(a.p,b.p)<.10||[a.p,m,b.p].some(p=>vertices.has(p.join())))continue;
++    if(distance(a.p,b.p)<.25||[a.p,m,b.p].some(p=>vertices.has(p.join())))continue;
+@@ -1540 +1535,0 @@
+-    if(pair.some(e=>turn(direction(e.a,e.c),direction(e.c,e.b))>1.88))continue;
+@@ -1545,0 +1541,2 @@
++     // Retain a nearly straight landing where the bridge crosses the bank.
++
+@@ -1614,2 +1611,4 @@
+-    fillet(v,arms,angle<=Math.PI/3);
+-    if(v.adj.length)shelf(v,arms);
++    if(angle>Math.PI/3){
++     fillet(v,arms);
++     if(v.adj.length)shelf(v,arms);
++    }

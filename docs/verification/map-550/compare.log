@@ -1,0 +1,5 @@
+files 195 unpaired [] pilot changes [] verified 5.49 12
+primary {'counted': 2143, 'from_zero': 28, 'affected': 254} repeated cases 4 flagged factions 8
+turn 0 cases 60 owners differ 0 relations differ 0 sums [0, 0, 0, 0, 6, 4, 10]
+turn 3 cases 60 owners differ 9 relations differ 8 sums [19, 37, 110, 46, 110, 0, 0]
+turn 6 cases 60 owners differ 18 relations differ 18 sums [147, 158, 279, 165, 421, 0, 0]

@@ -1,0 +1,147 @@
+{
+  "schema": "tk2-v3055-diagnostic-plan-v1",
+  "developer_base": "cec0fe6416e9b6dd6925071e5c8f4c6e61a2e71e",
+  "historical_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "historical_archive": "0902c617af153064f42807541933fd8b7a1fdac8",
+  "previous_archive": "dc8e4f9bba38d550857a0f431e056b0c1d66c279",
+  "origin_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "engine_tree": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "protocol": "v3053/summary/checks/protocol.json",
+  "protocol_sha256": "0a6467ea4431f55ea5bec2bd5b4d0dfa9e7e08b2172180de68c71b655a81b860",
+  "game_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "input_packs": {
+    "B1": {
+      "path": "v3053/bundles/v3053-matrix-B1.zip",
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "manifest": "v3053/bundles/v3053-matrix-B1.manifest.json",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "members_verified": 40,
+      "replay_case": "B1-208-10-2026-211",
+      "correction_case": null
+    },
+    "B2": {
+      "path": "v3053/bundles/v3053-matrix-B2.zip",
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "manifest": "v3053/bundles/v3053-matrix-B2.manifest.json",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "members_verified": 40,
+      "replay_case": "B2-208-10-2026-211",
+      "correction_case": "B2-208-10-2026-212"
+    }
+  },
+  "start": "native ARM64 Rust, archived committed compact opening, exact original 72 full observe_turn commands",
+  "scenario": "208-10",
+  "seed": 2026,
+  "strategy": 211,
+  "arms": {
+    "B1": "safety",
+    "B2": "full"
+  },
+  "entrances": {
+    "A": {
+      "arm": "B1",
+      "window": [
+        52,
+        67
+      ],
+      "tick": 510,
+      "convoy": 42,
+      "source": "jiujiang",
+      "target": "xindu",
+      "hypothesis": "Exact selection and recheck expose both donor safety and recipient commitments on the real path. The three later meals can have new exposures outside the forecast."
+    },
+    "B": {
+      "arm": "B1",
+      "window": [
+        62,
+        72
+      ],
+      "tick": 620,
+      "march": 242,
+      "node": "danyang",
+      "hypothesis": "Separate deterministic bag budget and active policy limits from same-command city meal obligation. Capping an automatic refill would be a new rule unless a legal existing choice is demonstrated."
+    },
+    "C": {
+      "arm": "B2",
+      "window": [
+        52,
+        64
+      ],
+      "march": 219,
+      "owner": "liu_zhang",
+      "observer_request": "219:2",
+      "hypothesis": "Separate actual military demand and planner windows from daily physical progress, weather, and observer request. Road eligibility must be established before claiming a missed dispatch."
+    },
+    "read_only_190": {
+      "arms": [
+        "B1",
+        "B2"
+      ],
+      "window": [
+        43,
+        47
+      ],
+      "march": 190,
+      "owner": "liu_zhang",
+      "observer_request": "190:3",
+      "hypothesis": "Trace the previous funded stop, request birth, return decision, and next journey separately."
+    }
+  },
+  "capture": {
+    "counted_prefix": [
+      1,
+      42
+    ],
+    "new_events": [
+      43,
+      72
+    ],
+    "validation": "Two serial independent legs per historical arm, legacy Recorder in both. Compare each full command state, RNG, exact original event byte stream, and actual entry/return count digest. Keep diagnostics in independent transaction buffer.",
+    "existing_forecasts": "Preserve all executed scoped donor and recipient checks, military and road planning, physical movement/meals, warehouse postings and execution keys without rerunning any function.",
+    "bounded_scope": "Wei on the exact A command and Xindu path; all actual Liu Zhang planning at the monitored stages of C and 190; relevant target units from birth through window, exact B refill plus its city meals. No core telemetry or new gameplay rules.",
+    "required_observables": [
+      "actual parent call",
+      "currently valid inputs and due dates",
+      "candidate and short circuit coverage",
+      "same-command resource changes",
+      "plan/cached read identity",
+      "quote and execution outcomes",
+      "ordered physical days and old observer requests"
+    ]
+  },
+  "active_choices": {
+    "per_entry_limit_including_control": 3,
+    "entrance_limit": 3,
+    "new_rule_limit": 2,
+    "formal_candidate_limit": 1,
+    "frozen_alternatives": [],
+    "current_authorized_execution": "read-only normal controls only",
+    "stop": "Reconcile observed planning, order and time. Freeze a separate plan revision before any qualifying legal intervention. If no alternative with current visible inputs, legal acceptance, verified execution window and plausible cost tradeoff exists, end branch exploration.",
+    "metrics": [
+      "city and unit due/paid/missing",
+      "warehouse balances and external resources",
+      "route, arrival and outcome",
+      "staff/books/commitments/cargo/bag/credit",
+      "consumption, waiting, deadline and turnover",
+      "population and troops"
+    ]
+  },
+  "prechecks": {
+    "previous_archive_files_verified": 64,
+    "historical_packs_verified": 2
+  },
+  "delivery": {
+    "publish": false
+  }
+}

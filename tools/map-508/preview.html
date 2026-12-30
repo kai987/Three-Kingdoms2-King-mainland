@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国史画 · 九十组史事</title>
+<style>
+:root{color-scheme:dark;background:#071817;color:#f9e8bd;font:16px/1.6 system-ui}*{box-sizing:border-box}
+body{margin:0 auto;max-width:1620px;padding:0 clamp(14px,3.8vw,82px) 6rem}
+h1,h2,h3{font-family:"Songti SC","Songti TC",serif;font-weight:700;line-height:1.3}h1{font-size:clamp(34px,4vw,64px);letter-spacing:.1em;margin:.5rem 0}
+small,.eyebrow,time{color:#d3b77e;letter-spacing:.06em;font-size:13px}header{padding:3rem 0 1rem}p{color:#c4d5cb;max-width:52rem}
+nav{position:sticky;top:0;z-index:2;background:#071817f5;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.8rem 0;border-block:1px solid #6b593b}
+button,a,select{cursor:pointer;color:#f6db9c;background:#13332f;border:1px solid #907342;padding:.45rem .8rem;text-decoration:none;font:inherit}
+nav span{margin-left:auto;color:#d7cdaf}nav button[aria-pressed=true]{color:#0d2621;background:#efcb82}
+section{margin:2rem 0}h2{font-size:24px}h2 small{margin-right:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.15rem}
+figure{margin:0;display:flex;flex-direction:column;background:#0d2421;border:1px solid #344739}figure a{border:0;padding:0;background:#142e27;overflow:hidden}
+figure img{width:100%;height:auto;aspect-ratio:16/9;display:block}
+figure a:hover img{filter:brightness(1.12)}
+figcaption{padding:.8rem 1rem 1rem}h3{font-size:20px;margin:.4rem 0}
+details{font-size:14px;color:#c5d4c8}summary{cursor:pointer}details p{margin-bottom:0}
+@media(max-width:600px){nav{font-size:14px}nav span{display:none}header{padding-top:1.2rem}nav select{max-width:54vw}}
+</style>
+<header><span class="eyebrow">三国志 Ⅱ　／　MAP 5.08</span><h1>九十组史事</h1>
+<p>按 Map 5.03 的历史事件核查逐组配图，保留原有剧情核查结论。每组选择一个代表场面，点开可查看 3840 × 2160 大图。编号对应原核查表，画面按剧本内的时间排列。</p></header>
+<nav><select aria-label="选择历史剧本"><option value="">全部历史剧本</option></select><button aria-pressed="false">只看新画</button><a href="coverage.csv" download>核对表</a><span></span></nav>
+<main></main>
+<script>
+const data=__DATA__;
+const menu=document.querySelector('select'),toggle=document.querySelector('button'),main=document.querySelector('main');
+for(const {id,name} of data)menu.add(new Option(name,id));
+function show(){
+ const fresh=toggle.getAttribute('aria-pressed')==='true';
+ let count=0;
+ main.replaceChildren();
+ for(const {id,name,items} of data){
+  if(menu.value&&menu.value!==id)continue;
+  const list=items.filter(p=>!fresh||p.fresh);
+  if(!list.length)continue;
+  count+=list.length;
+  const section=document.createElement('section');
+  section.innerHTML='<h2><small>'+id.slice(8,14)+'</small>'+name+'</h2><div class="grid"></div>';
+  for(const p of list){
+   const fig=document.createElement('figure');
+   fig.innerHTML='<a href="'+p.large+'" target="_blank" rel="noopener"><img alt="'+p.topic+'" loading="lazy" src="'+p.small+'"></a>'+
+   '<figcaption><small>第 '+p.n+' 组　·　'+(p.fresh?'新绘':'原画')+'　·　'+p.era+'</small><h3>'+p.topic+'</h3>'+
+   '<details><summary>原剧情核查　'+p.state+'</summary><p>'+p.note+'</p></details></figcaption>';
+   section.querySelector('.grid').append(fig);
+  }
+  main.append(section);
+ }
+ document.querySelector('nav span').textContent=count+' 幅';
+}
+menu.onchange=()=>{show();document.querySelector('nav').scrollIntoView()};
+toggle.onclick=()=>{toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'));menu.onchange()};
+if(data.some(r=>r.id===location.hash.slice(1)))menu.value=location.hash.slice(1);
+show();
+</script>
+</html>

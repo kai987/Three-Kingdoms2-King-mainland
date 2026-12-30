@@ -1,0 +1,41 @@
+[WebServer] (node:74025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:74026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  styles: [ [ '400', 'none', '0px', 0 ], [ '400', 'none', '0px', 0 ] ],
+  expected: 'CourtInscription-Regular',
+  count: 603,
+  misses: 0,
+  first: []
+}
+{
+  styles: [ [ '400', 'none', '0px', 0 ], [ '400', 'none', '0px', 0 ] ],
+  expected: 'CourtInscriptionText-Regular',
+  count: 3261,
+  misses: 0,
+  first: []
+}
+  ✓  1 [desktop-chromium] › docs/verification/court-calibration/font.spec.mjs:4:1 › 御題體 uses the shipped brush faces across the entire corpus (7.1s)
+(node:74250) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  styles: [ [ '400', 'none', '0px', 0 ], [ '400', 'none', '0px', 0 ] ],
+  expected: 'CourtInscription-Regular',
+  count: 603,
+  misses: 0,
+  first: []
+}
+{
+  styles: [ [ '400', 'none', '0px', 0 ], [ '400', 'none', '0px', 0 ] ],
+  expected: 'CourtInscriptionText-Regular',
+  count: 3261,
+  misses: 0,
+  first: []
+}
+  ✓  2 [touch-chromium] › docs/verification/court-calibration/font.spec.mjs:4:1 › 御題體 uses the shipped brush faces across the entire corpus (7.9s)
+
+  2 passed (16.6s)

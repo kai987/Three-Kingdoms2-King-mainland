@@ -1,0 +1,174 @@
+{
+  "regional": {
+    "box": "776.933 78.58454916937976 84.5 79.5569016612405",
+    "tiles": [
+      "laea-2-0"
+    ],
+    "geometry": {
+      "cities": [
+        151,
+        "c1dc4f3ba5c88506d6654c992ca331cbe3ee1d228795665f89be3e40a48e904f"
+      ],
+      "roads": [
+        253,
+        "c326a8bd101af2c24d7414ec8fcff7a0e5ad2eed9cb4e46abd4f8bfde99062dd"
+      ],
+      "bridges": [
+        346,
+        "ebf957d267eac87303cb615a624f001763e06134aaf0da9c139f03c4184369b0"
+      ],
+      "water": [
+        152,
+        "7f1acf8d2ef8c24a62862842b7cf417fc7e127fc29c85fab2636a212b5bebabf"
+      ],
+      "endpoints": [
+        138,
+        "e2694b667a8de1e302fa2f2c0ce3e525feeaff7b5c1e51dd9f05f9933c3d40ff"
+      ]
+    }
+  },
+  "overview": {
+    "box": "787.6027299872032 330 664.7945400255936 450",
+    "tiles": [],
+    "geometry": {
+      "cities": [
+        205,
+        "a2515685c139a2a1e10865f901304c8bc1ed4c3dc32ffbc29016103916115fef"
+      ],
+      "roads": [
+        338,
+        "4de856ba65eaad6b0038f4629cdb2967124bdb8671314472ccba0d90b94f447f"
+      ],
+      "bridges": [
+        425,
+        "5a333b4b5bc25bd7aba5f564d72d2432f3d4d268b31ff3445674ad5d554c95b9"
+      ],
+      "water": [
+        167,
+        "a7f0e7003a5b866587bb8615fdaa9d7d2609c3351acc76a227e745acd48b6750"
+      ],
+      "endpoints": [
+        153,
+        "f4432c34c451de3f79086f6277a81db8cb6d45dc9a88f525ab11df2dcc7c4235"
+      ]
+    }
+  },
+  "xin": {
+    "box": "1111.9006824968008 250.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-0",
+      "eqc-4-0",
+      "eqc-3-1",
+      "eqc-4-1"
+    ],
+    "geometry": {
+      "cities": [
+        205,
+        "a2515685c139a2a1e10865f901304c8bc1ed4c3dc32ffbc29016103916115fef"
+      ],
+      "roads": [
+        338,
+        "4de856ba65eaad6b0038f4629cdb2967124bdb8671314472ccba0d90b94f447f"
+      ],
+      "bridges": [
+        425,
+        "5a333b4b5bc25bd7aba5f564d72d2432f3d4d268b31ff3445674ad5d554c95b9"
+      ],
+      "water": [
+        167,
+        "a7f0e7003a5b866587bb8615fdaa9d7d2609c3351acc76a227e745acd48b6750"
+      ],
+      "endpoints": [
+        153,
+        "f4432c34c451de3f79086f6277a81db8cb6d45dc9a88f525ab11df2dcc7c4235"
+      ]
+    }
+  },
+  "bian": {
+    "box": "997.9006824968008 398.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1"
+    ],
+    "geometry": {
+      "cities": [
+        205,
+        "a2515685c139a2a1e10865f901304c8bc1ed4c3dc32ffbc29016103916115fef"
+      ],
+      "roads": [
+        338,
+        "4de856ba65eaad6b0038f4629cdb2967124bdb8671314472ccba0d90b94f447f"
+      ],
+      "bridges": [
+        425,
+        "5a333b4b5bc25bd7aba5f564d72d2432f3d4d268b31ff3445674ad5d554c95b9"
+      ],
+      "water": [
+        167,
+        "a7f0e7003a5b866587bb8615fdaa9d7d2609c3351acc76a227e745acd48b6750"
+      ],
+      "endpoints": [
+        153,
+        "f4432c34c451de3f79086f6277a81db8cb6d45dc9a88f525ab11df2dcc7c4235"
+      ]
+    }
+  },
+  "confluence": {
+    "box": "1020.9006824968008 451.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1"
+    ],
+    "geometry": {
+      "cities": [
+        205,
+        "a2515685c139a2a1e10865f901304c8bc1ed4c3dc32ffbc29016103916115fef"
+      ],
+      "roads": [
+        338,
+        "4de856ba65eaad6b0038f4629cdb2967124bdb8671314472ccba0d90b94f447f"
+      ],
+      "bridges": [
+        425,
+        "5a333b4b5bc25bd7aba5f564d72d2432f3d4d268b31ff3445674ad5d554c95b9"
+      ],
+      "water": [
+        167,
+        "a7f0e7003a5b866587bb8615fdaa9d7d2609c3351acc76a227e745acd48b6750"
+      ],
+      "endpoints": [
+        153,
+        "f4432c34c451de3f79086f6277a81db8cb6d45dc9a88f525ab11df2dcc7c4235"
+      ]
+    }
+  },
+  "pogang": {
+    "box": "1157.9006824968008 493.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-4-1",
+      "eqc-3-2",
+      "eqc-4-2"
+    ],
+    "geometry": {
+      "cities": [
+        205,
+        "a2515685c139a2a1e10865f901304c8bc1ed4c3dc32ffbc29016103916115fef"
+      ],
+      "roads": [
+        338,
+        "4de856ba65eaad6b0038f4629cdb2967124bdb8671314472ccba0d90b94f447f"
+      ],
+      "bridges": [
+        425,
+        "5a333b4b5bc25bd7aba5f564d72d2432f3d4d268b31ff3445674ad5d554c95b9"
+      ],
+      "water": [
+        167,
+        "a7f0e7003a5b866587bb8615fdaa9d7d2609c3351acc76a227e745acd48b6750"
+      ],
+      "endpoints": [
+        153,
+        "f4432c34c451de3f79086f6277a81db8cb6d45dc9a88f525ab11df2dcc7c4235"
+      ]
+    }
+  }
+}

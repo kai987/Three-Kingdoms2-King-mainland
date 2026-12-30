@@ -1,0 +1,287 @@
+{
+  "active_208": {
+    "sites": 140,
+    "all_pairs": 9730,
+    "above_500_km": 7900,
+    "legacy": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 375,
+          "vertical_pairs": 374,
+          "horizontal_median": 0.5624,
+          "vertical_median": 0.3664,
+          "horizontal_excess_percent": 53.46
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 212,
+          "vertical_pairs": 192,
+          "horizontal_median": 0.5568,
+          "vertical_median": 0.3598,
+          "horizontal_excess_percent": 54.75
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 58,
+          "vertical_pairs": 63,
+          "horizontal_median": 0.518,
+          "vertical_median": 0.3596,
+          "horizontal_excess_percent": 44.03
+        }
+      ]
+    },
+    "center": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 375,
+          "vertical_pairs": 374,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.13
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 212,
+          "vertical_pairs": 192,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3006,
+          "horizontal_excess_percent": 0.11
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 58,
+          "vertical_pairs": 63,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3006,
+          "horizontal_excess_percent": 0.12
+        }
+      ],
+      "absolute_error_percent": {
+        "mean": 0.3983,
+        "median": 0.2707,
+        "p95": 1.2011,
+        "max": 3.5736
+      }
+    },
+    "projected": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 375,
+          "vertical_pairs": 374,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.12
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 212,
+          "vertical_pairs": 192,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.08
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 58,
+          "vertical_pairs": 63,
+          "horizontal_median": 0.3009,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.06
+        }
+      ],
+      "absolute_error_percent": {
+        "mean": 0.1177,
+        "median": 0.0802,
+        "p95": 0.3771,
+        "max": 0.8171
+      }
+    }
+  },
+  "all": {
+    "sites": 158,
+    "all_pairs": 12403,
+    "above_500_km": 10019,
+    "legacy": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 459,
+          "vertical_pairs": 499,
+          "horizontal_median": 0.5582,
+          "vertical_median": 0.3699,
+          "horizontal_excess_percent": 50.9
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 253,
+          "vertical_pairs": 267,
+          "horizontal_median": 0.5545,
+          "vertical_median": 0.3648,
+          "horizontal_excess_percent": 52.0
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 71,
+          "vertical_pairs": 80,
+          "horizontal_median": 0.5198,
+          "vertical_median": 0.3614,
+          "horizontal_excess_percent": 43.81
+        }
+      ]
+    },
+    "center": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 459,
+          "vertical_pairs": 499,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3008,
+          "horizontal_excess_percent": 0.08
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 253,
+          "vertical_pairs": 267,
+          "horizontal_median": 0.3009,
+          "vertical_median": 0.3008,
+          "horizontal_excess_percent": 0.02
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 71,
+          "vertical_pairs": 80,
+          "horizontal_median": 0.3008,
+          "vertical_median": 0.3008,
+          "horizontal_excess_percent": 0.02
+        }
+      ],
+      "absolute_error_percent": {
+        "mean": 0.3907,
+        "median": 0.2596,
+        "p95": 1.1876,
+        "max": 3.5736
+      }
+    },
+    "projected": {
+      "axes": [
+        {
+          "minimum_km": 500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 459,
+          "vertical_pairs": 499,
+          "horizontal_median": 0.301,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.1
+        },
+        {
+          "minimum_km": 1000,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 253,
+          "vertical_pairs": 267,
+          "horizontal_median": 0.3009,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.07
+        },
+        {
+          "minimum_km": 1500,
+          "half_angle_degrees": 5,
+          "horizontal_pairs": 71,
+          "vertical_pairs": 80,
+          "horizontal_median": 0.3008,
+          "vertical_median": 0.3007,
+          "horizontal_excess_percent": 0.03
+        }
+      ],
+      "absolute_error_percent": {
+        "mean": 0.1156,
+        "median": 0.0793,
+        "p95": 0.3654,
+        "max": 0.8171
+      }
+    }
+  },
+  "shore_displacements_km": {
+    "xihe": 4.551,
+    "anding": 5.595,
+    "jingzhao": 6.604,
+    "jincheng": 3.762,
+    "donghai": 10.573,
+    "danyang": 6.3,
+    "jiujiang": 12.975,
+    "yuzhang": 8.62,
+    "yulin": 6.735,
+    "jiangxia": 7.74,
+    "nanjun": 5.566,
+    "cangwu": 9.716,
+    "changsha": 7.056,
+    "lingling": 9.169,
+    "hanzhong": 6.701,
+    "shujun": 9.476,
+    "bajun": 11.541,
+    "xincheng": 8.921,
+    "bohai": 4.458,
+    "tianshui": 4.143,
+    "dongjun": 4.488,
+    "qiao": 5.975,
+    "xiapi": 12.686,
+    "badong": 7.732,
+    "wuling": 8.946,
+    "kuaiji": 10.543,
+    "lelang": 5.156,
+    "guanghan": 9.721,
+    "wenshan": 6.219,
+    "baxi": 8.701,
+    "qianwei": 7.468,
+    "luling": 9.592,
+    "yidu": 9.33,
+    "qichun": 4.848,
+    "nanhai": 9.372,
+    "anping": 7.6,
+    "pingyuan": 8.153,
+    "hongnong": 6.197,
+    "fengyi": 9.839,
+    "fufeng": 7.359,
+    "xiangyang": 9.393,
+    "julu": 8.961,
+    "qinghe": 7.516,
+    "wuchang": 10.59,
+    "jiameng": 8.432,
+    "fuxian": 7.076,
+    "xicheng": 8.659,
+    "yiling": 8.596,
+    "liucheng": 6.282,
+    "hengyang": 8.053,
+    "xiangdong": 8.311,
+    "jianping": 9.619,
+    "shuofang": 4.823,
+    "nanan": 7.173,
+    "guangwei": 5.429,
+    "luzon": 4.904,
+    "pengcheng": 8.99,
+    "xihai": 5.377,
+    "shixing": 7.018,
+    "shian": 7.241
+  },
+  "maximum_displacement_km": 12.975,
+  "crossings": 648,
+  "control": 281
+}

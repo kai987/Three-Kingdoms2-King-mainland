@@ -1,0 +1,33 @@
+city expected(px) visual(px) distance(px,approx.)
+fanyang 424,154 425,157 3.0
+qi 939,727 941,730 3.3
+wei 75,946 78,945 3.3
+shanyang 460,1196 460,1197 1.4
+bohai 621,513 621,516 3.0
+beihai 1021,817 1024,817 2.8
+dongjun 229,1097 233,1100 5.2
+yan 417,68 423,74 8.5
+dai 144,27 147,26 2.8
+liaoxi 1089,14 edge n/a
+changshan 92,485 93,485 1.2
+zhongshan 204,360 206,360 2.3
+anping 347,564 352,565 4.6
+pingyuan 509,672 514,674 5.3
+jinan 680,799 686,801 6.4
+jiyin 331,1208 edge n/a
+dongping 490,1002 493,1002 2.9
+zhao 63,782 65,782 1.6
+julu 134,571 135,573 2.4
+hejian 415,367 419,366 4.2
+qinghe 389,727 390,726 1.6
+langya 1001,1231 edge n/a
+taishan 718,930 722,930 3.6
+lu 637,1083 638,1084 1.6
+youbeiping 881,23 880,24 1.3
+lean 801,710 804,713 3.9
+chengyang 1141,999 1147,1001 6.8
+dongguan 985,1001 987,1004 3.6
+estimated 25 median 3.0 max 8.5
+whole blue / wet 352363 388251 blue / inner wet 305402 318953
+north blue / wet 30041 37030 blue / inner wet 18282 19982
+southwest blue / wet 48763 58384 blue / inner wet 33376 36454

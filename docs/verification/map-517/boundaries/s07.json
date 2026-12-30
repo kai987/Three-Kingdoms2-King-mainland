@@ -1,0 +1,294 @@
+{
+ "key": "s07",
+ "sha": "f918d98b630ddd038cfb9654df1e6ea60df1eda7543ebb16f089807b29bfcc69",
+ "x": {
+  "edges": [
+   0,
+   209,
+   418,
+   627,
+   836,
+   1045,
+   1254
+  ],
+  "strength": [
+   35,
+   37,
+   40,
+   38,
+   35
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   209,
+   418,
+   627,
+   836,
+   1045,
+   1254
+  ],
+  "strength": [
+   75,
+   68,
+   67,
+   66,
+   67
+  ]
+ },
+ "tiles": [
+  {
+   "num": 658,
+   "id": "san14-candidate-0913",
+   "side": 201,
+   "path": "build/m517/tiles/s07-658.webp",
+   "hash": "697140646724c0348bc7309612b77be180c824b5f580ae42eea95de6ec38b0c0"
+  },
+  {
+   "num": 654,
+   "id": "san14-candidate-0175",
+   "side": 201,
+   "path": "build/m517/tiles/s07-654.webp",
+   "hash": "7e865fcfa6a31ded6e93d6d19a37c8e5051da37729125ee1b05e3b2735881a39"
+  },
+  {
+   "num": 647,
+   "id": "san14-candidate-0496",
+   "side": 201,
+   "path": "build/m517/tiles/s07-647.webp",
+   "hash": "ff73286070f7240a7959f9bda77b77d147d91dfd090c5b96dab57337fd8ae346"
+  },
+  {
+   "num": 649,
+   "id": "san14-candidate-0575",
+   "side": 201,
+   "path": "build/m517/tiles/s07-649.webp",
+   "hash": "d4b27e77fe39dd6c9e0921f85486c3f10d64bdaaf0eb6a945646447e5d922eaa"
+  },
+  {
+   "num": 645,
+   "id": "san14-candidate-0045",
+   "side": 201,
+   "path": "build/m517/tiles/s07-645.webp",
+   "hash": "9a58fb4f59f5a1e2b445216c809ea7adbaab52dbefe36b13cb998061b9066fda"
+  },
+  {
+   "num": 652,
+   "id": "san14-candidate-0510",
+   "side": 201,
+   "path": "build/m517/tiles/s07-652.webp",
+   "hash": "dc941a9658eefe8c868654de17aaf8b175254e20e4f86b32b4da2eb0026318d1"
+  },
+  {
+   "num": 646,
+   "id": "san14-candidate-0849",
+   "side": 201,
+   "path": "build/m517/tiles/s07-646.webp",
+   "hash": "c52148314c485a41927b99fb362a341d3abbbef72aeec28b34d806c1a092fca5"
+  },
+  {
+   "num": 648,
+   "id": "san14-candidate-0425",
+   "side": 201,
+   "path": "build/m517/tiles/s07-648.webp",
+   "hash": "e03696a6ccb38732daa51896de0c6af93e3bbb61605a7dd4f2c95fa46e0e5fdb"
+  },
+  {
+   "num": 653,
+   "id": "san14-candidate-0051",
+   "side": 201,
+   "path": "build/m517/tiles/s07-653.webp",
+   "hash": "6ad4df2be0bce114a69f112cd85510507d361dfc4e99afe8ba3fe056b6a6ccf0"
+  },
+  {
+   "num": 650,
+   "id": "san14-candidate-0726",
+   "side": 201,
+   "path": "build/m517/tiles/s07-650.webp",
+   "hash": "6629169a5d88f47fe1fc860c2b6477b6a3455c9a17ac6a66a28b5f22b3d1846c"
+  },
+  {
+   "num": 642,
+   "id": "san14-candidate-0367",
+   "side": 201,
+   "path": "build/m517/tiles/s07-642.webp",
+   "hash": "e0b7ae2178dba1fe8d39addb1902af140726403594de0b418b05314f681d719f"
+  },
+  {
+   "num": 641,
+   "id": "san14-candidate-0854",
+   "side": 201,
+   "path": "build/m517/tiles/s07-641.webp",
+   "hash": "8e26b30a8aa69fe7b1f940aa1782eb13c12c2d1f2a678459261bfe9d5fe5a946"
+  },
+  {
+   "num": 639,
+   "id": "san14-candidate-0703",
+   "side": 201,
+   "path": "build/m517/tiles/s07-639.webp",
+   "hash": "2b23695dc2633cf7673c5f4a4c04c8cf9e4fa45fda9335bdfe18b508a4160755"
+  },
+  {
+   "num": 633,
+   "id": "san14-candidate-0134",
+   "side": 201,
+   "path": "build/m517/tiles/s07-633.webp",
+   "hash": "7d116e45be2ae40a7a38e9e3d21b1d1675a125cf6d2bcccd44455b9377cba1fa"
+  },
+  {
+   "num": 634,
+   "id": "san14-candidate-0544",
+   "side": 201,
+   "path": "build/m517/tiles/s07-634.webp",
+   "hash": "e1ad48a84b6a38c8d3797040216dad4e451c1a317b147e7e1041423409ef9c57"
+  },
+  {
+   "num": 589,
+   "id": "san14-candidate-0928",
+   "side": 201,
+   "path": "build/m517/tiles/s07-589.webp",
+   "hash": "7b13aad431e0ea8b8a1dfc803a33dfd3c91428e9cee14531114462f8ebe7badb"
+  },
+  {
+   "num": 587,
+   "id": "san14-candidate-0923",
+   "side": 201,
+   "path": "build/m517/tiles/s07-587.webp",
+   "hash": "0201bf48700b0b2a11dd083ba069e27d51cbd1edffb290f921e3ec49d463b1d3"
+  },
+  {
+   "num": 590,
+   "id": "san14-candidate-0283",
+   "side": 201,
+   "path": "build/m517/tiles/s07-590.webp",
+   "hash": "5474fc4cf104d550f7ec9b9673fced8efc6f809d008bffbc4c60401625124956"
+  },
+  {
+   "num": 586,
+   "id": "san14-candidate-0517",
+   "side": 201,
+   "path": "build/m517/tiles/s07-586.webp",
+   "hash": "f73b6b65896098a015aee69ebf1918686bede7543b22e460d33afe0f1ceff079"
+  },
+  {
+   "num": 583,
+   "id": "historical-sun-xiang",
+   "side": 201,
+   "path": "build/m517/tiles/s07-583.webp",
+   "hash": "d2a44bd90b27228a27e72214807f7796476fbe4dd1cb0ae3fd5cb95a25cde5e7"
+  },
+  {
+   "num": 577,
+   "id": "san14-candidate-0684",
+   "side": 201,
+   "path": "build/m517/tiles/s07-577.webp",
+   "hash": "dc3e2f0b42ddd7de12cfdc9b72fdeb082a18ccfa114516d082c18763984acc40"
+  },
+  {
+   "num": 574,
+   "id": "san14-candidate-0125",
+   "side": 201,
+   "path": "build/m517/tiles/s07-574.webp",
+   "hash": "f7e098e48cf20c37c4ff76c70fc0db8da4258bd8fa960a2ac2c9af2a38105437"
+  },
+  {
+   "num": 575,
+   "id": "historical-xue-yong",
+   "side": 201,
+   "path": "build/m517/tiles/s07-575.webp",
+   "hash": "bbc2845a8b3ef74bb652d89ffc2f07e2d33636c47225f930a753d4c2c84a01d6"
+  },
+  {
+   "num": 576,
+   "id": "san14-candidate-0258",
+   "side": 201,
+   "path": "build/m517/tiles/s07-576.webp",
+   "hash": "e3547c0f7df0c761b04534e54cf608bfa26005c5ab5c1872308199442aac6baf"
+  },
+  {
+   "num": 563,
+   "id": "san14-candidate-0904",
+   "side": 201,
+   "path": "build/m517/tiles/s07-563.webp",
+   "hash": "4cf8d723608005e15768ca948f2f92c7f70a43fcca76943fa979d11a1c249216"
+  },
+  {
+   "num": 565,
+   "id": "san14-candidate-0742",
+   "side": 201,
+   "path": "build/m517/tiles/s07-565.webp",
+   "hash": "32d567131ec96df70c03028985128842f383e3c9fb29d7dd0cc63b3935dada78"
+  },
+  {
+   "num": 569,
+   "id": "san14-candidate-0098",
+   "side": 201,
+   "path": "build/m517/tiles/s07-569.webp",
+   "hash": "a5fb1e38a856dd0780ede0bcc2361708342be16b9291f6e6bc2589827095aa85"
+  },
+  {
+   "num": 562,
+   "id": "san14-candidate-0637",
+   "side": 201,
+   "path": "build/m517/tiles/s07-562.webp",
+   "hash": "0d9917abef978731a67dc0268be60942c0e968a4ba8db3894c6d3998dfb2199f"
+  },
+  {
+   "num": 564,
+   "id": "san14-candidate-0381",
+   "side": 201,
+   "path": "build/m517/tiles/s07-564.webp",
+   "hash": "b704190234678e687bb01c5fd23ac38609797bf83d02b7dddc5e36c74fc88aa4"
+  },
+  {
+   "num": 570,
+   "id": "san14-candidate-0710",
+   "side": 201,
+   "path": "build/m517/tiles/s07-570.webp",
+   "hash": "3a060c5bcc194283d34ea63be5edd5fc27428a232ef69c1dc772043b05f6c6c0"
+  },
+  {
+   "num": 552,
+   "id": "san14-candidate-0706",
+   "side": 201,
+   "path": "build/m517/tiles/s07-552.webp",
+   "hash": "462a6dfd700192e81158fb7ea64b22c9b4fd3ba0dc63d3bbd0d80ed34143b911"
+  },
+  {
+   "num": 553,
+   "id": "san14-candidate-0514",
+   "side": 201,
+   "path": "build/m517/tiles/s07-553.webp",
+   "hash": "ae8ed9c6c675ec5da20d1138a90f110b78684e740adccf0a15c5f7bf0cd5623f"
+  },
+  {
+   "num": 558,
+   "id": "san14-candidate-0954",
+   "side": 201,
+   "path": "build/m517/tiles/s07-558.webp",
+   "hash": "878e6907aef40afd8b7c2819853335e95aa558ca72a45c59fba3882665c028d0"
+  },
+  {
+   "num": 551,
+   "id": "san14-candidate-0463",
+   "side": 201,
+   "path": "build/m517/tiles/s07-551.webp",
+   "hash": "4fbbb9fbb47bd5f141f6753c65d1144c0131177eefda5e4bac90e33a98846588"
+  },
+  {
+   "num": 550,
+   "id": "san14-candidate-0781",
+   "side": 201,
+   "path": "build/m517/tiles/s07-550.webp",
+   "hash": "5a1d4431508eaf05b551892f3a79426579f1da592f2a8a5e149b362966fa3087"
+  },
+  {
+   "num": 539,
+   "id": "san14-candidate-0421",
+   "side": 201,
+   "path": "build/m517/tiles/s07-539.webp",
+   "hash": "fbae2c2d2492618ce0b113fd04d80b802d6485df11ee256b2227379837a7d84a"
+  }
+ ]
+}

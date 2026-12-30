@@ -1,0 +1,17 @@
+[WebServer] (node:4424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:4425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (14.0s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5385:1 › Disaster 1.13 shows displaced households in transit and after reception (11.5s)
+(node:4814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (14.0s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5385:1 › Disaster 1.13 shows displaced households in transit and after reception (11.7s)
+
+  4 passed (53.3s)

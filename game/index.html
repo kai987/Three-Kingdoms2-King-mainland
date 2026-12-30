@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="game-campaign-count" content="30">
+  <title>三國·大陸戰役</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/site-icon-180.png" sizes="180x180">
+  <link rel="stylesheet" href="/loading-cover.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/map-history.css">
+  <link rel="stylesheet" href="/original-ui.css">
+  <link rel="stylesheet" href="/command-menu.css">
+  <link rel="stylesheet" href="/equipment-ui.css">
+  <link rel="stylesheet" href="/facilities-ui.css">
+  <link rel="stylesheet" href="/cloud-save.css">
+  <link rel="stylesheet" href="/portraits.css">
+  <link rel="stylesheet" href="/events.css">
+  <link rel="stylesheet" href="/battle-scene.css">
+  <link rel="stylesheet" href="/tutorial.css">
+  <link rel="stylesheet" href="/court.css">
+  <link rel="stylesheet" href="/campaign-ui.css">
+  <script src="/loading-cover.js" defer></script>
+  <script src="/i18n.js" defer></script>
+  <script src="/tutorial.js" defer></script>
+  <script src="/calendar.js" defer></script>
+  <script src="/audio.js" defer></script>
+  <script src="/map-navigation.js" defer></script>
+  <script src="/layout.js" defer></script>
+  <script src="/map-disasters.js" defer></script>
+  <script src="/map-relief.js" defer></script>
+  <script src="/map-corridors.js" defer></script>
+  <script src="/map-registration.js" defer></script>
+  <script src="/map-geography.js" defer></script>
+  <script src="/map-canal-data.js" defer></script>
+  <script src="/map-canal-art.js" defer></script>
+  <script src="/map-canals.js" defer></script>
+  <script src="/world-chart.js" defer></script>
+  <script src="/land-chart.js" defer></script>
+  <script src="/map-river-curves.js" defer></script>
+  <script src="/project-map.js" defer></script>
+  <script src="/map-geo-bridges.js" defer></script>
+  <script src="/map-extent.js" defer></script>
+  <script src="/map-administration.js" defer></script>
+  <script src="/map-history-data.js" defer></script>
+  <script src="/map-history.js" defer></script>
+  <script src="/map-road-field.js" defer></script>
+  <script src="/map-road-fit.js" defer></script>
+  <script src="/map-bridge-banks.js" defer></script>
+  <script src="/map-bridge-fit.js" defer></script>
+  <script src="/map-fort-sites.js" defer></script>
+  <script src="/map-harbour-data.js" defer></script>
+  <script src="/map-d22-412-data.js" defer></script>
+  <script src="/map-d22-412.js" defer></script>
+  <script src="/regional-art.js" defer></script>
+  <script src="/map-harbours.js" defer></script>
+  <script src="/map-gis-data.js" defer></script>
+  <script src="/map-rim-districts.js" defer></script>
+  <script src="/map-rim-data.js" defer></script>
+  <script src="/map-rim.js" defer></script>
+  <script src="/map-ice-surfaces.js" defer></script>
+  <script src="/map-survey.js" defer></script>
+  <script src="/map-india.js" defer></script>
+  <script src="/map-silk-road.js" defer></script>
+  <script src="/map-zhouhu.js" defer></script>
+  <script src="/map-xiyu.js" defer></script>
+  <script src="/map-storms.js" defer></script>
+  <script src="/map-border-curves.js" defer></script>
+  <script src="/map-coasts.js" defer></script>
+  <script src="/map-shores.js" defer></script>
+  <script src="/map-survey-view.js" defer></script>
+  <script src="/map-ice.js" defer></script>
+  <script src="/map-road-survey.js" defer></script>
+  <script src="/map-gis.js" defer></script>
+  <script src="/map-chronology.js" defer></script>
+  <script src="/map-roadside.js" defer></script>
+  <script src="/map-estuaries.js" defer></script>
+  <script src="/map-landscape.js" defer></script>
+  <script src="/map-canvas.js" defer></script>
+  <script src="/map-realms.js" defer></script>
+  <script src="/map-military.js" defer></script>
+  <script src="/map-grain.js" defer></script>
+  <script src="/map-commerce.js" defer></script>
+  <script src="/map-people.js" defer></script>
+  <script src="/map-topics.js" defer></script>
+  <script src="/map-render-cache.js" defer></script>
+  <script src="/map-terrain.js" defer></script>
+  <script src="/march-core.js" defer></script>
+  <script src="/march-supply.js" defer></script>
+  <script src="/battle-supply.js" defer></script>
+  <script src="/tactic-effects.js" defer></script>
+  <script src="/save-transfer.js" defer></script>
+  <script src="/view-cache.js" defer></script>
+  <script src="/vendor/supabase.min.js" defer></script>
+  <script src="/cloud-save.js" defer></script>
+  <script src="/cloud-recovery.js" defer></script>
+  <script src="/cloud-save-ui.js" defer></script>
+  <script src="/court-rulers.js" defer></script>
+  <script src="/officer-paintings.js" defer></script>
+  <script src="/portraits.js" defer></script>
+  <script src="/original-ui.js" defer></script>
+  <script src="/battle-view.js" defer></script>
+  <script src="/events.js" defer></script>
+  <script src="/dialogue.js" defer></script>
+  <script src="/officer-choice.js" defer></script>
+  <script src="/officer-selection.js" defer></script>
+  <script src="/command-books.js" defer></script>
+  <script src="/order-confirm.js" defer></script>
+  <script src="/civil-staff.js" defer></script>
+  <script src="/domestic.js" defer></script>
+  <script src="/strategy.js" defer></script>
+  <script src="/diplomatic-exchange.js" defer></script>
+  <script src="/diplomacy.js" defer></script>
+  <script src="/treasury.js" defer></script>
+  <script src="/equipment.js" defer></script>
+  <script src="/facilities.js" defer></script>
+  <script src="/city-development.js" defer></script>
+  <script src="/route-options.js" defer></script>
+  <script src="/duel-appearance.js" defer></script>
+  <script src="/battlefields.js" defer></script>
+  <script src="/battle-land.js" defer></script>
+  <script src="/battle-companies.js" defer></script>
+  <script src="/battle-encounter.js" defer></script>
+  <script src="/battle-castle.js" defer></script>
+  <script src="/battle-flotilla.js" defer></script>
+  <script src="/battle-scene.js" defer></script>
+  <script src="/siege-ui.js" defer></script>
+  <script src="/autosave.js" defer></script>
+  <script src="/campaign-ui.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-heading"><h1>三國·大陸戰役</h1><p id="date">選擇勢力</p></div>
+    <div id="court-era"></div>
+    <nav aria-label="進度與規則">
+      <button id="main-menu" aria-controls="inspector" aria-expanded="false" disabled><span class="nav-full">返回主選單</span><span class="nav-short" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">主選單</span><span class="nav-short" data-locale-only="ja" data-l10n-native="ja" hidden>メニュー</span></button>
+      <button id="save" disabled>儲存進度</button>
+      <button id="load" disabled>讀取進度</button>
+      <button id="cloud-save" disabled>雲端存檔</button>
+      <details class="utility-menu" id="utility-menu">
+        <summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">更多</span><span data-locale-only="ja" data-l10n-native="ja" hidden>その他</span></summary>
+        <div class="utility-panel">
+          <label class="language-picker">語言<select id="language" aria-label="切換語言"><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option></select></label>
+          <button id="faction-domestic" disabled><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">勢力內政</span><span data-locale-only="ja" data-l10n-native="ja">勢力の内政</span></button>
+          <button id="faction-diplomacy" aria-controls="dialog" disabled><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">外交</span><span data-locale-only="ja" data-l10n-native="ja" hidden>外交</span></button>
+          <button id="library">人物庫</button>
+          <button id="event-history" aria-controls="event-dialog" disabled>事件回顧</button>
+          <button id="rules">規則說明</button>
+          <button id="tutorial" disabled><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">操作指引</span><span data-locale-only="ja" data-l10n-native="ja" hidden>操作ガイド</span></button>
+          <button id="audio-settings" aria-controls="dialog"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">介面與音樂</span><span data-locale-only="ja" data-l10n-native="ja" hidden>画面・音楽</span></button>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <main>
+    <div class="game-layout">
+    <section id="stage" aria-label="戰役地圖"></section>
+    <aside id="inspector" aria-label="目前操作"><p>正在準備戰役……</p></aside>
+    <section class="journal" aria-labelledby="journal-title">
+      <div class="journal-heading">
+        <h2 id="journal-title">戰報</h2>
+        <button type="button" id="journal-expand" aria-haspopup="dialog" aria-controls="dialog" disabled>
+          <span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">放大</span><span data-locale-only="ja" data-l10n-native="ja" hidden>拡大</span>
+        </button>
+        <button id="restart">重開戰役</button>
+      </div>
+      <ol id="journal"><li>選擇勢力後開始。</li></ol>
+    </section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <dialog id="order-confirm-dialog" aria-labelledby="order-confirm-title" aria-describedby="order-confirm-message"></dialog>
+  <dialog id="event-dialog" aria-labelledby="event-title" aria-describedby="event-description"></dialog>
+  <noscript>請啟用瀏覽器JavaScript後開始戰役。</noscript>
+</body>
+</html>

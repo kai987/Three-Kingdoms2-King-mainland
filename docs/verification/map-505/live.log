@@ -1,0 +1,58 @@
+desktop normal url("http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/controls/emblems-normal.svg")
+desktop selected url("http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/controls/emblems-selected.svg")
+desktop [{"label":"208年・赤壁、周瑜の指揮","time":59,"art":"red-cliffs.webp"},{"label":"208年・赤壁、黄蓋の火攻め","time":6061,"art":"208-10.webp"},{"label":"209年・仮想・志在千里","time":12062,"art":"209-06.webp"}]
+desktop ships {
+  'guard-river': 16,
+  'merchant-river': 31,
+  'merchant-sea': 30,
+  'guard-sea': 17
+} ports 116 ferry banks 400 road paths [ '#gis-roads', '#gis-roads', '#gis-roads' ]
+desktop guard-river 945.7048950195312 580.310791015625
+desktop guard-sea 1303.5125732421875 370.41131591796875
+desktop merchant-sea 1293.0584716796875 337.1075134277344
+desktop [ 'mainland197-07', 'lubu', 'lubu', '呂布\n  呂布根據地本拠寿春\n  城池都市11兵' ]
+desktop [
+  'mainland201-05',
+  'yuan_shao',
+  'yuan_shao',
+  '袁紹\n  袁紹根據地本拠鄴\n  城池都市53兵士'
+]
+desktop [ 'mainland209-06', 'wei', 'wei', '曹操\n  曹操根據地本拠鄴\n  城池都市74兵士' ]
+desktop [ 'mainland210-11', 'wu', 'wu', '孫権\n  孫権根據地本拠呉\n  城池都市46兵士' ]
+desktop [
+  'mainland212-06',
+  'ma_teng',
+  'ma_teng',
+  '馬超\n  馬超根據地本拠洛陽\n  城池都市12兵'
+]
+desktop [ 'mainland235-01', 'shu', 'shu', '劉禅\n  蜀漢根據地本拠成都\n  城池都市27兵' ]
+desktop six protagonists, player override and all responses OK
+touch normal url("http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/controls/emblems-normal.svg")
+touch selected url("http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/controls/emblems-selected.svg")
+touch [{"label":"208年・赤壁，周瑜督戰","time":56,"art":"red-cliffs.webp"},{"label":"208年・赤壁，黃蓋火攻","time":6057,"art":"208-10.webp"},{"label":"209年・假想・志在千里","time":12059,"art":"209-06.webp"}]
+touch ships {
+  'guard-river': 16,
+  'merchant-river': 31,
+  'merchant-sea': 30,
+  'guard-sea': 17
+} ports 116 ferry banks 400 road paths [ '#gis-roads', '#gis-roads', '#gis-roads' ]
+touch guard-river 945.7048950195312 580.310791015625
+touch guard-sea 1303.5125732421875 370.41131591796875
+touch merchant-sea 1293.0584716796875 337.1075134277344
+touch [ 'mainland197-07', 'lubu', 'lubu', '呂布\n  呂布根據地本拠壽春\n  城池都市11兵' ]
+touch [
+  'mainland201-05',
+  'yuan_shao',
+  'yuan_shao',
+  '袁紹\n  袁紹根據地本拠鄴\n  城池都市53兵士'
+]
+touch [ 'mainland209-06', 'wei', 'wei', '曹操\n  曹操根據地本拠鄴\n  城池都市74兵士' ]
+touch [ 'mainland210-11', 'wu', 'wu', '孫權\n  孫權根據地本拠吳\n  城池都市46兵士' ]
+touch [
+  'mainland212-06',
+  'ma_teng',
+  'ma_teng',
+  '馬超\n  馬超根據地本拠洛陽\n  城池都市12兵'
+]
+touch [ 'mainland235-01', 'shu', 'shu', '劉禪\n  蜀漢根據地本拠成都\n  城池都市27兵' ]
+touch six protagonists, player override and all responses OK

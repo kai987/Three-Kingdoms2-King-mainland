@@ -1,0 +1,2302 @@
+[
+ {
+  "n": 1220,
+  "name": "曹操·帝服",
+  "id": "san14-candidate-0521@royal",
+  "year": 0,
+  "group": "crown",
+  "key": "cao2",
+  "reason": "只在满足帝服条件时使用。前旒横贯额前，后旒在冠后可见。",
+  "original": "/assets/court/rulers/imperial/san14-candidate-0521.webp",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0521.webp",
+  "side": 1254,
+  "frame": [
+   545,
+   350,
+   480,
+   1
+  ],
+  "sha": "aefdd3e964bea4533eb1d8ced9edf051202093c5d062094e9a66ffdb6b99567f",
+  "offset": 0.003479,
+  "margin": 0.223294,
+  "pitch": 12.3631,
+  "points": [
+   [
+    0.544725,
+    0.34833000000000003
+   ],
+   [
+    0.52792,
+    0.29196
+   ],
+   [
+    0.651255,
+    0.32528
+   ],
+   [
+    0.60583,
+    0.39239999999999997
+   ],
+   [
+    0.5531699999999999,
+    0.39385000000000003
+   ],
+   [
+    0.631235,
+    0.40849
+   ]
+  ],
+  "nearestId": "san14-candidate-0147",
+  "similarity": 0.814989
+ },
+ {
+  "n": 1221,
+  "name": "刘备·帝服",
+  "id": "san14-candidate-0952@royal",
+  "year": 0,
+  "group": "crown",
+  "key": "liu2",
+  "reason": "保留绿袍、山景和眉眼，后旒位于簪后。",
+  "original": "/assets/court/rulers/imperial/san14-candidate-0952.webp",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0952.webp",
+  "side": 1254,
+  "frame": [
+   530,
+   325,
+   480,
+   1
+  ],
+  "sha": "ce44cec2abe07af92ab665b58a83c4d5557559c888fdd69e303decd30a08bf96",
+  "offset": 0.004961,
+  "margin": 0.300599,
+  "pitch": 8.0334,
+  "points": [
+   [
+    0.528095,
+    0.32627
+   ],
+   [
+    0.495635,
+    0.28452500000000003
+   ],
+   [
+    0.60657,
+    0.29818500000000003
+   ],
+   [
+    0.555375,
+    0.372425
+   ],
+   [
+    0.51418,
+    0.371595
+   ],
+   [
+    0.58352,
+    0.37987499999999996
+   ]
+  ],
+  "nearestId": "san14-candidate-0960",
+  "similarity": 0.803221
+ },
+ {
+  "n": 1222,
+  "name": "孙权·帝服",
+  "id": "san14-candidate-0553@royal",
+  "year": 0,
+  "group": "crown",
+  "key": "sun_even",
+  "reason": "保留红袍、夕照与舰队，前排十二串垂至眉上，补齐右侧短旒。",
+  "original": "/assets/court/rulers/imperial/san14-candidate-0553.webp",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0553.webp",
+  "side": 1254,
+  "frame": [
+   510,
+   355,
+   480,
+   0
+  ],
+  "sha": "45c44fccb4776cd711215750a7f782e84ab3d622376cff9b26fb61a83e155e29",
+  "offset": 0.001562,
+  "margin": 0.290208,
+  "pitch": 4.4556,
+  "points": [
+   [
+    0.5094000000000001,
+    0.35463
+   ],
+   [
+    0.46924,
+    0.316435
+   ],
+   [
+    0.59056,
+    0.32586
+   ],
+   [
+    0.5385150000000001,
+    0.40676
+   ],
+   [
+    0.497545,
+    0.41002
+   ],
+   [
+    0.56665,
+    0.415605
+   ]
+  ],
+  "nearestId": "san14-candidate-0521",
+  "similarity": 0.754255
+ },
+ {
+  "n": 1223,
+  "name": "袁术·帝服",
+  "id": "san14-candidate-0032@royal",
+  "year": 0,
+  "group": "crown",
+  "key": "yuan2",
+  "reason": "保留仰视角度和金袍，后旒不遮脸。",
+  "original": "/assets/court/rulers/imperial/san14-candidate-0032.webp",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0032.webp",
+  "side": 1254,
+  "frame": [
+   515,
+   325,
+   480,
+   0
+  ],
+  "sha": "dd993eb38d7bb54bb64c40101cb5a339ca5db20902168111bd3b826bf6938180",
+  "offset": 0.001594,
+  "margin": 0.273385,
+  "pitch": 26.1164,
+  "points": [
+   [
+    0.5146850000000001,
+    0.32576499999999997
+   ],
+   [
+    0.472205,
+    0.26809499999999997
+   ],
+   [
+    0.60202,
+    0.277875
+   ],
+   [
+    0.560515,
+    0.337225
+   ],
+   [
+    0.516285,
+    0.350945
+   ],
+   [
+    0.5928249999999999,
+    0.35201000000000005
+   ]
+  ],
+  "nearestId": "world-dunxun-chief",
+  "similarity": 0.771256
+ },
+ {
+  "n": 1173,
+  "name": "孙皓",
+  "id": "san14-candidate-0554",
+  "year": 0,
+  "group": "crown",
+  "key": "hao2",
+  "reason": "保留红珠和披风，补全冕板和后旒。",
+  "original": "/assets/court/rulers/san14-candidate-0554.webp",
+  "path": "/assets/court/rulers/san14-candidate-0554.webp",
+  "side": 1254,
+  "frame": [
+   525,
+   335,
+   480,
+   0
+  ],
+  "sha": "7031ccb1370700f16a1fc9df818eb899a130c02d67e250bdc28ca68d2bd02bb9",
+  "offset": 0.004542,
+  "margin": 0.211914,
+  "pitch": 6.7766,
+  "points": [
+   [
+    0.52566,
+    0.33282
+   ],
+   [
+    0.5068699999999999,
+    0.28654
+   ],
+   [
+    0.635625,
+    0.30167
+   ],
+   [
+    0.59107,
+    0.3931
+   ],
+   [
+    0.543855,
+    0.39576500000000003
+   ],
+   [
+    0.614715,
+    0.400915
+   ]
+  ],
+  "nearestId": "san14-candidate-0996",
+  "similarity": 0.74133
+ },
+ {
+  "n": 681,
+  "name": "王濬",
+  "id": "san14-candidate-0060",
+  "year": 266,
+  "group": "restore",
+  "key": "520",
+  "reason": "年差六十起恢复白须水师像，263 年仍为壮年，279 年用旧稿。",
+  "original": "/assets/officers/san14-candidate-0060.webp",
+  "path": "/assets/officers/later/san14-candidate-0060.webp",
+  "side": 410,
+  "frame": [
+   555,
+   370,
+   730,
+   0
+  ],
+  "sha": "d8c1ba4c0cc99af40bf0d78f1cc4aabdbd5d66c9a3c02cf35e0418d0433ed72c",
+  "offset": 0.003724,
+  "margin": 0.215916,
+  "pitch": 11.1367,
+  "points": [
+   [
+    0.557175,
+    0.36772499999999997
+   ],
+   [
+    0.49050499999999997,
+    0.29821
+   ],
+   [
+    0.7209049999999999,
+    0.30129
+   ],
+   [
+    0.6370750000000001,
+    0.47233
+   ],
+   [
+    0.56013,
+    0.48492
+   ],
+   [
+    0.6942200000000001,
+    0.48389
+   ]
+  ],
+  "nearestId": "san14-candidate-0623",
+  "similarity": 0.773959
+ },
+ {
+  "n": 698,
+  "name": "田豫",
+  "id": "san14-candidate-0715",
+  "year": 231,
+  "group": "restore",
+  "key": "520",
+  "reason": "前期保留年轻铁盔像，晚期恢复灰须、红缨盔。",
+  "original": "/assets/officers/san14-candidate-0715.webp",
+  "path": "/assets/officers/later/san14-candidate-0715.webp",
+  "side": 243,
+  "frame": [
+   540,
+   430,
+   850,
+   0
+  ],
+  "sha": "821b18829f839ac27053d2f321b07b3b1b8333694456b4f2526b8acabac3485c",
+  "offset": 0.00211,
+  "margin": 0.270912,
+  "pitch": 1.153,
+  "points": [
+   [
+    0.538565,
+    0.42869500000000005
+   ],
+   [
+    0.45082,
+    0.36045
+   ],
+   [
+    0.6957800000000001,
+    0.368325
+   ],
+   [
+    0.590205,
+    0.575075
+   ],
+   [
+    0.511555,
+    0.579215
+   ],
+   [
+    0.6527700000000001,
+    0.58082
+   ]
+  ],
+  "nearestId": "world-huangzhong-guard",
+  "similarity": 0.826256
+ },
+ {
+  "n": 813,
+  "name": "杜琼",
+  "id": "san14-candidate-0749",
+  "year": 232,
+  "group": "restore",
+  "key": "520",
+  "reason": "年差六十五起恢复银发学者像。",
+  "original": "/assets/officers/san14-candidate-0749.webp",
+  "path": "/assets/officers/later/san14-candidate-0749.webp",
+  "side": 242,
+  "frame": [
+   515,
+   465,
+   920,
+   0
+  ],
+  "sha": "c415552d74a42aa2b0754fca79bbbc85c81d0c0968bb106efe8accb9614b7cc3",
+  "offset": 0.002712,
+  "margin": 0.316012,
+  "pitch": 8.049,
+  "points": [
+   [
+    0.515335,
+    0.467495
+   ],
+   [
+    0.391745,
+    0.38587000000000005
+   ],
+   [
+    0.650415,
+    0.37781
+   ],
+   [
+    0.5360750000000001,
+    0.60287
+   ],
+   [
+    0.45471,
+    0.6132
+   ],
+   [
+    0.612785,
+    0.606235
+   ]
+  ],
+  "nearestId": "san14-candidate-0730",
+  "similarity": 0.715655
+ },
+ {
+  "n": 1040,
+  "name": "韩暨",
+  "id": "san14-candidate-0150",
+  "year": 221,
+  "group": "restore",
+  "key": "520",
+  "reason": "晚年沿用旧稿瘦脸、高冠与短灰须。",
+  "original": "/assets/officers/san14-candidate-0150.webp",
+  "path": "/assets/officers/later/san14-candidate-0150.webp",
+  "side": 243,
+  "frame": [
+   510,
+   430,
+   850,
+   0
+  ],
+  "sha": "ecedf42f9d95027b09b750d36d83118366762a8898537c389d6fd9833eb60ae4",
+  "offset": 0.002776,
+  "margin": 0.316934,
+  "pitch": 3.5053,
+  "points": [
+   [
+    0.508205,
+    0.42764
+   ],
+   [
+    0.38693500000000003,
+    0.36484
+   ],
+   [
+    0.634485,
+    0.354055
+   ],
+   [
+    0.52625,
+    0.56337
+   ],
+   [
+    0.457945,
+    0.5719650000000001
+   ],
+   [
+    0.591635,
+    0.564865
+   ]
+  ],
+  "nearestId": "san14-candidate-0051",
+  "similarity": 0.797625
+ },
+ {
+  "n": 1057,
+  "name": "董昭",
+  "id": "san14-candidate-0735",
+  "year": 221,
+  "group": "restore",
+  "key": "520",
+  "reason": "晚年恢复旧稿灰发、灰须。",
+  "original": "/assets/officers/san14-candidate-0735.webp",
+  "path": "/assets/officers/later/san14-candidate-0735.webp",
+  "side": 243,
+  "frame": [
+   525,
+   450,
+   890,
+   0
+  ],
+  "sha": "026627d6bb9c9867a4c444aa0e2b799642c005a524f4932839483af71d55b39d",
+  "offset": 0.002404,
+  "margin": 0.308574,
+  "pitch": 3.4026,
+  "points": [
+   [
+    0.52657,
+    0.44786
+   ],
+   [
+    0.39480000000000004,
+    0.37222500000000003
+   ],
+   [
+    0.661295,
+    0.371315
+   ],
+   [
+    0.535725,
+    0.583555
+   ],
+   [
+    0.45226,
+    0.5892550000000001
+   ],
+   [
+    0.615585,
+    0.58743
+   ]
+  ],
+  "nearestId": "world-tsushima-chief",
+  "similarity": 0.826256
+ },
+ {
+  "n": 1090,
+  "name": "是仪",
+  "id": "san14-candidate-0335",
+  "year": 221,
+  "group": "restore",
+  "key": "520",
+  "reason": "恢复侧脸高冠及微霜两鬓。",
+  "original": "/assets/officers/san14-candidate-0335.webp",
+  "path": "/assets/officers/later/san14-candidate-0335.webp",
+  "side": 243,
+  "frame": [
+   580,
+   420,
+   830,
+   0
+  ],
+  "sha": "b720b2c93051307e1969c60604fbed156b9fdd8c2abdec634d75d4ae6307b863",
+  "offset": 0.0032,
+  "margin": 0.141521,
+  "pitch": 0.3275,
+  "points": [
+   [
+    0.582125,
+    0.41857
+   ],
+   [
+    0.60912,
+    0.33687500000000004
+   ],
+   [
+    0.81803,
+    0.37122
+   ],
+   [
+    0.7497750000000001,
+    0.56991
+   ],
+   [
+    0.6612750000000001,
+    0.5676950000000001
+   ],
+   [
+    0.781265,
+    0.577635
+   ]
+  ],
+  "nearestId": "san14-candidate-0695",
+  "similarity": 0.802343
+ },
+ {
+  "n": 713,
+  "name": "赵俨",
+  "id": "san14-candidate-0615",
+  "year": 231,
+  "group": "restore",
+  "key": "520",
+  "reason": "以旧稿表现年长，不额外加白须。",
+  "original": "/assets/officers/san14-candidate-0615.webp",
+  "path": "/assets/officers/later/san14-candidate-0615.webp",
+  "side": 243,
+  "frame": [
+   570,
+   410,
+   810,
+   0
+  ],
+  "sha": "4fa88193095f8df853bd503801ce5933d9707ca5549ba8e37c0e0b2e6c5f080d",
+  "offset": 0.001204,
+  "margin": 0.170802,
+  "pitch": 5.9314,
+  "points": [
+   [
+    0.5692200000000001,
+    0.41091500000000003
+   ],
+   [
+    0.56707,
+    0.32430000000000003
+   ],
+   [
+    0.78332,
+    0.35089000000000004
+   ],
+   [
+    0.71976,
+    0.546315
+   ],
+   [
+    0.6260749999999999,
+    0.55019
+   ],
+   [
+    0.75839,
+    0.5586899999999999
+   ]
+  ],
+  "nearestId": "san14-candidate-0970",
+  "similarity": 0.824229
+ },
+ {
+  "n": 875,
+  "name": "王思",
+  "id": "san14-candidate-0055",
+  "year": 233,
+  "group": "restore",
+  "key": "520",
+  "reason": "设置后期以旧稿保留灰须。生年未确证。",
+  "original": "/assets/officers/san14-candidate-0055.webp",
+  "path": "/assets/officers/later/san14-candidate-0055.webp",
+  "side": 243,
+  "frame": [
+   580,
+   435,
+   830,
+   1
+  ],
+  "sha": "1a587d2bd64254b71d8239107755390ffc397c7b9161a68a45031596143ccb24",
+  "offset": 0.002898,
+  "margin": 0.197854,
+  "pitch": 3.2039,
+  "points": [
+   [
+    0.580395,
+    0.432595
+   ],
+   [
+    0.600445,
+    0.36363999999999996
+   ],
+   [
+    0.7806249999999999,
+    0.37414000000000003
+   ],
+   [
+    0.731825,
+    0.56748
+   ],
+   [
+    0.658185,
+    0.57236
+   ],
+   [
+    0.762465,
+    0.575985
+   ]
+  ],
+  "nearestId": "san14-candidate-0713",
+  "similarity": 0.723344
+ },
+ {
+  "n": 995,
+  "name": "孟光",
+  "id": "san14-candidate-0847",
+  "year": 233,
+  "group": "redraw",
+  "key": "aged",
+  "reason": "银髻短须，保留圆脸和蓝袍。名册沿用原剧本。",
+  "original": "/assets/officers/san14-candidate-0847.webp",
+  "path": "/assets/officers/later/san14-candidate-0847.webp",
+  "side": 410,
+  "frame": [
+   500,
+   510,
+   930,
+   0
+  ],
+  "sha": "30f8e0a8d3aa2d1b4a4a484707fc76cec8fce25cfef3c8f64088e8a710af3e90",
+  "offset": 0.001446,
+  "margin": 0.215141,
+  "pitch": 4.1581,
+  "points": [
+   [
+    0.500275,
+    0.5113449999999999
+   ],
+   [
+    0.288065,
+    0.44667500000000004
+   ],
+   [
+    0.530955,
+    0.43503000000000003
+   ],
+   [
+    0.38699,
+    0.6408050000000001
+   ],
+   [
+    0.338565,
+    0.64939
+   ],
+   [
+    0.47706000000000004,
+    0.643905
+   ]
+  ],
+  "nearestId": "san14-candidate-0372",
+  "similarity": 0.727361
+ },
+ {
+  "n": 864,
+  "name": "来敏",
+  "id": "san14-candidate-0888",
+  "year": 229,
+  "group": "redraw",
+  "key": "aged",
+  "reason": "长脸白眉、长须，保持肃静的学者气质。",
+  "original": "/assets/officers/san14-candidate-0888.webp",
+  "path": "/assets/officers/later/san14-candidate-0888.webp",
+  "side": 410,
+  "frame": [
+   520,
+   430,
+   810,
+   0
+  ],
+  "sha": "183c332891ade309d09ed1eef7dc338216fc95c49b2a2ae89971f3a89c3853ed",
+  "offset": 0.000702,
+  "margin": 0.321759,
+  "pitch": -2.0968,
+  "points": [
+   [
+    0.520455,
+    0.42979999999999996
+   ],
+   [
+    0.40449999999999997,
+    0.378795
+   ],
+   [
+    0.63395,
+    0.37800500000000004
+   ],
+   [
+    0.52468,
+    0.5632349999999999
+   ],
+   [
+    0.45804,
+    0.56981
+   ],
+   [
+    0.590715,
+    0.56784
+   ]
+  ],
+  "nearestId": "san14-candidate-0052",
+  "similarity": 0.761196
+ },
+ {
+  "n": 874,
+  "name": "宗预",
+  "id": "san14-candidate-0532",
+  "year": 241,
+  "group": "redraw",
+  "key": "aged",
+  "reason": "保留紫巾与短须，眼神沉稳。",
+  "original": "/assets/officers/san14-candidate-0532.webp",
+  "path": "/assets/officers/later/san14-candidate-0532.webp",
+  "side": 410,
+  "frame": [
+   530,
+   415,
+   820,
+   0
+  ],
+  "sha": "e2e6459ee07e9b172e50104992b2ae2b530f79eb59493b9ab8e9482f7ca3c25c",
+  "offset": 0.002355,
+  "margin": 0.307706,
+  "pitch": 2.2373,
+  "points": [
+   [
+    0.528455,
+    0.413885
+   ],
+   [
+    0.410165,
+    0.349595
+   ],
+   [
+    0.656145,
+    0.34741500000000003
+   ],
+   [
+    0.53866,
+    0.541125
+   ],
+   [
+    0.46562000000000003,
+    0.548015
+   ],
+   [
+    0.60958,
+    0.545145
+   ]
+  ],
+  "nearestId": "san14-candidate-0882",
+  "similarity": 0.845354
+ },
+ {
+  "n": 587,
+  "name": "柳隐",
+  "id": "san14-candidate-0923",
+  "year": 249,
+  "group": "redraw",
+  "key": "liu_yin",
+  "reason": "保留束发、织锦与柳岸，区别于宗预的方脸正面。",
+  "original": "/assets/officers/san14-candidate-0923.webp",
+  "path": "/assets/officers/later/san14-candidate-0923.webp",
+  "side": 1254,
+  "frame": [
+   495,
+   415,
+   750,
+   0
+  ],
+  "sha": "aed43b54da166b04383ff9bd76e5ac7c8d66b09dcb30b614a9bbbe965accdf92",
+  "offset": 0.002175,
+  "margin": 0.267183,
+  "pitch": 6.2138,
+  "points": [
+   [
+    0.496305,
+    0.414595
+   ],
+   [
+    0.35531,
+    0.35461
+   ],
+   [
+    0.5722499999999999,
+    0.352195
+   ],
+   [
+    0.446895,
+    0.514035
+   ],
+   [
+    0.39370499999999997,
+    0.522065
+   ],
+   [
+    0.5191300000000001,
+    0.521555
+   ]
+  ],
+  "nearestId": "san14-candidate-0579",
+  "similarity": 0.801515
+ },
+ {
+  "n": 1109,
+  "name": "士燮",
+  "id": "san14-candidate-0341",
+  "year": 202,
+  "group": "redraw",
+  "key": "aged",
+  "reason": "高龄郡守保留青冠、热带庭院与温和气质。",
+  "original": "/assets/court/rulers/san14-candidate-0341.webp",
+  "path": "/assets/court/rulers/later/san14-candidate-0341.webp",
+  "side": 410,
+  "frame": [
+   490,
+   320,
+   630,
+   0
+  ],
+  "sha": "4ed512a4328e50c8aed83767be66950a7bb087c4284534508e077d494435bb2e",
+  "offset": 0.000308,
+  "margin": 0.304444,
+  "pitch": 9.3313,
+  "points": [
+   [
+    0.490155,
+    0.32016500000000003
+   ],
+   [
+    0.39144,
+    0.2593
+   ],
+   [
+    0.582225,
+    0.26004
+   ],
+   [
+    0.48367,
+    0.389915
+   ],
+   [
+    0.42513500000000004,
+    0.396945
+   ],
+   [
+    0.54439,
+    0.39708
+   ]
+  ],
+  "nearestId": "san14-candidate-0532",
+  "similarity": 0.817245
+ },
+ {
+  "n": 76,
+  "name": "辛宪英",
+  "id": "san14-candidate-0457",
+  "year": 251,
+  "group": "late",
+  "key": "aged",
+  "reason": "保留现版蓝金发饰与衣着，晚年自然银鬓。",
+  "original": "/assets/officers/san14-candidate-0457.webp",
+  "path": "/assets/officers/later/san14-candidate-0457.webp",
+  "side": 410,
+  "frame": [
+   580,
+   455,
+   810,
+   0
+  ],
+  "sha": "c3dd7e938f22b9d034752036e62a5b9192da2cf548cd1a59df04e510230b47b2",
+  "offset": 0.003117,
+  "margin": 0.223912,
+  "pitch": -1.0275,
+  "points": [
+   [
+    0.57798,
+    0.455085
+   ],
+   [
+    0.543215,
+    0.408925
+   ],
+   [
+    0.758905,
+    0.385945
+   ],
+   [
+    0.70204,
+    0.58573
+   ],
+   [
+    0.61953,
+    0.593
+   ],
+   [
+    0.7365250000000001,
+    0.57923
+   ]
+  ],
+  "nearestId": "san14-candidate-0858",
+  "similarity": 0.727936
+ },
+ {
+  "n": 1100,
+  "name": "孙权",
+  "id": "san14-candidate-0553",
+  "year": 242,
+  "group": "late",
+  "key": "south",
+  "reason": "未称帝的晚年继续披甲，保留夕阳水军背景。",
+  "original": "/assets/court/rulers/san14-candidate-0553.webp",
+  "path": "/assets/court/rulers/later/san14-candidate-0553.webp",
+  "side": 619,
+  "frame": [
+   535,
+   270,
+   480,
+   0
+  ],
+  "sha": "3fc55e1327adfedd94ce4d5a69026e24851bde348bffbc90f96681e83a0b4171",
+  "offset": 0.00349,
+  "margin": 0.241758,
+  "pitch": 12.1576,
+  "points": [
+   [
+    0.5350999999999999,
+    0.271675
+   ],
+   [
+    0.502035,
+    0.22188
+   ],
+   [
+    0.6341650000000001,
+    0.23162
+   ],
+   [
+    0.585235,
+    0.31532
+   ],
+   [
+    0.538875,
+    0.321105
+   ],
+   [
+    0.61744,
+    0.325275
+   ]
+  ],
+  "nearestId": "san14-candidate-0579",
+  "similarity": 0.800978
+ },
+ {
+  "n": 1222,
+  "name": "孙权·帝服",
+  "id": "san14-candidate-0553@royal",
+  "year": 242,
+  "group": "late",
+  "key": "sun_late_even",
+  "reason": "称帝且年份满足时才用晚年冕服，前排十二串垂至眉上，未称帝用同龄常服。",
+  "original": "/assets/court/rulers/imperial/san14-candidate-0553.webp",
+  "path": "/assets/court/rulers/imperial/later/san14-candidate-0553.webp",
+  "side": 1254,
+  "frame": [
+   505,
+   355,
+   480,
+   0
+  ],
+  "sha": "ebff19678fee5e54b0a081d0c2417bf4fbac79487cd35a0b2ae8eb7c91868713",
+  "offset": 0.006133,
+  "margin": 0.280104,
+  "pitch": 6.5694,
+  "points": [
+   [
+    0.507355,
+    0.35321
+   ],
+   [
+    0.471445,
+    0.316795
+   ],
+   [
+    0.58944,
+    0.32538999999999996
+   ],
+   [
+    0.5380750000000001,
+    0.405615
+   ],
+   [
+    0.49755499999999997,
+    0.408505
+   ],
+   [
+    0.565645,
+    0.41283000000000003
+   ]
+  ],
+  "nearestId": "san14-candidate-0521",
+  "similarity": 0.748958
+ },
+ {
+  "n": 1087,
+  "name": "严畯",
+  "id": "san14-candidate-0235",
+  "year": 229,
+  "group": "late",
+  "key": "court",
+  "reason": "沿用头巾，银鬓与清瘦脸型表现年资。",
+  "original": "/assets/officers/san14-candidate-0235.webp",
+  "path": "/assets/officers/later/san14-candidate-0235.webp",
+  "side": 410,
+  "frame": [
+   550,
+   455,
+   890,
+   0
+  ],
+  "sha": "64124c0f03209f4dd34946b2fd3133ff6aa111152dd94244542020a23df53b13",
+  "offset": 0.003427,
+  "margin": 0.231292,
+  "pitch": -6.8823,
+  "points": [
+   [
+    0.54756,
+    0.45338500000000004
+   ],
+   [
+    0.46270500000000003,
+    0.397705
+   ],
+   [
+    0.74132,
+    0.401305
+   ],
+   [
+    0.61661,
+    0.64998
+   ],
+   [
+    0.5257799999999999,
+    0.646625
+   ],
+   [
+    0.6795100000000001,
+    0.64623
+   ]
+  ],
+  "nearestId": "san14-candidate-0751",
+  "similarity": 0.737597
+ },
+ {
+  "n": 621,
+  "name": "张翼",
+  "id": "san14-candidate-0662",
+  "year": 248,
+  "group": "late",
+  "key": "aged",
+  "reason": "保留白缨铁盔、披风和山景，后期短灰须。",
+  "original": "/assets/officers/san14-candidate-0662.webp",
+  "path": "/assets/officers/later/san14-candidate-0662.webp",
+  "side": 410,
+  "frame": [
+   530,
+   440,
+   870,
+   0
+  ],
+  "sha": "df8a856c778e90707fc02797bb18694b8b3bc03ce8ecae54bb52d79a278d49b9",
+  "offset": 0.001075,
+  "margin": 0.288685,
+  "pitch": -1.1909,
+  "points": [
+   [
+    0.5300050000000001,
+    0.439065
+   ],
+   [
+    0.44355,
+    0.38209499999999996
+   ],
+   [
+    0.677075,
+    0.386635
+   ],
+   [
+    0.573605,
+    0.58861
+   ],
+   [
+    0.5002500000000001,
+    0.58998
+   ],
+   [
+    0.6294299999999999,
+    0.5916049999999999
+   ]
+  ],
+  "nearestId": "san14-candidate-0715",
+  "similarity": 0.799641
+ },
+ {
+  "n": 489,
+  "name": "孙礼",
+  "id": "san14-candidate-0579",
+  "year": 240,
+  "group": "late",
+  "key": "aged",
+  "reason": "保留红缎发冠和披甲，晚年沉稳。",
+  "original": "/assets/officers/san14-candidate-0579.webp",
+  "path": "/assets/officers/later/san14-candidate-0579.webp",
+  "side": 410,
+  "frame": [
+   540,
+   435,
+   820,
+   0
+  ],
+  "sha": "9c84814f2563d0bdc1701a8efaacf24b67add095c75e06c8b29298d4fc48031f",
+  "offset": 0.003651,
+  "margin": 0.239078,
+  "pitch": 9.3273,
+  "points": [
+   [
+    0.542395,
+    0.432655
+   ],
+   [
+    0.473405,
+    0.350005
+   ],
+   [
+    0.711165,
+    0.363025
+   ],
+   [
+    0.615885,
+    0.52521
+   ],
+   [
+    0.533615,
+    0.5339
+   ],
+   [
+    0.67281,
+    0.5400499999999999
+   ]
+  ],
+  "nearestId": "san14-candidate-0960",
+  "similarity": 0.830925
+ },
+ {
+  "n": 767,
+  "name": "杜袭",
+  "id": "san14-candidate-0751",
+  "year": 224,
+  "group": "late",
+  "key": "520",
+  "reason": "旧稿较成熟，发髻和城墙背景一致。",
+  "original": "/assets/officers/san14-candidate-0751.webp",
+  "path": "/assets/officers/later/san14-candidate-0751.webp",
+  "side": 242,
+  "frame": [
+   545,
+   425,
+   840,
+   0
+  ],
+  "sha": "c15e92849462582a4d6c5f505e66c345effb0f4f6dafe928c23bccc7f8549b4f",
+  "offset": 0.0025,
+  "margin": 0.262366,
+  "pitch": 2.2368,
+  "points": [
+   [
+    0.5456650000000001,
+    0.42290000000000005
+   ],
+   [
+    0.45794,
+    0.36568999999999996
+   ],
+   [
+    0.70469,
+    0.347285
+   ],
+   [
+    0.622805,
+    0.56637
+   ],
+   [
+    0.5427150000000001,
+    0.5793550000000001
+   ],
+   [
+    0.682975,
+    0.56684
+   ]
+  ],
+  "nearestId": "san14-candidate-0294",
+  "similarity": 0.825195
+ },
+ {
+  "n": 804,
+  "name": "张裔",
+  "id": "san14-candidate-0600",
+  "year": 221,
+  "group": "late",
+  "key": "aged",
+  "reason": "年差五十五起用资深文臣稿，仍保留发冠、梅枝和年轻时的眉形。",
+  "original": "/assets/officers/san14-candidate-0600.webp",
+  "path": "/assets/officers/later/san14-candidate-0600.webp",
+  "side": 410,
+  "frame": [
+   440,
+   465,
+   870,
+   0
+  ],
+  "sha": "7c72d69ae4c4bd72350d9fbeb3c38ef6679025e13548f6d26bc37d094145ad66",
+  "offset": 0.002845,
+  "margin": 0.225338,
+  "pitch": -0.5595,
+  "points": [
+   [
+    0.44198000000000004,
+    0.46536
+   ],
+   [
+    0.24883500000000003,
+    0.40893
+   ],
+   [
+    0.48185500000000003,
+    0.39797000000000005
+   ],
+   [
+    0.340865,
+    0.60744
+   ],
+   [
+    0.2967,
+    0.6132299999999999
+   ],
+   [
+    0.425295,
+    0.6084350000000001
+   ]
+  ],
+  "nearestId": "san14-candidate-0468",
+  "similarity": 0.827581
+ },
+ {
+  "n": 455,
+  "name": "唐咨",
+  "id": "san14-candidate-0730",
+  "year": 256,
+  "group": "late",
+  "key": "south",
+  "reason": "保留红缨盔、紫披风，后期银鬓无须。",
+  "original": "/assets/officers/san14-candidate-0730.webp",
+  "path": "/assets/officers/later/san14-candidate-0730.webp",
+  "side": 619,
+  "frame": [
+   550,
+   435,
+   860,
+   0
+  ],
+  "sha": "8fbbb6b72e900cb485ca21107d619741fd06c1fe4797e888f6bb641e0a2fdf16",
+  "offset": 0.001407,
+  "margin": 0.251054,
+  "pitch": 10.3358,
+  "points": [
+   [
+    0.549505,
+    0.43621
+   ],
+   [
+    0.483005,
+    0.35005
+   ],
+   [
+    0.721275,
+    0.35679000000000005
+   ],
+   [
+    0.635,
+    0.555255
+   ],
+   [
+    0.547995,
+    0.5680000000000001
+   ],
+   [
+    0.6938500000000001,
+    0.5664549999999999
+   ]
+  ],
+  "nearestId": "san14-candidate-0777",
+  "similarity": 0.815958
+ },
+ {
+  "n": 563,
+  "name": "李严",
+  "id": "san14-candidate-0904",
+  "year": 228,
+  "group": "late",
+  "key": "520",
+  "reason": "沿用带灰须的高冠竹林稿。",
+  "original": "/assets/officers/san14-candidate-0904.webp",
+  "path": "/assets/officers/later/san14-candidate-0904.webp",
+  "side": 243,
+  "frame": [
+   520,
+   445,
+   880,
+   0
+  ],
+  "sha": "4bb6760fcf77a6b20dd35ad7bc6b2efeaddae044a70c2433a537e671a1e9a961",
+  "offset": 0.002195,
+  "margin": 0.31206,
+  "pitch": -1.6454,
+  "points": [
+   [
+    0.518455,
+    0.443935
+   ],
+   [
+    0.41588,
+    0.39137500000000003
+   ],
+   [
+    0.65231,
+    0.38939999999999997
+   ],
+   [
+    0.54767,
+    0.60261
+   ],
+   [
+    0.476945,
+    0.60849
+   ],
+   [
+    0.61159,
+    0.6032500000000001
+   ]
+  ],
+  "nearestId": "san14-candidate-0777",
+  "similarity": 0.795697
+ },
+ {
+  "n": 498,
+  "name": "吴班",
+  "id": "san14-candidate-0310",
+  "year": 231,
+  "group": "late",
+  "key": "520",
+  "reason": "复用灰鬓甲胄稿，旗帜背景一致。",
+  "original": "/assets/officers/san14-candidate-0310.webp",
+  "path": "/assets/officers/later/san14-candidate-0310.webp",
+  "side": 243,
+  "frame": [
+   545,
+   420,
+   830,
+   0
+  ],
+  "sha": "a690f6d34662f1110feb94cbdc033d3700fd52b8f2b89579622b8ffd9d84986f",
+  "offset": 0.001614,
+  "margin": 0.281822,
+  "pitch": 3.7566,
+  "points": [
+   [
+    0.544515,
+    0.42134
+   ],
+   [
+    0.430985,
+    0.34740000000000004
+   ],
+   [
+    0.68987,
+    0.3453
+   ],
+   [
+    0.5701,
+    0.54002
+   ],
+   [
+    0.490795,
+    0.5488649999999999
+   ],
+   [
+    0.639815,
+    0.548525
+   ]
+  ],
+  "nearestId": "san14-candidate-0729",
+  "similarity": 0.782816
+ },
+ {
+  "n": 653,
+  "name": "王伉",
+  "id": "san14-candidate-0051",
+  "year": 244,
+  "group": "late",
+  "key": "520",
+  "reason": "复用银鬓文臣稿。",
+  "original": "/assets/officers/san14-candidate-0051.webp",
+  "path": "/assets/officers/later/san14-candidate-0051.webp",
+  "side": 243,
+  "frame": [
+   530,
+   420,
+   830,
+   0
+  ],
+  "sha": "11bed31cf261f50e210a4d7f29392e2926a7a762abe444058f66421bbb972a15",
+  "offset": 0.002508,
+  "margin": 0.264172,
+  "pitch": 10.9206,
+  "points": [
+   [
+    0.528335,
+    0.42203
+   ],
+   [
+    0.44450999999999996,
+    0.34459
+   ],
+   [
+    0.68659,
+    0.33470500000000003
+   ],
+   [
+    0.60741,
+    0.522605
+   ],
+   [
+    0.52772,
+    0.54034
+   ],
+   [
+    0.6723600000000001,
+    0.531745
+   ]
+  ],
+  "nearestId": "san14-candidate-0273",
+  "similarity": 0.827111
+ },
+ {
+  "n": 1089,
+  "name": "娄圭",
+  "id": "san14-candidate-0994",
+  "year": 203,
+  "group": "late",
+  "key": "520",
+  "reason": "晚年恢复有灰须的头巾稿。",
+  "original": "/assets/officers/san14-candidate-0994.webp",
+  "path": "/assets/officers/later/san14-candidate-0994.webp",
+  "side": 243,
+  "frame": [
+   460,
+   440,
+   870,
+   0
+  ],
+  "sha": "12f9ec697b91211d4b650a6b5f88dc34b0c0f71b699f3ba7a6855a9c1808a907",
+  "offset": 0.003592,
+  "margin": 0.172177,
+  "pitch": 9.0559,
+  "points": [
+   [
+    0.4575,
+    0.43942000000000003
+   ],
+   [
+    0.231835,
+    0.368085
+   ],
+   [
+    0.45692,
+    0.33857000000000004
+   ],
+   [
+    0.30942000000000003,
+    0.56301
+   ],
+   [
+    0.261035,
+    0.5773900000000001
+   ],
+   [
+    0.400115,
+    0.5678449999999999
+   ]
+  ],
+  "nearestId": "san14-candidate-0178",
+  "similarity": 0.796092
+ },
+ {
+  "n": 850,
+  "name": "庞羲",
+  "id": "san14-candidate-0823",
+  "year": 213,
+  "group": "late",
+  "key": "520",
+  "reason": "晚年用微霜鬓发稿，保留头巾和体态。",
+  "original": "/assets/officers/san14-candidate-0823.webp",
+  "path": "/assets/officers/later/san14-candidate-0823.webp",
+  "side": 242,
+  "frame": [
+   470,
+   450,
+   890,
+   0
+  ],
+  "sha": "90e8f2ac602e4c4330d7a4863289d4f2292c164710dba1d62e526fdb2f164ec3",
+  "offset": 0.00277,
+  "margin": 0.21849,
+  "pitch": 14.0698,
+  "points": [
+   [
+    0.47085,
+    0.447535
+   ],
+   [
+    0.269565,
+    0.360965
+   ],
+   [
+    0.511185,
+    0.34685
+   ],
+   [
+    0.34958,
+    0.5422899999999999
+   ],
+   [
+    0.292945,
+    0.56152
+   ],
+   [
+    0.445225,
+    0.556465
+   ]
+  ],
+  "nearestId": "san14-candidate-0803",
+  "similarity": 0.727389
+ },
+ {
+  "n": 1093,
+  "name": "陈珪",
+  "id": "san14-candidate-0674",
+  "year": 192,
+  "group": "late",
+  "key": "court",
+  "reason": "按游戏年代采用短灰须，保留窄脸、浅色眼睛和高冠。",
+  "original": "/assets/officers/san14-candidate-0674.webp",
+  "path": "/assets/officers/later/san14-candidate-0674.webp",
+  "side": 410,
+  "frame": [
+   530,
+   405,
+   800,
+   0
+  ],
+  "sha": "5dfb6101871184ef523c36a1c72be21b22df1c827d8cc30fe46176ce04b0b807",
+  "offset": 0.002258,
+  "margin": 0.272625,
+  "pitch": -8.8132,
+  "points": [
+   [
+    0.528555,
+    0.40471
+   ],
+   [
+    0.409795,
+    0.35762
+   ],
+   [
+    0.6693,
+    0.35650499999999996
+   ],
+   [
+    0.547435,
+    0.58467
+   ],
+   [
+    0.470785,
+    0.5869
+   ],
+   [
+    0.61707,
+    0.5848
+   ]
+  ],
+  "nearestId": "san14-candidate-0139",
+  "similarity": 0.77996
+ },
+ {
+  "n": 1079,
+  "name": "邯郸淳",
+  "id": "san14-candidate-0172",
+  "year": 197,
+  "group": "late",
+  "key": "court",
+  "reason": "按设定高龄出场时维持高冠、侧面，发须斑白。",
+  "original": "/assets/officers/san14-candidate-0172.webp",
+  "path": "/assets/officers/later/san14-candidate-0172.webp",
+  "side": 410,
+  "frame": [
+   410,
+   465,
+   810,
+   0
+  ],
+  "sha": "6c7c1830688c71d183cffac5136c1c54d718f65128bddcba79ef0bc975e56c73",
+  "offset": 0.001093,
+  "margin": 0.192469,
+  "pitch": 0.5188,
+  "points": [
+   [
+    0.410535,
+    0.465885
+   ],
+   [
+    0.21072,
+    0.40742
+   ],
+   [
+    0.41422000000000003,
+    0.397725
+   ],
+   [
+    0.28479,
+    0.603085
+   ],
+   [
+    0.24640499999999999,
+    0.610895
+   ],
+   [
+    0.36973500000000004,
+    0.6089800000000001
+   ]
+  ],
+  "nearestId": "san14-candidate-0079",
+  "similarity": 0.832323
+ },
+ {
+  "n": 1023,
+  "name": "王观",
+  "id": "san14-candidate-0044",
+  "year": 242,
+  "group": "late",
+  "key": "court",
+  "reason": "保留上仰的角度及宽脸，短白须。",
+  "original": "/assets/officers/san14-candidate-0044.webp",
+  "path": "/assets/officers/later/san14-candidate-0044.webp",
+  "side": 410,
+  "frame": [
+   530,
+   405,
+   750,
+   1
+  ],
+  "sha": "3a5212a7c5e10fd8a8b08e6e974612df68a8c4f3760080a8be81f313e83f1765",
+  "offset": 0.00395,
+  "margin": 0.18105,
+  "pitch": 21.2847,
+  "points": [
+   [
+    0.53237,
+    0.40356000000000003
+   ],
+   [
+    0.5180199999999999,
+    0.29808
+   ],
+   [
+    0.7213700000000001,
+    0.346905
+   ],
+   [
+    0.65409,
+    0.457015
+   ],
+   [
+    0.56987,
+    0.46091499999999996
+   ],
+   [
+    0.698015,
+    0.48694000000000004
+   ]
+  ],
+  "nearestId": "san14-candidate-0834",
+  "similarity": 0.794402
+ },
+ {
+  "n": 1085,
+  "name": "孙资",
+  "id": "san14-candidate-0559",
+  "year": 234,
+  "group": "late",
+  "key": "court",
+  "reason": "保留高冠方脸与厚眉，胡须灰黑相间。",
+  "original": "/assets/officers/san14-candidate-0559.webp",
+  "path": "/assets/officers/later/san14-candidate-0559.webp",
+  "side": 410,
+  "frame": [
+   570,
+   465,
+   850,
+   0
+  ],
+  "sha": "9ac2755a4fc22c7eb410e824c973d43642c9f3eaaa4f2b493068500e9159938e",
+  "offset": 0.002971,
+  "margin": 0.185221,
+  "pitch": 5.0933,
+  "points": [
+   [
+    0.57202,
+    0.466445
+   ],
+   [
+    0.583835,
+    0.38914000000000004
+   ],
+   [
+    0.78405,
+    0.40263000000000004
+   ],
+   [
+    0.72979,
+    0.591355
+   ],
+   [
+    0.64713,
+    0.60006
+   ],
+   [
+    0.76476,
+    0.60033
+   ]
+  ],
+  "nearestId": "san14-candidate-0691",
+  "similarity": 0.82897
+ },
+ {
+  "n": 1081,
+  "name": "刘放",
+  "id": "san14-candidate-0960",
+  "year": 236,
+  "group": "late",
+  "key": "court",
+  "reason": "保留金簪和长脸，眉形、鼻梁与孙资区分。",
+  "original": "/assets/officers/san14-candidate-0960.webp",
+  "path": "/assets/officers/later/san14-candidate-0960.webp",
+  "side": 410,
+  "frame": [
+   595,
+   450,
+   800,
+   0
+  ],
+  "sha": "70ca332c968053688fa1a5061d3f8cddc621ec23948d6812731250fe8fc12ffa",
+  "offset": 0.003883,
+  "margin": 0.172656,
+  "pitch": 5.2414,
+  "points": [
+   [
+    0.5925149999999999,
+    0.451885
+   ],
+   [
+    0.583615,
+    0.37326499999999996
+   ],
+   [
+    0.8045,
+    0.38458499999999995
+   ],
+   [
+    0.74066,
+    0.578145
+   ],
+   [
+    0.656065,
+    0.58743
+   ],
+   [
+    0.783775,
+    0.588045
+   ]
+  ],
+  "nearestId": "san14-candidate-0022",
+  "similarity": 0.839786
+ },
+ {
+  "n": 833,
+  "name": "向充",
+  "id": "historical-expansion-0016",
+  "year": 263,
+  "group": "late",
+  "key": "court",
+  "reason": "蜀末任官阶段用成熟文臣像，未按不确切的生年直接绘成白须。",
+  "original": "/assets/officers/historical-expansion-0016.webp",
+  "path": "/assets/officers/later/historical-expansion-0016.webp",
+  "side": 410,
+  "frame": [
+   520,
+   450,
+   890,
+   0
+  ],
+  "sha": "3b8c743169d350c188147f0bedd1229c7a78c321b7773e9262e44e76a65cc203",
+  "offset": 0.002142,
+  "margin": 0.305674,
+  "pitch": -1.9651,
+  "points": [
+   [
+    0.518475,
+    0.45145
+   ],
+   [
+    0.391425,
+    0.38549
+   ],
+   [
+    0.6583600000000001,
+    0.388535
+   ],
+   [
+    0.52574,
+    0.5981000000000001
+   ],
+   [
+    0.451095,
+    0.6026
+   ],
+   [
+    0.59951,
+    0.60295
+   ]
+  ],
+  "nearestId": "san14-candidate-0346",
+  "similarity": 0.792877
+ },
+ {
+  "n": 1028,
+  "name": "卫臻",
+  "id": "san14-candidate-0022",
+  "year": 236,
+  "group": "late",
+  "key": "court",
+  "reason": "保留金簪、棱角与城楼，后期有灰须。",
+  "original": "/assets/officers/san14-candidate-0022.webp",
+  "path": "/assets/officers/later/san14-candidate-0022.webp",
+  "side": 410,
+  "frame": [
+   570,
+   450,
+   850,
+   0
+  ],
+  "sha": "5f4458f2bcfc8153d30d0548d9d9229093a5eb90cda0f3b8b387c48b02b1ec6a",
+  "offset": 0.002904,
+  "margin": 0.20261,
+  "pitch": -4.6337,
+  "points": [
+   [
+    0.568025,
+    0.452195
+   ],
+   [
+    0.5540700000000001,
+    0.39954
+   ],
+   [
+    0.7722249999999999,
+    0.40542500000000004
+   ],
+   [
+    0.688755,
+    0.602405
+   ],
+   [
+    0.60453,
+    0.608465
+   ],
+   [
+    0.7292700000000001,
+    0.6075250000000001
+   ]
+  ],
+  "nearestId": "san14-candidate-0960",
+  "similarity": 0.839786
+ },
+ {
+  "n": 818,
+  "name": "黄权",
+  "id": "san14-candidate-0250",
+  "year": 227,
+  "group": "late",
+  "key": "court",
+  "reason": "入魏前保留壮年，后期宽脸短灰须。",
+  "original": "/assets/officers/san14-candidate-0250.webp",
+  "path": "/assets/officers/later/san14-candidate-0250.webp",
+  "side": 410,
+  "frame": [
+   590,
+   460,
+   810,
+   0
+  ],
+  "sha": "10049967f7d8bfd17c72b7d7bf6c9085dd0db3002b52a8892922a365d9826e65",
+  "offset": 0.002863,
+  "margin": 0.229676,
+  "pitch": 18.5,
+  "points": [
+   [
+    0.591855,
+    0.46174
+   ],
+   [
+    0.5101450000000001,
+    0.352815
+   ],
+   [
+    0.76517,
+    0.356695
+   ],
+   [
+    0.67276,
+    0.53881
+   ],
+   [
+    0.58327,
+    0.555895
+   ],
+   [
+    0.74152,
+    0.554775
+   ]
+  ],
+  "nearestId": "san14-candidate-0693",
+  "similarity": 0.733649
+ },
+ {
+  "n": 614,
+  "name": "吴懿",
+  "id": "san14-candidate-0241",
+  "year": 225,
+  "group": "late",
+  "key": "command",
+  "reason": "保留紫袍与官帽，后期灰须。",
+  "original": "/assets/officers/san14-candidate-0241.webp",
+  "path": "/assets/officers/later/san14-candidate-0241.webp",
+  "side": 619,
+  "frame": [
+   540,
+   395,
+   780,
+   0
+  ],
+  "sha": "f1cc7f9ce351488186bd1a6c1ac89bbd78a84da17dd12120d1b355e1c5b54e8f",
+  "offset": 0.002244,
+  "margin": 0.204976,
+  "pitch": 12.6963,
+  "points": [
+   [
+    0.5386,
+    0.39396
+   ],
+   [
+    0.507215,
+    0.29610000000000003
+   ],
+   [
+    0.7240949999999999,
+    0.33486
+   ],
+   [
+    0.64242,
+    0.47974
+   ],
+   [
+    0.5545100000000001,
+    0.483865
+   ],
+   [
+    0.687645,
+    0.501895
+   ]
+  ],
+  "nearestId": "san14-candidate-0772",
+  "similarity": 0.817695
+ },
+ {
+  "n": 1143,
+  "name": "华歆",
+  "id": "san14-candidate-0091",
+  "year": 217,
+  "group": "late",
+  "key": "command",
+  "reason": "保留高冠、长须和竹纹，晚年两鬓斑白。",
+  "original": "/assets/court/rulers/san14-candidate-0091.webp",
+  "path": "/assets/court/rulers/later/san14-candidate-0091.webp",
+  "side": 619,
+  "frame": [
+   540,
+   345,
+   610,
+   0
+  ],
+  "sha": "9be4cb12070d82a1de7abe34c2d1c80090a9af54fd398aedfc03830b4b5a3097",
+  "offset": 0.002795,
+  "margin": 0.20874,
+  "pitch": 15.6141,
+  "points": [
+   [
+    0.5398400000000001,
+    0.343295
+   ],
+   [
+    0.530075,
+    0.26743
+   ],
+   [
+    0.6821349999999999,
+    0.28869500000000003
+   ],
+   [
+    0.64842,
+    0.40046
+   ],
+   [
+    0.5846899999999999,
+    0.40827
+   ],
+   [
+    0.67928,
+    0.4144
+   ]
+  ],
+  "nearestId": "san14-candidate-0080",
+  "similarity": 0.833785
+ },
+ {
+  "n": 855,
+  "name": "士壹",
+  "id": "san14-candidate-0332",
+  "year": 218,
+  "group": "late",
+  "key": "south",
+  "reason": "按游戏的后期在野设定仅适当成熟，保留紫袍官帽。",
+  "original": "/assets/officers/san14-candidate-0332.webp",
+  "path": "/assets/officers/later/san14-candidate-0332.webp",
+  "side": 619,
+  "frame": [
+   595,
+   450,
+   800,
+   0
+  ],
+  "sha": "dd4c7645fff105404e74aa5b83e44117a2b97e7a37e68db2e19d91058fc02052",
+  "offset": 0.001891,
+  "margin": 0.201125,
+  "pitch": 5.7817,
+  "points": [
+   [
+    0.59621,
+    0.44987
+   ],
+   [
+    0.60214,
+    0.379245
+   ],
+   [
+    0.7862800000000001,
+    0.37663
+   ],
+   [
+    0.746835,
+    0.5595300000000001
+   ],
+   [
+    0.6735850000000001,
+    0.56944
+   ],
+   [
+    0.77841,
+    0.564385
+   ]
+  ],
+  "nearestId": "san14-candidate-0432",
+  "similarity": 0.827393
+ },
+ {
+  "n": 123,
+  "name": "于氏",
+  "id": "historical-goguryeo-queen-u",
+  "year": 222,
+  "group": "late",
+  "key": "south",
+  "reason": "高句丽于氏保留紫袍金饰和发式，银丝自然过渡。",
+  "original": "/assets/officers/historical-goguryeo-queen-u.webp",
+  "path": "/assets/officers/later/historical-goguryeo-queen-u.webp",
+  "side": 619,
+  "frame": [
+   625,
+   430,
+   740,
+   0
+  ],
+  "sha": "b1fe22cda412049968f38c6903ef4baa9059b472ed7453b31415f5329c7db64b",
+  "offset": 0.001529,
+  "margin": 0.183243,
+  "pitch": 4.1161,
+  "points": [
+   [
+    0.6259049999999999,
+    0.42987
+   ],
+   [
+    0.6392249999999999,
+    0.36817
+   ],
+   [
+    0.81252,
+    0.377935
+   ],
+   [
+    0.776065,
+    0.54698
+   ],
+   [
+    0.69652,
+    0.5489900000000001
+   ],
+   [
+    0.800655,
+    0.5521750000000001
+   ]
+  ],
+  "nearestId": "san14-candidate-0636",
+  "similarity": 0.666302
+ },
+ {
+  "n": 6,
+  "name": "司马懿",
+  "id": "san14-candidate-0344",
+  "year": 244,
+  "group": "late",
+  "key": "sima",
+  "reason": "保留眼神与黑冠，后期须发更灰。",
+  "original": "/assets/officers/san14-candidate-0344.webp",
+  "path": "/assets/officers/later/san14-candidate-0344.webp",
+  "side": 1254,
+  "frame": [
+   510,
+   340,
+   670,
+   0
+  ],
+  "sha": "f4ac62514957b4ff03faf8e6d0e2422cee8c137be7ee0fc66b16177e84cafc8e",
+  "offset": 0.002575,
+  "margin": 0.287649,
+  "pitch": -3.205,
+  "points": [
+   [
+    0.5086200000000001,
+    0.340105
+   ],
+   [
+    0.435775,
+    0.29874999999999996
+   ],
+   [
+    0.62382,
+    0.29269
+   ],
+   [
+    0.544945,
+    0.448165
+   ],
+   [
+    0.490155,
+    0.456015
+   ],
+   [
+    0.590925,
+    0.450635
+   ]
+  ],
+  "nearestId": "san14-candidate-0674",
+  "similarity": 0.759909
+ },
+ {
+  "n": 2,
+  "name": "赵云",
+  "id": "san14-candidate-0596",
+  "year": 223,
+  "group": "late",
+  "key": "command",
+  "reason": "年差五十五起用较成熟的短须像。保留银盔、白缨、披风，无白发老化。",
+  "original": "/assets/officers/san14-candidate-0596.webp",
+  "path": "/assets/officers/later/san14-candidate-0596.webp",
+  "side": 619,
+  "frame": [
+   560,
+   385,
+   640,
+   1
+  ],
+  "sha": "5f591ef494f888e68e50cbc6bd451a4212e1614880babfcee6ede5134aaba82c",
+  "offset": 0.001279,
+  "margin": 0.247803,
+  "pitch": 17.6992,
+  "points": [
+   [
+    0.560655,
+    0.38444999999999996
+   ],
+   [
+    0.515485,
+    0.31155
+   ],
+   [
+    0.689125,
+    0.32343
+   ],
+   [
+    0.636325,
+    0.441145
+   ],
+   [
+    0.57542,
+    0.452345
+   ],
+   [
+    0.674515,
+    0.45652000000000004
+   ]
+  ],
+  "nearestId": "san14-candidate-0663",
+  "similarity": 0.787414
+ }
+]

@@ -1,0 +1,4 @@
+field label 地形野戰 idle paints 0
+field: draft isolated, line orders saved, round 2
+siege label 城門爭奪 idle paints 0
+siege: stone + two crews, gate 12 -> 7 -> 2 -> 0 , resumed advance, round 5

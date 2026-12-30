@@ -1,0 +1,1 @@
+browser scopes: all 86 cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed

@@ -1,0 +1,74 @@
+{
+  "z12": {
+    "n": 5,
+    "ids": [
+      "game/assets/frontier/kin-103.webp",
+      "game/assets/frontier/kin-114.webp",
+      "game/assets/frontier/kin-123.webp",
+      "game/assets/frontier/kin-127.webp",
+      "game/assets/frontier/kin-128.webp",
+      "game/assets/frontier/kin-135.webp",
+      "game/assets/frontier/kin-150.webp",
+      "game/assets/frontier/kin-151.webp",
+      "game/assets/frontier/kin-174.webp",
+      "game/assets/frontier/kin-175.webp",
+      "game/assets/frontier/kin-187.webp",
+      "game/assets/frontier/kin-224.webp",
+      "game/assets/frontier/kin-230.webp",
+      "game/assets/frontier/kin-234.webp",
+      "game/assets/frontier/kin-267.webp",
+      "game/assets/frontier/kin-277.webp",
+      "game/assets/frontier/kin-290.webp",
+      "game/assets/frontier/kin-319.webp",
+      "game/assets/frontier/kin-332.webp",
+      "game/assets/frontier/kin-340.webp",
+      "game/assets/frontier/kin-35.webp",
+      "game/assets/frontier/kin-38.webp",
+      "game/assets/frontier/kin-40.webp",
+      "game/assets/frontier/kin-99.webp",
+      "game/assets/frontier/local-buyeo-5.webp"
+    ]
+  },
+  "z13": {
+    "n": 5,
+    "ids": [
+      "game/assets/frontier/local-danhan-5.webp",
+      "game/assets/frontier/local-dongye-5.webp",
+      "game/assets/frontier/local-dunxun-5.webp",
+      "game/assets/frontier/local-funan-5.webp",
+      "game/assets/frontier/local-goguryeo-5.webp",
+      "game/assets/frontier/local-kuna-1.webp",
+      "game/assets/frontier/local-mokji-3.webp",
+      "game/assets/frontier/local-pyu-1.webp",
+      "game/assets/frontier/local-qiuci-5.webp",
+      "game/assets/frontier/local-saro-5.webp",
+      "game/assets/frontier/local-shan-5.webp",
+      "game/assets/frontier/local-shanshan-5.webp",
+      "game/assets/frontier/local-shule-5.webp",
+      "game/assets/frontier/local-sidiao-5.webp",
+      "game/assets/frontier/local-toma-5.webp",
+      "game/assets/frontier/local-wucha-5.webp",
+      "game/assets/frontier/local-wusun-4.webp",
+      "game/assets/frontier/local-xiongnu-4.webp",
+      "game/assets/frontier/local-xiyu-5.webp",
+      "game/assets/frontier/local-yanqi-1.webp",
+      "game/assets/frontier/local-yanqi-5.webp",
+      "game/assets/frontier/local-yediao-5.webp",
+      "game/assets/frontier/local-yilou-5.webp",
+      "game/assets/frontier/local-yutian-5.webp",
+      "game/assets/frontier/local-zhouhu-2.webp"
+    ]
+  },
+  "z14": {
+    "n": 3,
+    "ids": [
+      "game/assets/court/people/clerk.webp",
+      "game/assets/officers/san14-candidate-0243.webp",
+      "game/assets/officers/san14-candidate-0484.webp",
+      "game/assets/officers/san14-candidate-0593.webp",
+      "game/assets/officers/world-mokji-guard.webp",
+      "game/assets/officers/world-orkhon-chief.webp",
+      "game/assets/officers/world-tuul-chief.webp"
+    ]
+  }
+}

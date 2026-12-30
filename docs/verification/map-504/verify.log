@@ -1,0 +1,11 @@
+Dates 30, unchanged seats 5890 road activations 13526 unpaired []
+Unchanged ports 145 voyages 324 paths 328 permanent wet 316
+Ziwu length 89.38097389323673 -> 80.9784070320765 Han crossings 2 -> 0
+569 roads, changed wet spans on 286 roads, 522 intervals, 3 ferries. All other centerlines fixed.
+32 source courses, 1952 design widths, max abs error 5.000000058430487e-08
+Counter({'event port': 12, 'event': 10, 'existing protected bank': 3, 'future entrance': 2})
+144 tiles. 264 raw seams identical. Unique disjoint 128px blocks: 49248
+WebP bleed mean / worst edge MAE 2.821381818181818 4.8221
+jiangling pixels changed inside original panel 0.99998
+mobei pixels changed inside original panel 0.0
+ganges pixels changed inside original panel 1.0

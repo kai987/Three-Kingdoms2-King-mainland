@@ -1,0 +1,11 @@
+prior road water samples 876
+survey 6550 mismatch 0
+road 7395 mismatch 0
+river 5667 mismatch 0
+south 4894 mismatch 0
+jetty from land edge to water cell 0.1398 EQC
+17 ocean branches + north route samples in sheet 695204 outside sea 0 common points 49
+unchanged journeys 267 joins 789 disconnected 0 GeoJSON features 31
+2 named ferry crossings, 1 shared port proposal, pending passages by route 48
+33 towns 63 routes missing 0 orphan towns 0 preserved geometry 46 revised 3 added 14 later 6
+regional road samples 581554 offshore 0 unmarked wet 0 GeoJSON features 115

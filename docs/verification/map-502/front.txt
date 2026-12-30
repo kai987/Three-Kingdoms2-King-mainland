@@ -1,0 +1,4 @@
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+46 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed

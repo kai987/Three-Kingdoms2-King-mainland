@@ -1,0 +1,9 @@
+Python 3.13.16
+cv2 4.13.0
+numpy 2.2.2
+fiona 1.10.1
+shapely 2.1.2
+skimage 0.25.2
+rasterio 1.4.3
+GDAL 3.9.2 3.9.3
+v24.18.0

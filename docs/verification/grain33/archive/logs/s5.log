@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/session.py", line 458, in command
+    result=candidate.command(kind,payload,revision)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1055, in command
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1679, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1689, in _validate_state
+    public_granary.validate(self, state)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/public_granary.py", line 177, in validate
+    grain_rotation.validate(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 318, in validate
+    raise ValueError(f'Invalid grain consignment {key} {cargo.get(key)} vs {sizes.get(key)}')
+ValueError: Invalid grain consignment salvage:1:wuchang None vs 3402
+208-10 20810 24 -1 error 0.9

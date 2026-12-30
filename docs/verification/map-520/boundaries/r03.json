@@ -1,0 +1,93 @@
+{
+ "key": "r03",
+ "sha": "bd49b03a858388d39ebf202dc647cd81ea3ce27ca8099271acea3b75bdef41ed",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   41,
+   32
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   49,
+   74
+  ]
+ },
+ "tiles": [
+  {
+   "num": 33,
+   "id": "san14-candidate-0114",
+   "side": 410,
+   "path": "build/m520/tiles/r03-33.webp",
+   "hash": "525cb2ea0da2a8ff0890847b0aefc4dfc4c51fc528a219ef5afdbf2d2fae6591"
+  },
+  {
+   "num": 34,
+   "id": "san14-candidate-0518",
+   "side": 410,
+   "path": "build/m520/tiles/r03-34.webp",
+   "hash": "9107fa9eb3063161036f907f3ede1a7caf78362f922f0a9a3d5ef83738a84146"
+  },
+  {
+   "num": 42,
+   "id": "san14-candidate-0189",
+   "side": 410,
+   "path": "build/m520/tiles/r03-42.webp",
+   "hash": "8dfc0feb04a684c178ea17c28afadee8dfa92f09ca1fd5306a27dfe38f42b68d"
+  },
+  {
+   "num": 52,
+   "id": "san14-candidate-0346",
+   "side": 410,
+   "path": "build/m520/tiles/r03-52.webp",
+   "hash": "700f49536344cdca6555035967612117993f3e2c6c609038d66ce965433e6efb"
+  },
+  {
+   "num": 53,
+   "id": "san14-candidate-0348",
+   "side": 410,
+   "path": "build/m520/tiles/r03-53.webp",
+   "hash": "8cb56804ec2a98b2169512115fd96172aea04e8a2c3969423db92258d2e35641"
+  },
+  {
+   "num": 58,
+   "id": "san14-candidate-0254",
+   "side": 410,
+   "path": "build/m520/tiles/r03-58.webp",
+   "hash": "9b80d6ad6b963420e724fd21108448b93f84c2cf8be952c125633bae5d317b0d"
+  },
+  {
+   "num": 60,
+   "id": "san14-candidate-0830",
+   "side": 410,
+   "path": "build/m520/tiles/r03-60.webp",
+   "hash": "169cdfaa15bfcea6698b92fa8d2b57864f7300f47c533c226e743ba0ece19199"
+  },
+  {
+   "num": 1144,
+   "id": "san14-candidate-0525",
+   "side": 410,
+   "path": "build/m520/tiles/r03-1144.webp",
+   "hash": "765ccde4e525164c9a7a3b446dc011ca9f80e417f2a42d9d40003d1fe2e3a244"
+  },
+  {
+   "num": 1094,
+   "id": "san14-candidate-0192",
+   "side": 410,
+   "path": "build/m520/tiles/r03-1094.webp",
+   "hash": "0e658e6762a04b0f3f460ecf2d2b4497dfc0fe16dbf96f33c0c6a317b312059f"
+  }
+ ]
+}

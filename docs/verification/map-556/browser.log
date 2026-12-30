@@ -1,0 +1,8 @@
+start [ 184, 2, 'yellow_turban', 2, 23 ]
+city [184,2,2,true,true,true]
+liao ["local",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]
+henan ["local",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]
+peninsula ["local",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]
+shore ["local",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]
+atlas ["atlas",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]
+phone ["local",198,0,219366,"none","inline",["river-lane"],["river-lane","coastal-lane"],23]

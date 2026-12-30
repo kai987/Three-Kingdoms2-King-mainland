@@ -1,0 +1,9 @@
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+diplomacy UI: bilingual stage and alliance, eleven commands including trade and agreements, live eligibility and command-book guards passed
+development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+openings 30 seats 6580 owner changes 60 sections 330 strokes 352
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed

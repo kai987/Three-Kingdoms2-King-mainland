@@ -1,0 +1,27 @@
+{
+ "key": "yuan2",
+ "sha": "2e86156919a3734f83c01c79148de45b1c2a504d96aeb86874d2270b45af5efc",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1223,
+   "id": "san14-candidate-0032",
+   "side": 1254,
+   "path": "build/m524/tiles/yuan2-1223.webp",
+   "hash": "dd993eb38d7bb54bb64c40101cb5a339ca5db20902168111bd3b826bf6938180"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[WebServer] (node:87050) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:87051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:6076:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (37.6s)
+(node:87089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:6076:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (40.3s)
+
+  2 passed (1.3m)

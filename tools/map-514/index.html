@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貴霜與漠北｜全域地圖 5.14</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e201f;color:#f9f0da;font:16px/1.65 system-ui,"PingFang TC",sans-serif}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding:19px 3vw 16px;border-bottom:1px solid #88754a}
+h1,h2{font-family:Georgia,"Songti TC",serif;margin:0;font-size:clamp(21px,2.2vw,32px);letter-spacing:.09em}
+small,.dim,dt{color:#b3c4b8}small{font-size:13px;letter-spacing:.07em}
+header a{margin-left:auto}a{color:#f3ce85;text-underline-offset:4px}
+button,select{background:#163532;color:inherit;border:1px solid #698178;font:inherit;min-height:42px;padding:6px 15px;border-radius:5px;cursor:pointer;max-width:100%}
+[aria-pressed=true]{background:#ebca8f;border-color:#ebca8f;color:#14221e;font-weight:bold}
+button:hover,select:hover{border-color:#ebca8f}
+nav{padding:15px 3vw;justify-content:space-between}.switch{display:flex;gap:7px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 338px;margin:0 3vw 24px;border:1px solid #53746a}
+section{min-width:0;background:#0a1919;display:flex;flex-direction:column}
+#map{width:100%;display:block;flex:1;min-height:430px;max-height:74vh;overflow:hidden}
+.mapkey{background:#132e2b;padding:11px 18px;line-height:1.5;gap:16px;font-size:14px}
+.dot{width:11px;height:11px;display:inline-block;margin-right:6px;border-radius:50%}
+aside{padding:20px;background:#14312e;border-left:1px solid #53746a;min-width:0}
+aside select{width:100%;margin-bottom:14px}
+h2{font-size:26px;color:#ffdc9d}p{margin:8px 0 16px}dl{font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+dd{margin:0}.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;border-block:1px solid #4c6d62;padding:16px 0;margin-bottom:14px}
+.staff div{display:flex;flex-direction:column;font-size:14px;align-items:center;text-align:center}
+.staff img{width:100%;border-radius:4px;margin-bottom:6px}
+#info p,#info a{font-size:14px}footer{padding:0 3vw 26px;color:#adc2b8;font-size:14px}
+text{paint-order:stroke;stroke:#0c201d;stroke-width:.26em;stroke-linejoin:round;fill:#fff3d8;font-weight:700}
+g[data-site]{cursor:pointer}g[data-site]:hover path,g[data-site]:focus-visible path{fill-opacity:.57}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{border:0;border-top:1px solid #53746a}#map{min-height:0;max-height:none;flex:auto}.staff{max-width:350px}nav select{flex:1;min-width:190px}header a{margin-left:0}header{gap:4px 12px}.mapkey{gap:8px;padding:10px;font-size:13px}}
+</style>
+<header><h1>貴霜與漠北</h1><small>全域地圖　5.14</small><a download href="world.gpkg">下載完整 GIS 資料</a></header>
+<nav>
+<div class="switch"><button id="west">貴霜</button><button id="north">漠北</button></div>
+<select id="scenario" aria-label="劇本"></select>
+<label><input type="checkbox" checked id="colour"> 勢力色</label><label><input type="checkbox" checked id="ways"> 道路與橋梁</label>
+</nav>
+<main>
+<section>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="選擇城池或營地">
+<image href="expanded.webp" x="-312" y="-300" width="2184" height="2100" preserveAspectRatio="none"/>
+<rect x="-312" y="-300" width="2184" height="2100" fill="#0c1d24" opacity=".25"/>
+<g id="ink"></g></svg>
+<div class="row mapkey" id="key"></div>
+</section>
+<aside><select id="site" aria-label="據點"></select><div id="info">正在讀取勘察資料…</div></aside>
+</main>
+<footer>城池與營地使用遊戲落點，牧地代表季節活動區。疆界、兵力與人名均為遊戲設定。文吏按種子 2026 顯示，另開新局時可能不同。<br>資料庫保留原始調查與候選地點。新增的五個 playable 圖層分別記錄據點、轄區、行軍路、橋梁及各劇本的開局配置。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const colours={realm_taxila:'#6ad3c2',realm_balkh:'#ffa965',realm_selenga:'#d89af2',realm_zhangbei:'#ffc361'};
+async function init(){
+ const {pins,routes,scenarios,polities,extra}=await (await fetch('survey.json')).json();
+ for(const fictional of [false,true]){
+  const group=document.createElement('optgroup');group.label=fictional?'假想劇本':'歷史劇本';
+  for(const s of scenarios.filter(s=>s.fictional===fictional))group.append(new Option(s.title,s.id));
+  $('scenario').append(group);
+ }
+ $('scenario').value='mainland208-10';
+ let north=false,current;
+ function region(isNorth){
+  north=isNorth;
+  $('north').setAttribute('aria-pressed',north);$('west').setAttribute('aria-pressed',!north);
+  $('site').replaceChildren();
+  for(const [id,p] of Object.entries(pins))if((p.x>300)===north)$('site').add(new Option(p.name+' · '+p.seat,id));
+  current=north?'selenga':'purusa';draw();
+ }
+ function draw(){
+  $('site').value=current;
+  const t=scenarios.find(s=>s.id===$('scenario').value),seat=t.seats[current],p=pins[current];
+  const small=window.innerWidth<700;
+  const box=north?(small?[346,-290,930,760]:[345,-211,935,586]):[-240,276,328,292];
+  const s=box[2]/(small?31:61),ids=Array.from($('site').options,o=>o.value);
+  $('map').setAttribute('viewBox',box.join(' '));
+  $('map').style.aspectRatio=box[2]+'/'+box[3];
+  let patches='',markers='',lines='',piers='';
+  for(const id of ids){
+   const {path,x,y,name}=pins[id],on=id===current;
+   patches+='<g data-site="'+id+'" tabindex="0" role="button" aria-label="'+name+'"><path d="'+path+'" fill="'+colours[t.seats[id].owner]+'" fill-opacity="'+($('colour').checked?(on?.47:.24):.02)+'" stroke="#f9e5ba" stroke-width="'+s*.062+'"/></g>';
+   const [dx,dy,anchor]=({kabul:[-1,1.1,'end'],kapisa:[0,-1.2],purusa:[.8,2.1],nagara:[0,-1.25],balkh:[-.6,2.1],termez:[1.2,-.25,'start'],emshi:[-1.1,-.4,'end'],zhangbei:[1.2,1.6,'start'],tuul:[0,2.2],orkhon:[0,-1.2],kerulen:[0,-1.1]})[id]||[0,-1.2];
+   markers+='<g data-site="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+s*(on?.72:.48)+'" fill="'+(on?'#ffdb68':'#123c35')+'" stroke="#fff3d6" stroke-width="'+s*.14+'"/><text x="'+(x+s*dx)+'" y="'+(y+s*dy)+'" font-size="'+s+'" text-anchor="'+(anchor||'middle')+'">'+name+'</text></g>';
+  }
+  if($('ways').checked)for(const {d,piers:links} of Object.values(routes)){
+   lines+='<path d="'+d+'" stroke="#392f21" stroke-width="'+s*.26+'"/><path d="'+d+'" stroke="#f8dca4" stroke-width="'+s*.14+'"/>';
+   for(const [a,b] of links)piers+='<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="#dd743d" stroke-width="'+s*.4+'"/>';
+  }
+  for(const [name,X,y] of Object.values(extra)){
+   const x=X-2000;
+   markers+='<circle cx="'+x+'" cy="'+y+'" r="'+s*.39+'" fill="#bbc9cd"/><text x="'+x+'" y="'+(y-1.1*s)+'" text-anchor="middle" font-size="'+s*.86+'">'+name+'</text>';
+  }
+  $('ink').innerHTML=patches+'<g fill="none" pointer-events="none" stroke-linecap="round">'+lines+piers+'</g>'+markers;
+  $('key').innerHTML=[...new Set(ids.map(id=>t.seats[id].owner))].map(k=>'<span><i class="dot" style="background:'+colours[k]+'"></i>'+polities[k]+'</span>').join('')+'<span>灰點為原有鄰城</span>';
+  const people=[['主將',p.names[0],'world-'+current+'-chief'],['副將',p.names[1],'world-'+current+'-guard'],['候選文吏',seat.clerk,seat.portrait]];
+  const refs=Object.entries(p.sources).map(([k,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+k+'</a>').join(' · ');
+  const drift=Math.hypot(p.survey[0]-p.x,p.survey[1]-p.y);
+  $('info').innerHTML='<small>'+polities[seat.owner]+'　'+(north?'季節營地':p.kind==='large'?'大城':'城邑')+'</small><h2>'+p.name+'</h2>'+
+   '<dl><dt>駐軍</dt><dd>'+seat.troops.toLocaleString()+' 人</dd><dt>陸地面積</dt><dd>'+p.area.toLocaleString()+' km²</dd><dt>落點</dt><dd>'+p.lon.toFixed(3)+'° E　'+p.lat.toFixed(3)+'° N</dd></dl>'+
+   '<div class="staff">'+people.map(([role,n,img])=>'<div><img alt="" src="portraits/'+img+'.webp"><small>'+role+'</small>'+n+'</div>').join('')+'</div>'+
+   '<b>'+p.confidence+'</b><p>'+p.basis+(drift>.01?' 避水後，實機落點距調查點 '+drift.toFixed(2)+' 個地圖單位。':'')+'</p>'+refs;
+ }
+ function pick(e){const id=e.target.closest('[data-site]')?.dataset.site;if(id){current=id;draw()}}
+ $('ink').onclick=pick;
+ $('ink').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);$('ink').querySelector('[data-site="'+current+'"]').focus()}};
+ $('site').onchange=e=>{current=e.target.value;draw()};
+ for(const id of ['ways','colour','scenario'])$(id).onchange=draw;
+ $('north').onclick=()=>region(true);$('west').onclick=()=>region(false);
+ window.addEventListener('resize',draw);
+ region(location.hash==='#north');
+}
+init().catch(e=>{$('info').textContent='勘察資料無法讀取。';console.error(e)});
+</script>
+</html>

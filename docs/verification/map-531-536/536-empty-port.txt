@@ -1,0 +1,19 @@
+campaigns/184-02.json 198 restore ok
+campaigns/188-06.json 199 restore ok
+campaigns/190-01.json 199 restore ok
+campaigns/191-10.json 199 restore ok
+campaigns/194-06.json 201 restore ok
+campaigns/196-06.json 204 restore ok
+campaigns/197-07.json 205 restore ok
+campaigns/198-03.json 204 restore ok
+campaigns/200-01.json 206 restore ok
+campaigns/201-05.json 207 restore ok
+campaigns/202-06.json 206 restore ok
+campaigns/207-09.json 207 restore ok
+campaigns/208-10.json 210 restore ok
+turn 2 navy calls 0
+Traceback (most recent call last):
+  File "./docs/verification/map-531-536/openings.py", line 28, in <module>
+    assert navy.call_count==1
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

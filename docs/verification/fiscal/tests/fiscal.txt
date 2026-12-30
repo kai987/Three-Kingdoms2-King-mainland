@@ -1,0 +1,17 @@
+test_edict_only_uses_surplus_book (test_remake_fiscal.Fiscal.test_edict_only_uses_surplus_book) ... ok
+test_in_kind_rounding_and_exact_remaining_reserve (test_remake_fiscal.Fiscal.test_in_kind_rounding_and_exact_remaining_reserve) ... ok
+test_legacy_and_round_trip (test_remake_fiscal.Fiscal.test_legacy_and_round_trip) ... ok
+test_mine_whole_period_and_resume (test_remake_fiscal.Fiscal.test_mine_whole_period_and_resume) ... ok
+test_month_rollover_shared_for_observer_and_player (test_remake_fiscal.Fiscal.test_month_rollover_shared_for_observer_and_player) ... ok
+test_ordinary_player_cannot_bypass_book_charge (test_remake_fiscal.Fiscal.test_ordinary_player_cannot_bypass_book_charge) ... ok
+test_pay_in_kind_exactly_once_no_cash_created (test_remake_fiscal.Fiscal.test_pay_in_kind_exactly_once_no_cash_created) ... ok
+test_routine_with_no_books_and_no_second_pass (test_remake_fiscal.Fiscal.test_routine_with_no_books_and_no_second_pass) ... ok
+test_small_surrender_and_defence (test_remake_fiscal.Fiscal.test_small_surrender_and_defence) ... ok
+test_stalled_works_never_take_salary (test_remake_fiscal.Fiscal.test_stalled_works_never_take_salary) ... ok
+test_treasury_fresh_after_work_cancel_and_arrears (test_remake_fiscal.Fiscal.test_treasury_fresh_after_work_cancel_and_arrears) ... ok
+test_unavailable_stock_and_hungry_month_not_used (test_remake_fiscal.Fiscal.test_unavailable_stock_and_hungry_month_not_used) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 24.578s
+
+OK

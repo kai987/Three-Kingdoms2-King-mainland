@@ -1,0 +1,21 @@
+Syntax OK 98
+tests/test_remake_battle_controls.cjs
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+tests/test_remake_battle_fit.cjs
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+tests/test_remake_battle_markers.cjs
+original markers:132 native frames, exact atlas bounds, separate commander/palette tiles, effective original types and immutable baseline profiles passed
+tests/test_remake_battle_scene.cjs
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+tests/test_remake_company_orders.cjs
+Company controls, two projection scales, sight blockers, field reuse, six castle layouts, quick orders and gate transition passed
+tests/test_remake_delegation_ui.cjs
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+tests/test_remake_siege_ui.cjs
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+tests/test_remake_soldier_combat_actions.cjs
+Soldier combat actions: 40 actual canvas pose selections across all 4 classes/both palettes, strict 4× atlases, four phases, facing, release/contact timing, native fallbacks and immutable state/RNG passed
+Soldier labels: one-line kind/count modes for both armies, button/V parity, bilingual/ARIA hints, native/modifier/repeat/IME/modal guards, replay/skip persistence and controller reset passed
+tests/test_remake_soldier_scene.cjs
+soldier scene:1000-person marker counts, immutable current-revision receipts, per-piece event bounds, safe surrender side changes and finite playback passed
+Tests OK 9

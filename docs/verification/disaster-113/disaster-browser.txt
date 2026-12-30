@@ -1,0 +1,15 @@
+[WebServer] (node:10085) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:10086) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.13 shows displaced households in transit and after reception (13.2s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5370:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (13.5s)
+(node:11954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.13 shows displaced households in transit and after reception (13.3s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5370:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (13.7s)
+
+  4 passed (56.2s)

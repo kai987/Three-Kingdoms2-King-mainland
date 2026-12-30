@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b37">
+<title>燕赵齐鲁 · D2-2 地形勘察</title>
+<link rel="stylesheet" href="atlas.css">
+<script src="atlas.js" defer></script></head>
+<body>
+<header><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+<path d="M3 13V4H12M36 4H45V13M45 35V44H36M12 44H3V35M5 33L16 18L21 25M12 35L29 10L43 32M24 17L28 18L30 15L36 22M19 36Q28 31 41 36M23 39Q30 37 35 39"/><circle cx="13" cy="12" r="3.5"/></svg>
+<div><h1>燕赵齐鲁 <span>地形勘察</span></h1><small>建安十三年 · 赤壁之战</small></div>
+<div class="meta"><b>D2-2</b><small>MAP 4.10</small></div></header>
+<main>
+<section aria-label="D2-2 地形图">
+<div id="map">
+<canvas tabindex="0" aria-label="点选位置查询。方向键平移，加减键缩放，Home 键复位。"></canvas>
+<div id="load" role="status">正在读取地形数据…</div>
+<div class="nav"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="全幅复位"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></button></div>
+<div class="north" aria-hidden="true">北<svg viewBox="0 0 32 38"><path d="M16 1L29 36L16 28L3 36Z" fill="#fff4cf" stroke="currentColor"/><path d="M16 1V28L3 36Z" fill="currentColor"/></svg></div>
+<output id="scale"></output>
+</div>
+<div class="hint">点击查值 · 拖动平移 · 滚轮或双指缩放 <span id="zoom"></span></div>
+</section>
+<aside>
+<h2>地形底图</h2>
+<div id="modes" role="group" aria-label="地形底图"><button aria-pressed="true">高程</button><button aria-pressed="false">坡度</button><button aria-pressed="false">地貌初分</button></div>
+<div id="legend"></div>
+<h2>剧本图层 <small>208 年 10 月</small></h2>
+<div class="rows">
+<label><i class="dot"></i>城址 <small>28</small><input type="checkbox" id="towns" checked></label>
+<label><i class="foot"></i>实机城图落点<input type="checkbox" id="display"></label>
+<label><i class="port"></i>港口 <small>15</small><input type="checkbox" id="ports" checked></label>
+<label><i class="river"></i>水系与海域<input type="checkbox" id="water" checked></label>
+<label><i class="line"></i>道路与桥梁 <small>3.26</small><input type="checkbox" id="roads" checked></label>
+</div>
+<h2>查勘点 <small id="kind"></small></h2>
+<select id="site" aria-label="定位城址或港口"><option value="">地图选点</option></select>
+<div id="readout" aria-live="polite">
+<div id="coords"></div>
+<div class="values"><div>地表高程<b id="z">—</b></div><div>区域坡度<b id="slope">—</b></div><div>局部高差<b id="range">—</b></div></div>
+</div>
+<details><summary>数据说明与 GIS 下载</summary>
+<p>地势参考现代地表，包含树冠和建筑。约 30 米原始采样汇总为 10 角秒格网（约 240–310 米）。坡度按米制间距计算，局部高差取周边约 3 公里范围。山脊和谷地为地形推算，未考证古道。负高程保留原值，低洼区可能受现代工程或数据误差影响。</p>
+<p>水岸沿用游戏原图及新河。关闭水系可查现代地表。圆点为登记城址，方框为实机城图中心。部分路段接到城门附近。琅邪城图中心在南边界外 0.1 单位。港口保留原泊位。比例尺按视图中心纬度估算。</p>
+<p>下载 WGS84 数据</p>
+<div class="downloads"><a href="d22-terrain.tif" download>高程与坡度</a><a href="d22-forms.tif" download>地貌分类</a><a href="d22-water.tif" download>水面范围</a><a href="sites.geojson" download>城址与港口</a></div>
+<p>分类编号 0 水面、1 平地、2 缓坡、3 丘陵、4 山地、5 山脊候选、6 谷地候选。</p>
+<p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a> · 29 幅。N38 E119 为全海域，按数据源约定使用海平面。</p>
+<p lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details>
+<footer>现代地表参考 · 历史剧本坐标</footer>
+</aside>
+</main></body></html>

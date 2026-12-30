@@ -1,0 +1,26 @@
+[
+  {
+    "name": "normal.png",
+    "w": 1546,
+    "h": 1017,
+    "clear": 619636,
+    "solid": 923322,
+    "edge": 0
+  },
+  {
+    "name": "large.png",
+    "w": 1462,
+    "h": 1076,
+    "clear": 703103,
+    "solid": 844251,
+    "edge": 0
+  },
+  {
+    "name": "giant.png",
+    "w": 1464,
+    "h": 1075,
+    "clear": 440015,
+    "solid": 1111443,
+    "edge": 0
+  }
+]

@@ -1,0 +1,15 @@
+[WebServer] (node:23125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:23144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3709:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (16.9s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.13 shows displaced households in transit and after reception (12.6s)
+(node:24711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:3709:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (17.5s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5327:1 › Disaster 1.13 shows displaced households in transit and after reception (13.0s)
+
+  4 passed (1.0m)

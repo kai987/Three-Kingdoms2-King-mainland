@@ -1,0 +1,96 @@
+[new-test]
+.................................................
+----------------------------------------------------------------------
+Ran 49 tests in 86.806s
+
+OK
+
+[regress]
+.....................................................................................................................................................
+----------------------------------------------------------------------
+Ran 149 tests in 201.087s
+
+OK
+
+[new-check]
+30 catalogs, 6 receipts, {2: {'combinations': 120, 'primary_faces': 40}, 3: {'combinations': 560, 'primary_faces': 52}, 4: {'combinations': 1820, 'primary_faces': 40}}
+
+[browser]
+preview [ 'mainland184-02', '廣陽', 'shu', 'shu' ]
+district 建置 廣陽郡
+decoded 264 errors []
+
+[events]
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+
+[dialogue]
+dialogue: all 209 events, 69 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+
+[portraits]
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+
+[loading_cover]
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+
+[preview_factions]
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+
+[strategy]
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+
+[civil_staff]
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+
+[map]
+tests/test_remake_map_actions.cjs
+tests/test_remake_map_bank_bends.cjs
+tests/test_remake_map_boundaries.cjs
+tests/test_remake_map_bridge_fit.cjs
+tests/test_remake_map_bridges.cjs
+tests/test_remake_map_canal_art.cjs
+tests/test_remake_map_chibi.cjs
+tests/test_remake_map_chronology.cjs
+tests/test_remake_map_coasts.cjs
+tests/test_remake_map_corridors.cjs
+tests/test_remake_map_detail.cjs
+tests/test_remake_map_disasters.cjs
+tests/test_remake_map_extent.cjs
+tests/test_remake_map_fork_banks.cjs
+tests/test_remake_map_fort_sites.cjs
+tests/test_remake_map_geography.cjs
+tests/test_remake_map_grain.cjs
+tests/test_remake_map_harbours.cjs
+tests/test_remake_map_history.cjs
+tests/test_remake_map_ice.cjs
+tests/test_remake_map_junctions.cjs
+tests/test_remake_map_military.cjs
+tests/test_remake_map_navigation.cjs
+tests/test_remake_map_people.cjs
+tests/test_remake_map_ramps.cjs
+tests/test_remake_map_realms.cjs
+tests/test_remake_map_render_cache.cjs
+tests/test_remake_map_river_curves.cjs
+tests/test_remake_map_road_fit.cjs
+tests/test_remake_map_road_merges.cjs
+tests/test_remake_map_road_sharing.cjs
+tests/test_remake_map_round_bends.cjs
+tests/test_remake_map_sailing.cjs
+tests/test_remake_map_shore.cjs
+tests/test_remake_map_surface.cjs
+tests/test_remake_map_survey.cjs
+tests/test_remake_map_terrain.cjs
+tests/test_remake_map_title_centres.cjs
+tests/test_remake_map_topics.cjs
+tests/test_remake_map_trails.cjs
+tests/test_remake_rim.cjs
+tests/test_remake_world_chart.cjs
+
+[web build before commit]
+{
+  "files": 4361,
+  "bytes": 2008557871,
+  "commit": "745f2f0821e149ff092675c4c59d764b24b647bd",
+  "content_sha256": "f506465337220da28511915497a40e17085c6e6c6673944d27958b22c50da9af"
+}

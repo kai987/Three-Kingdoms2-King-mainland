@@ -1,0 +1,9 @@
+{
+ "base":"383392f60dd02d876ccb34a19d1d5a32c554941e",
+ "branch":"codex/han-autonomy-women",
+ "seeds":[2026,2027,2028],
+ "turns": 9,
+ "scenario":"campaigns/184-02.json",
+ "rules":"tools/historic-roads/verify.py:options",
+ "requirements":{"opening_cities":[90,89],"refugee_conservation":true,"grain_months":2,"monthly_actions":1,"women":[78,79],"catalogs":60,"unmatched":0,"visual":"fixed opening, camera, three levels plus current, no terrain edits"}
+}

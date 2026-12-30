@@ -1,0 +1,3145 @@
+{
+  "pairs": 52,
+  "failedPairs": 52,
+  "failedGates": {
+    "worldPct": 50,
+    "realmPct": 52,
+    "oneSided": 52,
+    "smallLossPoints": 18,
+    "arrearsPoints": 3
+  },
+  "extra": {
+    "medianCpuIncreasePct": 1.6616,
+    "meanPriceDeviationPct": 0.0067,
+    "annualLossBelowPct": 0.60115
+  },
+  "extraFail": [],
+  "metrics": {
+    "base": {
+      "winterPct": 0.05125,
+      "arrearsPct": 0.77682,
+      "meanBuy": 9.72175,
+      "cpuMs": 1038.61454
+    },
+    "rotation": {
+      "winterPct": 0.03856,
+      "arrearsPct": 1.07795,
+      "meanBuy": 9.7224,
+      "cpuMs": 1054.72829,
+      "annualLossPct": 0.60115,
+      "end36Pct": 3.80083,
+      "end60Pct": 0.93338
+    }
+  },
+  "counts": {
+    "base": {
+      "cpu": 9721432080000,
+      "turns": 9360,
+      "goldGap": 34236,
+      "grainGap": 3150,
+      "persons": 1681209,
+      "unpaid": 13060,
+      "hungry": 255,
+      "winter": 497523,
+      "finalGrain": 337188907,
+      "price": 6445861,
+      "quotes": 663035,
+      "cashOnlyMonths": 453,
+      "cashOnlyUnpaid": 12254,
+      "mixedMonths": 26,
+      "mixedUnpaid": 664,
+      "grainOnlyMonths": 29,
+      "grainOnlyUnpaid": 142
+    },
+    "rotation": {
+      "cpu": 9872256797000,
+      "turns": 9360,
+      "goldGap": 45243,
+      "grainGap": 2137,
+      "persons": 1669464,
+      "unpaid": 17996,
+      "hungry": 192,
+      "winter": 497932,
+      "finalGrain": 334635162,
+      "price": 6453580,
+      "quotes": 663785,
+      "lost": 10068966,
+      "exposed": 20099558883,
+      "bought": 12521487,
+      "sold": 1243518,
+      "endingStock": 337173034,
+      "endingOld": 12815390,
+      "endingFive": 3147121,
+      "cashOnlyMonths": 467,
+      "cashOnlyUnpaid": 16620,
+      "mixedMonths": 31,
+      "mixedUnpaid": 1300,
+      "grainOnlyMonths": 17,
+      "grainOnlyUnpaid": 76
+    }
+  },
+  "admissible": false,
+  "stops": [
+    {
+      "file": "rotation/18402/24/200-01.json.gz",
+      "stop": {
+        "stop": "error",
+        "reason": "GameError('須預留三個月官俸、欠薪與在建工程款。')",
+        "steps": 65
+      }
+    },
+    {
+      "file": "retry/rotation/20810/24/202-06.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 144
+      }
+    },
+    {
+      "file": "retry/rotation/18402/24/207-09.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 108
+      }
+    },
+    {
+      "file": "retry/rotation/20810/24/207-09.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 108
+      }
+    },
+    {
+      "file": "retry/rotation/18402/24/208-10.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 72
+      }
+    },
+    {
+      "file": "base/20810/24/208-10.json.gz",
+      "stop": {
+        "stop": "error",
+        "reason": "GameError('运输物资数量无效。')",
+        "steps": 112
+      }
+    },
+    {
+      "file": "base/20810/24/212-12.json.gz",
+      "stop": {
+        "stop": "error",
+        "reason": "GameError('运输物资数量无效。')",
+        "steps": 54
+      }
+    },
+    {
+      "file": "rotation/20810/24/235-01.json.gz",
+      "stop": {
+        "stop": "error",
+        "reason": "GameError('途中經過未結盟勢力的轄區，無法借道運輸。')",
+        "steps": 103
+      }
+    },
+    {
+      "file": "retry/rotation/20810/24/235-01.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 72
+      }
+    },
+    {
+      "file": "rotation/20810/24/263-05.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 144
+      }
+    },
+    {
+      "file": "rotation/18402/24/279-11.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 144
+      }
+    },
+    {
+      "file": "rotation/20810/24/279-11.json.gz",
+      "stop": {
+        "stop": "running",
+        "reason": null,
+        "steps": 108
+      }
+    }
+  ],
+  "unpaired": [
+    [
+      "202-06",
+      20810,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "207-09",
+      18402,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "207-09",
+      20810,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "208-10",
+      18402,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "235-01",
+      20810,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "263-05",
+      20810,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "279-11",
+      18402,
+      [
+        "rotation"
+      ]
+    ],
+    [
+      "279-11",
+      20810,
+      [
+        "rotation"
+      ]
+    ]
+  ],
+  "repeated": [
+    {
+      "case": "184-02",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "184-02",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "188-06",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "188-06",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "190-01",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "190-01",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "191-10",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "191-10",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "194-06",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "194-06",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "196-06",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "196-06",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "197-07",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "197-07",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "198-03",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "198-03",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "200-01",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "201-05",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "201-05",
+      "seed": 20810,
+      "sameSave": true,
+      "sameEconomy": true
+    },
+    {
+      "case": "202-06",
+      "seed": 18402,
+      "sameSave": true,
+      "sameEconomy": true
+    }
+  ],
+  "yearEnd": [
+    {
+      "0": 394056930,
+      "36": 0,
+      "60": 0
+    },
+    {
+      "0": 353321591,
+      "36": 0,
+      "60": 0
+    },
+    {
+      "0": 325412863,
+      "36": 15315827,
+      "60": 0
+    },
+    {
+      "0": 326790058,
+      "36": 15451228,
+      "60": 0
+    },
+    {
+      "0": 337173034,
+      "36": 12815390,
+      "60": 3147121
+    }
+  ],
+  "results": [
+    {
+      "case": "184-02",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.02309,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.6834,
+          "cpuMs": 907.38554
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.68123,
+          "cpuMs": 946.59551,
+          "annualLossPct": 0.88777,
+          "end36Pct": 3.1914,
+          "end60Pct": 0.55474
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 26428,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 24299,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 143.5741109926283,
+        "realmPct": 487600.0,
+        "oneSided": 1919,
+        "arrearsPoints": 0.0,
+        "shortagePoints": -0.023089355806972984,
+        "smallLossPoints": -6.666666666666667,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "21/realm_tamralipti",
+        "worst": "168/realm_fumi/grain/0/4876"
+      }
+    },
+    {
+      "case": "184-02",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.28249,
+          "meanBuy": 9.70268,
+          "cpuMs": 923.25697
+        },
+        "rotation": {
+          "winterPct": 0.01179,
+          "arrearsPct": 0.25111,
+          "meanBuy": 9.68695,
+          "cpuMs": 863.97139,
+          "annualLossPct": 0.80497,
+          "end36Pct": 1.46909,
+          "end60Pct": 0.43421
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 24780,
+          "unpaid": 70,
+          "goldGap": 102,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 70,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 24690,
+          "unpaid": 62,
+          "goldGap": 135,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 62,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 31.21931781957284,
+        "realmPct": 151400.0,
+        "oneSided": 655,
+        "arrearsPoints": -0.031372064446595405,
+        "shortagePoints": 0.01178967224711153,
+        "smallLossPoints": -6.666666666666667,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "11/wu",
+        "worst": "63/ding_yuan/gold/0/1514"
+      }
+    },
+    {
+      "case": "188-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0251,
+          "arrearsPct": 0.29984,
+          "meanBuy": 9.72266,
+          "cpuMs": 825.59831
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.88386,
+          "meanBuy": 9.7219,
+          "cpuMs": 837.88023,
+          "annualLossPct": 1.07577,
+          "end36Pct": 10.31969,
+          "end60Pct": 9.60111
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 23679,
+          "unpaid": 71,
+          "goldGap": 357,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 71,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 24212,
+          "unpaid": 214,
+          "goldGap": 757,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 214,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 60.68956271632623,
+        "realmPct": 84400.0,
+        "oneSided": 1036,
+        "arrearsPoints": 0.5840154999490788,
+        "shortagePoints": -0.025100401606425703,
+        "smallLossPoints": -17.46031746031746,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "39/realm_arsacid",
+        "worst": "165/liu_yu/gold/0/844"
+      }
+    },
+    {
+      "case": "188-06",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.09534,
+          "meanBuy": 9.72486,
+          "cpuMs": 770.74164
+        },
+        "rotation": {
+          "winterPct": 0.03769,
+          "arrearsPct": 0.65612,
+          "meanBuy": 9.73815,
+          "cpuMs": 763.18502,
+          "annualLossPct": 1.19584,
+          "end36Pct": 9.15138,
+          "end60Pct": 7.9922
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 26223,
+          "unpaid": 25,
+          "goldGap": 25,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 25,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 23319,
+          "unpaid": 153,
+          "goldGap": 183,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 153,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 122.31812991200376,
+        "realmPct": 21700.0,
+        "oneSided": 525,
+        "arrearsPoints": 0.560781173932989,
+        "shortagePoints": 0.03769317753486619,
+        "smallLossPoints": -6.349206349206349,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "24/realm_danhan",
+        "worst": "159/dong_zhuo/gold/0/217"
+      }
+    },
+    {
+      "case": "190-01",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.57626,
+          "meanBuy": 9.767,
+          "cpuMs": 863.29504
+        },
+        "rotation": {
+          "winterPct": 0.05605,
+          "arrearsPct": 0.44578,
+          "meanBuy": 9.7536,
+          "cpuMs": 916.73161,
+          "annualLossPct": 0.54992,
+          "end36Pct": 1.47127,
+          "end60Pct": 1.17484
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30542,
+          "unpaid": 176,
+          "goldGap": 270,
+          "grainGap": 213,
+          "cashOnlyUnpaid": 121,
+          "grainOnlyUnpaid": 7,
+          "mixedUnpaid": 48
+        },
+        "rotation": {
+          "persons": 31181,
+          "unpaid": 139,
+          "goldGap": 172,
+          "grainGap": 138,
+          "cashOnlyUnpaid": 74,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 65
+        }
+      },
+      "checks": {
+        "worldPct": 50.896930610294994,
+        "realmPct": 9649.354838709678,
+        "oneSided": 1116,
+        "arrearsPoints": -0.13047135624407685,
+        "shortagePoints": 0.05605381165919283,
+        "smallLossPoints": 2.816901408450704,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "33/bao_xin",
+        "worst": "86/sun_jian/gold/620/60446"
+      }
+    },
+    {
+      "case": "190-01",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01117,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.75335,
+          "cpuMs": 805.02157
+        },
+        "rotation": {
+          "winterPct": 0.04478,
+          "arrearsPct": 0.35833,
+          "meanBuy": 9.74278,
+          "cpuMs": 982.14576,
+          "annualLossPct": 0.59199,
+          "end36Pct": 0.87176,
+          "end60Pct": 0.44531
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30520,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 30140,
+          "unpaid": 108,
+          "goldGap": 405,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 108,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 33.0969069870939,
+        "realmPct": 673800.0,
+        "oneSided": 517,
+        "arrearsPoints": 0.35832780358327804,
+        "shortagePoints": 0.03360460585851094,
+        "smallLossPoints": 2.816901408450704,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "44/realm_huangzhong",
+        "worst": "51/wei/gold/1/6739"
+      }
+    },
+    {
+      "case": "191-10",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 2.54874,
+          "meanBuy": 9.75412,
+          "cpuMs": 920.67663
+        },
+        "rotation": {
+          "winterPct": 0.0344,
+          "arrearsPct": 2.59382,
+          "meanBuy": 9.76805,
+          "cpuMs": 858.07034,
+          "annualLossPct": 0.60362,
+          "end36Pct": 1.99187,
+          "end60Pct": 1.39539
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30878,
+          "unpaid": 787,
+          "goldGap": 2317,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 787,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 32269,
+          "unpaid": 837,
+          "goldGap": 2633,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 837,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 25.28152429886534,
+        "realmPct": 23084.26495248742,
+        "oneSided": 1423,
+        "arrearsPoints": 0.045080491403420186,
+        "shortagePoints": 0.034403669724770644,
+        "smallLossPoints": -2.985074626865672,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "10/song_jian",
+        "worst": "167/gongsun_zan/grain/3578/829533"
+      }
+    },
+    {
+      "case": "191-10",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 1.15841,
+          "meanBuy": 9.77773,
+          "cpuMs": 847.44369
+        },
+        "rotation": {
+          "winterPct": 0.0895,
+          "arrearsPct": 2.95685,
+          "meanBuy": 9.76205,
+          "cpuMs": 924.12405,
+          "annualLossPct": 0.56956,
+          "end36Pct": 0.21453,
+          "end60Pct": 0.08739
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32113,
+          "unpaid": 372,
+          "goldGap": 816,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 372,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 32467,
+          "unpaid": 960,
+          "goldGap": 2055,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 960,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 113.75231910946196,
+        "realmPct": 276500.0,
+        "oneSided": 1456,
+        "arrearsPoints": 1.7984391253922207,
+        "shortagePoints": 0.0894954692918671,
+        "smallLossPoints": -1.492537313432836,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "18/liu_yu,realm_cheshi",
+        "worst": "130/realm_tsushima/grain/0/2765"
+      }
+    },
+    {
+      "case": "194-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.11727,
+          "arrearsPct": 1.27414,
+          "meanBuy": 9.77734,
+          "cpuMs": 963.36862
+        },
+        "rotation": {
+          "winterPct": 0.0214,
+          "arrearsPct": 0.31072,
+          "meanBuy": 9.76052,
+          "cpuMs": 933.13547,
+          "annualLossPct": 0.56515,
+          "end36Pct": 0.3681,
+          "end60Pct": 0.2287
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32885,
+          "unpaid": 419,
+          "goldGap": 1115,
+          "grainGap": 242,
+          "cashOnlyUnpaid": 365,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 54
+        },
+        "rotation": {
+          "persons": 30896,
+          "unpaid": 96,
+          "goldGap": 240,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 96,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 17.220049098768783,
+        "realmPct": 494000.0,
+        "oneSided": 1530,
+        "arrearsPoints": -0.9634173103120449,
+        "shortagePoints": -0.09587125970222259,
+        "smallLossPoints": -15.151515151515152,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "20/realm_huangzhong",
+        "worst": "153/realm_wucha/grain/6/29646"
+      }
+    },
+    {
+      "case": "194-06",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.76435,
+          "cpuMs": 839.93189
+        },
+        "rotation": {
+          "winterPct": 0.01067,
+          "arrearsPct": 0.01565,
+          "meanBuy": 9.74903,
+          "cpuMs": 833.94634,
+          "annualLossPct": 0.53998,
+          "end36Pct": 0.64151,
+          "end60Pct": 0.63847
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 31304,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31940,
+          "unpaid": 5,
+          "goldGap": 5,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 5,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 40.96271826333176,
+        "realmPct": 46200.0,
+        "oneSided": 688,
+        "arrearsPoints": 0.015654351909830933,
+        "shortagePoints": 0.010671219720414044,
+        "smallLossPoints": 3.0303030303030303,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "25/liu_you,realm_huangzhong",
+        "worst": "128/zhang_lu/gold/1/463"
+      }
+    },
+    {
+      "case": "196-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.03171,
+          "arrearsPct": 0.1035,
+          "meanBuy": 9.7441,
+          "cpuMs": 943.12665
+        },
+        "rotation": {
+          "winterPct": 0.04231,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74869,
+          "cpuMs": 916.87699,
+          "annualLossPct": 0.53121,
+          "end36Pct": 0.21671,
+          "end60Pct": 0.15765
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 31885,
+          "unpaid": 33,
+          "goldGap": 33,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 33,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31594,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 28.25215648688682,
+        "realmPct": 569300.0,
+        "oneSided": 844,
+        "arrearsPoints": -0.10349694213580053,
+        "shortagePoints": 0.010608838668576329,
+        "smallLossPoints": 3.125,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "24/realm_ujjain",
+        "worst": "176/realm_matsura/grain/0/5693"
+      }
+    },
+    {
+      "case": "196-06",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01071,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.7498,
+          "cpuMs": 872.1723
+        },
+        "rotation": {
+          "winterPct": 0.03252,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74666,
+          "cpuMs": 893.41681,
+          "annualLossPct": 0.59642,
+          "end36Pct": 1.68227,
+          "end60Pct": 1.43222
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32481,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 32848,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 34.96683721811635,
+        "realmPct": 524500.0,
+        "oneSided": 1102,
+        "arrearsPoints": 0.0,
+        "shortagePoints": 0.021810247019681296,
+        "smallLossPoints": -3.125,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "27/zhang_yang",
+        "worst": "180/realm_fumi/grain/0/5245"
+      }
+    },
+    {
+      "case": "197-07",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0432,
+          "arrearsPct": 0.858,
+          "meanBuy": 9.74108,
+          "cpuMs": 913.46538
+        },
+        "rotation": {
+          "winterPct": 0.0106,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.77696,
+          "cpuMs": 1024.32942,
+          "annualLossPct": 0.56217,
+          "end36Pct": 0.90545,
+          "end60Pct": 0.90545
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32168,
+          "unpaid": 276,
+          "goldGap": 446,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 276,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31215,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 32.83758163050348,
+        "realmPct": 499400.0,
+        "oneSided": 1947,
+        "arrearsPoints": -0.8579955235016166,
+        "shortagePoints": -0.03260237550562385,
+        "smallLossPoints": -1.5384615384615385,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "15/han_sui,kong_rong",
+        "worst": "127/realm_ito/grain/0/4994"
+      }
+    },
+    {
+      "case": "197-07",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.03243,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.75906,
+          "cpuMs": 949.85067
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74509,
+          "cpuMs": 906.34475,
+          "annualLossPct": 0.55036,
+          "end36Pct": 0.20484,
+          "end60Pct": 0.09442
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32292,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31311,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 14.37252570013522,
+        "realmPct": 1260700.0,
+        "oneSided": 918,
+        "arrearsPoints": 0.0,
+        "shortagePoints": -0.0324254215304799,
+        "smallLossPoints": 4.615384615384615,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "20/zang_ba",
+        "worst": "158/realm_matsura/grain/0/12607"
+      }
+    },
+    {
+      "case": "198-03",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.72156,
+          "cpuMs": 830.35473
+        },
+        "rotation": {
+          "winterPct": 0.05273,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74447,
+          "cpuMs": 977.54298,
+          "annualLossPct": 0.51381,
+          "end36Pct": 0.57768,
+          "end60Pct": 0.52248
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30992,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31716,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 17.864416642420714,
+        "realmPct": 5193.650793650793,
+        "oneSided": 1402,
+        "arrearsPoints": 0.0,
+        "shortagePoints": 0.05272593061267531,
+        "smallLossPoints": 6.349206349206349,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "8/gongsun",
+        "worst": "146/liu_zhang/gold/63/3335"
+      }
+    },
+    {
+      "case": "198-03",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.03182,
+          "arrearsPct": 0.11097,
+          "meanBuy": 9.73395,
+          "cpuMs": 880.66866
+        },
+        "rotation": {
+          "winterPct": 0.0105,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74745,
+          "cpuMs": 964.74497,
+          "annualLossPct": 0.55709,
+          "end36Pct": 0.57285,
+          "end60Pct": 0.29099
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 31541,
+          "unpaid": 35,
+          "goldGap": 42,
+          "grainGap": 84,
+          "cashOnlyUnpaid": 29,
+          "grainOnlyUnpaid": 6,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31776,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 59.7882648483761,
+        "realmPct": 6685.25641025641,
+        "oneSided": 1934,
+        "arrearsPoints": -0.11096667829174725,
+        "shortagePoints": -0.021320251924959257,
+        "smallLossPoints": 3.1746031746031744,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "12/hua_xin",
+        "worst": "131/realm_jinlin/grain/156/10585"
+      }
+    },
+    {
+      "case": "200-01",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.04312,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.73404,
+          "cpuMs": 910.80981
+        },
+        "rotation": {
+          "winterPct": 0.01081,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.73087,
+          "cpuMs": 1039.8518,
+          "annualLossPct": 0.56488,
+          "end36Pct": 2.50074,
+          "end60Pct": 1.77775
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34293,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34433,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 40.08723380859876,
+        "realmPct": 237600.0,
+        "oneSided": 592,
+        "arrearsPoints": 0.0,
+        "shortagePoints": -0.03231005568659079,
+        "smallLossPoints": -1.7241379310344827,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "20/realm_shan,realm_tamralipti",
+        "worst": "166/realm_liangshao/grain/0/2376"
+      }
+    },
+    {
+      "case": "200-01",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0856,
+          "arrearsPct": 0.09327,
+          "meanBuy": 9.72146,
+          "cpuMs": 965.08287
+        },
+        "rotation": {
+          "winterPct": 0.03186,
+          "arrearsPct": 0.02557,
+          "meanBuy": 9.71284,
+          "cpuMs": 1013.44033,
+          "annualLossPct": 0.48718,
+          "end36Pct": 0.56853,
+          "end60Pct": 0.49126
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34309,
+          "unpaid": 32,
+          "goldGap": 128,
+          "grainGap": 140,
+          "cashOnlyUnpaid": 12,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 20
+        },
+        "rotation": {
+          "persons": 35204,
+          "unpaid": 9,
+          "goldGap": 0,
+          "grainGap": 90,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 9,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 15.084460512372997,
+        "realmPct": 576400.0,
+        "oneSided": 596,
+        "arrearsPoints": -0.0677047107937401,
+        "shortagePoints": -0.053740837453089246,
+        "smallLossPoints": -10.344827586206897,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "32/realm_danhan",
+        "worst": "110/realm_fumi/grain/0/5764"
+      }
+    },
+    {
+      "case": "201-05",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0316,
+          "arrearsPct": 1.22414,
+          "meanBuy": 9.76649,
+          "cpuMs": 1007.45612
+        },
+        "rotation": {
+          "winterPct": 0.0105,
+          "arrearsPct": 0.17594,
+          "meanBuy": 9.75691,
+          "cpuMs": 984.01259,
+          "annualLossPct": 0.64481,
+          "end36Pct": 5.62985,
+          "end60Pct": 0.62797
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32431,
+          "unpaid": 397,
+          "goldGap": 2167,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 397,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 29556,
+          "unpaid": 52,
+          "goldGap": 78,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 52,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 80.63556188792901,
+        "realmPct": 743600.0,
+        "oneSided": 950,
+        "arrearsPoints": -1.0482001954499867,
+        "shortagePoints": -0.021100194587367338,
+        "smallLossPoints": 12.280701754385966,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "15/wei",
+        "worst": "162/realm_fumi/grain/0/7436"
+      }
+    },
+    {
+      "case": "201-05",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.05249,
+          "arrearsPct": 1.18284,
+          "meanBuy": 9.77126,
+          "cpuMs": 1020.21211
+        },
+        "rotation": {
+          "winterPct": 0.05265,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.78896,
+          "cpuMs": 1013.91822,
+          "annualLossPct": 0.57836,
+          "end36Pct": 5.59151,
+          "end60Pct": 1.14853
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32718,
+          "unpaid": 387,
+          "goldGap": 489,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 387,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 30771,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 225.37988809734918,
+        "realmPct": 370900.0,
+        "oneSided": 1085,
+        "arrearsPoints": -1.1828351366220429,
+        "shortagePoints": 0.00016582117031364169,
+        "smallLossPoints": -1.7543859649122806,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "12/realm_shan",
+        "worst": "155/realm_ito/grain/0/3709"
+      }
+    },
+    {
+      "case": "202-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.73614,
+          "cpuMs": 961.56663
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.85858,
+          "meanBuy": 9.74892,
+          "cpuMs": 1041.30692,
+          "annualLossPct": 0.51157,
+          "end36Pct": 0.57928,
+          "end60Pct": 0.42528
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32116,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 33311,
+          "unpaid": 286,
+          "goldGap": 862,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 286,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 93.5890135655669,
+        "realmPct": 116100.0,
+        "oneSided": 628,
+        "arrearsPoints": 0.8585752454144276,
+        "shortagePoints": 0.0,
+        "smallLossPoints": -6.896551724137931,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "15/realm_linyi",
+        "worst": "173/realm_tsushima/grain/0/1161"
+      }
+    },
+    {
+      "case": "208-10",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.05188,
+          "arrearsPct": 1.78971,
+          "meanBuy": 9.72346,
+          "cpuMs": 992.44704
+        },
+        "rotation": {
+          "winterPct": 0.03109,
+          "arrearsPct": 2.17471,
+          "meanBuy": 9.74791,
+          "cpuMs": 1039.48013,
+          "annualLossPct": 0.53247,
+          "end36Pct": 2.64659,
+          "end60Pct": 0.23923
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34866,
+          "unpaid": 624,
+          "goldGap": 2329,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 624,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 35407,
+          "unpaid": 770,
+          "goldGap": 2707,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 770,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 17.10306406685237,
+        "realmPct": 432500.0,
+        "oneSided": 2052,
+        "arrearsPoints": 0.38500204303690255,
+        "shortagePoints": -0.02078990008246718,
+        "smallLossPoints": 18.0327868852459,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "15/jin_xuan",
+        "worst": "154/realm_tsushima/grain/0/4325"
+      }
+    },
+    {
+      "case": "209-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.15486,
+          "arrearsPct": 6.35799,
+          "meanBuy": 9.7665,
+          "cpuMs": 1093.16416
+        },
+        "rotation": {
+          "winterPct": 0.05162,
+          "arrearsPct": 7.52497,
+          "meanBuy": 9.74769,
+          "cpuMs": 1067.54491,
+          "annualLossPct": 0.59285,
+          "end36Pct": 3.7652,
+          "end60Pct": 0.92218
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 36694,
+          "unpaid": 2333,
+          "goldGap": 6170,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 2333,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 36040,
+          "unpaid": 2712,
+          "goldGap": 7493,
+          "grainGap": 65,
+          "cashOnlyUnpaid": 2706,
+          "grainOnlyUnpaid": 6,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 19.422008531347572,
+        "realmPct": 684800.0,
+        "oneSided": 539,
+        "arrearsPoints": 1.166984571142315,
+        "shortagePoints": -0.10324179227751393,
+        "smallLossPoints": -11.11111111111111,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "24/realm_arsacid",
+        "worst": "159/realm_fumi/grain/0/6848"
+      }
+    },
+    {
+      "case": "209-06",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.10283,
+          "arrearsPct": 3.23568,
+          "meanBuy": 9.77995,
+          "cpuMs": 1108.97949
+        },
+        "rotation": {
+          "winterPct": 0.01032,
+          "arrearsPct": 2.6338,
+          "meanBuy": 9.75943,
+          "cpuMs": 1082.09746,
+          "annualLossPct": 0.67541,
+          "end36Pct": 10.42298,
+          "end60Pct": 0.73276
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 36592,
+          "unpaid": 1184,
+          "goldGap": 3200,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 1184,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34323,
+          "unpaid": 904,
+          "goldGap": 2416,
+          "grainGap": 339,
+          "cashOnlyUnpaid": 779,
+          "grainOnlyUnpaid": 13,
+          "mixedUnpaid": 112
+        }
+      },
+      "checks": {
+        "worldPct": 26.546079867524362,
+        "realmPct": 1257700.0,
+        "oneSided": 1253,
+        "arrearsPoints": -0.6018775234898088,
+        "shortagePoints": -0.09250784605548348,
+        "smallLossPoints": 1.8518518518518519,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "16/song_jian",
+        "worst": "81/realm_tsushima/grain/0/12577"
+      }
+    },
+    {
+      "case": "210-11",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.06162,
+          "arrearsPct": 4.81022,
+          "meanBuy": 9.77329,
+          "cpuMs": 1190.58779
+        },
+        "rotation": {
+          "winterPct": 0.03081,
+          "arrearsPct": 6.74778,
+          "meanBuy": 9.76682,
+          "cpuMs": 1267.78432,
+          "annualLossPct": 0.58598,
+          "end36Pct": 2.80724,
+          "end60Pct": 0.35999
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 36069,
+          "unpaid": 1735,
+          "goldGap": 4135,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 1735,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 37642,
+          "unpaid": 2540,
+          "goldGap": 4602,
+          "grainGap": 2,
+          "cashOnlyUnpaid": 2538,
+          "grainOnlyUnpaid": 2,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 23.07993152100121,
+        "realmPct": 132500.0,
+        "oneSided": 642,
+        "arrearsPoints": 1.9375568863490242,
+        "shortagePoints": -0.03081031118414296,
+        "smallLossPoints": -11.11111111111111,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "25/realm_sogd",
+        "worst": "168/realm_tsushima/grain/0/1325"
+      }
+    },
+    {
+      "case": "210-11",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.23709,
+          "arrearsPct": 2.82547,
+          "meanBuy": 9.77315,
+          "cpuMs": 1126.41509
+        },
+        "rotation": {
+          "winterPct": 0.20655,
+          "arrearsPct": 11.27764,
+          "meanBuy": 9.77082,
+          "cpuMs": 1161.97742,
+          "annualLossPct": 0.57917,
+          "end36Pct": 1.54501,
+          "end60Pct": 0.86474
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 37622,
+          "unpaid": 1063,
+          "goldGap": 1865,
+          "grainGap": 356,
+          "cashOnlyUnpaid": 694,
+          "grainOnlyUnpaid": 10,
+          "mixedUnpaid": 359
+        },
+        "rotation": {
+          "persons": 37765,
+          "unpaid": 4259,
+          "goldGap": 8648,
+          "grainGap": 449,
+          "cashOnlyUnpaid": 3374,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 885
+        }
+      },
+      "checks": {
+        "worldPct": 15.00473036896878,
+        "realmPct": 274700.0,
+        "oneSided": 301,
+        "arrearsPoints": 8.452163568190912,
+        "shortagePoints": -0.030541402325909434,
+        "smallLossPoints": 3.7037037037037037,
+        "fail": "worldPct,realmPct,oneSided,arrearsPoints,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "71/realm_pyu",
+        "worst": "163/realm_ito/grain/0/2747"
+      }
+    },
+    {
+      "case": "211-07-tongguan",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01015,
+          "arrearsPct": 0.10124,
+          "meanBuy": 9.74324,
+          "cpuMs": 1137.25564
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.74975,
+          "cpuMs": 1214.41853,
+          "annualLossPct": 0.49711,
+          "end36Pct": 2.81497,
+          "end60Pct": 0.90356
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 37536,
+          "unpaid": 38,
+          "goldGap": 105,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 38,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 36478,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 33.85430036157214,
+        "realmPct": 11200.0,
+        "oneSided": 580,
+        "arrearsPoints": -0.10123614663256607,
+        "shortagePoints": -0.010146103896103896,
+        "smallLossPoints": 3.6363636363636362,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "92/realm_danhan",
+        "worst": "122/realm_toma/gold/1/113"
+      }
+    },
+    {
+      "case": "211-07-tongguan",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.09219,
+          "arrearsPct": 1.14799,
+          "meanBuy": 9.73909,
+          "cpuMs": 1057.82332
+        },
+        "rotation": {
+          "winterPct": 0.04082,
+          "arrearsPct": 0.7531,
+          "meanBuy": 9.74198,
+          "cpuMs": 1088.5072,
+          "annualLossPct": 0.47077,
+          "end36Pct": 0.23882,
+          "end60Pct": 0.01409
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 36150,
+          "unpaid": 415,
+          "goldGap": 1563,
+          "grainGap": 658,
+          "cashOnlyUnpaid": 300,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 115
+        },
+        "rotation": {
+          "persons": 35719,
+          "unpaid": 269,
+          "goldGap": 1044,
+          "grainGap": 593,
+          "cashOnlyUnpaid": 106,
+          "grainOnlyUnpaid": 18,
+          "mixedUnpaid": 145
+        }
+      },
+      "checks": {
+        "worldPct": 29.715008684836917,
+        "realmPct": 125700.0,
+        "oneSided": 529,
+        "arrearsPoints": -0.39489387677451737,
+        "shortagePoints": -0.051369564401901824,
+        "smallLossPoints": 1.8181818181818181,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "41/realm_pyu",
+        "worst": "162/realm_tsushima/grain/0/1257"
+      }
+    },
+    {
+      "case": "212-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.22119,
+          "meanBuy": 9.72958,
+          "cpuMs": 1004.31378
+        },
+        "rotation": {
+          "winterPct": 0.05228,
+          "arrearsPct": 4.99169,
+          "meanBuy": 9.72166,
+          "cpuMs": 1112.98701,
+          "annualLossPct": 0.566,
+          "end36Pct": 2.13034,
+          "end60Pct": 2.13034
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 35264,
+          "unpaid": 78,
+          "goldGap": 237,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 78,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34297,
+          "unpaid": 1712,
+          "goldGap": 6403,
+          "grainGap": 41,
+          "cashOnlyUnpaid": 1634,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 78
+        }
+      },
+      "checks": {
+        "worldPct": 38.33831303148701,
+        "realmPct": 38287.870619946094,
+        "oneSided": 806,
+        "arrearsPoints": 4.7705014875661504,
+        "shortagePoints": 0.05227938101212882,
+        "smallLossPoints": -9.25925925925926,
+        "fail": "worldPct,realmPct,oneSided,arrearsPoints",
+        "first": 3,
+        "firstOneSided": "20/realm_arsacid",
+        "worst": "119/cao_zhang/grain/1113/427257"
+      }
+    },
+    {
+      "case": "212-06",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 1.89641,
+          "meanBuy": 9.72338,
+          "cpuMs": 983.3972
+        },
+        "rotation": {
+          "winterPct": 0.01033,
+          "arrearsPct": 0.07206,
+          "meanBuy": 9.72061,
+          "cpuMs": 1001.22567,
+          "annualLossPct": 0.57711,
+          "end36Pct": 1.89256,
+          "end60Pct": 1.04626
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 35910,
+          "unpaid": 681,
+          "goldGap": 1559,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 681,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34691,
+          "unpaid": 25,
+          "goldGap": 48,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 25,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 34.77833319675489,
+        "realmPct": 9400.0,
+        "oneSided": 899,
+        "arrearsPoints": -1.8243428852126087,
+        "shortagePoints": 0.010331645831180907,
+        "smallLossPoints": -7.407407407407407,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "18/realm_linyi",
+        "worst": "130/realm_anuradhapura/gold/1/95"
+      }
+    },
+    {
+      "case": "212-12",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.72022,
+          "cpuMs": 1096.90114
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 2.21922,
+          "meanBuy": 9.70767,
+          "cpuMs": 1006.97007,
+          "annualLossPct": 0.53523,
+          "end36Pct": 2.19995,
+          "end60Pct": 0.69648
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34354,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34832,
+          "unpaid": 773,
+          "goldGap": 1819,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 773,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 6.702765192105041,
+        "realmPct": 572500.0,
+        "oneSided": 316,
+        "arrearsPoints": 2.2192237023426733,
+        "shortagePoints": 0.0,
+        "smallLossPoints": -7.2727272727272725,
+        "fail": "worldPct,realmPct,oneSided,arrearsPoints",
+        "first": 3,
+        "firstOneSided": "52/song_jian",
+        "worst": "180/realm_fumi/grain/0/5725"
+      }
+    },
+    {
+      "case": "212-12",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.04189,
+          "arrearsPct": 0.00922,
+          "meanBuy": 9.71728,
+          "cpuMs": 1062.11818
+        },
+        "rotation": {
+          "winterPct": 0.03129,
+          "arrearsPct": 0.16551,
+          "meanBuy": 9.7401,
+          "cpuMs": 1104.26872,
+          "annualLossPct": 0.52092,
+          "end36Pct": 3.84257,
+          "end60Pct": 2.17449
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32554,
+          "unpaid": 3,
+          "goldGap": 0,
+          "grainGap": 31,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 3,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34438,
+          "unpaid": 57,
+          "goldGap": 70,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 57,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 13.924046990366268,
+        "realmPct": 55500.0,
+        "oneSided": 548,
+        "arrearsPoints": 0.1562993808661929,
+        "shortagePoints": -0.010596827966642394,
+        "smallLossPoints": -5.454545454545454,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "74/realm_kangju",
+        "worst": "157/realm_fumi/grain/0/555"
+      }
+    },
+    {
+      "case": "215-08",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.03079,
+          "arrearsPct": 0.86734,
+          "meanBuy": 9.72951,
+          "cpuMs": 1232.49319
+        },
+        "rotation": {
+          "winterPct": 0.03056,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.71323,
+          "cpuMs": 1109.0743,
+          "annualLossPct": 0.58872,
+          "end36Pct": 1.78133,
+          "end60Pct": 0.94182
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 36664,
+          "unpaid": 318,
+          "goldGap": 1064,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 318,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 36279,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 69.7146767740577,
+        "realmPct": 503100.0,
+        "oneSided": 818,
+        "arrearsPoints": -0.8673358062404538,
+        "shortagePoints": -0.00022583015163742115,
+        "smallLossPoints": 0.0,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "26/realm_arsacid",
+        "worst": "150/realm_fumi/grain/0/5031"
+      }
+    },
+    {
+      "case": "215-08",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.73415,
+          "cpuMs": 1126.41703
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.7259,
+          "cpuMs": 1291.20245,
+          "annualLossPct": 0.49625,
+          "end36Pct": 0.34206,
+          "end60Pct": 0.12408
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 37551,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 37230,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 37.41266565553594,
+        "realmPct": 14800.0,
+        "oneSided": 623,
+        "arrearsPoints": 0.0,
+        "shortagePoints": 0.0,
+        "smallLossPoints": 0.0,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "37/realm_madurai,realm_pyu",
+        "worst": "161/realm_yamatai/gold/1/149"
+      }
+    },
+    {
+      "case": "217-07",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.09019,
+          "arrearsPct": 0.06448,
+          "meanBuy": 9.73944,
+          "cpuMs": 1214.63754
+        },
+        "rotation": {
+          "winterPct": 0.15029,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.7466,
+          "cpuMs": 1157.01407,
+          "annualLossPct": 0.51538,
+          "end36Pct": 2.66835,
+          "end60Pct": 0.34017
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 37220,
+          "unpaid": 24,
+          "goldGap": 0,
+          "grainGap": 268,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 24,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 36517,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 8.738317055572086,
+        "realmPct": 129300.0,
+        "oneSided": 377,
+        "arrearsPoints": -0.06448146157979581,
+        "shortagePoints": 0.06009614479556452,
+        "smallLossPoints": 0.0,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "21/realm_danhan",
+        "worst": "154/realm_tsushima/grain/0/1293"
+      }
+    },
+    {
+      "case": "217-07",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.14072,
+          "arrearsPct": 0.01685,
+          "meanBuy": 9.74951,
+          "cpuMs": 1125.03612
+        },
+        "rotation": {
+          "winterPct": 0.13042,
+          "arrearsPct": 0.03425,
+          "meanBuy": 9.74878,
+          "cpuMs": 1142.02703,
+          "annualLossPct": 0.57333,
+          "end36Pct": 5.2139,
+          "end60Pct": 0.30664
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 35616,
+          "unpaid": 6,
+          "goldGap": 0,
+          "grainGap": 60,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 6,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 35033,
+          "unpaid": 12,
+          "goldGap": 0,
+          "grainGap": 129,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 12,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 18.803070039235067,
+        "realmPct": 228700.0,
+        "oneSided": 1175,
+        "arrearsPoints": 0.01740705701970795,
+        "shortagePoints": -0.010300324592823068,
+        "smallLossPoints": -15.384615384615385,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "17/realm_danhan",
+        "worst": "166/realm_fumi/grain/0/2287"
+      }
+    },
+    {
+      "case": "219-07",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.21221,
+          "arrearsPct": 1.41702,
+          "meanBuy": 9.72355,
+          "cpuMs": 1173.06984
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 1.02023,
+          "meanBuy": 9.72128,
+          "cpuMs": 1090.31398,
+          "annualLossPct": 0.5931,
+          "end36Pct": 8.77711,
+          "end60Pct": 0.97771
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34015,
+          "unpaid": 482,
+          "goldGap": 1049,
+          "grainGap": 296,
+          "cashOnlyUnpaid": 414,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 68
+        },
+        "rotation": {
+          "persons": 34404,
+          "unpaid": 351,
+          "goldGap": 693,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 351,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 18.306068146542167,
+        "realmPct": 2300.0,
+        "oneSided": 815,
+        "arrearsPoints": -0.3967916963119895,
+        "shortagePoints": -0.2122069523039612,
+        "smallLossPoints": 1.9230769230769231,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "17/realm_linyi",
+        "worst": "125/realm_kuna/gold/1/24"
+      }
+    },
+    {
+      "case": "219-07",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.12329,
+          "meanBuy": 9.70403,
+          "cpuMs": 1103.70836
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.49916,
+          "meanBuy": 9.71717,
+          "cpuMs": 1113.4803,
+          "annualLossPct": 0.57078,
+          "end36Pct": 4.76878,
+          "end60Pct": 1.26793
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 33254,
+          "unpaid": 41,
+          "goldGap": 68,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 41,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 35059,
+          "unpaid": 175,
+          "goldGap": 457,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 175,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 28.110014104372354,
+        "realmPct": 2200.0,
+        "oneSided": 743,
+        "arrearsPoints": 0.37586512289905727,
+        "shortagePoints": 0.0,
+        "smallLossPoints": 9.615384615384615,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "21/realm_selenga",
+        "worst": "50/realm_yamatai/gold/1/23"
+      }
+    },
+    {
+      "case": "221-07",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.12997,
+          "arrearsPct": 0.89364,
+          "meanBuy": 9.71178,
+          "cpuMs": 1147.39354
+        },
+        "rotation": {
+          "winterPct": 0.06988,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.70981,
+          "cpuMs": 1171.54633,
+          "annualLossPct": 0.573,
+          "end36Pct": 8.66758,
+          "end60Pct": 1.08105
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34354,
+          "unpaid": 307,
+          "goldGap": 1047,
+          "grainGap": 179,
+          "cashOnlyUnpaid": 287,
+          "grainOnlyUnpaid": 20,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 35524,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 9.202479883920327,
+        "realmPct": 8980.0,
+        "oneSided": 446,
+        "arrearsPoints": -0.8936368399604122,
+        "shortagePoints": -0.06009280324228655,
+        "smallLossPoints": 9.615384615384615,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "24/realm_linyi",
+        "worst": "154/wu/gold/10/908"
+      }
+    },
+    {
+      "case": "221-07",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.22093,
+          "arrearsPct": 0.13098,
+          "meanBuy": 9.71299,
+          "cpuMs": 1165.21089
+        },
+        "rotation": {
+          "winterPct": 0.08954,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.70866,
+          "cpuMs": 1155.37222,
+          "annualLossPct": 0.55926,
+          "end36Pct": 7.99746,
+          "end60Pct": 0.59221
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32830,
+          "unpaid": 43,
+          "goldGap": 0,
+          "grainGap": 436,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 43,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 33956,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 4.946082677219751,
+        "realmPct": 428100.0,
+        "oneSided": 530,
+        "arrearsPoints": -0.13097776424002436,
+        "shortagePoints": -0.13138456814611818,
+        "smallLossPoints": 3.8461538461538463,
+        "fail": "realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "20/realm_tamralipti",
+        "worst": "165/realm_ito/grain/0/4281"
+      }
+    },
+    {
+      "case": "225-07",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.06,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.70199,
+          "cpuMs": 1143.4483
+        },
+        "rotation": {
+          "winterPct": 0.01003,
+          "arrearsPct": 0.15238,
+          "meanBuy": 9.70031,
+          "cpuMs": 1065.67455,
+          "annualLossPct": 0.63498,
+          "end36Pct": 8.91564,
+          "end60Pct": 0.80595
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 31560,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 29531,
+          "unpaid": 45,
+          "goldGap": 176,
+          "grainGap": 119,
+          "cashOnlyUnpaid": 30,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 15
+        }
+      },
+      "checks": {
+        "worldPct": 95.96209311907705,
+        "realmPct": 21069.273743016758,
+        "oneSided": 1015,
+        "arrearsPoints": 0.15238224238935355,
+        "shortagePoints": -0.049971921379863615,
+        "smallLossPoints": 0.0,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "14/realm_tamralipti",
+        "worst": "152/realm_yutian/grain/179/37893"
+      }
+    },
+    {
+      "case": "225-07",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.06022,
+          "arrearsPct": 0.01311,
+          "meanBuy": 9.69546,
+          "cpuMs": 1114.34574
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.69342,
+          "cpuMs": 1083.31656,
+          "annualLossPct": 0.62615,
+          "end36Pct": 10.10584,
+          "end60Pct": 1.0346
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30517,
+          "unpaid": 4,
+          "goldGap": 0,
+          "grainGap": 42,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 4,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 29808,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 30.32314887591908,
+        "realmPct": 2000.0,
+        "oneSided": 546,
+        "arrearsPoints": -0.013107448307500737,
+        "shortagePoints": -0.060216780409474105,
+        "smallLossPoints": 5.769230769230769,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "23/realm_danhan",
+        "worst": "98/realm_sidiao/gold/5/105"
+      }
+    },
+    {
+      "case": "227-02",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.00992,
+          "arrearsPct": 0.25201,
+          "meanBuy": 9.69867,
+          "cpuMs": 1243.20203
+        },
+        "rotation": {
+          "winterPct": 0.02989,
+          "arrearsPct": 0.07192,
+          "meanBuy": 9.69295,
+          "cpuMs": 1244.82431,
+          "annualLossPct": 0.54795,
+          "end36Pct": 1.42265,
+          "end60Pct": 0.62973
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34126,
+          "unpaid": 86,
+          "goldGap": 196,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 86,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34761,
+          "unpaid": 25,
+          "goldGap": 54,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 25,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 20.998079931730906,
+        "realmPct": 28268.27195467422,
+        "oneSided": 1684,
+        "arrearsPoints": -0.18008758708504663,
+        "shortagePoints": 0.019962843190517297,
+        "smallLossPoints": 3.8461538461538463,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "5/realm_shan",
+        "worst": "170/realm_jinlin/grain/353/100140"
+      }
+    },
+    {
+      "case": "227-02",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.69238,
+          "cpuMs": 1148.88938
+        },
+        "rotation": {
+          "winterPct": 0.14914,
+          "arrearsPct": 0.04437,
+          "meanBuy": 9.68902,
+          "cpuMs": 1195.92149,
+          "annualLossPct": 0.49089,
+          "end36Pct": 1.02512,
+          "end60Pct": 0.08967
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34631,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 33806,
+          "unpaid": 15,
+          "goldGap": 0,
+          "grainGap": 168,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 15,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 84.27685405120084,
+        "realmPct": 812800.0,
+        "oneSided": 1643,
+        "arrearsPoints": 0.04437082174761876,
+        "shortagePoints": 0.1491350169019686,
+        "smallLossPoints": -5.769230769230769,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "6/realm_shan",
+        "worst": "129/realm_ito/grain/0/8128"
+      }
+    },
+    {
+      "case": "234-02",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.19893,
+          "arrearsPct": 0.04281,
+          "meanBuy": 9.67931,
+          "cpuMs": 1119.31406
+        },
+        "rotation": {
+          "winterPct": 0.01,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.66104,
+          "cpuMs": 1125.10553,
+          "annualLossPct": 0.56592,
+          "end36Pct": 5.66757,
+          "end60Pct": 0.74904
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30364,
+          "unpaid": 13,
+          "goldGap": 0,
+          "grainGap": 139,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 13,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 30049,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 4.68343973840123,
+        "realmPct": 626700.0,
+        "oneSided": 1316,
+        "arrearsPoints": -0.04281385851666447,
+        "shortagePoints": -0.1889278002764277,
+        "smallLossPoints": -7.6923076923076925,
+        "fail": "realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "7/realm_shan",
+        "worst": "158/realm_matsura/grain/0/6267"
+      }
+    },
+    {
+      "case": "234-02",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.08931,
+          "arrearsPct": 0.01939,
+          "meanBuy": 9.65343,
+          "cpuMs": 1123.028
+        },
+        "rotation": {
+          "winterPct": 0.11955,
+          "arrearsPct": 1.17585,
+          "meanBuy": 9.68231,
+          "cpuMs": 1225.8616,
+          "annualLossPct": 0.51736,
+          "end36Pct": 1.30664,
+          "end60Pct": 0.41938
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30950,
+          "unpaid": 6,
+          "goldGap": 0,
+          "grainGap": 6,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 6,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31977,
+          "unpaid": 376,
+          "goldGap": 851,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 376,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 39.79728722611417,
+        "realmPct": 4350.0,
+        "oneSided": 906,
+        "arrearsPoints": 1.1564590320698493,
+        "shortagePoints": 0.030233430914297033,
+        "smallLossPoints": 0.0,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "18/realm_shan",
+        "worst": "164/realm_mokji/gold/4/178"
+      }
+    },
+    {
+      "case": "235-01",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 1.57605,
+          "meanBuy": 9.68443,
+          "cpuMs": 1388.15411
+        },
+        "rotation": {
+          "winterPct": 0.0198,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.67134,
+          "cpuMs": 1336.59662,
+          "annualLossPct": 0.58101,
+          "end36Pct": 1.62971,
+          "end60Pct": 0.12669
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 31471,
+          "unpaid": 496,
+          "goldGap": 1342,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 496,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 31428,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 16.24084249084249,
+        "realmPct": 4225.0,
+        "oneSided": 1364,
+        "arrearsPoints": -1.5760541450859522,
+        "shortagePoints": 0.019801980198019802,
+        "smallLossPoints": 3.8461538461538463,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "25/realm_tamralipti",
+        "worst": "131/realm_wucha/gold/4/173"
+      }
+    },
+    {
+      "case": "238-01",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.65298,
+          "cpuMs": 1232.79758
+        },
+        "rotation": {
+          "winterPct": 0.03006,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.67093,
+          "cpuMs": 1088.90342,
+          "annualLossPct": 0.63784,
+          "end36Pct": 7.34671,
+          "end60Pct": 0.56176
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30993,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 29296,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 38.596474520746234,
+        "realmPct": 2453.694581280788,
+        "oneSided": 832,
+        "arrearsPoints": 0.0,
+        "shortagePoints": 0.03006012024048096,
+        "smallLossPoints": 15.384615384615385,
+        "fail": "worldPct,realmPct,oneSided,smallLossPoints",
+        "first": 3,
+        "firstOneSided": "29/realm_dongye",
+        "worst": "173/realm_jinlin/grain/609/15552"
+      }
+    },
+    {
+      "case": "238-01",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.02991,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.63882,
+          "cpuMs": 1219.45859
+        },
+        "rotation": {
+          "winterPct": 0.06931,
+          "arrearsPct": 0.1795,
+          "meanBuy": 9.66825,
+          "cpuMs": 1256.41918,
+          "annualLossPct": 0.54005,
+          "end36Pct": 0.78056,
+          "end60Pct": 0.34258
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 30529,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 30083,
+          "unpaid": 54,
+          "goldGap": 237,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 54,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 38.83109312006832,
+        "realmPct": 2650.0,
+        "oneSided": 479,
+        "arrearsPoints": 0.17950337399860386,
+        "shortagePoints": 0.03939367912262361,
+        "smallLossPoints": -5.769230769230769,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "52/realm_linyi",
+        "worst": "64/realm_baekje/gold/2/55"
+      }
+    },
+    {
+      "case": "249-01",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01985,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.62329,
+          "cpuMs": 1074.71443
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.63314,
+          "cpuMs": 1136.44496,
+          "annualLossPct": 0.6555,
+          "end36Pct": 8.54848,
+          "end60Pct": 0.45771
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 26526,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 26420,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 7.688646504709966,
+        "realmPct": 2400.0,
+        "oneSided": 934,
+        "arrearsPoints": 0.0,
+        "shortagePoints": -0.01985308715505261,
+        "smallLossPoints": 1.9230769230769231,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "25/realm_ujjain",
+        "worst": "101/realm_zhouhu/gold/5/125"
+      }
+    },
+    {
+      "case": "249-01",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01001,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.62072,
+          "cpuMs": 1061.58608
+        },
+        "rotation": {
+          "winterPct": 0.04983,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.63885,
+          "cpuMs": 1093.08843,
+          "annualLossPct": 0.64125,
+          "end36Pct": 8.97295,
+          "end60Pct": 0.46751
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 26268,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 26882,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 13.864359025960958,
+        "realmPct": 860.0,
+        "oneSided": 748,
+        "arrearsPoints": 0.0,
+        "shortagePoints": 0.039820566031449026,
+        "smallLossPoints": -7.6923076923076925,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "32/realm_pyu",
+        "worst": "26/realm_gaya/gold/15/144"
+      }
+    },
+    {
+      "case": "263-05",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.01926,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.63158,
+          "cpuMs": 1076.16249
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.00484,
+          "meanBuy": 9.62471,
+          "cpuMs": 980.85086,
+          "annualLossPct": 0.66459,
+          "end36Pct": 8.46935,
+          "end60Pct": 0.52432
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 21581,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 20641,
+          "unpaid": 1,
+          "goldGap": 0,
+          "grainGap": 4,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 1,
+          "mixedUnpaid": 0
+        }
+      },
+      "checks": {
+        "worldPct": 12.688322823437982,
+        "realmPct": 2580.0,
+        "oneSided": 1035,
+        "arrearsPoints": 0.004844726515188217,
+        "shortagePoints": -0.019264110961279137,
+        "smallLossPoints": -1.9230769230769231,
+        "fail": "worldPct,realmPct,oneSided",
+        "first": 3,
+        "firstOneSided": "9/realm_danhan,realm_sasan",
+        "worst": "44/realm_paithan/gold/5/134"
+      }
+    }
+  ]
+}

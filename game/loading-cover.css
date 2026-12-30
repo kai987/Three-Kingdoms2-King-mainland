@@ -1,0 +1,231 @@
+/* Dedicated four-frame title sprites, packed at 4x; no campaign state or RNG. */
+#game-loading-cover{position:fixed;inset:0;z-index:1000;overflow:auto;background:#000;color:#f8d878;font:18px/1.5 var(--ui,Unifont,monospace);isolation:isolate}
+#game-loading-cover[hidden]{display:none}
+.loading-cover-shell{width:min(100%,1040px);min-height:100svh;margin:0 auto;display:grid;grid-template-rows:auto minmax(280px,1fr) auto;align-items:center;padding:clamp(18px,4vh,40px) clamp(16px,4vw,48px) 20px}
+.loading-cover-heading{text-align:center;position:relative;z-index:1;padding:0 12px 16px;border-top:4px double #807020}
+.loading-cover-heading::before,.loading-cover-heading::after{content:"";position:absolute;top:-7px;width:12px;height:12px;background:#40a040;box-shadow:0 0 0 3px #000,0 0 0 5px #c8a840}
+.loading-cover-heading::before{left:8px}.loading-cover-heading::after{right:8px}
+.loading-cover-title{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vw,18px);margin:12px 0 0;font:clamp(56px,11vw,108px)/1.1 var(--display,Unifont,monospace);letter-spacing:.06em;white-space:nowrap}
+.loading-cover-name{color:#f8d878;text-shadow:3px 3px #985800,6px 6px #402000}
+.loading-cover-number{color:#e84028;font-size:1.18em;text-shadow:3px 3px #802000;letter-spacing:0}
+.loading-cover-subtitle{font-size:clamp(22px,4vw,34px);letter-spacing:.28em;color:#e8e0b0;margin:6px 0 12px;padding-left:.28em}
+.loading-cover-scenario{font-size:18px;color:#98c878;letter-spacing:.12em}
+.loading-cover-description{font-size:14px;color:#c8b880;margin:6px 0 0}
+.loading-cover-stage{isolation:isolate;position:relative;align-self:stretch;min-height:280px;overflow:hidden;background:#000}
+.loading-cover-art{z-index:1;mix-blend-mode:screen;position:absolute;width:100%;height:100%;inset:0;object-fit:contain;object-position:center bottom;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.loading-cover-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(#000,transparent 8%,transparent 94%,#000)}
+.loading-cover-march{position:absolute;z-index:2;bottom:0;left:0;right:0;height:208px;display:flex;align-items:end;justify-content:center;gap:16px;animation:loading-cover-march 10s ease-in-out infinite alternate}
+.loading-cover-figure{position:relative;display:inline-block;flex:none;overflow:hidden;image-rendering:pixelated;image-rendering:crisp-edges}
+.loading-cover-rider{width:208px;height:208px;margin-left:8px}
+.loading-cover-soldier{width:96px;height:96px}
+.loading-cover-frame{position:absolute;top:0;left:0;width:400%;max-width:none;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;animation:loading-cover-frame .96s steps(4,end) infinite}
+.loading-cover-soldier:nth-child(2) .loading-cover-frame{animation-delay:-.24s}
+.loading-cover-soldier:nth-child(3) .loading-cover-frame{animation-delay:-.48s}
+.loading-cover-footer{position:relative;z-index:1;min-width:0;min-height:104px;margin-top:8px;padding-top:16px;border-top:4px double #807020;text-align:center}
+.loading-cover-message{white-space:pre-line;font-size:16px;color:#e8e0b0;overflow-wrap:anywhere}
+.loading-cover-start{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin:12px 0 0;padding:8px 40px;border:3px solid #f8d878;background:#f8d878;color:#181000;font:24px/1.2 var(--display,Unifont,monospace);box-shadow:4px 4px #604010;cursor:pointer}
+#game-loading-start:hover:not(:disabled){background:#fff0b0;color:#181000}
+.loading-cover-start:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px #604010}
+.loading-cover-start:focus-visible,.loading-cover-sound:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.loading-cover-start[hidden],.loading-cover-sound[hidden]{display:none}
+.loading-cover-audio{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.loading-cover-sound{flex:none;min-height:44px;padding:6px 16px;border:2px solid #807020;background:#101008;color:#e8e0b0;font:16px/1.3 var(--ui,Unifont,monospace);cursor:pointer}
+#game-loading-sound:hover{border-color:#f8d878;background:#282010;color:#e8e0b0}
+#game-loading-sound[aria-pressed=true]{border-color:#f8d878;background:#f8d878;color:#181000}
+.loading-cover-audio-note{max-width:480px;margin:0;color:#c8b880;font-size:12px;line-height:1.5}
+#game-loading-cover #game-engine-status{display:flex;justify-content:center;gap:12px!important;border:0!important;padding:0!important;background:transparent!important;color:#e8e0b0;font-size:16px;white-space:normal;text-align:center}
+#game-loading-cover #game-engine-status[hidden]{display:none!important}
+#game-loading-cover #game-engine-status.error{color:#ffc090}
+#game-loading-cover #game-engine-status button{min-height:44px;border:2px solid #b8a050;background:#181808;color:#f8d878;padding:6px 18px}
+#game-loading-cover #game-engine-status button:hover:not(:disabled){background:#383818}
+#game-loading-cover #game-engine-status button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes loading-cover-frame{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes loading-cover-march{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+#game-loading-cover[data-motion=still] .loading-cover-march,#game-loading-cover[data-motion=still] .loading-cover-frame{animation:none;transform:none}
+@media(prefers-reduced-motion:reduce){.loading-cover-march,.loading-cover-frame{animation:none;transform:none}}
+@media(max-width:480px){.loading-cover-shell{padding:22px 16px 16px;grid-template-rows:auto auto auto;align-content:center;gap:8px}.loading-cover-title{font-size:clamp(48px,16vw,64px);gap:4px}.loading-cover-subtitle{font-size:24px}.loading-cover-description{font-size:13px}.loading-cover-stage{min-height:0;aspect-ratio:16/9}.loading-cover-rider{width:144px;height:144px;margin-left:0}.loading-cover-soldier{width:56px;height:56px}.loading-cover-march{gap:4px;height:144px}.loading-cover-footer{min-height:132px}.loading-cover-message,#game-loading-cover #game-engine-status{font-size:14px}}
+@media(max-height:540px) and (min-width:481px){.loading-cover-shell{padding-top:14px;grid-template-rows:auto minmax(160px,1fr) auto}.loading-cover-title{font-size:56px;margin-top:6px}.loading-cover-heading{padding-bottom:8px}.loading-cover-subtitle{font-size:22px;margin:2px 0}.loading-cover-description{display:none}.loading-cover-stage{min-height:160px}.loading-cover-rider{width:112px;height:112px}.loading-cover-soldier{width:56px;height:56px}.loading-cover-march{height:112px;bottom:0}.loading-cover-footer{min-height:76px;padding-top:8px}}
+
+@media(max-width:359px){.loading-cover-rider{width:128px;height:128px}.loading-cover-soldier{width:44px;height:44px}.loading-cover-march{gap:3px;height:128px}}
+
+/* Re-render the current map inside the original title panorama, in its palette. */
+.loading-cover-scene{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;isolation:isolate}
+.loading-cover-map{position:absolute;inset:-4% 3% 13%;z-index:0;display:grid;place-items:center;pointer-events:none;overflow:visible}
+.loading-cover-world-map{display:block;height:100%;width:auto;max-width:100%;pointer-events:none;image-rendering:pixelated;transform:scaleX(1.35);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 6%,#000 76%,transparent);mask-composite:intersect}
+.loading-cover-foreground{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;image-rendering:pixelated;mask-image:linear-gradient(transparent 51%,#000 64%)}
+
+.loading-cover-world-map image{filter:brightness(.62) saturate(.9) sepia(.2)}
+
+/* Chronological paintings. The painting stays behind live, localized controls. */
+.cover-switch{position:absolute;z-index:3;inset:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto auto;min-height:40px;padding:6px 16px;border:1px solid #eac98891;background:#091f21df;color:#ffe5ad;font:16px/1.4 var(--ui);cursor:pointer}
+.cover-switch:hover,.cover-switch:focus-visible{background:#ffdf9f;color:#102324}
+[data-cover=classic] .cover-painting,[data-cover=river] .loading-cover-stage{display:none}
+[data-cover=classic] .loading-cover-shell{padding-top:64px}
+[data-cover=river] .cover-painting{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;image-rendering:auto;z-index:-2}
+/* Keep the switch over the quiet side of the artwork, clear of the spearhead. */
+@media(aspect-ratio > 1/1){
+ .cover-switch{right:auto;left:max(18px,env(safe-area-inset-left))}
+}
+#game-loading-cover[data-cover=river]{background:#092220;font-family:var(--ui)}
+[data-cover=river]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#041a1be6,#041b1a91 30%,transparent 65%),linear-gradient(0deg,#0416148c,transparent 35%)}
+[data-cover=river] .loading-cover-shell{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(32px,8vh,102px);width:min(46%,620px);padding:76px 0 38px;margin-left:4vw}
+[data-cover=river] .loading-cover-heading{border:none;padding:0;color:#fff0c8;text-shadow:0 2px 8px #000}
+[data-cover=river] .loading-cover-heading::before,[data-cover=river] .loading-cover-heading::after{display:none}
+[data-cover=river] .loading-cover-title{font:900 clamp(56px,8.3vw,126px)/1.25 'Kaiti TC','STKaiti','Yu Mincho','Noto Serif CJK TC',serif;letter-spacing:.04em;margin:0;gap:12px}
+[data-cover=river] .loading-cover-name{color:#ffe5a5;text-shadow:0 4px 16px #0008,0 1px #673712}
+[data-cover=river] .loading-cover-number{font:600 .52em/1 Georgia,serif;letter-spacing:0;padding:.09em .11em;color:#ffebbc;background:#912d1f;border:2px solid #e7ad6e;outline:1px solid #efbd82;outline-offset:3px;transform:rotate(-4deg);text-shadow:none}
+[data-cover=river] .loading-cover-subtitle{display:flex;align-items:center;justify-content:center;gap:1em;color:#ebcb8b;letter-spacing:.52em;margin:14px 0 26px;padding-left:.52em;font-size:clamp(19px,2.1vw,32px)}
+[data-cover=river] .loading-cover-subtitle::before,[data-cover=river] .loading-cover-subtitle::after{content:"";height:1px;width:12%;background:linear-gradient(90deg,transparent,#f0ce89)}
+[data-cover=river] .loading-cover-subtitle::after{transform:rotate(180deg)}
+[data-cover=river] .loading-cover-scenario{color:#f6e7cb;font-size:clamp(15px,1.35vw,20px);letter-spacing:.12em;line-height:1.4;block-size:2.8em;display:grid;align-content:center;text-wrap:balance;overflow-wrap:anywhere}
+[data-cover=river] .loading-cover-description,[data-cover=river][data-phase=ready] .loading-cover-message,[data-cover=river] .loading-cover-audio-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-cover=river] .loading-cover-footer{margin:0;border:0;padding:0 16px;min-height:125px;}
+[data-cover=river] .loading-cover-message{color:#ffebba;text-shadow:0 1px 6px #000}
+[data-cover=river] .loading-cover-start{margin:0;min-height:58px;width:min(86%,302px);background:linear-gradient(110deg,#e0ad60,#ffe6ac,#d2994e);color:#341d0b;border:1px solid #4a2b0d;outline:1px solid #f9d394;outline-offset:3px;font:700 22px/1.3 var(--ui);letter-spacing:.22em;text-indent:.22em;padding:8px;box-shadow:0 8px 24px #0007}
+[data-cover=river] .loading-cover-audio{margin-top:24px}
+[data-cover=river] .loading-cover-sound{background:#091f21bc;border:1px solid #f1d29077;color:#ffecb9;letter-spacing:.1em;font-family:inherit}
+[data-cover=river] .loading-cover-sound[aria-pressed=true]{color:#181000;background:#f8d878}
+/* Keep Zhou Yu's profile and the burning fleet together. */
+[data-cover=river] .cover-painting[src$="/red-fleet.webp"]{
+ box-sizing:border-box;background:#041915;object-position:68% top;
+ padding-block:max(0px,calc(50vh - 31.25vw));
+ padding-left:max(0px,calc(100vw - 100vh * 20 / 9));
+}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .cover-painting{object-position:81% center}
+ [data-cover=river] .cover-painting[src$="/red-fleet.webp"]{
+  --fleet-top:max(58px,calc(env(safe-area-inset-top) + 52px));
+  --fleet-height:min(86vw,clamp(32svh,100svh - 434px,55svh));
+  object-position:95% top;
+  padding:var(--fleet-top) 0 calc(100vh - var(--fleet-top) - var(--fleet-height));
+ }
+ /* A full-height portrait crop loses the rider's trophy and most of the formation. */
+ [data-cover=river]{--scene-top:max(68px,calc(env(safe-area-inset-top) + 52px));--scene-height:min(55svh,80vw)}
+ [data-cover=river] .cover-painting{box-sizing:border-box;padding:var(--scene-top) 0 calc(100svh - var(--scene-top) - var(--scene-height));object-position:74% center;background:#041915}
+ [data-cover=river]::before{background:linear-gradient(transparent calc(var(--scene-top) + var(--scene-height) * .8),#041915 calc(var(--scene-top) + var(--scene-height)))}
+ [data-cover=river] .loading-cover-shell{margin:0 auto;width:100%;justify-content:flex-end;gap:5svh;padding:80px 12px max(6svh,28px)}
+ [data-cover=river] .loading-cover-title{font-size:clamp(56px,14vw,112px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-cover=river] .loading-cover-shell{width:50%;margin-left:1%;gap:17px;padding:20px 0}
+ [data-cover=river] .loading-cover-title{font-size:clamp(44px,13vh,68px)}
+ [data-cover=river] .loading-cover-subtitle{margin:0 0 6px}
+ [data-cover=river] .loading-cover-footer{min-height:0}
+ [data-cover=river] .loading-cover-start{min-height:45px}
+ [data-cover=river] .loading-cover-audio{margin-top:12px}
+}
+/* Keep controls in the same left column through the opening and history cycle. */
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .loading-cover-shell{margin-left:1vw;width:min(31vw,520px)}
+ [data-cover=river] .loading-cover-title{font-size:min(6.5vw,13vh,108px);gap:1vw}
+ [data-cover=river] .loading-cover-scenario{font-size:clamp(12px,1.35vw,20px)}
+ [data-cover=river] .cover-painting{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
+ [data-cover=river] .history-slide[src$="/baima.webp"]{object-position:52% top}
+ [data-cover=river] .history-slide[src$="/changban.webp"]{object-position:54% top}
+}
+@media(max-aspect-ratio:1/1){
+ /* Keep the pursuing riders at left and the raised spear at right in frame. */
+ [data-cover=river] .history-slide:is([src$="/baima.webp"],[src$="/changban.webp"]){
+  --scene-height:min(56.25vw,34svh);
+  object-position:50% top;
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.89),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
+}
+/* Anchor the upper rim of the ceremonial crown even on ultra-wide screens. */
+[data-cover=river] .cover-painting[src$="/record-020.webp"]{object-position:82% 9%}
+[data-cover=river] .cover-painting[src$="/record-154.webp"]{object-position:58% 14%}
+[data-cover=river] .cover-painting[src$="/record-163.webp"]{object-position:62% 12%}
+[data-cover=river] .cover-painting[src$="/record-188.webp"]{object-position:80% 18%}
+[data-cover=river] .cover-painting[src$="/record-004.webp"]{object-position:79% 24%}
+[data-cover=river] .cover-painting[src$="/record-062.webp"]{object-position:53% 22%}
+[data-cover=river] .cover-painting[src$="/record-068.webp"]{object-position:78% 8%}
+[data-cover=river] .cover-painting[src$="/record-106.webp"]{object-position:70% 28%}
+[data-cover=river] .cover-painting[src$="/record-143.webp"]{object-position:84% 9%}
+[data-cover=river] .cover-painting[src$="/ganlu.webp"]{object-position:96% 12%}
+[data-cover=river] .history-slide[src$="/record-134.webp"]{object-position:96% 24%}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .history-slide[src$="/record-134.webp"]{
+  --scene-height:min(56.25vw,34svh);
+  object-position:50% top
+ }
+}
+/* The horizontal halberd sits low. The upright tips are near the upper edge. */
+[data-cover=river] .history-slide[src$="/record-012.webp"]{object-position:65% 60%}
+[data-cover=river] .history-slide:is([src$="/198-03.webp"],[src$="/record-169.webp"]){object-position:60% top}
+/* Keep both guards drawing the bar clear of the title controls. */
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  padding-left:20vw;object-position:15% 32%;
+  mask-image:linear-gradient(90deg,transparent 20%,#000 31%)
+ }
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  padding-left:32vw;object-position:23% 32%;
+  padding-block:max(0px,calc(50vh - 22vw));
+  mask-image:linear-gradient(90deg,transparent 32%,#000 44%)
+ }
+}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  --scene-height:min(61vw,26svh);
+  object-position:40% top;
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.83),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
+}
+[data-cover=river] .history-slide[src$="/211-07-tongguan.webp"]{object-position:59% 28%}
+/* Keep the reclining hand, moon and tiger tokens together, and the
+   headdress above the young ruler in the study scene. */
+[data-cover=river] .cover-painting[src$="/191-10.webp"]{object-position:87% 23%}
+[data-cover=river] .cover-painting[src$="/record-155.webp"]{object-position:76% 12%}
+/* Keep Zhang Ni beyond the title column and Li Jian inside the right edge. */
+@media(max-aspect-ratio:1/1){
+ /* The title begins at 31svh. Keep the presented seal above it. */
+ [data-cover=river] .cover-painting[src$="/record-179.webp"]{
+  --scene-top:max(60px,calc(env(safe-area-inset-top) + 52px));
+  --scene-height:clamp(96px,calc(31svh - var(--scene-top)),68vw);
+  padding-inline:max(0px,calc(50vw - var(--scene-height) * 8 / 9));object-position:75% center
+ }
+}
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .cover-painting[src$="/record-179.webp"]{
+  --didao-left:max(16vw,calc(100vw - 177.78vh));
+  padding-left:var(--didao-left);padding-block:max(0px,calc(50vh - 23.625vw));
+  mask-image:linear-gradient(90deg,transparent var(--didao-left),black calc(var(--didao-left) + min(10vw,20vh)))
+ }
+}
+[data-cover=river] .history-slide:is([src$="/234-02.webp"],[src$="/235-01.webp"]){object-position:52% 20%}
+[data-cover=river] .history-slide:is([src$="/longzhong.webp"],[src$="/227-02.webp"],
+ [src$="/225-07.webp"],[src$="/record-064.webp"],[src$="/207-09.webp"]){object-position:70% 22%}
+[data-cover=river] .history-slide:is([src$="/record-038.webp"],[src$="/record-067.webp"],
+ [src$="/record-158.webp"],[src$="/record-160.webp"],[src$="/record-162.webp"],
+ [src$="/record-137.webp"],[src$="/wooden-ox.webp"],[src$="/eight-formations.webp"]){object-position:60% 16%}
+[data-cover=river] .history-slide:is([src$="/record-074.webp"],[src$="/record-197.webp"]){object-position:96% 20%}
+.history-slide{animation:history-dissolve 1.5s linear both}
+[data-cover=river] .cover-painting[src$="/spring-town.webp"]{object-position:88% 30%}
+[data-cover=river] .cover-painting[src$="/changshe.webp"]{object-position:89% 45%}
+[data-cover=river] .cover-painting[src$="/guangzong.webp"]{object-position:69% 20%}
+[data-cover=river] .cover-painting[src$="/winter-beacon.webp"]{object-position:80% top}
+[data-cover=river] .cover-painting[src$="/river-dusk.webp"]{object-position:92% top}
+/* Keep the banners clear of the fixed title and audio controls. */
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .cover-painting[src$="/guangzong.webp"]{object-position:32% 20%}
+ [data-cover=river] .cover-painting[src$="/river-dusk.webp"]{
+  padding-top:max(48px,calc(50vh - 31.25vw));
+ }
+}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .history-slide:is([src$="/changshe.webp"],[src$="/217-07.webp"]){
+  --scene-height:min(56.25vw,26svh);
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.81),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
+}
+[data-cover=river] .cover-painting[src$="/zhang-jiao.webp"]{object-position:78% 26%}
+/* Preserve the 陸 standard on the right and the burning camps above the valley. */
+[data-cover=river] .history-slide[src$="/history/yiling.webp"]{object-position:100% 25%}
+.history-slide.leaving{animation:history-return 1.5s linear both}
+@keyframes history-dissolve{from{opacity:0}to{opacity:1}}
+@keyframes history-return{to{opacity:0}}
+
+/* The slideshow still advances without a dissolve in reduced-motion mode. */
+#game-loading-cover[data-motion=still] .history-slide{animation:none}

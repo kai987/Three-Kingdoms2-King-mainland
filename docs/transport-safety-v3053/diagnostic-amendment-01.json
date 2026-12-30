@@ -1,0 +1,9 @@
+{
+  "schema": "tk2-v3053-diagnostic-amendment-v1",
+  "protocol_commit": "aedc4962",
+  "previous_driver_commit": "0123add1",
+  "change": "Exploratory adjacency is computed only where both route endpoints are currently established campaign cities. Reuse the existing map topology and live ownership for all such routes.",
+  "failure": "The experimental observer read an unestablished map-only node xinxing from the live city dictionary during the decision call; the first command rolled back before selection. All three interrupted attempts and their opening envelopes are retained.",
+  "execution_impact": "Only the failed experimental windows rerun after this amendment. No candidate results were collected. Rations, allowed routes, candidate set, interventions, baselines, guards, and 12-turn window remain frozen. The separately running historical B0 replay does not use this hook.",
+  "evidence_metadata": "Record the serialized opening catalog identity directly from its save envelope."
+}

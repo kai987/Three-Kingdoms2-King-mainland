@@ -1,0 +1,140 @@
+GIS 西江 41070954 41109275 530 504 17 2.795 0.0 530 113.25625 22.39792
+GIS 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+GIS 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+GIS 流溪河 41066510 41073910 86 78 0 0.28 0.0 86 113.40625 23.09792
+GIS 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+spring-world 西江 41070954 41109275 530 502 13 1.667 0.0 517 113.25625 22.39792
+spring-world 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-world 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-world 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+spring-world 潭江 41111469 41106889 120 111 0 0.667 0.471 120 113.00208 22.44792
+spring-expanded 西江 41070954 41109275 530 502 16 1.491 0.0 517 113.25625 22.39792
+spring-expanded 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-expanded 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-expanded 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+spring-expanded 潭江 41111469 41106889 120 113 0 0.667 0.333 120 113.00208 22.44792
+spring-detail 西江 41070954 41109275 530 504 9 1.398 0.0 516 113.25625 22.39792
+spring-detail 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-detail 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-detail 流溪河 41066510 41073910 86 77 0 0.28 0.0 86 113.40625 23.09792
+spring-detail 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+summer-world 西江 41070954 41109275 530 512 0 0.667 0.0 508 113.25625 22.39792
+summer-world 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+summer-world 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+summer-world 流溪河 41066510 41073910 86 80 0 0.667 0.0 86 113.40625 23.09792
+summer-world 潭江 41111469 41106889 120 113 0 0.333 0.333 120 113.00208 22.44792
+summer-expanded 西江 41070954 41109275 530 510 0 0.745 0.0 511 113.25625 22.39792
+summer-expanded 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+summer-expanded 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+summer-expanded 流溪河 41066510 41073910 86 76 0 0.333 0.0 86 113.40625 23.09792
+summer-expanded 潭江 41111469 41106889 120 115 0 0.471 0.471 120 113.00208 22.44792
+summer-detail 西江 41070954 41109275 530 517 0 0.488 0.0 507 113.25625 22.39792
+summer-detail 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+summer-detail 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+summer-detail 流溪河 41066510 41073910 86 77 0 0.28 0.0 86 113.40625 23.09792
+summer-detail 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+autumn-world 西江 41070954 41109275 530 502 13 1.7 0.0 517 113.25625 22.39792
+autumn-world 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+autumn-world 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+autumn-world 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+autumn-world 潭江 41111469 41106889 120 113 0 0.471 0.471 120 113.00208 22.44792
+autumn-expanded 西江 41070954 41109275 530 502 18 1.795 0.0 517 113.25625 22.39792
+autumn-expanded 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+autumn-expanded 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+autumn-expanded 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+autumn-expanded 潭江 41111469 41106889 120 115 0 0.333 0.333 120 113.00208 22.44792
+autumn-detail 西江 41070954 41109275 530 504 10 1.365 0.0 516 113.25625 22.39792
+autumn-detail 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+autumn-detail 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+autumn-detail 流溪河 41066510 41073910 86 77 0 0.258 0.0 86 113.40625 23.09792
+autumn-detail 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+winter-world 西江 41070954 41109275 530 502 18 1.795 0.0 517 113.25625 22.39792
+winter-world 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+winter-world 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+winter-world 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+winter-world 潭江 41111469 41106889 120 115 0 0.333 0.333 120 113.00208 22.44792
+winter-expanded 西江 41070954 41109275 530 502 19 2.848 0.0 530 113.25625 22.39792
+winter-expanded 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+winter-expanded 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+winter-expanded 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+winter-expanded 潭江 41111469 41106889 120 115 0 0.333 0.333 120 113.00208 22.44792
+winter-detail 西江 41070954 41109275 530 504 10 1.352 0.0 516 113.25625 22.39792
+winter-detail 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+winter-detail 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+winter-detail 流溪河 41066510 41073910 86 76 0 0.28 0.0 86 113.40625 23.09792
+winter-detail 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+cangwu@611,793 [1023.9375, 796.3125] [1023.062, 796.562] 0 1 1
+nanhai@737,796 [1075.1875, 806.5625] [1074.062, 807.188] 0 1 1
+nanhai@796,824 [1080.8125, 829.1875] [1081.438, 829.688] 0 1 1
+gaoliang@716,852 [1035.5625, 848.3125] [1034.688, 849.562] 0 1 1
+patna 5.48 GIS False 0.0
+patna 5.54 GIS True 0.0
+mekong 5.48 GIS False 0.0
+mekong 5.54 GIS True 0.0
+irrawaddy 5.48 GIS False 0.0
+irrawaddy 5.54 GIS True 0.0
+bengal 5.48 GIS False 0.0
+bengal 5.54 GIS True 0.0
+All eight endpoints reach the external ocean, including both Patna samples
+patna spring detail True 0.0
+mekong spring detail True 1.0
+irrawaddy spring detail True 0.0
+bengal spring detail True 0.0
+patna spring expanded True 0.0
+mekong spring expanded True 1.0
+irrawaddy spring expanded True 0.0
+bengal spring expanded True 0.0
+patna spring world True 0.0
+mekong spring world True 1.0
+irrawaddy spring world True 0.0
+bengal spring world True 0.0
+patna summer detail True 0.0
+mekong summer detail True 1.0
+irrawaddy summer detail True 0.0
+bengal summer detail True 0.0
+patna summer expanded True 0.0
+mekong summer expanded True 1.0
+irrawaddy summer expanded True 0.0
+bengal summer expanded True 0.0
+patna summer world True 0.0
+mekong summer world True 0.0
+irrawaddy summer world True 0.0
+bengal summer world True 0.0
+patna autumn detail True 0.0
+mekong autumn detail True 1.0
+irrawaddy autumn detail True 0.0
+bengal autumn detail True 0.0
+patna autumn expanded True 0.0
+mekong autumn expanded True 1.0
+irrawaddy autumn expanded True 0.0
+bengal autumn expanded True 0.0
+patna autumn world True 0.0
+mekong autumn world True 1.0
+irrawaddy autumn world True 0.0
+bengal autumn world True 0.0
+patna winter detail True 0.0
+mekong winter detail True 1.0
+irrawaddy winter detail True 0.0
+bengal winter detail True 0.0
+patna winter expanded True 0.0
+mekong winter expanded True 1.0
+irrawaddy winter expanded True 0.0
+bengal winter expanded True 0.0
+patna winter world True 0.0
+mekong winter world True 1.0
+irrawaddy winter world True 0.0
+bengal winter world True 0.0
+checked 56 observations; 40 verified files
+spring eqc-6-5 50218 true true
+spring world 1699 true true
+spring expanded 1691 true true
+summer eqc-6-5 50217 true true
+summer world 1715 true true
+summer expanded 1713 true true
+autumn eqc-6-5 50151 true true
+autumn world 1673 true true
+autumn expanded 1680 true true
+winter eqc-6-5 50226 true true
+winter world 1681 true true
+winter expanded 1684 true true
+marine samples on dry land / all samples 0 232566

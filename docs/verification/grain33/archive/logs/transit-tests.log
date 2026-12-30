@@ -1,0 +1,98 @@
+test_annual_rates_and_no_expiry (test_remake_grain_rotation.GrainRotation.test_annual_rates_and_no_expiry) ... ok
+test_city_pay_never_uses_old_grain (test_remake_grain_rotation.GrainRotation.test_city_pay_never_uses_old_grain) ... ok
+test_climate_maintenance_and_processing (test_remake_grain_rotation.GrainRotation.test_climate_maintenance_and_processing) ... ok
+test_development_protects_new_arrivals_after_planning (test_remake_grain_rotation.GrainRotation.test_development_protects_new_arrivals_after_planning) ... ok
+test_dispatch_and_low_cash_donor (test_remake_grain_rotation.GrainRotation.test_dispatch_and_low_cash_donor) ... ok
+test_lean_sale_and_fresh_purchase_are_finite (test_remake_grain_rotation.GrainRotation.test_lean_sale_and_fresh_purchase_are_finite) ... ok
+test_local_floor_and_priority (test_remake_grain_rotation.GrainRotation.test_local_floor_and_priority) ... ok
+test_merchant_age_and_claim (test_remake_grain_rotation.GrainRotation.test_merchant_age_and_claim) ... ok
+test_post_and_captured_stock (test_remake_grain_rotation.GrainRotation.test_post_and_captured_stock) ... ok
+test_quality_fifo_and_same_turn_crop (test_remake_grain_rotation.GrainRotation.test_quality_fifo_and_same_turn_crop) ... ok
+test_road_suppliers_share_permissions_but_refresh_after_diplomacy (test_remake_grain_rotation.GrainRotation.test_road_suppliers_share_permissions_but_refresh_after_diplomacy) ... ok
+test_salvage_preserves_lots_and_new_month_once (test_remake_grain_rotation.GrainRotation.test_salvage_preserves_lots_and_new_month_once) ... ok
+test_save_policy_and_views (test_remake_grain_rotation.GrainRotation.test_save_policy_and_views) ... ok
+test_stale_or_malformed_stock_rejected (test_remake_grain_rotation.GrainRotation.test_stale_or_malformed_stock_rejected) ... ok
+test_transport_conquest_and_repeated_market_sale (test_remake_grain_rotation.GrainRotation.test_transport_conquest_and_repeated_market_sale) ... ok
+test_twelve_year_closed_store_matches_rolling_forecast (test_remake_grain_rotation.GrainRotation.test_twelve_year_closed_store_matches_rolling_forecast)
+Beyond the five-year wars, cross the seventh year without any resets. ... ok
+test_ai_dispatches_and_both_units_finish_without_hunger (test_remake_transport_safety.RoadSafetyTests.test_ai_dispatches_and_both_units_finish_without_hunger) ... ok
+test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) ... 
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='badong') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-211') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-212') ... FAIL
+  test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='jiameng') ... FAIL
+test_escort_uses_the_other_lawful_end_if_the_original_donor_changes_owner (test_remake_transport_safety.RoadSafetyTests.test_escort_uses_the_other_lawful_end_if_the_original_donor_changes_owner) ... ok
+test_funded_exit_leaves_the_enemy_node_without_a_rescue_order (test_remake_transport_safety.RoadSafetyTests.test_funded_exit_leaves_the_enemy_node_without_a_rescue_order) ... ok
+test_mode_and_compact_round_trip_keep_new_campaign_opt_in (test_remake_transport_safety.RoadSafetyTests.test_mode_and_compact_round_trip_keep_new_campaign_opt_in) ... ok
+test_real_road_recovery_and_sender_return (test_remake_transport_safety.RoadSafetyTests.test_real_road_recovery_and_sender_return) ... ok
+test_recalled_escort_releases_bookings_after_legal_return (test_remake_transport_safety.RoadSafetyTests.test_recalled_escort_releases_bookings_after_legal_return) ... ok
+test_same_turn_policy_change_rejects_stale_quote_atomically (test_remake_transport_safety.RoadSafetyTests.test_same_turn_policy_change_rejects_stale_quote_atomically) ... ok
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='badong')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 47, 'sta[112 chars]386}} != {'turn': 47, 'action': 'observe_turn', 'sta[112 chars]386}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 2386, 'state': 1548656693},
+-  'state': '18f3607449bec59e8a67a0b85b81a86f89cafbd1cc12b16d4156b3ced67fd570',
++  'state': '20e0e17f525fe45a1ce406743a501f69560c6dede6f4962838712f16ef0c57fe',
+   'turn': 47}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-211')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 13, 'sta[110 chars]584}} != {'turn': 13, 'action': 'observe_turn', 'sta[110 chars]584}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 584, 'state': 791627278},
+-  'state': '8215acbe994de3bf4737419a0672f948bbfbc0770b4bdd8f0e6b31fc41aafbff',
++  'state': '3ce89beaa16e4fb1b1c659b74280ef6d414ecbbd4f4030a4d0f633a404369fb7',
+   'turn': 13}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='guangling-212')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 9, 'stat[110 chars]306}} != {'turn': 9, 'action': 'observe_turn', 'stat[110 chars]306}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 306, 'state': 2320218954},
+-  'state': '706c04f9df0ede43f7378eecf7b08f1e005701c7569cf1fae0d36a8c8b386f68',
++  'state': '391ad1c008fcfeb3e4f116f1500ec4a375eea0bc8430331f43671c389332ab9d',
+   'turn': 9}
+
+======================================================================
+FAIL: test_archived_safe_receipt_boundaries_through_real_observer_commands (test_remake_transport_safety.RoadSafetyTests.test_archived_safe_receipt_boundaries_through_real_observer_commands) (case='jiameng')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_transport_safety.py", line 233, in test_archived_safe_receipt_boundaries_through_real_observer_commands
+    self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         state=digest(doc),rng=doc['rng']),expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'action': 'observe_turn', 'turn': 6, 'stat[110 chars]205}} != {'turn': 6, 'action': 'observe_turn', 'stat[110 chars]205}}
+  {'action': 'observe_turn',
+   'rng': {'draws': 205, 'state': 3353227441},
+-  'state': 'a3bb6ae4a816be32f3ce3411db3d9566add4fc24c7f2474d38450d2d7f49137b',
++  'state': '885badb2ba7b653d155706c99ccb07d1c0feec75c75307b198c5cb0666633fed',
+   'turn': 6}
+
+----------------------------------------------------------------------
+Ran 24 tests in 32.089s
+
+FAILED (failures=4)

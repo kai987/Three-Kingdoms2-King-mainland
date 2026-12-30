@@ -1,0 +1,7 @@
+525 unique curves, 6310 verified records
+[('敦煌', 133720, 133720), ('夫餘', 125139, 123960), ('挹婁', 107748, 160069), ('東沃沮', 40807, 49364)]
+GIS fills 6310 misses []
+GIS desktop / mobile and pre-division controls OK
+208 red cliffs, all 210 game SVG paths match GIS
+{"viewport":{"width":1420,"height":920},"touch":false,"opening":"208-10","common":142,"campaign":"mainland","territories":142,"population":142,"dunhuang":"133720","jiangxia":"20072","errors":[]}
+{"viewport":{"width":390,"height":844},"touch":true,"opening":"208-10","common":142,"campaign":"full","territories":210,"population":210,"dunhuang":"133720","jiangxia":"20072","errors":[]}

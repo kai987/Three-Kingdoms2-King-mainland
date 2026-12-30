@@ -1,0 +1,219 @@
+{
+ "towns1": {
+  "sha256": "f1d8a0fb859af5a8e7def6ee50bd02907d039d45f643836763841c51af23a668",
+  "w": 1254,
+  "h": 1254,
+  "sprites": {
+   "town-bactria": {
+    "l": 8,
+    "t": 36,
+    "width": 401,
+    "height": 335,
+    "side": 407
+   },
+   "town-oasis": {
+    "l": 9,
+    "t": 441,
+    "width": 400,
+    "height": 337,
+    "side": 406
+   },
+   "town-southern": {
+    "l": 422,
+    "t": 436,
+    "width": 410,
+    "height": 344,
+    "side": 416
+   },
+   "town-lanka": {
+    "l": 845,
+    "t": 430,
+    "width": 401,
+    "height": 350,
+    "side": 407
+   },
+   "town-steppe": {
+    "l": 7,
+    "t": 854,
+    "width": 404,
+    "height": 348,
+    "side": 410
+   },
+   "town-highland": {
+    "l": 424,
+    "t": 844,
+    "width": 406,
+    "height": 359,
+    "side": 412
+   },
+   "town-taiga": {
+    "l": 844,
+    "t": 849,
+    "width": 400,
+    "height": 358,
+    "side": 406
+   }
+  }
+ },
+ "towns2": {
+  "sha256": "f232a98b351f255e642fe7cc28a3c4f8848e9c2e86d8e793515ab8716582b808",
+  "w": 1254,
+  "h": 1254,
+  "sprites": {
+   "town-yayoi": {
+    "l": 13,
+    "t": 30,
+    "width": 391,
+    "height": 360,
+    "side": 397
+   },
+   "town-fortress": {
+    "l": 426,
+    "t": 37,
+    "width": 404,
+    "height": 356,
+    "side": 410
+   },
+   "town-samhan": {
+    "l": 850,
+    "t": 45,
+    "width": 394,
+    "height": 346,
+    "side": 400
+   },
+   "town-pyu": {
+    "l": 6,
+    "t": 439,
+    "width": 406,
+    "height": 349,
+    "side": 412
+   },
+   "town-mekong": {
+    "l": 425,
+    "t": 440,
+    "width": 402,
+    "height": 350,
+    "side": 408
+   },
+   "town-cham": {
+    "l": 844,
+    "t": 434,
+    "width": 401,
+    "height": 355,
+    "side": 407
+   },
+   "town-islands": {
+    "l": 14,
+    "t": 849,
+    "width": 390,
+    "height": 382,
+    "side": 396
+   },
+   "town-upland": {
+    "l": 424,
+    "t": 851,
+    "width": 405,
+    "height": 374,
+    "side": 411
+   },
+   "town-woodland": {
+    "l": 848,
+    "t": 863,
+    "width": 394,
+    "height": 364,
+    "side": 400
+   }
+  }
+ },
+ "kushan": {
+  "sha256": "2522e800d5864a120ea5e8c067c3c7e444630a918a6c4731809a26765c313e55",
+  "w": 1254,
+  "h": 1254,
+  "sprites": {
+   "town-gandhara": {
+    "l": 4,
+    "t": 11,
+    "width": 615,
+    "height": 591,
+    "side": 621
+   },
+   "town-mathura": {
+    "l": 634,
+    "t": 41,
+    "width": 617,
+    "height": 563,
+    "side": 623
+   },
+   "town-taxila": {
+    "l": 6,
+    "t": 655,
+    "width": 611,
+    "height": 577,
+    "side": 617
+   },
+   "town-ganges": {
+    "l": 633,
+    "t": 647,
+    "width": 616,
+    "height": 585,
+    "side": 622
+   }
+  }
+ },
+ "quays": {
+  "sha256": "33db7f3aefdb8e154916c700eb9982ef0ec154b0e78df182857a3932033a43d5",
+  "w": 1254,
+  "h": 1254,
+  "sprites": {
+   "port-yayoi": {
+    "l": 5,
+    "t": 2,
+    "width": 407,
+    "height": 411,
+    "side": 417
+   },
+   "port-samhan": {
+    "l": 839,
+    "t": 17,
+    "width": 409,
+    "height": 396,
+    "side": 415
+   },
+   "port-india": {
+    "l": 5,
+    "t": 427,
+    "width": 408,
+    "height": 404,
+    "side": 414
+   },
+   "port-lanka": {
+    "l": 420,
+    "t": 425,
+    "width": 402,
+    "height": 406,
+    "side": 412
+   },
+   "port-pyu": {
+    "l": 7,
+    "t": 833,
+    "width": 411,
+    "height": 417,
+    "side": 423
+   },
+   "port-mekong": {
+    "l": 419,
+    "t": 845,
+    "width": 414,
+    "height": 406,
+    "side": 420
+   },
+   "port-islands": {
+    "l": 840,
+    "t": 832,
+    "width": 405,
+    "height": 419,
+    "side": 425
+   }
+  }
+ }
+}

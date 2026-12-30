@@ -1,0 +1,8 @@
+[ '', '丹陽 · 野戰\n第2巡' ]
+page.waitForFunction: Timeout 60000ms exceeded.
+    at step (docs/verification/map-543/commands.cjs:41:15)
+    at async commandChecks (docs/verification/map-543/commands.cjs:47:4)
+    at async docs/verification/map-543/commands.cjs:90:3 {
+  log: [],
+  name: 'TimeoutError'
+}

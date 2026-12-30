@@ -1,0 +1,28 @@
+bank adjustment tsushima [1489.54, 474.0] [1488.8125, 474.0625]
+bank adjustment iki [1501.5, 487.5] [1501.4375, 487.4375]
+bank adjustment sidiao [826.28, 1546.5] [826.1875, 1546.5625]
+bank adjustment mathura [146.9, 675.9] [146.8125, 675.9375]
+bank adjustment buyeo [1418.04, 180.9] [1418.3125, 180.9375]
+bank adjustment saketa [265.2, 696.0] [264.0625, 697.4375]
+bank adjustment kausambi [243.88, 739.8] [244.1875, 738.8125]
+bank adjustment huangzhong [759.98, 399.6] [759.3125, 400.1875]
+bank adjustment liangshao [734.24, 432.6] [738.1875, 433.6875]
+bank adjustment zhangzhung [202.8, 555.6] [202.5625, 556.4375]
+seats 54
+sea gaya:tsushima:sea 41
+sea tsushima:iki:sea 33
+sea iki:matsura:sea 16
+sea na:toma:sea 162
+sea toma:yamatai:sea 28
+sea linyi:oceo:sea 268
+sea oceo:dunxun:sea 185
+sea panpan:langyaxiu:sea 90
+sea langyaxiu:sidiao:sea 231
+sea sidiao:yediao:sea 128
+sea dunxun:ksetra:sea 173
+sea ksetra:tamralipti:sea 187
+sea tamralipti:madurai:sea 303
+sea madurai:anuradhapura:sea 35
+sea anuradhapura:dunxun:sea 657
+towns ports roads voyages sheets 214 145 569 324 48
+GPKG [('seats', 5890), ('ports', 145), ('roads', 569), ('passes', 256), ('crossings', 565), ('piers', 158), ('ferries', 220), ('approaches', 6), ('lanes', 328), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 434), ('valleys', 3)]

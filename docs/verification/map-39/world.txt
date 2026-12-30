@@ -1,0 +1,19 @@
+world chart exit codes, control 1 current 1
+node:assert:128
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: okjeo
+
+true !== false
+
+    at tests/test_remake_world_chart.cjs:155:10)
+node:assert:128
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: okjeo
+
+true !== false
+
+    at tests/test_remake_world_chart.cjs:155:10)

@@ -1,0 +1,169 @@
+shoulder {"centre":[188,149,92,240],"upper":[115,123,62,207],"lower":[76,101,41,197],"outside":[0,0,0,0],"river":[0,0,0,0],"shore":[162,128,81,142],"cached":true}
+unchanged paint b50fcf268f914582c8cdb3cad10393695395fb906cef544726d0f5e3e1452001
+extent 30 inputs 58 unchanged outputs
+canal-render 15 inputs 21 unchanged outputs
+map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+map_detail
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map_harbours
+Harbour overlays, dates, projections, relay and cache reuse verified
+map_extent
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4715531
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4715532
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4715530
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4715530
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4715531
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4715532
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4715534
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4715535
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4715534
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+map_actions
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+map_fort_sites
+Map 3.16 · 228 dated fort sites, 214 nodes, 30 openings × 2 projections, one lookup per node per chart
+map_trails
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+map_bridge_fit
+Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed
+map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+map_ramps
+Map 3.19: both travel directions, G1 ramps, crossings, barriers, paired bridge and three detail areas passed
+map_chibi
+Map 3.17 · 11 period checks, 360 wharf registrations and both directions of three network junctions passed
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 47.799s
+
+OK

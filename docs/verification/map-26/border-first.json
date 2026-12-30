@@ -1,0 +1,264 @@
+[
+  {
+    "rounded": 6395,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4560,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "1940c6a08f7e3339a398143f0c89eb30d71f5d022fcb7fc1c1c471e5e920a5fd",
+    "scenarios": [
+      "184-02"
+    ]
+  },
+  {
+    "rounded": 6436,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4593,
+    "gaps": [
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "be3973b5db3d4b363f6b6e682dd44e84a91530aa3bc3916ed69c4285c532b2dc",
+    "scenarios": [
+      "188-06",
+      "190-01",
+      "191-10"
+    ]
+  },
+  {
+    "rounded": 6499,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4621,
+    "gaps": [
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "f79620716d675dc2bbc928721138aaf95fd46d7c9e5d03a6e3776b683d09b743",
+    "scenarios": [
+      "194-06"
+    ]
+  },
+  {
+    "rounded": 6633,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4708,
+    "gaps": [
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "8943a034bda466e0662d8275e3aadfda4adb707d8d7c1391e43dfe8b8de73432",
+    "scenarios": [
+      "196-06",
+      "198-03"
+    ]
+  },
+  {
+    "rounded": 6661,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4755,
+    "gaps": [
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "a749a4e53944757b8f83130a22567b0516fce73a9efe2f9ec2873b41b4d6714a",
+    "scenarios": [
+      "197-07"
+    ]
+  },
+  {
+    "rounded": 6675,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4722,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "27bd923b817ca4754937c9868069fbe08104591625d96cc74beafc0edb1fb4aa",
+    "scenarios": [
+      "200-01",
+      "202-06"
+    ]
+  },
+  {
+    "rounded": 6703,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4769,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "3a055a157688cc443893e1779cf76ff390c5681e1a1c77704fd5856441134219",
+    "scenarios": [
+      "201-05"
+    ]
+  },
+  {
+    "rounded": 6709,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4744,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "945f7e761eb5280f6c714b16431fd455dab587d126436c9e7e6bd37bcbc804db",
+    "scenarios": [
+      "207-09"
+    ]
+  },
+  {
+    "rounded": 6765,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4822,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "b1b9afceb0692a1a5c1bea876c41cea309b7531c5e9e0c71540d0a9fbda8db12",
+    "scenarios": [
+      "208-10",
+      "209-06",
+      "210-11",
+      "211-07-tongguan",
+      "212-06",
+      "212-12"
+    ]
+  },
+  {
+    "rounded": 6825,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4891,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "178edd1b042d27727b170d8a3fd8dc1047d1be317699d59fbfbaebb16323e5ea",
+    "scenarios": [
+      "215-08",
+      "217-07"
+    ]
+  },
+  {
+    "rounded": 6843,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4904,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "53ab319147e9bb94c4d45f32cc5b0e4ac130d7d834722d6ff2fd5ae6fdacd362",
+    "scenarios": [
+      "219-07"
+    ]
+  },
+  {
+    "rounded": 6902,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4919,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "b9440758f4d8ae120ee265faec6eb2a15030e1bffbd02b3c5270dcb020a3b982",
+    "scenarios": [
+      "221-07"
+    ]
+  },
+  {
+    "rounded": 6916,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4923,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "c84a615a9301e40d57ef580fb6de8d6b49ef863727ca1d63f80b9675079590c0",
+    "scenarios": [
+      "225-07",
+      "227-02",
+      "234-02",
+      "235-01",
+      "238-01"
+    ]
+  },
+  {
+    "rounded": 6959,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4957,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "29539574952d2bf5a6ff7a1eb9a6170be679f0c5d59e91bf0e76278adf8631e3",
+    "scenarios": [
+      "249-01"
+    ]
+  },
+  {
+    "rounded": 7061,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4990,
+    "gaps": [
+      105301,
+      115774
+    ],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "bf40ada7d6229fbd99f8315d6bcc8caf12b39ab09de2298502e3fefc4726d4ab",
+    "scenarios": [
+      "263-05"
+    ]
+  }
+]

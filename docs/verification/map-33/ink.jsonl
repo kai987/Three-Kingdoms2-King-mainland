@@ -1,0 +1,4 @@
+{"file":"map-wide","samples":[5040,960,960],"before":{"blue":[485,461,908],"surface":[476,461,908]},"after":{"blue":[9,457,817],"surface":[0,457,817]}}
+{"file":"map-regions","samples":[5040,960,960],"before":{"blue":[512,459,904],"surface":[507,459,904]},"after":{"blue":[1,458,848],"surface":[0,458,848]}}
+{"file":"map-detail/eqc-3-1","samples":[5040,960,960],"before":{"blue":[607,396,895],"surface":[421,384,895]},"after":{"blue":[76,418,781],"surface":[12,408,781]}}
+{"file":"map-detail/laea-1-1","samples":[5040,960,960],"before":{"blue":[605,372,898],"surface":[406,369,898]},"after":{"blue":[56,415,796],"surface":[7,409,796]}}

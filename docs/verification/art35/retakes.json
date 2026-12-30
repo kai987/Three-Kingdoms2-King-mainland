@@ -1,0 +1,58 @@
+{
+ "e001": [
+  "local-wuhuan-20",
+  "local-wuhuan-22",
+  "local-matsura-25",
+  "local-fumi-24",
+  "local-sasan-23",
+  "local-vijayapuri-12",
+  "local-baekje-18",
+  "local-dayuan-3",
+  "local-sasan-21",
+  "local-danhan-11",
+  "local-gaya-20",
+  "local-taxila-24"
+ ],
+ "e002": [
+  "local-pyu-19",
+  "local-pyu-20",
+  "local-zhangzhung-8",
+  "local-pyu-21",
+  "local-pyu-23",
+  "local-tamralipti-23",
+  "local-cheshi-22",
+  "local-cheshi-25",
+  "local-sasan-22",
+  "local-dayuan-20",
+  "local-wucha-21",
+  "local-saro-19"
+ ],
+ "e003": [
+  "local-taxila-19",
+  "local-zhangzhung-25",
+  "local-gaya-21",
+  "local-sasan-21",
+  "local-vijayapuri-12",
+  "local-baekje-18",
+  "local-dayuan-3",
+  "local-pyu-19",
+  "local-pyu-20",
+  "local-pyu-21",
+  "local-pyu-23",
+  "local-sasan-22"
+ ],
+ "f001": [
+  "local-wuhuan-22",
+  "local-pyu-21",
+  "local-cheshi-22",
+  "local-wuhuan-22",
+  "local-pyu-21",
+  "local-cheshi-22",
+  "local-wuhuan-22",
+  "local-pyu-21",
+  "local-cheshi-22",
+  "local-wuhuan-22",
+  "local-pyu-21",
+  "local-cheshi-22"
+ ]
+}

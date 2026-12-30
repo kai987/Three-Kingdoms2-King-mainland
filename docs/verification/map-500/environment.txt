@@ -1,0 +1,11 @@
+python 3.13.16
+cv2 4.13.0
+numpy 2.2.2
+rasterio 1.4.3
+scipy 1.15.2
+shapely 2.1.2
+fiona 1.10.1
+skimage 0.25.2
+networkx 3.5
+node v23.7.0 sharp 0.35.6 libvips 8.18.8
+Playwright 1.64.1 Chromium, 1440x900 / 390x844 / 844x390

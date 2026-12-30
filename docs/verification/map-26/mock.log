@@ -1,0 +1,28 @@
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+evalmachine.<anonymous>:600
+  button.setAttribute('aria-pressed',String(weatherLayerVisible));
+                                            ^
+
+ReferenceError: weatherLayerVisible is not defined
+    at paint (evalmachine.<anonymous>:600:45)
+    at updateMapWeather (evalmachine.<anonymous>:613:2)
+    at Object.renderMap (evalmachine.<anonymous>:558:2)
+    at Object.render (tests/test_remake_map_render_cache.cjs:58:83)
+    at Object.<anonymous> (tests/test_remake_map_render_cache.cjs:289:8)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+
+Node.js v24.18.0

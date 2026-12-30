@@ -1,0 +1,14 @@
+...........................................................................................................................................F................................................................................................................
+======================================================================
+FAIL: test_ruler_and_full_friendly_cities_cannot_be_converted (test_remake_battle_objectives.BattleObjectiveTests.test_ruler_and_full_friendly_cities_cannot_be_converted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_battle_objectives.py", line 68, in test_ruler_and_full_friendly_cities_cannot_be_converted
+    self.assertIn('滿員',battle_allegiance.reason(game.state,b,t,own))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '滿員' not found in ''
+
+----------------------------------------------------------------------
+Ran 252 tests in 98.459s
+
+FAILED (failures=1)

@@ -1,0 +1,22 @@
+WASM 48 pairs, both directions, bounds, martial independence and two governor panel locales passed
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+tactic forecasts: original conversion threshold, carried-grain intervals, bilingual cost disclosure, invalid-data rejection, strict committed snapshots and pure reads passed
+chain forecasts: BFS target order, independent side ranges, mixed state clears and strict bilingual event snapshots passed
+Qimen: bilingual enemy forecasts, source pause, high count clears and strict cast/daily receipts passed
+general tactic forecasts: all14 real gates, original signed-byte5% edge, native/legacy source boundaries, range0..30, bilingual shared rules and read-only/no-random rendering passed
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+dialogue: all 209 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+library entry: disjoint actual-roster counts, chronology/pending filters, planned-placement exclusion, locale refresh, and 3 real campaigns passed
+officer choices: name/troops-first labels, full core-stat tie order before troops, virtue recruitment, stable IDs, battle overrides and pure browser/Node interface passed
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+officer selection: ten-member limit, checked uncheck, permanent blockers, destination shrink, latest-pick trimming, zero capacity, estimates and browser/Node interface passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+placement and biography UI: current TC/JP evidence, first-appearance dates/city, read-only biographies, safe sources, and historical caveats passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+{"output": "build/s30/site", "files": 4852, "bytes": 2014595638, "commit": "01cec8b8ca3807c93a7c851e67b22f8fce6fa88b", "content_sha256": "1e7da601600a341e50a6e7b435d4569a8dafbde0f74ba3f097b4abbcb3e2a3c7"}
+zh-Hant social opening, mentoring, filter, costs, gift cancellation and family projection OK
+ja social opening, mentoring, filter, costs, gift cancellation and family projection OK

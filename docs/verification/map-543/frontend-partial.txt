@@ -1,0 +1,9 @@
+Syntax OK 98
+tests/test_remake_audio.cjs
+audio: shared page mixer and cover/title scene hold, original music and one-shots, bounded loading, alias caching, fallback, mute/disposal and diagnostics passed
+tests/test_remake_audio_commands.cjs
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+tests/test_remake_autosave.cjs
+tests/test_remake_battle_controls.cjs
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+tests/test_remake_battle_enhancement.cjs

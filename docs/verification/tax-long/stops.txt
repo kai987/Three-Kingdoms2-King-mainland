@@ -1,0 +1,29 @@
+Probe before both common fixes
+208-10   stop at turn 7   city_developed rejected a valid receipt with area_gain and cost_factor
+
+Stage 14 before new city registration fix, completed turns before failure
+2 194-06 17 error KeyError 'xinping'
+2 198-03 26 error KeyError 'chengyang'
+2 197-07 50 error KeyError 'chengyang'
+2 191-10 77 error KeyError 'guangwei'
+2 207-09 11 error KeyError 'xindu'
+2 196-06 89 error KeyError 'chengyang'
+2 202-06 56 error KeyError 'daifang'
+2 201-05 95 error KeyError 'daifang'
+2 184-02 140 error KeyError 'nanan'
+2 190-01 140 error KeyError 'guangwei'
+2 212-12 2 error KeyError 'leling'
+2 212-06 20 error KeyError 'leling'
+2 211-07-tongguan 53 error KeyError 'leling'
+2 200-01 143 error KeyError 'daifang'
+2 210-11 77 error KeyError 'leling'
+2 217-07 17 error KeyError 'yiyang_runan'
+2 221-07 17 error KeyError 'ruyin'
+2 219-07 47 error KeyError 'beidi'
+2 215-08 86 error KeyError 'yiyang_runan'
+2 209-06 128 error KeyError 'leling'
+2 208-10 152 error KeyError 'leling'
+
+Stage 17 preflight before the sale type check, completed turns before failure
+5 208-10 42 error KeyError 'cargo'
+5 235-01 126 error KeyError 'cargo'

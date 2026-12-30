@@ -1,0 +1,473 @@
+[recheck]
+FFTM NOT subset; don't know how to subset; dropped
+court-inscription-text.woff2 3259 characters
+court-brush-jp.woff2 2977 characters
+court-reading.woff2 3754 characters
+game/assets/court-brush-jp.woff2: OK
+game/assets/court-inscription-text.woff2: OK
+game/assets/court-inscription.woff: OK
+game/assets/court-kai.woff: OK
+game/assets/court-miu.woff: OK
+game/assets/court-reading.woff2: OK
+Corpus SHA-256 c6a0b4d7506a6024e803b42bac6e015e4ab80544f41ee2f1aaa6a3e0ff52cf12
+3860 required code points, 603 original, 3259 added, 0 missing
+3754 matched outlines and metrics, 4 name aliases, no missing characters
+[base]
+1600 game [ '開始遊戲', '400' ] [
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 4
+  }
+]
+1600 caption [ '208年・赤壁，周瑜督戰', '400' ] [
+  {
+    familyName: 'Court Inscription Text',
+    postScriptName: 'CourtInscriptionText-Regular',
+    isCustomFont: true,
+    glyphCount: 2
+  },
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 10
+  }
+]
+844 game [ '開始遊戲', '400' ] [
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 4
+  }
+]
+844 caption [ '208年・赤壁，周瑜督戰', '600' ] [
+  {
+    familyName: 'Court Inscription Text',
+    postScriptName: 'CourtInscriptionText-Regular',
+    isCustomFont: true,
+    glyphCount: 2
+  },
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 10
+  }
+]
+[topics]
+1600 game [ '開始遊戲', '400' ] [
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 4
+  }
+]
+1600 caption [ '208年・赤壁，周瑜督戰', '400' ] [
+  {
+    familyName: 'Court Inscription Text',
+    postScriptName: 'CourtInscriptionText-Regular',
+    isCustomFont: true,
+    glyphCount: 2
+  },
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 10
+  }
+]
+army [
+  'saturate(0.48) brightness(0.72)',
+  'saturate(0.48) brightness(0.72)'
+]
+people [
+  'saturate(0.48) brightness(0.72)',
+  'saturate(0.48) brightness(0.72)'
+]
+grain [
+  'saturate(0.48) brightness(0.72)',
+  'saturate(0.48) brightness(0.72)'
+]
+844 game [ '開始遊戲', '400' ] [
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 4
+  }
+]
+844 caption [ '208年・赤壁，周瑜督戰', '400' ] [
+  {
+    familyName: 'Court Inscription Text',
+    postScriptName: 'CourtInscriptionText-Regular',
+    isCustomFont: true,
+    glyphCount: 2
+  },
+  {
+    familyName: 'Court Inscription',
+    postScriptName: 'CourtInscription-Regular',
+    isCustomFont: true,
+    glyphCount: 10
+  }
+]
+[gallery]
+1440 seven comparisons loaded
+390 seven comparisons loaded
+[final-py]
+.............................................................
+----------------------------------------------------------------------
+Ran 61 tests in 80.575s
+OK
+[text-browser]
+[WebServer] (node:8857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 2 tests using 2 workers
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtBrushJP-Regular"],"#setup-summary .court-cities":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtBrushJP-Regular","CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#date":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#utility-menu summary":["CourtInscription-Regular"]}
+{"#utility-menu #library":["CourtInscription-Regular"],"#language":["CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  1 [desktop-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (18.4s)
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  2 [touch-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (19.7s)
+  2 passed (20.8s)
+[final-browser]
+[WebServer] (node:9353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 4 tests using 2 workers
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (22.6s)
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (25.3s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.2s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (27.9s)
+  4 passed (54.9s)
+[node]
+game/data/campaigns/184-02.json: OK
+game/data/campaigns/188-06.json: OK
+game/data/campaigns/190-01.json: OK
+game/data/campaigns/191-10.json: OK
+game/data/campaigns/194-06.json: OK
+game/data/campaigns/196-06.json: OK
+game/data/campaigns/197-07.json: OK
+game/data/campaigns/198-03.json: OK
+game/data/campaigns/200-01.json: OK
+game/data/campaigns/201-05.json: OK
+game/data/campaigns/202-06.json: OK
+game/data/campaigns/207-09.json: OK
+game/data/campaigns/208-10.json: OK
+game/data/campaigns/209-06.json: OK
+game/data/campaigns/210-11.json: OK
+game/data/campaigns/211-07-tongguan.json: OK
+game/data/campaigns/212-06.json: OK
+game/data/campaigns/212-12.json: OK
+game/data/campaigns/215-08.json: OK
+game/data/campaigns/217-07.json: OK
+game/data/campaigns/219-07.json: OK
+game/data/campaigns/221-07.json: OK
+game/data/campaigns/225-07.json: OK
+game/data/campaigns/227-02.json: OK
+game/data/campaigns/234-02.json: OK
+game/data/campaigns/235-01.json: OK
+game/data/campaigns/238-01.json: OK
+game/data/campaigns/249-01.json: OK
+game/data/campaigns/263-05.json: OK
+game/data/campaigns/index.json: OK
+game/data/supplements/279-11.json: OK
+game/data/supplements/index.json: OK
+game/config/atlas/controls.txt: OK
+game/config/atlas/frontiers.txt: OK
+game/config/atlas/interior.txt: OK
+game/config/atlas/maritime.txt: OK
+game/config/atlas/provinces.txt: OK
+game/config/atlas/seats.txt: OK
+game/config/atlas/supplement.txt: OK
+game/config/atlas/west.txt: OK
+game/config/river-network.json: OK
+game/config/geographic-216.json: OK
+game/config/river-bends-29.json: OK
+game/config/atlas-28.json: OK
+game/map-geography.js: OK
+game/map-geo-bridges.js: OK
+game/land-chart.js: OK
+game/world-chart.js: OK
+game/map-source/extent-tiles.sha256: OK
+game/map-source/geographic-vectors.json: OK
+game/map-source/atlas-water.json: OK
+game/assets/map-detail/eqc-0-0.webp: OK
+game/assets/map-detail/eqc-0-1.webp: OK
+game/assets/map-detail/eqc-0-2.webp: OK
+game/assets/map-detail/eqc-0-3.webp: OK
+game/assets/map-detail/eqc-0-4.webp: OK
+game/assets/map-detail/eqc-0-5.webp: OK
+game/assets/map-detail/eqc-1-0.webp: OK
+game/assets/map-detail/eqc-1-1.webp: OK
+game/assets/map-detail/eqc-1-2.webp: OK
+game/assets/map-detail/eqc-1-3.webp: OK
+game/assets/map-detail/eqc-1-4.webp: OK
+game/assets/map-detail/eqc-1-5.webp: OK
+game/assets/map-detail/eqc-2-0.webp: OK
+game/assets/map-detail/eqc-2-1.webp: OK
+game/assets/map-detail/eqc-2-2.webp: OK
+game/assets/map-detail/eqc-2-3.webp: OK
+game/assets/map-detail/eqc-2-4.webp: OK
+game/assets/map-detail/eqc-2-5.webp: OK
+game/assets/map-detail/eqc-3-0.webp: OK
+game/assets/map-detail/eqc-3-1.webp: OK
+game/assets/map-detail/eqc-3-2.webp: OK
+game/assets/map-detail/eqc-3-3.webp: OK
+game/assets/map-detail/eqc-3-4.webp: OK
+game/assets/map-detail/eqc-3-5.webp: OK
+game/assets/map-detail/eqc-4-0.webp: OK
+game/assets/map-detail/eqc-4-1.webp: OK
+game/assets/map-detail/eqc-4-2.webp: OK
+game/assets/map-detail/eqc-4-3.webp: OK
+game/assets/map-detail/eqc-4-4.webp: OK
+game/assets/map-detail/eqc-4-5.webp: OK
+game/assets/map-detail/eqc-5-0.webp: OK
+game/assets/map-detail/eqc-5-1.webp: OK
+game/assets/map-detail/eqc-5-2.webp: OK
+game/assets/map-detail/eqc-5-3.webp: OK
+game/assets/map-detail/eqc-5-4.webp: OK
+game/assets/map-detail/eqc-5-5.webp: OK
+game/assets/map-detail/laea-0-0.webp: OK
+game/assets/map-detail/laea-0-1.webp: OK
+game/assets/map-detail/laea-0-2.webp: OK
+game/assets/map-detail/laea-0-3.webp: OK
+game/assets/map-detail/laea-1-0.webp: OK
+game/assets/map-detail/laea-1-1.webp: OK
+game/assets/map-detail/laea-1-2.webp: OK
+game/assets/map-detail/laea-1-3.webp: OK
+game/assets/map-detail/laea-2-0.webp: OK
+game/assets/map-detail/laea-2-1.webp: OK
+game/assets/map-detail/laea-2-2.webp: OK
+game/assets/map-detail/laea-2-3.webp: OK
+game/assets/map-detail/laea-3-0.webp: OK
+game/assets/map-detail/laea-3-1.webp: OK
+game/assets/map-detail/laea-3-2.webp: OK
+game/assets/map-detail/laea-3-3.webp: OK
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","pixels":[5408,4096],"sourcePixels":[10816,8192],"sourceTiles":{"assets/map-detail/laea-0-0.webp":"fd1733bcd8ecb26208e8dfe0f7f57f7c16be952cedaa5362fdaaad7b0dedc997","assets/map-detail/laea-1-0.webp":"53954c047952e029744c061d11dbce69a7d5edf54ea38d783488a04348dd6e80","assets/map-detail/laea-2-0.webp":"e53100baa597f390384483e03a4481f1999a98038edd42a444544d0b62aa8b6b","assets/map-detail/laea-3-0.webp":"5c853f5bfe99e0273b05b90bdc61eec4457d380e69705360a3c5ff962098b252","assets/map-detail/laea-0-1.webp":"4683b1721676b699b9936f1f38e0e75fa30ee54193ff95aa6668fa03eb080e07","assets/map-detail/laea-1-1.webp":"b4e034ee6c6634c5adc24faf59ac988799a52e5e792fd66017aadf5048f1f423","assets/map-detail/laea-2-1.webp":"217df428bdaf2e0941a1dc0d9e0f57fbeef3b1afd61281d5f441d36ed198498a","assets/map-detail/laea-3-1.webp":"e43eb971735139fa1d325db891b30187bf270a6dc0d09e55a20cc01023a05869","assets/map-detail/laea-0-2.webp":"6adbed84deab58c9c3ebda2bf86683da4a653237c671dd8ab37276298abacdf0","assets/map-detail/laea-1-2.webp":"5d9976d48b0fb044177a01fdbf1d403b75d1104123aa9cbc8dd93d757b21f1cc","assets/map-detail/laea-2-2.webp":"93dae7196110b50c5f84cb2aaa0e0a3ec97bdffc6e77c5be963c2654e6dba8df","assets/map-detail/laea-3-2.webp":"506fdc71e5dd0568e04ee915cbebf8b8103054e9f584675e9dd7c79392763b47","assets/map-detail/laea-0-3.webp":"76a7987d31888566e96202deab625a370ce980b8258bb18c3ee3b34590e6733b","assets/map-detail/laea-1-3.webp":"248aa14d7c57ad306055afe0c778ba4996d0de3865f94e62de1a0cc9bca5a7f5","assets/map-detail/laea-2-3.webp":"0262f9df65274f232a17e2c0c404d5a2e5b69b4d4d82744d67ee65a2394ae149","assets/map-detail/laea-3-3.webp":"1ce22dd119586b8a4115d8cf32f7585c94c848442eb5ef847593f63609ad4f9a"},"projection":"laea","anchors":"9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af","preview":"5c4ba0dbe6a1c479294f95fdd5db2a059170c0a143709ef10af48c1c32bbbb46","forts":{"assets/map-fort-normal.webp":"ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c","assets/map-fort-large.webp":"c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8","assets/map-fort-giant.webp":"379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9","assets/map-fort-outpost.webp":"eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"},"inputs":{"campaign_crop.cjs":"7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28","map-extent.js":"0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4","assets/map-wide.webp":"96a9b89273b11796d450c60e1fa54d437e7ad3e22c04d656bcbf23d4b35cfda2","render_regional_map.cjs":"7e402d04c19f5fb2f234aea1faf3d107d91168ebe074782dd9060e9be9f35ef6","config/southern-29.json":"7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25","build_map_relief.py":"1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172","config/atlas-28.json":"8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","build_atlas_water.py":"31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","build_regional_relief.py":"ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2","map-geography.js":"92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9","build_geography.py":"e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c","geographic_routes.py":"335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4","geographic_grid.py":"c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad","config/geographic-216.json":"2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce","map-source/geographic-vectors.json":"2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d","map-source/geographic-tiles.sha256":"c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"},"output":"assets/map-regions.webp","sha256":"1995456c9d135f4753d12cb128dd584cfba1628dcd0c464567eb3c1b9bba44bb","bytes":11370062}
+{"bytes":2772506,"sha256":"19f697f5092857604b00cd9dde31f44688f6c1375e6045afe9992baad6902943","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"campaign_crop.cjs":"7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28","map-extent.js":"0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4","assets/map-wide-spring.webp":"df8802ed6ba20bf14e86394aa1f6b5ed168c2027e285bfb3ba6b76dfcd241a22","assets/map-wide-summer.webp":"425f7768a421530c95e8ebd14c02564b0c3990ccd9d267f56044cfc659a9d9a3","assets/map-wide-autumn.webp":"eb37b7eb0d4c27c2216997b391486d925407a6a6dc91fbddd70a8a1320707f07","assets/map-wide-winter.webp":"89eacdf35dcd91df14338971ecd518e7a6fe22c4554d39da624c02629639881e","assets/map-wide-land.png":"9b810f3bb8c0b187a6cd89ec8a9f0d97dc189aa923149634b8e28ac43c3098c7","render_seasons.cjs":"5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","map-geography.js":"92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9"},"outputs":{"assets/map-spring.webp":"fbf00184fefb95917f6486c52144ce56e4e15b72208717fa692987eb9e73a2bc","assets/map-summer.webp":"2229edbd561f917aae3233e1bfac792034e30acdf8a14ec287b063592c60f699","assets/map-autumn.webp":"a2640e15bd8eec4ecafdb892f35e0282bb4ecafe580f872bf01d51e4db0b677a","assets/map-winter.webp":"3b6aa6230c4d012a1ebf10d9bdcfbdc781900fe12dbe6b68e2f487715bc05499","assets/map-land.png":"1451dd9c9279df73cc94bd5cc9d0833470adc9e153b0cd991aff38d3954c1237"}}
+tests/test_remake_map_actions.cjs
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+tests/test_remake_map_bank_bends.cjs
+Bank bends remove the overshoot in either stroke order, preserve gates and one-way roads
+tests/test_remake_map_boundaries.cjs
+{
+  "visits": 4111,
+  "land": 3097432,
+  "guided": 2430572,
+  "before": 1785739,
+  "after": 2242912,
+  "changed": 3995
+}
+tests/test_remake_map_bridge_fit.cjs
+Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed
+tests/test_remake_map_bridges.cjs
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+tests/test_remake_map_canal_art.cjs
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+tests/test_remake_map_chibi.cjs
+Map 3.17 · 11 period checks, 360 wharf registrations and both directions of three network junctions passed
+tests/test_remake_map_chronology.cjs
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+tests/test_remake_map_corridors.cjs
+Shared corridors merge once in either direction, keep active gates and respect independent roads
+tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+tests/test_remake_map_extent.cjs
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4715531
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4715532
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4715530
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4715530
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4715531
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4715532
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4715534
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4715535
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4715534
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+tests/test_remake_map_fork_banks.cjs
+Short bank forks move once, preserve gates and directed paths and recheck new water.
+tests/test_remake_map_fort_sites.cjs
+Map 3.16 · 228 dated fort sites, 214 nodes, 30 openings × 2 projections, one lookup per node per chart
+tests/test_remake_map_geography.cjs
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
+tests/test_remake_map_grain.cjs
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+tests/test_remake_map_history.cjs
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+tests/test_remake_map_junctions.cjs
+Junctions, dry approaches, protected terminals, water transfers and castle roads passed
+City paths retain shared trunks, drop port tails and blind loops, and follow moved gates
+tests/test_remake_map_military.cjs
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+tests/test_remake_map_ramps.cjs
+Map 3.19: both travel directions, G1 ramps, crossings, barriers, paired bridge and three detail areas passed
+tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+tests/test_remake_map_river_curves.cjs
+River art: 68 lanes, two projections, fixed and dated endpoints, reverse travel, one registration
+tests/test_remake_map_road_fit.cjs
+Terrain fitting: two projections, shoulder clearance, bridge anchors, shared departure, scene invalidation and one pass per scene passed
+tests/test_remake_map_road_merges.cjs
+Roads: partial and reverse overlaps, shared exits, crossings, bridges, alternate routes, zoom reuse and march projections passed
+tests/test_remake_map_road_sharing.cjs
+Road sharing: reversed curves, duplicate heads, barriers, forks, arrows, bridge stops and one pass per scene passed
+tests/test_remake_map_round_bends.cjs
+Through bends round once in both stroke directions and respect gates, branches and one-way roads
+tests/test_remake_map_surface.cjs
+Verified district terrain and dry area for 64 grids, including four legacy rosters
+tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+tests/test_remake_map_trails.cjs
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+tests/test_remake_world_chart.cjs
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+tests/test_remake_events.cjs
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed

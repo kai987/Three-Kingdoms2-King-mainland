@@ -1,0 +1,33 @@
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -2 +2 @@
+-from . import (city_economy, facilities, fiscal, operations, payroll, strategic_granary,
++from . import (city_economy, facilities, fiscal, operations, strategic_granary,
+@@ -84,2 +84,2 @@
+-                # Keep twelve months, and draw at most 1/48 of free stock.
+-                spare = min(free - 12 * monthly, free // 48)
++                # Keep six months, and draw at most 1/24 of free stock.
++                spare = min(free - 6 * monthly, free // 24)
+@@ -89,5 +89,6 @@
+-        # Settle whole deficits only. Cap extra district support at a
+-        # clerk's allowance per recipient city. Do not drain large stores
+-        # to subsidise an indefinitely overstaffed payroll.
+-        budget = sum(n for n, _ in offers.values())
+-        remaining = 0
++        # Clear smaller holes first. Share a partial final payment without
++        # changing any officer's wage or minting spendable cash.
++        remaining = min(sum(needs.values()), sum(n for n, _ in offers.values()))
++        if not remaining:
++            continue
++        budget = remaining
+@@ -95,3 +96 @@
+-            amount = needs[key]
+-            if amount > min(budget, payroll.CLERK_GOLD):
+-                break
++            amount = min(budget, needs[key])
+@@ -100,3 +99,2 @@
+-            remaining += amount
+-        if not remaining:
+-            continue
++            if not budget:
++                break

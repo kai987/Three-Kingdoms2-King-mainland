@@ -1,0 +1,49 @@
+--- a/source/remake/grain_security.py
++++ b/source/remake/grain_security.py
+@@ -76,3 +76 @@
+-                # Acquired towns have already opened their local trading month.
+-                # Record the payment now even if the local balance step skips them.
+-                row['debtAid'] = row['repaid'] = value
++                row['debtAid'] = value
+--- a/tools/grain-security/observe.py
++++ b/tools/grain-security/observe.py
+@@ -24,12 +23,0 @@
+-    cover = flow.cover
+-    def purchase(game,state,city,*args):
+-        # A conquest after meals can reset the incoming ruler's personal receipts.
+-        # Measure at transfer and independently check all surviving merchant balances.
+-        row=state.extension['taxation']['cities'][city.id]['flow']
+-        fields=('private','procured','cost','borrowed')
+-        before=[row[k] for k in fields]
+-        value=cover(game,state,city,*args)
+-        for k,old in zip(fields,before):
+-            counts[k]+=row[k]-old
+-        return value
+-    flow.cover=purchase
+@@ -79,0 +68,2 @@
++            for field in ('private','procured','cost','borrowed'):
++                counts[field]+=row[field]
+@@ -90 +80 @@
+-        assert counts['balance']==(rows[-1]['balance'] if rows else 0)+counts['borrowed']-counts['repaid'], (state.turn,counts,rows[-1] if rows else None)
++        assert counts['balance']==(rows[-1]['balance'] if rows else 0)+counts['borrowed']-counts['repaid']
+--- a/source/remake/mining.py
++++ b/source/remake/mining.py
+@@ -195,3 +195,5 @@
+-    if grain_security.enabled(state, 2):
+-        row['rations'] = spec['grain'] * row['left']
+-        city.grain -= row['rations']
++    if state.extension.get(fiscal.FIELD) == 4:
++        # The two first experiments share a schema, but only stage 2 draws the grain.
++        if grain_security.enabled(state, 2):
++            row['rations'] = spec['grain'] * row['left']
++            city.grain -= row['rations']
+--- a/source/remake/industry_ai.py
++++ b/source/remake/industry_ai.py
+@@ -9,7 +8,0 @@
+-    from . import strategic_granary
+-    # The first accepted site ends the search. Never cache the next order.
+-    with strategic_granary.quote_commitments(state):
+-        return _commission_mine(state, p, city, batch, free, floor)
+-
+-
+-def _commission_mine(state, p, city, batch, free, floor):

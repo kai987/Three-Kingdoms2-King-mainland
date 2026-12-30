@@ -1,0 +1,254 @@
+{
+ "grand": {
+  "width": 838,
+  "height": 735,
+  "water": {
+   "count": 60451,
+   "old": 9.569,
+   "new": 10.465
+  },
+  "bank": {
+   "count": 71534,
+   "old": 17.297,
+   "new": 17.831
+  },
+  "sha": [
+   "5bdf7bb79be2bc4da1352d1f77a7d5e50c07af2e8e833e7fcf479e384f9b7345",
+   "c773acc5805453f51c2a3a071e76f652331b8f352a984cc0bcde95c6f0a8771d"
+  ]
+ },
+ "cangwu": {
+  "width": 838,
+  "height": 735,
+  "water": {
+   "count": 81332,
+   "old": 12.153,
+   "new": 12.099
+  },
+  "bank": {
+   "count": 45107,
+   "old": 22.798,
+   "new": 22.505
+  },
+  "sha": [
+   "518ed99973d0f0139dee364ad391b7d5be6e4dd8da4daa845dd87060fa1196b3",
+   "c3d663c60f688e96e6c10cd4096f0fd9b6a279b97da25ec8a7d5b278e4374b21"
+  ]
+ },
+ "ye": {
+  "width": 1304,
+  "height": 882,
+  "water": {
+   "count": 132239,
+   "old": 8.383,
+   "new": 10.031
+  },
+  "bank": {
+   "count": 55489,
+   "old": 26.846,
+   "new": 27.691
+  },
+  "sha": [
+   "da8bad5c46893bc619cb26d33708a65715d276723b6f2f4497561dbdea8a5c2f",
+   "59894fa8ff49c7ab249c3e60a5ec051bcd2f94db9bc690be84b5c0c0899084a8"
+  ]
+ },
+ "yang": {
+  "width": 1304,
+  "height": 882,
+  "water": {
+   "count": 158162,
+   "old": 10.302,
+   "new": 12.04
+  },
+  "bank": {
+   "count": 54199,
+   "old": 25.117,
+   "new": 27.667
+  },
+  "sha": [
+   "32460a84fb71b2388d8dda40c141d83f8bd86cc897a7a0f00b4b9e656f5aa65a",
+   "82d9cb4d8e50e5fe1db057e2c9e7eab6dda6a37d895dc17df5aaaa3376e31151"
+  ]
+ },
+ "badong": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 82270,
+   "old": 10.188,
+   "new": 11.512
+  },
+  "bank": {
+   "count": 29566,
+   "old": 27.311,
+   "new": 29.309
+  },
+  "sha": [
+   "958031c367d443ecfa4baf5780db58e474402fb38c52b9c64ed2111c186b643b",
+   "1eabfc0e65bad13021825be3f137ae63ebdf924c866d82a068dd2bcbd4464015"
+  ]
+ },
+ "coast": {
+  "width": 1304,
+  "height": 882,
+  "water": {
+   "count": 522492,
+   "old": 8.248,
+   "new": 7.293
+  },
+  "bank": {
+   "count": 55826,
+   "old": 11.97,
+   "new": 12.066
+  },
+  "sha": [
+   "968f30e8fde30916e88c42a715b43592cf757cddefbf2b89e9763b6839a0753b",
+   "e3fd281d9266b5effbefa57864f7d58ddc6809501419ca08f78935a37d9d5b37"
+  ]
+ },
+ "steppe": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 33614,
+   "old": 16.039,
+   "new": 18.844
+  },
+  "bank": {
+   "count": 74350,
+   "old": 25.273,
+   "new": 26.585
+  },
+  "sha": [
+   "eee1bd940c7b7b4d0944a346430e093cfaf8312eeedcc4439380eaeeadf8ee25",
+   "630a4a55095ac96275bfd29cbe5d6a2a96af6950781b6499b80dcb4fe4c7cca9"
+  ]
+ },
+ "altai": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 10134,
+   "old": 18.321,
+   "new": 17.598
+  },
+  "bank": {
+   "count": 12805,
+   "old": 24.848,
+   "new": 23.823
+  },
+  "sha": [
+   "e03b55ee36c96d5c2b2b2aa21731e4ba9a4e1c5727bc0b8efe32370c6d0ada12",
+   "eafa169b9fe3d831361d3a485da5cf144cf22dc241cca15fdb077ee2530dce70"
+  ]
+ },
+ "khangai": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 14768,
+   "old": 18.455,
+   "new": 17.559
+  },
+  "bank": {
+   "count": 19160,
+   "old": 23.6,
+   "new": 25.379
+  },
+  "sha": [
+   "25ac4e7ffce9e7281f2a8e34b88956a537a559830afbd6cc5d8416456fc67a6c",
+   "1b64aa2f823eba0276017b5e349cbe9e690b0a1339d8a57836e0122c680c436e"
+  ]
+ },
+ "khentii": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 16342,
+   "old": 18.188,
+   "new": 17.077
+  },
+  "bank": {
+   "count": 20127,
+   "old": 24.152,
+   "new": 23.956
+  },
+  "sha": [
+   "50fb0fd985508dde047819886f305d56282642832debef3f13b832419744a324",
+   "e1782b41e401827b67d8695f9820164839774794e654b01e164ed5eed284a9ab"
+  ]
+ },
+ "gobi": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 4736,
+   "old": 16.102,
+   "new": 15.753
+  },
+  "bank": {
+   "count": 4344,
+   "old": 26.162,
+   "new": 25.118
+  },
+  "sha": [
+   "cdbe8ad1124531d24962915cae14aad53c775ff07a17e2b5cceed710cd7c7ae5",
+   "eb10c1173706db079d358a4d14e58408f0774af05cb264c79144cd8286300ef1"
+  ]
+ },
+ "east": {
+  "width": 1304,
+  "height": 907,
+  "water": {
+   "count": 20501,
+   "old": 16.856,
+   "new": 16.108
+  },
+  "bank": {
+   "count": 21435,
+   "old": 24.152,
+   "new": 23.17
+  },
+  "sha": [
+   "b2128599b296ce003b6433bf0c14c17cf02c003c1a809580e5f0237960f1dcf4",
+   "c808529199d507525e99f07de09850c0ffa9aece65df00172ec303484b8957c8"
+  ]
+ },
+ "far": {
+  "width": 1304,
+  "height": 882,
+  "water": {
+   "count": 133348,
+   "old": 7.991,
+   "new": 10.365
+  },
+  "bank": {
+   "count": 131951,
+   "old": 21.027,
+   "new": 22.218
+  },
+  "sha": [
+   "515b1bb7f83ac4c6ce4f81296f95012f3f2d0195af6d396d6e4e69bbf8e07de7",
+   "a63237993a5e7be159dafe78b749c4cf28704d75c4690c5746498958409fe4c3"
+  ]
+ },
+ "near": {
+  "width": 1304,
+  "height": 882,
+  "water": {
+   "count": 186701,
+   "old": 13.514,
+   "new": 11.855
+  },
+  "bank": {
+   "count": 131592,
+   "old": 28.314,
+   "new": 26.134
+  },
+  "sha": [
+   "e6c18b7a79b9f3e12f4b64761a65be2c9147c22af97770634c561a0ca2e7d328",
+   "ec0424a04399d179983d89b372c086c806ffd5b1d0f74f69eec5400c4aa58195"
+  ]
+ }
+}

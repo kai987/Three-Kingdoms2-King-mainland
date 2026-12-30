@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国大策略 · 历史剧本与游戏事件对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e2c;--gold:#eac990;--paper:#faf7ef;--line:#ddd6c4;--dim:#5d6a61;--green:#185343;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#176050;text-underline-offset:4px;text-decoration-color:#6d9985}a:hover{color:#963c23}
+header{background:var(--ink);color:var(--paper);border-bottom:3px double var(--gold)}
+header>div,main{width:min(1190px,94%);margin:auto}
+header>div{padding:28px 0;display:flex;gap:24px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(23px,3.6vw,36px);letter-spacing:.08em}
+header a{margin-left:auto;color:var(--gold);white-space:nowrap}
+header a:hover{color:white}
+header small{letter-spacing:.15em;color:var(--gold)}
+main{display:grid;grid-template-columns:222px 1fr;gap:4%}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;padding:22px 12px 15px 0;scrollbar-width:thin}
+nav a{display:flex;gap:15px;align-items:baseline;text-decoration:none;padding:5px 9px;border-left:2px solid transparent;color:var(--ink)}
+nav a b{font:13px Georgia,serif;color:var(--dim)}
+nav a:hover,nav a[aria-current]{background:#e9e8da;border-color:#a76735;color:#803c22}
+nav a[aria-current]{font-weight:bold}
+article{min-width:0;padding-bottom:32vh}
+#guide{padding:24px 0 16px;color:#4a5851}
+#guide p+p{margin-top:7px}
+#guide details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:5px 0}
+section{scroll-margin-top:78px;border-top:2px solid var(--green);padding:18px 0 40px}
+.bar{position:sticky;top:0;background:var(--paper);padding:12px 0;display:flex;gap:9px;align-items:center;z-index:1}
+input,select,button{color:var(--ink);background:#fffdf8;border:1px solid #cbc4ad;border-radius:4px;padding:10px;font:inherit;line-height:1.35;min-width:0}
+input{flex:1}
+button{cursor:pointer;background:var(--green);color:white;border-color:var(--green)}
+#jump{display:none}
+#found{font-size:13px;color:var(--dim);white-space:nowrap}
+h2{font-size:26px}
+h2 a{color:var(--ink);text-decoration:none}
+h2 span{font:14px system-ui;color:var(--dim);margin-left:16px;display:inline-block}
+.opening{color:#305b50;margin:5px 0;font-size:14px}
+.note{border-left:3px solid #b57549;padding:7px 12px;background:#f3ecd9;margin-top:12px}
+.history{margin:13px 0 10px}
+.row,.rule{display:grid;grid-template-columns:135px minmax(0,1fr);padding:13px 0;gap:14px;border-top:1px solid var(--line);break-inside:avoid}
+.row small,.rule small{color:var(--dim);display:block;font-size:13px}
+h3{font-size:18px}
+.row p{margin:3px 0;color:#3b4842}
+.row a,.rule a{font-size:13px;margin-right:12px}
+.tag{font-size:13px;font-weight:bold;color:#226745;background:#dfebdc;padding:2px 7px;border-radius:3px;display:inline-block}
+[data-type=待补]{color:#903b20;background:#f3e1d5}
+[data-type=画面],[data-type=背景]{background:#e2e7e8;color:#345361}
+[data-type=部分]{background:#f5e9c9;color:#835b1c}
+.rules{border-top:1px solid #a9b8aa;padding:7px 14px;background:#f1f0e6}
+.rule{font-size:14px;padding:10px 0}
+.rule a{overflow-wrap:anywhere}
+.art{font-size:14px;color:var(--dim);margin:12px 0 0}
+#empty{padding-top:28px}
+[hidden]{display:none!important}
+@media(max-width:880px){
+ main{display:block}aside{display:none}#jump{display:block;max-width:100%;width:100%}
+ .bar{flex-wrap:wrap;gap:5px}.bar input{min-width:70px}input,select,button{font-size:14px;padding:8px}
+ section{scroll-margin-top:112px}#found{display:none}
+}
+@media(max-width:600px){
+ header>div{display:block;padding:18px 0}header a{display:inline-block;margin-top:8px;font-size:14px}
+ main,header>div{width:92%}
+ .row,.rule{display:block}.row small,.rule small{display:inline;margin-left:9px}
+ h2 span{display:block;margin-left:0}h3{margin-top:4px}
+ #guide{padding:14px 0 8px}
+}
+@media print{.bar,aside,header a{display:none}main{display:block}section{break-before:page}article{padding-bottom:0}header{background:none;color:black}header small{color:black}}
+</style>
+<header><div><div><small>三国大策略　／　184 — 280</small><h1>历史剧本与游戏事件对照</h1></div><a href="history-rules.csv" download>下载规则索引 CSV ↓</a></div></header>
+<main>
+<aside><nav aria-label="历史剧本目录"></nav></aside>
+<article>
+<div id="guide">
+<p><b>24 个历史剧本，90 组史事。</b> 从本剧本开局月列到下一个历史开局前，末段至西晋统一。分段只为查找，战役可以继续。跨期开端与前传另注，假想剧本不计入。</p>
+<p>「已有」指找到具体规则，「部分」指只实现其中一段。「画面」和「背景」分别指插画或开局局势。「待补」指在本次核查范围内未查到专属规则。普通交战、寿命和通用继承另计。</p>
+<details><summary>核查方法与范围</summary><div id="method"></div></details>
+</div>
+<div class="bar">
+<select id="jump" aria-label="跳到剧本"></select>
+<input type="search" id="query" placeholder="搜剧本、人物、史事或规则编号" aria-label="搜索">
+<select id="status" aria-label="筛选实现情况"><option value="">全部状态</option><option>已有</option><option>部分</option><option>画面</option><option>背景</option><option>待补</option></select>
+<button id="reset">重置</button><output id="found" aria-live="polite"></output>
+</div>
+<div id="list"></div><p id="empty" hidden>没有符合条件的记录。试试人名、年份或其他状态。</p>
+</article></main>
+<script>
+const report=/*REPORT_DATA*/;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>';
+const ref=k=>link(report.refs[k][1],report.refs[k][0]);
+const url=report.base+'source/remake/';
+$('#method').innerHTML='<p>首日记录来自逐个开局的观战测试，种子 2026、普通难度。仅统计开局当日已经写入的历史纪事，未操作待选项。其余按程序内的条件与月份列出，不保证在某次游戏全部出现。</p>'+
+ '<p>规则索引涵盖 '+report.total+' 个里程碑编号、6 条灾害纪事和 3 项地方起兵或夺权配置。含 58 个抉择、14 项运河工程、旧档和航行分段。多个编号可以描述同一史事。跨期窗口在相交时段重复展示，CSV 按编号去重。</p>'+
+ '<p>月份为游戏窗口。史书的纪年、画面排序月和玩法月份可能不同。史料链接指向各卷原文，抉择后附游戏标注的卷次。具体归属、君主、参战者、外交与前置选择仍以当前战局为准。此处精选军事、政治和外交史事，不含逐人出仕表和逐城建置年表。</p>'+
+ '<p>核对依据　'+[["events","事件注册"],["historical_campaigns","战役规则"],["history_arc","抉择条件"],["historical_disasters","灾害"]].map(([file,name])=>link(url+file+'.py',name)).join('　')+'　'+link(report.base+'game/loading-cover.js','轮播题签')+'</p>';
+const normalize=s=>s.toLowerCase().replace(/[\s·，、。-]/g,'');
+function show(){
+ const q=normalize($('#query').value),filter=$('#status').value;
+ let count=0,nav='',jump='<option value="">跳到剧本</option>',html='';
+ for(const s of report.scenarios){
+  const id=s.id.slice(8),all=normalize(s.name+s.period+s.id).includes(q);
+  const match=r=>all||normalize(r).includes(q);
+  const rows=s.rows.filter(([t,n,status,note])=>(!filter||filter===status)&&match(t+n+note));
+  const hits=s.rules.filter(r=>match(r.title+r.key+r.note+r.date));
+  const paintings=s.art.filter(a=>match(a));
+  if(!rows.length&&(filter||(!hits.length&&!paintings.length)))continue;
+  count+=rows.length;
+  nav+='<a href="#'+id+'"><b>'+id.slice(0,6).replace('-',' · ')+'</b>'+esc(s.name)+'</a>';
+  jump+='<option value="'+id+'">'+id.slice(0,6)+'　'+esc(s.name)+'</option>';
+  html+='<section id="'+id+'"><h2><a href="#'+id+'">'+esc(s.name)+'</a><span>'+s.period+'</span></h2>'+
+    '<p class="opening">'+link(s.file,'开局档案')+'　首日已记入　'+(s.seen.map(esc).join('、')||'暂无，后续规则和待选项另列')+'</p>';
+  if(s.year===208)html+='<p class="note"><b>十月开局，七月南征和九月长坂是前传。</b> 固定开局战线推进六旬，十二月出现曹军南下。吴方选择诈降时，魏方按规则接续火烧赤壁。改走放弃火计的分支时，未接续火攻。</p>';
+  html+='<div class="history">'+rows.map(([time,name,type,note,refs])=>'<div class="row"><div><span class="tag" data-type="'+type+'">'+(type==='待补'?'未见专属事件':type)+'</span><small>'+esc(time)+'</small></div><div><h3>'+esc(name)+'</h3><p>'+esc(note)+'</p>'+refs.map(ref).join(' ')+'</div></div>').join('')+'</div>';
+  const rules=hits.length?hits:s.rules;
+  html+='<details class="rules" '+(q&&!all&&hits.length?'open':'')+'><summary>'+((q&&!all&&hits.length)?'命中的规则':'本时段游戏规则')+' · '+rules.length+' 条</summary>'+
+   rules.map(r=>'<div class="rule"><div><b>'+r.type+'</b><small>'+esc(r.date)+'</small></div><div><b>'+esc(r.title)+'</b>　'+esc(r.note)+'<br>'+link(r.url,r.key)+(r.ref?ref(r.ref):'')+'</div></div>').join('')+'</details>';
+  if(s.art.length)html+='<p class="art">'+link(report.base+'game/loading-cover.js#L40','画面题签')+'　'+s.art.map(esc).join('　／　')+'</p>';
+  html+='</section>';
+ }
+ $('#list').innerHTML=html;
+ $('nav').innerHTML=nav;
+ $('#jump').innerHTML=jump;
+ $('#found').textContent=count+' 组史事';
+ $('#empty').hidden=!!nav;
+ active();
+}
+function active(){
+ const items=[...document.querySelectorAll('section')];
+ const current=items.filter(e=>e.getBoundingClientRect().top<145).at(-1)||items[0];
+ const old=$('nav [aria-current]');
+ if(!current||old?.hash==='#'+current.id)return;
+ old?.removeAttribute('aria-current');
+ const anchor=$('nav a[href="#'+current.id+'"]');
+ anchor.setAttribute('aria-current','true');
+ const side=$('aside');
+ if(anchor.offsetTop<side.scrollTop||anchor.offsetTop+anchor.offsetHeight>side.scrollTop+side.clientHeight)side.scrollTop=anchor.offsetTop-side.clientHeight/2;
+ $('#jump').value=current.id;
+}
+function search(){
+ history.replaceState(null,'',location.pathname+location.search);
+ show();$('.bar').scrollIntoView();active();
+}
+$('#reset').onclick=()=>{$('#query').value=$('#status').value='';search()};
+$('#status').onchange=$('#query').oninput=search;
+$('#jump').onchange=()=>{if($('#jump').value)location.hash=$('#jump').value};
+show();
+addEventListener('scroll',active,{passive:true});
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>

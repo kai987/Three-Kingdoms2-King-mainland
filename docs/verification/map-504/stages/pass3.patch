@@ -1,0 +1,18 @@
+--- a/paint.cpp
++++ b/paint.cpp
+@@ -131,14 +131,7 @@
+         }
+         float ox=x-u*382,oy=y-v*274;
+         float cx=321+894*a,cy=249+526*b;
+-        if(id==PLAIN){
+-            cx=567+621*a;cy=246+405*b;
+-            // Two pairs of adjacent field windows caught the same tree clumps
+-            // in the lower Yangtze. Reframe one brush in each pair. Brush
+-            // coordinates (not tile coordinates) keep their natural feather.
+-            if(u==53&&v==33){id=CROP;cx=842;cy=500;}
+-            if(u==52&&v==32){cx=634;cy=288;}
+-        }
++        if(id==PLAIN){cx=567+621*a;cy=246+405*b;}
+         if(id==STEPPE){cx=218+460*a;cy=251+381*b;}
+         if(id==RICE){cx=343+777*a;cy=245+402*b;}
+         float bend=id==WATER?.36f:low?.34f:1.f;

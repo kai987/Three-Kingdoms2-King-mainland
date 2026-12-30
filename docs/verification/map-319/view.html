@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国战役 · 山道、桥岸与田野 · 实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c1b;color:#f7e6c6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1137px,94%);margin:2.8vh auto}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(23px,3vw,34px)/1.3 "Kaiti SC",serif;margin:5px 0 10px;letter-spacing:.06em}
+a{color:#edca8c;text-decoration:none;border-bottom:1px solid #ac8654}
+small,footer{color:#bbbead;font-size:14px}
+nav{justify-content:flex-start;gap:6px;margin:12px 0}
+button{padding:6px 18px;background:#0d2826;color:inherit;border:1px solid #7a6d4b;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#e9c889;color:#211b11;border-color:#ffedc5}
+figure{margin:0;position:relative;isolation:isolate;border:1px solid #bd9960;--cut:47%;background:#152924}
+.frame{overflow:hidden}
+img{width:100%;display:block;pointer-events:none;transform-origin:var(--x) var(--y)}
+.zoom img{transform:scale(2.05)}
+#zoom{margin-left:auto}
+header a{margin-left:3px}
+@media(max-width:680px){#zoom{margin-left:0;padding:5px 14px}header div{width:100%}}
+#previous{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);background:#ffedb7;width:2px;box-shadow:0 0 6px #28200c}
+#bar::after{content:'‹  ›';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);white-space:pre;background:#16281ff0;border:1px solid #ffe7a6;border-radius:50%;width:34px;line-height:34px;text-align:center;font-size:19px}
+figure b{position:absolute;background:#051c1af0;bottom:12px;padding:4px 14px;font-weight:500;pointer-events:none;border:1px solid #b79a6c}
+#left{left:12px}#right{right:12px}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+figure:has(:focus-visible){outline:2px solid #efcca0;outline-offset:3px}
+p{margin:8px 0 13px}
+footer{margin-top:12px;gap:5px}
+@media(max-width:680px){button{flex:auto;padding:6px 4px}figure b{font-size:12px;padding:3px 6px;bottom:5px}#left{left:5px}#right{right:5px}p,footer{font-size:14px}header{gap:2px}}
+details{margin-top:20px;border-top:1px solid #866634;padding:14px 0 35px}
+summary{cursor:pointer;color:#f1ce8e;font-size:19px}
+#filter{background:#16322e;border:1px solid #9c8353;color:inherit;padding:6px;font:inherit}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{border-bottom:1px solid #3d5044;padding:7px 3px}
+th{color:#d7b478;font-weight:500}
+td:nth-child(4){color:#f3cf82}
+@media(max-width:680px){table{font-size:13px}td:last-child,th:last-child{display:none}#zoom{margin-left:0}header a{margin-right:4px}nav{display:grid;grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+ <header><div><small id="scenario">建安十三年十月　·　赤壁之战　/　全域</small><h1>山道、桥岸与田野 · 实机对照</h1></div><a href="#audit">核对 77 对道路 ↓</a><button id="zoom" aria-pressed="true">查看全景</button><a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">进入游戏 ↗</a></header>
+ <nav aria-label="查看地区"></nav>
+ <p id="note" aria-live="polite"></p>
+ <figure>
+  <div class="frame"><img id="after" alt="3.19 并路后"></div><div id="previous" class="frame"><img id="before" alt="3.18 并路前"></div>
+  <div id="bar"></div><b id="left">3.18　原路</b><b id="right">3.19　并路后</b>
+  <input type="range" min="0" max="100" value="47" aria-label="3.18 画面所占百分比">
+ </figure>
+ <footer><span>拖动分隔线或用方向键对照，双击画面恢复居中。</span><span>同一剧本开局　·　21 倍近景　·　关闭势力色</span></footer>
+ <details id="audit">
+  <summary>赤壁全域 · 77 对相邻道路核对表</summary>
+  <p>沿道路每隔 0.25 个图上单位取样。两路从同一点出发，间距不超过 2 个单位、延续至少 4 个单位，才计为一对。</p>
+  <p>34 对改走共用路段，4 对因相邻分支调整而不再并行，39 对保留。新岔口另有 5 对短距离并行，合计 44 对。累计并行长度从 495 降至 276.75 个图上单位。</p>
+  <label>筛选　<select id="filter"><option value="">全部</option><option>共用</option><option>相邻分支调整</option><option>保留</option></select></label>　<small id="total"></small>
+  <table><thead><tr><th>编号</th><th>近城</th><th>原长</th><th>处理</th><th>地表</th><th>原路口坐标</th></tr></thead><tbody></tbody></table>
+ </details>
+</main>
+<script>
+const rows=[
+ ['hanzhong','汉中','沿汉中东西两侧看山路。离城时先共用一段，接近不同山口时再顺坡分开。',40,50],
+ ['bajun','巴郡','看江州城东的过河点。两条路共用一段桥面，在岸上平缓分开，附近的渡口仍在。',57,54],
+ ['baxi','巴西','看巴西附近山谷的过河处。由两侧的坡脚和桥头辨认道路怎样并入同一处渡桥。',52,48],
+ ['jiangxia','江夏','江夏南侧的出城路改为弧线接入。看小洲边缘的浅水和岸石，以及桥头接地的位置。',56,57],
+ ['wuchang','鄂','看江夏与蕲春之间的滩地。石砌桥头收在原有桥面以内，桥下水道保持原位。',51,46],
+ ['guangling','广陵','广陵以北有几处临水分岔。保留不同的入水位置，近岸补出浅滩与湿润的岸脚。',50,41],
+ ['chenliu','陈留','看陈留城北支路与田埂交接的地方。沿原有田块加强金黄明暗，路肩用土色过渡。',51,48],
+ ['yingchuan','颍川','中原的田块仍沿原来的沟渠和地界展开，靠近道路的田边加入土色和草地。',65,43],
+ ['runan','汝南','沿城外的田野看岔路。两路先共用短段，再从主路缓缓分出。',55,54],
+ ['yunzhong','云中','看云中附近的水道。原来挤在一起的两处桥面改为共用，过河以后再分流。',53,60],
+ ['jingzhao','京兆','看城外山前的路口。只有可以留出缓弯的方向共用，其他支路分开保留。',51,48],
+ ['xiapi','下邳','看下邳西侧的出城线。同一方向的道路共用一段，再接回原来的目的地。',48,48]
+];
+const $=id=>document.getElementById(id),slider=document.querySelector('input'),nav=document.querySelector('nav');
+function slide(){
+ document.querySelector('figure').style.setProperty('--cut',slider.value+'%');
+ $('left').style.visibility=slider.value<20?'hidden':'visible';
+ $('right').style.visibility=slider.value>80?'hidden':'visible';
+}
+slider.oninput=slide;
+slider.ondblclick=()=>{slider.value=50;slide()};
+const figure=document.querySelector('figure');
+figure.classList.add('zoom');
+$('zoom').onclick=()=>{
+ const zoomed=figure.classList.toggle('zoom');
+ $('zoom').textContent=zoomed?'查看全景':'放大路口';
+ $('zoom').setAttribute('aria-pressed',zoomed);
+};
+for(const [id,title,note,x,y] of rows){
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  for(const side of ['before','after'])$(side).src=id+'-'+side+'.png';
+  figure.style.setProperty('--x',x+'%');
+  figure.style.setProperty('--y',y+'%');
+  $('note').textContent=note;
+  slider.value=47;slide();
+ };
+ nav.append(button);
+}
+nav.firstChild.click();
+const auditRows=/*REVIEW*/[];
+function showRows(){
+ const rows=auditRows.filter(r=>!$('filter').value||r[3]===$('filter').value);
+ $('total').textContent=rows.length+' 对';
+ const body=document.querySelector('tbody');
+ body.replaceChildren();
+ for(const values of rows){
+  const tr=body.insertRow();
+  for(const value of values)tr.insertCell().textContent=value;
+ }
+}
+$('filter').onchange=showRows;
+document.querySelector('a[href="#audit"]').onclick=()=>{$('audit').open=true};
+if(location.hash==='#audit')$('audit').open=true;
+showRows();
+</script>
+</html>

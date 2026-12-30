@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永昌、兴古南界 · 柔化前后</title>
+<style>
+*{box-sizing:border-box}
+body{background:#061a19;color:#ffedbf;font:16px/1.45 "Songti SC",serif;margin:0 auto;padding:1rem;max-width:min(1350px,128vh)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,26px);font-weight:500;letter-spacing:.08em;margin:0}
+a{color:#f6d694;text-underline-offset:.3em}
+figure{margin:.9rem 0;border:1px solid #c39a56;position:relative;--split:50%;overflow:hidden}
+img{display:block;width:100%;user-select:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+i{position:absolute;inset:0 auto 0 var(--split);width:2px;background:#ffe7a9;box-shadow:0 0 6px #352310}
+i:after{content:"‹  ›";position:absolute;top:52%;left:1px;transform:translate(-50%,-50%);background:#102c26;color:#ffe7a9;border:1px solid;border-radius:50%;width:38px;text-align:center;font:24px/38px serif}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+figure:focus-within,button:focus-visible{outline:2px solid #fcdf9d;outline-offset:3px}
+button{font:inherit;background:#12332f;border:1px solid #ba9459;color:inherit;padding:.35em .9em;cursor:pointer}
+button:hover{background:#275045}
+footer{color:#d8d5bd;font-size:15px}
+@media(max-width:620px){footer span{order:3;width:100%;font-size:14px}}
+</style>
+<header><h1>永昌、兴古南界</h1><a href="./#border">查看 GIS 勘察图</a></header>
+<figure>
+<img src="after.jpg" alt="柔化后，沿同一条山谷的自然曲线">
+<img id="old" src="before.jpg" alt="柔化前，原始分区折线">
+<i aria-hidden="true"></i><input type="range" aria-label="左侧原始折线显示比例" min="0" max="100" value="50">
+</figure>
+<footer><button type="button" data-split="100">左 · 原始折线</button>
+<span>拖动分隔线对照　208 年 10 月 · 1900%</span>
+<button type="button" data-split="0">右 · 柔化后</button></footer>
+<script>
+const slider=document.querySelector('input');
+function draw(){document.querySelector('figure').style.setProperty('--split',slider.value+'%')}
+slider.oninput=draw;
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{slider.value=button.dataset.split;draw()};
+</script>
+</html>

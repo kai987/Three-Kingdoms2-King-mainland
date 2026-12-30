@@ -1,0 +1,1 @@
+[["field","field-combat","idle paints",0],["siege","siege-combat","idle paints",0],["tactical picks",[{"x":16,"y":10},{"x":16,"y":10},{"x":16,"y":10}]],["navy","#3 · 遠射 +3"]] writes 0

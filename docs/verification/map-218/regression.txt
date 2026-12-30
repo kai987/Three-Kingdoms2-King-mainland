@@ -1,0 +1,70 @@
+.....F...............F...........F.FF..........................................
+======================================================================
+FAIL: test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1283, in test_goguryeo_named_officers_march_and_capture_guonei_on_settlement
+    self.assertEqual((move['kind'], move['target'], move['officers']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ('transfer', 'xuantu', [ids[WANG_QI]]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('attack', 'guonei', [151]) != ('transfer', 'xuantu', [45])
+
+First differing element 0:
+'attack'
+'transfer'
+
+- ('attack', 'guonei', [151])
++ ('transfer', 'xuantu', [45])
+
+======================================================================
+FAIL: test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 261, in test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore
+    self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('qiao', 'runan', 10) != ('qiao', 'runan', 7)
+
+First differing element 2:
+10
+7
+
+- ('qiao', 'runan', 10)
+?                   ^^
+
++ ('qiao', 'runan', 7)
+?                   ^
+
+
+======================================================================
+FAIL: test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1703, in test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender
+    self.assertTrue(historical_front)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1682, in test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact
+    self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiangyang' unexpectedly found in ['badong', 'jiangxia', 'wuling', 'xiangyang', 'yidu', 'yiling', 'yiyang']
+
+======================================================================
+FAIL: test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1724, in test_xiapi_remains_a_goal_until_a_legal_route_exists
+    self.assertNotIn('xiapi', adjacent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiapi' unexpectedly found in {'jiyin', 'shangdang', 'fengyi', 'donglai', 'chenliu', 'liang', 'runan', 'taishan', 'dongping', 'shanyang', 'pingyuan', 'jingzhao', 'qinghe', 'lean', 'qiao', 'lu', 'nanyang', 'pengcheng', 'langya', 'wei', 'lelang', 'henan', 'henei', 'xiapi', 'qi', 'hongnong', 'jinan', 'donghai', 'hedong', 'dongjun', 'bohai', 'xiangyang', 'yingchuan'}
+
+----------------------------------------------------------------------
+Ran 79 tests in 72.854s
+
+FAILED (failures=5)

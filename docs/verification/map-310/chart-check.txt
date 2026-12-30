@@ -1,0 +1,87 @@
+54 77 37
+World bridges 89 on 41 routes
+457 92 142 51 14
+map-geography.js 342214 92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9
+geographic-metres.zlib 1302430 dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 534,
+  "baked_strokes": 218,
+  "dynamic_strokes": 325,
+  "water_crossings": 398,
+  "unique_bridges": 363,
+  "baked_bridges": 195,
+  "dynamic_bridge_paths": 123,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-257"
+  ],
+  "zangke_fuling": [
+    "bridge-257"
+  ]
+}
+map-canal-data.js 6692
+estuary_data.py 48646
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+scenario,mode,seats,water,sea,reverseRings,additionalOutlines,spurs
+mainland184-02,core,130,12821,0,0,0,0
+mainland184-02,full,184,14271,0,0,26,0
+mainland188-06,core,131,12821,0,0,0,0
+mainland188-06,full,185,14271,0,0,26,0
+mainland190-01,core,131,12821,0,0,0,0
+mainland190-01,full,185,14271,0,0,26,0
+mainland191-10,core,131,12821,0,0,0,0
+mainland191-10,full,185,14271,0,0,26,0
+mainland194-06,core,133,12821,0,0,0,0
+mainland194-06,full,187,14271,0,0,26,0
+mainland196-06,core,136,12821,0,0,0,0
+mainland196-06,full,190,14271,0,0,26,0
+mainland197-07,core,137,12821,0,0,0,0
+mainland197-07,full,191,14271,0,0,26,0
+mainland198-03,core,136,12821,0,0,0,0
+mainland198-03,full,190,14271,0,0,26,0
+mainland200-01,core,138,12821,0,0,0,0
+mainland200-01,full,192,14271,0,0,26,0
+mainland201-05,core,139,12821,0,0,0,0
+mainland201-05,full,193,14271,0,0,26,0
+mainland202-06,core,138,12821,0,0,0,0
+mainland202-06,full,192,14271,0,0,26,0
+mainland207-09,core,139,12821,0,0,0,0
+mainland207-09,full,193,14271,0,0,26,0
+mainland208-10,core,142,12821,0,0,0,0
+mainland208-10,full,196,14271,0,0,26,0
+mainland209-06,core,142,12821,0,0,0,0
+mainland209-06,full,196,14271,0,0,26,0
+mainland210-11,core,142,12821,0,0,0,0
+mainland210-11,full,196,14271,0,0,26,0
+mainland211-07-tongguan,core,142,12821,0,0,0,0
+mainland211-07-tongguan,full,196,14271,0,0,26,0
+mainland212-06,core,142,12821,0,0,0,0
+mainland212-06,full,196,14271,0,0,26,0
+mainland212-12,core,142,12821,0,0,0,0
+mainland212-12,full,196,14271,0,0,26,0
+mainland215-08,core,145,12821,0,0,0,0
+mainland215-08,full,199,14271,0,0,26,0
+mainland217-07,core,145,12821,0,0,0,0
+mainland217-07,full,199,14271,0,0,26,0
+mainland219-07,core,146,12821,0,0,0,0
+mainland219-07,full,200,14271,0,0,26,0
+mainland221-07,core,149,12821,0,0,0,0
+mainland221-07,full,203,14271,0,0,26,0
+mainland225-07,core,150,12821,0,0,0,0
+mainland225-07,full,204,14271,0,0,26,0
+mainland227-02,core,150,12821,0,0,0,0
+mainland227-02,full,204,14271,0,0,26,0
+mainland234-02,core,150,12821,0,0,0,0
+mainland234-02,full,204,14271,0,0,26,0
+mainland235-01,core,150,12821,0,0,0,0
+mainland235-01,full,204,14271,0,0,26,0
+mainland238-01,core,150,12821,0,0,0,0
+mainland238-01,full,204,14271,0,0,26,0
+mainland249-01,core,151,12821,0,0,0,0
+mainland249-01,full,205,14271,0,0,26,0
+mainland263-05,core,154,12821,0,0,0,0
+mainland263-05,full,208,14271,0,0,26,0
+mainland279-11,core,159,12821,0,0,0,0
+mainland279-11,full,213,14271,0,0,26,0

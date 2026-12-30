@@ -1,0 +1,1622 @@
+[
+ {
+  "num": 16,
+  "name": "孙尚香",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 278.8,
+  "second": false
+ },
+ {
+  "num": 21,
+  "name": "黄月英",
+  "original": 305,
+  "initial": 619,
+  "final": 619,
+  "crop": 414.73,
+  "second": false
+ },
+ {
+  "num": 22,
+  "name": "关银屏",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 295.2,
+  "second": false
+ },
+ {
+  "num": 24,
+  "name": "王异",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 270.6,
+  "second": false
+ },
+ {
+  "num": 28,
+  "name": "鲍三娘",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 408.54,
+  "second": false
+ },
+ {
+  "num": 33,
+  "name": "夏侯渊",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 482.82,
+  "second": false
+ },
+ {
+  "num": 34,
+  "name": "曹仁",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 458.06,
+  "second": false
+ },
+ {
+  "num": 42,
+  "name": "魏延",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 427.11,
+  "second": false
+ },
+ {
+  "num": 52,
+  "name": "司马师",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 458.06,
+  "second": true
+ },
+ {
+  "num": 53,
+  "name": "司马昭",
+  "original": 410,
+  "initial": 306,
+  "final": 619,
+  "crop": 470.44,
+  "second": true
+ },
+ {
+  "num": 55,
+  "name": "田丰",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 307.5,
+  "second": false
+ },
+ {
+  "num": 58,
+  "name": "高顺",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 482.82,
+  "second": true
+ },
+ {
+  "num": 60,
+  "name": "庞德",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 303.4,
+  "second": false
+ },
+ {
+  "num": 61,
+  "name": "华雄",
+  "original": 306,
+  "initial": 619,
+  "final": 619,
+  "crop": 433.3,
+  "second": false
+ },
+ {
+  "num": 64,
+  "name": "王元姬",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 287.0,
+  "second": false
+ },
+ {
+  "num": 66,
+  "name": "夏侯氏",
+  "original": 305,
+  "initial": 410,
+  "final": 410,
+  "crop": 323.9,
+  "second": false
+ },
+ {
+  "num": 69,
+  "name": "甘氏",
+  "original": 306,
+  "initial": 410,
+  "final": 410,
+  "crop": 336.2,
+  "second": false
+ },
+ {
+  "num": 76,
+  "name": "辛宪英",
+  "original": 410,
+  "initial": 409,
+  "final": 409,
+  "crop": 331.29,
+  "second": false
+ },
+ {
+  "num": 81,
+  "name": "孙氏",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 328.0,
+  "second": false
+ },
+ {
+  "num": 82,
+  "name": "孙鲁育",
+  "original": 410,
+  "initial": 409,
+  "final": 409,
+  "crop": 319.02,
+  "second": false
+ },
+ {
+  "num": 85,
+  "name": "张昌蒲",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 307.5,
+  "second": false
+ },
+ {
+  "num": 87,
+  "name": "杜氏",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 303.4,
+  "second": false
+ },
+ {
+  "num": 93,
+  "name": "赵娥",
+  "original": 305,
+  "initial": 619,
+  "final": 619,
+  "crop": 470.44,
+  "second": false
+ },
+ {
+  "num": 94,
+  "name": "步练师",
+  "original": 305,
+  "initial": 410,
+  "final": 410,
+  "crop": 348.5,
+  "second": false
+ },
+ {
+  "num": 95,
+  "name": "羊徽瑜",
+  "original": 305,
+  "initial": 410,
+  "final": 410,
+  "crop": 295.2,
+  "second": false
+ },
+ {
+  "num": 96,
+  "name": "杨氏",
+  "original": 305,
+  "initial": 410,
+  "final": 410,
+  "crop": 319.8,
+  "second": false
+ },
+ {
+  "num": 123,
+  "name": "于氏",
+  "original": 619,
+  "initial": 410,
+  "final": 619,
+  "crop": 458.06,
+  "second": true
+ },
+ {
+  "num": 168,
+  "name": "伐爾伽",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 311.6,
+  "second": false
+ },
+ {
+  "num": 176,
+  "name": "娑枳多守",
+  "original": 305,
+  "initial": 305,
+  "final": 305,
+  "crop": 228.75,
+  "second": false
+ },
+ {
+  "num": 178,
+  "name": "憍賞彌守",
+  "original": 305,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 218,
+  "name": "兀突骨",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 237.9,
+  "second": false
+ },
+ {
+  "num": 227,
+  "name": "张宝",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 254.2,
+  "second": false
+ },
+ {
+  "num": 235,
+  "name": "蔡阳",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 244.8,
+  "second": false
+ },
+ {
+  "num": 237,
+  "name": "潘凤",
+  "original": 305,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 239,
+  "name": "穆顺",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 237.9,
+  "second": false
+ },
+ {
+  "num": 240,
+  "name": "胡轸",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 482.82,
+  "second": true
+ },
+ {
+  "num": 245,
+  "name": "徐质",
+  "original": 243,
+  "initial": 619,
+  "final": 619,
+  "crop": 445.68,
+  "second": false
+ },
+ {
+  "num": 257,
+  "name": "蔡中",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 323.9,
+  "second": false
+ },
+ {
+  "num": 260,
+  "name": "朱褒",
+  "original": 200,
+  "initial": 305,
+  "final": 305,
+  "crop": 192.15,
+  "second": false
+ },
+ {
+  "num": 271,
+  "name": "严白虎",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 244.0,
+  "second": false
+ },
+ {
+  "num": 281,
+  "name": "樊稠",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 451.87,
+  "second": true
+ },
+ {
+  "num": 287,
+  "name": "夏侯德",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 319.8,
+  "second": false
+ },
+ {
+  "num": 302,
+  "name": "许定",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 247.86,
+  "second": false
+ },
+ {
+  "num": 308,
+  "name": "宋谦",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 257.04,
+  "second": false
+ },
+ {
+  "num": 309,
+  "name": "于诠",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 313,
+  "name": "吕建",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 316,
+  "name": "刘丞",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 247.05,
+  "second": false
+ },
+ {
+  "num": 318,
+  "name": "王忠",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 323,
+  "name": "黄乱",
+  "original": 619,
+  "initial": 305,
+  "final": 619,
+  "crop": 538.53,
+  "second": true
+ },
+ {
+  "num": 324,
+  "name": "雷薄",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 214.2,
+  "second": false
+ },
+ {
+  "num": 328,
+  "name": "吕威璜",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 253.98,
+  "second": false
+ },
+ {
+  "num": 340,
+  "name": "何仪",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 349,
+  "name": "马延",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 355,
+  "name": "成宜",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 228.75,
+  "second": false
+ },
+ {
+  "num": 357,
+  "name": "殷署",
+  "original": 619,
+  "initial": 305,
+  "final": 619,
+  "crop": 519.96,
+  "second": true
+ },
+ {
+  "num": 359,
+  "name": "韩暹",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 303.4,
+  "second": false
+ },
+ {
+  "num": 363,
+  "name": "吴匡",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 237.9,
+  "second": false
+ },
+ {
+  "num": 368,
+  "name": "邹丹",
+  "original": 201,
+  "initial": 619,
+  "final": 619,
+  "crop": 470.44,
+  "second": false
+ },
+ {
+  "num": 374,
+  "name": "张虎",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 204.35,
+  "second": false
+ },
+ {
+  "num": 383,
+  "name": "曲义",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 253.98,
+  "second": false
+ },
+ {
+  "num": 396,
+  "name": "邓贤",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 272.34,
+  "second": false
+ },
+ {
+  "num": 403,
+  "name": "胡奋",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 344.4,
+  "second": false
+ },
+ {
+  "num": 423,
+  "name": "张达",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 256.2,
+  "second": false
+ },
+ {
+  "num": 428,
+  "name": "张南",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 434,
+  "name": "阎行",
+  "original": 200,
+  "initial": 305,
+  "final": 305,
+  "crop": 244.0,
+  "second": false
+ },
+ {
+  "num": 440,
+  "name": "杨任",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 507.58,
+  "second": true
+ },
+ {
+  "num": 441,
+  "name": "袁綝",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 210.45,
+  "second": false
+ },
+ {
+  "num": 455,
+  "name": "唐咨",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 456,
+  "name": "毕盛",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 265.35,
+  "second": false
+ },
+ {
+  "num": 469,
+  "name": "郭石",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 487,
+  "name": "范彊",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 356.7,
+  "second": false
+ },
+ {
+  "num": 489,
+  "name": "孙礼",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 501.39,
+  "second": true
+ },
+ {
+  "num": 498,
+  "name": "吴班",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 501,
+  "name": "徐琨",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 266.22,
+  "second": false
+ },
+ {
+  "num": 504,
+  "name": "孙冀",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 247.86,
+  "second": false
+ },
+ {
+  "num": 507,
+  "name": "区景",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 247.05,
+  "second": false
+ },
+ {
+  "num": 509,
+  "name": "高览",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 311.6,
+  "second": false
+ },
+ {
+  "num": 518,
+  "name": "薛礼",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 237.9,
+  "second": false
+ },
+ {
+  "num": 519,
+  "name": "傅佥",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 336.2,
+  "second": false
+ },
+ {
+  "num": 524,
+  "name": "朱熊",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 525,
+  "name": "上官子修",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 530,
+  "name": "徐荣",
+  "original": 200,
+  "initial": 305,
+  "final": 305,
+  "crop": 265.35,
+  "second": false
+ },
+ {
+  "num": 531,
+  "name": "曹休",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 352.6,
+  "second": false
+ },
+ {
+  "num": 545,
+  "name": "衡毅",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 550,
+  "name": "潘璋",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 237.9,
+  "second": false
+ },
+ {
+  "num": 558,
+  "name": "刘豹",
+  "original": 200,
+  "initial": 306,
+  "final": 306,
+  "crop": 257.04,
+  "second": false
+ },
+ {
+  "num": 561,
+  "name": "张琰",
+  "original": 243,
+  "initial": 410,
+  "final": 410,
+  "crop": 311.6,
+  "second": false
+ },
+ {
+  "num": 563,
+  "name": "李严",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 269.28,
+  "second": false
+ },
+ {
+  "num": 567,
+  "name": "卞喜",
+  "original": 242,
+  "initial": 619,
+  "final": 619,
+  "crop": 439.49,
+  "second": false
+ },
+ {
+  "num": 569,
+  "name": "乐就",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 269.28,
+  "second": false
+ },
+ {
+  "num": 585,
+  "name": "袁燿",
+  "original": 619,
+  "initial": 410,
+  "final": 619,
+  "crop": 507.58,
+  "second": true
+ },
+ {
+  "num": 600,
+  "name": "孙韶",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 464.25,
+  "second": false
+ },
+ {
+  "num": 603,
+  "name": "公孙范",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 247.05,
+  "second": false
+ },
+ {
+  "num": 604,
+  "name": "田续",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 608,
+  "name": "徐盛",
+  "original": 619,
+  "initial": 619,
+  "final": 619,
+  "crop": 451.87,
+  "second": false
+ },
+ {
+  "num": 618,
+  "name": "魏邈",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 619,
+  "name": "毛晖",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 283.65,
+  "second": false
+ },
+ {
+  "num": 621,
+  "name": "张翼",
+  "original": 200,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 623,
+  "name": "留平",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 628,
+  "name": "程咨",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 241.74,
+  "second": false
+ },
+ {
+  "num": 632,
+  "name": "郝昭",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 229.5,
+  "second": false
+ },
+ {
+  "num": 637,
+  "name": "张绍",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 250.92,
+  "second": false
+ },
+ {
+  "num": 643,
+  "name": "虞忠",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 238.68,
+  "second": false
+ },
+ {
+  "num": 649,
+  "name": "孙瑜",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 653,
+  "name": "王伉",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 660,
+  "name": "诸葛诞",
+  "original": 243,
+  "initial": 410,
+  "final": 410,
+  "crop": 381.3,
+  "second": false
+ },
+ {
+  "num": 663,
+  "name": "费观",
+  "original": 200,
+  "initial": 306,
+  "final": 306,
+  "crop": 263.16,
+  "second": false
+ },
+ {
+  "num": 667,
+  "name": "张嶷",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 671,
+  "name": "苏飞",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 231.8,
+  "second": false
+ },
+ {
+  "num": 674,
+  "name": "郭淮",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 336.2,
+  "second": false
+ },
+ {
+  "num": 681,
+  "name": "王濬",
+  "original": 410,
+  "initial": 410,
+  "final": 410,
+  "crop": 319.8,
+  "second": false
+ },
+ {
+  "num": 690,
+  "name": "霍峻",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 256.2,
+  "second": false
+ },
+ {
+  "num": 698,
+  "name": "田豫",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 260.1,
+  "second": false
+ },
+ {
+  "num": 713,
+  "name": "赵俨",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 716,
+  "name": "习隆",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 268.4,
+  "second": false
+ },
+ {
+  "num": 722,
+  "name": "步阐",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 749,
+  "name": "雅丹",
+  "original": 305,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 758,
+  "name": "士匡",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 767,
+  "name": "杜袭",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 769,
+  "name": "夏侯和",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 344.4,
+  "second": false
+ },
+ {
+  "num": 771,
+  "name": "孙𬘭",
+  "original": 243,
+  "initial": 410,
+  "final": 410,
+  "crop": 356.7,
+  "second": false
+ },
+ {
+  "num": 775,
+  "name": "关靖",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 777,
+  "name": "步协",
+  "original": 200,
+  "initial": 305,
+  "final": 305,
+  "crop": 244.0,
+  "second": false
+ },
+ {
+  "num": 794,
+  "name": "阳仪",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 260.1,
+  "second": false
+ },
+ {
+  "num": 804,
+  "name": "张裔",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 263.16,
+  "second": false
+ },
+ {
+  "num": 813,
+  "name": "杜琼",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 360.8,
+  "second": false
+ },
+ {
+  "num": 830,
+  "name": "庞淯",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 274.5,
+  "second": false
+ },
+ {
+  "num": 833,
+  "name": "向充",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 369.0,
+  "second": false
+ },
+ {
+  "num": 835,
+  "name": "胡济",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 268.4,
+  "second": false
+ },
+ {
+  "num": 838,
+  "name": "夏侯献",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 244.0,
+  "second": false
+ },
+ {
+  "num": 840,
+  "name": "邓良",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 841,
+  "name": "柳远",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 234.85,
+  "second": false
+ },
+ {
+  "num": 850,
+  "name": "庞羲",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 274.5,
+  "second": false
+ },
+ {
+  "num": 875,
+  "name": "王思",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 253.15,
+  "second": false
+ },
+ {
+  "num": 890,
+  "name": "石韬",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 274.5,
+  "second": false
+ },
+ {
+  "num": 913,
+  "name": "董和",
+  "original": 242,
+  "initial": 306,
+  "final": 306,
+  "crop": 241.74,
+  "second": false
+ },
+ {
+  "num": 921,
+  "name": "孟建",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 240.95,
+  "second": false
+ },
+ {
+  "num": 924,
+  "name": "胡冲",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 247.05,
+  "second": false
+ },
+ {
+  "num": 935,
+  "name": "孙登",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 348.5,
+  "second": false
+ },
+ {
+  "num": 944,
+  "name": "朱應",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 222.65,
+  "second": false
+ },
+ {
+  "num": 949,
+  "name": "何晏",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 268.4,
+  "second": false
+ },
+ {
+  "num": 955,
+  "name": "马日䃅",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 225.7,
+  "second": false
+ },
+ {
+  "num": 959,
+  "name": "傅嘏",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 381.3,
+  "second": false
+ },
+ {
+  "num": 962,
+  "name": "郭奕",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 266.22,
+  "second": false
+ },
+ {
+  "num": 965,
+  "name": "楼玄",
+  "original": 242,
+  "initial": 410,
+  "final": 410,
+  "crop": 344.4,
+  "second": false
+ },
+ {
+  "num": 975,
+  "name": "万彧",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 240.95,
+  "second": false
+ },
+ {
+  "num": 994,
+  "name": "秦松",
+  "original": 201,
+  "initial": 410,
+  "final": 410,
+  "crop": 328.0,
+  "second": false
+ },
+ {
+  "num": 995,
+  "name": "孟光",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 271.45,
+  "second": false
+ },
+ {
+  "num": 1002,
+  "name": "刘寔",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 263.16,
+  "second": false
+ },
+ {
+  "num": 1004,
+  "name": "锺繇",
+  "original": 619,
+  "initial": 305,
+  "final": 619,
+  "crop": 501.39,
+  "second": true
+ },
+ {
+  "num": 1006,
+  "name": "刘巴",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 250.1,
+  "second": false
+ },
+ {
+  "num": 1007,
+  "name": "国渊",
+  "original": 619,
+  "initial": 410,
+  "final": 619,
+  "crop": 550.91,
+  "second": true
+ },
+ {
+  "num": 1017,
+  "name": "辛毘",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 256.2,
+  "second": false
+ },
+ {
+  "num": 1020,
+  "name": "廖立",
+  "original": 201,
+  "initial": 305,
+  "final": 305,
+  "crop": 262.3,
+  "second": false
+ },
+ {
+  "num": 1024,
+  "name": "赵达",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 250.92,
+  "second": false
+ },
+ {
+  "num": 1032,
+  "name": "顾邵",
+  "original": 201,
+  "initial": 306,
+  "final": 306,
+  "crop": 257.04,
+  "second": false
+ },
+ {
+  "num": 1040,
+  "name": "韩暨",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 260.1,
+  "second": false
+ },
+ {
+  "num": 1048,
+  "name": "陆绩",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 250.92,
+  "second": false
+ },
+ {
+  "num": 1052,
+  "name": "陆瑁",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 274.5,
+  "second": false
+ },
+ {
+  "num": 1057,
+  "name": "董昭",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 271.45,
+  "second": false
+ },
+ {
+  "num": 1058,
+  "name": "许攸",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 259.25,
+  "second": false
+ },
+ {
+  "num": 1087,
+  "name": "严畯",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 271.45,
+  "second": false
+ },
+ {
+  "num": 1088,
+  "name": "桓范",
+  "original": 242,
+  "initial": 305,
+  "final": 305,
+  "crop": 283.65,
+  "second": false
+ },
+ {
+  "num": 1089,
+  "name": "娄圭",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 271.45,
+  "second": false
+ },
+ {
+  "num": 1090,
+  "name": "是仪",
+  "original": 243,
+  "initial": 306,
+  "final": 306,
+  "crop": 250.92,
+  "second": false
+ },
+ {
+  "num": 1093,
+  "name": "陈珪",
+  "original": 243,
+  "initial": 305,
+  "final": 305,
+  "crop": 244.0,
+  "second": false
+ },
+ {
+  "num": 1098,
+  "name": "曹操",
+  "original": 619,
+  "initial": 619,
+  "final": 619,
+  "crop": 315.69,
+  "second": false
+ },
+ {
+  "num": 1099,
+  "name": "刘备",
+  "original": 619,
+  "initial": 619,
+  "final": 619,
+  "crop": 297.12,
+  "second": false
+ },
+ {
+  "num": 1100,
+  "name": "孙权",
+  "original": 718,
+  "initial": 619,
+  "final": 1246,
+  "crop": 598.08,
+  "second": true
+ },
+ {
+  "num": 1125,
+  "name": "公孙度",
+  "original": 410,
+  "initial": 306,
+  "final": 619,
+  "crop": 439.49,
+  "second": true
+ },
+ {
+  "num": 1129,
+  "name": "王匡",
+  "original": 408,
+  "initial": 410,
+  "final": 410,
+  "crop": 282.9,
+  "second": false
+ },
+ {
+  "num": 1140,
+  "name": "张济",
+  "original": 410,
+  "initial": 305,
+  "final": 619,
+  "crop": 420.92,
+  "second": true
+ },
+ {
+  "num": 1144,
+  "name": "臧霸",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 414.73,
+  "second": false
+ },
+ {
+  "num": 1160,
+  "name": "曹彰",
+  "original": 408,
+  "initial": 410,
+  "final": 410,
+  "crop": 282.9,
+  "second": false
+ },
+ {
+  "num": 1165,
+  "name": "公孙渊",
+  "original": 408,
+  "initial": 410,
+  "final": 410,
+  "crop": 266.5,
+  "second": false
+ },
+ {
+  "num": 1173,
+  "name": "孙皓",
+  "original": 877,
+  "initial": 410,
+  "final": 1246,
+  "crop": 722.68,
+  "second": true
+ },
+ {
+  "num": 1190,
+  "name": "奴國主",
+  "original": 408,
+  "initial": 410,
+  "final": 410,
+  "crop": 274.7,
+  "second": false
+ },
+ {
+  "num": 1191,
+  "name": "不彌國主",
+  "original": 408,
+  "initial": 305,
+  "final": 619,
+  "crop": 427.11,
+  "second": true
+ },
+ {
+  "num": 1193,
+  "name": "狗奴國主",
+  "original": 408,
+  "initial": 410,
+  "final": 410,
+  "crop": 262.4,
+  "second": false
+ },
+ {
+  "num": 1217,
+  "name": "湟中羌主",
+  "original": 410,
+  "initial": 619,
+  "final": 619,
+  "crop": 389.97,
+  "second": false
+ }
+]

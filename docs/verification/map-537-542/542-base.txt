@@ -1,0 +1,22 @@
+5b3a063ea7b952d216d8f72b4f07cc5e6d1921b7
+e8b5a09c5504f7fd636eeb7de6cf55fbd1fb7b3c
+3922cd5a7a62f40682390a022bb4321ade300f71
+## codex/map-537-542
+?? docs/verification/map-537-542/542-base.txt
+?? game/assets/warfield/basin.webp
+[{"conclusion":"success","databaseId":51701789289},{"conclusion":"success","databaseId":51690359626}]
+.github/workflows/remake.yml:  push:
+.github/workflows/remake.yml:    branches: [main]
+.github/workflows/remake.yml:  pull_request:
+.github/workflows/pages.yml:  workflow_run:
+.github/workflows/pages.yml:    branches: [main]
+.github/workflows/web-checks.yml:  workflow_call:
+|5.42|桌面 1420×920、觸控 390×844，赤壁 208 曹操，種子 2026 九江到丹陽十隊。新舊委任戰果相同。比較同畫面快取開關，三輪配對，快取命中後不再重建，靜止時無持續渲染。檢查網頁建置、回歸與資源大小。|
+{"backend":"webgl2","builds":1,"pixel":[125,118,18,255],"fallback":"canvas2d"}
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+8c747b38b3c5299f2c9c93fbc9b3c24afbd0fbc0138710e3373ca9fd489416fb  AGENTS.md
+dec544a48b09c5c725f109f6470a74fbaf08506b91a5e9db8df558838ac3cf46  docs/testing.md
+a3b7e56cbd0a596cbcd6b8255399bcbe7cc627e7f143e0fa7dd28f6239cf0120  docs/verification/map-537-542/plan.md

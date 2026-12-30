@@ -1,0 +1,104 @@
+{
+  "jianan": {
+    "standard_100000": 25000,
+    "peak_percent": [
+      3.30274,
+      3.41554,
+      3.53749,
+      3.66601
+    ],
+    "standard_losses": [
+      278,
+      278,
+      278,
+      278,
+      833,
+      1389,
+      1389,
+      1389,
+      1389,
+      3055,
+      3055,
+      3056,
+      3055,
+      1945,
+      833,
+      833,
+      834,
+      833
+    ],
+    "cities": 34,
+    "active_city_turns_per_seat": 612,
+    "sum_at_onset": 1861200,
+    "lost": 465300,
+    "displaced": 31800
+  },
+  "luoyang": {
+    "standard_100000": 50000,
+    "peak_percent": [
+      7.18967,
+      7.74662,
+      8.39574,
+      9.16673
+    ],
+    "standard_losses": [
+      556,
+      556,
+      556,
+      556,
+      1667,
+      2778,
+      2778,
+      2778,
+      2778,
+      6111,
+      6111,
+      6110,
+      6111,
+      3888,
+      1667,
+      1666,
+      1667,
+      1666
+    ],
+    "cities": 8,
+    "active_city_turns_per_seat": 144,
+    "sum_at_onset": 637439,
+    "lost": 318721,
+    "displaced": 14700
+  },
+  "paired_turns": 56,
+  "wei": [
+    {
+      "orders": {},
+      "deaths": 32700,
+      "saved": 0,
+      "training": 54
+    },
+    {
+      "orders": {
+        "21": "isolate"
+      },
+      "deaths": 30082,
+      "saved": 2618,
+      "training": 55
+    },
+    {
+      "orders": {
+        "21": "care"
+      },
+      "deaths": 26462,
+      "saved": 6238,
+      "training": 56
+    },
+    {
+      "orders": {
+        "21": "care",
+        "22": "isolate"
+      },
+      "deaths": 24405,
+      "saved": 8295,
+      "training": 56
+    }
+  ]
+}

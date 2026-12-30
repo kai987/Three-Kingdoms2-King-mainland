@@ -1,0 +1,11 @@
+{
+  "purpose": "Exact full-output verification in addition to the fixed original gates and CSV totals. No new simulation or changed comparison rule.",
+  "commit": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+  "root": "validation/v307",
+  "members": {
+    "summary/checks/local-window.json": {
+      "bytes": 3836989,
+      "sha256": "143e802bbe36006ef7a671428f8d9d5bf866bf88bb0dbaa6433b05a0a8775da4"
+    }
+  }
+}

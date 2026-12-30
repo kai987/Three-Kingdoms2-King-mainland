@@ -1,0 +1,40 @@
+'use strict';
+const {chromium}=require('../../../tools/browser-tests/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const dir='build/road-study-5ccedb40/public/roads312/';
+fs.mkdirSync(dir,{recursive:true});
+fs.copyFileSync(__dirname+'/view.html',dir+'index.html');
+for(const region of ['qinling','badong','wudu','zangke','changsha','wuling','yunnan','changshan','xihe','xiangyang']){
+ for(const side of ['before','after']){
+  const file=region+'-'+side+'.png';
+  fs.copyFileSync('build/m312/'+file,dir+file);
+ }
+}
+(async()=>{
+ const browser=await chromium.launch({channel:'chromium'});
+ try{
+  for(const width of [1360,390]){
+   const page=await browser.newPage({viewport:{width,height:940}});
+   const errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:8956/roads312/');
+   for(const button of await page.locator('nav button').all()){
+    await button.click();
+    await page.evaluate(async()=>{
+     await Promise.all([...document.images].map(img=>img.decode()));
+     if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow');
+     if(before.naturalWidth!==after.naturalWidth||before.naturalHeight!==after.naturalHeight)throw Error('unpaired');
+    });
+    const range=page.getByRole('slider');
+    await range.press('End');assert.equal(await range.inputValue(),'100');
+    await range.press('Home');assert.equal(await range.inputValue(),'0');
+    await range.dblclick();assert.equal(await range.inputValue(),'50');
+   }
+   await page.locator('nav button').first().click();
+   await page.screenshot({path:'build/m312/gallery-'+width+'.png',fullPage:true});
+   assert.deepEqual(errors,[]);
+   console.log(width,'ten pairs, keyboard, reset and layout verified');
+   await page.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

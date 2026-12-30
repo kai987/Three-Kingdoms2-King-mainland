@@ -1,0 +1,24 @@
+v24.22.3
+Python 3.13.16
+1.6.0
+libsharpyuv: 0.4.2
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.041s
+
+OK
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+{"output": "build/web", "files": 5720, "bytes": 809571831, "commit": "b22c384970fa4ea57e9de40309310826ce5f5914", "content_sha256": "c34f7cf7755e39c33dd95273bf0c31624e2dee894a26a08b5514643d915fb262"}
+diff -rq game/assets/loading build/web/assets/loading passed
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (21.7s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5119:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (46.2s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (23.7s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5119:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (47.5s)
+  4 passed (2.4m)
+  ✓  1 [desktop-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (11.4s)
+  ✓  2 [desktop-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (9.1s)
+  ✓  3 [touch-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (11.1s)
+  ✓  4 [touch-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (10.2s)
+  ✓  5 [wide-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (12.1s)
+  ✓  6 [wide-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (9.2s)
+  6 passed (1.1m)

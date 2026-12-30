@@ -1,0 +1,1085 @@
+{
+  "schema": "tk2-browser-cases-v1",
+  "cases": [
+    {
+      "id": "world-campaign",
+      "title": "World campaign toggles districts, includes foreign routes and restores the expanded save",
+      "groups": ["map", "save", "scenarios"],
+      "scenario_ids": ["mainland190-01", "mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "transport-coordination",
+      "title": "new campaigns select the latest experiments and localize the observer transport ledger",
+      "groups": [
+        "economy",
+        "logistics",
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland184-02"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "road-relief",
+      "title": "road relief starts in full mode and settles a real aid delivery and return",
+      "groups": ["logistics", "save", "scenarios"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "title-cover",
+      "title": "pixel loading cover animates, plays the original title and waits for Start before the 184 chooser",
+      "groups": [
+        "boot",
+        "audio"
+      ],
+      "scenario_ids": [],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "recovery-title",
+      "title": "recovery callback waits for title Start",
+      "groups": [
+        "boot",
+        "audio",
+        "cloud"
+      ],
+      "scenario_ids": [],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "faction-allies-command-books",
+      "title": "faction resources show current allies and large factions receive 40 command books",
+      "groups": [
+        "scenarios",
+        "economy",
+        "map"
+      ],
+      "scenario_ids": [
+        "mainland200-01",
+        "mainland202-06",
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "logistics-v21-overview",
+      "title": "logistics V2.1 displays faction and city budgets in both languages",
+      "groups": ["economy", "logistics"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "city-intelligence-headquarters",
+      "title": "city intelligence shows the development figures and uses the map name for headquarters",
+      "groups": ["map", "scenarios", "economy", "people"],
+      "scenario_ids": ["mainland200-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "observer-speed",
+      "title": "observer speed changes cadence without resuming a pause and city counts follow ownership",
+      "groups": [
+        "scenarios",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland184-02"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "road-beds",
+      "title": "city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered",
+      "groups": [
+        "map",
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland207-09"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "dialogs-save",
+      "title": "dialogs, language, limits, save/load and automatic recovery use the real campaign",
+      "groups": [
+        "boot",
+        "audio",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "map-navigation",
+      "title": "map mouse/touch pan and zoom stay bounded without accidental city inspection",
+      "groups": [
+        "map"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "public-granary",
+      "title": "graded city granary expands once and survives a browser save",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-damage",
+      "title": "Disaster 1.5 reports losses and repairs the city wall once",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-grain",
+      "title": "Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-military",
+      "title": "Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-realms",
+      "title": "Map 2.1 realm boundaries, capitals and visibility share the campaign camera",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-topics",
+      "title": "Map 2.0 switches live topics without resetting the camera or changing saves",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disasters",
+      "title": "Map 1.2 combines filtered routes and neutral city losses without changing saves",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disaster-detail",
+      "title": "Map 1.3 distinguishes intensity, active fire, warnings and history across turns",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-people",
+      "title": "Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland217-07"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "disaster-refugees",
+      "title": "Disaster 1.13 shows displaced households in transit and after reception",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "disaster-linked-weather",
+      "title": "Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition",
+      "groups": ["map", "economy", "save", "event-scenes"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "disaster-response",
+      "title": "Disaster 1.11 civil advice defers freely and spends one confirmed book per order",
+      "groups": ["map", "economy", "save"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-crop-failure",
+      "title": "Map 1.8 shows a total crop failure and recovery under Disaster 1.10",
+      "groups": ["map", "economy", "save"],
+      "scenario_ids": ["mainland194-06"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-harvest-scenes",
+      "title": "Map 1.7 shows crop rates and illustrated Disaster 1.9 reports",
+      "groups": ["map", "economy", "save", "event-scenes"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disaster-chronicle",
+      "title": "Map 1.6 links historical drought and epidemics to Disaster 1.8 records",
+      "groups": ["map", "economy", "logistics", "save", "battle", "event-scenes"],
+      "scenario_ids": ["mainland194-06", "mainland208-10", "mainland217-07"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-regional-hazards",
+      "title": "Map 1.5 marks regional weather, crowding and sea delays in Disaster 1.7",
+      "groups": ["map", "economy", "logistics", "save", "battle"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-field-response",
+      "title": "Map 1.4 shows trapped troops, repair and current migration in Disaster 1.6",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disaster-lake",
+      "title": "Map 1.3 tracks downstream risk, breach and cumulative migration from native saves",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-tsunami",
+      "title": "Disaster 1.5 tsunami closes ports and shows reopening dates",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-aftershocks",
+      "title": "Disaster 1.4 aftershocks damage unrepaired homes and close restored roads",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-recovery",
+      "title": "Disaster 1.3 shelters displaced residents and rebuilds the city warehouse",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-loss",
+      "title": "Disaster 1.2 posts one city loss with closed roads and restores it without another debit",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "vietnam-earthquake",
+      "title": "Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads",
+      "groups": [
+        "map",
+        "logistics"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "island-earthquake",
+      "title": "Disaster 1.1 island epicentre survives an actual save and map language change",
+      "groups": [
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "boot-retry",
+      "title": "failed manifest has an explicit retry starting a fresh real Worker",
+      "groups": [
+        "boot",
+        "audio"
+      ],
+      "scenario_ids": [],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "march-grain",
+      "title": "daily marching grain loads once and consumes actual days through visible transfer controls",
+      "groups": [
+        "logistics",
+        "economy",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "city-size-layout",
+      "title": "city size labels and the report adapt to available space while retaining map controls",
+      "groups": [
+        "map",
+        "economy",
+        "scenarios"
+      ],
+      "scenario_ids": [
+        "mainland217-07",
+        "mainland225-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "jingzhou-openings",
+      "title": "Jingzhou historical openings show Zhangling and playable Jingnan prefects",
+      "groups": [
+        "scenarios",
+        "map",
+        "people"
+      ],
+      "scenario_ids": [
+        "mainland191-10",
+        "mainland200-01",
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "jingzhou-dates",
+      "title": "Jingzhou dated names and withdrawn cities match previews and live campaigns",
+      "groups": [
+        "scenarios",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland212-12",
+        "mainland249-01",
+        "mainland263-05"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "dlc-openings",
+      "title": "four DLC openings share two translated categories and preserve the separately dated Shu campaign",
+      "groups": [
+        "scenarios",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland198-03",
+        "mainland202-06",
+        "mainland211-07-tongguan",
+        "mainland212-12",
+        "mainland215-08",
+        "mainland209-06"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "han-sui-shu",
+      "title": "Han Sui and the December 212 Shu opening remain playable with reviewed frontier ownership",
+      "groups": [
+        "scenarios",
+        "map",
+        "people"
+      ],
+      "scenario_ids": [
+        "mainland188-06",
+        "mainland194-06",
+        "mainland211-07-tongguan",
+        "mainland212-12"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "xiaopei-dates",
+      "title": "dated Xiaopei Qiao names and city scales appear in real scenario information",
+      "groups": [
+        "scenarios",
+        "map",
+        "economy"
+      ],
+      "scenario_ids": [
+        "mainland217-07",
+        "mainland219-07",
+        "mainland221-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "inland-water",
+      "title": "Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands",
+      "groups": [
+        "logistics",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-march-preview",
+      "title": "map march preview shows the downstream route and a usable detour against a one-way restriction",
+      "groups": [
+        "map",
+        "battle"
+      ],
+      "scenario_ids": [
+        "mainland188-06",
+        "mainland235-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "scenario-labels",
+      "title": "scenario totals and DLC labels stay bilingual while island history remains neutral",
+      "groups": [
+        "scenarios",
+        "map"
+      ],
+      "scenario_ids": [
+        "mainland198-03",
+        "mainland202-06",
+        "mainland211-07-tongguan",
+        "mainland215-08",
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "stale-api",
+      "title": "a stale local API menu warns without restarting or changing its campaign",
+      "groups": [
+        "scenarios"
+      ],
+      "scenario_ids": [],
+      "scenario_scope": "catalog"
+    },
+    {
+      "id": "opening-catalog-first",
+      "title": "first batch of real Worker openings keeps preview and live initial stats aligned",
+      "groups": [
+        "scenarios",
+        "people",
+        "economy",
+        "save",
+        "portraits"
+      ],
+      "scenario_ids": [
+        "mainland184-02",
+        "mainland188-06",
+        "mainland190-01",
+        "mainland191-10",
+        "mainland194-06",
+        "mainland196-06",
+        "mainland198-03",
+        "mainland200-01",
+        "mainland202-06",
+        "mainland207-09",
+        "mainland208-10",
+        "mainland211-07-tongguan",
+        "mainland212-12",
+        "mainland215-08",
+        "mainland217-07",
+        "mainland219-07",
+        "mainland221-07",
+        "mainland225-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "opening-catalog-second",
+      "title": "second batch of real Worker openings keeps preview and live initial stats aligned",
+      "groups": [
+        "scenarios",
+        "people",
+        "economy",
+        "save",
+        "portraits"
+      ],
+      "scenario_ids": [
+        "mainland227-02",
+        "mainland234-02",
+        "mainland238-01",
+        "mainland249-01",
+        "mainland263-05",
+        "mainland279-11",
+        "mainland197-07",
+        "mainland201-05",
+        "mainland209-06",
+        "mainland210-11",
+        "mainland212-06",
+        "mainland235-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "person-encyclopedia",
+      "title": "officer encyclopedia distinguishes initial body, remake cap and contextual loyalty in both languages",
+      "groups": [
+        "people",
+        "portraits"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "recruitment",
+      "title": "successful recruitment preserves source initial body and applies dynamic personnel loyalty",
+      "groups": [
+        "people"
+      ],
+      "scenario_ids": [
+        "mainland184-02"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "treasury",
+      "title": "treasury drafts, governor rewards, treasure sale and search use real saved state and illustrated events",
+      "groups": [
+        "economy",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "treasure-transport",
+      "title": "manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "facilities",
+      "title": "facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves",
+      "groups": [
+        "economy",
+        "people",
+        "battle",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "drought",
+      "title": "a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger",
+      "groups": [
+        "economy",
+        "battle",
+        "save",
+        "event-scenes"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "equipment",
+      "title": "actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements",
+      "groups": [
+        "people",
+        "battle",
+        "economy",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "battle-layout",
+      "title": "city-specific battlefield keeps both armies visible and supports real battle controls",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "command-books",
+      "title": "faction command books can all be spent in one city and survive save reload",
+      "groups": [
+        "economy",
+        "people",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "battle-movement",
+      "title": "authoritative tactical movement, shared points and contact attacks persist with a missing battlefield image",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "order-confirmation-allocation",
+      "title": "command-book confirmations and one paid city allocation flow preserve cancellation and save recovery",
+      "groups": [
+        "economy",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "battle-siege",
+      "title": "castle contact opens a siege page for attack and retaliation without replaying saved damage",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "allied-attack-coalition",
+      "title": "allied columns share ten attack slots and show the captor, loot and return city",
+      "groups": [
+        "battle",
+        "logistics",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "at-large-successor",
+      "title": "an at-large heir in a friendly city requires recruitment consent",
+      "groups": [
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland249-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "ruler-succession-display",
+      "title": "succession updates live faction names and ruler portraits while historical previews and saves stay intact",
+      "groups": [
+        "people",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "march-resupply-preview",
+      "title": "march preview discloses a downstream depot shortage before moving officers",
+      "groups": [
+        "logistics"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "event-backdrop-decoding",
+      "title": "published event backdrops decode from the verified web build",
+      "groups": [
+        "event-scenes"
+      ],
+      "scenario_ids": [],
+      "scenario_scope": "unbound"
+    },
+    {
+      "id": "dong-zhuo-relocation",
+      "title": "Dong Zhuo relocation opens in February 190 with its own bilingual historical scene",
+      "groups": [
+        "people",
+        "scenarios",
+        "event-scenes"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "liu-bei-three-visits",
+      "title": "Liu Bei can make three visits and recruit Zhuge Liang after restoring a save",
+      "groups": [
+        "people",
+        "scenarios",
+        "save",
+        "event-scenes"
+      ],
+      "scenario_ids": [
+        "mainland207-09"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "soldier-orders",
+      "title": "field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "soldier-field-frames",
+      "title": "field combat renders four attack frames for both palettes with exact losses and RNG",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "soldier-castle-frames",
+      "title": "castle combat renders four attack frames for both palettes with exact losses and RNG",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "battlefield-conversion-occupation",
+      "title": "successful battlefield conversion immediately enables an eleventh friendly officer and empty-castle occupation wins",
+      "groups": [
+        "battle",
+        "people",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "battlefield-services",
+      "title": "native battlefield hospital rice shop and weapon shop use the current cell and real army resources",
+      "groups": [
+        "battle",
+        "economy",
+        "people",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "dialogue-relations",
+      "title": "dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state",
+      "groups": [
+        "people",
+        "economy",
+        "battle",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "first-session-guide",
+      "title": "initial language, compact previews and optional three-turn guidance preserve real commands",
+      "groups": [
+        "boot",
+        "map",
+        "scenarios",
+        "people",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland184-02"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "city-development-and-battle-grain",
+      "title": "original development commands keep pure quotes, real costs and portable saves while sorties quote separate battle grain",
+      "groups": [
+        "economy",
+        "battle",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland217-07"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "original-fire-conversion",
+      "title": "fire arrows burn carried grain and conversion loyalty gates stay actionable with exact points, RNG and saved receipts",
+      "groups": [
+        "battle",
+        "people",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "arrival-deployment",
+      "title": "arrival-based deployment uses paired native zones and preserves old battle positions across language and save loads",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland190-01"
+      ]
+    },
+    {
+      "id": "phantom-condition",
+      "title": "phantom seals only movement with bilingual counts, actual contact, daily expiry and exact saved state",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland208-10"
+      ]
+    },
+    {
+      "id": "chain-condition",
+      "title": "chain applies independent connected water counts with bilingual movement-only locks and saved expiry",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland208-10"
+      ]
+    },
+    {
+      "id": "qimen-condition",
+      "title": "qimen targets enemies with daily losses and experience, bilingual receipts and exact zero-troop expiry",
+      "groups": [
+        "battle",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland234-02"
+      ]
+    },
+    {
+      "id": "manual-deployment",
+      "title": "manual deployment places sequentially in native zones with zero-cost checkpoints and defender AI handoff",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland217-07"
+      ]
+    },
+    {
+      "id": "ai-deployment",
+      "title": "native AI deployment keeps commanders and grouped martial order while sharing legal cells and preserving legacy saves",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland217-07"
+      ]
+    },
+    {
+      "id": "general-tactic-gate",
+      "title": "general tactic forecasts share native distance and tier rules without drawing results",
+      "groups": [
+        "battle",
+        "map",
+        "people",
+        "save"
+      ],
+      "scenario_scope": "fixed",
+      "scenario_ids": [
+        "mainland208-10"
+      ]
+    },
+    {
+      "id": "transport-infrastructure",
+      "title": "wharf facilities default to current routing and dispatch a real river relay in both languages",
+      "groups": [
+        "logistics",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland227-02"
+      ],
+      "scenario_scope": "fixed"
+    }
+  ]
+}

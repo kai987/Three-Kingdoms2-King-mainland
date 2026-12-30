@@ -1,0 +1,175 @@
+### army_ration_budget
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 10.272s
+
+OK
+
+### fu_river
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.573s
+
+OK
+
+### hazard_marches
+............
+----------------------------------------------------------------------
+Ran 12 tests in 44.817s
+
+OK
+
+### march_preview
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 10.112s
+
+OK
+
+### march_save_compat
+......
+----------------------------------------------------------------------
+Ran 6 tests in 20.260s
+
+OK
+
+### march_supply
+............
+----------------------------------------------------------------------
+Ran 12 tests in 7.316s
+
+OK
+
+### maritime
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.148s
+
+OK
+
+### node_refill
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 3.121s
+
+OK
+
+### northern_route_pairs
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK
+
+### river_network
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 2.199s
+
+OK
+
+### river_routes
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 6.016s
+
+OK
+
+### road_disasters
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 17.536s
+
+OK
+
+### road_history
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+
+### road_history_sources
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.205s
+
+OK
+
+### route_corridors
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 13.310s
+
+OK
+
+### route_hazards
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+### route_render_source
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.045s
+
+OK
+
+### route_timing
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 4.179s
+
+OK
+
+### route_transit
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.041s
+
+OK
+
+### southern_route_pairs
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK
+
+### terrain_art
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 20.210s
+
+OK
+
+### node
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.11: 38 moved sites, 546 connected routes, 54 strait passages, registered rivers and matching military curves
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+browser scopes: all 83 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+route controls: actual app helpers, one-route aliases, real alternatives, explicit exploration, target reset, Worker hydration, source references and immutable saves/RNG passed
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+
+### wasm
+Rust/WASM parity: 26141Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

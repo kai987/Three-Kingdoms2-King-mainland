@@ -1,0 +1,5 @@
+96 classified navigation edges, 32 natural rivers x 3 sections at 3x, all other 4.22 features and observed metres unchanged. Both GeoPackages OK.
+28 sheets, overview, six bands and comparison masks OK. Added cells 1727678
+30 openings and all seats preserved, 276 voyages continuous. No dry samples on permanent navigation lines.
+121 land-side ports, 134 approaches, 484 roads checked. All wet samples assigned. [('开渠后复核', 41), ('津口', 410), ('过水待核', 37)]
+217 planned sites, plus 3 named, six land connections. Active in 208 186

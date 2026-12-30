@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D2-2　燕趙齊魯 · 高清地圖試繪</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Songti TC","Noto Serif TC",serif;color:#fceaca;background:#041e1d;--line:#806943;--gold:#f1ca83}
+body{margin:0;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav,fieldset{display:flex;align-items:center;gap:10px}
+header,footer{padding:12px 18px;justify-content:space-between;flex-wrap:wrap}
+strong{font-size:21px;letter-spacing:2px;font-weight:500}
+small{color:var(--gold);letter-spacing:1px}
+a,button{font:inherit;font-size:15px;background:#072927;border:1px solid var(--line);color:inherit;border-radius:2px;padding:7px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:var(--gold)}
+button[aria-pressed=true]{color:#231c11;background:#efd198;border-color:#ffebb0}
+fieldset{padding:0;margin:0;border:0;gap:0}
+fieldset button+button{border-left:0}
+main{position:relative;flex:1;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at center,#153a32,#031312);box-shadow:inset 0 0 70px #0006;border-block:1px solid var(--line);cursor:grab}
+main:active{cursor:grabbing}
+#plane{position:absolute;transform-origin:0 0;width:1248px;height:1200px;pointer-events:none;outline:1px solid #edc889;box-shadow:0 0 0 4px #0a201c,0 0 0 5px #97764b;user-select:none}
+img,svg{position:absolute;inset:0;width:100%;height:100%}
+text{font-size:18px;letter-spacing:1px;fill:#fff3cd;text-anchor:middle;stroke:#021c17;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+#key{position:absolute;bottom:12px;left:12px;background:#031a18ed;border:1px solid var(--line);padding:9px 12px;pointer-events:none;line-height:1.9;font-size:14px}
+#key b{display:inline-block;width:22px;text-align:center}
+output{width:62px;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums}
+[hidden]{display:none}
+@media(max-width:850px){
+ header,footer{padding:8px 10px;gap:8px}header nav,footer nav{width:100%;justify-content:space-between;gap:4px}
+ a,button{font-size:14px;padding:8px 9px}strong{font-size:18px}small{font-size:12px}#key{padding:5px;bottom:5px;left:5px;font-size:12px;line-height:1.5}footer>small{display:none}
+}
+@media(max-width:375px){a,button{padding:8px 6px;font-size:13px}}
+@media(max-height:500px){header>div,footer>small{display:none}header,footer{justify-content:center;padding:4px 8px}header nav,footer nav{width:auto}}
+</style>
+<header>
+ <div><strong>燕趙齊魯</strong>　<small>D2-2　建安十三年</small></div>
+ <nav><fieldset aria-label="圖層">
+ <button data-img="d22" aria-pressed="true">全景</button><button data-img="roads">路橋</button><button data-img="terrain">山水</button><button data-img="original">原線位</button>
+ </fieldset>
+ <button id="names" aria-pressed="false">城名</button><button id="pins" aria-pressed="false">節點</button></nav>
+</header>
+<main aria-label="地圖，可拖曳、滾輪縮放或雙指縮放">
+ <div id="plane"><img src="d22.webp" alt="燕趙齊魯高清試繪" draggable="false">
+ <svg viewBox="0 0 1248 1200"><g id="nodes" style="display:none"></g><g id="labels" style="display:none"></g></svg></div>
+ <aside id="key" hidden></aside>
+</main>
+<footer><small>拖曳移動　滾輪或雙指縮放　雙擊放大</small>
+<nav><button id="minus" aria-label="縮小">−</button><output></output><button id="plus" aria-label="放大">＋</button>
+<button id="fit">全圖</button><button id="one">原寸</button><a download="D2-2.webp" href="d22.webp">下載高清圖</a></nav>
+<small>試繪　3744 × 3600</small></footer>
+<script>
+const $=s=>document.querySelector(s),stage=$('main'),plane=$('#plane'),img=$('img');
+let scale,x,y,min,layer='d22';
+function draw(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ x=Math.min(w-40,Math.max(40-1248*scale,x));y=Math.min(h-40,Math.max(40-1200*scale,y));
+ plane.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+ $('output').textContent=Math.round(scale/3*100)+'%';
+}
+function fit(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ min=scale=Math.min((w-18)/1248,(h-18)/1200);x=(w-1248*scale)/2;y=(h-1200*scale)/2;draw();
+}
+new ResizeObserver(fit).observe(stage);
+function zoom(s,u=stage.clientWidth/2,v=stage.clientHeight/2){
+ s=Math.max(min,Math.min(6,s));x=u-(u-x)*s/scale;y=v-(v-y)*s/scale;scale=s;draw();
+}
+$('#fit').onclick=fit;$('#one').onclick=()=>zoom(3);$('#plus').onclick=()=>zoom(scale*1.5);$('#minus').onclick=()=>zoom(scale/1.5);
+stage.onwheel=e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*.002),e.offsetX,e.offsetY)};
+stage.ondblclick=e=>zoom(scale*1.8,e.offsetX,e.offsetY);
+const pts=new Map();
+function gesture(){
+ const [[a,b],[c,d]=[a,b]]=[...pts.values()];
+ return [(a+c)/2,(b+d)/2,Math.hypot(c-a,d-b)];
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY])};
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>pts.delete(e.pointerId);
+stage.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return;
+ const [a,b,l]=gesture();pts.set(e.pointerId,[e.offsetX,e.offsetY]);const [c,d,m]=gesture();
+ x+=c-a;y+=d-b;zoom(l?scale*m/l:scale,c,d);
+};
+for(const btn of document.querySelectorAll('[data-img]'))btn.onclick=()=>{
+ layer=btn.dataset.img;img.src=layer+'.webp';
+ for(const other of document.querySelectorAll('[data-img]'))other.setAttribute('aria-pressed',other===btn);
+};
+function toggle(id,target){
+ $(id).onclick=()=>{
+  const on=$(id).getAttribute('aria-pressed')!=='true';
+  $(id).setAttribute('aria-pressed',on);$(target).style.display=on?'':'none';
+  if(id==='#pins')$('#key').hidden=!on;
+ };
+}
+toggle('#names','#labels');toggle('#pins','#nodes');
+fetch('control.json').then(r=>r.json()).then(data=>{
+ $('#labels').innerHTML=data.towns.map(({p:[x,y],name})=>'<text x="'+x+'" y="'+(y<42?y+36:Math.min(1170,y-23))+'">'+name+'</text>').join('');
+ const ferry=p=>data.ferries.some(q=>p[0]===q[0]&&p[1]===q[1]);
+ for(const [title,points,color,sym,d] of [
+  ['分岔',data.forks,'#f5cc76','●','M-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'],
+  ['橋梁',data.bridges,'#fff6d1','▰','M-8 -4H8V4H-8Z'],
+  ['山口',data.passes,'#ff8567','▲','M0 -9L9 6H-9Z'],
+  ['港埠',data.ports.map(v=>v.p).filter(p=>!ferry(p)),'#76deff','◆','M0 -8L8 0L0 8L-8 0Z'],
+  ['渡口',data.ferries,'#a4ffac','◒','M-9 -4H9L5 5H-5Z']
+ ]){
+  $('#key').innerHTML+='<div><b style="color:'+color+'">'+sym+'</b> '+title+'　'+points.length+'</div>';
+  $('#nodes').innerHTML+=points.map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="'+d+'" fill="'+color+'" stroke="#081e18" stroke-width="2"/>').join('');
+ }
+});
+</script>
+</html>

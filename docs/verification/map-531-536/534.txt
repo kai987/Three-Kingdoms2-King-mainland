@@ -1,0 +1,18 @@
+test_531_atlas (__main__.Checks.test_531_atlas) ... ok
+test_531_deployment (__main__.Checks.test_531_deployment) ... ok
+test_532_terrain (__main__.Checks.test_532_terrain) ... ok
+test_533_gates (__main__.Checks.test_533_gates) ... ok
+test_534_naval (__main__.Checks.test_534_naval) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.736s
+
+OK
+hanzhong 25 central [14, 0, 154, 112, 308, 1] 115
+nanjun 235 central [82, 0, 240, 251, 15, 1] 71
+jiangxia 234 central [77, 0, 217, 283, 11, 1] 48
+selenga 196 steppe [10, 121, 164, 55, 238, 1] 11
+kabul 186 dry [2, 40, 57, 5, 484, 1] 26
+30 6310 228
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed

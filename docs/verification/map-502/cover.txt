@@ -1,0 +1,28 @@
+mobile 197年・仮想・皇帝呂布 []
+desktop 201年・假想・華北霸者・袁紹 []
+209年・假想・志在千里
+[
+  'mainland197-07',
+  'lubu',
+  '/Three-Kingdoms2-King-mainland/assets/court/rulers/san14-candidate-0987.webp',
+  'http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/loading/history/197-07.webp'
+] []
+six chapter banners and leader images OK
+210年・假想・二分天下之計
+212年・假想・錦馬超展翅高飛
+235年・假想・越過秋風
+197年・假想・皇帝呂布
+201年・假想・華北霸者・袁紹
+209年・假想・志在千里
+210年・假想・二分天下之計
+212年・假想・錦馬超展翅高飛
+235年・假想・越過秋風
+197年・假想・皇帝呂布
+[
+  'mainland197-07',
+  'lubu',
+  '/Three-Kingdoms2-King-mainland/assets/court/rulers/san14-candidate-0987.webp',
+  'http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/assets/loading/history/197-07.webp'
+] []
+six chapter banners and leader images OK
+4K enlargement and Yamatai world chief OK

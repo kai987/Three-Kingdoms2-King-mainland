@@ -1,0 +1,26 @@
+before anding 63856 0.193 人/km²
+before jingzhao 19543 4.92 人/km²
+before nanjun 22751 3.688 人/km²
+before bajun 28945 2.042 人/km²
+before lelang 19908 1.366 人/km²
+before fufeng 16242 2.026 人/km²
+before zhangye 42642 0.507 人/km²
+before julu 4377 9.413 人/km²
+before jiameng 9219 1.974 人/km²
+before fuxian 3784 9.963 人/km²
+before okjeo 39903 0.135 人/km²
+before huangzhong 36011 0.15 人/km²
+after anding 63908 0.192 人/km²
+after jingzhao 19596 4.907 人/km²
+after nanjun 22806 3.679 人/km²
+after bajun 29000 2.038 人/km²
+after lelang 19957 1.363 人/km²
+after fufeng 16294 2.019 人/km²
+after zhangye 42692 0.506 人/km²
+after julu 4428 9.304 人/km²
+after jiameng 9273 1.963 人/km²
+after fuxian 3838 9.823 人/km²
+after okjeo 40807 0.132 人/km²
+after huangzhong 35256 0.153 人/km²
+1360 12 locations, overlays, tiles and areas verified
+390 12 locations, overlays, tiles and areas verified

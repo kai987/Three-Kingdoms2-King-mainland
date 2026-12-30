@@ -1,0 +1,22 @@
+{"month": 3, "kind": "dust", "old": [1, 3, 6], "new": [3, 9, 20]}
+{"month": 3, "kind": "typhoon", "old": [4, 8, 12], "new": [6, 15, 30]}
+{"month": 3, "kind": "locust", "old": [8, 15, 24], "new": [15, 35, 65]}
+{"month": 3, "kind": "cold", "old": [2, 5, 9], "new": [6, 15, 30]}
+{"month": 3, "kind": "hail", "old": [3, 6, 9], "new": [6, 16, 32]}
+{"month": 3, "kind": "snow", "old": [1, 2, 4], "new": [2, 7, 16]}
+{"month": 3, "kind": "frost", "old": [3, 6, 10], "new": [10, 25, 48]}
+{"month": 10, "kind": "dust", "old": [1, 3, 6], "new": [3, 9, 20]}
+{"month": 10, "kind": "typhoon", "old": [4, 8, 12], "new": [6, 15, 30]}
+{"month": 10, "kind": "locust", "old": [8, 15, 24], "new": [15, 35, 65]}
+{"month": 10, "kind": "cold", "old": [1, 3, 6], "new": [3, 8, 18]}
+{"month": 10, "kind": "hail", "old": [3, 6, 9], "new": [6, 16, 32]}
+{"month": 10, "kind": "snow", "old": [1, 2, 4], "new": [2, 7, 16]}
+{"month": 10, "kind": "frost", "old": [3, 6, 10], "new": [7, 18, 38]}
+{"version": 12, "seed": 1, "winter": false, "depart": false, "troops": {"nanjun": [5828, 5678, 5950, 5760, 10000, 5817, 6114, 5760, 5828, 10000, 5612, 5817, 6059, 5777], "yiling": [6000]}, "exposed": 96000, "loss": 9603}
+{"version": 12, "seed": 1, "winter": false, "depart": true, "troops": {"nanjun": [10000, 4172, 10000, 10000, 10000, 10000, 10000, 10000, 10000], "jiangxia": [5828], "yiling": [6000]}, "exposed": 96000, "loss": 9601}
+{"version": 13, "seed": 1, "winter": false, "depart": false, "troops": {"nanjun": [5828, 5678, 5950, 5760, 10000, 5817, 6114, 5760, 5828, 10000, 5612, 5817, 6059, 5777], "yiling": [6000]}, "exposed": 96000, "loss": 24004}
+{"version": 13, "seed": 1, "winter": false, "depart": true, "troops": {"nanjun": [10000, 4172, 10000, 10000, 10000, 10000, 10000, 10000, 10000], "jiangxia": [5828], "yiling": [6000]}, "exposed": 96000, "loss": 24000}
+{"version": 12, "seed": 1, "winter": true, "depart": false, "troops": {"nanjun": [5828, 5678, 5950, 5760, 10000, 5817, 6114, 5760, 5828, 10000, 5612, 5817, 6059, 5777], "yiling": [6000]}, "exposed": 96000, "loss": 9603}
+{"version": 12, "seed": 1, "winter": true, "depart": true, "troops": {"nanjun": [10000, 4172, 10000, 10000, 10000, 10000, 10000, 10000, 10000], "jiangxia": [5828], "yiling": [6000]}, "exposed": 96000, "loss": 9601}
+{"version": 13, "seed": 1, "winter": true, "depart": false, "troops": {"nanjun": [5828, 5678, 5950, 5760, 10000, 5817, 6114, 5760, 5828, 10000, 5612, 5817, 6059, 5777], "yiling": [6000]}, "exposed": 96000, "loss": 24004}
+{"version": 13, "seed": 1, "winter": true, "depart": true, "troops": {"nanjun": [10000, 4172, 10000, 10000, 10000, 10000, 10000, 10000, 10000], "jiangxia": [5828], "yiling": [6000]}, "exposed": 96000, "loss": 24000}

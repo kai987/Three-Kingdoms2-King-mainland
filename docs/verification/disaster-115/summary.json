@@ -1,0 +1,36 @@
+{
+  "v15": {
+    "cities": 7,
+    "city_turns_per_seat": 84,
+    "sum_onset_residents": 518900,
+    "losses_by_phase": [
+      0,
+      7400,
+      19400,
+      4000
+    ],
+    "losses_per_seat": 30800
+  },
+  "v16": {
+    "cities": 34,
+    "city_turns_per_seat": 408,
+    "sum_onset_residents": 1861200,
+    "losses_by_phase": [
+      9200,
+      55400,
+      116100,
+      29700
+    ],
+    "losses_per_seat": 210400
+  },
+  "reference_100000": {
+    "losses_by_phase": [
+      500,
+      3000,
+      6200,
+      1600
+    ],
+    "remaining": 88700
+  },
+  "paired_turns": 42
+}

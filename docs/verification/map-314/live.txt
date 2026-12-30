@@ -1,0 +1,87 @@
+before {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    278,
+    '9f4a3015f061f109b97cdab8dee784d1ed23f8f195f69edfc891900263117d7b'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '27fa686bb371db2dfc63b53364e50de363a4dcfe69e3062573cefd23c2d97c8a',
+  '331a670b499e5ceb128f6d746ae59d65de53b07fc0638a3d16f760082cb0e32c',
+  'c1e8e2bf03e7ae1caacd75f672957a4e8d51ca16363d4be3d60989bab0740417'
+]
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '4ae9a365ddb08cf63c89298dbcd1fbda1e9a6b399c2e19a003504dcd74cd511a',
+  '5816919b893054d844b6d6e2d4a1709cd869aa792610a0ae2872f14c59834221',
+  'c0a0b7622c244aec11219630a50297bce6e19732f21c9ac0924a78578044b3bb'
+]
+after {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    278,
+    '9f4a3015f061f109b97cdab8dee784d1ed23f8f195f69edfc891900263117d7b'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+before {
+  cities: [
+    184,
+    'c1219eb682a903b3a8623572c463ab1bd932120053f197b6660ec8da9b69c0c3'
+  ],
+  roads: [
+    250,
+    '5cd185ecbcbd5b124cdd9843240da3222d55fbf1256aeed9c7e5c65aa6a86417'
+  ],
+  water: [
+    120,
+    '902f5a54c9b74b2b139e2328335972ba719e0560582528d2a5044d0b742fee96'
+  ],
+  bridges: [
+    396,
+    '96f3d5b6436c26b208cdc6f928d2681e1692734be3a8b191de503d7cd9a04c98'
+  ]
+} []
+after {
+  cities: [
+    184,
+    'c1219eb682a903b3a8623572c463ab1bd932120053f197b6660ec8da9b69c0c3'
+  ],
+  roads: [
+    250,
+    '5cd185ecbcbd5b124cdd9843240da3222d55fbf1256aeed9c7e5c65aa6a86417'
+  ],
+  water: [
+    120,
+    '902f5a54c9b74b2b139e2328335972ba719e0560582528d2a5044d0b742fee96'
+  ],
+  bridges: [
+    396,
+    '96f3d5b6436c26b208cdc6f928d2681e1692734be3a8b191de503d7cd9a04c98'
+  ]
+} []
+bridge-351 1 registered, decks 1
+bridge-352 3 registered, decks 2
+mathura:tamralipti:land 10 registered, decks 6
+1360 eleven pairs, keyboard, reset and layout verified
+390 eleven pairs, keyboard, reset and layout verified

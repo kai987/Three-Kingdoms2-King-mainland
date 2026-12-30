@@ -1,0 +1,4 @@
+  ✓  1 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:395:1 › field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage (1.2m)
+  ✓  2 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:481:1 › field combat renders four attack frames for both palettes with exact losses and RNG (49.9s)
+  ✓  3 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:487:1 › castle combat renders four attack frames for both palettes with exact losses and RNG (39.5s)
+  3 passed (2.8m)

@@ -1,0 +1,4148 @@
+[
+ {
+  "badRealms": [
+   "ding_yuan",
+   "dong_zhuo",
+   "han",
+   "realm_jinlin",
+   "realm_kangju",
+   "realm_selenga",
+   "realm_wusun",
+   "realm_yamatai",
+   "realm_yutian",
+   "realm_zhangbei",
+   "yellow_turban"
+  ],
+  "base": {
+   "arrears": 76,
+   "cities": 1545,
+   "days": 66740,
+   "gold": 1035484,
+   "grain": 48787776,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 35221282,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 60,
+   "smallLost": 33,
+   "wages": 18,
+   "winterCities": 239,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    140,
+    85072,
+    4299662,
+    3260924,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    6700,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -4.85706,
+    "grain": -2.63807,
+    "population": -2.8341
+   },
+   "trial": [
+    137,
+    80940,
+    4186234,
+    3168506,
+    0,
+    19,
+    0,
+    1049,
+    0,
+    0,
+    500,
+    13,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "realm": 6,
+   "realmCityCount": 8
+  },
+  "key": "184-02",
+  "pairedRealms": 640,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 3206.66667,
+    "grain": 98.74131,
+    "population": 171.21791
+   },
+   "world": {
+    "gold": 4.85706,
+    "grain": 2.63807,
+    "population": 2.8341
+   }
+  },
+  "rates": {
+   "arrears": [
+    4.919094,
+    4.938272,
+    0.019178
+   ],
+   "smallLoss": [
+    55.0,
+    55.0,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 76,
+   "cities": 1539,
+   "days": 61990,
+   "gold": 1029926,
+   "grain": 48589334,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 35049631,
+   "private": 3341,
+   "returns": 0,
+   "shortage": 0,
+   "small": 60,
+   "smallLost": 33,
+   "wages": 37,
+   "winterCities": 239,
+   "winterHungry": 0
+  },
+  "violations": {
+   "realm": 56
+  }
+ },
+ {
+  "badRealms": [
+   "dong_zhuo",
+   "realm_arsacid",
+   "realm_danhan",
+   "realm_fumi",
+   "realm_iki",
+   "realm_mokji",
+   "realm_na",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_selenga",
+   "realm_shan",
+   "realm_sogd",
+   "realm_toma",
+   "realm_yanqi",
+   "realm_yilou",
+   "realm_zhangbei",
+   "song_jian",
+   "wuhuan",
+   "zhang_chun"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 1473,
+   "days": 26740,
+   "gold": 1014800,
+   "grain": 52892636,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 33849184,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 29,
+   "wages": 1
+  },
+  "end": {
+   "base": [
+    139,
+    94201,
+    5110500,
+    3400812,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2860,
+    1,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -6.15705,
+    "grain": -3.70913,
+    "population": -4.28609
+   },
+   "trial": [
+    134,
+    88401,
+    4920945,
+    3255050,
+    0,
+    0,
+    0,
+    479,
+    0,
+    0,
+    2970,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 10,
+   "realm": 7,
+   "realmCityCount": 9,
+   "world": 12
+  },
+  "key": "188-06",
+  "pairedRealms": 686,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 346.15385,
+    "grain": 162.25818,
+    "population": 134.03467
+   },
+   "world": {
+    "gold": 6.15705,
+    "grain": 3.70913,
+    "population": 4.28609
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    46.031746,
+    47.619048,
+    1.587302
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 1462,
+   "days": 26550,
+   "gold": 1003992,
+   "grain": 52503932,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 33581282,
+   "private": 1244,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 30,
+   "wages": 2
+  },
+  "violations": {
+   "oneSided": 3,
+   "realm": 77,
+   "world": 1
+  }
+ },
+ {
+  "badRealms": [
+   "goguryeo",
+   "gongsun",
+   "liu_biao",
+   "realm_anuradhapura",
+   "realm_baekje",
+   "realm_cheshi",
+   "realm_danhan",
+   "realm_dongye",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_shanshan",
+   "realm_shule",
+   "realm_yueban",
+   "realm_zhouhu",
+   "shu",
+   "wuhuan",
+   "zhang_yang"
+  ],
+  "base": {
+   "arrears": 13,
+   "cities": 2134,
+   "days": 83310,
+   "gold": 2168764,
+   "grain": 77725108,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54697752,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 71,
+   "smallLost": 37,
+   "wages": 21,
+   "winterCities": 863,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    184,
+    176906,
+    6451672,
+    4734723,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    11830,
+    3,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.25833,
+    "grain": -1.18791,
+    "population": -0.07688
+   },
+   "trial": [
+    184,
+    176449,
+    6375032,
+    4731083,
+    0,
+    3,
+    0,
+    4770,
+    0,
+    0,
+    7500,
+    14,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 7,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "190-01",
+  "pairedRealms": 839,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 700.0,
+    "grain": 215.73924,
+    "population": 126.03895
+   },
+   "world": {
+    "gold": 0.46099,
+    "grain": 1.72766,
+    "population": 0.08015
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.609185,
+    0.702905,
+    0.093721
+   ],
+   "smallLoss": [
+    52.112676,
+    52.112676,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 15,
+   "cities": 2134,
+   "days": 52920,
+   "gold": 2170087,
+   "grain": 77546082,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54679637,
+   "private": 12861,
+   "returns": 0,
+   "shortage": 0,
+   "small": 71,
+   "smallLost": 37,
+   "wages": 80,
+   "winterCities": 863,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 8,
+   "realm": 89
+  }
+ },
+ {
+  "badRealms": [
+   "gongsun_zan",
+   "liu_yu",
+   "ma_teng",
+   "realm_buyeo",
+   "realm_kangju",
+   "realm_mokji",
+   "realm_selenga",
+   "realm_sidiao",
+   "realm_xiyu",
+   "realm_yamatai",
+   "realm_yueban",
+   "realm_yutian",
+   "realm_zhangbei",
+   "shi_xie",
+   "wuhuan"
+  ],
+  "base": {
+   "arrears": 32,
+   "cities": 1999,
+   "days": 74890,
+   "gold": 1807138,
+   "grain": 75069436,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 49457225,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 67,
+   "smallLost": 40,
+   "wages": 4,
+   "winterCities": 1179,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    169,
+    139459,
+    6315390,
+    4221203,
+    0,
+    32,
+    0,
+    0,
+    0,
+    0,
+    15760,
+    1,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 1.22688,
+    "grain": 1.78923,
+    "population": 0.92689
+   },
+   "trial": [
+    172,
+    141170,
+    6428387,
+    4260329,
+    0,
+    32,
+    0,
+    3069,
+    0,
+    0,
+    25760,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "191-10",
+  "pairedRealms": 750,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 68.78252,
+    "grain": 99.9402,
+    "population": 78.90467
+   },
+   "world": {
+    "gold": 1.83118,
+    "grain": 1.78923,
+    "population": 0.92689
+   }
+  },
+  "rates": {
+   "arrears": [
+    1.6008,
+    1.591248,
+    -0.009552
+   ],
+   "smallLoss": [
+    59.701493,
+    59.701493,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 32,
+   "cities": 2011,
+   "days": 75890,
+   "gold": 1817279,
+   "grain": 75394099,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 49617868,
+   "private": 8793,
+   "returns": 0,
+   "shortage": 0,
+   "small": 67,
+   "smallLost": 40,
+   "wages": 22,
+   "winterCities": 1191,
+   "winterHungry": 0
+  },
+  "violations": {
+   "realm": 59
+  }
+ },
+ {
+  "badRealms": [
+   "han_sui",
+   "li_jue",
+   "lubu",
+   "realm_fumi",
+   "realm_gaya",
+   "realm_huangzhong",
+   "realm_iki",
+   "realm_paithan",
+   "realm_shule",
+   "realm_wusun",
+   "realm_yueban",
+   "tao_qian",
+   "wei",
+   "yuan_shu"
+  ],
+  "base": {
+   "arrears": 5,
+   "cities": 2261,
+   "days": 54200,
+   "gold": 1842481,
+   "grain": 79265860,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54506974,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 66,
+   "smallLost": 44,
+   "wages": 8
+  },
+  "end": {
+   "base": [
+    195,
+    141051,
+    6618167,
+    4725013,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    4550,
+    2,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.67139,
+    "grain": 0.06582,
+    "population": 0.03636
+   },
+   "trial": [
+    195,
+    141998,
+    6622523,
+    4726731,
+    0,
+    14,
+    0,
+    2289,
+    0,
+    0,
+    6050,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 8,
+   "realm": 7,
+   "realmCityCount": 8
+  },
+  "key": "194-06",
+  "pairedRealms": 743,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 539.53488,
+    "grain": 49.73681,
+    "population": 49.89899
+   },
+   "world": {
+    "gold": 1.05521,
+    "grain": 0.54809,
+    "population": 0.77535
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.221141,
+    0.618648,
+    0.397507
+   ],
+   "smallLoss": [
+    66.666667,
+    65.151515,
+    -1.515152
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 14,
+   "cities": 2263,
+   "days": 55700,
+   "gold": 1846521,
+   "grain": 79267753,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54580514,
+   "private": 6120,
+   "returns": 0,
+   "shortage": 0,
+   "small": 66,
+   "smallLost": 43,
+   "wages": 9
+  },
+  "violations": {
+   "oneSided": 12,
+   "realm": 50
+  }
+ },
+ {
+  "badRealms": [
+   "li_jue",
+   "lubu",
+   "realm_gaya",
+   "realm_kangju",
+   "realm_matsura",
+   "realm_tamralipti",
+   "realm_taxila",
+   "realm_yamatai",
+   "realm_yanqi",
+   "realm_yueban",
+   "wei",
+   "wu",
+   "yuan_shao",
+   "zhang_yang"
+  ],
+  "base": {
+   "arrears": 19,
+   "cities": 2333,
+   "days": 157630,
+   "gold": 1796622,
+   "grain": 80087782,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55525859,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 64,
+   "smallLost": 43,
+   "wages": 22
+  },
+  "end": {
+   "base": [
+    199,
+    135935,
+    6738034,
+    4753370,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    19860,
+    1,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.61132,
+    "grain": -0.43418,
+    "population": -0.49043
+   },
+   "trial": [
+    198,
+    135104,
+    6708779,
+    4730058,
+    0,
+    0,
+    0,
+    3324,
+    0,
+    0,
+    16860,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 9,
+   "realm": 7,
+   "realmCityCount": 8
+  },
+  "key": "196-06",
+  "pairedRealms": 731,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 110.49383,
+    "grain": 57.31677,
+    "population": 48.97224
+   },
+   "world": {
+    "gold": 0.61132,
+    "grain": 0.86763,
+    "population": 0.49043
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.814402,
+    0.0,
+    -0.814402
+   ],
+   "smallLoss": [
+    67.1875,
+    68.75,
+    1.5625
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2332,
+   "days": 154220,
+   "gold": 1794227,
+   "grain": 80186861,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55505290,
+   "private": 10047,
+   "returns": 0,
+   "shortage": 0,
+   "small": 64,
+   "smallLost": 44,
+   "wages": 23
+  },
+  "violations": {
+   "oneSided": 15,
+   "realm": 48
+  }
+ },
+ {
+  "badRealms": [
+   "li_jue",
+   "realm_iki",
+   "realm_kangju",
+   "realm_saro",
+   "realm_zhouhu",
+   "wu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2367,
+   "days": 120740,
+   "gold": 1839471,
+   "grain": 80958639,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55743577,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 65,
+   "smallLost": 36,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    202,
+    138613,
+    6705305,
+    4756887,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.07431,
+    "grain": 0.25624,
+    "population": 0.01144
+   },
+   "trial": [
+    202,
+    138716,
+    6722487,
+    4757431,
+    0,
+    0,
+    0,
+    2841,
+    0,
+    0,
+    13000,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "realm": 10,
+   "realmCityCount": 10
+  },
+  "key": "197-07",
+  "pairedRealms": 754,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 67.28972,
+    "grain": 98.76778,
+    "population": 15.2476
+   },
+   "world": {
+    "gold": 0.1417,
+    "grain": 0.25624,
+    "population": 0.01209
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    55.384615,
+    55.384615,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2367,
+   "days": 110240,
+   "gold": 1840070,
+   "grain": 80994858,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55745244,
+   "private": 10188,
+   "returns": 0,
+   "shortage": 0,
+   "small": 65,
+   "smallLost": 36,
+   "wages": 21
+  },
+  "violations": {
+   "realm": 11
+  }
+ },
+ {
+  "badRealms": [
+   "lubu",
+   "realm_ito",
+   "realm_kangju",
+   "realm_khwarazm",
+   "realm_mokji",
+   "realm_na",
+   "realm_qiuci",
+   "realm_shule",
+   "realm_yanqi",
+   "realm_yilou",
+   "realm_yueban",
+   "realm_yutian",
+   "wu",
+   "wuhuan",
+   "yuan_shao",
+   "yuan_shu",
+   "zhang_xiu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2335,
+   "days": 161590,
+   "gold": 1840579,
+   "grain": 80170676,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55992371,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 36,
+   "wages": 4
+  },
+  "end": {
+   "base": [
+    200,
+    141191,
+    6697489,
+    4805782,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13540,
+    1,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.75926,
+    "grain": 0.32584,
+    "population": -0.32642
+   },
+   "trial": [
+    199,
+    142263,
+    6719312,
+    4790095,
+    0,
+    0,
+    0,
+    3308,
+    0,
+    0,
+    10000,
+    9,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 7,
+   "realm": 6,
+   "realmCityCount": 7,
+   "smallLoss": 12
+  },
+  "key": "198-03",
+  "pairedRealms": 764,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 177.77778,
+    "grain": 180.4878,
+    "population": 91.65693
+   },
+   "world": {
+    "gold": 0.8723,
+    "grain": 1.21843,
+    "population": 0.42179
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    57.142857,
+    60.31746,
+    3.174603
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2332,
+   "days": 140500,
+   "gold": 1846719,
+   "grain": 80323654,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55937777,
+   "private": 12974,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 38,
+   "wages": 45
+  },
+  "violations": {
+   "oneSided": 11,
+   "realm": 80,
+   "smallLoss": 1
+  }
+ },
+ {
+  "badRealms": [
+   "ma_teng",
+   "realm_cheshi",
+   "realm_kangju",
+   "realm_matsura",
+   "realm_saro",
+   "realm_sogd",
+   "realm_yamatai",
+   "realm_yanqi",
+   "realm_yueban",
+   "realm_zhangzhung",
+   "shu",
+   "song_jian",
+   "wu"
+  ],
+  "base": {
+   "arrears": 1,
+   "cities": 2408,
+   "days": 94000,
+   "gold": 2094458,
+   "grain": 89605560,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 58495492,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 36,
+   "wages": 0,
+   "winterCities": 994,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    202,
+    159903,
+    7320364,
+    4919392,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    16000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.01501,
+    "grain": 1.30435,
+    "population": -0.05066
+   },
+   "trial": [
+    202,
+    159879,
+    7415847,
+    4916900,
+    0,
+    0,
+    0,
+    3048,
+    0,
+    0,
+    3000,
+    12,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 11,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "200-01",
+  "pairedRealms": 669,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 364.70588,
+    "grain": 135.50821,
+    "population": 52.24549
+   },
+   "world": {
+    "gold": 0.48899,
+    "grain": 1.30435,
+    "population": 0.05066
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.041528,
+    0.0,
+    -0.041528
+   ],
+   "smallLoss": [
+    62.068966,
+    63.793103,
+    1.724138
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2408,
+   "days": 63000,
+   "gold": 2092946,
+   "grain": 89725920,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 58493510,
+   "private": 9192,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 37,
+   "wages": 48,
+   "winterCities": 994,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 5,
+   "realm": 55
+  }
+ },
+ {
+  "badRealms": [
+   "realm_cheshi",
+   "realm_dayuan",
+   "realm_fumi",
+   "realm_kangju",
+   "realm_langyaxiu",
+   "realm_linyi",
+   "realm_na",
+   "realm_panpan",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_sidiao",
+   "realm_tamralipti",
+   "realm_xiyu",
+   "realm_yueban",
+   "realm_zhouhu",
+   "shi_xie"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2502,
+   "days": 71340,
+   "gold": 2180267,
+   "grain": 92025561,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60320260,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 34,
+   "wages": 4
+  },
+  "end": {
+   "base": [
+    211,
+    170999,
+    7574000,
+    5080855,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11500,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.10585,
+    "grain": 0.31755,
+    "population": 0.01094
+   },
+   "trial": [
+    211,
+    170818,
+    7598051,
+    5081411,
+    0,
+    0,
+    0,
+    878,
+    0,
+    0,
+    10000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "oneSided": 8,
+   "realm": 6,
+   "realmCityCount": 8
+  },
+  "key": "201-05",
+  "pairedRealms": 640,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 233.33333,
+    "grain": 180.82097,
+    "population": 155.57983
+   },
+   "world": {
+    "gold": 0.34724,
+    "grain": 0.56581,
+    "population": 0.04356
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.649123,
+    61.403509,
+    1.754386
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2502,
+   "days": 69840,
+   "gold": 2181643,
+   "grain": 91951678,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60319895,
+   "private": 3086,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 35,
+   "wages": 4
+  },
+  "violations": {
+   "oneSided": 7,
+   "realm": 93
+  }
+ },
+ {
+  "badRealms": [
+   "realm_dongye",
+   "realm_fumi",
+   "realm_huangzhong",
+   "realm_iki",
+   "realm_sidiao",
+   "realm_tsushima",
+   "realm_wucha",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2433,
+   "days": 93250,
+   "gold": 2097300,
+   "grain": 91303459,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60132042,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 38,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    204,
+    158424,
+    7579350,
+    5055151,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15620,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.22345,
+    "grain": 0.06151,
+    "population": 0.03349
+   },
+   "trial": [
+    204,
+    158778,
+    7584012,
+    5056844,
+    0,
+    0,
+    0,
+    2632,
+    0,
+    0,
+    15620,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "realm": 6,
+   "realmCityCount": 10
+  },
+  "key": "202-06",
+  "pairedRealms": 695,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 142.85714,
+    "grain": 3.46571,
+    "population": 10.19061
+   },
+   "world": {
+    "gold": 0.2675,
+    "grain": 0.11343,
+    "population": 0.05259
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    65.517241,
+    65.517241,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2433,
+   "days": 93250,
+   "gold": 2098466,
+   "grain": 91328373,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60139366,
+   "private": 7909,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 38,
+   "wages": 0
+  },
+  "violations": {
+   "realm": 25
+  }
+ },
+ {
+  "badRealms": [
+   "ma_teng",
+   "realm_arsacid",
+   "realm_buyeo",
+   "realm_cheshi",
+   "realm_langyaxiu",
+   "realm_mokji",
+   "realm_wusun",
+   "shu",
+   "song_jian",
+   "south_xiongnu"
+  ],
+  "base": {
+   "arrears": 23,
+   "cities": 2456,
+   "days": 25620,
+   "gold": 2232585,
+   "grain": 97375852,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 63503446,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 821,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    206,
+    173796,
+    8094437,
+    5328282,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    9000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.63695,
+    "grain": 0.47024,
+    "population": -0.08592
+   },
+   "trial": [
+    206,
+    174903,
+    8132500,
+    5323704,
+    0,
+    23,
+    0,
+    2506,
+    0,
+    0,
+    3000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "realm": 9,
+   "realmCityCount": 10
+  },
+  "key": "207-09",
+  "pairedRealms": 653,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 8896.0,
+    "grain": 639.10482,
+    "population": 311.50277
+   },
+   "world": {
+    "gold": 0.63695,
+    "grain": 0.47024,
+    "population": 0.08592
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.936482,
+    0.936482,
+    0.0
+   ],
+   "smallLoss": [
+    54.385965,
+    54.385965,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 23,
+   "cities": 2456,
+   "days": 19620,
+   "gold": 2234637,
+   "grain": 97449942,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 63498111,
+   "private": 9811,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 821,
+   "winterHungry": 0
+  },
+  "violations": {
+   "realm": 24
+  }
+ },
+ {
+  "badRealms": [
+   "goguryeo",
+   "realm_cheshi",
+   "realm_dayuan",
+   "realm_dongye",
+   "realm_gaya",
+   "realm_huangzhong",
+   "realm_kuna",
+   "realm_paithan",
+   "realm_qiuci",
+   "realm_shule",
+   "realm_sidiao",
+   "realm_yanqi",
+   "realm_yutian",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 100,
+   "cities": 2490,
+   "days": 145320,
+   "gold": 2115582,
+   "grain": 93455067,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 64435068,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 61,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1456,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    208,
+    163218,
+    7855181,
+    5401090,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    9000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.48769,
+    "grain": 0.3037,
+    "population": -0.01646
+   },
+   "trial": [
+    208,
+    164014,
+    7879037,
+    5400201,
+    0,
+    10,
+    0,
+    2114,
+    0,
+    0,
+    9000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 10,
+   "realm": 6,
+   "realmCityCount": 10
+  },
+  "key": "208-10",
+  "pairedRealms": 664,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 89.375,
+    "grain": 65.20392,
+    "population": 50.36837
+   },
+   "world": {
+    "gold": 0.48769,
+    "grain": 0.38863,
+    "population": 0.02219
+   }
+  },
+  "rates": {
+   "arrears": [
+    4.016064,
+    4.016064,
+    0.0
+   ],
+   "smallLoss": [
+    57.377049,
+    52.459016,
+    -4.918033
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 100,
+   "cities": 2490,
+   "days": 145200,
+   "gold": 2117933,
+   "grain": 93493873,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 64431005,
+   "private": 8315,
+   "returns": 0,
+   "shortage": 0,
+   "small": 61,
+   "smallLost": 32,
+   "wages": 1,
+   "winterCities": 1456,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 7,
+   "realm": 46
+  }
+ },
+ {
+  "badRealms": [
+   "ma_teng",
+   "realm_baekje",
+   "realm_dayuan",
+   "realm_iki",
+   "realm_jinlin",
+   "realm_linyi",
+   "realm_qiuci",
+   "realm_tsushima",
+   "realm_xiyu",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 192,
+   "cities": 2546,
+   "days": 127650,
+   "gold": 2211080,
+   "grain": 94093334,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65328458,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    213,
+    172234,
+    7902032,
+    5463193,
+    0,
+    48,
+    0,
+    0,
+    0,
+    0,
+    12150,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.33907,
+    "grain": 0.41497,
+    "population": 0.00562
+   },
+   "trial": [
+    213,
+    171650,
+    7934823,
+    5463500,
+    0,
+    48,
+    0,
+    1201,
+    0,
+    0,
+    15150,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 12,
+   "realm": 10,
+   "realmCityCount": 10,
+   "smallLoss": 12
+  },
+  "key": "209-06",
+  "pairedRealms": 648,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 100.0,
+    "grain": 51.02075,
+    "population": 18.236
+   },
+   "world": {
+    "gold": 0.33907,
+    "grain": 0.41497,
+    "population": 0.02023
+   }
+  },
+  "rates": {
+   "arrears": [
+    7.541241,
+    7.541241,
+    0.0
+   ],
+   "smallLoss": [
+    50.0,
+    53.703704,
+    3.703704
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 192,
+   "cities": 2546,
+   "days": 130650,
+   "gold": 2210937,
+   "grain": 94143983,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65326915,
+   "private": 3910,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 29,
+   "wages": 0
+  },
+  "violations": {
+   "oneSided": 2,
+   "realm": 21,
+   "smallLoss": 1
+  }
+ },
+ {
+  "badRealms": [
+   "realm_arsacid",
+   "realm_fumi",
+   "realm_jinlin",
+   "realm_kangju",
+   "realm_langyaxiu",
+   "realm_linyi",
+   "realm_matsura",
+   "realm_paithan",
+   "realm_panpan",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_sogd",
+   "realm_taxila",
+   "realm_xiyu",
+   "realm_yamatai",
+   "realm_yanqi",
+   "realm_zhangbei",
+   "realm_zhangzhung",
+   "realm_zhouhu",
+   "shi_xie"
+  ],
+  "base": {
+   "arrears": 398,
+   "cities": 2517,
+   "days": 76150,
+   "gold": 2199827,
+   "grain": 93607871,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65959672,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 32,
+   "wages": 0,
+   "winterCities": 1887,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    212,
+    173117,
+    7857408,
+    5534735,
+    0,
+    56,
+    0,
+    0,
+    0,
+    0,
+    4000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.27034,
+    "grain": 0.28843,
+    "population": -0.01263
+   },
+   "trial": [
+    212,
+    173585,
+    7880071,
+    5534036,
+    0,
+    56,
+    0,
+    2795,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 7,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "210-11",
+  "pairedRealms": 620,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 1500.0,
+    "grain": 283.58681,
+    "population": 171.80108
+   },
+   "world": {
+    "gold": 0.39245,
+    "grain": 0.38942,
+    "population": 0.02546
+   }
+  },
+  "rates": {
+   "arrears": [
+    15.812475,
+    15.812475,
+    0.0
+   ],
+   "smallLoss": [
+    59.259259,
+    57.407407,
+    -1.851852
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 398,
+   "cities": 2517,
+   "days": 72150,
+   "gold": 2201336,
+   "grain": 93747371,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65956298,
+   "private": 10469,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 31,
+   "wages": 1,
+   "winterCities": 1887,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 24,
+   "realm": 115
+  }
+ },
+ {
+  "badRealms": [
+   "ma_teng",
+   "realm_iki",
+   "realm_linyi",
+   "realm_okjeo",
+   "realm_paithan",
+   "realm_selenga",
+   "realm_tsushima",
+   "realm_yilou",
+   "realm_yueban",
+   "realm_zhangbei",
+   "realm_zhouhu",
+   "shu",
+   "wu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2504,
+   "days": 92220,
+   "gold": 2278955,
+   "grain": 96262456,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66392586,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    209,
+    176515,
+    8070718,
+    5550106,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4110,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.03739,
+    "grain": 0.35934,
+    "population": 0.03777
+   },
+   "trial": [
+    209,
+    176449,
+    8099719,
+    5552202,
+    0,
+    0,
+    0,
+    630,
+    0,
+    0,
+    11110,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 10,
+   "realm": 7,
+   "realmCityCount": 8
+  },
+  "key": "211-07-tongguan",
+  "pairedRealms": 631,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 725.0,
+    "grain": 126.77458,
+    "population": 101.1141
+   },
+   "world": {
+    "gold": 0.29985,
+    "grain": 0.55638,
+    "population": 0.03777
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    60.0,
+    60.0,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2504,
+   "days": 99220,
+   "gold": 2277172,
+   "grain": 96372659,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66392405,
+   "private": 1458,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0
+  },
+  "violations": {
+   "oneSided": 6,
+   "realm": 62
+  }
+ },
+ {
+  "badRealms": [
+   "cao_zhang",
+   "goguryeo",
+   "gongsun",
+   "ma_teng",
+   "realm_anuradhapura",
+   "realm_arsacid",
+   "realm_baekje",
+   "realm_cheshi",
+   "realm_fumi",
+   "realm_khwarazm",
+   "realm_langyaxiu",
+   "realm_liangshao",
+   "realm_linyi",
+   "realm_madurai",
+   "realm_na",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_shule",
+   "realm_taxila",
+   "realm_xiyu",
+   "realm_yueban",
+   "song_jian",
+   "wei"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2521,
+   "days": 124800,
+   "gold": 2261196,
+   "grain": 95643119,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66823102,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 29,
+   "wages": 4
+  },
+  "end": {
+   "base": [
+    211,
+    172728,
+    7853315,
+    5591150,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9640,
+    1,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.09553,
+    "grain": 0.88608,
+    "population": -0.03738
+   },
+   "trial": [
+    211,
+    172563,
+    7922902,
+    5589060,
+    0,
+    0,
+    0,
+    1153,
+    0,
+    0,
+    8500,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 9,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "212-06",
+  "pairedRealms": 644,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 452.8481,
+    "grain": 412.36915,
+    "population": 131.11823
+   },
+   "world": {
+    "gold": 0.29782,
+    "grain": 0.96704,
+    "population": 0.13052
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    53.703704,
+    50.0,
+    -3.703704
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2521,
+   "days": 124360,
+   "gold": 2260907,
+   "grain": 95769431,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66798077,
+   "private": 2233,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "violations": {
+   "oneSided": 8,
+   "realm": 127
+  }
+ },
+ {
+  "badRealms": [
+   "realm_arsacid",
+   "realm_cheshi",
+   "realm_funan",
+   "realm_kangju",
+   "realm_matsura",
+   "realm_na",
+   "realm_okjeo",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_shule",
+   "realm_tsushima",
+   "realm_xiyu",
+   "realm_yanqi",
+   "realm_yueban",
+   "realm_zhangzhung",
+   "south_xiongnu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2499,
+   "days": 50650,
+   "gold": 2297168,
+   "grain": 96373443,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66731487,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0,
+   "winterCities": 1663,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    209,
+    179283,
+    8124387,
+    5581811,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8650,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.2114,
+    "grain": 0.22115,
+    "population": -0.05728
+   },
+   "trial": [
+    209,
+    179662,
+    8142354,
+    5578614,
+    0,
+    0,
+    0,
+    3070,
+    0,
+    0,
+    8500,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 7,
+   "realm": 6,
+   "realmCityCount": 7
+  },
+  "key": "212-12",
+  "pairedRealms": 630,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 125.42373,
+    "grain": 54.43514,
+    "population": 41.9062
+   },
+   "world": {
+    "gold": 0.24075,
+    "grain": 0.22115,
+    "population": 0.10117
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    60.0,
+    58.181818,
+    -1.818182
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2499,
+   "days": 50500,
+   "gold": 2298411,
+   "grain": 96422361,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66715538,
+   "private": 11236,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 32,
+   "wages": 1,
+   "winterCities": 1663,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 9,
+   "realm": 44
+  }
+ },
+ {
+  "badRealms": [
+   "realm_iki",
+   "realm_jinlin",
+   "realm_tsushima",
+   "realm_yamatai",
+   "realm_yueban",
+   "south_xiongnu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2580,
+   "days": 64890,
+   "gold": 2397086,
+   "grain": 100315399,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69223121,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 53,
+   "smallLost": 28,
+   "wages": 3,
+   "winterCities": 215,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    215,
+    188075,
+    8371673,
+    5770442,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.41207,
+    "grain": 0.0016,
+    "population": 0.00856
+   },
+   "trial": [
+    215,
+    188850,
+    8371807,
+    5770936,
+    0,
+    0,
+    0,
+    2203,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "realm": 9,
+   "realmCityCount": 10
+  },
+  "key": "215-08",
+  "pairedRealms": 613,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 52.63158,
+    "grain": 48.05226,
+    "population": 61.79039
+   },
+   "world": {
+    "gold": 0.41207,
+    "grain": 0.29384,
+    "population": 0.01241
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    52.830189,
+    52.830189,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2580,
+   "days": 64890,
+   "gold": 2398924,
+   "grain": 100307663,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69222214,
+   "private": 7327,
+   "returns": 0,
+   "shortage": 0,
+   "small": 53,
+   "smallLost": 28,
+   "wages": 3,
+   "winterCities": 215,
+   "winterHungry": 0
+  },
+  "violations": {
+   "realm": 17
+  }
+ },
+ {
+  "badRealms": [
+   "realm_tsushima",
+   "realm_wucha",
+   "realm_yilou",
+   "realm_yueban",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2568,
+   "days": 157690,
+   "gold": 2409587,
+   "grain": 99971472,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69991696,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 26,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    214,
+    191022,
+    8426992,
+    5843434,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21290,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.10051,
+    "grain": 0.04234,
+    "population": -0.04793
+   },
+   "trial": [
+    214,
+    191214,
+    8430560,
+    5840633,
+    0,
+    0,
+    0,
+    1668,
+    0,
+    0,
+    21000,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "realm": 10,
+   "realmCityCount": 11
+  },
+  "key": "217-07",
+  "pairedRealms": 617,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 111.66667,
+    "grain": 162.7001,
+    "population": 97.15196
+   },
+   "world": {
+    "gold": 0.10051,
+    "grain": 0.05105,
+    "population": 0.04793
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    50.0,
+    50.0,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2568,
+   "days": 155660,
+   "gold": 2410096,
+   "grain": 99978859,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69985736,
+   "private": 5553,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 26,
+   "wages": 7
+  },
+  "violations": {
+   "realm": 12
+  }
+ },
+ {
+  "badRealms": [
+   "realm_iki",
+   "realm_liangshao"
+  ],
+  "base": {
+   "arrears": 16,
+   "cities": 2580,
+   "days": 50100,
+   "gold": 2316800,
+   "grain": 96125159,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 71783193,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 34,
+   "wages": 3
+  },
+  "end": {
+   "base": [
+    215,
+    183955,
+    8108163,
+    5988056,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0,
+    4160,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.07882,
+    "grain": 0.06902,
+    "population": 0.01284
+   },
+   "trial": [
+    215,
+    184100,
+    8113759,
+    5988825,
+    0,
+    16,
+    0,
+    557,
+    0,
+    0,
+    4160,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "realm": 9
+  },
+  "key": "219-07",
+  "pairedRealms": 579,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 58.33333,
+    "grain": 1.63948,
+    "population": 5.83333
+   },
+   "world": {
+    "gold": 0.07882,
+    "grain": 0.06902,
+    "population": 0.0134
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.620155,
+    0.620155,
+    0.0
+   ],
+   "smallLoss": [
+    65.384615,
+    65.384615,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 16,
+   "cities": 2580,
+   "days": 49950,
+   "gold": 2317317,
+   "grain": 96154502,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 71782460,
+   "private": 1463,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 34,
+   "wages": 4
+  },
+  "violations": {
+   "realm": 4
+  }
+ },
+ {
+  "badRealms": [
+   "realm_arsacid",
+   "realm_danhan",
+   "realm_dayuan",
+   "realm_funan",
+   "realm_iki",
+   "realm_linyi",
+   "realm_okjeo",
+   "realm_saro",
+   "realm_selenga",
+   "realm_tamralipti",
+   "realm_tsushima",
+   "realm_wusun",
+   "realm_yueban",
+   "realm_zhangbei",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2616,
+   "days": 50000,
+   "gold": 2535897,
+   "grain": 102699120,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 73358319,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    218,
+    201315,
+    8650068,
+    6122714,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.56081,
+    "grain": 0.24252,
+    "population": 0.00694
+   },
+   "trial": [
+    218,
+    202444,
+    8671046,
+    6123139,
+    0,
+    0,
+    0,
+    816,
+    0,
+    0,
+    7000,
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 7,
+   "realm": 7,
+   "realmCityCount": 7
+  },
+  "key": "221-07",
+  "pairedRealms": 615,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 1150.0,
+    "grain": 222.81835,
+    "population": 127.0663
+   },
+   "world": {
+    "gold": 0.56081,
+    "grain": 0.52522,
+    "population": 0.01799
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    51.923077,
+    53.846154,
+    1.923077
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2616,
+   "days": 46000,
+   "gold": 2538284,
+   "grain": 102799269,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 73354671,
+   "private": 2067,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 28,
+   "wages": 8
+  },
+  "violations": {
+   "oneSided": 10,
+   "realm": 77
+  }
+ },
+ {
+  "badRealms": [
+   "nanman",
+   "realm_fumi",
+   "realm_iki",
+   "realm_ito",
+   "realm_khwarazm",
+   "realm_okjeo",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_shanshan",
+   "realm_toma",
+   "realm_yueban"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 136430,
+   "gold": 2528578,
+   "grain": 104735736,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 75637173,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 32,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    219,
+    201464,
+    8855648,
+    6315189,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7220,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.53707,
+    "grain": 0.03818,
+    "population": -0.00157
+   },
+   "trial": [
+    219,
+    202546,
+    8859029,
+    6315090,
+    0,
+    0,
+    0,
+    1060,
+    0,
+    0,
+    7220,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 12,
+   "realm": 6,
+   "realmCityCount": 10
+  },
+  "key": "225-07",
+  "pairedRealms": 588,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 87.5,
+    "grain": 72.62721,
+    "population": 61.74595
+   },
+   "world": {
+    "gold": 0.53707,
+    "grain": 0.15203,
+    "population": 0.02691
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    61.538462,
+    59.615385,
+    -1.923077
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 136430,
+   "gold": 2531535,
+   "grain": 104764374,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 75631611,
+   "private": 3544,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0
+  },
+  "violations": {
+   "oneSided": 1,
+   "realm": 29
+  }
+ },
+ {
+  "badRealms": [
+   "realm_funan",
+   "realm_jinlin",
+   "realm_kangju",
+   "realm_khwarazm",
+   "realm_langyaxiu",
+   "realm_panpan",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_shan",
+   "realm_yamatai",
+   "realm_yanqi",
+   "realm_yutian",
+   "realm_zhangzhung"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 111340,
+   "gold": 2557860,
+   "grain": 103595661,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 76737812,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    219,
+    202882,
+    8720203,
+    6404687,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12150,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.30905,
+    "grain": -0.1427,
+    "population": -6e-05
+   },
+   "trial": [
+    219,
+    203509,
+    8707759,
+    6404683,
+    0,
+    0,
+    0,
+    1602,
+    0,
+    0,
+    8150,
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 10,
+   "realm": 6,
+   "realmCityCount": 10
+  },
+  "key": "227-02",
+  "pairedRealms": 566,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 98.02956,
+    "grain": 60.39135,
+    "population": 50.80096
+   },
+   "world": {
+    "gold": 0.53775,
+    "grain": 0.25635,
+    "population": 0.03442
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.615385,
+    55.769231,
+    -3.846154
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 95340,
+   "gold": 2561924,
+   "grain": 103618836,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 76734771,
+   "private": 6354,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 29,
+   "wages": 32,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 4,
+   "realm": 63
+  }
+ },
+ {
+  "badRealms": [
+   "realm_iki",
+   "realm_kangju",
+   "realm_khwarazm",
+   "realm_na",
+   "realm_qiuci",
+   "realm_shule",
+   "realm_yamatai",
+   "realm_yediao",
+   "realm_yueban"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 112460,
+   "gold": 2546244,
+   "grain": 104764166,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 80505655,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 40,
+   "wages": 9,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    219,
+    202597,
+    8871026,
+    6713818,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10290,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.55924,
+    "grain": 0.24652,
+    "population": 0.05395
+   },
+   "trial": [
+    219,
+    203730,
+    8892895,
+    6717440,
+    0,
+    0,
+    0,
+    1680,
+    0,
+    0,
+    10340,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 5,
+   "realm": 5,
+   "realmCityCount": 5
+  },
+  "key": "234-02",
+  "pairedRealms": 539,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 382.97872,
+    "grain": 90.94641,
+    "population": 159.09432
+   },
+   "world": {
+    "gold": 0.61459,
+    "grain": 0.2965,
+    "population": 0.05395
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    76.923077,
+    73.076923,
+    -3.846154
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 74720,
+   "gold": 2548833,
+   "grain": 104851608,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 80521763,
+   "private": 6321,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 38,
+   "wages": 28,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 10,
+   "realm": 45
+  }
+ },
+ {
+  "badRealms": [
+   "realm_dongye",
+   "realm_fumi",
+   "realm_paithan",
+   "realm_panpan",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_vijayapuri",
+   "realm_wucha",
+   "realm_yanqi",
+   "realm_yediao",
+   "realm_yutian",
+   "realm_zhangbei"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2664,
+   "days": 46800,
+   "gold": 2635443,
+   "grain": 110266248,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 81064449,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 1110,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    222,
+    209867,
+    9321802,
+    6771067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4290,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.66232,
+    "grain": 0.06428,
+    "population": -0.10763
+   },
+   "trial": [
+    222,
+    211257,
+    9327794,
+    6763779,
+    0,
+    0,
+    0,
+    2403,
+    0,
+    0,
+    7180,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 6,
+   "realm": 6,
+   "realmCityCount": 6
+  },
+  "key": "235-01",
+  "pairedRealms": 570,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 448.57143,
+    "grain": 118.86816,
+    "population": 93.49761
+   },
+   "world": {
+    "gold": 0.66232,
+    "grain": 0.3102,
+    "population": 0.11397
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.615385,
+    57.692308,
+    -1.923077
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2664,
+   "days": 49570,
+   "gold": 2636622,
+   "grain": 110274760,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 81045190,
+   "private": 11160,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 30,
+   "wages": 0,
+   "winterCities": 1110,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 14,
+   "realm": 40
+  }
+ },
+ {
+  "badRealms": [
+   "realm_iki",
+   "realm_okjeo",
+   "realm_paithan",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_selenga",
+   "realm_shule",
+   "realm_vijayapuri",
+   "realm_wucha",
+   "realm_yueban",
+   "realm_yutian"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2640,
+   "days": 156740,
+   "gold": 2645157,
+   "grain": 110760319,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 82812335,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 29,
+   "wages": 29,
+   "winterCities": 1100,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    220,
+    210123,
+    9407562,
+    6917521,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21230,
+    2,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.26746,
+    "grain": -0.00622,
+    "population": 0.00137
+   },
+   "trial": [
+    220,
+    209561,
+    9406977,
+    6917616,
+    0,
+    0,
+    0,
+    3722,
+    0,
+    0,
+    14000,
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 11,
+   "realm": 6,
+   "realmCityCount": 8
+  },
+  "key": "238-01",
+  "pairedRealms": 593,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 122.64151,
+    "grain": 31.81772,
+    "population": 12.333
+   },
+   "world": {
+    "gold": 0.26746,
+    "grain": 0.27783,
+    "population": 0.06159
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    55.769231,
+    57.692308,
+    1.923077
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2640,
+   "days": 144840,
+   "gold": 2644872,
+   "grain": 110825117,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 82827796,
+   "private": 12932,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 30,
+   "wages": 53,
+   "winterCities": 1100,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 2,
+   "realm": 21
+  }
+ },
+ {
+  "badRealms": [
+   "realm_balkh",
+   "realm_buyeo",
+   "realm_dayuan",
+   "realm_dongye",
+   "realm_fumi",
+   "realm_langyaxiu",
+   "realm_matsura",
+   "realm_okjeo",
+   "realm_paithan",
+   "realm_qiuci",
+   "realm_selenga",
+   "realm_shanshan",
+   "realm_taxila",
+   "realm_vijayapuri",
+   "realm_wucha",
+   "realm_yamatai",
+   "realm_yutian",
+   "realm_zhangbei",
+   "realm_zhangzhung",
+   "realm_zhouhu"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2652,
+   "days": 61380,
+   "gold": 2763447,
+   "grain": 113869762,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 88022690,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1105,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    221,
+    220278,
+    9671443,
+    7347067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4200,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.48393,
+    "grain": 0.16792,
+    "population": -0.08904
+   },
+   "trial": [
+    221,
+    221344,
+    9687683,
+    7340525,
+    0,
+    0,
+    0,
+    2417,
+    0,
+    0,
+    4200,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "oneSided": 7,
+   "realm": 6,
+   "realmCityCount": 7,
+   "smallLoss": 12
+  },
+  "key": "249-01",
+  "pairedRealms": 540,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 1433.33333,
+    "grain": 287.99424,
+    "population": 259.9697
+   },
+   "world": {
+    "gold": 0.48393,
+    "grain": 0.20005,
+    "population": 0.08904
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    67.307692,
+    71.153846,
+    3.846154
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2652,
+   "days": 61380,
+   "gold": 2765838,
+   "grain": 113946620,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 88014562,
+   "private": 9452,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 37,
+   "wages": 0,
+   "winterCities": 1105,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 15,
+   "realm": 75,
+   "smallLoss": 1
+  }
+ },
+ {
+  "badRealms": [
+   "realm_dayuan",
+   "realm_iki",
+   "realm_ito",
+   "realm_shanshan",
+   "realm_wucha",
+   "realm_yediao",
+   "realm_yueban",
+   "realm_yutian",
+   "realm_zhangbei"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2688,
+   "days": 47880,
+   "gold": 2549375,
+   "grain": 107686361,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 95134665,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    224,
+    202299,
+    9157416,
+    7926666,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5820,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.41968,
+    "grain": 0.60887,
+    "population": 0.01418
+   },
+   "trial": [
+    224,
+    203148,
+    9213173,
+    7927790,
+    0,
+    0,
+    0,
+    981,
+    0,
+    0,
+    1840,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 3,
+   "realm": 6
+  },
+  "key": "263-05",
+  "pairedRealms": 559,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 104.21053,
+    "grain": 7.87184,
+    "population": 6.75676
+   },
+   "world": {
+    "gold": 0.7963,
+    "grain": 0.60887,
+    "population": 0.02727
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    67.307692,
+    67.307692,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2688,
+   "days": 28870,
+   "gold": 2557077,
+   "grain": 107810391,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 95144423,
+   "private": 2973,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0
+  },
+  "violations": {
+   "realm": 16
+  }
+ },
+ {
+  "badRealms": [
+   "realm_dayuan",
+   "realm_dongye",
+   "realm_fumi",
+   "realm_matsura",
+   "realm_okjeo",
+   "realm_qiuci",
+   "realm_saro",
+   "realm_tsushima",
+   "realm_wucha",
+   "realm_yutian",
+   "realm_zhangbei",
+   "realm_zhangzhung"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2736,
+   "days": 53840,
+   "gold": 2733659,
+   "grain": 126565064,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 111889582,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 24,
+   "wages": 0,
+   "winterCities": 2052,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    228,
+    222698,
+    11102468,
+    9320210,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4000,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.24922,
+    "grain": -0.01414,
+    "population": -0.01741
+   },
+   "trial": [
+    228,
+    223253,
+    11100898,
+    9318587,
+    0,
+    0,
+    0,
+    3032,
+    0,
+    0,
+    4000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6,
+   "beyondWages": 6,
+   "realm": 6
+  },
+  "key": "279-11",
+  "pairedRealms": 612,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 122.89157,
+    "grain": 57.49075,
+    "population": 8.05423
+   },
+   "world": {
+    "gold": 0.24922,
+    "grain": 0.05485,
+    "population": 0.02187
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    46.153846,
+    46.153846,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2736,
+   "days": 53840,
+   "gold": 2734251,
+   "grain": 126574640,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 111888058,
+   "private": 10784,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 24,
+   "wages": 0,
+   "winterCities": 2052,
+   "winterHungry": 0
+  },
+  "violations": {
+   "realm": 40
+  }
+ }
+]

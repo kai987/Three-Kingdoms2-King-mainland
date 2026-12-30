@@ -1,0 +1,13 @@
+208 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+841 roster appearances, 143 later portraits.
+30 opening dates, 41 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 192.078s
+
+OK

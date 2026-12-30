@@ -1,0 +1,24 @@
+3922cd5a7a62f40682390a022bb4321ade300f71
+e8b5a09c5504f7fd636eeb7de6cf55fbd1fb7b3c
+3922cd5a7a62f40682390a022bb4321ade300f71
+## codex/map-537-542
+?? docs/verification/map-537-542/
+?? generated_images/
+[{"conclusion":"success","databaseId":51701789289},{"conclusion":"success","databaseId":51690359626}]
+.github/workflows/pages.yml:  workflow_run:
+.github/workflows/pages.yml:    branches: [main]
+.github/workflows/remake.yml:  push:
+.github/workflows/remake.yml:    branches: [main]
+.github/workflows/remake.yml:  pull_request:
+.github/workflows/web-checks.yml:  workflow_call:
+|5.37|用三張概念稿作風格對照。31 × 19 格，檢查 335 個 GIS 戰場的投影、路線、點選往返。靜態地貌只建一次。|
+opening desktop
+field gis-221
+board [ 1984, 1536, 708 ]
+攻方 · 參戰 4276 · 損失 388 · 餘 3888
+守方 · 參戰 6726 · 損失 18 · 餘 6708
+戰日 2 · 單挑繳獲 0 件
+settled
+8c747b38b3c5299f2c9c93fbc9b3c24afbd0fbc0138710e3373ca9fd489416fb  AGENTS.md
+dec544a48b09c5c725f109f6470a74fbaf08506b91a5e9db8df558838ac3cf46  docs/testing.md
+a3b7e56cbd0a596cbcd6b8255399bcbe7cc627e7f143e0fa7dd28f6239cf0120  docs/verification/map-537-542/plan.md

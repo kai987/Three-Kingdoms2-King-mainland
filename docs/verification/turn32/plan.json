@@ -1,0 +1,12 @@
+{
+  "base":"1d22e3e98d3be6b43ba683e05baaa8e4f931efc7",
+  "config":"docs/verification/perf31/plan.json",
+  "arm":"adaptive",
+  "selection":"Top three distinct scenarios by individual five-year arrears in perf31 adaptive plus worst fixed-border panel scenario. Both original seeds.",
+  "observer":["212-06","210-11","209-06"],
+  "panel":["191-10"],
+  "seeds":[18402,20810],
+  "turns":180, "months":360,
+  "speed":{"case":"210-11","seed":20810,"stage":24,"warmup":1,"turns":12,"repeat":3},
+  "gates":"perf31 technical, economic and family thresholds per paired case. Pooled observer unpaid rate must fall. No automatic promotion on a subset. Unchanged rules require identical per-turn save, RNG and view digests and lower median CPU time with serialization. Include errors and unmatched cases."
+}

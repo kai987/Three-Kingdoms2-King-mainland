@@ -1,0 +1,103 @@
+{
+  "baseline": {
+    "count": 34,
+    "seconds": 43.447,
+    "result": "OK"
+  },
+  "python_runs": {
+    "family": {
+      "count": 79,
+      "seconds": 115.03,
+      "result": "OK",
+      "additional_unique": 79
+    },
+    "strategy": {
+      "count": 110,
+      "seconds": 51.279,
+      "result": "OK",
+      "additional_unique": 110
+    },
+    "battle": {
+      "count": 147,
+      "seconds": 98.599,
+      "result": "OK",
+      "additional_unique": 147
+    },
+    "extra": {
+      "count": 157,
+      "seconds": 199.998,
+      "result": "OK",
+      "additional_unique": 157
+    },
+    "clerk": {
+      "count": 12,
+      "seconds": 5.009,
+      "result": "OK",
+      "additional_unique": 1
+    },
+    "logistics": {
+      "count": 45,
+      "seconds": 28.63,
+      "result": "OK",
+      "additional_unique": 45
+    }
+  },
+  "unique_passed": 539,
+  "unique_by_module": {
+    "test_remake_battle_command": 8,
+    "test_remake_battle_grid": 26,
+    "test_remake_battle_siege": 20,
+    "test_remake_ci_shards": 12,
+    "test_remake_civic": 19,
+    "test_remake_civil_staff": 25,
+    "test_remake_civil_staff_campaign": 15,
+    "test_remake_clerk_pool": 12,
+    "test_remake_command_books": 28,
+    "test_remake_diplomacy": 39,
+    "test_remake_domestic": 14,
+    "test_remake_equipment": 14,
+    "test_remake_equipment_campaign": 10,
+    "test_remake_facilities": 23,
+    "test_remake_family_ages": 14,
+    "test_remake_family_ai": 10,
+    "test_remake_family_changes": 10,
+    "test_remake_historical_campaigns": 43,
+    "test_remake_historical_succession": 17,
+    "test_remake_households": 10,
+    "test_remake_logistics": 29,
+    "test_remake_logistics_v2": 16,
+    "test_remake_officer_bonds": 23,
+    "test_remake_strategic_ai": 42,
+    "test_remake_succession_depositions": 3,
+    "test_remake_tactic_effects": 11,
+    "test_remake_tactical_ai": 15,
+    "test_remake_ten_day_calendar": 10,
+    "test_remake_treasures": 21
+  },
+  "sorted_test_ids_lf_sha256": "8c2dfedb3267bde0eb7a01e89afa824badcb50362e89982dcd59ca113918990a",
+  "openings": {
+    "scenarios": 29,
+    "positive": 17,
+    "zero": 12,
+    "pairs": 349,
+    "identical_repeat": true
+  },
+  "node": [
+    "Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed",
+    "Map 5.36 naval orders, changes en route, phase report and old campaign controls passed",
+    "command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed",
+    "equipment UI: icon/name-only lists, accessible hover/touch/keyboard tooltip lifecycle, shared dialog portal, scroll dismissal, language and identity invalidation, viewport positioning, immutable engine projections and escaping passed",
+    "civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed"
+  ],
+  "browser": [
+    "desktop zh 208-10 Shu, initial -42, gold + grain + sword, 0 blocked, +1 accepted, cancel/retry and family record passed",
+    "touch ja, 208-10 Shu, -11 + 240 gold, +1 alliance, 36 turns, no annexation option",
+    "desktop zh, 208-10 Wei, imported custody, personal settlement, no cession, one officer recruited"
+  ],
+  "web_build": {
+    "files": 6199,
+    "bytes": 2142697724,
+    "content_sha256": "f43fc630250506f3233e3603311ee7fd5161203fda05a46434afd4e5fd82f9ee",
+    "working_tree_base": "c58dd71a84252e5f5bda9fc7985c719fce082270"
+  }
+}

@@ -1,0 +1,125 @@
+Map 3.16 / baseline efe254c839f955785e3a0a76e3d6aa8c0bbb6315
+Chromium 156.0.8078.4 / Node 23.7.0 / Python 3.13.16 / NumPy 2.2.2 / Pillow 11.1.0 / SciPy 1.15.2
+Control and fixed-position ablation
+before 14340 centres in water 1124 >10% 6552 max 100.0 mean 15.48 whole max 100.0 max shift 28.735
+scaled 14340 centres in water 1124 >10% 5632 max 100.0 mean 15.538 whole max 100.0 max shift 28.735
+pilot
+current 14340 centres in water 0 >10% 0 max 2.859 mean 0.123 whole max 2.441 max shift 13.829
+second
+current 14340 centres in water 0 >10% 0 max 2.859 mean 0.115 whole max 2.495 max shift 13.561
+Final
+before 14340 centres in water 1124 >10% 6552 max 100.0 mean 15.48 whole max 100.0 max shift 28.735
+lean (np.float64(98.807), np.float64(70.241), 0, 1182.849, 378.593, 0.44384, 0.213043, 16.455) worst 98.807
+badong (np.float64(80.856), np.float64(52.86), 0, 977.863, 566.687, 0.66272, 0.318106, 0.0) worst 89.813
+jiangxia (np.float64(80.458), np.float64(87.044), 1, 1096.541, 584.4, 0.44384, 0.213043, 6.117) worst 86.404
+severe [('liaodong', 90), ('taiyuan', 90), ('anding', 90), ('donghai', 90), ('jiujiang', 90), ('yuzhang', 90), ('jiaozhi', 90), ('yulin', 90), ('nanjun', 90), ('cangwu', 90), ('changsha', 90), ('lingling', 90), ('shujun', 90), ('bajun', 90), ('chenliu', 90), ('wuling', 90), ('yizhou', 90), ('lelang', 90)]
+scaled 14340 centres in water 1124 >10% 5632 max 100.0 mean 15.538 whole max 100.0 max shift 28.735
+lean (np.float64(95.493), np.float64(66.078), 0, 1182.849, 378.593, 0.30368, 0.213043, 16.455) worst 95.493
+badong (np.float64(93.694), np.float64(58.766), 0, 977.863, 566.687, 0.45344, 0.318106, 0.0) worst 94.3
+jiangxia (np.float64(88.998), np.float64(90.847), 1, 1096.541, 584.4, 0.30368, 0.213043, 6.117) worst 95.569
+severe [('liaodong', 90), ('taiyuan', 90), ('anding', 90), ('jincheng', 90), ('donghai', 90), ('jiujiang', 90), ('yuzhang', 90), ('nanjun', 90), ('cangwu', 90), ('changsha', 90), ('lingling', 90), ('shujun', 90), ('bajun', 90), ('chenliu', 90), ('wuling', 90), ('lelang', 90), ('guanghan', 90), ('wenshan', 90)]
+current 14340 centres in water 0 >10% 0 max 2.859 mean 0.114 whole max 2.495 max shift 13.561
+lean (np.float64(0.0), np.float64(0.0), 0, 1189.74, 386.6, 0.30368, 0.23068, 0.707) worst 0.0
+badong (np.float64(0.0), np.float64(0.0), 0, 973.28, 561.8, 0.38368, 0.34444, 4.717) worst 0.0
+jiangxia (np.float64(0.227), np.float64(0.283), 0, 1105.658, 588.9, 0.30368, 0.23068, 5.408) worst 0.227
+severe []
+Sampled walls {'normal': 12933, 'giant': 369, 'large': 945, 'outpost': 93} smaller absolute flags {('local', 'leling'): 33}
+No built walls ['luzon']
+1360 10 pairs, keyboard, reset, layout, 214 entries, search and 21 uncertain locations verified
+390 10 pairs, keyboard, reset, layout, 214 entries, search and 21 uncertain locations verified
+Regenerated canals
+{"key":"xin","samples":241,"existing":4,"miss":0,"eqc":29112,"laea":33316}
+{"key":"li","samples":126,"existing":12,"miss":0,"eqc":9009,"laea":11167}
+{"key":"jia","samples":237,"existing":28,"miss":0,"eqc":20883,"laea":26198}
+{"key":"taolu","samples":370,"existing":34,"miss":0,"eqc":31501,"laea":39867}
+{"key":"baima","samples":172,"existing":37,"miss":0,"eqc":14927,"laea":18065}
+{"key":"lukou","samples":108,"existing":0,"miss":0,"eqc":9515,"laea":11296}
+{"key":"bian","samples":301,"existing":205,"miss":0,"eqc":9961,"laea":12721}
+{"key":"baichi","samples":293,"existing":75,"miss":0,"eqc":13226,"laea":17080}
+{"key":"huaiyang","samples":184,"existing":16,"miss":0,"eqc":14730,"laea":18547}
+{"key":"pogang","samples":318,"existing":0,"miss":0,"eqc":30317,"laea":38609}
+Checked inputs (including 52 tiles)
+103
+Node regression suites run to completion
+tests/test_remake_map_actions.cjs
+tests/test_remake_map_boundaries.cjs
+tests/test_remake_map_bridge_fit.cjs
+tests/test_remake_map_bridges.cjs
+tests/test_remake_map_canal_art.cjs
+tests/test_remake_map_chronology.cjs
+tests/test_remake_map_detail.cjs
+tests/test_remake_map_disasters.cjs
+tests/test_remake_map_extent.cjs
+tests/test_remake_map_fort_sites.cjs
+tests/test_remake_map_geography.cjs
+tests/test_remake_map_grain.cjs
+tests/test_remake_map_history.cjs
+tests/test_remake_map_military.cjs
+tests/test_remake_map_navigation.cjs
+tests/test_remake_map_people.cjs
+tests/test_remake_map_realms.cjs
+tests/test_remake_map_render_cache.cjs
+tests/test_remake_map_river_curves.cjs
+tests/test_remake_map_road_fit.cjs
+tests/test_remake_map_road_merges.cjs
+tests/test_remake_map_surface.cjs
+tests/test_remake_map_terrain.cjs
+tests/test_remake_map_topics.cjs
+tests/test_remake_map_trails.cjs
+tests/test_remake_road_paths.cjs
+tests/test_remake_world_chart.cjs
+tests/test_remake_events.cjs
+Reproduction OK
+Map 3.16 · 224 dated fort sites, 214 nodes, 30 openings × 2 projections, one lookup per node per chart
+Ran 119 tests in 149.851s
+
+OK
+Earlier runs retained for diagnosis
+browser
+    Error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:18917/Three-Kingdoms2-King-mainland/
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 0.02
+    Received:   2.07
+    Error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:18917/Three-Kingdoms2-King-mainland/
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 0.02
+    Received:   1.19
+  4 failed
+  16 passed (3.9m)
+browser-final
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 0.02
+    Received:   2.07
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 0.02
+    Received:   1.19
+  2 failed
+  18 passed (4.4m)
+world-pilot
+    Error: locator.evaluateAll: Error: fort scale liaodong
+    Error: locator.evaluateAll: Error: fort scale liaodong
+  2 failed
+world
+  2 passed (59.5s)
+Final full browser run (identical packaged files on 127.0.0.1:8947)
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (25.3s)
+  ✓   1 [touch-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (27.5s)
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (23.8s)
+  ✓   4 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (27.0s)
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (30.0s)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (34.8s)
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (21.0s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (20.7s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (20.4s)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (20.1s)
+  ✓  11 [desktop-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (13.9s)
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (15.9s)
+  ✓  13 [desktop-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (30.7s)
+  ✓  14 [touch-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (32.5s)
+  ✓  15 [desktop-chromium] › tests/browser_ui.spec.mjs:4882:1 › march preview discloses a downstream depot shortage before moving officers (17.2s)
+  ✓  16 [touch-chromium] › tests/browser_ui.spec.mjs:4882:1 › march preview discloses a downstream depot shortage before moving officers (17.2s)
+  ✓  17 [desktop-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (34.4s)
+  ✓  18 [touch-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (35.5s)
+  ✓  19 [desktop-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (48.9s)
+  ✓  20 [touch-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (49.3s)
+  20 passed (4.7m)

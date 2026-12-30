@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山河四时 · Map 5.53</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1512px;margin:auto;padding:clamp(14px,3vw,42px);background:#0b201e;color:#ffedbf;font:16px/1.5 system-ui}
+header,footer{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+header{border-top:1px solid #a88a4b;padding:16px 0 18px}
+h1{font:600 clamp(24px,3vw,40px) "Songti SC",serif;letter-spacing:.15em;margin:2px 0}
+small{color:#d4b77d;letter-spacing:.18em;font-size:12px}
+p{color:#c4cdbe;margin:0}select{font:inherit;padding:.5rem .75rem;min-width:200px;border:1px solid #ad975e;background:#163632;color:inherit}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+a{color:inherit;text-underline-offset:4px}
+main a{display:block;position:relative;text-decoration:none;border:1px solid #79663f}
+main a:hover,main a:focus{border-color:#ffe9ae}
+img{width:100%;height:auto;display:block}
+span{position:absolute;left:0;top:0;padding:4px 15px 5px;background:#0b201e;color:#ffedbf;font:23px "Songti SC",serif;border:solid #a88a4b;border-width:0 1px 1px 0}
+em{font:14px system-ui;padding-left:10px}
+footer{margin-top:18px;font-size:14px}
+@media(max-width:670px){main{grid-template-columns:1fr}select{width:100%}}
+</style>
+<header>
+<div><small>MAP 5.53　/　地表图鉴</small><h1>山河四时</h1>
+<p>同一坐标，四季底图。点图查看原尺寸。</p></div>
+<select aria-label="选择地点"></select>
+</header>
+<main></main>
+<footer>
+<p id="location"></p><a href="contact.jpg">九地总览</a>
+<a href="monthly.tsv" download>下载 71 地气候常年值</a>
+<a href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1 · 1970–2000</a>
+</footer>
+<script>
+const places=/*SITES*/;
+const menu=document.querySelector('select');
+places.forEach(([name],i)=>menu.add(new Option(name,i)));
+function show() {
+ const i=places[Number(location.hash.slice(1))]?Number(location.hash.slice(1)):0;
+ menu.value=String(i);
+ const [name,x,y]=places[i];
+ document.getElementById('location').textContent='中心 ('+x+', '+y+')　·　每地图单位 16 像素　·　1280 × 768';
+ document.querySelector('main').replaceChildren(...['spring','summer','autumn','winter'].map((key,k)=>{
+  const a=document.createElement('a'),img=new Image(1280,768);
+  img.src=a.href=i+'-'+key+'.webp';
+  img.alt=name+' · '+'春夏秋冬'[k];
+  a.innerHTML='<span>'+'春夏秋冬'[k]+'<em>'+['3–5 月','6–8 月','9–11 月','12–2 月'][k]+'</em></span>';
+  a.append(img);
+  return a;
+ }));
+}
+menu.onchange=()=>{location.hash=menu.value};
+window.onhashchange=show;
+show();
+</script>
+</html>

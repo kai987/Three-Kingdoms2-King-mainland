@@ -1,0 +1,54 @@
+{
+ "key": "jade",
+ "sha": "5a114096df8a7ae1b1ea625e30e018d32dc633d78044ef03d9a28c2a14fa5f7e",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   82
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   51
+  ]
+ },
+ "tiles": [
+  {
+   "num": 93,
+   "id": "san14-candidate-0819",
+   "side": 619,
+   "path": "build/m522/tiles/jade-93.webp",
+   "hash": "0b3328f4eb0ceb90826641cabc32d09fe2655154cea9f3028c844191c3e8cfab"
+  },
+  {
+   "num": 28,
+   "id": "san14-candidate-0825",
+   "side": 619,
+   "path": "build/m522/tiles/jade-28.webp",
+   "hash": "057743e374bcd526cba12a6bec4b00fa16cc22f420f71b00433fed4648a4de44"
+  },
+  {
+   "num": 21,
+   "id": "san14-candidate-0249",
+   "side": 619,
+   "path": "build/m522/tiles/jade-21.webp",
+   "hash": "943e1a7f2e86b63e7586f6601644c9fdf9cde2d6c9720e7229b192247cf3b074"
+  },
+  {
+   "num": 82,
+   "id": "san14-candidate-0580",
+   "side": 619,
+   "path": "build/m522/tiles/jade-82.webp",
+   "hash": "034be11f197beb41a76c80b2e886b624db4d0df7db861f91e8096c736aef7004"
+  }
+ ]
+}

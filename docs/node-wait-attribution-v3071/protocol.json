@@ -1,0 +1,236 @@
+{
+  "schema": "tk2-v3071-attribution-protocol-v1",
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "archival": {
+    "commit": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+    "root": "validation/v307",
+    "effective_analysis": [
+      "summary/sources/evaluate.py",
+      "summary/sources/v307_observation_format.py",
+      "summary/sources/protocol.json"
+    ],
+    "original_ci": {
+      "run": 46363835868,
+      "attempt": 1
+    }
+  },
+  "local_window": [
+    65,
+    72
+  ],
+  "cargo": {
+    "case": "N2",
+    "arms": [
+      "B",
+      "P",
+      "D"
+    ],
+    "loss_operations": [
+      "route_loss",
+      "weather",
+      "weather_loss"
+    ],
+    "expected": {
+      "B": [
+        17590,
+        776
+      ],
+      "P": [
+        16881,
+        798
+      ],
+      "D": [
+        17827,
+        775
+      ]
+    },
+    "match": [
+      "owner",
+      "departure_turn",
+      "original_officers",
+      "source",
+      "original_target",
+      "purpose",
+      "semantic_relief_target"
+    ],
+    "difference": "D minus P",
+    "incomplete": "compatible semantic groups remain ambiguous",
+    "weather": "weather attributes are explanatory only",
+    "identity": "route and cargo amount are compared attributes"
+  },
+  "n3": {
+    "case": "N3",
+    "anchor": {
+      "member": "clerk-000260",
+      "tick": 670,
+      "command": 68,
+      "book_ordinal": 23,
+      "from": "bajun",
+      "to": "wuling",
+      "kind": "transfer",
+      "path": [
+        "bajun",
+        "fuling",
+        "badong",
+        "yidu",
+        "wuling"
+      ],
+      "p_army": 170,
+      "grain": 1909,
+      "troops": 10000,
+      "physical_tick": 704,
+      "received_tick": 710
+    },
+    "diagnostic": {
+      "trigger": "the sealed prefix cannot identify the executed AI branch or its inputs",
+      "arms": [
+        "P",
+        "D"
+      ],
+      "commands": [
+        65,
+        68
+      ],
+      "backend": "rust",
+      "hash_seed": "0",
+      "strategy": 211,
+      "focus": [
+        "bajun",
+        "wuling",
+        "clerk-000260"
+      ],
+      "scope": [
+        "strategic_ai",
+        "domestic",
+        "command_books",
+        "faction_economy",
+        "staging_supply",
+        "army_ration_budget",
+        "travel"
+      ],
+      "event_exclusions": [],
+      "allowed_metadata_offsets": [
+        "issued_command.revision only if constant and demonstrated"
+      ],
+      "compare": [
+        "index",
+        "action",
+        "turn",
+        "state",
+        "rng.state",
+        "rng.draws",
+        "ordered_events",
+        "ordered_meals"
+      ],
+      "stop_first_failure": true
+    }
+  },
+  "credit": {
+    "scope": {
+      "N2": [
+        176
+      ],
+      "N3": [
+        159,
+        160,
+        161
+      ]
+    },
+    "arm": "D",
+    "expected": {
+      "N2": {
+        "176": 0
+      },
+      "N3": {
+        "159": 0,
+        "160": 3400000,
+        "161": 0
+      }
+    },
+    "ledger_160": {
+      "opening": 500000,
+      "paid": 6546,
+      "divisor": 5000000,
+      "due": 39589100000,
+      "unpaid": 6862000000,
+      "last_refill_tick": 669,
+      "last_refill": 2417,
+      "last_meal": 189,
+      "received": 2228,
+      "discarded": 0
+    }
+  },
+  "budgets": {
+    "N3": 8,
+    "N2": 16,
+    "normal": 24,
+    "retry_windows": 1,
+    "retry_max": 8,
+    "hard": 32,
+    "N2_requires_followup_freeze": true,
+    "forbidden": {
+      "B": 0,
+      "natural": 0,
+      "extra_seeds": 0,
+      "extended_window": 0,
+      "performance": 0
+    },
+    "synthetic": {
+      "runner_max": 8,
+      "turn_max": 40
+    }
+  },
+  "regression": {
+    "comparisons": {
+      "P": {
+        "status": "rejected",
+        "regressions": 2
+      },
+      "B": {
+        "status": "rejected",
+        "regressions": 4
+      }
+    },
+    "historical_wait_chains": 0,
+    "new_zero_returns": 4,
+    "protected_completion": [
+      "settlement_founded",
+      "city_received"
+    ],
+    "natural": "not_run",
+    "full_economic": "not_evaluated",
+    "product_defaults": {
+      "306": false,
+      "307": false,
+      "3062": false
+    }
+  },
+  "ci": {
+    "workflow": "remake.yml",
+    "event": "workflow_dispatch",
+    "force_full": true,
+    "publish": false
+  },
+  "status": {
+    "verification": [
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "attribution": [
+      "closed",
+      "partial",
+      "inconclusive"
+    ],
+    "diagnostic": [
+      "passed",
+      "failed",
+      "not_run"
+    ]
+  }
+}

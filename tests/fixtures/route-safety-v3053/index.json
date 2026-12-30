@@ -1,0 +1,186 @@
+{
+  "badong": {
+    "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525",
+    "scenario": "208-10",
+    "strategy": 211,
+    "id": 34,
+    "tick": 460,
+    "owner": "liu_zhang",
+    "legacy_city": "badong",
+    "legacy_action": "receive_here",
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "turn": 47,
+        "state": "ab38b2d8996571f0efc9cbe47ac8fb945ba1a4ccd395355671b2f05e507ad4dd",
+        "rng": {
+          "state": 3827131704,
+          "draws": 2395
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 48,
+        "state": "c16dca0e29bc88fab6e3aa12026f4f8eac84ca9ef7b9df7232a20dfda3994ad9",
+        "rng": {
+          "state": 129248458,
+          "draws": 2453
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 49,
+        "state": "909b659d73dfaa728cc49ccb3aceb5b51cbe95a3d8ddcf886d3a1df62be277ad",
+        "rng": {
+          "state": 1592327680,
+          "draws": 2508
+        }
+      }
+    ],
+    "expected_city": "badong",
+    "expected_action": "receive_here",
+    "archive_source": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "receipt_tick": 460,
+    "officers": [
+      612
+    ]
+  },
+  "guangling-211": {
+    "input_sha256": "44df0e1b21686771622d7de72a1a49abee15a413be8ddae51479ddce0be3faca",
+    "scenario": "208-10",
+    "strategy": 211,
+    "id": 2,
+    "tick": 120,
+    "owner": "wei",
+    "legacy_city": "xiapi",
+    "legacy_action": "start_return",
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "turn": 13,
+        "state": "8283ca3c114da45d6caed33cd1c686171c1e67c396f374080f7dc18f4df83fb7",
+        "rng": {
+          "state": 791627278,
+          "draws": 584
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 14,
+        "state": "f6d4dd300e7d5ace734aa46e4617b2a112e219aa0a2483642f59273f726d0f15",
+        "rng": {
+          "state": 4105581580,
+          "draws": 606
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 15,
+        "state": "1e1b59e2aa3b3c54a412b04f8d5631b3088119011e0b1244a4850560f3b8b79a",
+        "rng": {
+          "state": 1515099868,
+          "draws": 634
+        }
+      }
+    ],
+    "expected_city": "pengcheng",
+    "expected_action": "start_return",
+    "archive_source": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "receipt_tick": 140,
+    "officers": [
+      769
+    ]
+  },
+  "guangling-212": {
+    "input_sha256": "cfd765e05e2ff0a00d6d3fcd794e9409f2f8c14e1dab6690f205527b8e70aca4",
+    "scenario": "208-10",
+    "strategy": 212,
+    "id": 2,
+    "tick": 70,
+    "owner": "wei",
+    "legacy_city": "henan",
+    "legacy_action": "keep_return",
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "turn": 8,
+        "state": "17f655b7264bbda3ca7759fa9556d459fc37c8a03f0f7503aafd4c079fcd760d",
+        "rng": {
+          "state": 3889300646,
+          "draws": 331
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 9,
+        "state": "9e74f060ddb93ad4673f3dffaf2a0f8ab1e2a071249f74c809f9b455892b5957",
+        "rng": {
+          "state": 2555666671,
+          "draws": 346
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 10,
+        "state": "e964416231fd5faab19b974ba3784e463f68b5094567b88c12a4dfb8780bbf09",
+        "rng": {
+          "state": 4294274623,
+          "draws": 354
+        }
+      }
+    ],
+    "expected_city": "henan",
+    "expected_action": "keep_return",
+    "archive_source": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "receipt_tick": 110,
+    "officers": [
+      769
+    ]
+  },
+  "jiameng": {
+    "input_sha256": "7668b6100b162e3fe380ae0c927ece2a2de3a474d4fda69f7a8093c389c7e631",
+    "scenario": "263-05",
+    "strategy": 211,
+    "id": 3,
+    "tick": 50,
+    "owner": "shu",
+    "legacy_city": "fuling",
+    "legacy_action": "start_return",
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "turn": 6,
+        "state": "39935380f52307e80b2fbde3dba5b4e1e50b7bdd8537409f7bbd8ad8a5c1d102",
+        "rng": {
+          "state": 1587107928,
+          "draws": 204
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 7,
+        "state": "22b4f530a9d6284be3ff79af6d6bc9707a2c29760e07766d2116b7f680615ffe",
+        "rng": {
+          "state": 3171210382,
+          "draws": 384
+        }
+      },
+      {
+        "action": "observe_turn",
+        "turn": 8,
+        "state": "73443ae2527ca71a120acaf747df13c862a2188cc6877c324e7ce3a0e0d84c5c",
+        "rng": {
+          "state": 1120410641,
+          "draws": 406
+        }
+      }
+    ],
+    "expected_city": "fuling",
+    "expected_action": "start_return",
+    "archive_source": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "receipt_tick": 70,
+    "officers": [
+      923
+    ]
+  }
+}

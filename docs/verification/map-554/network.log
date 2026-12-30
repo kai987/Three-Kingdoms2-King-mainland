@@ -1,0 +1,4 @@
+Matched water/land samples 1357185 Counter({'seat': 6310, 'land': 1091, 'crossing': 522, 'pier': 158, 'port': 145, 'explore': 142, 'river': 90, 'sea': 80, 'conditional': 16, 'rim road': 16, 'approach': 6, 'rim crossing': 6, 'ferry': 3})
+Roads 569 ports 145 ways 328 voyages 324
+Protected cells 4254127 changed 0
+Lost junctions 0

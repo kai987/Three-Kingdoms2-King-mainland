@@ -1,0 +1,1 @@
+python3 -B game/build_history_arc.py --check passed

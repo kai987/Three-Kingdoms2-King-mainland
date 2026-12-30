@@ -1,0 +1,296 @@
+{
+ "anchors": [
+  {
+   "file": "source/remake/friendly_trade.py",
+   "contains": "buyer.grain += amount",
+   "pages": [
+    147
+   ],
+   "review": [
+    147
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "(c.grain-1500)//100",
+   "pages": [
+    112
+   ],
+   "review": [
+    132
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "(100000000-city.grain)//100",
+   "pages": [
+    128,
+    429
+   ],
+   "review": [
+    148,
+    480
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "if r['from']==e.source else -1",
+   "pages": [
+    103
+   ],
+   "review": [
+    123
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "f['mission']=='patrol' and not f['remaining']",
+   "pages": [
+    419
+   ],
+   "review": [
+    470
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "cattle_freight._credit(state,r['buyer'],r['target'],cash)",
+   "pages": [
+    446
+   ],
+   "review": [
+    497
+   ]
+  },
+  {
+   "file": "source/remake/merchandise.py",
+   "contains": "seller.gold -= freight_grant",
+   "pages": [],
+   "review": [
+    368
+   ]
+  },
+  {
+   "file": "source/remake/shipyards.py",
+   "contains": "if city.grain<cost:",
+   "pages": [
+    264
+   ],
+   "review": [
+    268
+   ]
+  },
+  {
+   "file": "source/remake/shipyards.py",
+   "contains": "city.grain//4",
+   "pages": [
+    291
+   ],
+   "review": [
+    295
+   ]
+  },
+  {
+   "file": "source/remake/shipyards.py",
+   "contains": "require(type(key) is int",
+   "pages": [
+    75
+   ],
+   "review": [
+    76
+   ]
+  },
+  {
+   "file": "source/remake/strategy_districts.py",
+   "contains": "type(row['leader']) is int",
+   "pages": [
+    31
+   ],
+   "review": [
+    31
+   ]
+  },
+  {
+   "file": "source/remake/households.py",
+   "contains": "owner = row['owner']",
+   "pages": [
+    304
+   ],
+   "review": [
+    311
+   ]
+  },
+  {
+   "file": "source/remake/food_trade.py",
+   "contains": "for dest,other in state.cities.items():",
+   "pages": "no file",
+   "review": [
+    34
+   ]
+  },
+  {
+   "file": "source/remake/city_revenue.py",
+   "contains": "def fund_shortfall(",
+   "pages": "no file",
+   "review": [
+    143
+   ]
+  },
+  {
+   "file": "game/strategy.js",
+   "contains": "host.innerHTML=",
+   "pages": [
+    801
+   ],
+   "review": [
+    1187
+   ]
+  },
+  {
+   "file": "game/strategy.js",
+   "contains": "出售限有需求的鄰城",
+   "pages": [
+    682
+   ],
+   "review": [
+    1051
+   ]
+  },
+  {
+   "file": "game/strategy.js",
+   "contains": "filter(Number.isInteger)",
+   "pages": [
+    98,
+    366
+   ],
+   "review": [
+    100,
+    369
+   ]
+  },
+  {
+   "file": "game/strategy.js",
+   "contains": "front.inbound",
+   "pages": [
+    37
+   ],
+   "review": [
+    37
+   ]
+  },
+  {
+   "file": "game/strategy.js",
+   "contains": "a.legs.length>1?1:0",
+   "pages": [
+    746
+   ],
+   "review": [
+    1128
+   ]
+  },
+  {
+   "file": "game/map-grain.js",
+   "contains": "catalog.logistics?.convoys",
+   "pages": [
+    16
+   ],
+   "review": [
+    16
+   ]
+  },
+  {
+   "file": "game/app.js",
+   "contains": "id=\"farm-mode\"",
+   "pages": [
+    1096
+   ],
+   "review": [
+    1104
+   ]
+  },
+  {
+   "file": "game/app.js",
+   "contains": "city-information-regional-market",
+   "pages": [
+    2459,
+    2481
+   ],
+   "review": [
+    2513,
+    2535
+   ]
+  },
+  {
+   "file": "game/domestic.js",
+   "contains": "personFields.includes(key)?100",
+   "pages": [],
+   "review": [
+    381,
+    385
+   ]
+  },
+  {
+   "file": "source/remake/logistics.py",
+   "contains": "'max_officers' else 0, 100",
+   "pages": [],
+   "review": [
+    299
+   ]
+  },
+  {
+   "file": "tests/test_remake_delegation_ui.cjs",
+   "contains": "payload.policy.max_officers,99",
+   "pages": [
+    104
+   ],
+   "review": [
+    104
+   ]
+  }
+ ],
+ "cases": 90,
+ "seeds": [
+  "18402",
+  "20810",
+  "26305"
+ ],
+ "flags": {
+  "oneSided": 90,
+  "realm": 90,
+  "world": 90,
+  "arrears": 21,
+  "smallLoss": 29
+ },
+ "changes": {
+  "arrears": {
+   "worse": 29,
+   "better": 60,
+   "worst": {
+    "seed": "18402",
+    "scenario": "212-06",
+    "before": "1.417319",
+    "after": "11.339054"
+   }
+  },
+  "winter": {
+   "worse": 24,
+   "better": 58,
+   "worst": {
+    "seed": "20810",
+    "scenario": "198-03",
+    "before": "0.01068",
+    "after": "0.16883"
+   }
+  },
+  "lost": {
+   "worse": 40,
+   "better": 40,
+   "worst": {
+    "seed": "20810",
+    "scenario": "211-07-tongguan",
+    "before": "31",
+    "after": "41"
+   }
+  }
+ }
+}

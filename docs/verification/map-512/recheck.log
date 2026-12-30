@@ -1,0 +1,6 @@
+85 -1 4 15.91s
+99 -1 5 16.41s
+71 -1 3 19.43s
+build/m512/recheck/eqc--1-3.rgb identical
+build/m512/recheck/eqc--1-4.rgb identical
+build/m512/recheck/eqc--1-5.rgb identical

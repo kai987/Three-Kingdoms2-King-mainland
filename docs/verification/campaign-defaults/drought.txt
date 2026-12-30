@@ -1,0 +1,10 @@
+[WebServer] (node:34400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 2 tests using 1 worker
+(node:34401) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3877:1 › a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger (1.0m)
+(node:34561) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:3877:1 › a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger (1.1m)
+  2 passed (2.1m)

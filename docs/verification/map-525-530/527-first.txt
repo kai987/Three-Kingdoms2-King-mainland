@@ -1,0 +1,17 @@
+Base bdff6e69daa7dc0567a016e4785ddd37c21eb747
+d9c87dcd160e17fa2a1a4258cf5c40ec0118d734	refs/heads/main
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+....F..
+======================================================================
+FAIL: test_district_guard_and_limit (test_remake_strategy.Council.test_district_guard_and_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_strategy.py", line 113, in test_district_guard_and_limit
+    self.assertGreater(self.game.state.cities['jiangxia'].reserves,saved)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 242
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.301s
+
+FAILED (failures=1)

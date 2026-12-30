@@ -1,0 +1,15 @@
+[WebServer] (node:30023) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 9 tests using 1 worker
+(node:30042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:668:1 › new campaigns select the latest experiments and localize the observer transport ledger (6.0s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:711:1 › city intelligence shows the development figures and uses the map name for headquarters (10.8s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1128:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (8.7s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1268:1 › graded city granary expands once and survives a browser save (11.4s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › Disaster 1.5 reports losses and repairs the city wall once (12.7s)
+  ✓  6 [desktop-chromium] › tests/browser_ui.spec.mjs:5219:1 › wharf facilities default to current routing and dispatch a real river relay in both languages (7.5s)
+  ✓  7 [desktop-chromium] › tests/browser_ui.spec.mjs:5270:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (14.3s)
+  ✓  8 [desktop-chromium] › tests/browser_ui.spec.mjs:5326:1 › Disaster 1.13 shows displaced households in transit and after reception (11.9s)
+  ✓  9 [desktop-chromium] › tests/browser_ui.spec.mjs:5376:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.0s)
+  9 passed (1.6m)

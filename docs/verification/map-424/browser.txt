@@ -1,0 +1,2 @@
+desktop bank comparison, ports, all channel records, hydro round trip and measured widths OK
+mobile bank comparison, ports, all channel records, hydro round trip and measured widths OK

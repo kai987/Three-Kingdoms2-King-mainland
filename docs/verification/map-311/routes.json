@@ -1,0 +1,655 @@
+{
+ "summary": {
+  "same": 34,
+  "different_days": 4,
+  "distinct": 2
+ },
+ "unmatched": [],
+ "cases": [
+  {
+   "pair": "安定—扶风",
+   "days": {
+    "anding:fufeng:land": 25,
+    "anding:tianshui:land@0-1": 25
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "信都—钜鹿",
+   "days": {
+    "anping:wei:land@0-1": 4,
+    "julu:anping:land": 4
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "阆中—梓潼",
+   "days": {
+    "baxi:yinping:land@0-1": 10,
+    "baxi:zitong:land": 10
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "苍梧—高凉",
+   "days": {
+    "cangwu:gaoliang:land": 12,
+    "gaoliang:hepu:land@0-1": 12,
+    "gaoliang:yulin:land@0-1": 12
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "苍梧—郁林",
+   "days": {
+    "cangwu:yulin:land": 12,
+    "gaoliang:yulin:land@1-2": 12
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "陈留—许县",
+   "days": {
+    "chenliu:yingchuan:land": 5,
+    "runan:yingchuan:land@1-2": 5
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "代郡—上谷",
+   "days": {
+    "dai:fanyang:land@0-1": 8,
+    "dai:shanggu:land": 8,
+    "dai:yan:land@0-1": 8
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "秣陵—寿春",
+   "days": {
+    "danyang:jiujiang:land": 10,
+    "danyang:lujiang:land@0-1": 10
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "东平—昌邑",
+   "days": {
+    "dongping:shanyang:land": 4,
+    "qi:shanyang:land@1-2": 4
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "涿县—上谷",
+   "days": {
+    "dai:fanyang:land@1-2": 7,
+    "fanyang:shanggu:land": 7
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "冯翊—弘农",
+   "days": {
+    "fengyi:hedong:land@0-1": 5,
+    "fengyi:hongnong:land": 5
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "扶风—漢陽",
+   "days": {
+    "anding:tianshui:land@1-2": 30,
+    "fufeng:tianshui:land": 30
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "涪县—雒城",
+   "days": {
+    "guanghan:zitong:land@0-1": 7,
+    "fuxian:guanghan:land": 7
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "涪县—梓潼",
+   "days": {
+    "guanghan:zitong:land@1-2": 6,
+    "fuxian:zitong:land": 6
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "雒城—成都",
+   "days": {
+    "guanghan:shujun:land": 4,
+    "guanghan:wenshan:land@0-1": 7
+   },
+   "status": "different_days",
+   "openings": 60
+  },
+  {
+   "pair": "汉中—葭萌",
+   "days": {
+    "hanzhong:zitong:land@0-1": 16,
+    "jiameng:hanzhong:land": 16
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "河东—弘农",
+   "days": {
+    "fengyi:hedong:land@1-2": 4,
+    "hedong:hongnong:land": 4
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "河东—上党",
+   "days": {
+    "hedong:shangdang:land": 29,
+    "hedong:xihe:land@0-1": 13
+   },
+   "status": "different_days",
+   "openings": 60
+  },
+  {
+   "pair": "洛阳—河内",
+   "days": {
+    "henan:henei:land": 5,
+    "henei:yingchuan:land@0-1": 5
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "洛阳—许县",
+   "days": {
+    "henan:yingchuan:land": 9,
+    "henei:yingchuan:land@1-2": 9
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "葭萌—梓潼",
+   "days": {
+    "hanzhong:zitong:land@1-2": 10,
+    "jiameng:zitong:land": 10
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "寿春—庐江",
+   "days": {
+    "danyang:lujiang:land@1-2": 5,
+    "jiujiang:lujiang:land": 5,
+    "jiujiang:yuzhang:land@0-1": 5
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "钜鹿—赵国",
+   "days": {
+    "anping:wei:land@1-2": 6,
+    "zhao:julu:land": 6
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "江陵—章陵",
+   "days": {
+    "nanjun:xiangyang:land@0-1": 14,
+    "nanjun:yiyang:land": 14
+   },
+   "status": "same",
+   "openings": 54
+  },
+  {
+   "pair": "宛城—襄阳",
+   "days": {
+    "nanyang:xiangyang:land": 7,
+    "xiangyang:xincheng:land@0-1": 14
+   },
+   "status": "different_days",
+   "openings": 60
+  },
+  {
+   "pair": "上党—西河",
+   "days": {
+    "hedong:xihe:land@1-2": 10,
+    "shangdang:xihe:land": 20
+   },
+   "status": "different_days",
+   "openings": 60
+  },
+  {
+   "pair": "上谷—蓟",
+   "days": {
+    "dai:yan:land@1-2": 6,
+    "shanggu:yan:land": 6,
+    "shanggu:yuyang:land@0-1": 6
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "成都—綿虒道",
+   "days": {
+    "guanghan:wenshan:land@1-2": 18,
+    "shujun:wenshan:land": 18
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "邺—赵国",
+   "days": {
+    "anping:wei:land@2-3": 3,
+    "wei:zhao:land": 3
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "綿虒道—陰平道",
+   "days": {
+    "wenshan:yinping:land": 30,
+    "wenshan:zitong:land@0-1": 30
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "襄阳—章陵",
+   "days": {
+    "nanjun:xiangyang:land@1-2": 4,
+    "runan:yiyang:land@1-2": 4,
+    "xiangyang:yiyang:land": 4
+   },
+   "status": "same",
+   "openings": 54
+  },
+  {
+   "pair": "蓟—渔阳",
+   "days": {
+    "shanggu:yuyang:land@1-2": 6,
+    "yan:yuyang:land": 6
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "陰平道—梓潼",
+   "days": {
+    "baxi:yinping:land@1-2": 20,
+    "wenshan:zitong:land@1-2": 20
+   },
+   "status": "same",
+   "openings": 60
+  },
+  {
+   "pair": "陇西—南安",
+   "days": {
+    "longxi:tianshui:land@0-1": 2,
+    "longxi:wudu:land@0-1": 2
+   },
+   "status": "same",
+   "openings": 58
+  },
+  {
+   "pair": "南安—漢陽",
+   "days": {
+    "longxi:tianshui:land@1-2": 6,
+    "tianshui:wudu:land@0-1": 6
+   },
+   "status": "same",
+   "openings": 58
+  },
+  {
+   "pair": "南安—武都",
+   "days": {
+    "longxi:wudu:land@1-2": 16,
+    "tianshui:wudu:land@1-2": 16
+   },
+   "status": "same",
+   "openings": 58
+  },
+  {
+   "pair": "辽西—渔阳",
+   "days": {
+    "liaoxi:yuyang:land": 9,
+    "yuyang:liaoxi:lulong:land": 33
+   },
+   "status": "distinct",
+   "openings": 38
+  },
+  {
+   "pair": "江陵—襄阳",
+   "days": {
+    "nanjun:xiangyang:land@0-2": 17,
+    "nanjun:xiangyang:dangyang:land": 8
+   },
+   "status": "distinct",
+   "openings": 6
+  },
+  {
+   "pair": "建业—吴兴",
+   "days": {
+    "danyang:wujun:land@0-1": 8,
+    "wuxing:danyang:land": 8
+   },
+   "status": "same",
+   "openings": 2
+  },
+  {
+   "pair": "吴—吴兴",
+   "days": {
+    "danyang:wujun:land@1-2": 3,
+    "wuxing:wujun:land": 3
+   },
+   "status": "same",
+   "openings": 2
+  }
+ ],
+ "boards": {
+  "mainland184-02-0": {
+   "same": 29,
+   "different_days": 4
+  },
+  "mainland184-02-1": {
+   "same": 29,
+   "different_days": 4
+  },
+  "mainland188-06-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland188-06-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland190-01-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland190-01-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland191-10-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland191-10-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland194-06-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland194-06-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland196-06-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland196-06-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland197-07-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland197-07-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland198-03-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland198-03-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland200-01-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland200-01-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland201-05-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland201-05-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland202-06-0": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland202-06-1": {
+   "same": 32,
+   "different_days": 4
+  },
+  "mainland207-09-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland207-09-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland208-10-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland208-10-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland209-06-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland209-06-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland210-11-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland210-11-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland211-07-tongguan-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland211-07-tongguan-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland212-06-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland212-06-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland212-12-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland212-12-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland215-08-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland215-08-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland217-07-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland217-07-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland219-07-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland219-07-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland221-07-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland221-07-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland225-07-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland225-07-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland227-02-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland227-02-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland234-02-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland234-02-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland235-01-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland235-01-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland238-01-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland238-01-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 1
+  },
+  "mainland249-01-0": {
+   "same": 30,
+   "different_days": 4,
+   "distinct": 2
+  },
+  "mainland249-01-1": {
+   "same": 30,
+   "different_days": 4,
+   "distinct": 2
+  },
+  "mainland263-05-0": {
+   "same": 30,
+   "different_days": 4,
+   "distinct": 2
+  },
+  "mainland263-05-1": {
+   "same": 30,
+   "different_days": 4,
+   "distinct": 2
+  },
+  "mainland279-11-0": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 2
+  },
+  "mainland279-11-1": {
+   "same": 32,
+   "different_days": 4,
+   "distinct": 2
+  }
+ }
+}

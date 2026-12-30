@@ -1,0 +1,9 @@
+encodes 2270 published 1275
+yaw max 24.999165
+pitch extrema -9.989665 15.971135
+tighter frames 573
+reference 1245 [68, 34, 75, 272, 515, 281]
+home male [6.11, 3.38, 6.67, 21.2, 40.71, 21.93] max pp 0.6555
+regional male [6.113, 3.381, 5.373, 21.197, 42.017, 21.92] max pp 0.6513
+home female [6.11, 3.38, 6.67, 21.2, 40.72, 21.92] max pp 0.6503
+regional female [4.812, 3.381, 6.675, 21.198, 42.015, 21.918] max pp 0.6519

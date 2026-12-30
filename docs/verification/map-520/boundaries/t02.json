@@ -1,0 +1,93 @@
+{
+ "key": "t02",
+ "sha": "c611e21d5dbb3a8681b09706ef95b5bea81284262f439392751f30e2ef52d661",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   35,
+   39
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   48,
+   71
+  ]
+ },
+ "tiles": [
+  {
+   "num": 247,
+   "id": "san14-candidate-0591",
+   "side": 410,
+   "path": "build/m520/tiles/t02-247.webp",
+   "hash": "7e6cedeee55330272a5250975bebea2ce275f7fbaa7fb5fa059697ba0fdfe805"
+  },
+  {
+   "num": 250,
+   "id": "san14-candidate-0891",
+   "side": 410,
+   "path": "build/m520/tiles/t02-250.webp",
+   "hash": "d16af96a4b53112e63ac4bde7739bb335c1385c31f9189f8f1ca361f0d191afa"
+  },
+  {
+   "num": 281,
+   "id": "san14-candidate-0782",
+   "side": 410,
+   "path": "build/m520/tiles/t02-281.webp",
+   "hash": "e7f2233f0be85315708feae9a07ebe73dd1cda139aac47da5a215c654732303b"
+  },
+  {
+   "num": 811,
+   "id": "historical-guo-xin-liaodong",
+   "side": 410,
+   "path": "build/m520/tiles/t02-811.webp",
+   "hash": "b742a129465eb008d6d03e497607ce95d074655d0280d56be07e724bbd14523c"
+  },
+  {
+   "num": 1059,
+   "id": "san14-candidate-0804",
+   "side": 410,
+   "path": "build/m520/tiles/t02-1059.webp",
+   "hash": "e2665bd159979e9d22dc97e5608adef0c644bf62125a7fdb5ab135f7762db1f1"
+  },
+  {
+   "num": 1086,
+   "id": "san14-candidate-0907",
+   "side": 410,
+   "path": "build/m520/tiles/t02-1086.webp",
+   "hash": "e364bbed5662cf8e949f4002682a29e195d85b68fd3e8af904b4af611689d66b"
+  },
+  {
+   "num": 586,
+   "id": "san14-candidate-0517",
+   "side": 410,
+   "path": "build/m520/tiles/t02-586.webp",
+   "hash": "567b8944b8cf697ad13ba77bca52e31bea29095b4b27ba8a1aaf1904e4e88dd5"
+  },
+  {
+   "num": 613,
+   "id": "san14-candidate-0072",
+   "side": 410,
+   "path": "build/m520/tiles/t02-613.webp",
+   "hash": "6f725639d9928b616bb31aba760d4831aee98ec85ec719bd1a23ceaf60a08daf"
+  },
+  {
+   "num": 971,
+   "id": "san14-candidate-0432",
+   "side": 410,
+   "path": "build/m520/tiles/t02-971.webp",
+   "hash": "0d4cf7bda5e1208a4dd37b9af776d20ecb06d662413684499712ce232ce4e7b6"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "purpose":"Supplementary 1-year matched observer diagnostics only. Freeze before execution. No economic admission.",
+  "cases":[["212-06",18402],["198-03",20810],["211-07-tongguan",20810]],
+  "turns":36,
+  "arms":[0,1,2],
+  "requirements":{"skipped":0,"mismatched_turns":0,"duplicate_orders":0,"reload_failures":0},
+  "metrics":["occupied","grain","hungry","arrears","small_survivors","orders","held","dispatched","diplomatic","delivered","returned"]
+}

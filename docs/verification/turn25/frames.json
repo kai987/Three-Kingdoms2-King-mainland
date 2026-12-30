@@ -1,0 +1,6512 @@
+[
+ {
+  "id": "historical-expansion-0004",
+  "path": "/assets/officers/historical-expansion-0004.webp",
+  "frame": [
+   570,
+   455,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "a5c9bbd566c0f617f33ee42ebc07c361a941f3f778c2aed3f896b6dac3c47d67",
+  "offset": 0.001688,
+  "margin": 0.195691
+ },
+ {
+  "id": "historical-expansion-0008",
+  "path": "/assets/officers/historical-expansion-0008.webp",
+  "frame": [
+   535,
+   435,
+   860,
+   0
+  ],
+  "side": 243,
+  "sha": "a1e330557f250e383b5bb6637796a71dd5bd3d1696eebe7f62c4045434950864",
+  "offset": 0.001962,
+  "margin": 0.267515
+ },
+ {
+  "id": "historical-expansion-0010",
+  "path": "/assets/officers/historical-expansion-0010.webp",
+  "frame": [
+   525,
+   405,
+   800,
+   0
+  ],
+  "side": 242,
+  "sha": "830505a1511c13b5c50a4238586aada4689fe058e35685e96442718a5c2a2f2f",
+  "offset": 0.003025,
+  "margin": 0.204414
+ },
+ {
+  "id": "historical-expansion-0012",
+  "path": "/assets/officers/historical-expansion-0012.webp",
+  "frame": [
+   505,
+   440,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "1676e0c65e097922bcbe02fd3c685bba8e9d53ff8ac3a92d36ed5c2c2eee7fbd",
+  "offset": 0.003362,
+  "margin": 0.259425
+ },
+ {
+  "id": "historical-expansion-0013",
+  "path": "/assets/officers/historical-expansion-0013.webp",
+  "frame": [
+   545,
+   420,
+   830,
+   0
+  ],
+  "side": 305,
+  "sha": "8df3ac748364b5f354512b8e7a9ca9bb21b42946660b16efd43b1a5d84ff2aef",
+  "offset": 0.00262,
+  "margin": 0.247041
+ },
+ {
+  "id": "historical-expansion-0014",
+  "path": "/assets/officers/historical-expansion-0014.webp",
+  "frame": [
+   550,
+   420,
+   830,
+   1
+  ],
+  "side": 243,
+  "sha": "26ffb7bcd5bc3fa811eee8b2a138729e70041093fc94680b36fd6118156b0fee",
+  "offset": 0.002476,
+  "margin": 0.242282
+ },
+ {
+  "id": "historical-expansion-0020",
+  "path": "/assets/officers/historical-expansion-0020.webp",
+  "frame": [
+   555,
+   450,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "44b7dba38c2335985dfc479151e3c005b694035cbf022653a3016053a8a95bf1",
+  "offset": 0.001983,
+  "margin": 0.262926
+ },
+ {
+  "id": "historical-goguryeo-annyu",
+  "path": "/assets/officers/historical-goguryeo-annyu.webp",
+  "frame": [
+   550,
+   430,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "97a24cc431566f48ea223603575d77dd3c396575ed786b951e65524aded2da4e",
+  "offset": 0.001052,
+  "margin": 0.283887
+ },
+ {
+  "id": "historical-goguryeo-bak-wigeo",
+  "path": "/assets/officers/historical-goguryeo-bak-wigeo.webp",
+  "frame": [
+   580,
+   390,
+   770,
+   0
+  ],
+  "side": 243,
+  "sha": "018fd6d1a90122c3c0d0d8fcc4923f4fab3a5c30a4d495b4b356d8ddb698d6d2",
+  "offset": 0.001584,
+  "margin": 0.26444
+ },
+ {
+  "id": "historical-goguryeo-dayu",
+  "path": "/assets/officers/historical-goguryeo-dayu.webp",
+  "frame": [
+   550,
+   425,
+   830,
+   0
+  ],
+  "side": 243,
+  "sha": "42446904c3a7f83bf89e74b571b6337e5c8310b86fb40a5a127f3eba6622089a",
+  "offset": 0.002764,
+  "margin": 0.291152
+ },
+ {
+  "id": "historical-goguryeo-deungnae",
+  "path": "/assets/officers/historical-goguryeo-deungnae.webp",
+  "frame": [
+   550,
+   410,
+   810,
+   0
+  ],
+  "side": 243,
+  "sha": "33cc3fc95efc247f49dc45ebdf0198c5c2f7c53e1a7c5a444c7d2922f02a302f",
+  "offset": 0.000502,
+  "margin": 0.283256
+ },
+ {
+  "id": "historical-goguryeo-eumu",
+  "path": "/assets/officers/historical-goguryeo-eumu.webp",
+  "frame": [
+   570,
+   435,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "e6f63635c9090dbbafc43807cae072a27ae47e2c84ed68dbef8bcba56c5a7da1",
+  "offset": 0.00339,
+  "margin": 0.238434
+ },
+ {
+  "id": "historical-goguryeo-goyuru",
+  "path": "/assets/officers/historical-goguryeo-goyuru.webp",
+  "frame": [
+   565,
+   445,
+   860,
+   1
+  ],
+  "side": 243,
+  "sha": "0fb6604e90e5a0c00eba79ea35c05ba477f6c49b461a34611c42c210edfb024b",
+  "offset": 0.001991,
+  "margin": 0.261817
+ },
+ {
+  "id": "historical-goguryeo-gyesu",
+  "path": "/assets/officers/historical-goguryeo-gyesu.webp",
+  "frame": [
+   560,
+   440,
+   870,
+   1
+  ],
+  "side": 243,
+  "sha": "c17df2a985c5104a1e4fae06a397c73f9bbe82a6e3de2327e58252fe4eba0351",
+  "offset": 0.002569,
+  "margin": 0.280101
+ },
+ {
+  "id": "historical-goguryeo-queen-u",
+  "path": "/assets/officers/historical-goguryeo-queen-u.webp",
+  "frame": [
+   545,
+   425,
+   750,
+   0
+  ],
+  "side": 619,
+  "sha": "f21a9d260828bb57471fea0249a379d52eefbb109b49e35cd7ff5a8327dc9199",
+  "offset": 0.00255,
+  "margin": 0.293875
+ },
+ {
+  "id": "historical-goguryeo-ugeo",
+  "path": "/assets/officers/historical-goguryeo-ugeo.webp",
+  "frame": [
+   590,
+   420,
+   810,
+   0
+  ],
+  "side": 243,
+  "sha": "2d6a98ddf0b8b4cb085566aa374836e7003dcbb56d383b0d28d1ae2109dc00be",
+  "offset": 0.003264,
+  "margin": 0.212639
+ },
+ {
+  "id": "historical-goguryeo-yeonin",
+  "path": "/assets/officers/historical-goguryeo-yeonin.webp",
+  "frame": [
+   575,
+   410,
+   810,
+   1
+  ],
+  "side": 243,
+  "sha": "b9a2f1ce17d3546e12b1c5c749e4757ff138f216cd8291de2d8c23b40605635e",
+  "offset": 0.002361,
+  "margin": 0.272816
+ },
+ {
+  "id": "historical-goguryeo-yu-okgu",
+  "path": "/assets/officers/historical-goguryeo-yu-okgu.webp",
+  "frame": [
+   570,
+   400,
+   790,
+   1
+  ],
+  "side": 243,
+  "sha": "09e6d212b0075ae8e95054f7e85330cec65c9b5243c4750b84e8c8f2f53e7c35",
+  "offset": 0.001812,
+  "margin": 0.263932
+ },
+ {
+  "id": "historical-gongchou-cheng",
+  "path": "/assets/officers/historical-gongchou-cheng.webp",
+  "frame": [
+   410,
+   455,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "2145b5cc0378e1f4043e66e5509d9933b8cbca5efa062ecd811861fe1fe997e0",
+  "offset": 0.003164,
+  "margin": 0.170995
+ },
+ {
+  "id": "historical-gongsun-xiu",
+  "path": "/assets/officers/historical-gongsun-xiu.webp",
+  "frame": [
+   550,
+   450,
+   840,
+   0
+  ],
+  "side": 410,
+  "sha": "70a32237818fb1e8294a0792217347ae4a1c7f5fe53383ff7ba44d4c963ad601",
+  "offset": 0.00244,
+  "margin": 0.299859
+ },
+ {
+  "id": "historical-liu-fu-liaodong",
+  "path": "/assets/officers/historical-liu-fu-liaodong.webp",
+  "frame": [
+   530,
+   455,
+   900,
+   0
+  ],
+  "side": 201,
+  "sha": "9c421abd9241982c43270d8be1a1bd0136527e2152ab1af4a8676182b741d406",
+  "offset": 0.001411,
+  "margin": 0.257896
+ },
+ {
+  "id": "historical-ma-yong-longxi",
+  "path": "/assets/officers/historical-ma-yong-longxi.webp",
+  "frame": [
+   550,
+   375,
+   740,
+   0
+  ],
+  "side": 243,
+  "sha": "a695db627d05acff31c69abd1814258b843456c436b85313fba8928386da5f3d",
+  "offset": 0.003358,
+  "margin": 0.257035
+ },
+ {
+  "id": "historical-su-shu-liaodong",
+  "path": "/assets/officers/historical-su-shu-liaodong.webp",
+  "frame": [
+   535,
+   410,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "cd5209bc47615d48c95411bc20d64e11242e32ecf6e35091806fc04b3094051e",
+  "offset": 0.002747,
+  "margin": 0.254144
+ },
+ {
+  "id": "historical-sun-kang",
+  "path": "/assets/officers/historical-sun-kang.webp",
+  "frame": [
+   520,
+   450,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "de6003d8bd7c5db7d2d4fedc44603b110589b9d424a8d90dbd61a5aa7ebc0df0",
+  "offset": 0.002647,
+  "margin": 0.275056
+ },
+ {
+  "id": "historical-sun-xiang",
+  "path": "/assets/officers/historical-sun-xiang.webp",
+  "frame": [
+   550,
+   445,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "c2afabf6addbe4f18040975840f9477a74f9872bf6ec2315f3584b7626e26bcc",
+  "offset": 0.002661,
+  "margin": 0.276947
+ },
+ {
+  "id": "historical-sun-zong-liaodong",
+  "path": "/assets/officers/historical-sun-zong-liaodong.webp",
+  "frame": [
+   560,
+   430,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "3c0844255d9e897b1b69ce44c3744bf14b74bd38ea6e7389fe363f87d55d69fd",
+  "offset": 0.00277,
+  "margin": 0.207878
+ },
+ {
+  "id": "historical-tang-pu",
+  "path": "/assets/officers/historical-tang-pu.webp",
+  "frame": [
+   585,
+   495,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "e433f2458bee5403a567004ae071698e470fabfb07ceaea75e190770006a3773",
+  "offset": 0.001692,
+  "margin": 0.196204
+ },
+ {
+  "id": "historical-wang-zan-xuantu",
+  "path": "/assets/officers/historical-wang-zan-xuantu.webp",
+  "frame": [
+   560,
+   420,
+   830,
+   1
+  ],
+  "side": 243,
+  "sha": "2a3462847a190d9db51dc1934f9306421e355d89658da736583f7409e641870b",
+  "offset": 0.002,
+  "margin": 0.26445
+ },
+ {
+  "id": "historical-wuhuan-sufuwan",
+  "path": "/assets/officers/historical-wuhuan-sufuwan.webp",
+  "frame": [
+   535,
+   435,
+   860,
+   0
+  ],
+  "side": 242,
+  "sha": "ac3df0b93be795322548f367cb724338e22d0fb46ff95f3571896dd7d1aea181",
+  "offset": 0.003612,
+  "margin": 0.287195
+ },
+ {
+  "id": "historical-xu-xi",
+  "path": "/assets/officers/historical-xu-xi.webp",
+  "frame": [
+   485,
+   470,
+   930,
+   0
+  ],
+  "side": 243,
+  "sha": "d5bca04a1982c34130f37106dcdb65e69394c3d5ab3cb1ec252253121897abd1",
+  "offset": 0.002602,
+  "margin": 0.225759
+ },
+ {
+  "id": "historical-zhao-chong",
+  "path": "/assets/officers/historical-zhao-chong.webp",
+  "frame": [
+   565,
+   440,
+   860,
+   0
+  ],
+  "side": 244,
+  "sha": "c99cb17d0d0df55b2777dfad393b385fd9a16a2427f93fd8235f28568d28a18b",
+  "offset": 0.002195,
+  "margin": 0.237762
+ },
+ {
+  "id": "san14-candidate-0002",
+  "path": "/assets/officers/san14-candidate-0002.webp",
+  "frame": [
+   565,
+   395,
+   780,
+   0
+  ],
+  "side": 619,
+  "sha": "c25bebc0951047a3734705f386e3326029f9719ff4e2635039535d6d8373662a",
+  "offset": 0.003122,
+  "margin": 0.27734
+ },
+ {
+  "id": "san14-candidate-0011",
+  "path": "/assets/officers/san14-candidate-0011.webp",
+  "frame": [
+   575,
+   465,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "f328613736fa91dbd6a467f540e4a2f795b2b1d579c8ffa47c1f942e37662d89",
+  "offset": 0.001744,
+  "margin": 0.228274
+ },
+ {
+  "id": "san14-candidate-0012",
+  "path": "/assets/officers/san14-candidate-0012.webp",
+  "frame": [
+   570,
+   450,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "177f16eab268749a6caf9424d5a299e088832aed5b2d2bc5321acbdeb968cab0",
+  "offset": 0.000507,
+  "margin": 0.249831
+ },
+ {
+  "id": "san14-candidate-0014",
+  "path": "/assets/officers/san14-candidate-0014.webp",
+  "frame": [
+   595,
+   460,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "26a3c61cb5040b7e1c1c25ea31c2bbce7247e103238d46a711b15f095be4bf3d",
+  "offset": 0.001969,
+  "margin": 0.258906
+ },
+ {
+  "id": "san14-candidate-0015",
+  "path": "/assets/officers/san14-candidate-0015.webp",
+  "frame": [
+   525,
+   415,
+   820,
+   0
+  ],
+  "side": 242,
+  "sha": "171ac9ddcea84be27886d9784844c67b099abb225ff1910bdc4bdf6f3fbab77c",
+  "offset": 0.002012,
+  "margin": 0.269489
+ },
+ {
+  "id": "san14-candidate-0020",
+  "path": "/assets/officers/san14-candidate-0020.webp",
+  "frame": [
+   480,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "1a8b37623486701e41dd4c26b6d9e167d3e53958f2a62e2bb8f8c3962b2bb249",
+  "offset": 0.001808,
+  "margin": 0.292311
+ },
+ {
+  "id": "san14-candidate-0023",
+  "path": "/assets/officers/san14-candidate-0023.webp",
+  "frame": [
+   605,
+   415,
+   780,
+   1
+  ],
+  "side": 305,
+  "sha": "f78e2e155e00df823549ef9c6544ed00e2a523c9d533490f9016e415be1f45a6",
+  "offset": 0.002526,
+  "margin": 0.208758
+ },
+ {
+  "id": "san14-candidate-0025",
+  "path": "/assets/officers/san14-candidate-0025.webp",
+  "frame": [
+   520,
+   445,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "6d35b13fe8e667d9c35998e6d44c23c0159ef72cfe582291193180fd162dd8ae",
+  "offset": 0.00272,
+  "margin": 0.275376
+ },
+ {
+  "id": "san14-candidate-0028",
+  "path": "/assets/officers/san14-candidate-0028.webp",
+  "frame": [
+   515,
+   455,
+   900,
+   0
+  ],
+  "side": 242,
+  "sha": "b0803295ba1c73f0cb8d217bec1d40e68b4a59a2651f982baaf707fa1be472ef",
+  "offset": 0.001689,
+  "margin": 0.282347
+ },
+ {
+  "id": "san14-candidate-0036",
+  "path": "/assets/officers/san14-candidate-0036.webp",
+  "frame": [
+   450,
+   405,
+   800,
+   0
+  ],
+  "side": 243,
+  "sha": "77b290090e3dbc6d81ade0a3ad19de5f194444e7d13cdd45cd75197311cad996",
+  "offset": 0.002672,
+  "margin": 0.176344
+ },
+ {
+  "id": "san14-candidate-0041",
+  "path": "/assets/officers/san14-candidate-0041.webp",
+  "frame": [
+   540,
+   390,
+   740,
+   0
+  ],
+  "side": 410,
+  "sha": "8fd572f49d0ca689dfdfb631c857173c85a8ebad33f3ba4c450c961ef2942dcc",
+  "offset": 0.003365,
+  "margin": 0.273167
+ },
+ {
+  "id": "san14-candidate-0044",
+  "path": "/assets/officers/san14-candidate-0044.webp",
+  "frame": [
+   530,
+   415,
+   820,
+   1
+  ],
+  "side": 200,
+  "sha": "f079fb1c3265e072d2d9626526604a00a5d11721879681d53d977a3464a746eb",
+  "offset": 0.001732,
+  "margin": 0.248628
+ },
+ {
+  "id": "san14-candidate-0055",
+  "path": "/assets/officers/san14-candidate-0055.webp",
+  "frame": [
+   550,
+   435,
+   860,
+   1
+  ],
+  "side": 305,
+  "sha": "09bab2125d1d23569f18f5c92c09f08fcfed7f24c3479baafbb25501c8b05a53",
+  "offset": 0.001791,
+  "margin": 0.284033
+ },
+ {
+  "id": "san14-candidate-0058",
+  "path": "/assets/officers/san14-candidate-0058.webp",
+  "frame": [
+   525,
+   450,
+   850,
+   0
+  ],
+  "side": 200,
+  "sha": "f66179ab542296c1d18b27f81ea950b7aa8afc8b869d4db6d928a5bcf4929d36",
+  "offset": 0.002412,
+  "margin": 0.240897
+ },
+ {
+  "id": "san14-candidate-0059",
+  "path": "/assets/officers/san14-candidate-0059.webp",
+  "frame": [
+   530,
+   445,
+   880,
+   0
+  ],
+  "side": 243,
+  "sha": "c9dd50f10086d7c613c57fc1af370b48b34b651f2d61bf77cb4ff76c9bedaa36",
+  "offset": 0.003111,
+  "margin": 0.282685
+ },
+ {
+  "id": "san14-candidate-0062",
+  "path": "/assets/officers/san14-candidate-0062.webp",
+  "frame": [
+   565,
+   445,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "2011b0b8645e34d40eb74ecd653646071cdfad18d1840b8eb328c52b73137b3c",
+  "offset": 0.002333,
+  "margin": 0.233568
+ },
+ {
+  "id": "san14-candidate-0066",
+  "path": "/assets/officers/san14-candidate-0066.webp",
+  "frame": [
+   525,
+   425,
+   760,
+   0
+  ],
+  "side": 199,
+  "sha": "d3e043f4d6f53702d0c51ef07f900795c28d3a63cc61756501fff13d36d040c9",
+  "offset": 0.002526,
+  "margin": 0.240715
+ },
+ {
+  "id": "san14-candidate-0067",
+  "path": "/assets/officers/san14-candidate-0067.webp",
+  "frame": [
+   510,
+   430,
+   850,
+   0
+  ],
+  "side": 305,
+  "sha": "c3d91fb68a4a5d05bbe7fe981d9971b10edf7c91227ca1c41ea06b11ad96feb7",
+  "offset": 0.001435,
+  "margin": 0.279404
+ },
+ {
+  "id": "san14-candidate-0073",
+  "path": "/assets/officers/san14-candidate-0073.webp",
+  "frame": [
+   520,
+   425,
+   840,
+   0
+  ],
+  "side": 243,
+  "sha": "4ecd174bd023f4b694e476174ec572f796fdb84a2447e068582bd7b1964f9f20",
+  "offset": 0.001643,
+  "margin": 0.263348
+ },
+ {
+  "id": "san14-candidate-0074",
+  "path": "/assets/officers/san14-candidate-0074.webp",
+  "frame": [
+   520,
+   415,
+   820,
+   1
+  ],
+  "side": 242,
+  "sha": "7a189927490521e6813016f1bdbf03f5428d62ede3c507c679fc2d48a3c94aed",
+  "offset": 0.0017,
+  "margin": 0.273651
+ },
+ {
+  "id": "san14-candidate-0076",
+  "path": "/assets/officers/san14-candidate-0076.webp",
+  "frame": [
+   570,
+   460,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "365a1b3e64b3fa12c596d02986e14ec64f9ffa256015327cc38641ddc9aed51e",
+  "offset": 0.0011,
+  "margin": 0.23489
+ },
+ {
+  "id": "san14-candidate-0078",
+  "path": "/assets/officers/san14-candidate-0078.webp",
+  "frame": [
+   530,
+   390,
+   770,
+   0
+  ],
+  "side": 242,
+  "sha": "71726737a3b68018af8be69d279ec223c29d5d58caa3f9f2a9bafa41c6d06893",
+  "offset": 0.001258,
+  "margin": 0.286834
+ },
+ {
+  "id": "san14-candidate-0079",
+  "path": "/assets/officers/san14-candidate-0079.webp",
+  "frame": [
+   480,
+   390,
+   770,
+   0
+  ],
+  "side": 201,
+  "sha": "4be28e4770705f68706d1b52b5e45f313de1ba8167c1f7955e6a10732dc73d11",
+  "offset": 0.002151,
+  "margin": 0.256924
+ },
+ {
+  "id": "san14-candidate-0084",
+  "path": "/assets/officers/san14-candidate-0084.webp",
+  "frame": [
+   505,
+   445,
+   880,
+   0
+  ],
+  "side": 243,
+  "sha": "43e247539b5f59f0f3a30ea716e2a04a856596aa9d0db58eb83d431a898fd538",
+  "offset": 0.001074,
+  "margin": 0.29392
+ },
+ {
+  "id": "san14-candidate-0086",
+  "path": "/assets/officers/san14-candidate-0086.webp",
+  "frame": [
+   535,
+   440,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "3f9def3c70eead2bceab5169e54632f03affc0f62678c6a071bcde94772cdeac",
+  "offset": 0.001264,
+  "margin": 0.279432
+ },
+ {
+  "id": "san14-candidate-0096",
+  "path": "/assets/officers/san14-candidate-0096.webp",
+  "frame": [
+   510,
+   415,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "75adccc99207fa5be0c9ff799cd05ba1d933f2b7d8eb1a997cada8e9e5ab7053",
+  "offset": 0.000739,
+  "margin": 0.284405
+ },
+ {
+  "id": "san14-candidate-0097",
+  "path": "/assets/officers/san14-candidate-0097.webp",
+  "frame": [
+   545,
+   410,
+   810,
+   0
+  ],
+  "side": 305,
+  "sha": "2428dba6ff539d64656ca56f6e67846519c8947c6bd17eafff0e7929fe9e45d3",
+  "offset": 0.002944,
+  "margin": 0.275648
+ },
+ {
+  "id": "san14-candidate-0102",
+  "path": "/assets/officers/san14-candidate-0102.webp",
+  "frame": [
+   570,
+   375,
+   740,
+   0
+  ],
+  "side": 201,
+  "sha": "8f65e5b346ef1a464dde5f921ff25a3bec8f500378d268909f9a98a1e98731e6",
+  "offset": 0.004198,
+  "margin": 0.2406
+ },
+ {
+  "id": "san14-candidate-0104",
+  "path": "/assets/officers/san14-candidate-0104.webp",
+  "frame": [
+   570,
+   450,
+   850,
+   1
+  ],
+  "side": 243,
+  "sha": "f5c1a577650de0ae4b67adedfe3d5ab7dee052887bb82ee8387d27f4d6c24988",
+  "offset": 0.002096,
+  "margin": 0.194
+ },
+ {
+  "id": "san14-candidate-0108",
+  "path": "/assets/officers/san14-candidate-0108.webp",
+  "frame": [
+   600,
+   455,
+   790,
+   1
+  ],
+  "side": 243,
+  "sha": "b1ec0f26879f2509f975f8f8426fb5779efd34b8d04f1f91d5d0966470313285",
+  "offset": 0.003837,
+  "margin": 0.200672
+ },
+ {
+  "id": "san14-candidate-0110",
+  "path": "/assets/officers/san14-candidate-0110.webp",
+  "frame": [
+   625,
+   450,
+   740,
+   1
+  ],
+  "side": 242,
+  "sha": "4f7e5cf2492ce3755ab25c09190252de346f4dd1bc7dc929ff1474c80a7b85fd",
+  "offset": 0.002044,
+  "margin": 0.144071
+ },
+ {
+  "id": "san14-candidate-0113",
+  "path": "/assets/officers/san14-candidate-0113.webp",
+  "frame": [
+   550,
+   435,
+   740,
+   0
+  ],
+  "side": 410,
+  "sha": "301093a9f0a3e7908454e16f2026089e3c7e58f1798f621aa4147cb0ef5b6d2a",
+  "offset": 0.001777,
+  "margin": 0.245439
+ },
+ {
+  "id": "san14-candidate-0119",
+  "path": "/assets/officers/san14-candidate-0119.webp",
+  "frame": [
+   520,
+   445,
+   880,
+   0
+  ],
+  "side": 243,
+  "sha": "6a0f738d7d5e32e002293e694889e542abb520d0a8b09bcf5016425201ca401d",
+  "offset": 0.00258,
+  "margin": 0.27544
+ },
+ {
+  "id": "san14-candidate-0129",
+  "path": "/assets/officers/san14-candidate-0129.webp",
+  "frame": [
+   555,
+   450,
+   830,
+   0
+  ],
+  "side": 242,
+  "sha": "b3acc03095199a59b2c7c63621ef99313fbee4d0bae9412f14cb205852051bf2",
+  "offset": 0.00323,
+  "margin": 0.284947
+ },
+ {
+  "id": "san14-candidate-0133",
+  "path": "/assets/officers/san14-candidate-0133.webp",
+  "frame": [
+   485,
+   460,
+   910,
+   0
+  ],
+  "side": 242,
+  "sha": "ed29b68c8eded6234f3ebb190fb62ad2808ad0ee2ee8978bb91ad4479380d70d",
+  "offset": 0.002589,
+  "margin": 0.316422
+ },
+ {
+  "id": "san14-candidate-0136",
+  "path": "/assets/officers/san14-candidate-0136.webp",
+  "frame": [
+   540,
+   440,
+   870,
+   0
+  ],
+  "side": 243,
+  "sha": "4ee16ec76db2f0874dcda5ac6e85e46db47c73e82ac7d23a1df0f7ad8d3e42ee",
+  "offset": 0.003089,
+  "margin": 0.267055
+ },
+ {
+  "id": "san14-candidate-0137",
+  "path": "/assets/officers/san14-candidate-0137.webp",
+  "frame": [
+   530,
+   405,
+   800,
+   1
+  ],
+  "side": 201,
+  "sha": "745356ef6cc0307d84d64b218ab4884a0a0f2862170b22d757e50080503faaf1",
+  "offset": 0.0026,
+  "margin": 0.223477
+ },
+ {
+  "id": "san14-candidate-0140",
+  "path": "/assets/officers/san14-candidate-0140.webp",
+  "frame": [
+   560,
+   440,
+   870,
+   1
+  ],
+  "side": 242,
+  "sha": "8acaecf0b7a3c770d807a3b426541ca01476b06de9c4399c44ea44309102d28e",
+  "offset": 0.001718,
+  "margin": 0.295539
+ },
+ {
+  "id": "san14-candidate-0141",
+  "path": "/assets/officers/san14-candidate-0141.webp",
+  "frame": [
+   530,
+   345,
+   680,
+   1
+  ],
+  "side": 242,
+  "sha": "2f19c8fcbdb8faa57b91b47c7e268780f05bb6b3ec305e2dc8f5323d8a0074b7",
+  "offset": 0.003382,
+  "margin": 0.233814
+ },
+ {
+  "id": "san14-candidate-0142",
+  "path": "/assets/officers/san14-candidate-0142.webp",
+  "frame": [
+   520,
+   405,
+   800,
+   1
+  ],
+  "side": 201,
+  "sha": "bd94de7652849bbe31e371010c02970efe557669c194d9f71b8e8dba312046e4",
+  "offset": 0.000742,
+  "margin": 0.302594
+ },
+ {
+  "id": "san14-candidate-0143",
+  "path": "/assets/officers/san14-candidate-0143.webp",
+  "frame": [
+   530,
+   370,
+   730,
+   1
+  ],
+  "side": 305,
+  "sha": "63c9c811e150d3398c6366f0c4926f48e7304347f6e728e6484f5729563e9a2a",
+  "offset": 0.001156,
+  "margin": 0.267269
+ },
+ {
+  "id": "san14-candidate-0148",
+  "path": "/assets/officers/san14-candidate-0148.webp",
+  "frame": [
+   520,
+   435,
+   860,
+   1
+  ],
+  "side": 243,
+  "sha": "70544689db18bb2327c3c623fcaa0629bae92606f510b949b8cf9f56f7a2f0e2",
+  "offset": 0.002616,
+  "margin": 0.26649
+ },
+ {
+  "id": "san14-candidate-0149",
+  "path": "/assets/officers/san14-candidate-0149.webp",
+  "frame": [
+   530,
+   405,
+   800,
+   1
+  ],
+  "side": 242,
+  "sha": "17e1a6235045765164b7051adcb3d786a23c3ccecaba991a3d4e493f6aa12549",
+  "offset": 0.002953,
+  "margin": 0.198344
+ },
+ {
+  "id": "san14-candidate-0151",
+  "path": "/assets/officers/san14-candidate-0151.webp",
+  "frame": [
+   565,
+   440,
+   860,
+   1
+  ],
+  "side": 243,
+  "sha": "3194c1d1aa382d847d81feb4ceb6547274514509c06c64a6dc675b779d73bca3",
+  "offset": 0.002634,
+  "margin": 0.23952
+ },
+ {
+  "id": "san14-candidate-0154",
+  "path": "/assets/officers/san14-candidate-0154.webp",
+  "frame": [
+   530,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "5251df4e25cd0958ae759f29a2cf23c3c9d213ac9bf0d990be93c38fe6bec517",
+  "offset": 0.000988,
+  "margin": 0.271432
+ },
+ {
+  "id": "san14-candidate-0156",
+  "path": "/assets/officers/san14-candidate-0156.webp",
+  "frame": [
+   505,
+   470,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "e34262edc34abe2041bddb85ae42b0ba741a1498c4de2d478631cef81819430a",
+  "offset": 0.000253,
+  "margin": 0.31736
+ },
+ {
+  "id": "san14-candidate-0159",
+  "path": "/assets/officers/san14-candidate-0159.webp",
+  "frame": [
+   575,
+   415,
+   820,
+   0
+  ],
+  "side": 200,
+  "sha": "20c7813fceec74546bd0ba24aa2cba85663a41a59f99d47a286977214ce92aae",
+  "offset": 0.002805,
+  "margin": 0.204482
+ },
+ {
+  "id": "san14-candidate-0160",
+  "path": "/assets/officers/san14-candidate-0160.webp",
+  "frame": [
+   560,
+   440,
+   870,
+   1
+  ],
+  "side": 201,
+  "sha": "0f5eba4dee11922a435e8ceeb447fc75235914f1d070d59c25fea7dc6aba3afa",
+  "offset": 0.002198,
+  "margin": 0.257802
+ },
+ {
+  "id": "san14-candidate-0164",
+  "path": "/assets/officers/san14-candidate-0164.webp",
+  "frame": [
+   570,
+   400,
+   790,
+   0
+  ],
+  "side": 306,
+  "sha": "b12ac0e200f248ed7c6c26c2e3a749471e4d69cc1990770ea67a67993a6ccc62",
+  "offset": 0.002785,
+  "margin": 0.272373
+ },
+ {
+  "id": "san14-candidate-0165",
+  "path": "/assets/officers/san14-candidate-0165.webp",
+  "frame": [
+   560,
+   415,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "171a9ef177c723c3048b2d776faa3a83dbf96dc20fe114dd8d04c4a68be68daa",
+  "offset": 0.002843,
+  "margin": 0.242073
+ },
+ {
+  "id": "san14-candidate-0172",
+  "path": "/assets/officers/san14-candidate-0172.webp",
+  "frame": [
+   440,
+   465,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "efaf636ca66faca2c9503c5fb3ef860ebc462e53e711e091c5eefeb7364fb1ec",
+  "offset": 0.003211,
+  "margin": 0.220575
+ },
+ {
+  "id": "san14-candidate-0173",
+  "path": "/assets/officers/san14-candidate-0173.webp",
+  "frame": [
+   535,
+   395,
+   780,
+   1
+  ],
+  "side": 243,
+  "sha": "e413e704cf65abffc70700f0468ad366de3a0e5e92db99910a19d97d751b9ad2",
+  "offset": 0.003429,
+  "margin": 0.250457
+ },
+ {
+  "id": "san14-candidate-0176",
+  "path": "/assets/officers/san14-candidate-0176.webp",
+  "frame": [
+   525,
+   455,
+   850,
+   0
+  ],
+  "side": 200,
+  "sha": "4036b215902c447104e3f32524e85468be44beb84e684c6cce09edc94738a914",
+  "offset": 0.003037,
+  "margin": 0.316463
+ },
+ {
+  "id": "san14-candidate-0178",
+  "path": "/assets/officers/san14-candidate-0178.webp",
+  "frame": [
+   545,
+   410,
+   810,
+   1
+  ],
+  "side": 243,
+  "sha": "b728a330e82aec1b6e80f4f8e24cd3724e0760937ac2e676ad1422c35c364606",
+  "offset": 0.002894,
+  "margin": 0.188642
+ },
+ {
+  "id": "san14-candidate-0179",
+  "path": "/assets/officers/san14-candidate-0179.webp",
+  "frame": [
+   540,
+   370,
+   730,
+   1
+  ],
+  "side": 305,
+  "sha": "72c67a8bb873a0b90026a4f31d5ff7ebe9b34559abbd5ccbe4bbdae1d5014ce2",
+  "offset": 0.001486,
+  "margin": 0.202534
+ },
+ {
+  "id": "san14-candidate-0184",
+  "path": "/assets/officers/san14-candidate-0184.webp",
+  "frame": [
+   575,
+   470,
+   840,
+   0
+  ],
+  "side": 242,
+  "sha": "b79942d9409106edafdec43befa06b119ba0510316f354a582d35c31cd8fc201",
+  "offset": 0.003467,
+  "margin": 0.185796
+ },
+ {
+  "id": "san14-candidate-0186",
+  "path": "/assets/officers/san14-candidate-0186.webp",
+  "frame": [
+   530,
+   365,
+   720,
+   1
+  ],
+  "side": 410,
+  "sha": "562073e651cbdbe450123906d946a1c6c735e15884e95cd37f0664d8e37f5a28",
+  "offset": 0.003898,
+  "margin": 0.255069
+ },
+ {
+  "id": "san14-candidate-0200",
+  "path": "/assets/officers/san14-candidate-0200.webp",
+  "frame": [
+   495,
+   445,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "776ed713d1831a546a82795335ebd884c473cbae645dfd29dea20d41ba0fdfd3",
+  "offset": 0.00174,
+  "margin": 0.287223
+ },
+ {
+  "id": "san14-candidate-0204",
+  "path": "/assets/officers/san14-candidate-0204.webp",
+  "frame": [
+   545,
+   375,
+   740,
+   1
+  ],
+  "side": 201,
+  "sha": "4121fbcd9aec07533018581dc481414f41c5626d50fb534ffc637593a028b89a",
+  "offset": 0.002804,
+  "margin": 0.211622
+ },
+ {
+  "id": "san14-candidate-0206",
+  "path": "/assets/officers/san14-candidate-0206.webp",
+  "frame": [
+   605,
+   440,
+   780,
+   0
+  ],
+  "side": 201,
+  "sha": "a986d453ca313c22a820c436c8da3521e07216330f63be0957551315212ce17c",
+  "offset": 0.003293,
+  "margin": 0.154503
+ },
+ {
+  "id": "san14-candidate-0212",
+  "path": "/assets/officers/san14-candidate-0212.webp",
+  "frame": [
+   540,
+   435,
+   860,
+   0
+  ],
+  "side": 200,
+  "sha": "37569a4584ec4842ac3429bdbf27dcff9f6a97c1ecc6c68763432b4aa13f2d2b",
+  "offset": 0.002052,
+  "margin": 0.24976
+ },
+ {
+  "id": "san14-candidate-0214",
+  "path": "/assets/officers/san14-candidate-0214.webp",
+  "frame": [
+   530,
+   420,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "b779f13a91ebea9b120bbc447c70f95e694a2e3b0102fab99ed60515f9657ff0",
+  "offset": 0.002538,
+  "margin": 0.24363
+ },
+ {
+  "id": "san14-candidate-0215",
+  "path": "/assets/officers/san14-candidate-0215.webp",
+  "frame": [
+   535,
+   395,
+   780,
+   1
+  ],
+  "side": 410,
+  "sha": "eb0f62a13fa74d875272200e677be56ddb78e1a9517477632c78975a0c642825",
+  "offset": 0.00246,
+  "margin": 0.277572
+ },
+ {
+  "id": "san14-candidate-0220",
+  "path": "/assets/officers/san14-candidate-0220.webp",
+  "frame": [
+   460,
+   440,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "b308304b3b67eb780ca7b4c16a4177ffd9b9dfa1f6a6c9107504ba0fd891a095",
+  "offset": 0.001839,
+  "margin": 0.176121
+ },
+ {
+  "id": "san14-candidate-0222",
+  "path": "/assets/officers/san14-candidate-0222.webp",
+  "frame": [
+   605,
+   475,
+   780,
+   1
+  ],
+  "side": 201,
+  "sha": "5d314288815caf38461ff0fd7973d91a0f0cec6c95eb5ce9139d2e6fa1f31907",
+  "offset": 0.002812,
+  "margin": 0.164391
+ },
+ {
+  "id": "san14-candidate-0224",
+  "path": "/assets/officers/san14-candidate-0224.webp",
+  "frame": [
+   540,
+   440,
+   870,
+   0
+  ],
+  "side": 243,
+  "sha": "e7e2f643df52ec3cfbc16f94d3c6bfc0ca5d9b75b48d4e2446217b4de5a58d11",
+  "offset": 0.001385,
+  "margin": 0.263003
+ },
+ {
+  "id": "san14-candidate-0227",
+  "path": "/assets/officers/san14-candidate-0227.webp",
+  "frame": [
+   595,
+   435,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "67d0a7e17ac0315a76007645abe3b4f74e1a75c774d182eab80ec5992430a68e",
+  "offset": 0.003656,
+  "margin": 0.228156
+ },
+ {
+  "id": "san14-candidate-0229",
+  "path": "/assets/officers/san14-candidate-0229.webp",
+  "frame": [
+   510,
+   470,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "07cdaa3a1eb07f787946cacfb58f50664f76b5614c4db455858cbc53000d872b",
+  "offset": 0.000278,
+  "margin": 0.265966
+ },
+ {
+  "id": "san14-candidate-0233",
+  "path": "/assets/officers/san14-candidate-0233.webp",
+  "frame": [
+   485,
+   450,
+   890,
+   0
+  ],
+  "side": 242,
+  "sha": "dcb300b3210e1e948f9670d52aa93f620e49016aaabb9d06d12b4276535dd16b",
+  "offset": 0.002219,
+  "margin": 0.223511
+ },
+ {
+  "id": "san14-candidate-0237",
+  "path": "/assets/officers/san14-candidate-0237.webp",
+  "frame": [
+   520,
+   425,
+   840,
+   0
+  ],
+  "side": 619,
+  "sha": "c1f549ee1b0067af8069f7e7221d58acfd70f430b6c281ffa5efde32f9140972",
+  "offset": 0.002827,
+  "margin": 0.300417
+ },
+ {
+  "id": "san14-candidate-0238",
+  "path": "/assets/officers/san14-candidate-0238.webp",
+  "frame": [
+   565,
+   420,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "cfe6e6114fbbc457ce4172b3f4ce88fd28195691751f72bfd791d8575cdd40cb",
+  "offset": 0.002139,
+  "margin": 0.219917
+ },
+ {
+  "id": "san14-candidate-0239",
+  "path": "/assets/officers/san14-candidate-0239.webp",
+  "frame": [
+   600,
+   410,
+   790,
+   1
+  ],
+  "side": 305,
+  "sha": "7eba44ef86c0b34c30f607366e4d3f9ba345a6ffcb9b05728863d9d120d60244",
+  "offset": 0.003449,
+  "margin": 0.206598
+ },
+ {
+  "id": "san14-candidate-0240",
+  "path": "/assets/officers/san14-candidate-0240.webp",
+  "frame": [
+   545,
+   420,
+   830,
+   1
+  ],
+  "side": 201,
+  "sha": "653ee31a2a8b94813713028fd0a3a4808807b4eb805065482b3f0acd55f96ea7",
+  "offset": 0.001831,
+  "margin": 0.214797
+ },
+ {
+  "id": "san14-candidate-0243",
+  "path": "/assets/officers/san14-candidate-0243.webp",
+  "frame": [
+   510,
+   415,
+   790,
+   0
+  ],
+  "side": 243,
+  "sha": "0997ca4bb425a9961d5a66f3fbfcda23676158c632379216dcce1688ed947d77",
+  "offset": 0.003108,
+  "margin": 0.312772
+ },
+ {
+  "id": "san14-candidate-0246",
+  "path": "/assets/officers/san14-candidate-0246.webp",
+  "frame": [
+   565,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "b4f617cda186e842253fbe69ea28d966f41ad305ac76a374c454ecd401549d4c",
+  "offset": 0.003557,
+  "margin": 0.247463
+ },
+ {
+  "id": "san14-candidate-0247",
+  "path": "/assets/officers/san14-candidate-0247.webp",
+  "frame": [
+   505,
+   375,
+   740,
+   1
+  ],
+  "side": 305,
+  "sha": "900c2757f1de8979350024ce5316425dcece7b8b1b87728b3b8bb7b95ae5a246",
+  "offset": 0.003338,
+  "margin": 0.253378
+ },
+ {
+  "id": "san14-candidate-0250",
+  "path": "/assets/officers/san14-candidate-0250.webp",
+  "frame": [
+   560,
+   490,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "e7a478bc14178cf3cc03d4a6ccfc4c564b050e0e926bdc83f8c676a129f59831",
+  "offset": 0.002119,
+  "margin": 0.241573
+ },
+ {
+  "id": "san14-candidate-0255",
+  "path": "/assets/officers/san14-candidate-0255.webp",
+  "frame": [
+   590,
+   435,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "8f987f05e64c766ffe86a7e5ef6f2d64d82925a87701b144a39e63c487f293ab",
+  "offset": 0.003218,
+  "margin": 0.206705
+ },
+ {
+  "id": "san14-candidate-0265",
+  "path": "/assets/officers/san14-candidate-0265.webp",
+  "frame": [
+   490,
+   430,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "0c30e2b48f7b19b15a49ec54d6251e7563b26740cfa2d07b7d046aab9b414977",
+  "offset": 0.000669,
+  "margin": 0.207581
+ },
+ {
+  "id": "san14-candidate-0271",
+  "path": "/assets/officers/san14-candidate-0271.webp",
+  "frame": [
+   555,
+   375,
+   660,
+   0
+  ],
+  "side": 306,
+  "sha": "481e18c3f1b548bcfa85be0e21c42a52f13dec8198f25957306fd26433e2c5a4",
+  "offset": 0.000659,
+  "margin": 0.230076
+ },
+ {
+  "id": "san14-candidate-0277",
+  "path": "/assets/officers/san14-candidate-0277.webp",
+  "frame": [
+   595,
+   425,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "cdadbda983be0051881275600581a132a395155022b3d583fa262db412dc6799",
+  "offset": 0.003148,
+  "margin": 0.191367
+ },
+ {
+  "id": "san14-candidate-0283",
+  "path": "/assets/officers/san14-candidate-0283.webp",
+  "frame": [
+   555,
+   435,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "3e37dec909545b408c193bbbe0875923f202a7ec246797f0110ea94fffd7bff9",
+  "offset": 0.00211,
+  "margin": 0.24089
+ },
+ {
+  "id": "san14-candidate-0286",
+  "path": "/assets/officers/san14-candidate-0286.webp",
+  "frame": [
+   550,
+   465,
+   890,
+   0
+  ],
+  "side": 305,
+  "sha": "6517f1bd3d39bd6983ce58321f05ed1c82c07ded60cc4e2ff10ba129b69301e8",
+  "offset": 0.002338,
+  "margin": 0.260414
+ },
+ {
+  "id": "san14-candidate-0287",
+  "path": "/assets/officers/san14-candidate-0287.webp",
+  "frame": [
+   530,
+   460,
+   820,
+   0
+  ],
+  "side": 619,
+  "sha": "703c08fccd8d3a16051d46bad0e8526414862356019d442ab1e8d7659fbf5aeb",
+  "offset": 0.002317,
+  "margin": 0.307782
+ },
+ {
+  "id": "san14-candidate-0291",
+  "path": "/assets/officers/san14-candidate-0291.webp",
+  "frame": [
+   615,
+   460,
+   760,
+   0
+  ],
+  "side": 243,
+  "sha": "e14b20edb8b54dee1de276107148c6395b1f22197d3f53231971760474c97aac",
+  "offset": 0.003931,
+  "margin": 0.149729
+ },
+ {
+  "id": "san14-candidate-0293",
+  "path": "/assets/officers/san14-candidate-0293.webp",
+  "frame": [
+   515,
+   470,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "7ac0a60ecc57e66e884ae1fdb980be2d06ddc1fd6757184eefe63ed5ebb341d1",
+  "offset": 0.002798,
+  "margin": 0.303821
+ },
+ {
+  "id": "san14-candidate-0303",
+  "path": "/assets/officers/san14-candidate-0303.webp",
+  "frame": [
+   540,
+   455,
+   900,
+   0
+  ],
+  "side": 242,
+  "sha": "aaf688ae587b86beb0693d2a45dd515aa817c7c2710e881f0669abf3288d78ea",
+  "offset": 0.002694,
+  "margin": 0.212139
+ },
+ {
+  "id": "san14-candidate-0314",
+  "path": "/assets/officers/san14-candidate-0314.webp",
+  "frame": [
+   510,
+   460,
+   910,
+   1
+  ],
+  "side": 243,
+  "sha": "a37e37cf9a5211ceba553fe71bb1dd804a213651fa7f963d2ba4bb155a4068cd",
+  "offset": 0.00329,
+  "margin": 0.285549
+ },
+ {
+  "id": "san14-candidate-0315",
+  "path": "/assets/officers/san14-candidate-0315.webp",
+  "frame": [
+   580,
+   410,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "c308bd8f71a18e37eb0c0b479b38ae6dd9868e5a0bcdbf62241292fa5faf72b1",
+  "offset": 0.003002,
+  "margin": 0.207824
+ },
+ {
+  "id": "san14-candidate-0317",
+  "path": "/assets/officers/san14-candidate-0317.webp",
+  "frame": [
+   500,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "d64d6b181e304a64478e7da8d725f095ec09f6718a020e99002576a8be77e243",
+  "offset": 0.003365,
+  "margin": 0.285494
+ },
+ {
+  "id": "san14-candidate-0324",
+  "path": "/assets/officers/san14-candidate-0324.webp",
+  "frame": [
+   525,
+   415,
+   820,
+   0
+  ],
+  "side": 410,
+  "sha": "18dbbe3391329156cf96f6a6958e5b36947df75d09dd1533c0526095207e45e4",
+  "offset": 0.000543,
+  "margin": 0.292355
+ },
+ {
+  "id": "san14-candidate-0327",
+  "path": "/assets/officers/san14-candidate-0327.webp",
+  "frame": [
+   505,
+   410,
+   810,
+   1
+  ],
+  "side": 201,
+  "sha": "eb2695da2bd96bcef6e0de74a31f98776cee374039c926fd203bca6e34f0cc35",
+  "offset": 0.002253,
+  "margin": 0.229576
+ },
+ {
+  "id": "san14-candidate-0329",
+  "path": "/assets/officers/san14-candidate-0329.webp",
+  "frame": [
+   535,
+   405,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "09b0327889adc8848995fbfe1c6e53069b443a884a6250816071fd919c20cf0f",
+  "offset": 0.002962,
+  "margin": 0.219023
+ },
+ {
+  "id": "san14-candidate-0330",
+  "path": "/assets/officers/san14-candidate-0330.webp",
+  "frame": [
+   565,
+   470,
+   860,
+   1
+  ],
+  "side": 201,
+  "sha": "d61d71f7b8e7b2a17cf6a1edffc0e2738aaf1e27ef840090ae27980a0909956d",
+  "offset": 0.002756,
+  "margin": 0.268118
+ },
+ {
+  "id": "san14-candidate-0331",
+  "path": "/assets/officers/san14-candidate-0331.webp",
+  "frame": [
+   505,
+   440,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "b5f569f72588dfc6c2d4b4b611f3a49652c41451bcb7d949c164acac221549c1",
+  "offset": 0.002126,
+  "margin": 0.300991
+ },
+ {
+  "id": "san14-candidate-0332",
+  "path": "/assets/officers/san14-candidate-0332.webp",
+  "frame": [
+   575,
+   440,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "821a0bab8a97619936c34c35b51b887d9122f57f6d447ff70f4cf00da5dbac42",
+  "offset": 0.002423,
+  "margin": 0.229152
+ },
+ {
+  "id": "san14-candidate-0335",
+  "path": "/assets/officers/san14-candidate-0335.webp",
+  "frame": [
+   540,
+   395,
+   780,
+   0
+  ],
+  "side": 306,
+  "sha": "37dfc3f88c5cebacb196597947b58afe8855adad4fcb7a9f8a0afd95c55d8b82",
+  "offset": 0.000737,
+  "margin": 0.252268
+ },
+ {
+  "id": "san14-candidate-0340",
+  "path": "/assets/officers/san14-candidate-0340.webp",
+  "frame": [
+   575,
+   435,
+   840,
+   1
+  ],
+  "side": 201,
+  "sha": "030edd3bff686a47e146a02b564828ae477ad6470110f577054c6288bdfeda47",
+  "offset": 0.002375,
+  "margin": 0.231793
+ },
+ {
+  "id": "san14-candidate-0343",
+  "path": "/assets/officers/san14-candidate-0343.webp",
+  "frame": [
+   500,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "6f667aa1c33cc83cdd31c807ce7edc7daad53e594dc4921a3b14205d1152d4cb",
+  "offset": 0.002628,
+  "margin": 0.302028
+ },
+ {
+  "id": "san14-candidate-0356",
+  "path": "/assets/officers/san14-candidate-0356.webp",
+  "frame": [
+   410,
+   425,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "b2251124ac9a1a3b3e0ae4d78d21e6fe5bb777bfdec001711db77d98ea87730e",
+  "offset": 0.002963,
+  "margin": 0.209838
+ },
+ {
+  "id": "san14-candidate-0357",
+  "path": "/assets/officers/san14-candidate-0357.webp",
+  "frame": [
+   560,
+   440,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "f6b981bb03b125e4e71dd1c839fb14c622494f6b2111a5b89cdd4758b094d923",
+  "offset": 0.001816,
+  "margin": 0.300022
+ },
+ {
+  "id": "san14-candidate-0358",
+  "path": "/assets/officers/san14-candidate-0358.webp",
+  "frame": [
+   570,
+   435,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "ec6c80eeac2cd9dc5a10da3979a73ee0739adcd5ef2ac2fc1a321ac0e822fcf7",
+  "offset": 0.002806,
+  "margin": 0.310206
+ },
+ {
+  "id": "san14-candidate-0359",
+  "path": "/assets/officers/san14-candidate-0359.webp",
+  "frame": [
+   510,
+   440,
+   870,
+   0
+  ],
+  "side": 200,
+  "sha": "789557f083121997d89c0ca9725828cb86ce9cfdebe4b87389d96c4554adbd8e",
+  "offset": 0.001185,
+  "margin": 0.230029
+ },
+ {
+  "id": "san14-candidate-0360",
+  "path": "/assets/officers/san14-candidate-0360.webp",
+  "frame": [
+   525,
+   395,
+   780,
+   0
+  ],
+  "side": 242,
+  "sha": "175a8b9639f0a69fcb06d344a14fd1622e1750c8401e63baf24736ee68d4bcf9",
+  "offset": 0.002385,
+  "margin": 0.284046
+ },
+ {
+  "id": "san14-candidate-0362",
+  "path": "/assets/officers/san14-candidate-0362.webp",
+  "frame": [
+   560,
+   465,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "53dbe8d51304a4890645e097b81934ac1ee32ef5b1229fd4d7d9a8640db17a15",
+  "offset": 0.00223,
+  "margin": 0.266674
+ },
+ {
+  "id": "san14-candidate-0363",
+  "path": "/assets/officers/san14-candidate-0363.webp",
+  "frame": [
+   550,
+   475,
+   890,
+   0
+  ],
+  "side": 243,
+  "sha": "f0bf905f4eb84efd5abdcd228923f0546b0d19227c47e986aef3e0f3f48a35cc",
+  "offset": 0.002225,
+  "margin": 0.27257
+ },
+ {
+  "id": "san14-candidate-0364",
+  "path": "/assets/officers/san14-candidate-0364.webp",
+  "frame": [
+   540,
+   465,
+   910,
+   1
+  ],
+  "side": 243,
+  "sha": "8885c804b3538f1a47e358c20d313310a518371af41b07eb493f0a7decf3df22",
+  "offset": 0.00083,
+  "margin": 0.269718
+ },
+ {
+  "id": "san14-candidate-0369",
+  "path": "/assets/officers/san14-candidate-0369.webp",
+  "frame": [
+   600,
+   430,
+   790,
+   0
+  ],
+  "side": 201,
+  "sha": "beca2ae128244e061aac693dea72568b3a7bb190014c000127c50c7bb5e5d9d9",
+  "offset": 0.000715,
+  "margin": 0.200364
+ },
+ {
+  "id": "san14-candidate-0376",
+  "path": "/assets/officers/san14-candidate-0376.webp",
+  "frame": [
+   575,
+   430,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "d8f52a543888a49515c684389596590a9e37638d21e52706fe55a6190f38492f",
+  "offset": 0.002119,
+  "margin": 0.238936
+ },
+ {
+  "id": "san14-candidate-0383",
+  "path": "/assets/officers/san14-candidate-0383.webp",
+  "frame": [
+   610,
+   380,
+   750,
+   0
+  ],
+  "side": 305,
+  "sha": "f915506fc9dc249d2ad550e214fdb5c8f2961e40c5b75ff326eee06490de8f90",
+  "offset": 0.001833,
+  "margin": 0.2224
+ },
+ {
+  "id": "san14-candidate-0388",
+  "path": "/assets/officers/san14-candidate-0388.webp",
+  "frame": [
+   475,
+   420,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "5b4f44353b6008bde5fa2f423541cfd000d822be92559973fa47cc396c748bba",
+  "offset": 0.001398,
+  "margin": 0.221604
+ },
+ {
+  "id": "san14-candidate-0390",
+  "path": "/assets/officers/san14-candidate-0390.webp",
+  "frame": [
+   550,
+   360,
+   710,
+   0
+  ],
+  "side": 201,
+  "sha": "66eebe06c572ca586b3a9a38702832738f870a42168c207c9aee793361d58aa5",
+  "offset": 0.000908,
+  "margin": 0.19382
+ },
+ {
+  "id": "san14-candidate-0391",
+  "path": "/assets/officers/san14-candidate-0391.webp",
+  "frame": [
+   560,
+   340,
+   670,
+   0
+  ],
+  "side": 305,
+  "sha": "5800c2c61cba76f195b8d4277a16175fede784cdabc726fc205abafe43193fff",
+  "offset": 0.002687,
+  "margin": 0.219132
+ },
+ {
+  "id": "san14-candidate-0395",
+  "path": "/assets/officers/san14-candidate-0395.webp",
+  "frame": [
+   565,
+   400,
+   790,
+   1
+  ],
+  "side": 201,
+  "sha": "7a535fcaf163401b424358d5ed815340e8a21cd54a1277129f10719d48cac77b",
+  "offset": 0.003481,
+  "margin": 0.223766
+ },
+ {
+  "id": "san14-candidate-0398",
+  "path": "/assets/officers/san14-candidate-0398.webp",
+  "frame": [
+   520,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "63c91f293578b26fff401b06828d5e6360bcbcc6d672e84a5149b7390462b2c7",
+  "offset": 0.001726,
+  "margin": 0.303244
+ },
+ {
+  "id": "san14-candidate-0402",
+  "path": "/assets/officers/san14-candidate-0402.webp",
+  "frame": [
+   520,
+   400,
+   790,
+   0
+  ],
+  "side": 304,
+  "sha": "af37f8c362b875b7dac4211cc76e5ea395638bbd59f9f5c39451a7137d1dc6e2",
+  "offset": 0.001696,
+  "margin": 0.271297
+ },
+ {
+  "id": "san14-candidate-0403",
+  "path": "/assets/officers/san14-candidate-0403.webp",
+  "frame": [
+   635,
+   470,
+   720,
+   0
+  ],
+  "side": 242,
+  "sha": "1e8492e7148f2fcf64c25c228bb116464e6866f8493d7ca0cd6505bdf74a9275",
+  "offset": 0.002847,
+  "margin": 0.149097
+ },
+ {
+  "id": "san14-candidate-0404",
+  "path": "/assets/officers/san14-candidate-0404.webp",
+  "frame": [
+   555,
+   440,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "28805b0185887f6628fab922b591527ff4704e3813aedcd5a79335d1d819fed1",
+  "offset": 0.00242,
+  "margin": 0.274009
+ },
+ {
+  "id": "san14-candidate-0409",
+  "path": "/assets/officers/san14-candidate-0409.webp",
+  "frame": [
+   525,
+   400,
+   790,
+   0
+  ],
+  "side": 201,
+  "sha": "b9f7615c30070461421e1ab35e5187207978feb51fe23ac4e3b4f70c41d6abec",
+  "offset": 0.002389,
+  "margin": 0.249913
+ },
+ {
+  "id": "san14-candidate-0410",
+  "path": "/assets/officers/san14-candidate-0410.webp",
+  "frame": [
+   615,
+   465,
+   760,
+   0
+  ],
+  "side": 201,
+  "sha": "ece5a0e714055120a1c208ce4ed052ea2458f434bd0fb2e382d7111a24149ba2",
+  "offset": 0.002845,
+  "margin": 0.176464
+ },
+ {
+  "id": "san14-candidate-0414",
+  "path": "/assets/officers/san14-candidate-0414.webp",
+  "frame": [
+   580,
+   400,
+   790,
+   0
+  ],
+  "side": 201,
+  "sha": "69f75310d8878553fe5fea061b21123a54af860d511440bcead9d94b3161487b",
+  "offset": 0.003228,
+  "margin": 0.233616
+ },
+ {
+  "id": "san14-candidate-0417",
+  "path": "/assets/officers/san14-candidate-0417.webp",
+  "frame": [
+   570,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "69c6a36ea3b17d5d74009b1999aca8b54a538481c88dadfcc8e4fa2da5b5d9f9",
+  "offset": 0.002417,
+  "margin": 0.220937
+ },
+ {
+  "id": "san14-candidate-0420",
+  "path": "/assets/officers/san14-candidate-0420.webp",
+  "frame": [
+   590,
+   420,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "e4698510552de16c79b92716f98f22108661c75138f08918fde07a0d7323e468",
+  "offset": 0.00266,
+  "margin": 0.259506
+ },
+ {
+  "id": "san14-candidate-0426",
+  "path": "/assets/officers/san14-candidate-0426.webp",
+  "frame": [
+   480,
+   500,
+   940,
+   0
+  ],
+  "side": 243,
+  "sha": "e9412fd498c74e20bff2dd843dba94806ed71cdb65be7f8861ad721edf9899b4",
+  "offset": 0.002074,
+  "margin": 0.242633
+ },
+ {
+  "id": "san14-candidate-0428",
+  "path": "/assets/officers/san14-candidate-0428.webp",
+  "frame": [
+   550,
+   440,
+   870,
+   1
+  ],
+  "side": 305,
+  "sha": "87555547db3bbad8430c2286fc3bb4cb6a8b50adafcfcb72364626ff0065c244",
+  "offset": 0.003003,
+  "margin": 0.236171
+ },
+ {
+  "id": "san14-candidate-0432",
+  "path": "/assets/officers/san14-candidate-0432.webp",
+  "frame": [
+   520,
+   390,
+   770,
+   0
+  ],
+  "side": 410,
+  "sha": "ce11bb02ab9ca6032f13c2ac91554633085549e80a638bba88b27355bd18139d",
+  "offset": 0.002766,
+  "margin": 0.284131
+ },
+ {
+  "id": "san14-candidate-0433",
+  "path": "/assets/officers/san14-candidate-0433.webp",
+  "frame": [
+   520,
+   450,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "970abd1efbe41ccd0400f3ca205d9b289a11c995f32e94ddb7434a5e0c1d1c3b",
+  "offset": 0.001596,
+  "margin": 0.242374
+ },
+ {
+  "id": "san14-candidate-0439",
+  "path": "/assets/officers/san14-candidate-0439.webp",
+  "frame": [
+   525,
+   460,
+   910,
+   0
+  ],
+  "side": 242,
+  "sha": "34a982acb9e42ce58321ca467ed2665c07a5ace10717f29c91eb79612c2868bf",
+  "offset": 0.001835,
+  "margin": 0.284093
+ },
+ {
+  "id": "san14-candidate-0445",
+  "path": "/assets/officers/san14-candidate-0445.webp",
+  "frame": [
+   515,
+   375,
+   740,
+   1
+  ],
+  "side": 619,
+  "sha": "899469ec9063f0c28d57f7bd4cba6065a7c219a5a4cf8d35f69be93167f3fd6b",
+  "offset": 0.001613,
+  "margin": 0.295101
+ },
+ {
+  "id": "san14-candidate-0448",
+  "path": "/assets/officers/san14-candidate-0448.webp",
+  "frame": [
+   525,
+   445,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "be4c5ad6d04ecfa24352ec4ec1ca27b02c0a793b1ecf1d7737e0a44ecf8c909d",
+  "offset": 0.001385,
+  "margin": 0.302756
+ },
+ {
+  "id": "san14-candidate-0450",
+  "path": "/assets/officers/san14-candidate-0450.webp",
+  "frame": [
+   595,
+   455,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "d8472abd5cc6d6ec674274b30335eb557250be9a3930e67b0ba0ab36155d5555",
+  "offset": 0.001594,
+  "margin": 0.18618
+ },
+ {
+  "id": "san14-candidate-0452",
+  "path": "/assets/officers/san14-candidate-0452.webp",
+  "frame": [
+   505,
+   430,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "aac0d1e8637e0412687eebd9031b45f3d73daa5dfaca8cd8d2dde635743ca81a",
+  "offset": 0.001838,
+  "margin": 0.290118
+ },
+ {
+  "id": "san14-candidate-0453",
+  "path": "/assets/officers/san14-candidate-0453.webp",
+  "frame": [
+   545,
+   465,
+   900,
+   0
+  ],
+  "side": 242,
+  "sha": "d1518050fa84225c5689d3528826931781fed2a1261a1a7384720cd1cce93bee",
+  "offset": 0.001683,
+  "margin": 0.261333
+ },
+ {
+  "id": "san14-candidate-0461",
+  "path": "/assets/officers/san14-candidate-0461.webp",
+  "frame": [
+   530,
+   440,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "95728279c4d289073c3415d0c0b17357dc741727361dcb6f9fd22552955584ea",
+  "offset": 0.002046,
+  "margin": 0.27574
+ },
+ {
+  "id": "san14-candidate-0462",
+  "path": "/assets/officers/san14-candidate-0462.webp",
+  "frame": [
+   535,
+   440,
+   870,
+   0
+  ],
+  "side": 410,
+  "sha": "45aa635580b334d31fffcda8381f56587865e093292a6791e8ad2b9368ccee46",
+  "offset": 0.001818,
+  "margin": 0.316846
+ },
+ {
+  "id": "san14-candidate-0467",
+  "path": "/assets/officers/san14-candidate-0467.webp",
+  "frame": [
+   535,
+   445,
+   880,
+   0
+  ],
+  "side": 243,
+  "sha": "4e7b2df440804639e5f9e9e291891be5469dd5156fa307c770d46a4e4623fd1b",
+  "offset": 0.002324,
+  "margin": 0.266726
+ },
+ {
+  "id": "san14-candidate-0469",
+  "path": "/assets/officers/san14-candidate-0469.webp",
+  "frame": [
+   580,
+   430,
+   830,
+   1
+  ],
+  "side": 201,
+  "sha": "5c2110eff58329579b51640d473a0f916b36b183110b14ce63186b90d05bb221",
+  "offset": 0.0015,
+  "margin": 0.215203
+ },
+ {
+  "id": "san14-candidate-0472",
+  "path": "/assets/officers/san14-candidate-0472.webp",
+  "frame": [
+   565,
+   475,
+   860,
+   0
+  ],
+  "side": 242,
+  "sha": "96f03416927049e8f6be65fad86233cf207a1dcb0ca4cc23fa1b2b569c889de8",
+  "offset": 0.001564,
+  "margin": 0.223016
+ },
+ {
+  "id": "san14-candidate-0474",
+  "path": "/assets/officers/san14-candidate-0474.webp",
+  "frame": [
+   610,
+   440,
+   770,
+   0
+  ],
+  "side": 305,
+  "sha": "7ff93e95be316df06f7462db39b34f4713c50e132018b76c10cf6a3b7ad77df1",
+  "offset": 0.00099,
+  "margin": 0.21293
+ },
+ {
+  "id": "san14-candidate-0478",
+  "path": "/assets/officers/san14-candidate-0478.webp",
+  "frame": [
+   575,
+   420,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "1ea196332a724d69da4ca8abe9da3957ead5c432a556759792318138aba502e2",
+  "offset": 0.002831,
+  "margin": 0.224616
+ },
+ {
+  "id": "san14-candidate-0481",
+  "path": "/assets/officers/san14-candidate-0481.webp",
+  "frame": [
+   570,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "81aee5d714e582f2b2af26037528a617c4856fa1a101689df467528da8821782",
+  "offset": 0.002869,
+  "margin": 0.25965
+ },
+ {
+  "id": "san14-candidate-0482",
+  "path": "/assets/officers/san14-candidate-0482.webp",
+  "frame": [
+   600,
+   455,
+   790,
+   0
+  ],
+  "side": 306,
+  "sha": "71c5bd90f2b895eb5003729c39f6130f1ff0e4c60719064f426be5ff581e0962",
+  "offset": 0.002381,
+  "margin": 0.240024
+ },
+ {
+  "id": "san14-candidate-0484",
+  "path": "/assets/officers/san14-candidate-0484.webp",
+  "frame": [
+   450,
+   410,
+   810,
+   0
+  ],
+  "side": 243,
+  "sha": "12d568b53857fef74016a9367c838adcdf33f33311b736cfebf2fb20ba47f4ce",
+  "offset": 0.003742,
+  "margin": 0.202716
+ },
+ {
+  "id": "san14-candidate-0486",
+  "path": "/assets/officers/san14-candidate-0486.webp",
+  "frame": [
+   565,
+   435,
+   860,
+   1
+  ],
+  "side": 201,
+  "sha": "42c9f949980f2447c63caa661f3383a192cbc98a34471ca76882584d8c3a9808",
+  "offset": 0.002398,
+  "margin": 0.296461
+ },
+ {
+  "id": "san14-candidate-0489",
+  "path": "/assets/officers/san14-candidate-0489.webp",
+  "frame": [
+   580,
+   405,
+   800,
+   0
+  ],
+  "side": 201,
+  "sha": "3e791249ad975654b449c8f6e5231f2b07b867f9996fe8d03268682b3b7209cd",
+  "offset": 0.001531,
+  "margin": 0.227188
+ },
+ {
+  "id": "san14-candidate-0493",
+  "path": "/assets/officers/san14-candidate-0493.webp",
+  "frame": [
+   560,
+   420,
+   830,
+   0
+  ],
+  "side": 200,
+  "sha": "53648d795576630d070cfb732d182be4072c8525c144e94f3e396f013265a58a",
+  "offset": 0.00194,
+  "margin": 0.230791
+ },
+ {
+  "id": "san14-candidate-0494",
+  "path": "/assets/officers/san14-candidate-0494.webp",
+  "frame": [
+   545,
+   370,
+   730,
+   0
+  ],
+  "side": 201,
+  "sha": "53a2dcb02d31f42256c8bc52d572ad1d20f3e578b9b2572e70bf3ccf25018b9d",
+  "offset": 0.002589,
+  "margin": 0.20274
+ },
+ {
+  "id": "san14-candidate-0495",
+  "path": "/assets/officers/san14-candidate-0495.webp",
+  "frame": [
+   550,
+   420,
+   830,
+   1
+  ],
+  "side": 201,
+  "sha": "3c4ff85c3b3d52d60bfb0c3e452daed95c90cece9dd693c4c705615399b9181a",
+  "offset": 0.001837,
+  "margin": 0.242779
+ },
+ {
+  "id": "san14-candidate-0497",
+  "path": "/assets/officers/san14-candidate-0497.webp",
+  "frame": [
+   560,
+   435,
+   860,
+   1
+  ],
+  "side": 242,
+  "sha": "8a219189cf3c7eaa3d2bdf0102dbcd652d938939933bf74b925d75443552abd1",
+  "offset": 0.00274,
+  "margin": 0.281962
+ },
+ {
+  "id": "san14-candidate-0506",
+  "path": "/assets/officers/san14-candidate-0506.webp",
+  "frame": [
+   500,
+   430,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "7239540bf5fe91c419cd5a627c514dc43e79d170e1d7e58e346720838c6f0d44",
+  "offset": 0.002426,
+  "margin": 0.283654
+ },
+ {
+  "id": "san14-candidate-0511",
+  "path": "/assets/officers/san14-candidate-0511.webp",
+  "frame": [
+   565,
+   410,
+   810,
+   1
+  ],
+  "side": 410,
+  "sha": "81d2840ec670fc2a6db42a9a5b92bb1373dce460f9b3b97d32cc4aa565069cda",
+  "offset": 0.000815,
+  "margin": 0.228441
+ },
+ {
+  "id": "san14-candidate-0516",
+  "path": "/assets/officers/san14-candidate-0516.webp",
+  "frame": [
+   525,
+   440,
+   870,
+   0
+  ],
+  "side": 242,
+  "sha": "de9883a950ca5a7f6b1572a67eac2f01eff4d51d0dc269e38ad9caac77a1f2ee",
+  "offset": 0.001142,
+  "margin": 0.297636
+ },
+ {
+  "id": "san14-candidate-0524",
+  "path": "/assets/officers/san14-candidate-0524.webp",
+  "frame": [
+   535,
+   450,
+   890,
+   0
+  ],
+  "side": 242,
+  "sha": "b09b443180b601b2d5fc69e7a9fc35f503be1e78cc5885a70ee448f8361a038a",
+  "offset": 0.002346,
+  "margin": 0.274368
+ },
+ {
+  "id": "san14-candidate-0527",
+  "path": "/assets/officers/san14-candidate-0527.webp",
+  "frame": [
+   545,
+   455,
+   900,
+   1
+  ],
+  "side": 201,
+  "sha": "e597b9baa858dbfff85c061dedaa5943321f57baa5b77c74a922c05abf131e01",
+  "offset": 0.002299,
+  "margin": 0.270104
+ },
+ {
+  "id": "san14-candidate-0528",
+  "path": "/assets/officers/san14-candidate-0528.webp",
+  "frame": [
+   520,
+   460,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "36b2a97949a91349cc887affc7e5d19177ae24f056c0229073672995d29cde6a",
+  "offset": 0.002096,
+  "margin": 0.315309
+ },
+ {
+  "id": "san14-candidate-0533",
+  "path": "/assets/officers/san14-candidate-0533.webp",
+  "frame": [
+   585,
+   425,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "9d46a40c120738231ad190bea234c9d232d15abd05977a3384c2658b390c0f4b",
+  "offset": 0.00154,
+  "margin": 0.265465
+ },
+ {
+  "id": "san14-candidate-0534",
+  "path": "/assets/officers/san14-candidate-0534.webp",
+  "frame": [
+   490,
+   400,
+   790,
+   0
+  ],
+  "side": 410,
+  "sha": "06017470a02c50489e45eb4e9d76b6b2a14e550a61ffab92eb5371c9a29f451a",
+  "offset": 0.002316,
+  "margin": 0.301462
+ },
+ {
+  "id": "san14-candidate-0538",
+  "path": "/assets/officers/san14-candidate-0538.webp",
+  "frame": [
+   450,
+   475,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "551f709661fc1e9cc684129459e099f455c03a656a8844a27e7fcc11cabf4c9a",
+  "offset": 0.002534,
+  "margin": 0.188216
+ },
+ {
+  "id": "san14-candidate-0539",
+  "path": "/assets/officers/san14-candidate-0539.webp",
+  "frame": [
+   560,
+   415,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "07d47d8dd943c4da9bdfbf57e1702685b45fd88c5b66a790699cbc494f1fa43e",
+  "offset": 0.002305,
+  "margin": 0.287485
+ },
+ {
+  "id": "san14-candidate-0542",
+  "path": "/assets/officers/san14-candidate-0542.webp",
+  "frame": [
+   510,
+   460,
+   910,
+   0
+  ],
+  "side": 201,
+  "sha": "89b34494a5938ecba000681de5353370929471abd9eb8bbb77803e02c97ac05c",
+  "offset": 0.00204,
+  "margin": 0.315014
+ },
+ {
+  "id": "san14-candidate-0543",
+  "path": "/assets/officers/san14-candidate-0543.webp",
+  "frame": [
+   575,
+   430,
+   840,
+   1
+  ],
+  "side": 243,
+  "sha": "a094b1d8eb8898888e4d66e78bac20c58bf4bb4c9d12586863fad49f49fd1510",
+  "offset": 0.002708,
+  "margin": 0.209115
+ },
+ {
+  "id": "san14-candidate-0545",
+  "path": "/assets/officers/san14-candidate-0545.webp",
+  "frame": [
+   525,
+   425,
+   840,
+   0
+  ],
+  "side": 242,
+  "sha": "b4b826c47a969063abdaea91b9b95dc6c6f63e7c38fafcf04889bd50d2c7ee4a",
+  "offset": 0.003616,
+  "margin": 0.275558
+ },
+ {
+  "id": "san14-candidate-0549",
+  "path": "/assets/officers/san14-candidate-0549.webp",
+  "frame": [
+   580,
+   380,
+   750,
+   0
+  ],
+  "side": 410,
+  "sha": "fad5fcc0ea43229fdbbd63530453cf8c385813b2ad2cf16aa09a0a96908a8206",
+  "offset": 0.002525,
+  "margin": 0.203467
+ },
+ {
+  "id": "san14-candidate-0555",
+  "path": "/assets/officers/san14-candidate-0555.webp",
+  "frame": [
+   520,
+   435,
+   820,
+   1
+  ],
+  "side": 201,
+  "sha": "1c54aec8c5749c1812b3e35eb76c5d11dd2646f7d9af3dccc9aef3cea1ad9a9d",
+  "offset": 0.002,
+  "margin": 0.21795
+ },
+ {
+  "id": "san14-candidate-0556",
+  "path": "/assets/officers/san14-candidate-0556.webp",
+  "frame": [
+   475,
+   415,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "b8336ddd4f345efc4b7a3d6f6670fd0f9f143b150fcba0d2f09a71cd18ad2f7e",
+  "offset": 0.001634,
+  "margin": 0.29279
+ },
+ {
+  "id": "san14-candidate-0559",
+  "path": "/assets/officers/san14-candidate-0559.webp",
+  "frame": [
+   560,
+   480,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "50210ea455935b9b3a47963ce0de31fc99670da09a3f11cd11341422c1ec6f04",
+  "offset": 0.002256,
+  "margin": 0.210948
+ },
+ {
+  "id": "san14-candidate-0566",
+  "path": "/assets/officers/san14-candidate-0566.webp",
+  "frame": [
+   535,
+   420,
+   830,
+   0
+  ],
+  "side": 199,
+  "sha": "4dc182b16efa7771f0cbdf386b126cb7a3b76621c46f2dfa68dec98d8b40b3c7",
+  "offset": 0.00314,
+  "margin": 0.246566
+ },
+ {
+  "id": "san14-candidate-0568",
+  "path": "/assets/officers/san14-candidate-0568.webp",
+  "frame": [
+   530,
+   375,
+   740,
+   1
+  ],
+  "side": 306,
+  "sha": "3a1371b29df79c71353b9c4c9afef8b8c29d0770d016786e4eb604f4b8c4f94d",
+  "offset": 0.003708,
+  "margin": 0.182458
+ },
+ {
+  "id": "san14-candidate-0571",
+  "path": "/assets/officers/san14-candidate-0571.webp",
+  "frame": [
+   580,
+   490,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "c7411ee0fa55b5b029b6171a8af047c5713fd94fb043db701b7acfdf641153f9",
+  "offset": 0.003419,
+  "margin": 0.180459
+ },
+ {
+  "id": "san14-candidate-0574",
+  "path": "/assets/officers/san14-candidate-0574.webp",
+  "frame": [
+   540,
+   445,
+   880,
+   0
+  ],
+  "side": 242,
+  "sha": "b43ee303df1ccb0f069a6e784e5cf7ff8acbf73e7f8b3fc9d4963d732a1412ea",
+  "offset": 0.003352,
+  "margin": 0.235455
+ },
+ {
+  "id": "san14-candidate-0576",
+  "path": "/assets/officers/san14-candidate-0576.webp",
+  "frame": [
+   525,
+   385,
+   760,
+   0
+  ],
+  "side": 201,
+  "sha": "bb99ec4975141e4a05f613c0eb1edddc7b1a063691d6a35bc49158c8ec38a7d9",
+  "offset": 0.003808,
+  "margin": 0.227286
+ },
+ {
+  "id": "san14-candidate-0577",
+  "path": "/assets/officers/san14-candidate-0577.webp",
+  "frame": [
+   525,
+   380,
+   750,
+   0
+  ],
+  "side": 410,
+  "sha": "7a5bd1edd434386f155508bd9c3e3510696b075f8997b7f644a649fbdc90f1e7",
+  "offset": 0.002825,
+  "margin": 0.256542
+ },
+ {
+  "id": "san14-candidate-0578",
+  "path": "/assets/officers/san14-candidate-0578.webp",
+  "frame": [
+   500,
+   490,
+   540,
+   0
+  ],
+  "side": 627,
+  "sha": "a143474e88e7e125839a9f9deede251a552652054193906892d8b03ac96aeaeb",
+  "offset": 0.002546,
+  "margin": 0.307361
+ },
+ {
+  "id": "san14-candidate-0581",
+  "path": "/assets/officers/san14-candidate-0581.webp",
+  "frame": [
+   595,
+   430,
+   800,
+   0
+  ],
+  "side": 243,
+  "sha": "b33fe25553e7ebbbeae193417b81929167f1c6d294a4ce84f6a7fb5d1807ad13",
+  "offset": 0.002555,
+  "margin": 0.174469
+ },
+ {
+  "id": "san14-candidate-0586",
+  "path": "/assets/officers/san14-candidate-0586.webp",
+  "frame": [
+   540,
+   365,
+   720,
+   0
+  ],
+  "side": 304,
+  "sha": "2b6a3ac8cf9f5860af03fd3c09934fe3e6ce4ea1ce6493e83b73ed066bd8b869",
+  "offset": 0.000937,
+  "margin": 0.230512
+ },
+ {
+  "id": "san14-candidate-0587",
+  "path": "/assets/officers/san14-candidate-0587.webp",
+  "frame": [
+   540,
+   380,
+   750,
+   1
+  ],
+  "side": 243,
+  "sha": "5e72680f51114210afc9f1d2af6d9d4f69d6f6e266b10f349e6802eee813b90f",
+  "offset": 0.00206,
+  "margin": 0.257017
+ },
+ {
+  "id": "san14-candidate-0588",
+  "path": "/assets/officers/san14-candidate-0588.webp",
+  "frame": [
+   590,
+   465,
+   810,
+   1
+  ],
+  "side": 242,
+  "sha": "a4dcb35c6f7859b172023b2a55aa48b70fe6bb658977727277ab2cfa4e573dd8",
+  "offset": 0.002056,
+  "margin": 0.189745
+ },
+ {
+  "id": "san14-candidate-0592",
+  "path": "/assets/officers/san14-candidate-0592.webp",
+  "frame": [
+   540,
+   445,
+   840,
+   0
+  ],
+  "side": 199,
+  "sha": "03bfb61f3d0f2ad5d2ff291dce554ed5a8c86abf2b6f0f0c5091211ecad292f7",
+  "offset": 0.001704,
+  "margin": 0.242865
+ },
+ {
+  "id": "san14-candidate-0593",
+  "path": "/assets/officers/san14-candidate-0593.webp",
+  "frame": [
+   525,
+   375,
+   740,
+   0
+  ],
+  "side": 201,
+  "sha": "e3635ef6d21f023d4fe6c0da1914c628690d4587905ce75f844bfde76ef29ef0",
+  "offset": 0.001284,
+  "margin": 0.280794
+ },
+ {
+  "id": "san14-candidate-0596",
+  "path": "/assets/officers/san14-candidate-0596.webp",
+  "frame": [
+   575,
+   390,
+   760,
+   1
+  ],
+  "side": 305,
+  "sha": "d8116c27bb49df792f9e5de0104b3e1a070ccdc93ed3b4e1af507dcc854274db",
+  "offset": 0.002105,
+  "margin": 0.259597
+ },
+ {
+  "id": "san14-candidate-0603",
+  "path": "/assets/officers/san14-candidate-0603.webp",
+  "frame": [
+   555,
+   430,
+   850,
+   0
+  ],
+  "side": 243,
+  "sha": "047c836e1a5991a382380a43b63f9260a0b735baad825c60a948837713a3aa60",
+  "offset": 0.002206,
+  "margin": 0.259919
+ },
+ {
+  "id": "san14-candidate-0604",
+  "path": "/assets/officers/san14-candidate-0604.webp",
+  "frame": [
+   585,
+   425,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "f54e5ff770755b71421b05b41df6c6eba53ce083948084d7a8535ff387d279dd",
+  "offset": 0.001944,
+  "margin": 0.18872
+ },
+ {
+  "id": "san14-candidate-0610",
+  "path": "/assets/officers/san14-candidate-0610.webp",
+  "frame": [
+   515,
+   470,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "f24c664b8f10c8b47d594b13635263eab6eee70093cd365cb105fedfbdcd745f",
+  "offset": 0.002809,
+  "margin": 0.300758
+ },
+ {
+  "id": "san14-candidate-0611",
+  "path": "/assets/officers/san14-candidate-0611.webp",
+  "frame": [
+   540,
+   475,
+   780,
+   1
+  ],
+  "side": 201,
+  "sha": "4b65b762a3dac6649b63a5eaa3e7f849d3fff20871d10b4ee78dd370ade18a98",
+  "offset": 0.001288,
+  "margin": 0.230489
+ },
+ {
+  "id": "san14-candidate-0615",
+  "path": "/assets/officers/san14-candidate-0615.webp",
+  "frame": [
+   520,
+   425,
+   840,
+   0
+  ],
+  "side": 305,
+  "sha": "56918aa46b91090dbf56d33e010bf055cde118fa7bb9272e7b4b177616af8f07",
+  "offset": 0.001719,
+  "margin": 0.25494
+ },
+ {
+  "id": "san14-candidate-0620",
+  "path": "/assets/officers/san14-candidate-0620.webp",
+  "frame": [
+   585,
+   475,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "5c3a161e81bdaa654805fad714cf8a244045ab9d61b7650df4d5dcaed79545af",
+  "offset": 0.003796,
+  "margin": 0.228628
+ },
+ {
+  "id": "san14-candidate-0621",
+  "path": "/assets/officers/san14-candidate-0621.webp",
+  "frame": [
+   520,
+   435,
+   860,
+   0
+  ],
+  "side": 200,
+  "sha": "ece9ffbd26004de9c224d67557ed75b98207a743983f9d988d622411e935b8c7",
+  "offset": 0.001843,
+  "margin": 0.264942
+ },
+ {
+  "id": "san14-candidate-0623",
+  "path": "/assets/officers/san14-candidate-0623.webp",
+  "frame": [
+   525,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "23f1862c11063f8fee32d041ce9d545bc73bba42b1f474cfd1d95f23d8e5039b",
+  "offset": 0.002682,
+  "margin": 0.261664
+ },
+ {
+  "id": "san14-candidate-0626",
+  "path": "/assets/officers/san14-candidate-0626.webp",
+  "frame": [
+   500,
+   430,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "b5d64fddf33717f8e0bd3bcd61350c704f76291ff617cf590f83322e37ec3e8a",
+  "offset": 0.002176,
+  "margin": 0.300051
+ },
+ {
+  "id": "san14-candidate-0631",
+  "path": "/assets/officers/san14-candidate-0631.webp",
+  "frame": [
+   545,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "6354ded1cc1b02e2f5db357a4ad08215e841ef947e4d58bf9db752d869f5e656",
+  "offset": 0.002878,
+  "margin": 0.226475
+ },
+ {
+  "id": "san14-candidate-0633",
+  "path": "/assets/officers/san14-candidate-0633.webp",
+  "frame": [
+   595,
+   445,
+   800,
+   1
+  ],
+  "side": 306,
+  "sha": "a0745aca12a91bc6efeb7bc2ec32bddf2e4ae915e4e84bfbef389c1e648dd771",
+  "offset": 0.000656,
+  "margin": 0.210039
+ },
+ {
+  "id": "san14-candidate-0636",
+  "path": "/assets/officers/san14-candidate-0636.webp",
+  "frame": [
+   525,
+   400,
+   790,
+   0
+  ],
+  "side": 410,
+  "sha": "952c4ac7c8af51d340e34db832a88058523bd95a250e2cb02e720bd8f2deb493",
+  "offset": 0.003299,
+  "margin": 0.284858
+ },
+ {
+  "id": "san14-candidate-0645",
+  "path": "/assets/officers/san14-candidate-0645.webp",
+  "frame": [
+   535,
+   440,
+   830,
+   1
+  ],
+  "side": 306,
+  "sha": "b3f713600539ba1b480d5132a9bd152a3e3f20aac749c3ccd856edcff4d1b5a4",
+  "offset": 0.000741,
+  "margin": 0.29558
+ },
+ {
+  "id": "san14-candidate-0646",
+  "path": "/assets/officers/san14-candidate-0646.webp",
+  "frame": [
+   530,
+   455,
+   900,
+   0
+  ],
+  "side": 201,
+  "sha": "5f9d4762ee621e578ab148bae92389a243a99fd9c2a0790d2a1bd92bfedafcfa",
+  "offset": 0.003403,
+  "margin": 0.299201
+ },
+ {
+  "id": "san14-candidate-0652",
+  "path": "/assets/officers/san14-candidate-0652.webp",
+  "frame": [
+   500,
+   380,
+   750,
+   0
+  ],
+  "side": 242,
+  "sha": "406cce02f12a4dbb853e306e3e1ecc554002b1fe560531eadcd65b202bd810fb",
+  "offset": 0.003307,
+  "margin": 0.276675
+ },
+ {
+  "id": "san14-candidate-0655",
+  "path": "/assets/officers/san14-candidate-0655.webp",
+  "frame": [
+   565,
+   390,
+   770,
+   0
+  ],
+  "side": 201,
+  "sha": "94eed4cb183e08286b424b03852a4f31a3e7a4eb35a94545c071bb8f7403e3bc",
+  "offset": 0.002476,
+  "margin": 0.206396
+ },
+ {
+  "id": "san14-candidate-0657",
+  "path": "/assets/officers/san14-candidate-0657.webp",
+  "frame": [
+   550,
+   425,
+   840,
+   0
+  ],
+  "side": 243,
+  "sha": "a68a889a652a6dc3ece2c92a0f3397b71d1112adccba11768a63215d33843bf3",
+  "offset": 0.000424,
+  "margin": 0.258497
+ },
+ {
+  "id": "san14-candidate-0667",
+  "path": "/assets/officers/san14-candidate-0667.webp",
+  "frame": [
+   560,
+   380,
+   750,
+   0
+  ],
+  "side": 201,
+  "sha": "65d1a163fd3209e1232e56f8556460a3a4fc50fcee8fe4ece994de356a706572",
+  "offset": 0.002425,
+  "margin": 0.214633
+ },
+ {
+  "id": "san14-candidate-0668",
+  "path": "/assets/officers/san14-candidate-0668.webp",
+  "frame": [
+   565,
+   465,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "fbce79672ad3a77f25c67cd61ea389773bba94714d14d3f38ed8378fc17eecaa",
+  "offset": 0.001826,
+  "margin": 0.201381
+ },
+ {
+  "id": "san14-candidate-0670",
+  "path": "/assets/officers/san14-candidate-0670.webp",
+  "frame": [
+   560,
+   420,
+   830,
+   1
+  ],
+  "side": 201,
+  "sha": "13cb179e59fad3c45c4ca4e12939bb38a6a0683bf28cd59425205e3706144a49",
+  "offset": 0.002643,
+  "margin": 0.250407
+ },
+ {
+  "id": "san14-candidate-0678",
+  "path": "/assets/officers/san14-candidate-0678.webp",
+  "frame": [
+   545,
+   440,
+   870,
+   0
+  ],
+  "side": 201,
+  "sha": "3421a2da46b63135dd5e4ccf1b4fdd83f1ff0e2366d950d815220f8fb3460cd8",
+  "offset": 0.002494,
+  "margin": 0.286099
+ },
+ {
+  "id": "san14-candidate-0680",
+  "path": "/assets/officers/san14-candidate-0680.webp",
+  "frame": [
+   545,
+   420,
+   830,
+   0
+  ],
+  "side": 200,
+  "sha": "baea8548e3dc6b4b3b41caca391dd01aa1db4b35c875968f101f75eeb73346b0",
+  "offset": 0.002447,
+  "margin": 0.239601
+ },
+ {
+  "id": "san14-candidate-0685",
+  "path": "/assets/officers/san14-candidate-0685.webp",
+  "frame": [
+   520,
+   425,
+   840,
+   1
+  ],
+  "side": 242,
+  "sha": "f9645a9ea5ece1650cda2897447454f953738794a8d2eeaaa7a2b9d377bc56ee",
+  "offset": 0.002991,
+  "margin": 0.296161
+ },
+ {
+  "id": "san14-candidate-0688",
+  "path": "/assets/officers/san14-candidate-0688.webp",
+  "frame": [
+   565,
+   440,
+   860,
+   0
+  ],
+  "side": 243,
+  "sha": "912b656fb6794ada0edfd23e751a0c4d572c3a3ff8bdeab52ef54515072cf3b8",
+  "offset": 0.001432,
+  "margin": 0.27609
+ },
+ {
+  "id": "san14-candidate-0692",
+  "path": "/assets/officers/san14-candidate-0692.webp",
+  "frame": [
+   580,
+   450,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "e6f70675bd6abe36dce6cb70320d53e3ade39dd434a617904143c03e30240fa7",
+  "offset": 0.002886,
+  "margin": 0.250595
+ },
+ {
+  "id": "san14-candidate-0695",
+  "path": "/assets/officers/san14-candidate-0695.webp",
+  "frame": [
+   545,
+   460,
+   900,
+   0
+  ],
+  "side": 243,
+  "sha": "add34e8354299384e72d315a53cd9d812db2aa08798fb0d861df958b1dee0353",
+  "offset": 0.002514,
+  "margin": 0.262049
+ },
+ {
+  "id": "san14-candidate-0706",
+  "path": "/assets/officers/san14-candidate-0706.webp",
+  "frame": [
+   560,
+   395,
+   780,
+   0
+  ],
+  "side": 202,
+  "sha": "d79ecf4b6687d190c3d230c93ece19183a1996456fe99158a79bbf1acca52967",
+  "offset": 0.003038,
+  "margin": 0.173077
+ },
+ {
+  "id": "san14-candidate-0719",
+  "path": "/assets/officers/san14-candidate-0719.webp",
+  "frame": [
+   540,
+   410,
+   810,
+   0
+  ],
+  "side": 306,
+  "sha": "f4cf588a66aa8d4ad80e091b4899f7b302779dae2d47ed2513a411f15d7be4bf",
+  "offset": 0.003295,
+  "margin": 0.275193
+ },
+ {
+  "id": "san14-candidate-0721",
+  "path": "/assets/officers/san14-candidate-0721.webp",
+  "frame": [
+   545,
+   465,
+   900,
+   0
+  ],
+  "side": 201,
+  "sha": "fd95c43fb79dca75f0c4627e61a6a5b8af82ac595f4755b481c93577ba606179",
+  "offset": 0.001472,
+  "margin": 0.300368
+ },
+ {
+  "id": "san14-candidate-0728",
+  "path": "/assets/officers/san14-candidate-0728.webp",
+  "frame": [
+   555,
+   440,
+   870,
+   0
+  ],
+  "side": 200,
+  "sha": "038d8b251718c1c8b7055f3e4b01544bc74af75afd2291a9c0d7c820d79f7993",
+  "offset": 0.001997,
+  "margin": 0.241415
+ },
+ {
+  "id": "san14-candidate-0739",
+  "path": "/assets/officers/san14-candidate-0739.webp",
+  "frame": [
+   570,
+   385,
+   760,
+   0
+  ],
+  "side": 243,
+  "sha": "a395c5578523a40bf4345f5d0ad64cc50e84a1eaa5820bd748d1ebcedf5695f0",
+  "offset": 0.002678,
+  "margin": 0.175387
+ },
+ {
+  "id": "san14-candidate-0743",
+  "path": "/assets/officers/san14-candidate-0743.webp",
+  "frame": [
+   555,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "3719b8bb24b65104f7d254a5d3c477a11366ccf9138d0b57f5fa5476438c79c2",
+  "offset": 0.002507,
+  "margin": 0.254869
+ },
+ {
+  "id": "san14-candidate-0745",
+  "path": "/assets/officers/san14-candidate-0745.webp",
+  "frame": [
+   555,
+   475,
+   880,
+   0
+  ],
+  "side": 242,
+  "sha": "23bbb4c03bcc20d7517a96b90cdcb256f9c92f064ff73469947c92bd80667bc0",
+  "offset": 0.0025,
+  "margin": 0.235156
+ },
+ {
+  "id": "san14-candidate-0746",
+  "path": "/assets/officers/san14-candidate-0746.webp",
+  "frame": [
+   530,
+   380,
+   750,
+   0
+  ],
+  "side": 305,
+  "sha": "6ea18f848863d015625d37f50b95ff98c27d764f04b27a9bfd42f9a27b1791f7",
+  "offset": 0.003,
+  "margin": 0.250333
+ },
+ {
+  "id": "san14-candidate-0747",
+  "path": "/assets/officers/san14-candidate-0747.webp",
+  "frame": [
+   600,
+   435,
+   790,
+   0
+  ],
+  "side": 242,
+  "sha": "e0b76b873483126427b200bbfa54821faed7d5409d0c56508f0430b7995c9c78",
+  "offset": 0.0036,
+  "margin": 0.168584
+ },
+ {
+  "id": "san14-candidate-0749",
+  "path": "/assets/officers/san14-candidate-0749.webp",
+  "frame": [
+   495,
+   455,
+   870,
+   0
+  ],
+  "side": 410,
+  "sha": "2a40c27759eee78d635b133aa074933428d35f140ac6665e1dae3638ce46c862",
+  "offset": 0.00269,
+  "margin": 0.239145
+ },
+ {
+  "id": "san14-candidate-0753",
+  "path": "/assets/officers/san14-candidate-0753.webp",
+  "frame": [
+   470,
+   485,
+   900,
+   0
+  ],
+  "side": 201,
+  "sha": "4fd4797e3ff035a3ac6b68fcdcd4bc21a72c3e57ba83f925cfb44910d1b68303",
+  "offset": 0.001294,
+  "margin": 0.234521
+ },
+ {
+  "id": "san14-candidate-0756",
+  "path": "/assets/officers/san14-candidate-0756.webp",
+  "frame": [
+   545,
+   430,
+   820,
+   1
+  ],
+  "side": 201,
+  "sha": "40fbeee4168d0a0882849ff5aaac3627dc1b946b6e1a9eaaddcbf5cd82fe6d9f",
+  "offset": 0.001776,
+  "margin": 0.255305
+ },
+ {
+  "id": "san14-candidate-0760",
+  "path": "/assets/officers/san14-candidate-0760.webp",
+  "frame": [
+   560,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "c8a799cd6f779d591ad8314508217d211b033d19e2f5bdee29858fcbd4d0afcb",
+  "offset": 0.001099,
+  "margin": 0.272449
+ },
+ {
+  "id": "san14-candidate-0761",
+  "path": "/assets/officers/san14-candidate-0761.webp",
+  "frame": [
+   520,
+   430,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "dee058e76ea562bd610a443b12762780b8b6877ce22a3f037e439af8389848c2",
+  "offset": 0.00236,
+  "margin": 0.280375
+ },
+ {
+  "id": "san14-candidate-0762",
+  "path": "/assets/officers/san14-candidate-0762.webp",
+  "frame": [
+   510,
+   335,
+   660,
+   0
+  ],
+  "side": 242,
+  "sha": "a84409438bbd17c5f26e3f775b29c10d98465dee3b04c35622e74d60376423ca",
+  "offset": 0.002188,
+  "margin": 0.229678
+ },
+ {
+  "id": "san14-candidate-0764",
+  "path": "/assets/officers/san14-candidate-0764.webp",
+  "frame": [
+   555,
+   460,
+   880,
+   1
+  ],
+  "side": 243,
+  "sha": "1071e0908cc991e1690fe226465386708d989190662afee33694e8e8d49943d6",
+  "offset": 0.00233,
+  "margin": 0.23679
+ },
+ {
+  "id": "san14-candidate-0765",
+  "path": "/assets/officers/san14-candidate-0765.webp",
+  "frame": [
+   540,
+   415,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "5753c44550e84aaea4869a96bb1a7611cced4d3feefbd6651654bc688e1fc575",
+  "offset": 0.003803,
+  "margin": 0.251448
+ },
+ {
+  "id": "san14-candidate-0766",
+  "path": "/assets/officers/san14-candidate-0766.webp",
+  "frame": [
+   635,
+   370,
+   720,
+   1
+  ],
+  "side": 306,
+  "sha": "33f09315fdf84339b1fb27da81785afa51eec92d8956741a4b957026c292cdb5",
+  "offset": 0.001328,
+  "margin": 0.225486
+ },
+ {
+  "id": "san14-candidate-0772",
+  "path": "/assets/officers/san14-candidate-0772.webp",
+  "frame": [
+   520,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "fb3bef9f06a6313d559b4eb60b69f8e6de0ccbd9232f1c3aeac684ca0c4d837f",
+  "offset": 0.001926,
+  "margin": 0.291802
+ },
+ {
+  "id": "san14-candidate-0786",
+  "path": "/assets/officers/san14-candidate-0786.webp",
+  "frame": [
+   560,
+   405,
+   800,
+   1
+  ],
+  "side": 243,
+  "sha": "b564ffb9df74a232487a9bb120832540f352bf39e007f531b46560fab3637608",
+  "offset": 0.003586,
+  "margin": 0.230758
+ },
+ {
+  "id": "san14-candidate-0788",
+  "path": "/assets/officers/san14-candidate-0788.webp",
+  "frame": [
+   535,
+   420,
+   830,
+   1
+  ],
+  "side": 242,
+  "sha": "a77516deb31f4d6d9fcce635667303dfe885dfd8ac2d2f6bc002f653c9e739aa",
+  "offset": 0.00238,
+  "margin": 0.270949
+ },
+ {
+  "id": "san14-candidate-0790",
+  "path": "/assets/officers/san14-candidate-0790.webp",
+  "frame": [
+   600,
+   440,
+   790,
+   0
+  ],
+  "side": 201,
+  "sha": "68cab97470f8195e094a6df168103fe109eb2baaa25ceaeffc101d5c01c02c53",
+  "offset": 0.002443,
+  "margin": 0.191701
+ },
+ {
+  "id": "san14-candidate-0793",
+  "path": "/assets/officers/san14-candidate-0793.webp",
+  "frame": [
+   545,
+   460,
+   900,
+   0
+  ],
+  "side": 242,
+  "sha": "64b17a01ebc450a6321770298f054c605e0faf0bda4b402259bb9edad6bdb375",
+  "offset": 0.002451,
+  "margin": 0.261847
+ },
+ {
+  "id": "san14-candidate-0794",
+  "path": "/assets/officers/san14-candidate-0794.webp",
+  "frame": [
+   555,
+   445,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "8a874ce80c147dea3666d113e46f74aa50027e86f04bee8d87b6bf2af4cd1136",
+  "offset": 0.002849,
+  "margin": 0.230821
+ },
+ {
+  "id": "san14-candidate-0796",
+  "path": "/assets/officers/san14-candidate-0796.webp",
+  "frame": [
+   410,
+   455,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "1b392e872ae41ba46650a4500179ad104cee9d15e542d061f6be504ee24c9813",
+  "offset": 0.001117,
+  "margin": 0.210741
+ },
+ {
+  "id": "san14-candidate-0797",
+  "path": "/assets/officers/san14-candidate-0797.webp",
+  "frame": [
+   525,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "1312e154606840d04e7689bb4b99861395ec107981e6d4b3660600fb20eb84eb",
+  "offset": 0.001756,
+  "margin": 0.272641
+ },
+ {
+  "id": "san14-candidate-0798",
+  "path": "/assets/officers/san14-candidate-0798.webp",
+  "frame": [
+   470,
+   465,
+   920,
+   0
+  ],
+  "side": 243,
+  "sha": "d23637ffeee3b41d0826246df14fdf0b60b079fb7434631a78cb5f4820ec679a",
+  "offset": 0.002629,
+  "margin": 0.227561
+ },
+ {
+  "id": "san14-candidate-0801",
+  "path": "/assets/officers/san14-candidate-0801.webp",
+  "frame": [
+   640,
+   440,
+   710,
+   0
+  ],
+  "side": 200,
+  "sha": "3b21944a512ca1eb14e25cac4c374f5aee9ccad04d27a161273fc512aedb1998",
+  "offset": 0.003319,
+  "margin": 0.16221
+ },
+ {
+  "id": "san14-candidate-0806",
+  "path": "/assets/officers/san14-candidate-0806.webp",
+  "frame": [
+   530,
+   440,
+   840,
+   0
+  ],
+  "side": 410,
+  "sha": "44ba0eddf0836db5651ec6df62b8c959bb65ac4b86e071d6f0f35f04d02eb156",
+  "offset": 0.00269,
+  "margin": 0.293676
+ },
+ {
+  "id": "san14-candidate-0807",
+  "path": "/assets/officers/san14-candidate-0807.webp",
+  "frame": [
+   550,
+   410,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "eac5331e6644d89af59a1246da3277a1aa03c5554f5392133b00facc9c9240e5",
+  "offset": 0.001073,
+  "margin": 0.280895
+ },
+ {
+  "id": "san14-candidate-0809",
+  "path": "/assets/officers/san14-candidate-0809.webp",
+  "frame": [
+   605,
+   450,
+   780,
+   0
+  ],
+  "side": 201,
+  "sha": "1ac69ed52872aa71482d8035a42206f5939a0a819f9829a3c9934ffcf35c72e6",
+  "offset": 0.003269,
+  "margin": 0.265393
+ },
+ {
+  "id": "san14-candidate-0810",
+  "path": "/assets/officers/san14-candidate-0810.webp",
+  "frame": [
+   590,
+   445,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "b89ed0d4ca66de8b876cd4ca886b4103ebe8bfd59082c91afa1b44a616b743e2",
+  "offset": 0.003696,
+  "margin": 0.190255
+ },
+ {
+  "id": "san14-candidate-0813",
+  "path": "/assets/officers/san14-candidate-0813.webp",
+  "frame": [
+   495,
+   465,
+   900,
+   0
+  ],
+  "side": 201,
+  "sha": "f0121f621e51c4d3ed9c039f78ca8ca4f4082b8082cb5bdaf5967db77b00f495",
+  "offset": 0.002528,
+  "margin": 0.22125
+ },
+ {
+  "id": "san14-candidate-0815",
+  "path": "/assets/officers/san14-candidate-0815.webp",
+  "frame": [
+   560,
+   445,
+   830,
+   0
+  ],
+  "side": 619,
+  "sha": "b36bfa28affea69bca79ce3cb78dc0fcd8b01b7360fa33494b9989d6082d933c",
+  "offset": 0.002259,
+  "margin": 0.322342
+ },
+ {
+  "id": "san14-candidate-0819",
+  "path": "/assets/officers/san14-candidate-0819.webp",
+  "frame": [
+   515,
+   390,
+   770,
+   0
+  ],
+  "side": 619,
+  "sha": "edc5db40b3276945d07b76ccacbd5aecb4c52d9472630be55b19ad76a0da5015",
+  "offset": 0.00276,
+  "margin": 0.313791
+ },
+ {
+  "id": "san14-candidate-0820",
+  "path": "/assets/officers/san14-candidate-0820.webp",
+  "frame": [
+   550,
+   445,
+   870,
+   0
+  ],
+  "side": 200,
+  "sha": "ba6d8ca91611d15e72e16f6cc9cd94b8cee403e5105ab63f9a0f801fb09d2dc4",
+  "offset": 0.002672,
+  "margin": 0.245682
+ },
+ {
+  "id": "san14-candidate-0821",
+  "path": "/assets/officers/san14-candidate-0821.webp",
+  "frame": [
+   505,
+   365,
+   720,
+   0
+  ],
+  "side": 305,
+  "sha": "c99a5e34f88443e9d6e8b90eb1c41f3e38eab5d6387a6e444acdcf36d07ba50b",
+  "offset": 0.003993,
+  "margin": 0.186675
+ },
+ {
+  "id": "san14-candidate-0822",
+  "path": "/assets/officers/san14-candidate-0822.webp",
+  "frame": [
+   515,
+   455,
+   890,
+   0
+  ],
+  "side": 242,
+  "sha": "f6091023d91d9d5514c5d9dd83a663468a1bf72fffa8c91534194b8194d7ce8b",
+  "offset": 0.003455,
+  "margin": 0.246994
+ },
+ {
+  "id": "san14-candidate-0827",
+  "path": "/assets/officers/san14-candidate-0827.webp",
+  "frame": [
+   490,
+   415,
+   820,
+   0
+  ],
+  "side": 242,
+  "sha": "adcf2a1b1fd311526e4dddca87c985be46f866acc8ae6bb9c36ca9ea61e2b635",
+  "offset": 0.000297,
+  "margin": 0.206875
+ },
+ {
+  "id": "san14-candidate-0829",
+  "path": "/assets/officers/san14-candidate-0829.webp",
+  "frame": [
+   485,
+   445,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "9a4aa9267c26c4117b19c72813407d920f4f0cbf685e7f39676cff08644d3d4e",
+  "offset": 0.002287,
+  "margin": 0.28767
+ },
+ {
+  "id": "san14-candidate-0830",
+  "path": "/assets/officers/san14-candidate-0830.webp",
+  "frame": [
+   515,
+   410,
+   810,
+   1
+  ],
+  "side": 410,
+  "sha": "ea3449005c543c81fb7f7e567e426c15e1e44a6a574e565e68067fcbd1f28f6f",
+  "offset": 0.002269,
+  "margin": 0.310602
+ },
+ {
+  "id": "san14-candidate-0831",
+  "path": "/assets/officers/san14-candidate-0831.webp",
+  "frame": [
+   570,
+   490,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "db41e5ca57a3bffa0bd36932bcb502db43a5de03ae409531167875a1321d2c87",
+  "offset": 0.002993,
+  "margin": 0.257118
+ },
+ {
+  "id": "san14-candidate-0832",
+  "path": "/assets/officers/san14-candidate-0832.webp",
+  "frame": [
+   605,
+   480,
+   780,
+   0
+  ],
+  "side": 201,
+  "sha": "6b65db9ec1e02819afe4eee8828d7dfbf388926ccb500b72da9d18323cd2af5e",
+  "offset": 0.003013,
+  "margin": 0.175801
+ },
+ {
+  "id": "san14-candidate-0834",
+  "path": "/assets/officers/san14-candidate-0834.webp",
+  "frame": [
+   495,
+   435,
+   860,
+   0
+  ],
+  "side": 201,
+  "sha": "afa57ea47e3bf2d02c16df75e461fe197da581f69182b7bfad01fdb09989cbab",
+  "offset": 0.001791,
+  "margin": 0.210552
+ },
+ {
+  "id": "san14-candidate-0849",
+  "path": "/assets/officers/san14-candidate-0849.webp",
+  "frame": [
+   575,
+   455,
+   840,
+   0
+  ],
+  "side": 242,
+  "sha": "1fbb5dc7ad76a67c761feedea418c4472f2f451dee9c133bbcc16880b57f6b3c",
+  "offset": 0.002321,
+  "margin": 0.228393
+ },
+ {
+  "id": "san14-candidate-0850",
+  "path": "/assets/officers/san14-candidate-0850.webp",
+  "frame": [
+   575,
+   400,
+   790,
+   0
+  ],
+  "side": 306,
+  "sha": "679b6c29a6fcb1e6878b3a1d8937351bc5bc3f670e5e5dba1d1a65fcae437745",
+  "offset": 0.003774,
+  "margin": 0.18697
+ },
+ {
+  "id": "san14-candidate-0853",
+  "path": "/assets/officers/san14-candidate-0853.webp",
+  "frame": [
+   540,
+   410,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "a98af1ed5ade37ba0aff59347968c76d06f1d286c15bc523acafb7516337f7b8",
+  "offset": 0.001481,
+  "margin": 0.197191
+ },
+ {
+  "id": "san14-candidate-0855",
+  "path": "/assets/officers/san14-candidate-0855.webp",
+  "frame": [
+   550,
+   410,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "c32d084667d3113b0d44cbc67f9d036f6908260fd90bac4c13df6caca60a1a2e",
+  "offset": 0.003032,
+  "margin": 0.199985
+ },
+ {
+  "id": "san14-candidate-0861",
+  "path": "/assets/officers/san14-candidate-0861.webp",
+  "frame": [
+   555,
+   460,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "f9a87f2fc4682328b139d59bd99187d9333d448a8b638a0c38595f2a191f78c3",
+  "offset": 0.002639,
+  "margin": 0.230587
+ },
+ {
+  "id": "san14-candidate-0870",
+  "path": "/assets/officers/san14-candidate-0870.webp",
+  "frame": [
+   530,
+   455,
+   900,
+   0
+  ],
+  "side": 243,
+  "sha": "4a0a6ebba2bb2045a659008d2ccb5e0b86ddcb83d50610a09ef831505da63eac",
+  "offset": 0.002986,
+  "margin": 0.271833
+ },
+ {
+  "id": "san14-candidate-0871",
+  "path": "/assets/officers/san14-candidate-0871.webp",
+  "frame": [
+   560,
+   450,
+   790,
+   0
+  ],
+  "side": 200,
+  "sha": "301954cdd667b4cadb8a58cc7326e2bc19105b0775a4c8be228a7c199768ef1a",
+  "offset": 0.001646,
+  "margin": 0.221456
+ },
+ {
+  "id": "san14-candidate-0872",
+  "path": "/assets/officers/san14-candidate-0872.webp",
+  "frame": [
+   545,
+   460,
+   900,
+   0
+  ],
+  "side": 242,
+  "sha": "2e60bba46afc8b43e97e406927d45401554146ad60d818aa512b9e61f1ffcb88",
+  "offset": 0.001961,
+  "margin": 0.248833
+ },
+ {
+  "id": "san14-candidate-0878",
+  "path": "/assets/officers/san14-candidate-0878.webp",
+  "frame": [
+   595,
+   470,
+   800,
+   0
+  ],
+  "side": 200,
+  "sha": "40b4aa0d6ac2a7aedb52d99e8ac6189cd812bec4fd9121597e253d46532fc7b1",
+  "offset": 0.003081,
+  "margin": 0.210625
+ },
+ {
+  "id": "san14-candidate-0880",
+  "path": "/assets/officers/san14-candidate-0880.webp",
+  "frame": [
+   565,
+   450,
+   860,
+   0
+  ],
+  "side": 243,
+  "sha": "ea1db80bceb322c2dbbf4552caffefec90eb9a39cd77d01e3a69c4dae36408ba",
+  "offset": 0.002522,
+  "margin": 0.269847
+ },
+ {
+  "id": "san14-candidate-0884",
+  "path": "/assets/officers/san14-candidate-0884.webp",
+  "frame": [
+   515,
+   450,
+   890,
+   0
+  ],
+  "side": 201,
+  "sha": "7e9e81a9659126851b62aec4938f410780368506abd58a099a560b4162e2125c",
+  "offset": 0.001861,
+  "margin": 0.30764
+ },
+ {
+  "id": "san14-candidate-0886",
+  "path": "/assets/officers/san14-candidate-0886.webp",
+  "frame": [
+   575,
+   430,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "8d73b3f7a03ae298a527ff74d40a6b5f03eb2b1fa7294424b79cbdf8c7b386d1",
+  "offset": 0.001685,
+  "margin": 0.271696
+ },
+ {
+  "id": "san14-candidate-0894",
+  "path": "/assets/officers/san14-candidate-0894.webp",
+  "frame": [
+   605,
+   405,
+   780,
+   0
+  ],
+  "side": 201,
+  "sha": "18f39299752ee4ee161429b6c20c83c21c4f2b7eb0ae04aff761fe315c1c5de6",
+  "offset": 0.002492,
+  "margin": 0.194888
+ },
+ {
+  "id": "san14-candidate-0895",
+  "path": "/assets/officers/san14-candidate-0895.webp",
+  "frame": [
+   565,
+   455,
+   860,
+   0
+  ],
+  "side": 242,
+  "sha": "651defe97214a29465fcf28bfc3ae7283a301809d6d8367858ffebcc1cdea832",
+  "offset": 0.001791,
+  "margin": 0.267391
+ },
+ {
+  "id": "san14-candidate-0896",
+  "path": "/assets/officers/san14-candidate-0896.webp",
+  "frame": [
+   570,
+   435,
+   850,
+   0
+  ],
+  "side": 201,
+  "sha": "b62f9ec7db40ce793146d6bbcc2853dc8dbdc17c189c1240d6ade97e2343299f",
+  "offset": 0.002682,
+  "margin": 0.279037
+ },
+ {
+  "id": "san14-candidate-0898",
+  "path": "/assets/officers/san14-candidate-0898.webp",
+  "frame": [
+   560,
+   395,
+   780,
+   0
+  ],
+  "side": 305,
+  "sha": "5aa5d06d2e4646c9a34973334579cf327233ae46f46a4867d80daa3fa7aea0bb",
+  "offset": 0.00387,
+  "margin": 0.263429
+ },
+ {
+  "id": "san14-candidate-0911",
+  "path": "/assets/officers/san14-candidate-0911.webp",
+  "frame": [
+   540,
+   415,
+   810,
+   1
+  ],
+  "side": 410,
+  "sha": "4b9ca63373d0535274d38b8b883bd675b70ba5e75933b46caa28e437386b8ac7",
+  "offset": 0.001247,
+  "margin": 0.298426
+ },
+ {
+  "id": "san14-candidate-0914",
+  "path": "/assets/officers/san14-candidate-0914.webp",
+  "frame": [
+   625,
+   430,
+   740,
+   0
+  ],
+  "side": 201,
+  "sha": "a3580a7903d8b79002a11295c782997d19287512d0afa80f10a1d6089143a357",
+  "offset": 0.002534,
+  "margin": 0.149679
+ },
+ {
+  "id": "san14-candidate-0916",
+  "path": "/assets/officers/san14-candidate-0916.webp",
+  "frame": [
+   515,
+   415,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "4cb29d0c55361195d77bcf02b555ad978b268986744ab15eae8eb7d360d11cec",
+  "offset": 0.003209,
+  "margin": 0.274421
+ },
+ {
+  "id": "san14-candidate-0918",
+  "path": "/assets/officers/san14-candidate-0918.webp",
+  "frame": [
+   565,
+   410,
+   810,
+   0
+  ],
+  "side": 410,
+  "sha": "18e8800ed3b00f370c930bf2cccf8cbcf178ff2c06904c9d682f0d78882d91a1",
+  "offset": 0.003588,
+  "margin": 0.26314
+ },
+ {
+  "id": "san14-candidate-0922",
+  "path": "/assets/officers/san14-candidate-0922.webp",
+  "frame": [
+   555,
+   440,
+   870,
+   1
+  ],
+  "side": 201,
+  "sha": "2ecce5892cd6034a48b74990f3dd6a2ab4ea4be259f6b2864e3ad433b6276780",
+  "offset": 0.00181,
+  "margin": 0.288958
+ },
+ {
+  "id": "san14-candidate-0926",
+  "path": "/assets/officers/san14-candidate-0926.webp",
+  "frame": [
+   590,
+   430,
+   810,
+   0
+  ],
+  "side": 201,
+  "sha": "36b9229adc867970f323b656217d76c3b3e27be4eab5815223b31660949912f4",
+  "offset": 0.001698,
+  "margin": 0.199066
+ },
+ {
+  "id": "san14-candidate-0935",
+  "path": "/assets/officers/san14-candidate-0935.webp",
+  "frame": [
+   585,
+   465,
+   820,
+   1
+  ],
+  "side": 243,
+  "sha": "376a90f46b966c88d888ea0a37a3ffed69f669d3e8250fa54b14116e921e5794",
+  "offset": 0.001354,
+  "margin": 0.189238
+ },
+ {
+  "id": "san14-candidate-0939",
+  "path": "/assets/officers/san14-candidate-0939.webp",
+  "frame": [
+   450,
+   420,
+   830,
+   0
+  ],
+  "side": 201,
+  "sha": "8538ab7f2fb46b8a66afa72ad9168b7a9c93112b3fcb46e32a386c06e9edffa8",
+  "offset": 0.002343,
+  "margin": 0.192718
+ },
+ {
+  "id": "san14-candidate-0940",
+  "path": "/assets/officers/san14-candidate-0940.webp",
+  "frame": [
+   515,
+   430,
+   850,
+   1
+  ],
+  "side": 305,
+  "sha": "8129ab77dc68af907aef313b47d327a46ecddb4ea453516e1f8422dac4bf898f",
+  "offset": 0.001194,
+  "margin": 0.274632
+ },
+ {
+  "id": "san14-candidate-0942",
+  "path": "/assets/officers/san14-candidate-0942.webp",
+  "frame": [
+   600,
+   445,
+   790,
+   0
+  ],
+  "side": 201,
+  "sha": "1c03958d4777774c018489466343c313d792dfefbf006774471921853b922b1b",
+  "offset": 0.003703,
+  "margin": 0.180214
+ },
+ {
+  "id": "san14-candidate-0948",
+  "path": "/assets/officers/san14-candidate-0948.webp",
+  "frame": [
+   640,
+   455,
+   710,
+   0
+  ],
+  "side": 201,
+  "sha": "a64bab1fdb367e673fb11dd5f047509ee9db5198614b302e45de106a0d1fda96",
+  "offset": 0.002162,
+  "margin": 0.138952
+ },
+ {
+  "id": "san14-candidate-0960",
+  "path": "/assets/officers/san14-candidate-0960.webp",
+  "frame": [
+   545,
+   445,
+   880,
+   0
+  ],
+  "side": 201,
+  "sha": "c6a039d7b01ff7690b269acdb965ebddfe7874f34e8cd6048b1a205b06ee7ee3",
+  "offset": 0.002773,
+  "margin": 0.293949
+ },
+ {
+  "id": "san14-candidate-0961",
+  "path": "/assets/officers/san14-candidate-0961.webp",
+  "frame": [
+   515,
+   430,
+   850,
+   1
+  ],
+  "side": 199,
+  "sha": "0bebbd7c2153b0faded01d2e64b6cdf062128fa56bd2472c6efa3565ab10b0d5",
+  "offset": 0.002419,
+  "margin": 0.235375
+ },
+ {
+  "id": "san14-candidate-0964",
+  "path": "/assets/officers/san14-candidate-0964.webp",
+  "frame": [
+   490,
+   425,
+   840,
+   0
+  ],
+  "side": 201,
+  "sha": "3d1f410d13624af8cc1d7a74628c7a4e56fd78051bb097ef44440a2f2139f987",
+  "offset": 0.002881,
+  "margin": 0.292277
+ },
+ {
+  "id": "san14-candidate-0968",
+  "path": "/assets/officers/san14-candidate-0968.webp",
+  "frame": [
+   540,
+   375,
+   740,
+   0
+  ],
+  "side": 201,
+  "sha": "a39aa8e2cd1818ed687865c7c66a2a28c023e8f7e04365209748d226c288ae07",
+  "offset": 0.002559,
+  "margin": 0.226419
+ },
+ {
+  "id": "san14-candidate-0970",
+  "path": "/assets/officers/san14-candidate-0970.webp",
+  "frame": [
+   590,
+   420,
+   810,
+   1
+  ],
+  "side": 243,
+  "sha": "a7a721e6890d2f1f2dee2bf19ef84f35dd7e62528a2796ded1b3f247b4489e04",
+  "offset": 0.001358,
+  "margin": 0.205517
+ },
+ {
+  "id": "san14-candidate-0973",
+  "path": "/assets/officers/san14-candidate-0973.webp",
+  "frame": [
+   550,
+   415,
+   820,
+   1
+  ],
+  "side": 201,
+  "sha": "8121d357c42f1924ef3c25cca10420538da12db76990423fe5f4c613da376962",
+  "offset": 0.00103,
+  "margin": 0.28513
+ },
+ {
+  "id": "san14-candidate-0974",
+  "path": "/assets/officers/san14-candidate-0974.webp",
+  "frame": [
+   530,
+   415,
+   820,
+   0
+  ],
+  "side": 201,
+  "sha": "553c6148e4dc91d9ac9b3383ad5a84f23b2d363b4bb31545904b4b9931ec22c7",
+  "offset": 0.002482,
+  "margin": 0.300229
+ },
+ {
+  "id": "san14-candidate-0980",
+  "path": "/assets/officers/san14-candidate-0980.webp",
+  "frame": [
+   580,
+   455,
+   830,
+   0
+  ],
+  "side": 243,
+  "sha": "f1865fac31ee348d24d8485c8f39cdfd53768ac61e5199d1093b252bb28772f9",
+  "offset": 0.00122,
+  "margin": 0.1532
+ },
+ {
+  "id": "san14-candidate-0988",
+  "path": "/assets/officers/san14-candidate-0988.webp",
+  "frame": [
+   570,
+   335,
+   660,
+   0
+  ],
+  "side": 305,
+  "sha": "814d381439882792dafff6881b958cb45c05ae89181465695ae00256de76a514",
+  "offset": 0.001848,
+  "margin": 0.221307
+ },
+ {
+  "id": "san14-candidate-0991",
+  "path": "/assets/officers/san14-candidate-0991.webp",
+  "frame": [
+   615,
+   445,
+   760,
+   0
+  ],
+  "side": 201,
+  "sha": "f0c3fdee672692ba5a9e2b080b17c380f4fe3e9f9d4f82578ffd3a998a69cec9",
+  "offset": 0.000849,
+  "margin": 0.162212
+ },
+ {
+  "id": "san14-candidate-0993",
+  "path": "/assets/officers/san14-candidate-0993.webp",
+  "frame": [
+   515,
+   335,
+   660,
+   1
+  ],
+  "side": 201,
+  "sha": "2370e2fa4c50f1dc26b987cb5db39adac26e8305d1e09055061971162054119d",
+  "offset": 0.00428,
+  "margin": 0.233693
+ },
+ {
+  "id": "san14-candidate-0994",
+  "path": "/assets/officers/san14-candidate-0994.webp",
+  "frame": [
+   505,
+   435,
+   860,
+   0
+  ],
+  "side": 305,
+  "sha": "83c0438f62df9d787f599ffb591ad8073c8673263b3d2b6dad495e7f38b5ac7c",
+  "offset": 0.002581,
+  "margin": 0.29782
+ },
+ {
+  "id": "san14-candidate-1000",
+  "path": "/assets/officers/san14-candidate-1000.webp",
+  "frame": [
+   545,
+   415,
+   820,
+   1
+  ],
+  "side": 201,
+  "sha": "de0fb3870ac9f30c7a3e6c95ed62064371c86efe6c93d57284c9355a5291fdab",
+  "offset": 0.002055,
+  "margin": 0.239245
+ },
+ {
+  "id": "world-arsacid-chief",
+  "path": "/assets/officers/world-arsacid-chief.webp",
+  "frame": [
+   515,
+   360,
+   710,
+   0
+  ],
+  "side": 512,
+  "sha": "e14f1c99bdd3ba9fbf4d4c01bcb82049f02e4450eb8112d67e7c5a99cb67b158",
+  "offset": 0.003697,
+  "margin": 0.270968
+ },
+ {
+  "id": "world-arsacid-guard",
+  "path": "/assets/officers/world-arsacid-guard.webp",
+  "frame": [
+   500,
+   380,
+   690,
+   0
+  ],
+  "side": 512,
+  "sha": "2a3a9babae5c6dc310a4eb38a559577717c390f9b865e112ae7618146d2d0e42",
+  "offset": 0.000181,
+  "margin": 0.298161
+ },
+ {
+  "id": "world-kangju-chief",
+  "path": "/assets/officers/world-kangju-chief.webp",
+  "frame": [
+   520,
+   395,
+   720,
+   0
+  ],
+  "side": 512,
+  "sha": "66c8c4b03044c185f15d7138a60cee6b9733e007911715452712289a04fba00d",
+  "offset": 0.004193,
+  "margin": 0.281823
+ },
+ {
+  "id": "world-khwarazm-guard",
+  "path": "/assets/officers/world-khwarazm-guard.webp",
+  "frame": [
+   530,
+   380,
+   680,
+   0
+  ],
+  "side": 512,
+  "sha": "56c2ac8ff9aef83b7146236d070e4fb7aa2511016310c36109fef65372b2d951",
+  "offset": 0.00273,
+  "margin": 0.274844
+ },
+ {
+  "id": "world-anuradhapura-guard",
+  "path": "/assets/officers/world-anuradhapura-guard.webp",
+  "frame": [
+   540,
+   395,
+   780,
+   0
+  ],
+  "side": 243,
+  "sha": "c23f3e476a3b6bf8383da5e6dc0786ca77cdf0a26a2af67d1086b61e9af732f8",
+  "offset": 0.003814,
+  "margin": 0.253662
+ },
+ {
+  "id": "world-baekje-guard",
+  "path": "/assets/officers/world-baekje-guard.webp",
+  "frame": [
+   525,
+   450,
+   740,
+   0
+  ],
+  "side": 243,
+  "sha": "6f378220781b31041a6212ed024b2f07d87e906c1ce0ce7e121b55da09db3db6",
+  "offset": 0.002203,
+  "margin": 0.264569
+ },
+ {
+  "id": "world-balkh-guard",
+  "path": "/assets/officers/world-balkh-guard.webp",
+  "frame": [
+   530,
+   420,
+   830,
+   0
+  ],
+  "side": 243,
+  "sha": "3abafa52b9f9de307cd6f1fefe5af90151b67576bc44414d8cce82a364b82642",
+  "offset": 0.002779,
+  "margin": 0.284887
+ },
+ {
+  "id": "world-campa-guard",
+  "path": "/assets/officers/world-campa-guard.webp",
+  "frame": [
+   525,
+   430,
+   840,
+   0
+  ],
+  "side": 242,
+  "sha": "0ad2ff686e1a6f4ea43a30abab412ad56b7dbe6763030592eca833d38c3d29d4",
+  "offset": 0.000655,
+  "margin": 0.308728
+ },
+ {
+  "id": "world-cheshi-guard",
+  "path": "/assets/officers/world-cheshi-guard.webp",
+  "frame": [
+   575,
+   430,
+   820,
+   0
+  ],
+  "side": 244,
+  "sha": "05a95b33c7cb7ab822c7aa3aacba31bfb527df337b165a143ff4392bcf89f510",
+  "offset": 0.003186,
+  "margin": 0.296662
+ },
+ {
+  "id": "world-dalverzin-chief",
+  "path": "/assets/officers/world-dalverzin-chief.webp",
+  "frame": [
+   625,
+   405,
+   740,
+   0
+  ],
+  "side": 242,
+  "sha": "3040f615b03a094be415186454f1fa33914b66a4af734bcf2a5d43b8ebd3c710",
+  "offset": 0.002188,
+  "margin": 0.176613
+ },
+ {
+  "id": "world-dalverzin-guard",
+  "path": "/assets/officers/world-dalverzin-guard.webp",
+  "frame": [
+   480,
+   395,
+   780,
+   0
+  ],
+  "side": 242,
+  "sha": "df2fd2991c945f0ef8b42363ae3d997e6405d210e0f9b7fda0f31ddb2f4e9271",
+  "offset": 0.000962,
+  "margin": 0.272107
+ },
+ {
+  "id": "world-dunxun-guard",
+  "path": "/assets/officers/world-dunxun-guard.webp",
+  "frame": [
+   580,
+   370,
+   730,
+   0
+  ],
+  "side": 305,
+  "sha": "8a453e0d04027248dd70b83735b8c1a1710651b1f80ae186000086a7549524aa",
+  "offset": 0.003433,
+  "margin": 0.197414
+ },
+ {
+  "id": "world-east_xianbei-chief",
+  "path": "/assets/officers/world-east_xianbei-chief.webp",
+  "frame": [
+   535,
+   400,
+   790,
+   1
+  ],
+  "side": 243,
+  "sha": "278769e3c65e986e527d64c936a496947cc4a9017aad4aea73ae0633328f0e27",
+  "offset": 0.003165,
+  "margin": 0.282421
+ },
+ {
+  "id": "world-emshi-chief",
+  "path": "/assets/officers/world-emshi-chief.webp",
+  "frame": [
+   515,
+   385,
+   760,
+   1
+  ],
+  "side": 410,
+  "sha": "66326302dabb5b6c2acc138da075c98d9fe2b9324ed3b7e3334f2779f6231147",
+  "offset": 0.003512,
+  "margin": 0.286143
+ },
+ {
+  "id": "world-fumi-guard",
+  "path": "/assets/officers/world-fumi-guard.webp",
+  "frame": [
+   490,
+   415,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "9f6056d2eaf14484ee7dca60d3cd53d15deb3bd2afe7b6c90a42fa2c35b34dc7",
+  "offset": 0.003361,
+  "margin": 0.286441
+ },
+ {
+  "id": "world-halin-guard",
+  "path": "/assets/officers/world-halin-guard.webp",
+  "frame": [
+   495,
+   365,
+   720,
+   0
+  ],
+  "side": 242,
+  "sha": "0aac8e0242d84a7d470592fedc98768385b52e2fd3ec408d61ea9a0c4f46a030",
+  "offset": 0.003451,
+  "margin": 0.2675
+ },
+ {
+  "id": "world-iki-guard",
+  "path": "/assets/officers/world-iki-guard.webp",
+  "frame": [
+   610,
+   410,
+   770,
+   0
+  ],
+  "side": 243,
+  "sha": "0801958b0465d822cea034f80bb78ff7dfaa7b4af5685a97fae3393baff613b1",
+  "offset": 0.002753,
+  "margin": 0.180081
+ },
+ {
+  "id": "world-ito-guard",
+  "path": "/assets/officers/world-ito-guard.webp",
+  "frame": [
+   570,
+   360,
+   710,
+   0
+  ],
+  "side": 306,
+  "sha": "dac27036c42c3cdbe38fc8b7d2a291429a74f65d44c587c191d268895933f8cf",
+  "offset": 0.003049,
+  "margin": 0.20213
+ },
+ {
+  "id": "world-jinlin-guard",
+  "path": "/assets/officers/world-jinlin-guard.webp",
+  "frame": [
+   525,
+   390,
+   770,
+   1
+  ],
+  "side": 305,
+  "sha": "abb37f147edfe26161e70f06d3e6e31f6382fb93c6883ad3cb526b7a75e6532a",
+  "offset": 0.001377,
+  "margin": 0.2978
+ },
+ {
+  "id": "world-kabul-chief",
+  "path": "/assets/officers/world-kabul-chief.webp",
+  "frame": [
+   560,
+   360,
+   710,
+   1
+  ],
+  "side": 243,
+  "sha": "0b29d87c387325db2458d9c3636fa85a43eb2546e54ad0293893758d13c53084",
+  "offset": 0.003303,
+  "margin": 0.221664
+ },
+ {
+  "id": "world-kabul-guard",
+  "path": "/assets/officers/world-kabul-guard.webp",
+  "frame": [
+   555,
+   365,
+   720,
+   0
+  ],
+  "side": 242,
+  "sha": "14e22f96bf8a2f81f4dae5a40f527d2237c39c895d9018918c0ff38a818ca22c",
+  "offset": 0.003333,
+  "margin": 0.189549
+ },
+ {
+  "id": "world-kapisa-chief",
+  "path": "/assets/officers/world-kapisa-chief.webp",
+  "frame": [
+   505,
+   350,
+   690,
+   0
+  ],
+  "side": 242,
+  "sha": "2911d0d7fc39b680c48745b53a94029fb947163e6368ea2da13bec1adb999e0f",
+  "offset": 0.004384,
+  "margin": 0.267364
+ },
+ {
+  "id": "world-kapisa-guard",
+  "path": "/assets/officers/world-kapisa-guard.webp",
+  "frame": [
+   510,
+   385,
+   760,
+   0
+  ],
+  "side": 242,
+  "sha": "fe4aad2fe4f29f7a337ca882fa0df3e04ae98405282506661bfd17652bd99a0c",
+  "offset": 0.002638,
+  "margin": 0.256842
+ },
+ {
+  "id": "world-kausambi-guard",
+  "path": "/assets/officers/world-kausambi-guard.webp",
+  "frame": [
+   540,
+   430,
+   850,
+   0
+  ],
+  "side": 243,
+  "sha": "de921f1761c62ea91a43be0fb3ef32ed65f8e8a382960ce094bba5fe719fba29",
+  "offset": 0.002712,
+  "margin": 0.298934
+ },
+ {
+  "id": "world-kerulen-guard",
+  "path": "/assets/officers/world-kerulen-guard.webp",
+  "frame": [
+   580,
+   345,
+   680,
+   1
+  ],
+  "side": 242,
+  "sha": "ec7bef75f35f31306e9dec1cb854817531e53c1ae1563043e66128e5a6208adc",
+  "offset": 0.002368,
+  "margin": 0.177105
+ },
+ {
+  "id": "world-khovd-guard",
+  "path": "/assets/officers/world-khovd-guard.webp",
+  "frame": [
+   540,
+   435,
+   850,
+   0
+  ],
+  "side": 242,
+  "sha": "75405a893ce7207abd6246476ef63d2f3f3cc1ff11ff97a22eaec27357865c99",
+  "offset": 0.002118,
+  "margin": 0.255176
+ },
+ {
+  "id": "world-ksetra-guard",
+  "path": "/assets/officers/world-ksetra-guard.webp",
+  "frame": [
+   525,
+   415,
+   820,
+   1
+  ],
+  "side": 243,
+  "sha": "c92a3e9eece9b938cf305470fbf22bda0a09240d22a58f5db57d44c38327574b",
+  "offset": 0.001136,
+  "margin": 0.2892
+ },
+ {
+  "id": "world-langyaxiu-guard",
+  "path": "/assets/officers/world-langyaxiu-guard.webp",
+  "frame": [
+   550,
+   430,
+   850,
+   0
+  ],
+  "side": 243,
+  "sha": "1f5573e96e7c7df73e6c1cc78ca72b4ba629f2ce77d4a0176a087e907ffab250",
+  "offset": 0.003662,
+  "margin": 0.286257
+ },
+ {
+  "id": "world-linyi-guard",
+  "path": "/assets/officers/world-linyi-guard.webp",
+  "frame": [
+   570,
+   395,
+   780,
+   0
+  ],
+  "side": 242,
+  "sha": "fd9b39ec245a039ea8321022f409984cd869dfc0e10f29eabd74fa6f39a01f62",
+  "offset": 0.002348,
+  "margin": 0.256202
+ },
+ {
+  "id": "world-mathura-chief",
+  "path": "/assets/officers/world-mathura-chief.webp",
+  "frame": [
+   550,
+   400,
+   790,
+   0
+  ],
+  "side": 242,
+  "sha": "4462004ff59bdaddc9b324c58c5ccf9bfc5eeda1f8c274151149e23c0a6bfae7",
+  "offset": 0.003133,
+  "margin": 0.281377
+ },
+ {
+  "id": "world-mathura-guard",
+  "path": "/assets/officers/world-mathura-guard.webp",
+  "frame": [
+   540,
+   410,
+   740,
+   1
+  ],
+  "side": 243,
+  "sha": "c45a17853fa12a83adcb065d62b5fe65994bbc127e03c4b2a3601e95cef030fb",
+  "offset": 0.00049,
+  "margin": 0.226343
+ },
+ {
+  "id": "world-mokji-guard",
+  "path": "/assets/officers/world-mokji-guard.webp",
+  "frame": [
+   550,
+   410,
+   780,
+   1
+  ],
+  "side": 305,
+  "sha": "c3883937fef18e92b5be05e3d71406c2c3105e946f89959b1c5554f7eeace56c",
+  "offset": 0.002724,
+  "margin": 0.316058
+ },
+ {
+  "id": "world-na-guard",
+  "path": "/assets/officers/world-na-guard.webp",
+  "frame": [
+   570,
+   365,
+   720,
+   1
+  ],
+  "side": 305,
+  "sha": "698d9c7dea30f4738dcefbf2e6145e6abde40513ffaa06a84d6acaa97372c8b8",
+  "offset": 0.003125,
+  "margin": 0.195781
+ },
+ {
+  "id": "world-nagara-guard",
+  "path": "/assets/officers/world-nagara-guard.webp",
+  "frame": [
+   515,
+   370,
+   730,
+   0
+  ],
+  "side": 242,
+  "sha": "39bcffbcf5446b02921393103d538427035d96a2f288e339019b14c40477ec47",
+  "offset": 0.003853,
+  "margin": 0.265599
+ },
+ {
+  "id": "world-oceo-guard",
+  "path": "/assets/officers/world-oceo-guard.webp",
+  "frame": [
+   585,
+   365,
+   720,
+   1
+  ],
+  "side": 242,
+  "sha": "654c72b10aa3487b304d0803cc396721dd2dd9bed8a1513861ffb0e141a79e80",
+  "offset": 0.002899,
+  "margin": 0.209349
+ },
+ {
+  "id": "world-okjeo-guard",
+  "path": "/assets/officers/world-okjeo-guard.webp",
+  "frame": [
+   515,
+   400,
+   790,
+   1
+  ],
+  "side": 242,
+  "sha": "c09c5379562c0ed614164f33d1fa4a74f07e85cc525a9e354f0ffe3b85e3887a",
+  "offset": 0.003196,
+  "margin": 0.292097
+ },
+ {
+  "id": "world-orkhon-chief",
+  "path": "/assets/officers/world-orkhon-chief.webp",
+  "frame": [
+   525,
+   310,
+   610,
+   0
+  ],
+  "side": 306,
+  "sha": "da8eb644fb839043e727f225291d457668198bbba82aa3d3e18e7bd5bc8c4c5c",
+  "offset": 0.002295,
+  "margin": 0.266639
+ },
+ {
+  "id": "world-orkhon-guard",
+  "path": "/assets/officers/world-orkhon-guard.webp",
+  "frame": [
+   550,
+   360,
+   710,
+   0
+  ],
+  "side": 242,
+  "sha": "65132ff6db54d61fe4e8ee68573afc75e2a37803838a1ca56eab9af754e7673a",
+  "offset": 0.004164,
+  "margin": 0.268345
+ },
+ {
+  "id": "world-panpan-guard",
+  "path": "/assets/officers/world-panpan-guard.webp",
+  "frame": [
+   580,
+   365,
+   720,
+   0
+  ],
+  "side": 306,
+  "sha": "00710be134fb62180d48ac6654784bbfcac18b20c3a2adeaded867c3fdb3566e",
+  "offset": 0.003312,
+  "margin": 0.243533
+ },
+ {
+  "id": "world-pataliputra-guard",
+  "path": "/assets/officers/world-pataliputra-guard.webp",
+  "frame": [
+   545,
+   385,
+   760,
+   0
+  ],
+  "side": 243,
+  "sha": "95acbfefbd65c2ed6bba720f7a34685d4463690349096da6f93fdda35d907cd9",
+  "offset": 0.002072,
+  "margin": 0.223569
+ },
+ {
+  "id": "world-purusa-chief",
+  "path": "/assets/officers/world-purusa-chief.webp",
+  "frame": [
+   535,
+   415,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "335a60dd19bb077c42b5c1770106660a83da1cea1ea4c1d0267a143353172a73",
+  "offset": 0.002384,
+  "margin": 0.282957
+ },
+ {
+  "id": "world-pyu-guard",
+  "path": "/assets/officers/world-pyu-guard.webp",
+  "frame": [
+   540,
+   400,
+   790,
+   1
+  ],
+  "side": 243,
+  "sha": "700990c5e8c47b4aabf65174fc414870ae524e77d6259b7cd87e82ebce1859d9",
+  "offset": 0.002603,
+  "margin": 0.277682
+ },
+ {
+  "id": "world-saketa-chief",
+  "path": "/assets/officers/world-saketa-chief.webp",
+  "frame": [
+   525,
+   390,
+   770,
+   0
+  ],
+  "side": 305,
+  "sha": "9e76efb8285c1819d22c904d79ad408fe5afa0ded4ba806616f80119e09753be",
+  "offset": 0.003369,
+  "margin": 0.300195
+ },
+ {
+  "id": "world-saketa-guard",
+  "path": "/assets/officers/world-saketa-guard.webp",
+  "frame": [
+   505,
+   385,
+   760,
+   0
+  ],
+  "side": 242,
+  "sha": "e048e7e140e4113e0a18a3c16f0ca7740278aadcf10bfa64989cb77afcc3ea01",
+  "offset": 0.002309,
+  "margin": 0.274877
+ },
+ {
+  "id": "world-saro-guard",
+  "path": "/assets/officers/world-saro-guard.webp",
+  "frame": [
+   565,
+   395,
+   780,
+   0
+  ],
+  "side": 242,
+  "sha": "2eeb4e14736acf19f7263d4d80f0e62fa47c0ef9e8b65771736bc0f95423788d",
+  "offset": 0.003117,
+  "margin": 0.243317
+ },
+ {
+  "id": "world-selenga-chief",
+  "path": "/assets/officers/world-selenga-chief.webp",
+  "frame": [
+   540,
+   390,
+   770,
+   0
+  ],
+  "side": 243,
+  "sha": "d8544f5194f65fa964db35ea91b3f33c0c3b010e6167c4fa949e0d66fef09d7c",
+  "offset": 0.001812,
+  "margin": 0.276583
+ },
+ {
+  "id": "world-shan-guard",
+  "path": "/assets/officers/world-shan-guard.webp",
+  "frame": [
+   575,
+   420,
+   830,
+   0
+  ],
+  "side": 243,
+  "sha": "f97a9e299da9a7c81b8338b9efae4753fe0ddbe5b1ae49de592b47227db31edd",
+  "offset": 0.001747,
+  "margin": 0.284096
+ },
+ {
+  "id": "world-shule-guard",
+  "path": "/assets/officers/world-shule-guard.webp",
+  "frame": [
+   580,
+   460,
+   830,
+   1
+  ],
+  "side": 243,
+  "sha": "05e326544d5066f9bb6de33e4535c03c2422debc67710b52c4bcb85b1e3e54d6",
+  "offset": 0.001651,
+  "margin": 0.21625
+ },
+ {
+  "id": "world-sidiao-guard",
+  "path": "/assets/officers/world-sidiao-guard.webp",
+  "frame": [
+   535,
+   380,
+   750,
+   0
+  ],
+  "side": 305,
+  "sha": "7f1ad6625b5454d0acf675fc3b912f65a1a48463c03099ca07eceaaa886e0c3d",
+  "offset": 0.002342,
+  "margin": 0.290725
+ },
+ {
+  "id": "world-tamralipti-guard",
+  "path": "/assets/officers/world-tamralipti-guard.webp",
+  "frame": [
+   550,
+   385,
+   760,
+   0
+  ],
+  "side": 242,
+  "sha": "065fed617b4b776389ed8e68f160f7bc0c2c69aac882213e0382f9d27dfbdcda",
+  "offset": 0.001612,
+  "margin": 0.275995
+ },
+ {
+  "id": "world-taxila-guard",
+  "path": "/assets/officers/world-taxila-guard.webp",
+  "frame": [
+   405,
+   420,
+   800,
+   0
+  ],
+  "side": 243,
+  "sha": "b2c9f3104d7229435c66925ccd872911af6f65532acd3c1d57a863f174b7c01d",
+  "offset": 0.000133,
+  "margin": 0.200859
+ },
+ {
+  "id": "world-termez-chief",
+  "path": "/assets/officers/world-termez-chief.webp",
+  "frame": [
+   535,
+   390,
+   770,
+   0
+  ],
+  "side": 241,
+  "sha": "b82accd0b9cecea7fc598fe0a6808ca972fca148eaa52ec5bcdf4827d8d1266b",
+  "offset": 0.002578,
+  "margin": 0.193433
+ },
+ {
+  "id": "world-toma-guard",
+  "path": "/assets/officers/world-toma-guard.webp",
+  "frame": [
+   545,
+   385,
+   760,
+   0
+  ],
+  "side": 242,
+  "sha": "3bccfdb259158d1adac33e7d5e9b44241f68ab5557014a5d247b90799c48a272",
+  "offset": 0.001711,
+  "margin": 0.242525
+ },
+ {
+  "id": "world-tuul-chief",
+  "path": "/assets/officers/world-tuul-chief.webp",
+  "frame": [
+   540,
+   305,
+   600,
+   0
+  ],
+  "side": 306,
+  "sha": "00277259b4ffc724f2be0c3df883d38f9c0458cd50410cf2be01e07b06dca05c",
+  "offset": 0.002719,
+  "margin": 0.271469
+ },
+ {
+  "id": "world-tuul-guard",
+  "path": "/assets/officers/world-tuul-guard.webp",
+  "frame": [
+   510,
+   375,
+   740,
+   0
+  ],
+  "side": 242,
+  "sha": "858f926fbe55c657e1d4fa33aa95acdf1d6ed000b8020613586dc08603294a4c",
+  "offset": 0.003117,
+  "margin": 0.245819
+ },
+ {
+  "id": "world-wucha-guard",
+  "path": "/assets/officers/world-wucha-guard.webp",
+  "frame": [
+   555,
+   440,
+   860,
+   0
+  ],
+  "side": 243,
+  "sha": "ebbb78d7bdaaf13702eb10e5ebab5fd5d5baf42771a0f97b8ba35f0f9fa63020",
+  "offset": 0.001541,
+  "margin": 0.230872
+ },
+ {
+  "id": "world-yanqi-guard",
+  "path": "/assets/officers/world-yanqi-guard.webp",
+  "frame": [
+   520,
+   430,
+   850,
+   0
+  ],
+  "side": 244,
+  "sha": "8b3c1e8397372ae1345a3623fb538b71cbfa22a2fe23737289b6ce7e1032e034",
+  "offset": 0.003007,
+  "margin": 0.304765
+ },
+ {
+  "id": "world-yediao-guard",
+  "path": "/assets/officers/world-yediao-guard.webp",
+  "frame": [
+   570,
+   425,
+   840,
+   0
+  ],
+  "side": 243,
+  "sha": "17402ea40e8f8eafc06253bbdc92e2c404a82ce393d410b7c44e0a8f22287384",
+  "offset": 0.001685,
+  "margin": 0.292001
+ },
+ {
+  "id": "world-yilou-guard",
+  "path": "/assets/officers/world-yilou-guard.webp",
+  "frame": [
+   540,
+   435,
+   800,
+   0
+  ],
+  "side": 242,
+  "sha": "1bdf854cc32a898c53fda2d9d981ab528e7cb3c57c61f43571a4dac04ac47467",
+  "offset": 0.001055,
+  "margin": 0.289953
+ },
+ {
+  "id": "world-yueban-guard",
+  "path": "/assets/officers/world-yueban-guard.webp",
+  "frame": [
+   555,
+   410,
+   810,
+   1
+  ],
+  "side": 242,
+  "sha": "c5c23f4168f26fa912e095e9d3989d2b619a6b4c086288b6f9fa50ed76ff4508",
+  "offset": 0.002716,
+  "margin": 0.280255
+ },
+ {
+  "id": "world-zhangbei-chief",
+  "path": "/assets/officers/world-zhangbei-chief.webp",
+  "frame": [
+   570,
+   355,
+   700,
+   1
+  ],
+  "side": 243,
+  "sha": "d0ad1a7c0016481882cdc7eddf8af69db096418caedcf3294eb6853347b2a3d4",
+  "offset": 0.00195,
+  "margin": 0.174366
+ },
+ {
+  "id": "world-zhangbei-guard",
+  "path": "/assets/officers/world-zhangbei-guard.webp",
+  "frame": [
+   535,
+   405,
+   800,
+   0
+  ],
+  "side": 242,
+  "sha": "428e5ebbb0f765d4595d9f518644c747305d24f4031d88a64c8d573779e9973b",
+  "offset": 0.0015,
+  "margin": 0.275797
+ },
+ {
+  "id": "world-zhangzhung-guard",
+  "path": "/assets/officers/world-zhangzhung-guard.webp",
+  "frame": [
+   560,
+   400,
+   790,
+   1
+  ],
+  "side": 305,
+  "sha": "2aae82b8bc281576e3158243b7b87d694351cbbb7f1f6d23f18989a10839939e",
+  "offset": 0.003062,
+  "margin": 0.295047
+ },
+ {
+  "id": "san14-candidate-0132",
+  "path": "/assets/court/rulers/san14-candidate-0132.webp",
+  "frame": [
+   565,
+   415,
+   690,
+   1
+  ],
+  "side": 410,
+  "sha": "9255669c2ef348a00f49e48c27a27756d9090ac0bd4014cd2a0cab2d5e7a2ad3",
+  "offset": 0.004004,
+  "margin": 0.215435
+ },
+ {
+  "id": "san14-candidate-0551",
+  "path": "/assets/court/rulers/san14-candidate-0551.webp",
+  "frame": [
+   505,
+   345,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "c4c1d4d3f95e7bd83f9fba81544d68b14989ea330487c59cfec3e3b3f14591fe",
+  "offset": 0.00318,
+  "margin": 0.321866
+ },
+ {
+  "id": "san14-candidate-0736",
+  "path": "/assets/court/rulers/san14-candidate-0736.webp",
+  "frame": [
+   500,
+   320,
+   590,
+   0
+  ],
+  "side": 408,
+  "sha": "125a3d553be2d9d795523715d0e8faf775f48b5dda24dd9e190a0f27e65d36e1",
+  "offset": 0.003517,
+  "margin": 0.271335
+ },
+ {
+  "id": "san14-candidate-0266",
+  "path": "/assets/court/rulers/san14-candidate-0266.webp",
+  "frame": [
+   510,
+   320,
+   630,
+   0
+  ],
+  "side": 408,
+  "sha": "b965090639abb242e51799f9e00e9caf7da32dc4b304a05594ead4c5cb05ab1b",
+  "offset": 0.001577,
+  "margin": 0.304216
+ },
+ {
+  "id": "san14-candidate-0925",
+  "path": "/assets/court/rulers/san14-candidate-0925.webp",
+  "frame": [
+   530,
+   360,
+   640,
+   0
+  ],
+  "side": 408,
+  "sha": "aec9f498cf827bfb0594d01b00aff137322071d36f59f514bd58f503b0e66180",
+  "offset": 0.004541,
+  "margin": 0.208096
+ },
+ {
+  "id": "san14-candidate-0694",
+  "path": "/assets/court/rulers/san14-candidate-0694.webp",
+  "frame": [
+   530,
+   340,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "071b3f4f2fc57c1e5a0e8b70d6e5702a94438eb2c44f2b65df9e87f1e9597f0f",
+  "offset": 0.004663,
+  "margin": 0.314365
+ },
+ {
+  "id": "historical-bian-zhang",
+  "path": "/assets/court/rulers/historical-bian-zhang.webp",
+  "frame": [
+   535,
+   370,
+   730,
+   0
+  ],
+  "side": 408,
+  "sha": "a48c0d856dcb36d91d98814efd034ffb9672d9e698f8d862b63c2c9262bf9f6b",
+  "offset": 0.00237,
+  "margin": 0.320402
+ },
+ {
+  "id": "historical-goguryeo-gogukcheon",
+  "path": "/assets/court/rulers/historical-goguryeo-gogukcheon.webp",
+  "frame": [
+   545,
+   355,
+   700,
+   1
+  ],
+  "side": 410,
+  "sha": "0195e8be61da64fd47c95d17248ad02d106ce520745a4e08712f1cf169074f06",
+  "offset": 0.002027,
+  "margin": 0.301357
+ },
+ {
+  "id": "san14-candidate-0201",
+  "path": "/assets/court/rulers/san14-candidate-0201.webp",
+  "frame": [
+   570,
+   350,
+   690,
+   0
+  ],
+  "side": 408,
+  "sha": "dcd1ff252db301e59e0b7275cf0189dae37bc2bb03f653650b2014f00a037be5",
+  "offset": 0.002942,
+  "margin": 0.235245
+ },
+ {
+  "id": "san14-candidate-0932",
+  "path": "/assets/court/rulers/san14-candidate-0932.webp",
+  "frame": [
+   495,
+   355,
+   700,
+   0
+  ],
+  "side": 408,
+  "sha": "90aab8bd329755af64363afb20af442871d38a905e46e264e82df8b165b7abf9",
+  "offset": 0.00225,
+  "margin": 0.251714
+ },
+ {
+  "id": "san14-candidate-0035",
+  "path": "/assets/court/rulers/san14-candidate-0035.webp",
+  "frame": [
+   490,
+   350,
+   690,
+   0
+  ],
+  "side": 410,
+  "sha": "529176e27872a5df4d2a51aa03faf6d72c5f6c3cf5527fb2917a0ff893e552f6",
+  "offset": 0.003931,
+  "margin": 0.288496
+ },
+ {
+  "id": "san14-candidate-0032",
+  "path": "/assets/court/rulers/san14-candidate-0032.webp",
+  "frame": [
+   540,
+   385,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "a459276079f56fc7cad6ab4a6f7947c0b8c39c34c04903f5c8c755f53dc33a9e",
+  "offset": 0.003164,
+  "margin": 0.237799
+ },
+ {
+  "id": "san14-candidate-0953",
+  "path": "/assets/court/rulers/san14-candidate-0953.webp",
+  "frame": [
+   560,
+   415,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "347860fc73eaa41f90bdeb5a3b7bbae90f859ad183057004e1d1e1c9a8ebd828",
+  "offset": 0.00455,
+  "margin": 0.249706
+ },
+ {
+  "id": "san14-candidate-0724",
+  "path": "/assets/court/rulers/san14-candidate-0724.webp",
+  "frame": [
+   505,
+   405,
+   710,
+   0
+  ],
+  "side": 408,
+  "sha": "ef6daa7a6dfd7c0470f5067a9370b32675894d89087aed1c2d1a4fc89b62f4b3",
+  "offset": 0.004393,
+  "margin": 0.28096
+ },
+ {
+  "id": "san14-candidate-0182",
+  "path": "/assets/court/rulers/san14-candidate-0182.webp",
+  "frame": [
+   525,
+   425,
+   700,
+   0
+  ],
+  "side": 408,
+  "sha": "5b70987dae2aa61cde7a57485319b58ce6e29ebe8a7346cd038363a76b1542ea",
+  "offset": 0.002509,
+  "margin": 0.28425
+ },
+ {
+  "id": "san14-candidate-0947",
+  "path": "/assets/court/rulers/san14-candidate-0947.webp",
+  "frame": [
+   490,
+   355,
+   660,
+   0
+  ],
+  "side": 408,
+  "sha": "b8c8af4db5e64ac4a6987e3bcba279ac077ffae14bbdeb983ed5b4cd1f2b1a51",
+  "offset": 0.003773,
+  "margin": 0.309508
+ },
+ {
+  "id": "san14-candidate-0647",
+  "path": "/assets/court/rulers/san14-candidate-0647.webp",
+  "frame": [
+   505,
+   370,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "8215f175f9ba0ad78dac7739a21d7e0d48c3756905ce8509866c3b43901dadaa",
+  "offset": 0.00189,
+  "margin": 0.251608
+ },
+ {
+  "id": "san14-candidate-0270",
+  "path": "/assets/court/rulers/san14-candidate-0270.webp",
+  "frame": [
+   530,
+   385,
+   740,
+   0
+  ],
+  "side": 408,
+  "sha": "f82a343eb4ed1a52deb4933d485d4b92dde7ec8f7bae281375df414767a5cdc4",
+  "offset": 0.002086,
+  "margin": 0.268505
+ },
+ {
+  "id": "san14-candidate-0024",
+  "path": "/assets/court/rulers/san14-candidate-0024.webp",
+  "frame": [
+   520,
+   415,
+   640,
+   0
+  ],
+  "side": 408,
+  "sha": "669acbd071d46d04fb6fa24a2a198b7e001748f5f5d31b23a45c6dbd83520b68",
+  "offset": 0.001531,
+  "margin": 0.242588
+ },
+ {
+  "id": "san14-candidate-0938",
+  "path": "/assets/court/rulers/san14-candidate-0938.webp",
+  "frame": [
+   560,
+   405,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "8c3659da078ab97a217442a7b65bcf0a160474cff9f7ba502e26649532c90e27",
+  "offset": 0.001085,
+  "margin": 0.262132
+ },
+ {
+  "id": "san14-candidate-0987",
+  "path": "/assets/court/rulers/san14-candidate-0987.webp",
+  "frame": [
+   480,
+   430,
+   620,
+   0
+  ],
+  "side": 408,
+  "sha": "c0cae8c850383da45d6be8d058ea8483771516e801fbfcc675a9f9eb9ffcb5f0",
+  "offset": 0.003619,
+  "margin": 0.25497
+ },
+ {
+  "id": "san14-candidate-0893",
+  "path": "/assets/court/rulers/san14-candidate-0893.webp",
+  "frame": [
+   540,
+   425,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "2239ee8846086aabf205b1c9485ae0809f967ea422d4611989ad8c59da905157",
+  "offset": 0.0025,
+  "margin": 0.228134
+ },
+ {
+  "id": "san14-candidate-0638",
+  "path": "/assets/court/rulers/san14-candidate-0638.webp",
+  "frame": [
+   485,
+   370,
+   730,
+   0
+  ],
+  "side": 619,
+  "sha": "6777cdcaa21ecc162401a4eb5cebb23fe7c2021f96f08fda5e5309722f78450b",
+  "offset": 0.003247,
+  "margin": 0.26714
+ },
+ {
+  "id": "san14-candidate-0740",
+  "path": "/assets/court/rulers/san14-candidate-0740.webp",
+  "frame": [
+   510,
+   340,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "e25cd02bbfd2ae7e5bf1c1211adf3d8d8030224a52b13b76444352df8ac7ad5a",
+  "offset": 0.002323,
+  "margin": 0.321212
+ },
+ {
+  "id": "san14-candidate-0091",
+  "path": "/assets/court/rulers/san14-candidate-0091.webp",
+  "frame": [
+   500,
+   360,
+   660,
+   0
+  ],
+  "side": 408,
+  "sha": "83a67c4e304412425ae0e9338549c58a473b9914011846acf64c052bd5b07f3c",
+  "offset": 0.001871,
+  "margin": 0.303703
+ },
+ {
+  "id": "san14-candidate-0525",
+  "path": "/assets/court/rulers/san14-candidate-0525.webp",
+  "frame": [
+   510,
+   370,
+   720,
+   0
+  ],
+  "side": 619,
+  "sha": "28a61d2c85737c99e96c3d75879df31db7188557336858bd0e1ebe6d5809aa97",
+  "offset": 0.002031,
+  "margin": 0.302995
+ },
+ {
+  "id": "san14-candidate-0996",
+  "path": "/assets/court/rulers/san14-candidate-0996.webp",
+  "frame": [
+   520,
+   390,
+   700,
+   0
+  ],
+  "side": 410,
+  "sha": "6d95716aaa4868b46791424cfb91bf2f6bbbcd2f10ef39307868ec8582a43cbe",
+  "offset": 0.003114,
+  "margin": 0.29208
+ },
+ {
+  "id": "san14-candidate-0769",
+  "path": "/assets/court/rulers/san14-candidate-0769.webp",
+  "frame": [
+   465,
+   330,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "626bf14057468c361f06165614c9cbaf5addbac5a45bc1f9d943575d85f62db6",
+  "offset": 0.004048,
+  "margin": 0.306837
+ },
+ {
+  "id": "san14-candidate-0158",
+  "path": "/assets/court/rulers/san14-candidate-0158.webp",
+  "frame": [
+   510,
+   385,
+   610,
+   1
+  ],
+  "side": 408,
+  "sha": "8a14a93610850c5c65864c28fa03a151be910b7c2c04140bee02f7c9a9634d08",
+  "offset": 0.00334,
+  "margin": 0.293678
+ },
+ {
+  "id": "san14-candidate-0223",
+  "path": "/assets/court/rulers/san14-candidate-0223.webp",
+  "frame": [
+   510,
+   355,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "6493f5369484aaf689fbe5594095216a15977bef5225ca3dafbe62f408d05bf8",
+  "offset": 0.002575,
+  "margin": 0.317556
+ },
+ {
+  "id": "san14-candidate-0949",
+  "path": "/assets/court/rulers/san14-candidate-0949.webp",
+  "frame": [
+   550,
+   410,
+   730,
+   0
+  ],
+  "side": 408,
+  "sha": "993639bf9d66f28cd82b7c42c5be22c499e4ac4bda27beb7b8842af11799e9d2",
+  "offset": 0.001973,
+  "margin": 0.270291
+ },
+ {
+  "id": "san14-candidate-0526",
+  "path": "/assets/court/rulers/san14-candidate-0526.webp",
+  "frame": [
+   470,
+   405,
+   490,
+   0
+  ],
+  "side": 1254,
+  "sha": "caff289226e72264ab8bd3951ab0535b7ac1df6b5b1c9ee2a271f2315557abb0",
+  "offset": 0.004745,
+  "margin": 0.242449
+ },
+ {
+  "id": "san14-candidate-0263",
+  "path": "/assets/court/rulers/san14-candidate-0263.webp",
+  "frame": [
+   545,
+   380,
+   720,
+   1
+  ],
+  "side": 408,
+  "sha": "39f6fd2fe5cf612222f698b0b34a5e4059ec8cfc3329f1b20c1b28795ed13978",
+  "offset": 0.002701,
+  "margin": 0.248724
+ },
+ {
+  "id": "san14-candidate-0945",
+  "path": "/assets/court/rulers/san14-candidate-0945.webp",
+  "frame": [
+   480,
+   440,
+   510,
+   0
+  ],
+  "side": 1254,
+  "sha": "4f0d9b70b06b7cfad17e6688c04457cc8674f73818ffbcbbe46ef571efe2eb77",
+  "offset": 0.003848,
+  "margin": 0.301581
+ },
+ {
+  "id": "san14-candidate-0845",
+  "path": "/assets/court/rulers/san14-candidate-0845.webp",
+  "frame": [
+   525,
+   365,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "04eccedf0aabb62fdc19791dc0f4287b1a342d4b85db9de73486de2db13172a0",
+  "offset": 0.00389,
+  "margin": 0.24028
+ },
+ {
+  "id": "san14-candidate-0262",
+  "path": "/assets/court/rulers/san14-candidate-0262.webp",
+  "frame": [
+   565,
+   395,
+   710,
+   1
+  ],
+  "side": 410,
+  "sha": "a5fb16f76410a7b5908a55588f8243939260afc444cdf61fbadaa020f6ead5ae",
+  "offset": 0.002803,
+  "margin": 0.258275
+ },
+ {
+  "id": "historical-goguryeo-dongcheon",
+  "path": "/assets/court/rulers/historical-goguryeo-dongcheon.webp",
+  "frame": [
+   490,
+   375,
+   710,
+   0
+  ],
+  "side": 408,
+  "sha": "a5fa4a3a480fdc7f798980c5ba9d7d14f32c305c0e403a038f1bdfe96a234488",
+  "offset": 0.001717,
+  "margin": 0.239366
+ },
+ {
+  "id": "san14-candidate-0529",
+  "path": "/assets/court/rulers/san14-candidate-0529.webp",
+  "frame": [
+   515,
+   450,
+   510,
+   1
+  ],
+  "side": 627,
+  "sha": "02df1cd537c94c6d54426ff61a732d91fd7c1c8c3aa90a37df0482a6b1e69c88",
+  "offset": 0.0019,
+  "margin": 0.248456
+ },
+ {
+  "id": "historical-goguryeo-jungcheon",
+  "path": "/assets/court/rulers/historical-goguryeo-jungcheon.webp",
+  "frame": [
+   525,
+   390,
+   690,
+   0
+  ],
+  "side": 408,
+  "sha": "bc7dcccc29083f9fea55f51a32cfd654253efcdc559acaad23609e3ecf6ec054",
+  "offset": 0.001333,
+  "margin": 0.314837
+ },
+ {
+  "id": "san14-candidate-0503",
+  "path": "/assets/court/rulers/san14-candidate-0503.webp",
+  "frame": [
+   500,
+   360,
+   660,
+   1
+  ],
+  "side": 408,
+  "sha": "aa22858d073cdce95dbf9336f15c47f64431b04c99a058ccb6a6dccb5650fff2",
+  "offset": 0.002235,
+  "margin": 0.305057
+ },
+ {
+  "id": "historical-lu-xing",
+  "path": "/assets/court/rulers/historical-lu-xing.webp",
+  "frame": [
+   465,
+   370,
+   730,
+   0
+  ],
+  "side": 408,
+  "sha": "da1eac7c61572811d8229ba25ef97e04c1445d4817099ef1a1960981edc37c91",
+  "offset": 0.002945,
+  "margin": 0.208348
+ },
+ {
+  "id": "san14-candidate-0106",
+  "path": "/assets/court/rulers/san14-candidate-0106.webp",
+  "frame": [
+   470,
+   390,
+   640,
+   0
+  ],
+  "side": 877,
+  "sha": "a521e73d4c6b3f026037611bba8baf73d7e1e613e04f00a21bd3f5c28c7553aa",
+  "offset": 0.001338,
+  "margin": 0.242891
+ },
+ {
+  "id": "world-yueban-chief",
+  "path": "/assets/court/rulers/world-yueban-chief.webp",
+  "frame": [
+   540,
+   340,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "1078ff89c1062da8d32faf31ab491066deeaf976b0a76175d028580c97556d28",
+  "offset": 0.0025,
+  "margin": 0.281604
+ },
+ {
+  "id": "world-cheshi-chief",
+  "path": "/assets/court/rulers/world-cheshi-chief.webp",
+  "frame": [
+   510,
+   340,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "a286086cbb5a428ef271e989ddfe49b19b2cdde299ccc04c920ca984070731c2",
+  "offset": 0.004577,
+  "margin": 0.291904
+ },
+ {
+  "id": "world-shule-chief",
+  "path": "/assets/court/rulers/world-shule-chief.webp",
+  "frame": [
+   555,
+   365,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "616619f259a999e9e3834378869bfb0f30aede594379a1948b1345c25d2519ff",
+  "offset": 0.004246,
+  "margin": 0.271811
+ },
+ {
+  "id": "world-yanqi-chief",
+  "path": "/assets/court/rulers/world-yanqi-chief.webp",
+  "frame": [
+   585,
+   340,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "f32d8b11abc6520bf8f849d87590b63837c336cb21d65716959081e8a51f5e1d",
+  "offset": 0.002799,
+  "margin": 0.239198
+ },
+ {
+  "id": "world-xiyu-chief",
+  "path": "/assets/court/rulers/world-xiyu-chief.webp",
+  "frame": [
+   450,
+   375,
+   670,
+   0
+  ],
+  "side": 408,
+  "sha": "74d60e0a800217fa70c6ca10d11c83d393d747236d40f4a5fd644df2b1a440e4",
+  "offset": 0.002174,
+  "margin": 0.253843
+ },
+ {
+  "id": "world-yutian-chief",
+  "path": "/assets/court/rulers/world-yutian-chief.webp",
+  "frame": [
+   520,
+   365,
+   690,
+   0
+  ],
+  "side": 408,
+  "sha": "184a441ba328756946178f6021bc50a3ca97f14976581533e23855a519822f35",
+  "offset": 0.002703,
+  "margin": 0.270444
+ },
+ {
+  "id": "world-wucha-chief",
+  "path": "/assets/court/rulers/world-wucha-chief.webp",
+  "frame": [
+   450,
+   375,
+   730,
+   0
+  ],
+  "side": 408,
+  "sha": "df96fa5cf5a138efe64e0e7f1dc33edddc360016ad507856705d55fb45d4428c",
+  "offset": 0.002274,
+  "margin": 0.253219
+ },
+ {
+  "id": "world-shanshan-chief",
+  "path": "/assets/court/rulers/world-shanshan-chief.webp",
+  "frame": [
+   520,
+   375,
+   710,
+   1
+  ],
+  "side": 408,
+  "sha": "97defe4d37f4e0c8c0ab5a36f94fee6e91607e7d24d92cbb857dbc1eb2abc01e",
+  "offset": 0.002042,
+  "margin": 0.25787
+ },
+ {
+  "id": "world-iki-chief",
+  "path": "/assets/court/rulers/world-iki-chief.webp",
+  "frame": [
+   570,
+   380,
+   730,
+   0
+  ],
+  "side": 410,
+  "sha": "3cfda796ac3428e125c7013990f813fa47a8e29a81f5d233e28b164e452a2449",
+  "offset": 0.003158,
+  "margin": 0.222705
+ },
+ {
+  "id": "world-matsura-chief",
+  "path": "/assets/court/rulers/world-matsura-chief.webp",
+  "frame": [
+   535,
+   370,
+   730,
+   0
+  ],
+  "side": 410,
+  "sha": "75c96f8174059939b15b2877bfc47ea683ae6790c49f869fc13b8d87134f0bc8",
+  "offset": 0.004195,
+  "margin": 0.273022
+ },
+ {
+  "id": "world-kuna-chief",
+  "path": "/assets/court/rulers/world-kuna-chief.webp",
+  "frame": [
+   620,
+   375,
+   690,
+   0
+  ],
+  "side": 410,
+  "sha": "259f904f5b3e24c8f92cf7dc72d56008c1f4b277f4eed3a7ef93780b8987ec10",
+  "offset": 0.001428,
+  "margin": 0.21577
+ },
+ {
+  "id": "world-linyi-chief",
+  "path": "/assets/court/rulers/world-linyi-chief.webp",
+  "frame": [
+   465,
+   350,
+   660,
+   0
+  ],
+  "side": 408,
+  "sha": "fb12a44e4d792f50866de6732a2347a283f9b0c87c64b14f75a38a7412934523",
+  "offset": 0.003341,
+  "margin": 0.224792
+ },
+ {
+  "id": "world-shan-chief",
+  "path": "/assets/court/rulers/world-shan-chief.webp",
+  "frame": [
+   495,
+   335,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "eb06959dc6514e36220fae4793de0c9befc6f4cb7743761f5953105798306f11",
+  "offset": 0.003981,
+  "margin": 0.29424
+ },
+ {
+  "id": "world-pyu-chief",
+  "path": "/assets/court/rulers/world-pyu-chief.webp",
+  "frame": [
+   460,
+   405,
+   650,
+   0
+  ],
+  "side": 408,
+  "sha": "def5846a8e65f8df6ebfe4116094cd44ecd6cf8a35a1f837dda155d7a48b93da",
+  "offset": 0.001933,
+  "margin": 0.232519
+ },
+ {
+  "id": "world-dunxun-chief",
+  "path": "/assets/court/rulers/world-dunxun-chief.webp",
+  "frame": [
+   470,
+   400,
+   690,
+   0
+  ],
+  "side": 408,
+  "sha": "0992cc4213e02511d85eaa6cda3e17f3f5839c12757974fe1ca3ddfa0ae4e98a",
+  "offset": 0.001094,
+  "margin": 0.229629
+ },
+ {
+  "id": "world-panpan-chief",
+  "path": "/assets/court/rulers/world-panpan-chief.webp",
+  "frame": [
+   550,
+   420,
+   690,
+   0
+  ],
+  "side": 408,
+  "sha": "2194190588b5544119b1685ce44abc4b69776190b4cf1996ad8a745ee8d6e758",
+  "offset": 0.004293,
+  "margin": 0.238958
+ },
+ {
+  "id": "world-yediao-chief",
+  "path": "/assets/court/rulers/world-yediao-chief.webp",
+  "frame": [
+   480,
+   345,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "d564a13faf843db9cb4e0dd37c3c635bb984c486cd8624a6dc57244b6d29e72f",
+  "offset": 0.002583,
+  "margin": 0.247491
+ },
+ {
+  "id": "world-tamralipti-chief",
+  "path": "/assets/court/rulers/world-tamralipti-chief.webp",
+  "frame": [
+   470,
+   380,
+   730,
+   0
+  ],
+  "side": 410,
+  "sha": "836fa9508582969cc5a28e93896d8f38ff1798c12eada90a2270364ab2121c71",
+  "offset": 0.001603,
+  "margin": 0.231567
+ },
+ {
+  "id": "world-buyeo-chief",
+  "path": "/assets/court/rulers/world-buyeo-chief.webp",
+  "frame": [
+   520,
+   310,
+   610,
+   1
+  ],
+  "side": 408,
+  "sha": "234aeb97948883b2de557c8c934c4310728c71a43c04e8bf85765ed19064803f",
+  "offset": 0.00109,
+  "margin": 0.28877
+ },
+ {
+  "id": "world-yilou-chief",
+  "path": "/assets/court/rulers/world-yilou-chief.webp",
+  "frame": [
+   565,
+   345,
+   680,
+   1
+  ],
+  "side": 408,
+  "sha": "7a4cc90d9c90d9e5d9ce7b4cd5ccaf0091d6956f77e6a24026c9179b7fbee5d4",
+  "offset": 0.001993,
+  "margin": 0.25171
+ },
+ {
+  "id": "world-dongye-chief",
+  "path": "/assets/court/rulers/world-dongye-chief.webp",
+  "frame": [
+   535,
+   345,
+   680,
+   1
+  ],
+  "side": 408,
+  "sha": "20d5f0a8ad3777a5281f2f51e760b5ddecd4e935d938a1de36bbfff8836cb174",
+  "offset": 0.002544,
+  "margin": 0.251388
+ },
+ {
+  "id": "world-baekje-chief",
+  "path": "/assets/court/rulers/world-baekje-chief.webp",
+  "frame": [
+   490,
+   335,
+   630,
+   0
+  ],
+  "side": 408,
+  "sha": "8e4766844e35e0cd2b51f2e2804aca402c7b6455e5bc8bf643d69dc1735dc387",
+  "offset": 0.004415,
+  "margin": 0.316101
+ },
+ {
+  "id": "world-mokji-chief",
+  "path": "/assets/court/rulers/world-mokji-chief.webp",
+  "frame": [
+   565,
+   375,
+   680,
+   0
+  ],
+  "side": 408,
+  "sha": "c5409f323602db7dcb5524720258c430f3c5f095387a6fa9d980b4e90dc79b72",
+  "offset": 0.002647,
+  "margin": 0.230735
+ },
+ {
+  "id": "world-liangshao-chief",
+  "path": "/assets/court/rulers/world-liangshao-chief.webp",
+  "frame": [
+   495,
+   335,
+   660,
+   0
+  ],
+  "side": 408,
+  "sha": "d6af1d0d61c55767019f59e433792fa5a1cabc77ac1f63e8040f5aa7c07fdc01",
+  "offset": 0.004062,
+  "margin": 0.27518
+ },
+ {
+  "id": "historical-goguryeo-queen-u",
+  "path": "/assets/officers/later/historical-goguryeo-queen-u.webp",
+  "frame": [
+   560,
+   430,
+   770,
+   0
+  ],
+  "side": 619,
+  "sha": "5b3125e0f85bb53482a2c870973f804ce271de6be36deb5371064e0a7bb16d13",
+  "offset": 0.002492,
+  "margin": 0.28306
+ },
+ {
+  "id": "san14-candidate-0044",
+  "path": "/assets/officers/later/san14-candidate-0044.webp",
+  "frame": [
+   505,
+   430,
+   830,
+   1
+  ],
+  "side": 410,
+  "sha": "a8a2be7611867d3100f03213d0d8f2e254e3ffb13a8bbe4d63e83a0d83803c75",
+  "offset": 0.001319,
+  "margin": 0.294224
+ },
+ {
+  "id": "san14-candidate-0055",
+  "path": "/assets/officers/later/san14-candidate-0055.webp",
+  "frame": [
+   545,
+   445,
+   880,
+   1
+  ],
+  "side": 243,
+  "sha": "f055d50e2445a23de8d7c63e410040bb3dadc8dea37681ab96d3ad355a93a576",
+  "offset": 0.000739,
+  "margin": 0.276001
+ },
+ {
+  "id": "san14-candidate-0172",
+  "path": "/assets/officers/later/san14-candidate-0172.webp",
+  "frame": [
+   495,
+   450,
+   880,
+   0
+  ],
+  "side": 410,
+  "sha": "e3d4639df6ec95688c32217711ace899e6d794cc8c77b7dc02f34913d3c3fb91",
+  "offset": 0.001136,
+  "margin": 0.327251
+ },
+ {
+  "id": "san14-candidate-0250",
+  "path": "/assets/officers/later/san14-candidate-0250.webp",
+  "frame": [
+   565,
+   450,
+   860,
+   0
+  ],
+  "side": 410,
+  "sha": "862a09d13619bb233c5f35e408445885a67446db202e96764a0fc91414181bd8",
+  "offset": 0.002023,
+  "margin": 0.277093
+ },
+ {
+  "id": "san14-candidate-0332",
+  "path": "/assets/officers/later/san14-candidate-0332.webp",
+  "frame": [
+   515,
+   435,
+   840,
+   0
+  ],
+  "side": 619,
+  "sha": "b843e9004b2c87f04839edf10e8a70cce836b712760f43a1f83c11180679a102",
+  "offset": 0.003125,
+  "margin": 0.301176
+ },
+ {
+  "id": "san14-candidate-0335",
+  "path": "/assets/officers/later/san14-candidate-0335.webp",
+  "frame": [
+   585,
+   420,
+   820,
+   0
+  ],
+  "side": 243,
+  "sha": "d1efe457589e659a7a8f6d58d593869696788bf1344434d42ee6549e01a58179",
+  "offset": 0.002165,
+  "margin": 0.167523
+ },
+ {
+  "id": "san14-candidate-0559",
+  "path": "/assets/officers/later/san14-candidate-0559.webp",
+  "frame": [
+   535,
+   450,
+   880,
+   0
+  ],
+  "side": 410,
+  "sha": "a58c4a42ab273aeff0c06fc46789bfda422775886ebe6a4a93fa983f3349e6dd",
+  "offset": 0.001494,
+  "margin": 0.288047
+ },
+ {
+  "id": "san14-candidate-0596",
+  "path": "/assets/officers/later/san14-candidate-0596.webp",
+  "frame": [
+   535,
+   370,
+   680,
+   1
+  ],
+  "side": 619,
+  "sha": "6d91cc076ffef7aa51aa2a22c941f85d1f12e497fe5ed946d1ea3d1e7f039c18",
+  "offset": 0.002338,
+  "margin": 0.273925
+ },
+ {
+  "id": "san14-candidate-0615",
+  "path": "/assets/officers/later/san14-candidate-0615.webp",
+  "frame": [
+   530,
+   425,
+   840,
+   0
+  ],
+  "side": 243,
+  "sha": "b9266407a0c206b46a0d6421cde811e9667e671cfd11ae3e679b886b955cee08",
+  "offset": 0.00172,
+  "margin": 0.275149
+ },
+ {
+  "id": "san14-candidate-0960",
+  "path": "/assets/officers/later/san14-candidate-0960.webp",
+  "frame": [
+   535,
+   445,
+   880,
+   0
+  ],
+  "side": 410,
+  "sha": "128ffc0bd5497d97f58a93973920c07d3b2d1fbbab9cc8fcb9b35bf0424e58ef",
+  "offset": 0.001094,
+  "margin": 0.298125
+ },
+ {
+  "id": "san14-candidate-0994",
+  "path": "/assets/officers/later/san14-candidate-0994.webp",
+  "frame": [
+   515,
+   445,
+   880,
+   0
+  ],
+  "side": 243,
+  "sha": "e03ae4bf43b72f2e5a536b9355f6c7dca0351a1925908939944ded960dcfcda8",
+  "offset": 0.002315,
+  "margin": 0.282749
+ },
+ {
+  "id": "san14-candidate-0091",
+  "path": "/assets/court/rulers/later/san14-candidate-0091.webp",
+  "frame": [
+   510,
+   365,
+   700,
+   0
+  ],
+  "side": 619,
+  "sha": "c3543cdcad4664839b0800d1c2de354c550dee20c0028da166c60de0d3102d0d",
+  "offset": 0.003314,
+  "margin": 0.30383
+ },
+ {
+  "id": "san14-candidate-0032@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0032.webp",
+  "frame": [
+   505,
+   335,
+   480,
+   0
+  ],
+  "side": 1254,
+  "sha": "a1e012908076ed123b4909dcb45cf3f0210778621d43462f52ed6ccdd83f8aa5",
+  "offset": 0.003138,
+  "margin": 0.25138
+ },
+ {
+  "id": "san14-candidate-0521@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0521.webp",
+  "frame": [
+   510,
+   345,
+   480,
+   1
+  ],
+  "side": 1254,
+  "sha": "0d71c24cba08ebd0b2f86d365483e3ba28957b483ce49c219dd9a1b57360c444",
+  "offset": 0.005299,
+  "margin": 0.315352
+ }
+]

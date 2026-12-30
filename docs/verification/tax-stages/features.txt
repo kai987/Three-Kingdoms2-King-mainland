@@ -1,0 +1,20 @@
+test_batch_one_book_noop_rejection_and_rolling_limit (test_remake_tax_stages.TaxStages.test_batch_one_book_noop_rejection_and_rolling_limit) ... ok
+test_debt_survives_capture_requires_acceptance_and_waits_for_surplus (test_remake_tax_stages.TaxStages.test_debt_survives_capture_requires_acceptance_and_waits_for_surplus) ... ok
+test_disaster_remission_never_reduces_market_or_restores_lost_crop (test_remake_tax_stages.TaxStages.test_disaster_remission_never_reduces_market_or_restores_lost_crop) ... ok
+test_district_excludes_other_cities_and_requires_membership (test_remake_tax_stages.TaxStages.test_district_excludes_other_cities_and_requires_membership) ... ok
+test_front_only_war_ends_and_never_extends_when_changing_cloth (test_remake_tax_stages.TaxStages.test_front_only_war_ends_and_never_extends_when_changing_cloth) ... ok
+test_full_granary_private_food_and_estate_excluded (test_remake_tax_stages.TaxStages.test_full_granary_private_food_and_estate_excluded) ... ok
+test_gate_legacy_stage_and_forged_inputs (test_remake_tax_stages.TaxStages.test_gate_legacy_stage_and_forged_inputs) ... ok
+test_pledged_grain_not_available_for_repayment (test_remake_tax_stages.TaxStages.test_pledged_grain_not_available_for_repayment) ... ok
+test_preview_pure_and_same_turn_silk_respects_pending_stock (test_remake_tax_stages.TaxStages.test_preview_pure_and_same_turn_silk_respects_pending_stock) ... ok
+test_quote_cache_scoped_to_one_view_and_next_action_reads_new_stock (test_remake_tax_stages.TaxStages.test_quote_cache_scoped_to_one_view_and_next_action_reads_new_stock) ... ok
+test_real_damage_triggers_only_when_enabled_no_double_reduction (test_remake_tax_stages.TaxStages.test_real_damage_triggers_only_when_enabled_no_double_reduction) ... ok
+test_real_month_once_in_player_and_observer_and_load_receipt (test_remake_tax_stages.TaxStages.test_real_month_once_in_player_and_observer_and_load_receipt) ... ok
+test_resident_shortfall_no_military_withdrawal (test_remake_tax_stages.TaxStages.test_resident_shortfall_no_military_withdrawal) ... ok
+test_silk_post_and_grain_conservation (test_remake_tax_stages.TaxStages.test_silk_post_and_grain_conservation) ... ok
+test_war_loan_and_three_installments_no_bonus_on_principal (test_remake_tax_stages.TaxStages.test_war_loan_and_three_installments_no_bonus_on_principal) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 25.019s
+
+OK

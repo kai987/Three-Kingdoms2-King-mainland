@@ -1,0 +1,780 @@
+188-06 18402 active 360 complete 3.4
+184-02 20810 active 360 complete 3.7
+184-02 18402 active 360 complete 3.9
+190-01 20810 active 360 complete 4.9
+191-10 20810 active 360 complete 4.9
+191-10 18402 active 360 complete 5.0
+197-07 20810 active 360 complete 5.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+188-06 20810 active 313 error 15.2
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+194-06 18402 active 261 error 16.6
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+190-01 18402 active 326 error 17.3
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+196-06 18402 active 321 error 17.4
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+194-06 20810 active 313 error 17.7
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+196-06 20810 active 277 error 17.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+197-07 18402 active 284 error 17.2
+200-01 20810 active 360 complete 5.7
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+198-03 18402 active 288 error 17.4
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+198-03 20810 active 280 error 17.3
+207-09 18402 active 360 complete 6.3
+207-09 20810 active 360 complete 6.3
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+200-01 18402 active 278 error 18.1
+208-10 20810 active 360 complete 5.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+201-05 18402 active 286 error 18.1
+209-06 20810 active 360 complete 6.1
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+202-06 18402 active 285 error 17.7
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+201-05 20810 active 278 error 18.0
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+202-06 20810 active 325 error 18.2
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+208-10 18402 active 281 error 17.8
+211-07-tongguan 20810 active 360 complete 5.6
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+209-06 18402 active 273 error 16.9
+215-08 18402 active 360 complete 5.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+210-11 18402 active 328 error 17.0
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+211-07-tongguan 18402 active 284 error 16.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+210-11 20810 active 284 error 16.6
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+212-06 18402 active 309 error 17.1
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+212-12 18402 active 291 error 16.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+212-06 20810 active 289 error 17.4
+217-07 20810 active 360 complete 6.1
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+212-12 20810 active 295 error 17.0
+225-07 20810 active 360 complete 6.2
+225-07 18402 active 360 complete 6.3
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+215-08 20810 active 263 error 17.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+217-07 18402 active 284 error 17.4
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+219-07 18402 active 260 error 16.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+219-07 20810 active 312 error 17.6
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+221-07 18402 active 260 error 18.1
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+221-07 20810 active 300 error 18.3
+235-01 20810 active 360 complete 6.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+227-02 18402 active 265 error 18.5
+238-01 20810 active 360 complete 6.7
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+234-02 18402 active 301 error 18.9
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+227-02 20810 active 305 error 19.2
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+234-02 20810 active 293 error 19.2
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+235-01 18402 active 326 error 19.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+238-01 18402 active 278 error 18.5
+279-11 18402 active 360 complete 5.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+249-01 18402 active 302 error 17.4
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+263-05 18402 active 322 error 17.1
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+249-01 20810 active 306 error 17.4
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+263-05 20810 active 302 error 15.5
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/perf31/base/source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "build/perf31/base/source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "build/perf31/base/source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+279-11 20810 active 272 error 14.8

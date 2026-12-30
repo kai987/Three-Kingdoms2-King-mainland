@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国战役 · 琅邪桥头与新河西口 · 实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c1b;color:#f7e6c6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1137px,94%);margin:2.8vh auto}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(23px,3vw,34px)/1.3 "Kaiti SC",serif;margin:5px 0 10px;letter-spacing:.06em}
+a{color:#edca8c;text-decoration:none;border-bottom:1px solid #ac8654}
+small,footer{color:#bbbead;font-size:14px}
+nav{justify-content:flex-start;gap:6px;margin:12px 0}
+button{padding:6px 18px;background:#0d2826;color:inherit;border:1px solid #7a6d4b;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#e9c889;color:#211b11;border-color:#ffedc5}
+figure{margin:0;position:relative;isolation:isolate;border:1px solid #bd9960;--cut:47%;background:#152924}
+.frame{overflow:hidden}
+img{width:100%;display:block;pointer-events:none;transform-origin:var(--x) var(--y)}
+.zoom img{transform:scale(var(--zoom,2.05))}
+#zoom{margin-left:auto}
+header a{margin-left:3px}
+@media(max-width:680px){#zoom{margin-left:0;padding:5px 14px}header div{width:100%}}
+#previous{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);background:#ffedb7;width:2px;box-shadow:0 0 6px #28200c}
+#bar::after{content:'‹  ›';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);white-space:pre;background:#16281ff0;border:1px solid #ffe7a6;border-radius:50%;width:34px;line-height:34px;text-align:center;font-size:19px}
+figure b{position:absolute;background:#051c1af0;bottom:12px;padding:4px 14px;font-weight:500;pointer-events:none;border:1px solid #b79a6c}
+#left{left:12px}#right{right:12px}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+figure:has(:focus-visible){outline:2px solid #efcca0;outline-offset:3px}
+p{margin:8px 0 13px}
+footer{margin-top:12px;gap:5px}
+@media(max-width:680px){button{flex:auto;padding:6px 4px}figure b{font-size:12px;padding:3px 6px;bottom:5px}#left{left:5px}#right{right:5px}p,footer{font-size:14px}header{gap:2px}}
+details{margin-top:20px;border-top:1px solid #866634;padding:14px 0 35px}
+summary{cursor:pointer;color:#f1ce8e;font-size:19px}
+#filter,#edition{background:#16322e;border:1px solid #9c8353;color:inherit;padding:6px;font:inherit}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{border-bottom:1px solid #3d5044;padding:7px 3px}
+th{color:#d7b478;font-weight:500}
+td:nth-child(4){color:#f3cf82}
+@media(max-width:680px){table{font-size:13px}td:last-child,th:last-child{display:none}#zoom{margin-left:0}header a{margin-right:4px}nav{display:grid;grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+ <header><div><small id="scenario">建安十三年十月　·　赤壁之战　/　全域</small><h1>琅邪桥头与新河西口 · 实机对照</h1></div><a href="#audit">核对 11 对道路 ↓</a><button id="zoom" aria-pressed="true">查看全景</button><a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">进入游戏 ↗</a></header>
+ <nav aria-label="查看地区"></nav>
+ <p id="note" aria-live="polite"></p>
+ <figure>
+  <div class="frame"><img id="after" alt="3.24 调整后"></div><div id="previous" class="frame"><img id="before" alt="调整前的路网"></div>
+  <div id="bar"></div><b id="left">3.23　调整前</b><b id="right">3.24　调整后</b>
+  <input type="range" min="0" max="100" value="47" aria-label="原路画面所占百分比">
+ </figure>
+ <footer><span>拖动分隔线或用方向键对照，双击画面恢复居中。</span><span>同一剧本开局　·　隐藏城名牌　·　关闭势力色</span></footer>
+ <p>琅邪东侧三座桥合为一座，左侧另一条河上的桥保留。右北平南侧的新河在竣工后接入西边河流。游戏内的城名牌照常显示。</p>
+ <details id="audit">
+  <summary>赤壁全域 · 11 对相邻道路核对表</summary>
+  <p>合并 7 对，保留 4 对。累计并行长度从 97.5 降到 25.25 个地图单位。城池坐标、河流走向和城际通行关系保持原样。</p>
+  <p>沿同一岔口两侧每隔 0.25 个地图单位比较，间距不超过 2、持续至少 4 才计入。表中 0 表示已退出筛选。近城按原地理坐标标注，部分郡在本剧本尚未设立。</p>
+  <label>筛选　<select id="filter"><option value="">全部</option><option>共用</option><option>保留</option></select></label>　<small id="total"></small>
+  <table><thead><tr><th>序号</th><th>近城</th><th>原长</th><th>处理</th><th>现长</th><th>依据</th><th>原路口坐标</th></tr></thead><tbody></tbody></table>
+ </details>
+ <details id="angles"><summary>赤壁全域 · 34 处仍大于 45° 的岔口</summary>
+ <p>列出各路口最小夹角。城距为路口到原城池坐标的距离，零表示旧路口就在城池锚点。地表按路口和周围 2 个地图单位采样。</p>
+ <table><thead><tr><th>近城</th><th>夹角</th><th>支路</th><th>城距</th><th>地表</th><th>坐标</th></tr></thead><tbody id="angleRows"></tbody></table></details>
+</main>
+<script>
+const rows=[
+ ['langya','琅邪','沿右侧河道看桥头。原先道路来回跨河三次，现在两岸各自汇合，共用南边的桥。',51,52,2.65],
+ ['youbeiping','右北平','看渔阳东南的小船下方。新河西端沿弧线接入原河，在游戏中于建安十一年十一月竣工。',42,44,2.35],
+ ['mathura','秣菟罗','出城共用一座桥，沿东岸山脚前行，到开阔地后再分向东和东南。',67,55,1.75],
+ ['wusun','乌孙','沿湖岸共用山路，穿过狭口前再分流。',54,46,2.25],
+ ['yidu','宜都','夷陵西南，原先叠在一起的两座桥改为一座。到对岸后再分岔。',53,45,2.55],
+ ['xiangdong','湘东','分岔口移至山脚，沿缓弯接回两条支路。',50,50,2.55],
+ ['runan','汝南','两条来路共用一段，再分向不同渡口。',51,55,2.45],
+ ['qichun','蕲春','进城前先共用一段弯道，往西南的道路在城外分开。',48,52,2.35],
+ ['linhe','临贺','南下先共用谷地道路，再向苍梧和南海分流。',51,55,2.45],
+ ['shujun','蜀郡','保留原路。一侧有单向通行限制，合并会掩盖行军方向。',50,45,2.25],
+ ['nanjun','南郡','保留原路。两座桥分别通往河中陆地与南岸。',50,51,2.25],
+ ['hongnong','弘农','保留原路。短支路接到岸边路口，继续后移会挤到水边。',49,50,2.5],
+ ['ruyin','汝阴','保留原路。小沛南路在这里缓缓汇入，短距离内两路仍然接近。',50,48,2.35]
+];
+const $=id=>document.getElementById(id),slider=document.querySelector('input'),nav=document.querySelector('nav');
+function slide(){
+ document.querySelector('figure').style.setProperty('--cut',slider.value+'%');
+ $('left').style.visibility=slider.value<20?'hidden':'visible';
+ $('right').style.visibility=slider.value>80?'hidden':'visible';
+}
+slider.oninput=slide;
+slider.ondblclick=()=>{slider.value=50;slide()};
+const figure=document.querySelector('figure');
+figure.classList.add('zoom');
+$('zoom').onclick=()=>{
+ const zoomed=figure.classList.toggle('zoom');
+ $('zoom').textContent=zoomed?'查看全景':'放大路口';
+ $('zoom').setAttribute('aria-pressed',zoomed);
+};
+for(const [id,title,note,x,y,scale] of rows){
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  $('before').src=id+'-before.png';
+  $('after').src=id+'-after.png';
+  figure.style.setProperty('--zoom',scale);
+  figure.style.setProperty('--x',x+'%');
+  figure.style.setProperty('--y',y+'%');
+  $('note').textContent=note;
+  slider.value=25;slide();
+ };
+ nav.append(button);
+}
+nav.firstChild.click();
+for(const row of /*ANGLES*/[]){
+ const tr=document.querySelector('#angleRows').insertRow();
+ for(const value of row)tr.insertCell().textContent=value;
+}
+const auditRows=/*REVIEW*/[];
+function showRows(){
+ const rows=auditRows.filter(r=>!$('filter').value||r[3]===$('filter').value);
+ $('total').textContent=rows.length+' 对';
+ const body=document.querySelector('#audit tbody');
+ body.replaceChildren();
+ for(const values of rows){
+  const tr=body.insertRow();
+  for(const value of values)tr.insertCell().textContent=value;
+ }
+}
+$('filter').onchange=showRows;
+document.querySelector('a[href="#audit"]').onclick=()=>{$('audit').open=true};
+if(location.hash==='#audit')$('audit').open=true;
+showRows();
+</script>
+</html>

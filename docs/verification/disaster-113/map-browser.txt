@@ -1,0 +1,31 @@
+[WebServer] (node:84038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:84058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:3709:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (16.8s)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:5378:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (32.3s)
+(node:87029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.3s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:3709:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (17.2s)
+Map 2.3 touch-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:5378:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (32.4s)
+
+  6 passed (2.0m)

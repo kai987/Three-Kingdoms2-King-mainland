@@ -1,0 +1,36 @@
+'use strict';
+const {chromium}=require('../browser-tests/node_modules/playwright');
+const assert=require('node:assert/strict');
+const url=process.env.REPORT_URL||require('url').pathToFileURL(process.cwd()+'/docs/history-events.html').href;
+async function visit(browser,mobile){
+ const device=mobile?'mobile':'desktop',errors=[];
+ const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1400,height:900},isMobile:mobile,hasTouch:mobile});
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ await p.goto(url+'#208-10');
+ const check=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.waitForTimeout(350);
+ await p.screenshot({path:'build/m503/report-'+device+'.jpg',quality:88});
+ assert.equal(await p.locator('section').count(),24);
+ assert.equal(await p.locator('.row').count(),90);
+ const offset=await p.locator('[id="208-10"]').evaluate(el=>el.getBoundingClientRect().top);
+ assert(offset>=55&&offset<=135,'hash position '+offset);
+ assert.equal(await p.locator('.row:not(:has(a))').count(),0);
+ await check();
+ await p.locator('#query').fill('周瑜督战');
+ assert.equal(await p.locator('.row').count(),1);
+ await p.locator('#query').fill('historical_arc_fire');
+ assert.equal(await p.locator('details[open] .rule').count(),1);
+ await check();
+ await p.click('#reset');
+ await p.selectOption('#status','待补');
+ assert.equal(await p.locator('.row').count(),32);
+ await p.click('#reset');
+ if(mobile)await p.selectOption('#jump','279-11');else await p.click('nav a[href="#279-11"]');
+ assert(p.url().endsWith('#279-11'));
+ await p.locator('[id="279-11"] .rules summary').click();
+ await check();
+ assert.deepEqual(errors,[]);
+ console.log(device,'24 openings, 90 comparisons, cited rows, deep link, search, filters, layout, last scenario passed');
+ await p.close();
+}
+(async()=>{const b=await chromium.launch();try{for(const m of [false,true])await visit(b,m)}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

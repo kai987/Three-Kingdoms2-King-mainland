@@ -1,0 +1,13 @@
+dae8247659dc08c803d19b1b8a15b511bed6690e
+e8b5a09c5504f7fd636eeb7de6cf55fbd1fb7b3c
+## codex/map-531-536
+?? docs/verification/map-531-536/532-base.txt
+dae82476 Map 5.31 · Build survey battlefields and deployment from dated GIS roads and terrain
+[{"conclusion":"success","databaseId":51701789289}]
+selenga 196 steppe [10, 121, 164, 55, 238, 1] 11
+kabul 186 dry [2, 40, 57, 5, 484, 1] 26
+30 6310 228
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+|5.32|平地、山林、水域、高地及夾擊的差分測試，移動後重讀，舊規則不變。|
+.github/workflows/remake.yml:    branches: [main]
+.github/workflows/pages.yml:    branches: [main]

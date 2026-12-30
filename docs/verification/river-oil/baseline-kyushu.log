@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_kyushu_shock_and_v18_isolation (test_remake_coastal_passage.SeasonalWeather.test_kyushu_shock_and_v18_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "build/river-oil/input/tests/test_remake_coastal_passage.py", line 106, in test_kyushu_shock_and_v18_isolation
+    self.assertEqual(seismic_recovery.sites(s.game.state)['fumi']['waiting'],7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 7
+
+----------------------------------------------------------------------
+Ran 1 test in 0.486s
+
+FAILED (failures=1)

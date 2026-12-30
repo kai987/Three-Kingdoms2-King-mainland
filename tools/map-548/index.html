@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山川勘察 · 水系与植被 5.48</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f2829;color:#f4eacc;font:15px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 22px}
+header{border-bottom:1px solid #52706a}h1{margin:0 auto 0 0;font:700 24px "Songti SC",serif;letter-spacing:1px}a{color:#eac47d;text-underline-offset:4px}
+select,button{background:#1e4140;border:1px solid #71918b;color:inherit;padding:6px 11px;border-radius:4px;cursor:pointer;font:inherit}
+button[aria-pressed=true],button:hover{background:#f2d39b;color:#183935;border-color:#f2d39b}label{cursor:pointer}input{accent-color:#dfa965}
+main{position:relative;background:#1f525b;border-block:1px solid #b79760}
+canvas{display:block;width:100%;height:calc(100dvh - 217px);min-height:400px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#readout,.zoom{position:absolute;bottom:12px}#readout{pointer-events:none;left:16px;max-width:74%;padding:7px 12px;background:#0c2025e8;border-radius:4px}
+.zoom{right:14px}footer{font-size:13px;color:#bfcec5}#legend{display:flex;gap:5px 14px;flex-wrap:wrap;padding:9px 22px 0;font-size:13px}
+i{display:inline-block;width:14px;height:11px;margin-right:5px;border-radius:2px}small{color:#96b6ac;font-size:13px}
+@media(max-width:700px){nav,header,footer{padding:8px 10px;gap:6px}h1{font-size:20px}body,button,select{font-size:13px}canvas{height:62dvh}#readout{font-size:11px;left:4px}#legend{padding-left:10px}}
+</style>
+<header><h1>山川勘察　<small>水系与植被 · 5.48</small></h1><select id="place" aria-label="区域"></select>
+<a href="world.gpkg">地理库</a><a href="water.tif">水面</a><a href="ecoregions.tif">生态区</a><a href="widths.tsv">断面实测</a></header>
+<nav><button data-layer="expanded" aria-pressed="true">新底图</button><button data-layer="prior">原底图</button><button data-layer="eco">GIS 生态与水面</button>
+<label><input type="checkbox" id="join">扩图接缝</label><label><input type="checkbox" id="lines">交通线与港津</label>
+<label><input type="checkbox" id="town">城址</label><small>交通与城址以 208 年开局为准</small></nav>
+<main><canvas aria-label="水系植被对照图"></canvas><div id="readout">正在载入地图…</div><div class="zoom"><button id="minus">−</button> <button id="plus">＋</button></div></main>
+<div id="legend"></div>
+<footer>拖动平移，滚轮缩放。地表参考现代生态区，河宽为游戏示意。青色虚线为常设水路，金线为道路，白点为渡段端点，红点为港口。
+<a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a><a href="https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017">RESOLVE 2017</a>
+<a href="https://www.naturalearthdata.com/">Natural Earth</a></footer>
+<script>
+const $=q=>document.querySelector(q),canvas=$('canvas'),ctx=canvas.getContext('2d'),statusBox=$('#readout');
+const places={'印度河流域':[71.5,28.1,444],'古吉拉特与卡奇':[71.4,22.8,176],'旁遮普五河':[72.5,31,248],'塔尔沙漠':[71.5,26.9,190],'恒河平原':[84,25.5,225],'塔里木盆地':[83.5,40,300],'漠北草原':[103,49.9,252],'贝加尔湖':[107,53,255],'长江中游':[112.8,30.4,140],'黄河下游':[116,36,155],'全图':[102,25,2100]};
+const keys=Object.keys(places);
+for(const k of keys)$('#place').add(new Option(k,k));
+const palette={'thorn':['刺灌林','babe73'],'deciduous':['干性落叶林','8ea55b'],'salt marsh':['卡奇盐沼','eee9d6'],'desert':['沙漠','eeb467'],'semi desert':['半荒漠','cda66e'],'desert steppe':['荒漠草原','b3a96e'],'steppe':['草原','9fba73'],'moist':['湿润林地','50885a'],'mangrove':['红树林','21735d'],'pine':['针叶林','457263'],'broadleaf':['阔叶林','79a35d'],'alpine':['高山草甸','a3ac99'],'wet meadow':['湿草甸','88b783'],'saline meadow':['盐生草甸','c3c499'],'xeric wood':['旱生疏林','bfa977'],'riparian wood':['河岸林','609559'],'savanna':['稀树草原','b5c873'],'tundra':['高寒植被','d5dbcf'],'taiga':['泰加林','3f6b63']};
+const areas=[],rgb=new Uint32Array(1024);rgb.fill(0xff9f9c94);
+let W,H,x=0,y=0,k=1,base=1,layer='expanded',water,eco,data,images={},drag,request;
+function schedule(){if(!request)request=requestAnimationFrame(draw)}
+function focus(){const [lon,lat,span]=places[$('#place').value];x=(lon-72)*26;y=(50-lat)*30;k=span===2100?base:Math.min(H/span,W/(span*.75));schedule()}
+function resize(){W=canvas.width=canvas.clientWidth;H=canvas.height=canvas.clientHeight;base=Math.min(W/2184,H/2100);focus()}
+function locate(a,b){return [x+(a-W/2)/k,y+(b-H/2)/k]}
+function change(v,a=W/2,b=H/2){const [u,r]=locate(a,b);k=Math.max(base,Math.min(14,k*v));x=u-(a-W/2)/k;y=r-(b-H/2)/k;schedule()}
+function sample(u,v){
+ const i=Math.floor((u+312)*8),j=Math.floor((v+300)*8);
+ if(i<0||i>=17472||j<0||j>=16800)return -1;
+ return (water[j*2184+(i>>3)]&(1<<(i&7)))?1024:eco[(j>>3)*2184+(i>>3)]
+}
+function line(points,c,w,dash=[]){
+ if(!points.length)return;ctx.strokeStyle=c;ctx.lineWidth=w/k;ctx.setLineDash(dash.map(l=>l/k));ctx.beginPath();for(const p of points)ctx.lineTo(...p);ctx.stroke()
+}
+function dot(p,c,r){ctx.beginPath();ctx.fillStyle=c;ctx.arc(...p,r/k,0,7);ctx.fill()}
+function draw(){
+ request=0;if(!data)return;
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#173b40';ctx.fillRect(0,0,W,H);
+ const hw=W/(2*k),hh=H/(2*k);
+ x=hw>=1092?780:Math.max(hw-312,Math.min(1872-hw,x));
+ y=hh>=1050?750:Math.max(hh-300,Math.min(1800-hh,y));
+ const [u,v]=locate(0,0);
+ if(layer==='eco'){
+  const frame=ctx.createImageData(W,H),pix=new Uint32Array(frame.data.buffer);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=sample(u+(i+.5)/k,v+(j+.5)/k);pix[j*W+i]=n<0?0xff403b17:n===1024?0xff945d22:rgb[n]}
+  ctx.putImageData(frame,0,0)
+ }
+ ctx.setTransform(k,0,0,k,-u*k,-v*k);
+ if(layer!=='eco'){
+  const img=images[layer];if(img?.naturalWidth)ctx.drawImage(img,-312,-300,2184,2100)
+ }
+ if($('#join').checked){line([[0,1800],[0,0],[1872,0]],'#ffc8dc',2,[7,6])}
+ if($('#lines').checked){
+  for(const ps of data.paths)line(ps,'#95ebfb',1.3,[5,5]);
+  const cross=p=>{line(p,'#ffe6ad',1.5,[3,3]);dot(p[0],'white',2.5);dot(p.at(-1),'white',2.5)};
+  for(const [wet,p] of data.roads)wet?cross(p):line(p,'#ffcc7f',1.5);
+  for(const [id,span,links] of data.ferries){cross(span);for(const p of links)line(p,'#ffcc7f',1.5)}
+  for(const [id,kind,p,spans] of data.rim){
+   ctx.lineWidth=1.5/k;ctx.strokeStyle='#ffcc7f';ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(...p[0]);
+   for(let j=1;j<p.length-1;j++)ctx.quadraticCurveTo(...p[j],(p[j][0]+p[j+1][0])/2,(p[j][1]+p[j+1][1])/2);
+   ctx.lineTo(...p.at(-1));ctx.stroke();for(const pts of spans)cross(pts)
+  }
+  for(const p of data.ports){dot(p,'#fff3cb',4.1);dot(p,'#b43626',3)}
+ }
+ if($('#town').checked)for(const [a,b,s] of data.towns){
+  dot([a,b],'#f4d396',4);dot([a,b],'#192e2e',2.6);
+  if(k>1.5){ctx.fillStyle='white';ctx.strokeStyle='#112c33';ctx.lineWidth=3/k;ctx.setLineDash([]);ctx.font=(13/k)+'px sans-serif';ctx.strokeText(s,a+6/k,b);ctx.fillText(s,a+6/k,b)}
+ }
+ describe(x,y);
+}
+function describe(a,b){
+ const code=sample(a,b);
+ const desc=code===1024?'水面':areas[code]||'无分类';
+ statusBox.textContent=(72+a/26).toFixed(3)+'°E　'+Math.abs(50-b/30).toFixed(3)+(b<=1500?'°N　':'°S　')+desc
+}
+function select(name){
+ layer=name;
+ for(const b of document.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===name);
+ if(layer!=='eco'&&!images[name]){const img=images[name]=new Image();img.onload=schedule;img.src=name+'.webp'}
+ schedule()
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.onpointermove=e=>{
+ if(drag){x=drag[2]-(e.clientX-drag[0])/k;y=drag[3]-(e.clientY-drag[1])/k;schedule()}
+ if(data)describe(...locate(e.offsetX,e.offsetY))
+};
+canvas.onwheel=e=>{e.preventDefault();change(Math.exp(-e.deltaY*.002),e.offsetX,e.offsetY)};
+$('#plus').onclick=()=>change(1.5);$('#minus').onclick=()=>change(1/1.5);
+for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>select(b.dataset.layer);
+for(const b of document.querySelectorAll('input'))b.onchange=schedule;
+$('#place').onchange=focus;window.onresize=resize;
+async function binary(name){const r=await fetch(name);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+(async()=>{
+ const table=await (await fetch('ecoregions.tsv')).text();
+ for(const r of table.trim().split('\n').slice(1)){
+  const [id,name,biome,type]=r.split('\t'),[title,hex]=palette[type];
+  areas[id]=title+' · '+name;rgb[id]=parseInt('ff'+hex.slice(4)+hex.slice(2,4)+hex.slice(0,2),16)
+ }
+ $('#legend').innerHTML=Object.values(palette).map(([s,h])=>'<span><i style="background:#'+h+'"></i>'+s+'</span>').join('');
+ water=new Uint8Array(await binary('water.gz'));eco=new Uint16Array(await binary('eco.gz'));
+ data=await (await fetch('lines.json')).json();
+ resize();select('expanded')
+})().catch(e=>{statusBox.textContent='地图数据读取失败';console.error(e)});
+</script></html>

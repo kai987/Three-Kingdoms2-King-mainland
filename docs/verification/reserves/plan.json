@@ -1,0 +1,10 @@
+{
+ "control": "caebf50cd5c066f91e0f84c8a5dfb9677c2f4192",
+ "inputs": "docs/verification/fiscal/plan.json",
+ "arms": ["projects","salaries","final"],
+ "isolation": ["26305/202-06","18402/215-08","18402/217-07","20810/219-07"],
+ "diagnosis": ["26305/202-06","18402/215-08","18402/217-07","20810/219-07","18402/279-11","20810/263-05"],
+ "scope": "Use the same 30 scenarios, three seeds and full 180 turns against the verified fiscal candidate. Retain original stage 17 as a second reference for grain and all strict gates. Isolate cumulative changes on the four identified long runs. Keep exceptions and stop reasons.",
+ "targets": {"laborShortMax": 4799,"unfundedMax":0,"shuArrearsPer100AfterYear1RelativeMax":0.75,"medianFinalGrainAbsPctVsOriginalMax":5,"winterIncreasePointsMax":0.05,"smallLossIncreasePointsMax":2},
+ "integrity": "Same dates, openings, no duplicate, negative, missing, truncated, or bad saves. No exclusion. Keep opt-in if strict gates fail."
+}

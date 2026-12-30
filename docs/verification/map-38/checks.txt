@@ -1,0 +1,300 @@
+game/map-geography.js: OK
+game/map-extent.js: OK
+game/map-registration.js: OK
+game/land-chart.js: OK
+game/world-chart.js: OK
+game/map-geo-bridges.js: OK
+game/assets/map-bridges.json: OK
+game/assets/city-positions.json: OK
+game/config/river-network.json: OK
+game/map-source/atlas-water.json: OK
+game/map-source/road-relief.zlib: OK
+game/assets/map-wide-land.png: OK
+game/assets/map-land.png: OK
+game/config/maritime-211.json: OK
+game/config/river-bends-29.json: OK
+game/config/atlas-28.json: OK
+game/config/southern-29.json: OK
+game/assets/map-presentation.json: OK
+439 surveyed 393 long segments 186 pairs
+Mun Chi 19 4.9
+Chindwin Ayeyarwady 8 1.74
+Hong da 15 4.96
+Hong da 10 2.95
+Ayeyarwady Irrawaddy Delta 23 3.77
+Ayeyarwady Irrawaddy Delta 21 3.73
+Ayeyarwady Irrawaddy Delta 17 3.33
+Nu Lancang 13 5.59
+Ganges Ganges 8 1.58
+Ganges Ganges 15 1.65
+Ganges Ganges 13 4.68
+Ganges Ganges 11 2.92
+Mekong songkhram 10 2.39
+Mekong Mekong 38 3.72
+Irrawaddy Delta Irrawaddy Delta 22 3.61
+Huang wei:fengyi:tongguan 10 2.09
+Huang huangshui 10 3.98
+Huang kuye 12 3.57
+Huang wuding 12 4.73
+Chang Jiang min:nanguang:jiangyang 26 0.95
+Chang Jiang xiang:yuan:dongting 10 3.04
+Yangtze yangtze:jiangxia:hankou 19 0.91
+yellow:great-bend wei:fengyi:tongguan 10 1.96
+yellow:great-bend wuding 11 4.76
+han:upper dan 11 5.47
+yellow:henei:wei bian 9 4.9
+jialing:baxi:dianjiang fu:fuxian:dianjiang 8 1.21
+xiang:xiangdong:hengyang lei 18 0.88
+xiang:changsha:yuan zi 14 1.3
+pengli:poyang:yangtze xiu 8 2.64
+pearl:yulin:cangwu hongshui 14 2.68
+pearl:yulin:cangwu yu 24 1.77
+fu_jiangxi xin 8 2.23
+si sui 11 1.13
+si shu_old 10 4.36
+da red_delta 12 0.92
+lu chaobai 27 3.25
+daqing ziya 23 2.08
+daqing zhang 11 5.12
+ziya zhang 34 3.26
+sui wo_upper 8 3.74
+jialing_head bailong 18 3.11
+xiang_head xiao 14 3.0
+Straight windows [3709, 997] to [3827, 27]
+Yangtze and Huai 57 [[1489, 415], [1530, 10]]
+{'key': 'wei_head', 'naturalWidthClass': False, 'before': [58, 32], 'after': [60, 3]}
+Shared trunk 42 samples
+{
+  lines: 213,
+  strokes: 148,
+  anchors: 65,
+  checked: 95529,
+  marine: 426,
+  protected: 1032,
+  outside: 0,
+  misses: 0,
+  noSection: [ 'yellow:tongguan:hongnong', 'estuary' ],
+  sections: 57072
+} []
+Tongtian [ 11, 16, 14 ]
+Chang Jiang [ 48, 37, 62 ]
+Yangtze [ 54.5, 52.5, 57.5 ]
+huai:upper [ 17, 33, 30.5 ]
+han:upper [ 15, 24.5, 37 ]
+ying [ 11.5, 16.5, 22 ]
+si [ 11.5, 16, 22 ]
+Navigation 15331 71 0 0 []
+Hai single channel 25 of 25
+490 414 wet 88 18 fu:fuxian:dianjiang d=0.11 w=3.38
+498 434 wet 89 16 fu:fuxian:dianjiang d=0.53 w=3.52
+506 438 wet 91 18 fu:fuxian:dianjiang d=0.81 w=3.58
+510 448 wet 84 16 fu:fuxian:dianjiang d=0.98 w=3.64
+514 450 wet 89 16 fu:fuxian:dianjiang d=0.15 w=3.66
+516 456 wet 88 17 fu:fuxian:dianjiang d=0.33 w=3.70
+522 458 wet 87 17 fu:fuxian:dianjiang d=0.61 w=3.74
+530 466 wet 90 18 jialing:dianjiang:bajun d=0.80 w=3.87
+828 158 wet 87 17 956 135:992 154 d=0.54 w=0.00
+758 192 wet 91 19 hutuo d=0.05 w=1.82
+796 166 wet 93 18 daqing d=0.16 w=1.48
+806 146 wet 82 10 yongding d=0.83 w=2.21
+816 370 wet 87 14 wo:qiao:huai d=0.03 w=2.69
+456 424 wet 92 15 min_head d=0.28 w=2.78
+466 442 wet 78 9 min:shujun:qianwei d=1.43 w=3.37
+400 546 wet 75 14 Yalong d=0.98 w=3.21
+395 566 wet 87 17 Yalong d=0.39 w=3.35
+435 546 wet 91 22 Jinsha d=0.86 w=3.72
+704 206 wet 98 19 fen d=0.52 w=2.35
+608 312 wet 90 20 jing d=0.08 w=3.16
+900 330 wet 89 16 huai:upper d=0.55 w=4.01
+944 392 wet 82 17 1105 409:1113 409 d=0.42 w=0.00
+902 382 wet 85 12 hangou d=1.56 w=1.40
+map-geography.js 342214 92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9
+geographic-metres.zlib 1302430 dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac
+World bridges 89 on 41 routes
+457 92 142 51 14
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 534,
+  "baked_strokes": 218,
+  "dynamic_strokes": 325,
+  "water_crossings": 398,
+  "unique_bridges": 363,
+  "baked_bridges": 195,
+  "dynamic_bridge_paths": 123,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-257"
+  ],
+  "zangke_fuling": [
+    "bridge-257"
+  ]
+}
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","pixels":[5408,4096],"sourcePixels":[10816,8192],"sourceTiles":{"assets/map-detail/laea-0-0.webp":"fd1733bcd8ecb26208e8dfe0f7f57f7c16be952cedaa5362fdaaad7b0dedc997","assets/map-detail/laea-1-0.webp":"53954c047952e029744c061d11dbce69a7d5edf54ea38d783488a04348dd6e80","assets/map-detail/laea-2-0.webp":"aeb5d825dc5234fb839fcb03d5678fddac773681faa4553efc4853d667a8701f","assets/map-detail/laea-3-0.webp":"5c853f5bfe99e0273b05b90bdc61eec4457d380e69705360a3c5ff962098b252","assets/map-detail/laea-0-1.webp":"4683b1721676b699b9936f1f38e0e75fa30ee54193ff95aa6668fa03eb080e07","assets/map-detail/laea-1-1.webp":"b4e034ee6c6634c5adc24faf59ac988799a52e5e792fd66017aadf5048f1f423","assets/map-detail/laea-2-1.webp":"d66b05cf53a7eebee7b34d27bd8d6cf7d8ad54285a161501543aa3169b870a69","assets/map-detail/laea-3-1.webp":"e43eb971735139fa1d325db891b30187bf270a6dc0d09e55a20cc01023a05869","assets/map-detail/laea-0-2.webp":"6adbed84deab58c9c3ebda2bf86683da4a653237c671dd8ab37276298abacdf0","assets/map-detail/laea-1-2.webp":"5d9976d48b0fb044177a01fdbf1d403b75d1104123aa9cbc8dd93d757b21f1cc","assets/map-detail/laea-2-2.webp":"93dae7196110b50c5f84cb2aaa0e0a3ec97bdffc6e77c5be963c2654e6dba8df","assets/map-detail/laea-3-2.webp":"506fdc71e5dd0568e04ee915cbebf8b8103054e9f584675e9dd7c79392763b47","assets/map-detail/laea-0-3.webp":"76a7987d31888566e96202deab625a370ce980b8258bb18c3ee3b34590e6733b","assets/map-detail/laea-1-3.webp":"248aa14d7c57ad306055afe0c778ba4996d0de3865f94e62de1a0cc9bca5a7f5","assets/map-detail/laea-2-3.webp":"0262f9df65274f232a17e2c0c404d5a2e5b69b4d4d82744d67ee65a2394ae149","assets/map-detail/laea-3-3.webp":"1ce22dd119586b8a4115d8cf32f7585c94c848442eb5ef847593f63609ad4f9a"},"projection":"laea","anchors":"9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af","preview":"cb9cb23d6b04d5d4dbe6313ca22fe3f79683e86f1dafe6b5162eea63bc93ca51","forts":{"assets/map-fort-normal.webp":"ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c","assets/map-fort-large.webp":"c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8","assets/map-fort-giant.webp":"379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9","assets/map-fort-outpost.webp":"eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"},"inputs":{"campaign_crop.cjs":"7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28","map-extent.js":"ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801","assets/map-wide.webp":"b5a8ad7ea5e08b552247586432be87a06b7b511a5d48681e4326fc02e2e946c5","render_regional_map.cjs":"bd7191251783e0a1ec374544a1c54e5dcf1e8376ad7c9ffe3e6c9ebe9450f318","config/southern-29.json":"7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25","build_map_relief.py":"1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172","config/atlas-28.json":"8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","build_atlas_water.py":"31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","build_regional_relief.py":"ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2","map-geography.js":"92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9","build_geography.py":"e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c","geographic_routes.py":"335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4","geographic_grid.py":"c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad","config/geographic-216.json":"2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce","map-source/geographic-vectors.json":"2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d","map-source/geographic-tiles.sha256":"c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"},"output":"assets/map-regions.webp","sha256":"59fb984d5f1ca2766c74ee737a1529c022b1f611c0a64b7d9241ba76e623e8d4","bytes":11373636}
+{"bytes":2772506,"sha256":"ea80f8efea7f35103edbd639586697fcbd1c41dc5fca2205b742b9ebdd9451bd","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"campaign_crop.cjs":"7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28","map-extent.js":"ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801","assets/map-wide-spring.webp":"df8802ed6ba20bf14e86394aa1f6b5ed168c2027e285bfb3ba6b76dfcd241a22","assets/map-wide-summer.webp":"425f7768a421530c95e8ebd14c02564b0c3990ccd9d267f56044cfc659a9d9a3","assets/map-wide-autumn.webp":"eb37b7eb0d4c27c2216997b391486d925407a6a6dc91fbddd70a8a1320707f07","assets/map-wide-winter.webp":"89eacdf35dcd91df14338971ecd518e7a6fe22c4554d39da624c02629639881e","assets/map-wide-land.png":"9b810f3bb8c0b187a6cd89ec8a9f0d97dc189aa923149634b8e28ac43c3098c7","render_seasons.cjs":"5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","map-geography.js":"92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9"},"outputs":{"assets/map-spring.webp":"fbf00184fefb95917f6486c52144ce56e4e15b72208717fa692987eb9e73a2bc","assets/map-summer.webp":"2229edbd561f917aae3233e1bfac792034e30acdf8a14ec287b063592c60f699","assets/map-autumn.webp":"a2640e15bd8eec4ecafdb892f35e0282bb4ecafe580f872bf01d51e4db0b677a","assets/map-winter.webp":"3b6aa6230c4d012a1ebf10d9bdcfbdc781900fe12dbe6b68e2f487715bc05499","assets/map-land.png":"1451dd9c9279df73cc94bd5cc9d0833470adc9e153b0cd991aff38d3954c1237"}}
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+{
+  "visits": 4111,
+  "land": 3096649,
+  "guided": 2429789,
+  "before": 1784956,
+  "after": 2242129,
+  "changed": 3995
+}
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4714339
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4714340
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4714338
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4714338
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4714339
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4714340
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4714342
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4714343
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4714342
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+River art: 66 lanes, two projections, fixed endpoints, reverse travel, one registration
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 46.263s
+
+OK

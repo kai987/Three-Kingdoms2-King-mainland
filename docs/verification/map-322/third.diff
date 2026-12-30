@@ -1,0 +1,63 @@
+--- fit.js
++++ third-fit.js
+@@ -1524 +1524 @@
+-   function trim(e,size,weight){
++   function trim(e,size){
+@@ -1527,6 +1527,5 @@
+-    return {e,p:round(x),c:round(mix(x,u,weight)),outer:e.c&&round(w)};
+-   }
+-   for(const [left,right,weight] of [[1,1,.64],[.76,.76,.64],[.52,.52,.64],[.32,.32,.64],[.22,.22,.64],
+-    [1,.62,.28],[.62,1,.28],[1,.84,.22],[.84,1,.22],[1,1,.22],[.32,.32,.22]]){
+-    if(span*Math.min(left,right)<.14)continue;
+-    const a=trim(l,span*left,weight),b=trim(r,span*right,weight);
++    return {e,p:round(x),c:round(mix(x,u,.64)),outer:e.c&&round(w)};
++   }
++   for(const fraction of [1,.76,.52,.32,.22]){
++    if(span*fraction<.16)break;
++    const a=trim(l,span*fraction),b=trim(r,span*fraction);
+@@ -1542 +1541,2 @@
+-
++     const shore=wet(...a.p)?a:b;
++     if(!wet(...other(shore.e,v).p)&&!deck)continue;
+@@ -1568,35 +1567,0 @@
+-  // On a narrow shelf a bank can run right up to an existing endpoint.
+-  // Keep both outer tangents and shift only the common knot. No part of
+-  // the old shoulder may lose clearance, even next to a fixed approach.
+-  function shelf(v,arms){
+-   if(arms.some(e=>!e.c||e.rebend||directed.has(e.i)))return;
+-   const [a,b]=arms.map(e=>other(e,v).p),removed=new Set(arms);
+-   if(distance(a,b)<.5||wet(...v.p))return;
+-   const point=({a,c,b},t)=>mix(mix(a,c,t),mix(c,b,t),t);
+-   const prior=[{a,c:arms[0].c,b:v.p},{a:v.p,c:arms[1].c,b}];
+-   for(const weight of [.5,.35,.65,.8,.2])for(const pull of [.6,.8,.4,1,1.2]){
+-    const c=round(mix(a,arms[0].c,pull)),f=round(mix(b,arms[1].c,pull)),m=round(mix(c,f,weight));
+-    if(vertices.has(m.join())||!clearCap(m,.34))continue;
+-    const pair=[{a,c,b:m},{a:m,c:f,b}];
+-    const safe=pair.every((e,k)=>{
+-     if(turn(direction(e.a,e.c),direction(e.c,e.b))>1.6)return false;
+-     const n=Math.max(40,Math.ceil((distance(e.a,e.c)+distance(e.c,e.b))*24));
+-     for(let j=0;j<=n;j++){
+-      const p=point(e,j/n);
+-      if(clearCap(p,.34))continue;
+-      if(!clearCap(p,.16))return false;
+-      const old=point(prior[k],j/n);
+-      for(const r of [.30,.26,.22,.18])if(clearCap(old,r)&&!clearCap(p,r))return false;
+-     }
+-     return true;
+-    });
+-    if(!safe||intersects(pair,removed))continue;
+-    const start=v.p;
+-    v.p=m;
+-    for(const [i,e] of arms.entries()){
+-     e.c=pair[i].c;e.split=e.rebend=true;e.poly=null;
+-    }
+-    if(inspect)inspect({kind:'shelf',start,pair,prior});
+-    return;
+-   }
+-  }
+@@ -1611,4 +1576 @@
+-    if(angle>Math.PI/3){
+-     fillet(v,arms);
+-     if(v.adj.length)shelf(v,arms);
+-    }
++    if(angle>Math.PI/3)fillet(v,arms);

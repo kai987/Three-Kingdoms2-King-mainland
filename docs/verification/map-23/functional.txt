@@ -1,0 +1,108 @@
+[b01]
+Error: Browser test scope: unregistered acceptance case "Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city"
+
+[b02]
+  ✘  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (1.0m)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#map-topic-list').locator('h2')
+    Expected: "兵糧一覧"
+    Received: "糧一覧"
+    Timeout:  30000ms
+
+
+[b03]
+{"output": "./build/web", "files": 5158, "bytes": 690178445, "commit": "6596186f5ce37c8c91ddd53c99e7cb93151baaff", "content_sha256": "62ae9b7fb7f7683ec432ec0adbd6e135a3b77d248f830e83cc6dad34cbf4b158"}
+[WebServer] (node:18019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:18020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:1415:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (7.2s)
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (6.9s)
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:3708:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (14.4s)
+  ✓   4 [desktop-chromium] › tests/browser_ui.spec.mjs:5319:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.2s)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (28.6s)
+(node:18148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1415:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (8.3s)
+  ✓   7 [touch-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (7.1s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:3708:1 › manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled (15.2s)
+  ✓   9 [touch-chromium] › tests/browser_ui.spec.mjs:5319:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.4s)
+Map 2.3 touch-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (28.9s)
+
+  10 passed (2.4m)
+
+[checks1]
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+browser scopes: all 81 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+test_real_game_save_load_gzip_and_shutdown_audit (test_remake_http_server.HTTPGameIntegrationTests.test_real_game_save_load_gzip_and_shutdown_audit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.851s
+
+OK
+HTTP state transport: identity=13080825 bytes, gzip=2502403 bytes
+
+[b04]
+{"output": "./build/web", "files": 5158, "bytes": 690178709, "commit": "6596186f5ce37c8c91ddd53c99e7cb93151baaff", "content_sha256": "88882ee9c66a158178f2ebb454553c3b46f9ca328637edaa0acf60315fc2de07"}
+[WebServer] (node:21522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:21523) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (42.5s)
+(node:21629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Map 2.3 touch-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:5370:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (42.3s)
+
+  2 passed (1.5m)
+
+[covagain]
+29 [4053, 718, 1, 240]
+['economy', 'logistics', 'map', 'save']

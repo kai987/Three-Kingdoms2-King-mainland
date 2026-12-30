@@ -1,0 +1,49 @@
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -41 +41 @@
+-LOCAL_COUNTERS = ("district_grants", "district_grain", "district_gold")
++LOCAL_COUNTERS = ("district_sales", "district_grain", "district_gold")
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -2 +2 @@
+-from . import (city_economy, facilities, fiscal, operations, payroll, strategic_granary,
++from . import (city_economy, facilities, fiscal, grain_market, operations, strategic_granary,
+@@ -15 +15 @@
+-        return (5 * monthly + 1) // 2 if not last else 3 * monthly
++        return 3 * monthly
+@@ -29 +29 @@
+-    """Try local grain first. Families may collect surplus in kind in their district."""
++    """Try local grain first. Linked treasuries may sell surplus directly to pay families."""
+@@ -82,4 +82,2 @@
+-                # A household can collect food at a linked treasury, just
+-                # like its monetary stipend. Do not sell to a full market.
+-                # Keep twelve months, and draw at most 1/48 of free stock.
+-                spare = min(free - 12 * monthly, free // 48)
++                # No sales into a full market or opposite to a local relief purchase.
++                spare = min(free - 6 * monthly, grain_market.available(state, key, 'sell') or 0)
+@@ -89,12 +87,3 @@
+-        # Settle whole deficits only. Cap extra district support at a
+-        # clerk's allowance per recipient city. Do not drain large stores
+-        # to subsidise an indefinitely overstaffed payroll.
+-        budget = sum(n for n, _ in offers.values())
+-        remaining = 0
+-        for key in sorted(needs, key=lambda k: (needs[k], k)):
+-            amount = needs[key]
+-            if amount > min(budget, payroll.CLERK_GOLD):
+-                break
+-            accounts[key]['settlement']['covered'] += amount
+-            budget -= amount
+-            remaining += amount
++        # Pay households in the same clearing district. Never ship inventory
++        # or credit a distant city with cash it can spend again.
++        remaining = min(sum(needs.values()), sum(n for n, _ in offers.values()))
+@@ -103 +92,3 @@
+-        for key, (limit, rate) in sorted(offers.items(), key=lambda item: (-item[1][1], item[0])):
++        for key, amount in fiscal._shares(keys, needs, remaining):
++            accounts[key]['settlement']['covered'] += amount
++        for key, (limit, rate) in offers.items():
+@@ -105,0 +97 @@
++            grain_market.transfer(state, key, 'sell', qty, gold=amount, rate=rate, channel='payroll')
+@@ -108 +100 @@
+-            counts['district_grants'] += 1
++            counts['district_sales'] += 1

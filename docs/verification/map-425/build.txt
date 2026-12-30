@@ -1,0 +1,34 @@
+classified 96 natural rivers 32 separate waterways 6
+before local bank protection 1804618 seats 61
+new water 1727678
+updated overview
+updated C1
+updated C2-1
+updated C2-2
+updated C2-3
+updated C2-4
+updated C3-2
+updated D1
+updated D2-1
+updated D2-2
+updated D2-3
+updated D2-4
+updated D3-1
+updated D3-2
+updated D3-3
+updated D3-4
+updated E1
+updated E2
+updated E3
+ports moved 69
+common approaches 25
+rerouted 367
+ford inventory 217 retained 145 retired ['ford002', 'ford016', 'ford019', 'ford022', 'ford024', 'ford032', 'ford036', 'ford040', 'ford104', 'ford115', 'ford123', 'ford129', 'ford133', 'ford141']
+Huai [[67, 0], [230, 2]]
+named baima dongjun:wei:land 0.2
+named baima dongjun:wei:land 0.2
+named yanjin dongjun:chenliu:land 3.5
+named yanjin chenliu:henei:land 38.2
+named cangting dongping:pingyuan:land 0.9
+named cangting dongping:pingyuan:land 0.1
+GPKG [('seats', 4270), ('ports', 121), ('roads', 484), ('passes', 256), ('crossings', 488), ('piers', 134), ('ferries', 220), ('approaches', 6), ('lanes', 315), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 434), ('valleys', 3)]

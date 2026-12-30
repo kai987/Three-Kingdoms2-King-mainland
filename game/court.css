@@ -1,0 +1,1680 @@
+/* Imperial court. Shared lacquer, brass and paper surfaces for both locales. */
+@font-face{
+ font-family:"Court Miu";
+ src:url("assets/court-miu.woff") format("woff");
+ font-display:swap;
+ font-weight:400
+}
+@font-face{
+ font-family:"Court Kai";
+ src:url("assets/court-kai.woff") format("woff");
+ font-display:swap
+}
+@font-face{
+ font-family:"Court Inscription";
+ src:url("assets/court-inscription.woff?v=9f1c157d795fa564cc37d49a6313adef2de3a2900a1f390fa8b368c7523e394e") format("woff");
+ font-display:swap
+}
+/* The companion file only supplies characters absent from the approved plates. */
+@font-face{
+ font-family:"Court Inscription Text";
+ src:url("assets/court-inscription-text.woff2?v=763c8faa630f3df14dde68fcd768b312be998dd9a7ad647abe0d4d243a5653f0") format("woff2");
+ font-display:swap
+}
+@font-face{
+ font-family:"Court Reading";
+ src:url("assets/court-reading.woff2") format("woff2");
+ /* The original TW-Kai outlines leave more space around each character. */
+ size-adjust:104%;
+ unicode-range:U+3000-9FFF,U+FF01-FF60,U+20000-2FFFF;
+ font-display:swap
+}
+@font-face{
+ font-family:"Court Brush JP";
+ src:url("assets/court-brush-jp.woff2") format("woff2");
+ unicode-range:U+3000-9FFF,U+FF01-FF60;
+ ascent-override:88%;descent-override:12%;line-gap-override:0%;
+ font-display:swap
+}
+:root{
+ --court-title:var(--ui);
+ --prose:"Court Reading",var(--ui);
+ --brass:#bc995e;--ivory:#f9e9c4;--pale:#edcc87;
+ /* Three horizontal swatches with a small inset to keep neighbouring colours out. */
+ --court-rim:url("assets/court/frame.svg");
+ --court-icons:url("assets/court/resources.webp");
+ --court-attributes:url("assets/court/attributes.webp");
+ --ledger-icon-gap:clamp(2px,.15vw,3px);
+ --materials:url("assets/ui20/surfaces.webp");
+ --lacquer:#05211f var(--materials) center top / 100% 307% no-repeat;
+ --jade-panel:linear-gradient(#06181544,#021b18bf),#041d1a var(--materials) left top / auto 307% no-repeat;
+ --leaf:linear-gradient(108deg,#f6e4bc80,#fff1c573 42%,#ebc48666),#f1cd83 var(--materials) center / 100% 307% no-repeat;
+ --parchment:#fae7be var(--materials) center bottom / 100% 307% no-repeat;
+ --bronze:linear-gradient(#193b36b3,#001716aa),var(--lacquer);
+ --menu-icons:url("assets/ui20/menu.webp");
+ --orders:url("assets/court-orders.webp");
+}
+body:not([data-map-screen]){background:#031513;color:var(--ivory);padding:7px 10px 10px}
+body .topbar,body .journal,body #utility-menu .utility-panel,body #map-dock.map-dock,
+body #inspector:not(.setup-menu):has(.city-command-tabs),.court-scroll,#inspector.setup-menu .setup-content,
+#inspector.setup-menu>.actions,#inspector.setup-menu>.setup-fields{
+ background:var(--lacquer);color:var(--ivory);border:1px solid var(--brass);
+ outline:1px solid #d5af6840;outline-offset:-4px;box-shadow:inset 0 0 20px #0004;
+}
+body #inspector:not(.setup-menu):has(.city-command-tabs),#inspector.setup-menu :is(.court-scroll,.setup-content),
+body #map-menu.topbar .utility-panel,body #dialog .court-gallery button{background:var(--jade-panel)}
+body .topbar{padding:7px 14px;gap:12px}
+body .topbar h1,body .journal h2,body #inspector h2,body dialog h2{font-family:var(--ui);font-weight:700;letter-spacing:.08em}
+body .topbar :is(h1,#date),body .journal :is(h2,ol),#utility-menu .language-picker{color:var(--ivory)}
+body .topbar,body .topbar button,body #map-dock,body #map-dock button,body .journal,body #inspector,body dialog{font-family:var(--ui)}
+body .topbar nav>button,body .topbar #utility-menu summary,body #utility-menu .utility-panel button,
+body #map-dock button,body #inspector .city-command-panel button,body #inspector #city-information,
+body #inspector.setup-menu>.actions button,#court-back,body .mobile-inspector-bar button{
+ background:var(--bronze);color:var(--ivory);border:1px solid #ad915d;
+ border-radius:2px;box-shadow:inset 0 0 0 2px #03161566;font:600 15px/1.35 var(--ui);
+}
+body .topbar nav>button:disabled,#inspector button:disabled{opacity:.54}
+body .topbar button:enabled:hover,body .topbar #utility-menu summary:hover,body #map-dock button:enabled:hover,
+body #inspector .city-command-panel button:enabled:hover,body #inspector #city-information:hover,
+body #inspector.setup-menu>.actions button:hover,#court-back:hover,body #map-dock button[aria-pressed=true]{
+ background:var(--leaf);color:#231806;border-color:#ffeaca
+}
+body #map-dock select,body #utility-menu select,body .dialog-heading select{background:#103331;color:var(--ivory);border:1px solid #ae8d56}
+body #stage:has(#world-map){border:1px solid var(--brass);outline:0;background:#061d1c}
+body #world-map{background:#051e1d}
+body #map-dock .map-toolbar,body #map-dock .map-zoom{border:none}
+body #map-dock :is(span,label,time,output){color:inherit}
+body #map-dock{padding:5px;gap:4px}
+body :is(button,summary,input,select):focus-visible{outline:2px solid #e69f32;outline-offset:-3px}
+body #notice:not(:empty){background:#f5e6c7;color:#35240f;border:1px solid var(--brass)}
+body #notice.error:not(:empty){color:#871c14}
+#court-era:empty{display:none}
+
+/* The cover stays live behind the navigation. Its caption tracks the painting. */
+#game-loading-cover[data-cover=river]{font-family:var(--ui)}
+#game-loading-cover[data-cover=river]::before{background:linear-gradient(90deg,#021513fa 0%,#031c1ae8 15%,#02181599 29%,transparent 52%),linear-gradient(0deg,#050e0fd9,transparent 18%)}
+#game-loading-cover::after{
+ content:"";position:fixed;inset:7px;pointer-events:none;border:1px solid #ecc67a;
+ box-shadow:inset 0 0 0 3px #180e05a6,inset 0 0 0 4px #b18d5194;
+ z-index:5
+}
+#game-loading-cover[data-cover=river] .loading-cover-shell{
+ width:clamp(340px,31vw,580px);padding:6vh 0 7vh;margin:0 0 0 2.4vw;gap:clamp(22px,5.7vh,72px);
+ min-height:100dvh;justify-content:center;
+}
+#game-loading-cover[data-cover=river] .loading-cover-heading{position:static}
+#game-loading-cover[data-cover=river] .loading-cover-title{font:900 clamp(74px,min(8.3vw,15vh),158px)/1.12 var(--ui);letter-spacing:-.075em;gap:.13em}
+#game-loading-cover[data-cover=river] .loading-cover-name{background:linear-gradient(#fff2ba,#d3a249);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(2px 4px 3px #0009);-webkit-text-stroke:1px #f4d393}
+#game-loading-cover[data-cover=river] .loading-cover-number{font-size:.39em;color:#e04d32;background:#35150de6;border:3px solid #be4129;outline:1px solid #cd502e;outline-offset:-6px;padding:.04em .09em;border-radius:4px;transform:none;align-self:end;margin-bottom:.26em}
+#game-loading-cover[data-cover=river] .loading-cover-subtitle{font-family:var(--ui);letter-spacing:.6em;margin:8px 0 0;font-weight:600;color:#f2d18b;text-shadow:0 2px 3px #00100c}
+#game-loading-cover[data-cover=river] .loading-cover-scenario{position:fixed;bottom:4.7vh;right:3.4vw;height:auto;width:auto;max-width:56%;font:400 clamp(18px,1.8vw,34px)/1.4 var(--ui);font-synthesis:none;text-align:right;text-shadow:0 2px 5px #000,0 1px 10px #000}
+@media(aspect-ratio > 1/1){
+ #game-loading-cover[data-cover=river] .loading-cover-scenario{width:56%}
+}
+#game-loading-cover[data-cover=river] .loading-cover-audio{position:fixed;top:18px;right:calc(122px + clamp(30px,4vw,68px));margin:0;z-index:4}
+#game-loading-cover[data-cover=river] :is(.loading-cover-sound,.cover-switch){position:static;font:15px var(--ui);border:1px solid #cdac71;background:#041c1be0;color:var(--ivory);min-height:38px;padding:6px 14px}
+#game-loading-cover[data-cover=river] .cover-switch{position:absolute;inset:18px clamp(30px,4vw,68px) auto auto}
+#game-loading-cover[data-cover=river] .loading-cover-footer{padding:0;width:81%;align-self:center;display:flex;flex-direction:column;align-items:stretch;gap:0}
+#game-loading-cover:not([data-phase=ready]) #title-actions,[data-cover=classic] #title-actions{display:none}
+#game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),#title-actions button{
+ width:100%;display:flex;position:relative;align-items:center;justify-content:center;gap:1em;
+ font:700 clamp(20px,min(2.2vw,4.4vh),42px)/1.25 var(--ui);letter-spacing:.14em;
+ padding:0 0 0 .8em;min-height:0;height:clamp(46px,8.7vh,96px);
+ border:none;border-radius:0;outline:none;box-shadow:none;color:var(--ivory);
+ background:transparent;
+ text-shadow:0 2px 5px #000;
+}
+#title-actions button::before,#game-loading-cover[data-cover=river] #game-loading-start::before,
+#inspector .city-command-tabs .command-icon,#inspector .court-orders button:not([role=tab])::before{
+ content:"";display:block;width:1.33em;aspect-ratio:1;background:var(--orders) var(--x,0%) var(--y,0%)/300% 200% no-repeat;
+ filter:drop-shadow(1px 2px 2px #0007);
+}
+#title-actions button::before,#game-loading-cover[data-cover=river] #game-loading-start::before{position:absolute;left:8%;width:1.62em;background-image:var(--menu-icons)}
+#title-resume{--x:50%}
+#title-load{--x:100%;--symbol:25%}
+#title-gallery{--y:100%;--symbol:50%}
+#title-settings{--x:50%;--y:100%;--symbol:75%}
+#title-credits{--x:100%;--y:100%;--symbol:100%}
+
+#game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
+#game-loading-cover #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
+body #inspector.setup-menu>.actions #begin,body #inspector #end-turn,body #inspector .city-command-tabs button[aria-selected=true]{
+ background:var(--leaf);color:#201605;border:1px solid #e4bf72;outline:1px solid #5d3914;outline-offset:-4px;
+ box-shadow:inset 0 0 8px #75431980,0 2px 7px #0004;text-shadow:0 1px #f7e2ac
+}
+#game-loading-cover[data-cover=river] #game-loading-start:not([hidden]){height:clamp(45px,7.55vh,90px);margin:0 0 7px;box-shadow:inset 0 0 0 2px #ffe9a6,0 0 0 1px #926327,0 1px 15px #e7b44235}
+#game-loading-cover #game-loading-start:not([hidden]):hover,body #inspector #end-turn:hover,body #inspector #begin:hover{filter:brightness(1.12)}
+
+.court-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+#dialog .court-gallery button{padding:4px 4px 10px;font-size:15px}
+.court-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}
+.court-credits{padding:4vh 0;text-align:center;line-height:2.4}
+.court-credits h3{font:700 32px var(--ui);margin:0 0 16px}
+.court-credits a{color:#78391d}
+
+
+/* Scenario selection. The central map keeps its original SVG, controls and hit tests. */
+body:has(#inspector.setup-menu) .topbar-heading,body:not([data-map-screen]):has(#inspector.setup-menu) .journal{display:none}
+#court-era:not(:empty){display:flex;flex:1;align-items:center;gap:10px;justify-content:space-between;min-width:0}
+#court-era strong{font:700 clamp(22px,2.4vw,42px) var(--ui);color:var(--pale);white-space:nowrap}
+#court-era>span{font:700 clamp(17px,1.8vw,34px) var(--ui);text-align:center;letter-spacing:.04em}
+#court-back{min-height:40px;padding:5px 18px}
+body:has(.setup-menu) .topbar nav>button:disabled{display:none}
+#inspector.setup-menu .court-scroll,#inspector.setup-menu>.setup-fields,#inspector.setup-menu .setup-content,#inspector.setup-menu>.actions{
+ padding:10px;min-width:0;min-height:0;gap:10px;scrollbar-color:#a98a52 #031e1c;scrollbar-width:thin;
+}
+.court-scroll{display:flex;flex-direction:column}
+.court-chapters{--heading-height:clamp(24px,1.725vw,34.5px);display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
+/* Narrow layouts use an independently scrollable row for each group. */
+#inspector .court-volume{
+ display:var(--volume-display,contents);flex:none;position:relative;gap:10px;
+ overflow-x:auto;scrollbar-width:thin;padding:3px;scroll-padding-inline-start:40px
+}
+.court-volume-heading{
+ writing-mode:var(--volume-orientation,horizontal-tb);left:-3px;
+ display:flex;align-items:center;gap:.7em;color:#ffdf99;flex:none;
+ font:500 clamp(16px,1.15vw,23px)/1.5 var(--ui);letter-spacing:.14em;
+ position:sticky;top:-3px;z-index:2;background:#061d1a;
+}
+.court-volume-heading::before,.court-volume-heading::after{
+ content:"";height:1px;background:linear-gradient(90deg,transparent,#b99053);flex:1
+}
+.court-volume-heading::after{transform:rotate(180deg)}
+.court-chapters{scroll-padding-block-start:calc(var(--heading-height) + 10px)}
+#inspector button.court-chapter{
+ height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;--scene:60%;grid-template-columns:var(--scene) 1fr;padding:0;
+ overflow:hidden;white-space:normal;align-items:center;background:#061c1b;border:1px solid #96794d;border-radius:0;
+ color:var(--ivory);text-align:left;font:700 clamp(15px,1.32vw,28px)/1.22 var(--ui)
+}
+#inspector button.court-chapter[aria-pressed=true],#inspector button.court-chapter:hover{
+ background:#113530;border-color:#ffdc8e;box-shadow:0 0 0 2px #d4a74f,0 0 12px #ffcb6266;z-index:1
+}
+/* Keep the right-hand subjects in the aperture, clear of the date. */
+.court-chapter img,.court-chapter i{
+ position:absolute;inset:0 auto 0 0;width:var(--scene);height:100%;
+ object-fit:cover;object-position:78% center
+}
+.court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
+.court-chapter>span{grid-column:2;position:relative;padding-inline:8px 5px;overflow-wrap:anywhere;text-wrap:balance}
+.court-chapter b{display:block;width:100%;font:600 1.05em var(--ui);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
+/* A large chapter can contain more than ten plates. Keep the caption legible
+   and give mouse users explicit controls as well as touch scrolling. */
+.court-plates{display:flex;align-items:stretch;gap:3px;min-width:0;flex:none}
+.court-scenes{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x proximity}
+#inspector .court-plates button[data-plate-step]{
+ min-width:0;width:25px;flex:none;margin:0;padding:0;background:#0b2724;color:#ffdf9a;
+ font:26px/1 Georgia,serif;border:1px solid #947748
+}
+#inspector .court-plates button[data-plate-step]:disabled{opacity:.42}
+.court-plates:has(.court-scenes button:only-child) [data-plate-step]{display:none}
+#inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;scroll-snap-align:start;flex:1 0 min(100%,clamp(96px,7vw,150px));height:64px;min-width:0;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
+#inspector .court-scenes button img{
+ display:block;position:absolute;inset:0 0 auto auto;width:144%;height:100%;
+ object-fit:cover;object-position:right 35%
+}
+#inspector .court-scenes button>span{
+ display:block;position:absolute;inset:auto 0 0;padding:4px 2px;color:#ffe5b2;background:#031514de;
+ font:600 12px/1.3 var(--ui);letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#inspector .court-scenes button>span svg{display:none}
+#inspector .court-scenes:empty{display:none}
+#inspector.setup-menu .setup-scenario{display:flex;gap:4px;align-items:center;color:var(--pale);margin:0;font-size:0}
+#inspector.setup-menu .setup-scenario select{width:100%;background:#07221f;color:var(--ivory);font:600 16px var(--ui);padding:5px 7px;min-height:40px}
+#inspector.setup-menu>.setup-fields{display:flex;gap:clamp(10px,2vw,42px);align-items:center;justify-content:space-around}
+#inspector.setup-menu>.setup-fields label.field{display:flex;align-items:center;gap:10px;font:600 17px var(--ui);margin:0;color:var(--ivory);white-space:nowrap}
+#inspector.setup-menu>.setup-fields select{width:auto;max-width:14vw;min-height:40px;font:600 17px var(--ui);padding:4px 9px;background:var(--parchment)}
+#inspector.setup-menu>.setup-fields .world-option{background:none;box-shadow:none;border:0;margin:0;color:var(--ivory);font:600 17px var(--ui);display:flex;align-items:center;gap:9px;cursor:pointer}
+.world-option input{width:21px;height:21px;accent-color:#b17b37;flex:none}
+#inspector.setup-menu>.setup-fields .world-option small{display:none}
+#inspector.setup-menu>.actions{display:flex;align-items:stretch;margin:0;gap:6px}
+#inspector.setup-menu>.actions button{flex:1;min-width:0;padding:6px 3px;min-height:42px;white-space:normal}
+#inspector.setup-menu>.actions #begin{order:2;font:700 clamp(18px,1.6vw,30px) var(--ui);flex:1.35}
+#inspector.setup-menu .setup-content{--ink:#faedcc;overflow:auto;scrollbar-gutter:auto;display:flex;flex-direction:column}
+#inspector.setup-menu .setup-search{background:none;padding:0;display:flex;align-items:center;gap:6px}
+#inspector.setup-menu .setup-search input{min-width:0;flex:1;padding:6px 8px;font-size:14px}
+#inspector.setup-menu .setup-search :is(label,output),#inspector.setup-menu :is(.intro,#observation-help,.setup-options,#faction-empty,#lifespan-help,#scenario-count){color:#e3cfab}
+#inspector.setup-menu .setup-options{line-height:1.55;padding-block:8px;color:var(--ivory)}
+#inspector.setup-menu .setup-options :is(a,summary){color:#f3ce87}
+#inspector.setup-menu .setup-content>.intro,#inspector.setup-menu #observation-help{font-size:13px;line-height:1.35}
+#inspector.setup-menu .setup-content>.intro{order:4}
+#inspector.setup-menu .setup-content>.setup-options{order:5}
+#inspector.setup-menu .choice-list,#inspector.setup-menu .choice-list:has([hidden]){
+ flex:1 0 164px;min-height:164px;max-height:none;overflow:auto;background:#031b19;border:1px solid #936e40;scrollbar-width:thin
+}
+#inspector.setup-menu .choice-list .faction-choice{color:var(--ivory);border-bottom:1px solid #8a7347;padding:7px;gap:6px}
+#inspector.setup-menu .choice-list .faction-choice:hover{background:#184238}
+#inspector.setup-menu .choice-list .faction-choice:has(input:checked){background:#235149;box-shadow:inset 3px 0 #eda844}
+#inspector.setup-menu .faction-choice-resources{font-size:13px;color:#e1cd9f}
+#inspector.setup-menu #setup-summary{display:flex;flex-direction:column;align-items:stretch;flex:none;gap:7px;order:-1;position:relative;color:var(--ivory);margin:0;padding:0;background:none;border:none}
+#inspector #setup-summary .setup-ruler-portrait{display:grid;place-items:center;height:clamp(125px,min(22vw,35vh),530px);background:#0a211f;border:1px solid #b7985a;overflow:hidden}
+#inspector #setup-summary .officer-portrait,#inspector #setup-summary .portrait-frame{height:100%;width:100%;outline:none;border:0;max-height:inherit;min-height:0}
+#inspector #setup-summary .officer-portrait{display:block}
+#inspector #setup-summary .portrait-frame img,#inspector .owner .portrait-frame img{object-fit:contain;image-rendering:auto}
+#inspector .setup-summary-copy{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:500 15px/1.4 var(--ui);
+ text-align:left;align-content:start;min-width:0;font-variant-numeric:tabular-nums
+}
+#inspector .setup-summary-copy strong{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.55em;color:var(--ivory);
+ padding-block:.17em .28em;font:700 clamp(25px,min(2.5vw,4vh),48px)/1.15 var(--ui);
+ letter-spacing:.1em;border-bottom:1px solid var(--brass);overflow-wrap:anywhere
+}
+.court-banner{
+ display:grid;place-items:center;position:relative;width:1em;height:1.16em;flex:none;
+ background:#e3c07d;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+}
+.court-banner::after{
+ content:attr(data-mark);position:absolute;inset:2px;text-align:center;letter-spacing:0;
+ font:700 .61em/1.4 var(--ui);background:linear-gradient(110deg,#0004,transparent,#0005),var(--standard,#80552a);
+ color:#fff3cd;text-shadow:0 1px 3px #000;clip-path:inherit
+}
+#inspector .setup-summary-copy .court-resources{display:contents}
+#inspector .setup-summary-copy :is(.court-seat,.court-cities,[data-resource=troops],[data-resource=grain]){
+ display:grid;grid-column:1/-1;grid-template-columns:14% 37% 1fr;align-items:center;
+ padding:0 4%;min-height:clamp(31px,4.3vh,58px);border-bottom:1px solid #ba995e91;
+ font:400 clamp(17px,min(1.47vw,2.5vh),30px)/1.2 var(--ui);color:#faedcd
+}
+#inspector .setup-summary-copy :is(.court-seat,.court-cities,.faction-stat) b{font-weight:400;color:#fff0c9}
+#inspector .setup-summary-copy [data-resource=troops]{order:1}
+#inspector .setup-summary-copy [data-resource=grain]{order:2}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers]){
+ order:3;display:flex;flex-wrap:wrap;gap:0 .3em;justify-content:center;align-content:center;
+ padding:6px 1px;font:400 clamp(13px,1vw,18px)/1.25 var(--ui);color:#d6b781
+}
+#inspector .setup-summary-copy small{order:4;grid-column:1/-1;color:#ded0b2;font-size:12px;text-align:center}
+.court-seat::before,.court-cities::before,.setup-summary-copy [data-resource]::before{
+ content:"";width:1.46em;height:1.42em;background:var(--stat-sheet,var(--court-icons)) var(--symbol) / 300% 300% no-repeat;
+ filter:saturate(.72) brightness(1.18)
+}
+@media(min-width:1001px) and (min-height:541px){
+ body:not([data-map-screen]) main .game-layout:has(#inspector.setup-menu){
+  --wing:clamp(255px,25.72vw,550px);grid-template-columns:var(--wing) minmax(0,1fr) max(var(--wing),285px);
+  grid-template-rows:minmax(0,1fr) auto;grid-template-areas:". stage ." ". . .";
+ }
+ body:not([data-map-screen]) main #inspector.setup-menu{
+  grid-area:1/1/3/4;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;gap:8px;
+  border:none;outline:none;padding:0;background:none;box-shadow:none;overflow:visible;pointer-events:none
+ }
+ body:not([data-map-screen]) main #inspector.setup-menu>*{pointer-events:auto}
+ .court-scroll{grid-area:1/1}
+ .setup-menu .setup-content{grid-area:1/3}
+ #inspector.setup-menu>.setup-fields{grid-area:2/1/3/3}
+ #inspector.setup-menu>.actions{grid-area:2/3}
+}
+
+
+/* Command desk */
+#inspector #setup-summary .setup-ruler-portrait{flex:0 0 auto;grid-template:100%/100%}
+body:has(.setup-menu):not([data-map-screen]) .topbar{grid-template-columns:minmax(0,1fr) auto}
+body .journal #journal,body .journal .journal-heading,body .journal .journal-heading h2,
+body #map-dock .map-zoom-controls output,body #map-dock .map-date,body #map-dock .map-calendar{color:var(--ivory)}
+/* Dates and all Western figures retain the menu hand, even in running text. */
+.journal-heading{gap:8px}
+.journal-heading h2{margin-inline-end:auto}
+#journal-expand{display:inline-flex;align-items:center;justify-content:center;gap:.32em}
+#journal-expand::before{
+ content:"";width:.78em;height:.78em;border:1.5px solid currentColor;
+ mask:linear-gradient(90deg,#000 36%,transparent 36% 64%,#000 64%),linear-gradient(#000 36%,transparent 36% 64%,#000 64%);
+ mask-composite:intersect
+}
+.journal-date{white-space:nowrap;font-family:var(--ui)}
+#journal .journal-date{margin-inline-end:1em}
+.journal-text,.rules-body :is(p,li),#journal .dialogue-turn>span,
+.scenario-notes :is(p,li),.difficulty-notes p,.seed-settings p,.library-entry-summary p{
+ font-family:var(--prose);font-synthesis:none
+}
+body #dialog[open]:has(.journal-history){
+ width:min(1060px,96vw);height:min(790px,88dvh);max-width:96vw;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+ padding:clamp(10px,1.7vw,22px)
+}
+body #dialog .journal-history{
+ margin:0;padding:0 clamp(4px,1.4vw,22px);overflow:auto;overscroll-behavior:contain;
+ scrollbar-color:#907244 #dfc597;list-style:none;
+ font-size:clamp(18px,1.4vw,24px);line-height:1.7;overflow-wrap:anywhere
+}
+#dialog .journal-history:focus-visible{outline:1px solid #896533;outline-offset:-1px}
+#dialog .journal-history li{
+ display:flex;gap:1.4em;margin:0;padding:.75em 0;border-bottom:1px solid #93743870
+}
+#dialog .journal-history .journal-date{flex:0 0 7em;color:#714214}
+#dialog:has(.journal-history) #dialog-title small{font-size:.7em;color:#e4bd7d}
+#dialog:has(.journal-history) .dialog-actions{margin-top:8px}
+#dialog:has(.journal-history) .dialog-actions button{min-width:7em}
+@media(max-width:640px){
+ #dialog .journal-history li{display:grid;gap:.22em}
+ #dialog .journal-history .journal-date{font-size:.9em}
+ .journal-heading #journal-expand{min-height:40px}
+}
+body #inspector:not(.setup-menu):has(.city-command-tabs){
+ padding:12px;gap:9px;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#988055 #0a211e;
+}
+body #inspector:has(.city-command-tabs)>.inspector-heading{padding-bottom:7px;justify-content:center;position:relative}
+body #inspector:has(.city-command-tabs)>.inspector-heading h2{font:700 clamp(26px,2.5vw,42px) var(--ui);color:var(--ivory);letter-spacing:.12em}
+body #inspector .court-city{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:14px;align-items:center;flex:none}
+.court-city .owner{min-width:0;color:var(--ivory);background:#092625}
+.court-city .faction-ruler-identity{display:grid;position:relative;grid-template-columns:100%;gap:0;justify-items:center}
+.court-city .faction-ruler-identity [data-current-faction-label]{font:600 16px var(--ui);color:var(--ivory);padding:4px;text-align:center}
+.court-city .faction-ruler-identity:has(.portrait-frame) [data-current-faction-label]{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#031816 72%);padding-top:13px}
+.court-city .owner .officer-portrait,.court-city .owner .portrait-frame{width:100%;height:auto;aspect-ratio:205/240;display:block;background:#071f1e;box-sizing:border-box;border:0}
+.court-city .owner .portrait-frame{position:relative}
+.court-city .owner .portrait-frame::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url("assets/controls/portrait-knot.svg") center/100% 100% no-repeat
+}
+.city-brief{min-width:0;overflow-wrap:anywhere}
+#inspector .city-brief p.small{margin:4px 0 0;font-size:clamp(12px,.85vw,16px);line-height:1.3;color:#e0c99c}
+#inspector .city-information-entry{grid-template-columns:1fr}
+#inspector .city-information-entry:has(#disaster-advice){grid-template-columns:minmax(0,1fr) auto}
+#inspector .city-information-entry button{margin:0}
+@media(max-width:380px){
+ #inspector .city-information-entry:has(#disaster-advice){grid-template-columns:1fr}
+}
+.court-stats{margin:0;font:600 clamp(16px,1.18vw,21px) var(--ui);font-variant-numeric:tabular-nums}
+.court-stats div{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #8b784f;gap:6px}
+.court-stats dd{margin:0;text-align:right}
+.court-stats dt{white-space:nowrap;color:var(--pale)}
+#inspector .court-city~.resources{background:#031b19;color:var(--ivory);border-inline:0;justify-content:space-around;font-family:var(--ui)}
+#inspector .court-city~.command-books{color:var(--ivory);background:#143734;border:1px solid #86734e;margin:0}
+#inspector .court-city~.command-books::before{content:"";display:inline-block;vertical-align:middle;flex:none;width:1.44em;height:1.44em;background:var(--court-icons) 100% 0/300% 300%;margin-right:var(--ledger-icon-gap)}
+#inspector .city-information-entry #disaster-advice{background:#622619;color:#ffedbd;border:1px solid #be854a}
+body #inspector .court-orders button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
+ background:var(--bronze);color:var(--ivory);border:1px solid #b18b4e;border-radius:1px;
+ font:700 18px/1.2 var(--ui);padding:6px 1px;gap:3px;min-height:76px;
+}
+body #inspector .city-command-tabs button[role=tab][aria-selected=true]{
+ background:var(--leaf);color:#1a1408;box-shadow:inset 0 0 0 2px #ffdc9a,inset 0 0 0 3px #593813
+}
+body #inspector .court-orders button:enabled:hover{border-color:#ffdfa5;filter:brightness(1.25)}
+#inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:clamp(38px,5.8vh,68px);max-width:90%;image-rendering:auto}
+#city-command-tab-army{--x:50%}
+#city-command-tab-warehouse{--x:100%;--y:100%}
+#city-command-tab-town{--x:100%}
+body #inspector .city-command-panel.actions .small{color:#e6d5a8}
+body #inspector .city-command-panel.actions{border:none;background:none;padding:0;gap:6px;color:var(--ivory)}
+body #inspector .city-command-panel.actions button{font:600 16px/1.2 var(--ui);color:var(--ivory);background:var(--bronze);border:1px solid #a58753}
+body #inspector .city-command-panel.actions button:hover:enabled{color:#0e2019;background:var(--leaf)}
+body #inspector .city-command-panel.actions button.primary{background:linear-gradient(#1a4c41aa,#124139aa),var(--lacquer);border-color:#e3bc72;color:#ffe4a3}
+#inspector:has(.city-command-tabs) details:not([open])>summary,
+#inspector:has(.city-command-tabs) :is(.faction-logistics-overview,.city-command-unavailable){color:var(--ivory)}
+#inspector:has(.city-command-tabs) details[open]{background:var(--parchment);color:#1b312a;padding:8px}
+body #inspector .city-command-footer.actions{background:var(--lacquer);padding:7px 0 9px;bottom:-12px;box-shadow:0 -5px 10px #03171680}
+body #inspector #city-command-footer #end-turn{font:700 24px var(--ui);color:#321c0d;min-height:50px;background:var(--leaf);outline-offset:-5px}
+body #map-tray,body[data-map-screen] #map-menu,body[data-map-screen] #map-dock,
+body[data-map-screen] .journal{background:var(--lacquer);color:var(--ivory);border:1px solid var(--brass)}
+body #map-tray button{background:var(--bronze);color:var(--ivory);font-family:var(--ui)}
+body #map-tray button:is(:hover,[aria-expanded=true]){background:var(--leaf);color:#261908}
+@media(min-width:1001px) and (min-height:541px){
+ body:not([data-map-screen]) main:has(#world-map) .game-layout:has(.city-command-tabs):not(:has(.march-map-board)){
+  grid-template-columns:clamp(342px,28vw,466px) minmax(0,1fr);
+  grid-template-areas:"inspector stage" "inspector journal";grid-template-rows:minmax(0,1fr) 92px
+ }
+ body.wide-map-layout:not([data-map-screen]) main:has(#world-map) .game-layout:has(.city-command-tabs):not(:has(.march-map-board)){
+  grid-template-areas:"inspector stage";grid-template-rows:minmax(0,1fr)
+ }
+}
+@media(max-height:800px) and (min-width:1001px){
+ body #inspector:not(.setup-menu):has(.city-command-tabs){gap:5px;padding:9px}
+ body #inspector .court-city{grid-template-columns:105px 1fr}
+ body #inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:38px}
+ body #inspector .court-orders button{min-height:60px;padding-block:3px}
+ #inspector .court-city~.city-command-overview{font-size:14px}
+ #inspector #setup-summary .setup-ruler-portrait{height:max(118px,31vh)}
+}
+@media(min-width:1001px) and (max-height:760px){
+ body #inspector:not(.setup-menu):has(.city-command-tabs){gap:3px}
+ body #inspector:has(.city-command-tabs)>.inspector-heading{padding-bottom:3px}
+ body #inspector .court-orders{gap:4px}
+ body #inspector .court-orders button{min-height:44px;flex-direction:row;gap:6px;font-size:16px}
+ body #inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:29px}
+ body #inspector .city-command-footer.actions{padding:4px 0}
+ body #inspector #city-command-footer #end-turn{min-height:44px;font-size:21px}
+}
+
+/* Secondary windows keep a light writing area for forms and dense tables. */
+body :is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog),body #inspector:not(.setup-menu):not(:has(.city-command-tabs)){
+ background:linear-gradient(#ffeec744,#ffeec777),#fae7be var(--materials) right bottom / auto 307% no-repeat;
+ color:#22291e;border:2px solid #ccab70;
+ outline:1px solid #946932;outline-offset:-5px;box-shadow:0 16px 60px #0008;
+ font-family:var(--ui)
+}
+body #dialog:not(:has(.scenario-art-full)) .dialog-heading,body #order-confirm-dialog .dialog-heading{
+ background:var(--lacquer);padding:10px 14px;align-items:center;color:var(--ivory);
+ border:1px solid #977842;outline:1px solid #c59d56;outline-offset:-4px;gap:6px
+}
+body #dialog .dialog-heading :is(h2,.language-picker),body #order-confirm-dialog .dialog-heading :is(h2,.language-picker){color:var(--ivory);font-family:var(--ui)}
+body #dialog .dialog-heading select,body #order-confirm-dialog .dialog-heading select{color:var(--ivory);background:#133632;border-color:#a08853}
+body dialog::backdrop{background:#021210ac;backdrop-filter:blur(2px)}
+body #dialog .dialog-actions button,body #order-confirm-dialog .dialog-actions button{
+ color:var(--ivory);background:var(--lacquer);font:600 16px/1.4 var(--ui);border:1px solid #9a7945;border-radius:2px
+}
+body :is(#dialog,#order-confirm-dialog) .dialog-actions button:enabled:is(.primary,[type=submit]),
+body :is(#dialog,#order-confirm-dialog) .dialog-actions button:enabled:hover{
+ background:var(--leaf);color:#231709;outline:1px solid #86551f;outline-offset:-4px
+}
+body #dialog .dialog-actions button:disabled,body #order-confirm-dialog .dialog-actions button:disabled{opacity:.55}
+body #dialog:has(.court-gallery){width:min(1080px,96vw)}
+body #dialog .court-gallery button{color:var(--ivory);border:1px solid var(--brass)}
+body #dialog .court-gallery button:hover{color:var(--pale);outline:2px solid #d19e48}
+
+/* Compact layouts and high-contrast icon fallback */
+#inspector .command-icon img{display:none}
+@media(forced-colors:active){
+ #inspector .command-icon{background:none}
+ #inspector .command-icon img{display:block;margin:auto}
+}
+#inspector .court-chapter img,#inspector .court-scenes img,#dialog .court-gallery img,
+#inspector .portrait-frame,#game-loading-cover button::before,#inspector .command-books::before{image-rendering:auto}
+#inspector :is(#setup-summary,.owner) .portrait-frame :is(img[src*="/assets/court/rulers/"],img[src*="/assets/officers/"]){
+ object-fit:cover;object-position:var(--face-x,50%) var(--face-y,25%)
+}
+
+body #map-dock .map-zoom-controls,body #map-dock .map-zoom-controls output,body #map-dock .city-jump select,
+body #inspector:has(.city-command-tabs) .inspector-heading button,body .mobile-inspector-bar:not([hidden]){
+ background:#102f2b;color:var(--ivory);border-color:var(--brass)
+}
+body[data-map-screen] #inspector.setup-menu .court-scroll{flex:none}
+body[data-map-screen] #inspector.setup-menu .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
+body[data-map-screen] #inspector button.court-chapter{width:204px;height:86px}
+body[data-map-screen] #inspector.setup-menu .setup-content{flex:none;overflow:visible}
+body[data-map-screen] #inspector.setup-menu .setup-fields{flex-wrap:wrap}
+body[data-map-screen] #inspector.setup-menu{background:#041c1a}
+@media(max-width:1000px),(max-height:540px){
+ body:not([data-map-screen]){padding:5px}
+ body:has(.setup-menu):not([data-map-screen]) .topbar{grid-template-columns:1fr;gap:6px;padding:8px}
+ body:has(.setup-menu) .topbar nav{display:flex;flex-wrap:wrap;justify-content:center}
+ #court-era:not(:empty){flex-wrap:wrap;gap:4px}
+ #court-era span{font-size:15px}
+ #court-back{padding-inline:8px}
+ body #inspector.setup-menu{background:#051d1a;border:none;padding:0;gap:8px;outline:none}
+ #inspector.setup-menu>.setup-fields{flex-wrap:wrap;gap:9px}
+ #inspector.setup-menu>.setup-fields select{max-width:126px;font-size:15px}
+ #inspector.setup-menu>.setup-fields label.field{font-size:15px;gap:5px}
+ #inspector.setup-menu>.setup-content{overflow:visible;flex:none}
+ #inspector.setup-menu .choice-list,#inspector.setup-menu .choice-list:has([hidden]){flex:0 0 230px}
+ body #inspector .court-city{grid-template-columns:min(40%,145px) 1fr}
+ body #inspector .court-orders button{font-size:16px}
+ #inspector .court-scroll{flex:none}
+ .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
+ #inspector.setup-menu button.court-chapter:has(small){--scene:51%}
+ #inspector.setup-menu .court-chapter b:has(small){font-size:14px;white-space:nowrap}
+ #inspector button.court-chapter{width:207px;height:78px}
+ #inspector.setup-menu button.court-chapter:lang(ja){
+  --scene:49%;font-size:15px;
+  & b{white-space:nowrap;font-size:14px;margin-bottom:3px}
+ }
+ #inspector #setup-summary .setup-ruler-portrait{height:clamp(140px,53vw,300px)}
+}
+@media(max-aspect-ratio:1/1){
+ #game-loading-cover[data-cover=river]::before{background:linear-gradient(transparent 26svh,#041915dd 41svh,#041915 50svh)}
+ #game-loading-cover[data-cover=river] .loading-cover-shell{width:min(90vw,410px);margin:auto;justify-content:flex-start;padding:31svh 0 26px;gap:1.4svh}
+ #game-loading-cover[data-cover=river] .loading-cover-title{font-size:clamp(48px,14vw,76px)}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle{font-size:18px;margin:3px 0;letter-spacing:.4em}
+ #game-loading-cover[data-cover=river] .loading-cover-heading{padding:0}
+ #game-loading-cover[data-cover=river] .loading-cover-scenario{position:static;text-align:center;max-width:100%;font-size:15px;min-height:22px;margin:6px 0}
+ #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),#title-actions button{font-size:21px;height:clamp(44px,6.6svh,61px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #game-loading-cover[data-cover=river] .loading-cover-shell{width:43vw;gap:5px;padding:10px 0 18px}
+ #game-loading-cover[data-cover=river] .loading-cover-title{font-size:12vh}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle{font-size:15px;margin:2px 0}
+ #game-loading-cover[data-cover=river] .loading-cover-heading{padding:0}
+ #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),#title-actions button{font-size:18px;height:max(36px,10.7vh)}
+}
+
+/* Mirror the trim separately from the textured surfaces and live contents.
+   Nine-slice boundaries fall on the straight runs beyond each corner. */
+#inspector.setup-menu :is(.court-scroll,.setup-content),
+body #map-menu.topbar .utility-panel,body #stage #map-topic-list,body #map-tray{
+ border-image:var(--court-rim) 34 / 18px
+}
+body:not([data-map-screen]):has(.setup-menu) #stage:has(#world-map)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border:1px solid transparent;border-image:var(--court-rim) 34 / 17px
+}
+body #map-menu.topbar,body :is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog) .dialog-heading,
+body #event-dialog .event-heading,
+body :is(#canal-book,#history-map,#test-lab) header{
+ border-image:url("assets/controls/date.svg") 35 44 / 20px 25px
+}
+body:has(#inspector.setup-menu) #map-menu.topbar{
+ border-image-width:clamp(16px,1.9vw,32px) clamp(20px,2.4vw,40px)
+}
+body:not(:has(#inspector.setup-menu)) #map-menu.topbar{
+ border-image:url("assets/controls/campaign.svg") 31 51 / clamp(13px,1.38vw,23px) clamp(21px,2.25vw,38px)
+}
+body #inspector:not(.setup-menu):has(.court-orders){
+ border-image:url("assets/controls/city.svg") 48 / clamp(17px,1.5vw,26px)
+}
+#inspector.setup-menu>.setup-fields,#inspector.setup-menu>.actions{
+ border-image:url("assets/controls/settings.svg") 34 40 / 18px 21px
+}
+body #map-menu.topbar{background:var(--lacquer);padding-inline:clamp(14px,1.8vw,42px)}
+body #map-menu.topbar :is(button,summary):not(:hover),body #map-dock.map-dock :is(button,select):not(:hover,.selected,[aria-pressed=true]){
+ color:var(--ivory);background:var(--bronze);border:1px solid #a98a57
+}
+body #map-dock.map-dock,body #map-menu.topbar .journal{background:var(--lacquer)}
+body #map-dock.map-dock :is(button.selected,button[aria-pressed=true],button:hover:enabled){color:#282114;background:var(--leaf)}
+body #map-menu.topbar #court-back{
+ font:700 clamp(18px,2.12vw,36px)/1.08 var(--ui);letter-spacing:.09em;
+ min-width:clamp(76px,7.9vw,132px);min-height:clamp(40px,2.75vw,46px);
+ padding:3px .53em;white-space:nowrap
+}
+#court-era>strong::after,.setup-summary-copy strong::after{
+ content:attr(data-seal);display:inline-block;flex:none;vertical-align:middle;white-space:nowrap;
+ writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(16px,.41em,22px)/1.04 "Court Miu",var(--ui);
+ font-synthesis:none;letter-spacing:0;text-shadow:none;padding:2px;
+ background:#350905;color:#ff7245;border:1.5px solid #e44a21;border-radius:4px;
+ box-shadow:inset 0 0 3px #000b,0 1px 2px #0007
+}
+#court-era>strong::after{margin-left:.8em}
+.setup-summary-copy strong::after{content:"主君";font-size:clamp(15px,.39em,21px)}
+#court-era>span{font-size:clamp(20px,2.05vw,44px)}
+#court-era strong{font-size:clamp(22px,2.33vw,46px)}
+@media(max-width:600px){
+ #court-era:not(:empty){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding-inline:6px
+ }
+ #court-era>span{text-align:left;overflow-wrap:anywhere}
+ #court-era>#court-back{grid-area:1/2/3/3}
+}
+#inspector .court-scroll{gap:8px}
+#inspector .setup-scenario{order:1}
+#inspector.setup-menu .setup-scenario select{background:#0b2928;color:var(--ivory);border:1px solid #a48c5e}
+#inspector .court-chapter[aria-pressed=true]{box-shadow:inset 0 0 19px #ca942440,0 0 0 2px #facd74,0 0 11px #cf8a31}
+#inspector.setup-menu #court-choose{
+ order:-1;flex:none;cursor:pointer;background:var(--bronze);color:#ffe4a7;border:1px solid var(--brass);
+ font:600 clamp(16px,1.18vw,24px) var(--ui);min-height:42px;letter-spacing:.1em
+}
+#inspector.setup-menu #setup-summary{order:-2}
+#inspector.setup-menu #court-choose:hover{background:var(--leaf);color:#2e1e09}
+#inspector.setup-menu .setup-content{scrollbar-width:thin;scrollbar-color:#846f47 #061b19;overscroll-behavior:contain}
+#inspector.setup-menu .setup-search input{background:#051e1d;color:var(--ivory)}
+#inspector.setup-menu .setup-search input::placeholder{color:#cebda7}
+#inspector.setup-menu>.setup-fields .world-option input{width:1.25em;height:1.25em;accent-color:#dbbb75}
+#inspector.setup-menu>.setup-fields :is(.world-option,label.field),#inspector.setup-menu>.actions button{
+ font-size:clamp(16px,1.4vw,29px)
+}
+#inspector.setup-menu>.setup-fields select{font-size:clamp(16px,1.2vw,24px)}
+#inspector.setup-menu>.actions #begin{font-size:clamp(20px,2.3vw,40px);min-height:48px}
+#inspector.setup-menu>.actions #begin-observation{order:1}
+#inspector.setup-menu>.actions #cancel-setup{font-size:15px}
+@media(min-width:1001px) and (min-height:541px){
+ body:not([data-map-screen]) #inspector.setup-menu .choice-list{flex:0 0 clamp(220px,44vh,620px)}
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary{min-height:calc(100% - 62px);gap:0}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-summary-copy{align-content:space-evenly}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-search{scroll-margin-top:12px}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-content{padding:9px 14px 10px}
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary .setup-ruler-portrait{height:clamp(119px,min(23vw,calc(65vh - 302px)),535px)}
+ body:not([data-map-screen]) #inspector.setup-menu:has(#cancel-setup)>.actions #begin{font-size:clamp(17px,1.3vw,27px)}
+}
+@media(max-width:1150px){
+ #court-era>strong::after{display:none}
+ #court-era>span{font-size:16px}
+ #inspector.setup-menu>.setup-fields :is(.world-option,label.field){font-size:15px}
+}
+@media(max-width:1000px),(max-height:540px){
+ #inspector .setup-scenario{order:-1}
+ #inspector.setup-menu #court-choose{display:none}
+ #inspector .setup-summary-copy strong{font-size:28px}
+ #inspector .setup-summary-copy :is(.court-seat,.court-cities,[data-resource=grain],[data-resource=troops]){font-size:18px}
+}
+body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
+#inspector .court-orders{display:grid;flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#inspector .court-orders .city-command-tabs{display:contents}
+#inspector .court-orders #court-diplomacy{--y:100%;grid-column:1;grid-row:2}
+#inspector .court-orders #court-supply{--x:50%;--y:100%;grid-column:2;grid-row:2}
+#inspector .court-orders #city-command-tab-town{grid-column:3;grid-row:1}
+#inspector .court-orders #city-command-tab-warehouse{grid-column:3;grid-row:2}
+#inspector .court-orders button[aria-selected=true]{outline-offset:-4px}
+#inspector .court-orders button:focus-visible{outline:2px solid #ffe3ac;outline-offset:-5px}
+#stage:has(#district-layer) #world-map:not([data-districts]) :is(#realm-areas,#realm-marks){display:inline}
+#world-map[data-districts] :is(#realm-areas,#realm-marks){display:none!important}
+#stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
+#stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
+#stage:has(#district-layer) #realm-areas .realm-rim{stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
+#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.23}
+#stage:has(#district-layer) .realm-title{font-family:var(--ui);fill:#ffecca;opacity:1;stroke-width:.11em}
+/* Only the opening map accepts taps on land. Leave routes, castle targets
+   and the campaign's separate thematic overlays in their own layers. */
+#world-map:has(#district-layer):not([data-districts]){
+ & .selectable-realm{pointer-events:visiblePainted;cursor:pointer}
+ &.dragging .selectable-realm{cursor:grabbing}
+ & #realm-areas .realm-tints :is(.selected-realm,.selected-realm+.realm-bank){
+  stroke:#ffeb96;stroke-opacity:1;stroke-width:2.4;filter:brightness(1.45) saturate(1.3)
+ }
+ & #realm-marks .realm-title.selected-realm{
+  fill:#ffed9f;stroke:#512800;paint-order:stroke;filter:drop-shadow(0 1px 2px #180b01)
+ }
+}
+@media(min-width:1001px){
+ #inspector .setup-summary-copy strong{font-size:clamp(28px,min(3vw,4.6vh),54px)}
+ #inspector.setup-menu>.actions #cancel-setup{font-size:clamp(13px,.93vw,17px);text-wrap:balance}
+}
+/* Japanese kana and kanji use local brush forms. Both locales share the D figures. */
+@font-face{
+ font-family:"Shippori Mincho";font-weight:600;font-display:swap;
+ src:url("assets/shipporimincho-600.woff2") format("woff2")
+}
+@font-face{
+ font-family:"Noto Serif JP";font-weight:500;font-display:swap;
+ src:url("assets/notoserifjp-500.woff2") format("woff2")
+}
+html:lang(ja){
+ --prose:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ --subtitle:"Shippori Mincho",var(--prose);
+ --ui:"Court Brush JP",var(--inscription),"Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html:lang(ja) :is(.event-description .event-facts,.event-copy .dialogue-words p:not(.dialogue-speaker),
+ .journal-text,.rules-body p,.rules-body li,.scenario-notes p,.scenario-notes li,
+ .difficulty-notes p,.seed-settings p,.library-entry-summary p,#journal .dialogue-turn>span,
+ #dialog td:not(:has(button)),#inspector .hint){
+ font-family:var(--prose);font-weight:500;font-synthesis:none
+}
+html:lang(ja) :is(.event-copy .dialogue-words .dialogue-speaker,.event-heading .event-location,#dialog h3,#inspector h3,.rules-body h4,.scenario-notes h4,th,.court-chapter small){
+ font-family:var(--subtitle);font-weight:600;font-synthesis:none
+}
+html:lang(ja) .map-city-name{font-family:var(--ui)}
+.court-chapter b small{font-size:.62em;letter-spacing:.03em;color:#ffe6ad;padding:1px 3px;border:1px solid #b87346;background:#6d2e18;vertical-align:middle}
+@media(min-width:1001px) and (max-height:742px){
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary .setup-ruler-portrait{height:clamp(114px,calc(82vh - 380px),222px)}
+ #inspector .setup-summary-copy small{font-size:11px}
+ body #inspector.setup-menu>.setup-fields,body #inspector.setup-menu>.actions{padding-block:6px}
+}
+
+/* UI 2.0 · The wordmark replaces only the painted cover. Keep both text spans
+   for the classic cover, screen readers and failed image requests. */
+.court-title-art{display:none}
+@media(forced-colors:none){
+ #game-loading-cover[data-cover=river] .loading-cover-title{position:relative;line-height:1.18}
+ #game-loading-cover[data-cover=river] [data-brush=ready] .court-title-art{
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  image-rendering:auto;filter:none;pointer-events:none
+ }
+ #game-loading-cover[data-cover=river] [data-brush=ready] span{opacity:0}
+}
+/* The finial belongs to the rule above each command. Its off-centre
+   position is part of the artwork, not the centre of the text column. */
+#game-loading-cover[data-cover=river] #title-actions{position:relative}
+#game-loading-cover[data-cover=river] #title-actions::after{
+ content:"";position:absolute;inset:auto 4% 0 1%;height:1.5px;
+ background:linear-gradient(90deg,transparent,#bf9c59 24%,#efcc83 53%,#aa8448 76%,transparent);pointer-events:none
+}
+#game-loading-cover[data-cover=river] #title-actions button::after{
+ content:"";position:absolute;left:1.24%;width:95%;aspect-ratio:382/16;top:0;
+ transform:translateY(-50%);pointer-events:none;z-index:1;
+ background:url("assets/controls/finial.webp") center / 100% 100% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 14% 82%,transparent)
+}
+#game-loading-cover[data-cover=river] #title-actions button::before{
+ aspect-ratio:66/54;filter:none;
+ background:url("assets/controls/emblems-normal.svg") var(--symbol,0%) center/500% 100% no-repeat
+}
+#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true])::before{
+ background-image:url("assets/controls/emblems-selected.svg");filter:none
+}
+#game-loading-cover[data-cover=river] #title-actions button:disabled{opacity:.56}
+
+/* Scenario emblems and character plates */
+#inspector #setup-summary .setup-ruler-portrait,.court-city .owner{position:relative}
+#setup-summary .setup-ruler-portrait::after,.court-city .owner:has(.portrait-frame)::after{
+ content:"";pointer-events:none;position:absolute;inset:0;border:1px solid #c6a366;
+ border-image:url("assets/controls/ruler.svg") 36 / 21px;box-shadow:inset 0 0 15px #0006
+}
+#inspector .setup-summary-copy strong{gap:.67em}
+.court-banner{
+ overflow:visible;width:1.04em;height:1.24em;margin-right:.3em;clip-path:none;
+ background:none;filter:drop-shadow(0 2px 2px #0009)
+}
+.court-banner::before{
+ content:"";position:absolute;inset:0;background:linear-gradient(110deg,#ffe096,#a26c24 25%,#ffe7a5 72%,#ad732c);
+ clip-path:polygon(0 0,100% 0,100% 100%,75% 84%,50% 100%,25% 84%,0 100%)
+}
+.court-banner::after{
+ clip-path:polygon(0 0,100% 0,100% 100%,75% 84%,50% 100%,25% 84%,0 100%);
+ background:linear-gradient(95deg,#0005,transparent 25%,#0002 50%,#fff2 69%,#0006),var(--standard,#80552a);
+ box-shadow:inset 0 0 0 1px #38200f,inset 0 0 0 2px #f5cf895e;font-size:.65em
+}
+#inspector.setup-menu>.setup-fields label.field{
+ color:#f1d8a7;font-weight:600
+}
+#inspector.setup-menu>.setup-fields select{
+ color:#211b10;box-shadow:inset 0 0 0 2px #633f19;border:1px solid #ffdd96;
+ padding-inline:12px 6px;font-family:var(--ui)
+}
+#inspector.setup-menu .world-option input{accent-color:#d9a646}
+#inspector.setup-menu .court-chapter[aria-pressed=true]{
+ border-color:#ffe88e;box-shadow:inset 0 0 9px #ffba3255,0 0 0 1px #bb8233,0 0 8px #ffbd44b8
+}
+#inspector.setup-menu .court-chapter[aria-pressed=true]::after{
+ content:"";position:absolute;inset:0;pointer-events:none
+}
+#inspector.setup-menu .faction-choice:has(input:checked){
+ background:linear-gradient(90deg,#a5763466,#63452544);color:#fff0be;box-shadow:inset 3px 0 #e3b05a
+}
+#inspector.setup-menu .faction-choice input{accent-color:#d6aa6c}
+#inspector.setup-menu .setup-search input{border:1px solid #bd9753}
+body #inspector.setup-menu #court-choose{border-image:var(--court-rim) 34 / 12px}
+@media(min-width:1001px) and (min-height:800px){
+ #inspector.setup-menu>.setup-fields label.field::before{
+  content:"";width:1.45em;aspect-ratio:1;display:block;
+  background:var(--menu-icons) 0 100% / 300% 200% no-repeat
+ }
+ #inspector.setup-menu>.setup-fields label[for=lifespan]::before{background-position:50% 0}
+}
+
+#stage #map-topics,#stage #map-topic-list,#stage #map-tray,#stage #map-dock{
+ --atlas-text:var(--ui);background:var(--lacquer)
+}
+#stage #map-topics button{font-family:var(--ui);letter-spacing:.04em}
+#inspector .court-city .court-stats div:first-child{
+ border:none;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:0;margin-bottom:.32em
+}
+#inspector .court-city .court-stats div:first-child>*{
+ border:1px solid transparent;border-image:url("assets/controls/jade.svg") 12 fill / 9px;
+ display:grid;place-items:center;line-height:1.18;padding:.28em .42em;text-align:center;color:var(--ivory)
+}
+#inspector .court-city .owner:has(.portrait-frame) [data-current-faction-label]{
+ color:#ffe9a8;letter-spacing:.06em;text-shadow:0 1px 2px #000
+}
+#inspector .court-city~.resources{
+ background:#041b19a6;border-block:1px solid #a28451;color:var(--ivory)
+}
+#inspector .court-city~.resources dt{color:#d9ba7a}
+#inspector .court-city~.command-books{background:var(--bronze);border-image:var(--court-rim) 34 / 10px}
+body #inspector .court-orders button[aria-selected=true]{
+ background:var(--leaf);color:#221405;outline:1px solid #714a12;outline-offset:-4px
+}
+body #inspector .court-orders button[aria-selected=true] .command-icon{filter:contrast(1.3) brightness(.67)}
+body #inspector .court-orders button:not([aria-selected=true]):enabled:hover{background:#20493f}
+body #inspector .city-command-panel.actions button,
+body #inspector #city-information{
+ border-image:var(--court-rim) 34 / 10px
+}
+body #map-menu.topbar .utility-panel button:enabled:hover{background:var(--leaf);color:#251806}
+body :is(#dialog,#order-confirm-dialog){
+ --paper:#fae9c6;--ink:#252317;
+}
+body :is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog) .dialog-actions{
+ background:var(--parchment);border-top:1px solid #ae8442;padding-top:9px
+}
+body :is(#dialog,#order-confirm-dialog) .dialog-actions button{
+ border-image:var(--court-rim) 34 / 11px;padding-inline:1em
+}
+body :is(#dialog,#order-confirm-dialog) :is(select,input:not([type=radio],[type=checkbox],[type=range],[type=file])):not(.dialog-heading *){
+ font-family:var(--ui);background-color:#fff9e9;color:#211a10;border-color:#98703b;border-radius:2px
+}
+body :is(#dialog,#order-confirm-dialog) :is(input[type=radio],input[type=checkbox],input[type=range]){
+ accent-color:#136155
+}
+body :is(#dialog,#order-confirm-dialog) .dialog-heading h2{
+ border-left:3px double #bd8745;padding-left:.55em;letter-spacing:.09em
+}
+body :is(#dialog,#order-confirm-dialog) .dialog-actions button:disabled{
+ cursor:not-allowed;filter:saturate(.15)
+}
+body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#stage,#dialog,#order-confirm-dialog)
+ :is(button,summary,select,input):focus-visible{
+ outline:3px solid #e2a03b;outline-offset:-3px;box-shadow:inset 0 0 0 4px #172c25
+}
+body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#order-confirm-dialog)
+ button:enabled:active{
+ filter:brightness(.82);box-shadow:inset 0 3px 6px #26130485
+}
+@media(max-width:600px){
+ #game-loading-cover[data-cover=river] .loading-cover-footer{width:94%}
+ #game-loading-cover[data-cover=river] .loading-cover-title{height:clamp(66px,23vw,103px)}
+ #inspector.setup-menu>.setup-fields select{padding-inline:6px 4px}
+}
+@media(forced-colors:active){
+ body #game-loading-cover[data-cover=river] .loading-cover-name{color:CanvasText;-webkit-text-stroke:0}
+ body #inspector .court-orders button[aria-selected=true]{outline:2px solid Highlight}
+}
+
+/* The wide title plate is paced from the top of the painting, independent of
+   the caption length. Retain the compact stack for short and portrait screens. */
+@media(min-aspect-ratio:4/3) and (min-height:660px){
+ #game-loading-cover[data-cover=river] .loading-cover-shell{
+  justify-content:flex-start;padding-block:5vh 3vh;gap:5vh
+ }
+ #game-loading-cover[data-cover=river] .loading-cover-heading{padding:0}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle{margin:0;line-height:1.23;letter-spacing:.8em;gap:.35em;padding-left:0;
+  font:400 clamp(20px,min(2.1vw,3.72vh),41px)/1.23 var(--court-title);color:#ecca85}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle::before{margin-right:.29em}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle::after{margin-left:-.42em}
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle::before,
+ #game-loading-cover[data-cover=river] .loading-cover-subtitle::after{
+  width:12.55%;height:.114em;background:linear-gradient(90deg,transparent,#e3bb70 83%,#f1d08e);
+  clip-path:polygon(0 50%,100% 0,100% 100%)
+ }
+ #game-loading-cover[data-cover=river] .court-title-art{transform:translateX(1%)}
+ #game-loading-cover[data-cover=river] .loading-cover-scenario{
+  bottom:5.1vh;right:3.1vw;font:400 clamp(18px,1.91vw,36px)/1.4 var(--court-title);color:#ffecc3
+ }
+ #game-loading-cover[data-cover=river] .loading-cover-footer{width:77.6%;margin-right:7.8%}
+ #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]){height:clamp(46px,7.76vh,92px);margin-top:.22vh;margin-bottom:1.7vh;
+  text-indent:0;padding-left:1.66em;font-size:clamp(24px,min(2.45vw,4.4vh),45px)}
+ #game-loading-cover[data-cover=river] #title-actions button{
+  height:clamp(50px,8.88vh,100px);letter-spacing:.25em;padding-left:1.52em;
+  font-size:clamp(22px,min(2.1vw,4.1vh),42px)
+ }
+ #game-loading-cover[data-cover=river] #title-actions button::before{left:8.46%;width:16.42%}
+ #game-loading-cover[data-cover=river]::before{
+  background:linear-gradient(90deg,#001311 0%,#011714f2 14%,#021715d9 24%,#031b1933 38%,transparent 52%),linear-gradient(0deg,#050e0fd9,transparent 18%)
+ }
+}
+@media(min-width:1280px) and (min-height:800px){
+ body:not([data-map-screen]):has(.setup-menu) #court-era{flex:1;display:grid;grid-template-columns:calc(25vw - 2em) 1fr auto}
+ body:not([data-map-screen]) #court-era>span{
+  font-size:clamp(27px,min(2.55vw,4.6vh),48px);line-height:1.18;text-wrap:balance
+ }
+ #court-era>strong{font-size:clamp(32px,3vw,54px);line-height:1.1}
+ #inspector.setup-menu button.court-chapter{
+  font-size:clamp(18px,min(1.61vw,3vh),30px);--scene:57%;
+  background-color:#051e1c
+ }
+ #inspector .court-chapter[aria-pressed=true]{outline:2px solid #f8dd8d;outline-offset:-3px}
+ #inspector.setup-menu .court-chapter b{font-weight:500;margin-bottom:.2em}
+ #inspector.setup-menu>.setup-fields{justify-content:space-evenly;gap:0}
+ #inspector.setup-menu>.setup-fields label+label{padding-left:3.2vw}
+ #inspector.setup-menu>.setup-fields select{font-size:clamp(18px,1.5vw,30px)}
+ #inspector.setup-menu>.setup-fields .world-option input{accent-color:#eac375;width:1.32em;height:1.32em}
+ #inspector.setup-menu>.actions:not(:has(:where(#cancel-setup))) #begin{flex:1.95;letter-spacing:.1em}
+ #inspector.setup-menu>.actions:not(:has(#cancel-setup)) #begin-observation{font-size:clamp(17px,1.18vw,24px)}
+ #stage:has(#district-layer) #world-map:not([data-districts]) .realm-title{
+  stroke:#21190e;stroke-width:.08em;transform-box:fill-box;transform-origin:center;transform:scale(1.3)
+ }
+ #stage:has(#district-layer):not([data-network=true]) #world-map:not([data-districts]) .realm-tints :is([data-territory],.realm-bank){stroke-opacity:.28}
+}
+@media(min-width:1440px) and (min-height:900px){
+ body:not([data-map-screen]) #inspector.setup-menu .setup-content{padding:4px 8px 9px}
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary .setup-ruler-portrait{
+  height:clamp(270px,min(22.5vw,calc(68vh - 285px)),535px)
+ }
+ #inspector.setup-menu .setup-summary-copy strong{font-size:min(3.45vw,5.6vh);padding-block:.08em .12em}
+ #inspector.setup-menu .setup-summary-copy :is(.court-seat,.court-cities,[data-resource=troops],[data-resource=grain]){
+  font-size:min(1.68vw,2.85vh);grid-template-columns:14% 32% 1fr
+ }
+ #inspector .setup-summary-copy strong .court-banner{border-top:3px double #fae1a4}
+ #inspector.setup-menu .setup-summary-copy small{font-size:13px}
+ #inspector.setup-menu .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers]){padding:3px 0}
+ body:not([data-map-screen]) #inspector.setup-menu>.actions{min-height:min(10.6vh,116px)}
+}
+/* Keep the actual city balances and command-book live region in the inspector.
+   Wide browsers can place the same nodes immediately under the date. */
+@supports (top:anchor(top)) and (width:anchor-size(width)){
+ @media(min-width:1500px) and (min-height:820px){
+  body:not([data-map-screen]) #inspector .court-orders .command-icon,
+  body:not([data-map-screen]) #inspector .court-orders button:not([role=tab])::before{
+   width:clamp(38px,calc(20cqh - 84px),92px)
+  }
+  body:not([data-map-screen]):has(#inspector>.court-city) .topbar-heading{
+   anchor-name:--court-account;box-sizing:border-box;width:min(38vw,710px,100vw - 940px);padding-bottom:43px
+  }
+  body:not([data-map-screen]):has(#inspector>.court-city) .topbar-heading h1{display:none}
+  body:not([data-map-screen]):has(#inspector>.court-city) #date{
+   color:#ffe9bd;font:600 clamp(19px,1.37vw,26px)/1.35 var(--ui);letter-spacing:.04em
+  }
+  body:not([data-map-screen]) #inspector>.court-city~:is(.resources,.command-books){
+   position:fixed;position-anchor:--court-account;top:calc(anchor(bottom) - 40px);z-index:2;
+   height:38px;display:flex;align-items:center;justify-content:space-around;
+   padding:0 4px;border:0;border-top:1px solid #b4925591;background:none;gap:5px;
+   font-size:clamp(14px,1vw,18px);font-variant-numeric:tabular-nums
+  }
+  body:not([data-map-screen]) #inspector>.court-city~.resources{
+   left:anchor(left);width:calc(anchor-size(width)*.66);flex-wrap:nowrap
+  }
+  body:not([data-map-screen]) #inspector>.court-city~.command-books{
+   right:anchor(right);width:calc(anchor-size(width)*.34);border-left:1px solid #b4925591;
+   justify-content:center;gap:0;white-space:nowrap
+  }
+  #inspector>.court-city~.resources .resource-pair{flex:0 1 auto;gap:0 .24em;align-items:center;min-width:0;flex-wrap:nowrap;justify-content:center}
+  #inspector>.court-city~.resources :is(dt,dd){font-size:inherit}
+  #inspector>.court-city~.resources dt{color:#f0ce87}
+  #inspector>.court-city~.resources dd{font-size:1.1em}
+  /* A spent ledger needs its own full-width line below the balances. */
+  body:not([data-map-screen]):has(#inspector>.court-city~[data-command-books-remaining="0"]) .topbar-heading{padding-bottom:65px}
+  body:not([data-map-screen]) #inspector:has(>[data-command-books-remaining="0"])>.court-city~:is(.resources,.command-books){
+   top:calc(anchor(bottom) - 62px)
+  }
+  #inspector>.court-city~.command-books .command-ended{
+   position:absolute;top:100%;right:0;width:294%;text-align:center;font:14px/21px var(--ui);color:#ffdda5
+  }
+ }
+}
+@media(min-width:1001px) and (min-height:801px){
+ body:not([data-map-screen]) #inspector:has(.court-orders){gap:6px;padding:10px 14px}
+ body #inspector:has(.court-orders)>.inspector-heading{padding:0 0 4px;border-bottom:1px solid var(--brass)}
+ body #inspector:has(.court-orders)>.inspector-heading h2{font-size:min(3vw,5vh);line-height:1.1}
+ #inspector .court-stats{font-size:clamp(17px,min(1.46vw,2.55vh),28px)}
+ #inspector .court-stats div{padding:8px 0}
+ #inspector .court-city .owner:has(.portrait-frame) [data-current-faction-label]{
+  inset:auto 6px 7px auto;writing-mode:vertical-rl;background:#500f06;color:#ffbc79;
+  font-size:15px;padding:3px;max-height:85%;overflow-wrap:anywhere;border:1px solid #ad5027
+ }
+ #inspector .city-information-entry #disaster-advice{min-height:38px;padding-block:3px}
+ body #inspector .court-orders button{font-size:clamp(18px,min(1.55vw,2.7vh),29px);padding:4px 1px}
+ body #inspector .city-command-panel.actions button{font-size:clamp(16px,1.15vw,24px)}
+ body #inspector .court-orders button[aria-selected=true] .command-icon{filter:sepia(.42) brightness(.75)}
+ body #inspector .court-orders button:not([aria-selected=true]){background:var(--jade-panel)}
+ body #inspector .court-orders button:not([aria-selected=true]):enabled:hover{background:var(--bronze);border-color:#ffeca5}
+ body #inspector #city-command-footer #end-turn{font-size:clamp(22px,1.64vw,34px)}
+ body #inspector .city-command-footer.actions{padding:4px 0 7px;bottom:-10px}
+ body #stage #map-topics button{font-size:clamp(16px,1.36vw,28px)}
+}
+
+/* The floating rail is capped at 730px even on wide screens. */
+body[data-map-screen] #stage #map-topics button{font-size:clamp(13px,2.4vw,18px)}
+body #stage #map-topics #topic-index svg{display:none}
+body #stage #map-topics #topic-index{font-size:clamp(12px,1.3vw,16px)}
+@container (max-width:632px){
+ body #stage #map-topics #topic-index{font-size:12px;padding-inline:1px}
+ body[data-map-screen] #stage #map-topics button:not(#topic-index){font-size:13px}
+}
+
+/* Leave the two army action rows above the sticky turn button at laptop heights. */
+@media(min-width:1001px){
+ @container (height < 780px){
+  body:not([data-map-screen]) #inspector:not(.setup-menu):has(.court-orders){gap:3px}
+  body #inspector:has(.court-orders)>.resources{padding-block:3px}
+  body #inspector:has(.court-orders)>.command-books{padding-block:1px}
+  body #inspector:has(.court-orders) #disaster-advice{padding-block:1px;min-height:34px}
+  body #inspector .court-stats div{padding:4px 0}
+  body #inspector .city-command-footer.actions{padding:3px 0}
+ }
+}
+@media(min-width:1001px) and (min-height:801px){
+ @container (height < 780px){
+  body #inspector .court-city{grid-template-columns:min(36%,134px) minmax(0,1fr)}
+  body #inspector .court-orders button{padding:3px 1px;font-size:19px}
+  body #inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:42px}
+ }
+}
+
+/* Shared gilt frame, cut at the ends of the corner ornament. */
+#game-loading-cover[data-cover=river]::after{
+ border-image:url("assets/controls/outer.svg") 52 63 / clamp(23px,3.11vw,52px) clamp(28px,3.77vw,63px);inset:0;
+ box-shadow:none;filter:brightness(.86) saturate(.67)
+}
+#game-loading-cover[data-cover=river] :is(#title-actions button,#game-loading-start:not([hidden])){
+ font-family:var(--ui)
+}
+#game-loading-cover[data-cover=river] #game-loading-start:lang(zh-Hant){
+ font-weight:400;font-synthesis:none
+}
+.court-seat{--symbol:0% 50%}
+.court-cities{--symbol:50% 50%}
+.setup-summary-copy [data-resource=troops]{--symbol:100% 50%}
+.setup-summary-copy [data-resource=grain]{--symbol:50% 0%}
+#inspector .court-city~.resources dt::before{
+ content:"";display:inline-block;vertical-align:middle;width:1.44em;height:1.44em;
+ margin-right:var(--ledger-icon-gap);background:var(--court-icons) 0 0 / 300% 300% no-repeat
+}
+#inspector .court-city~.resources div:nth-child(2) dt::before{background-position:50% 0}
+#inspector .court-city~.resources div:nth-child(3) dt::before,
+.setup-summary-copy [data-resource=reserve]{--stat-sheet:var(--court-attributes);--symbol:0% 0%}
+#inspector .court-city~.resources div:nth-child(3) dt::before{background-image:var(--stat-sheet)}
+.setup-summary-copy [data-resource=gold]{--symbol:0% 0%}
+.setup-summary-copy [data-resource=officers]{--stat-sheet:var(--court-attributes);--symbol:100% 100%}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers]){
+ align-items:center;column-gap:.13em
+}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers])::before{
+ width:1.12em;height:1.12em
+}
+.court-stats div:nth-child(1){--symbol:50% 0%}
+.court-stats div:nth-child(2){--symbol:100% 0%}
+.court-stats div:nth-child(3){--symbol:100% 50%;--stat-sheet:var(--court-icons)}
+#inspector .court-city .court-stats div:first-child dt{display:flex;align-items:center}
+.person-abilities [data-rating=leadership]{--symbol:0% 50%}
+.person-abilities [data-rating=martial]{--symbol:50% 50%}
+.person-abilities [data-rating=intellect]{--symbol:100% 50%}
+.person-abilities [data-rating=politics]{--symbol:0% 100%}
+.person-abilities [data-rating=charisma]{--symbol:50% 100%}
+.court-stats dt::before,.person-abilities dt::before{
+ content:"";display:inline-block;vertical-align:middle;width:1.2em;height:1.2em;margin-right:.2em;
+ background:var(--stat-sheet,var(--court-attributes)) var(--symbol) / 300% 300% no-repeat
+}
+.person-abilities dt::before{display:block;margin:0 auto .15em}
+
+#inspector .court-orders :is(.command-icon,button:not([role=tab])::before){
+ filter:saturate(.53) drop-shadow(1px 2px 2px #000b)
+}
+/* The cart shaft extends into the bottom corner of the adjacent atlas cell. */
+#inspector .court-orders #court-diplomacy::before{clip-path:polygon(0 0,100% 0,100% 47%,89% 57%,89% 100%,0 100%)}
+#inspector .court-orders #court-supply::before{
+ background-size:272.34% 200%;background-position:47.33% 100%;
+ clip-path:polygon(10% 0,100% 0,100% 100%,0 100%,0 57%,10% 47%)
+}
+/* Secondary menus use lacquer for actions and paper for readable forms.
+   Leave artwork, portrait selectors and battlefield cells unpainted. */
+body :is(#dialog,#order-confirm-dialog) :is(.dialog-heading,.cloud-auth-modes,.cloud-slot-actions,.cloud-account,
+ .cloud-confirm,.disaster-advice,.trade-fields,.actions,.secondary-row) button:not(:has(img,svg,.portrait-frame)),
+body #inspector:not(.setup-menu) .observer-return button,
+body #inspector:not(.setup-menu) .city-background button{
+ font-family:var(--ui);color:var(--ivory);background:var(--bronze);
+ border:1px solid var(--brass);border-image:var(--court-rim) 34 / 10px;border-radius:1px
+}
+body :is(#dialog,#order-confirm-dialog) :is(.cloud-auth-modes,.cloud-slot-actions,.cloud-account,
+ .cloud-confirm,.disaster-advice,.trade-fields,.actions,.secondary-row,.dialog-heading)
+ button:enabled:is([aria-pressed=true],[aria-selected=true],.primary,:hover):not(:has(img,svg,.portrait-frame)){
+ color:#241607;background:var(--leaf)
+}
+body :is(#dialog,#order-confirm-dialog) :is(.cloud-slot,.cloud-confirm,.history-choice,.advice-heading){
+ border-color:#b0905b
+}
+body :is(#dialog,#order-confirm-dialog) :is(.cloud-panel,.disaster-advice,.dialog-actions,.dialog-heading,.actions) button:disabled{
+ opacity:.6;cursor:not-allowed
+}
+body :is(#dialog,#order-confirm-dialog) :is(h3,h4){font-family:var(--ui)}
+body #event-dialog [data-event-kind] :is(.event-heading,.event-actions){
+ background:var(--lacquer);border-color:var(--brass)
+}
+body #event-dialog [data-event-kind] :is(button,select){
+ background:var(--bronze);color:var(--ivory);border:1px solid var(--brass);
+ border-image:var(--court-rim) 34 / 12px;font-family:var(--ui)
+}
+body #event-dialog [data-event-kind] button:enabled:is(.primary,:hover){
+ background:var(--leaf);color:#251806
+}
+body :is(#dialog,#order-confirm-dialog) :is(.roster-table,.library-table) th{
+ background:var(--lacquer);color:var(--ivory);border-color:var(--brass)
+}
+body :is(#dialog,#order-confirm-dialog) :is(.roster-table,.library-table) th button{color:inherit;background:transparent}
+/* Facility and allocation controls retain their native icons and labels. */
+body #dialog :is(.facility-service-tabs,.facility-civic-tabs,.facility-section-switch,.facility-amount,
+ .allocation-value,.facility-footer-buttons) > button{
+ background:var(--bronze);color:var(--ivory);font-family:var(--ui);
+ border:1px solid var(--brass);border-image:var(--court-rim) 34 / 10px
+}
+body #dialog :is(.facility-service-tabs,.facility-civic-tabs,.facility-section-switch,.facility-amount,
+ .allocation-value,.facility-footer-buttons) > button:enabled:is(.primary,[aria-pressed=true],[aria-selected=true],:hover){
+ background:var(--leaf);color:#231709
+}
+body #dialog .facility-service-tabs button small{color:inherit}
+body #dialog :is(.facility-service-tabs,.facility-civic-tabs,.facility-amount,.allocation-value) button:disabled{
+ opacity:.68;filter:grayscale(.7)
+}
+body #dialog .facility-visual{background:var(--parchment);border-color:var(--brass)}
+
+/* Control artwork follows the approved plates. Slice the shortcut and order
+   frames independently of the surface, so narrow controls keep square corners.
+   The large silk plates use dark engraving over gold. */
+:root{
+ --court-silk:radial-gradient(ellipse at 50% 45%,#ffefbf 0%,#eec47c 64%,#bb7838 100%);
+ --court-action:linear-gradient(#0a2b27a0,#031815de),var(--lacquer);
+ --court-highlight:linear-gradient(#26574999,#12372eb5),var(--lacquer);
+ --court-gilt:radial-gradient(ellipse,#fff1c897,#ce903587),var(--materials) center / 100% 307% no-repeat,var(--court-silk);
+}
+@media(forced-colors:none){
+ /* Keep the classic cover, map signals, chapter illustrations and unit
+    identifiers intact. All other menus, including new dialog actions, opt in. */
+ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#stage,#map-tray,dialog,.journal,.mobile-inspector-bar)
+ :is(button,.topbar summary):not(#game-loading-start,#title-actions button,#begin,#end-turn,#map-topics button,
+ .court-chapter,.scenario-scene,:where(#rule-picker button,.interface-choice button,#strategy>nav button),#scenario-cover,[data-gallery],.unit,[data-soldier-label-toggle],#map-road-key button:is(.hazard,.epicentre,.closed)){
+  --rim:var(--order-rim,url("assets/controls/shortcut-normal.svg") 21);
+  --hover-rim:var(--order-hover,url("assets/controls/shortcut-hover.svg") 21);
+  --bright-rim:var(--order-bright,url("assets/controls/shortcut-selected.svg") 21);
+  --muted-rim:var(--order-muted,url("assets/controls/shortcut-disabled.svg") 21);
+  --edge:var(--control-edge,clamp(10px,.8em,19px));
+  --finish:var(--control-face,var(--court-action));
+  --metal:var(--rim);
+  --letter:#ffecc5;
+  font-family:var(--ui);color:var(--letter);background:var(--finish);
+  background-blend-mode:normal,multiply,normal;
+  border-color:#bda16a;border-radius:0;border-image:var(--metal) / var(--edge);
+  text-shadow:0 1px 2px #000b;box-shadow:0 2px 4px #0004;
+  &:is(:hover,:focus-visible):not(:disabled){
+   --finish:var(--court-highlight);--metal:var(--hover-rim);
+   box-shadow:inset 0 0 9px #fff5ac33,0 0 5px #c6a35c44
+  }
+  &:is(.primary:not(.city-command-panel button),[type=submit],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],.selected):not(:disabled){
+   --finish:var(--selected-face,var(--court-gilt));--metal:var(--bright-rim);--letter:#201606;
+   text-shadow:0 1px 1px #fffa;box-shadow:inset 0 0 6px #6b411955,0 2px 6px #0005
+  }
+  &:lang(zh-Hant){font-family:var(--court-title);font-weight:400;font-synthesis:none}
+  &:is(.city-command-panel.actions button):enabled:not([aria-selected=true],[aria-pressed=true],:has(img,svg,.portrait-frame)){
+   background:transparent;border:1px solid transparent;
+   border-image:url("assets/controls/jade.svg") 12 fill / 9px;
+   color:#faeac9;box-shadow:none;
+   &:is(:hover,:focus-visible){filter:brightness(1.35);color:#ffdf94}
+   &:active{filter:brightness(.86)}
+  }
+  &:disabled{--metal:var(--muted-rim);filter:grayscale(.65);opacity:.62;cursor:not-allowed}
+  &:active:enabled{box-shadow:inset 0 3px 10px #170f06a8;filter:brightness(.88)}
+  &:focus-visible{outline:2px solid #ffe6a0;outline-offset:-5px}
+  & :is(small,.small){color:inherit}
+  /* The return plate has four inward quarter arcs. The transparent corners
+     leave the full rectangular hit area intact, including on touch screens. */
+  &:is(#court-back,#main-menu,#gallery-back,#map-picker-close,#cloud-back-login,
+      #back-to-pick,#back-city-roster,#back-library,#home,#cancel-setup,#observer-return,
+      #history-close,#canal-book header button,[data-event-history-close],[data-event-history-back],
+      [data-back],[data-wharf-back],[data-granary-back],[data-ts-back],[data-scene-return],
+      [data-cancel]:not(.primary),[data-battle-reinforcement-return],[data-map-panel=exit]):not(:has(img,svg)){
+   border:1px solid transparent;border-image:url("assets/controls/back.svg") 13 fill / 13px;
+   background:transparent;box-shadow:none;color:var(--ivory);text-shadow:0 1px 2px #000;outline:none;
+   &:enabled:is(:hover,:focus-visible){filter:brightness(1.25)}
+   &:enabled:active{filter:brightness(.87)}
+   &:focus-visible{outline:2px solid var(--pale);outline-offset:1px}
+  }
+ }
+ body #inspector .court-orders{
+  --order-rim:url("assets/controls/action-normal.svg") 24;
+  --order-hover:url("assets/controls/action-hover.svg") 24;
+  --order-muted:url("assets/controls/action-disabled.svg") 24;
+  --order-bright:url("assets/controls/action-selected.svg") 24;
+  --control-edge:clamp(20px,3.65vh,38px);
+  --control-face:linear-gradient(#04181677,#041816b8),var(--lacquer);
+  --selected-face:url("assets/controls/gilt.webp") center/100% 100% no-repeat #e3b964;
+  letter-spacing:.07em
+ }
+ body #inspector .court-orders button .command-icon,
+ body #inspector .court-orders button:not([role=tab])::before{
+  filter:saturate(.44) brightness(1.04) drop-shadow(1px 3px 2px #000b)
+ }
+ body #inspector .court-orders button[aria-selected=true] .command-icon{
+  filter:saturate(.44) brightness(.67) drop-shadow(1px 3px 2px #0008)
+ }
+ body #inspector #disaster-advice{--control-face:linear-gradient(#732f20,#4a190f)}
+ body #map-menu .journal-heading,body #stage :is(.projection-tools,.map-toolbar,.map-zoom-controls){--control-edge:9px}
+ body #stage #map-topics{
+  border-image:url("assets/controls/tabs.svg") 34 41 / clamp(13px,1.15vw,20px) clamp(16px,1.38vw,24px);background:var(--lacquer)
+ }
+ body #stage #map-topics button{
+  color:var(--ivory);box-shadow:none;border:1px solid transparent;border-radius:0;
+  background:transparent;text-shadow:0 2px 3px #000
+ }
+ body #stage #map-topics button+button{
+  border-left:1px solid #bf985e;border-image:linear-gradient(transparent 15%,#daba7a 15% 85%,transparent 85%) 1 / 0 0 0 1px
+ }
+ body #stage #map-topics button:is(:hover,[aria-pressed=true],[aria-expanded=true]){
+  color:#ffdf8a;background:#88642538;box-shadow:inset 0 -2px #f0ce82
+ }
+ body :is(#inspector .scenario-scene,#scenario-cover,#dialog [data-gallery],#map-road-key button:is(.hazard,.epicentre,.closed),#inspector button.unit){
+  border-image:url("assets/controls/shortcut-normal.svg") 21 / 10px
+ }
+ /* The artwork fills the card, so draw its frame above the image. */
+ body #inspector.setup-menu button.court-chapter::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border:1px solid transparent;
+  border-image:url("assets/controls/chapter-normal.svg") 26 / clamp(11px,1.2vw,20px)
+ }
+ body #inspector.setup-menu button.court-chapter:is(:hover,:focus-visible)::after{
+  border-image-source:url("assets/controls/chapter-hover.svg")
+ }
+ body #inspector.setup-menu button.court-chapter[aria-pressed=true]::after{
+  border-image-source:url("assets/controls/chapter-selected.svg")
+ }
+ body #inspector.setup-menu button.court-chapter:disabled::after{
+  border-image-source:url("assets/controls/chapter-disabled.svg")
+ }
+
+ body #inspector.setup-menu button.court-chapter[aria-pressed=true]{
+  border-color:#ffde89;box-shadow:0 0 11px #ffca4caa
+ }
+ body #inspector .city-command-panel.actions{--control-edge:clamp(13px,1.16em,22px)}
+ body #inspector.setup-menu .setup-summary-copy strong .court-banner{
+  order:-1;margin-right:0
+ }
+ body #inspector.setup-menu .setup-summary-copy strong:has(.court-banner)::before{
+  content:"";flex:none;margin-inline:-.17em;height:1.12em;width:1px;background:#ceae68
+ }
+ body #game-loading-cover[data-cover=river] #game-loading-start,
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
+  --plate:url("assets/controls/main-selected.svg")
+ }
+ body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none;--plate-ink:#100d05}
+ body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
+ body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
+ body #inspector.setup-menu>.actions #begin:not([hidden]),
+ body #inspector #city-command-footer #end-turn:not([hidden]){
+  border-image:none;border-color:transparent;border-radius:0;
+  background:var(--plate) center / 100% 100% no-repeat border-box,
+    var(--foil,url("assets/controls/hammered.png")) center / 100% 100% no-repeat border-box;
+  background-blend-mode:normal;
+  position:relative;isolation:isolate;
+  color:var(--plate-ink,#211604);text-shadow:0 1px 1px #fff9;
+  box-shadow:0 4px 10px #000b;outline:0 none
+ }
+ /* Keep the engraving square when the turn plate spans the inspector. */
+ body #inspector #city-command-footer #end-turn:not([hidden]){
+  border-image:var(--plate) 36 42 / 18px 21px;
+  background:var(--court-gilt)
+ }
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
+  border-width:0
+ }
+ body #game-loading-cover[data-cover=river] #game-loading-start::before{
+  width:22.9%;aspect-ratio:92/57;left:7.7%;filter:none;
+  background:url("assets/controls/standard.webp") center/contain no-repeat
+ }
+ /* Let the engraved corners show through. Keyboard focus lights the plate. */
+ body #game-loading-cover[data-cover=river] :is(#game-loading-start,#title-actions button):focus-visible,
+ body #inspector :is(#begin,#end-turn):focus-visible:not([hidden]){
+  outline:0 none;
+  &:not(:active){filter:brightness(1.12)}
+ }
+ body #inspector.setup-menu>.setup-fields label.field select{
+  appearance:none;text-align:center;text-align-last:center;padding-inline:.65em 1.55em;
+  background:conic-gradient(from -47deg at 50% 100%,#171809 94deg,transparent 95deg) right .6em center / .83em .46em no-repeat,
+   url("assets/controls/difficulty.svg") center / 100% 100% no-repeat border-box;
+  background-color:transparent;color:#171205;border:1px solid transparent;
+  border-image:none;border-radius:0;box-shadow:none
+ }
+ body #inspector.setup-menu .world-option input{
+  appearance:none;border:2px solid #d5b374;border-radius:0;background:var(--court-action);
+  box-shadow:0 1px 4px #0007;display:grid;place-content:center
+ }
+ body #inspector.setup-menu .world-option input:checked::before{
+  content:"";width:.35em;height:.7em;border:solid #ffeabc;border-width:0 2px 2px 0;
+  transform:translateY(-10%) rotate(39deg)
+ }
+}
+
+/* Name seals use the same 25 × 47 / 67 proportions as the editable portrait plates.
+   Text flows top to bottom in em squares, independent of OS vertical font metrics. */
+:is(.portrait-detail,.portrait-duel) .portrait-frame{position:relative;container-type:inline-size}
+.portrait-seal{
+ position:absolute;z-index:1;right:5%;bottom:8%;pointer-events:none;
+ padding:.16em .125em .19em;border-radius:.22em;
+ font:400 clamp(13px,12cqi,20px)/1 "Court Kai",var(--ui);
+ letter-spacing:0;text-align:center;text-indent:0;white-space:normal;word-break:break-all;
+ writing-mode:horizontal-tb;font-synthesis:none;text-shadow:none;
+ background:linear-gradient(90deg,#e44c1f30,#27000417 45%,#ae361317 90%,#2b06005c),
+  linear-gradient(175deg,#7e2011,#711408 15%,#630a04 48%,#6d1007 77%,#590b04 92%,#741008);
+ box-shadow:inset .06em .06em .05em #dc73446b,0 0 0 .014em #4a1108,0 .08em .14em #26090080;
+}
+.portrait-seal>span{
+ display:block;width:1em;color:#d6bc91;
+ filter:drop-shadow(.012em .024em .02em #410f04);
+}
+@supports (background-clip:text){
+ .portrait-seal>span{
+  background:linear-gradient(137deg,#ab7b55,#ccb68e 21%,#bd9f79 36%,#d6c3a3 53%,#ae8157 70%,#caa77c 90%,#a77751);
+  background-clip:text;color:transparent
+ }
+}
+.portrait-seal.long-name{font-size:clamp(11px,9.6cqi,15px)}
+.portrait-duel .portrait-seal{font-size:clamp(10px,13cqi,15px)}
+.portrait-duel .portrait-seal.long-name{font-size:clamp(8px,10cqi,12px)}
+#inspector .court-city .owner:has(.portrait-seal) [data-personal-label]{
+ background:none;color:transparent;text-shadow:none;inset:auto 0 0;padding:0;writing-mode:horizontal-tb;
+ border:0;font-size:1px;line-height:1;overflow:hidden
+}
+#inspector .court-city .owner:has(.portrait-seal) [data-current-faction-label]:not([data-personal-label]){
+ inset:auto auto 8px 7px;writing-mode:horizontal-tb;max-width:63%;padding:2px 3px
+}
+:lang(zh-Hant) body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#map-tray,dialog,.journal)
+ :is(button,.topbar summary,select,.court-orders button,#begin,#end-turn,#game-loading-start,#court-back){
+ font-family:var(--court-title);font-weight:400;font-synthesis:none
+}
+:lang(zh-Hant) body #inspector.setup-menu>.setup-fields label.field select{
+ font-family:var(--court-title);font-weight:400;line-height:1.1
+}
+
+@media(min-width:1350px) and (min-height:801px){
+ body #inspector.setup-menu>.setup-fields label.field select{
+  min-width:clamp(144px,10.7vw,199px);height:clamp(44px,3.1vw,54px);
+  font-size:clamp(24px,2vw,36px)
+ }
+}
+
+/* Match the approved regular weight on the title plates and live values. */
+:lang(zh-Hant) body :is(#court-era>strong,#court-era>span,#inspector .setup-summary-copy strong,
+ #inspector .court-chapter b,#inspector .court-stats,#inspector>.inspector-heading h2,
+ #inspector.setup-menu>.setup-fields label.field,#inspector.setup-menu>.setup-fields .world-option strong,
+ #stage #map-topics button){
+ font-family:var(--court-title);font-weight:400;font-synthesis:none
+}
+@media(min-width:1350px) and (min-height:801px){
+ /* Give the primary action its own 339 × 70 plate. The optional resume
+    button borrows another column without shrinking the primary label. */
+ body:not([data-map-screen]) #inspector.setup-menu{
+  --extra-width:6.2vw;
+  &:has(#cancel-setup){--extra-width:13.8vw}
+  &>.setup-fields{
+   margin-right:var(--extra-width);
+   & label+label{padding-left:1.5vw}
+   & label.field::before{width:1.75em}
+   & label.field select{min-width:min(11.9vw,222px)}
+  }
+  &>.actions{
+   margin-left:calc(-1 * var(--extra-width));align-items:center;gap:.6vw;
+   padding:calc(10px + .64vh) 2.56vw 10px .95vw;min-height:clamp(82px,10.6vh,116px);
+   & button{height:clamp(53px,min(4.2vw,8vh),88px)}
+   & #begin:not([hidden]){
+    flex:0 0 min(20.28vw,425px);font-size:min(2.72vw,4.8vh,54px);
+    letter-spacing:0;line-height:1.1;padding:0 .3em;white-space:nowrap
+   }
+   & #begin:lang(ja),&:has(#cancel-setup) #begin{font-size:min(1.84vw,3.45vh,37px)}
+   & #begin-observation,& #cancel-setup{flex:1 1 0;font-size:clamp(16px,1.14vw,23px);line-height:1.25}
+  }
+ }
+ body:not([data-map-screen]) #inspector.setup-menu .court-chapter{
+  height:max(95px,calc((100% - var(--heading-height) - 40px)/4));--scene:61%;
+  font-size:clamp(21px,min(1.72vw,3.1vh),32px);
+  scroll-snap-align:start;
+  & b:has(small){font-size:.84em}
+  &>span{padding-inline:.34em}
+  & b{letter-spacing:0;white-space:nowrap;font-size:.94em}
+ }
+ body:not([data-map-screen]) #inspector.setup-menu .court-chapter:lang(ja){font-size:min(1.42vw,2.6vh)}
+ body:not([data-map-screen]) #inspector.setup-menu .court-chapter[aria-pressed=true] img{filter:none}
+ body:not([data-map-screen]) #inspector.setup-menu .court-chapters{scroll-snap-type:y proximity}
+ body:not([data-map-screen]) #court-era>strong:lang(zh-Hant){font-size:min(3.48vw,6.2vh)}
+ body:not([data-map-screen]) #court-era>span:lang(zh-Hant){font-size:min(2.76vw,4.85vh)}
+}
+@media(min-width:1500px) and (min-height:900px){
+ body:not([data-map-screen]) #inspector .court-city{grid-template-columns:min(47%,25cqh) minmax(0,1fr)}
+ body:not([data-map-screen]) #inspector .court-stats{font-size:min(1.62vw,2.9vh)}
+ body:not([data-map-screen]) #inspector .court-orders button{
+  min-height:min(9.21vw,18.3cqh);font-size:min(1.85vw,3.25vh);line-height:1.1
+ }
+ body:not([data-map-screen]) #inspector .city-command-panel.actions button{font-size:min(1.42vw,2.5vh)}
+}
+
+/* Reserve the map rail before moving the live turn control. Keep the
+   inspector footer when there are other choices or no visible map rail. */
+@supports (top:anchor(top)) and (width:anchor-size(width)){
+ @media(min-width:1440px) and (min-height:820px) and (forced-colors:none){
+  body:not([data-map-screen]) .game-layout:has(#city-command-footer>#end-turn:only-child):has(#stage #map-topics){
+   --turn-width:min(13.28vw,24vh,268px);
+   & #stage #map-topics{
+    anchor-name:--topic-rail;min-height:min(4.43vw,8vh,90px);
+    margin-inline:3% calc(var(--turn-width) + 5%);
+    grid-template-columns:repeat(7,minmax(0,1fr)) minmax(130px,1.7fr);
+    & button{font-size:min(1.67vw,3.15vh,34px);letter-spacing:.05em}
+    & #topic-index{font-size:min(1.25vw,2.5vh)}
+    & button svg{display:none}
+   }
+   & #inspector #city-command-footer{
+    background:none;border:none;box-shadow:none;padding:0;
+    & #end-turn:not([hidden]){
+     position:fixed;position-anchor:--topic-rail;left:calc(anchor(right) + 2.3vw);
+     bottom:anchor(bottom);width:var(--turn-width);height:auto;aspect-ratio:222/81;
+     font-size:min(2.56vw,4.5vh,50px);letter-spacing:.09em;line-height:1;padding:0 5px;
+     border-image:var(--plate) 36 42 / 40% 18%;
+     background:var(--materials) center/100% 307% no-repeat,
+      linear-gradient(#ffe6a6,#f3ce83 32%,#d6a553 80%,#c09241);
+     background-blend-mode:soft-light;
+     &:lang(ja){font-size:min(1.95vw,3.5vh)}
+    }
+   }
+  }
+ }
+}
+
+/* Use one wash for the chooser and campaign at every tile resolution.
+   The chooser adds a selection outline separately. */
+#stage #world-map:not([data-districts]) #realm-areas{
+ & .realm-tints{opacity:.46;filter:saturate(.82);mix-blend-mode:color}
+ & [data-faction=wei]{fill:#203f68}
+ & [data-faction=wu]{fill:#9f4128}
+ & [data-faction=shu]{fill:#416728}
+ & [data-faction=liu_zhang],& [data-faction=liu_yan]{fill:#23614e}
+ & [data-faction=ma_teng]{fill:#703454}
+ & .realm-halo{stroke:#39220d;stroke-width:3;opacity:.48}
+ & .realm-case{stroke:#3a2d18;stroke-width:2.5}
+ & .realm-rim{stroke:#f8d793;stroke-width:1.3;stroke-dasharray:none;filter:none}
+ & .province-borders{stroke:#ffdf94;stroke-width:.85;opacity:.74}
+}
+#stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
+ & :is([data-territory],.realm-bank){stroke:#ffdd9a;stroke-opacity:.55}
+ & :is(.selected-realm,.selected-realm+.realm-bank){filter:none;stroke:#ffe199;stroke-opacity:.9;stroke-width:1.15}
+}
+#stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
+ & #realm-areas .realm-tints :is([data-territory],.realm-bank){stroke:#ffdf99;stroke-opacity:.8}
+ & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.21)}
+ & :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.09}
+ &:not([data-gis]) .fort-pivot{transform:scale(.86)}
+ &:not([data-gis]) .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
+ & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
+  opacity:.78;
+  & .fort-standard{display:none}
+ }
+ & .city-hit:not(:hover,:focus-visible) .city-outline{stroke:none}
+ & .city-tablet{opacity:.87}
+}
+#world-map .fort-standard{transform:scale(var(--flag-wide,1))}
+/* The surveyed square artwork has one footprint across all camera ranges. */
+#world-map:is([data-range=local],[data-gis]) .fort-pivot{transform:scale(var(--miniature))}
+#world-map[data-range=local]{
+ & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
+ & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
+ & .city-tablet .map-city-name{font-weight:500}
+ /* Scale the glyph around its own origin. The parent carries the map coordinates. */
+ & [data-headquarters] > g{transform:scale(.42)}
+}
+/* The wash is independent of the realm overlay. Zero opacity preserves
+   painted SVG hit targets when choosing a faction on the bare landscape. */
+#stage #world-map[data-no-realm-colour] #realm-areas .realm-tints{opacity:0!important}
+#stage:not(:has(#district-layer),[data-topic=realm][data-realms=on]) #map-realm-colour,
+:is(#world-map[data-districts],.map-viewport:has(#world-map[data-districts]))~.projection-tools #map-realm-colour{display:none}
+.projection-tools #map-realm-colour{
+ white-space:nowrap;border-right:1px solid #947645;
+ &::before{content:"";width:.62em;height:.62em;transform:rotate(45deg);border:1px solid #ddbb78}
+ &[aria-pressed=true]::before{background:#e9c279;box-shadow:inset 0 0 0 1px #49351c}
+ &[aria-pressed=false]{color:#d9cfb3}
+}
+/* The register keeps route IDs and the original approach protection.
+   Paint only the decks surveyed on the currently displayed road stroke. */
+#bridge-layer[data-fitted] .bridge-register{display:none}
+#roadside-detail image{image-rendering:auto}
+#stage[data-network=true] #roadside-detail,#world-map[data-districts] #roadside-detail{display:none}
+#stage:is([data-topic=army],[data-topic=people],[data-topic=grain]) #roadside-detail{opacity:.45}
+#world-map [data-trail]{d:var(--trail)}
+#bridge-layer{
+ & .span-shadow{stroke:#14201a;opacity:.36;stroke-width:var(--bridge-width);transform:translate(.07px,.13px)}
+ & .span-rail{stroke:#503722;stroke-width:var(--bridge-width)}
+ & .span-timber{stroke:#8f6037;stroke-width:calc(var(--bridge-width)*.84)}
+ & .span-boards{stroke:#d2ae76;stroke-width:calc(var(--bridge-width)*.72);stroke-dasharray:.21 .045}
+}
+#bridge-layer :is(.span-footings,.span-approach){display:none}
+#stage:not([data-network=true]) #world-map[data-range=local] #bridge-layer{
+ & .span-approach{display:inline;fill:url(#road-earth) #d4b07b;opacity:.92}
+ & .span-footings{display:inline;stroke:#a37d50;stroke-width:var(--bridge-width);opacity:.88}
+ & .span-rail{stroke:#634324}
+ & .span-boards{stroke:#cfab72;stroke-dasharray:.17 .055 .21 .04 .18 .055}
+}
+#stage[data-network=true] #bridge-layer{
+ & .span-rail{stroke:#51371e}
+ & .span-boards{stroke:#e9bf7a;stroke-dasharray:none}
+ & .span-shadow{display:none}
+}
+/* Only line weight and texture change with the camera. */
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=regional]:not([data-districts]){
+ & [data-road-tier=trunk] .road-underlay{stroke:#664725;stroke-width:5;opacity:.44}
+ & [data-road-tier=trunk] .road-line{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
+}
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
+ & #realm-areas .realm-tints :is([data-territory],.realm-bank){stroke-opacity:.48}
+ & #realm-areas .realm-tints :is(.selected-realm,.selected-realm+.realm-bank){stroke-opacity:1}
+ & #realm-areas :is(.realm-halo,.province-borders),& .realm-title{display:none}
+ & #realm-areas .realm-case{stroke:#3a2818;stroke-width:2.8;opacity:.86}
+ & #realm-areas .realm-rim{stroke:#ffe1a0;stroke-dasharray:none;opacity:.94;stroke-width:1.3}
+ &[data-no-realm-colour] #realm-areas :is(.realm-rim,.realm-case,.realm-river){display:none}
+ & #merchant-shipping{display:inline}
+ & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
+ & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}
+ & .wharf-stem{opacity:0}
+ & .wharf-stem:has(+[data-map-wharf]:is(:hover,:focus-visible)){opacity:1;stroke-width:.3}
+ & .wharf-stem circle{r:.68px}
+ & #bridge-layer{opacity:.96}
+ & .road-underlay{stroke:#785631;stroke-width:4.7;opacity:.32}
+ & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3;opacity:.86}
+ & [data-road-tier=trunk] .road-underlay{stroke:#785631;stroke-width:5.8;opacity:.36}
+ & [data-road-tier=trunk] .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3.8;opacity:.9}
+ &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
+ & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}
+ & .city-tablet[data-focused] text{fill:#ffdfa2}
+}
+
+/* Keep the map tools clear of the district strip and zoom controls. */
+@container(max-width:540px){
+ #stage .map-frame #world-map~.projection-tools{
+  top:5px;right:5px;max-width:calc(100% - 10px);flex-direction:row;gap:1px;
+  & :is(select,button){padding:3px 5px;white-space:nowrap;gap:3px}
+  & select{border:0;border-left:1px solid #a28b5a;min-width:0;max-width:5.2em}
+ }
+}
+@container(max-width:365px){
+ #stage .projection-tools #map-projection svg{display:none}
+ #stage .map-frame #world-map~.projection-tools :is(select,button){padding-inline:3px;font-size:12px}
+}
+
+/* Square frontier portraits fill the ruler panel edge to edge. */
+#inspector #setup-summary [data-portrait-person^="world-"] img{object-fit:cover}
+
+#stage[data-network=true] [data-layers-off~="river"] [data-vessel=river],
+#stage[data-network=true] [data-layers-off~="sea"] [data-vessel=sea]{display:none}
+#merchant-shipping{display:none;pointer-events:none}
+
+/* Make room for the four-digit zoom readout beside the weather controls. */
+@container (max-width:420px){
+ #map-dock #map-date{display:block;text-align:center;font-size:13px;padding:1px}
+ #map-dock #map-date span{display:block}
+ #map-dock #map-date::before{margin-right:3px}
+ #map-dock :is(#map-roads,#map-weather){font-size:13px;padding-inline:4px}
+}
+
+/* Jetty symbols stay in survey units so their wharves follow the bank. */
+#harbours{pointer-events:none}
+#world-map[data-range=atlas] #harbours{display:none}
+#stage[data-network=true] #world-map[data-range=atlas] #harbours{display:inline}
+#stage[data-network=true] [data-layers-off~="river"] [data-port-kind=river],
+#stage[data-network=true] [data-layers-off~="sea"] [data-port-kind=sea]{display:none}
+#world-map .harbour-action circle{stroke:#ffe09c;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}
+#world-map .harbour-action[data-wharf-status=frozen] circle{stroke:#b9ddf7}
+#world-map .harbour-action[data-wharf-status=inactive] circle{stroke:#bdb8ae}
+#world-map .harbour-action:is(:hover,:focus-visible) circle{stroke:#fff;stroke-width:2.5;stroke-dasharray:none}
+#world-map[data-range=atlas] .harbour-action circle{fill:#edbf72;stroke:#372311;stroke-dasharray:none}
+
+/* Map 4.0 · D2-2. Only suppress scenery covered by the painting.
+   Preserve the original interactive SVG, tactical overlays and route inspection. */
+#map-canvas{display:none;image-rendering:auto;overflow:hidden}
+#map-canvas canvas{display:block;width:100%;height:100%;image-rendering:auto}
+#world-map[data-d22] #map-canvas{display:block}
+#world-map .fort-pivot .fort-walls{
+ transform-origin:var(--town-origin);
+ transform:scale(var(--wall-fit,1))
+}
+/* Outpost walls already have their own local coordinate system. */
+#world-map[data-gis] .map-fort[data-tier=outpost] .fort-walls{transform-origin:0 0}
+#world-map[data-d22] [data-painted-town] .fort-standard{
+ transform:translate(5px,-4px) scale(var(--flag-local,.48))
+}
+#world-map[data-d22=full]>:is(image,#map-detail,#roadside-detail,#map-estuaries,.canal-water,#map-horizon){display:none!important}
+#stage:not([data-network=true]) #world-map[data-d22=full] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane,.sailing-direction){display:none!important}
+#stage:not([data-network=true]) #world-map[data-d22=edge] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane,.sailing-direction){
+ clip-path:url(#map-surround)
+}
+#stage:not([data-network=true]):is([data-topic=realm],:has(#district-layer)) #world-map[data-map-art]:not([data-districts]) :is(#realm-areas,#realm-marks,#map-names,.fort-standard,.land-impacts){
+ opacity:0;pointer-events:none
+}
+.map-study{
+ position:absolute;top:10px;left:10px;display:flex;padding:3px;gap:2px;align-items:stretch;
+ border:1px solid #d4ae69;background:#06201ff2;border-radius:4px;box-shadow:0 1px 5px #19100366
+}
+#stage .map-study button{
+ cursor:pointer;min-height:32px;min-width:42px;padding:3px 8px;font:600 15px/1.2 var(--ui);letter-spacing:.02em;
+ color:#f6dfa9;border:none;background:none;box-shadow:none;border-radius:2px
+}
+#stage .map-study button[aria-pressed=true]{background:#ebca88;color:#211609}
+#stage .map-study button:hover{box-shadow:inset 0 0 0 1px #f7d69b}
+#stage .map-study button:disabled{opacity:.58;cursor:default}
+body[data-map-screen] #stage .season-tablet:has(~.map-study),
+body[data-map-screen] #stage .map-study~.season-tablet{display:none}
+@container(max-width:560px){
+ .map-study{top:6px;left:5px;gap:0}
+ #stage .map-study button{min-width:36px;font-size:13px;padding:3px 5px}
+}
+.map-viewport{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1}
+.map-viewport.moving #world-map{
+ transform-origin:0 0;overflow:visible;clip-path:inset(-28%);will-change:transform
+}
+@media(max-width:1000px),(max-height:540px){
+ body:not([data-map-screen]) .map-viewport{flex:none}
+}
+@container(max-width:540px){
+ #stage .map-frame .map-viewport~.projection-tools{top:5px;right:5px;max-width:calc(100% - 10px);flex-direction:row;gap:1px}
+ #stage .map-frame .map-viewport~.projection-tools :is(select,button){padding:3px 5px;white-space:nowrap;gap:3px;font-size:12px}
+ #stage .map-frame .map-viewport~.projection-tools select{min-width:0;max-width:5.2em}
+ .map-study{top:49px}
+ body:not([data-map-screen]) .map-frame:has(#map-topics) .map-viewport~.projection-tools{
+  position:static;flex:none;flex-direction:row;max-width:none;justify-content:space-between
+ }
+ body:not([data-map-screen]) .map-frame:has(#map-topics) .map-study{top:5px}
+}
+#stage .map-study #delta-view{
+ color:#f3d59b;background:#06201f;border:none;font:600 15px var(--ui);
+ padding:4px;max-width:8em;min-height:29px;cursor:pointer
+}
+@container(max-width:540px){
+ #stage .map-study #delta-view{font-size:13px;min-height:24px}
+}
+#world-map:not([data-port-review]) #delta-notes{display:none}
+#world-map[data-port-review] :is(#map-names,#realm-areas,#realm-marks,.fort-standard,.land-impacts){opacity:0;pointer-events:none}
+#delta-notes text{font-family:var(--ui);font-weight:600;stroke:none}
+#delta-notes>g>g{transform-box:fill-box;transform-origin:center;scale:var(--pin-size,1)}
+
+/* The brush at each road edge follows the same path and the same layer
+   switches as the travelled surface. No trace survives a hidden route. */
+#world-map .road-verge,#world-map [data-ferry-bank]{display:none}
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-gis][data-range=local]:not([data-districts]) .road-verge{
+ display:inline;stroke:#c39b58;stroke-width:8;opacity:.21
+}
+#world-map[data-range=local] #harbours [data-ferry-bank]{display:inline}
+#stage[data-network=true] #world-map[data-layers-off~="land"] #harbours [data-ferry-bank]{display:none}
+#harbours,#merchant-shipping{image-rendering:auto}
+
+/* Survey points remain visible under the closer camera without covering play targets. */
+#map-rim .rim-label text{font-size:3.12px}
+#map-rim .rim-regions text{font-size:24px;font-weight:600}
+#world-map:not([data-range=atlas]) #map-rim .rim-regions,
+#world-map:not([data-range=local]) #map-rim .rim-label{display:none}
+#world-map[data-range=atlas] #map-rim [data-corridor]{opacity:.58}
+
+/* The chapter list stays interactive until the chosen map has painted. */
+#chapter-loading{
+ position:fixed;z-index:9000;inset:42% auto auto 50%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:.85em;padding:.78em 1.36em;pointer-events:none;
+ white-space:nowrap;color:#ffebba;background:#092520f5;border:1px solid #ffe3a1;
+ box-shadow:0 0 0 3px #574024,0 0 0 4px #c79a51,0 8px 28px #0009;
+ font:600 clamp(16px,2.3vw,23px)/1.4 var(--ui);letter-spacing:.07em;
+}
+#chapter-loading::before{
+ content:"";width:1.16em;height:1.16em;border-radius:50%;border:2px solid #ad844777;
+ border-top-color:#ffe4a0;border-bottom-color:#e0b565;animation:chapter-wind .82s linear infinite;
+}
+.court-chapter[data-loading]{outline:2px solid #ffe4a0;outline-offset:-3px}
+@keyframes chapter-wind{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#chapter-loading::before{animation:none}}
+
+
+/* Portraits already framed to include the crown. Anchor the top even in wide layouts. */
+#inspector :is(#setup-summary,.owner) .portrait-frame:has(img:is([data-mian],[data-court-daily])){container-type:size;background:#0a211f}
+#inspector :is(#setup-summary,.owner) .portrait-frame img:is([data-mian],[data-court-daily]){
+ --face-y:0%;max-width:110cqh;margin-inline:auto;object-position:50% 0
+}
+#inspector :is(#setup-summary,.owner) .portrait-frame img[data-mian]{object-fit:contain}
+@container (min-aspect-ratio: 3/4){
+ #inspector :is(#setup-summary,.owner) .portrait-frame img[data-mian]:not([src*="/ceremony/"]){object-fit:cover;max-width:127cqh}
+}
+
+/* Leave room for both the banner and seal beside longer translated names. */
+#inspector .setup-summary-copy:has([data-world-title]){container-type:inline-size}
+#inspector .setup-summary-copy strong[data-world-title]{
+ font-size:clamp(17px,10cqi,42px);letter-spacing:.04em;gap:.32em;text-wrap:balance
+}
+
+#inspector.setup-menu #support-settings select{max-inline-size:100%}
+#inspector.setup-menu #civic-note:not([hidden]){
+ display:block;margin-block:6px 10px;color:#f1dbad;font:15px/1.55 var(--prose)
+}
+
+/* Title fonts include single-weight faces in both locales. */
+#inspector.setup-menu button.court-chapter>span{font-weight:400}
+#inspector.setup-menu button.court-chapter[aria-pressed=true] :is(span,b){
+ font-weight:800;font-synthesis:weight;-webkit-text-stroke:.025em currentColor
+}

@@ -1,0 +1,2814 @@
+{
+  "schema": "tk2-city-expansion-openings-v1",
+  "scenarios": {
+    "mainland184-02": {
+      "owners": {
+        "hefei": "neutral",
+        "guangling": "neutral",
+        "chaisang": "neutral",
+        "xicheng": "neutral",
+        "shangyong": "neutral",
+        "yiling": "neutral",
+        "shuofang": "han",
+        "wuyuan": "han",
+        "yunzhong": "han",
+        "donglai": "han",
+        "langya": "han",
+        "taishan": "han",
+        "xuantu": "han"
+      },
+      "garrisons": {
+        "hefei": [],
+        "guangling": [],
+        "chaisang": [],
+        "xicheng": [],
+        "shangyong": [],
+        "yiling": [],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [],
+        "taishan": [],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "donglai": "漢郡府仍以漢廷表示，東萊未配置已證駐將。",
+        "langya": "漢琅邪國以開陽代表，開局歸漢廷，未配置已證駐將。",
+        "taishan": "泰山郡府以漢廷表示，未把後來任太守的應劭提前調入。",
+        "xuantu": "《後漢書·郡國志》列玄菟為幽州屬郡。本劇本以漢廷代表郡府。"
+      },
+      "resources": {
+        "donglai": {
+          "gold": 680,
+          "grain": 2950,
+          "reserves": 660
+        },
+        "langya": {
+          "gold": 670,
+          "grain": 2850,
+          "reserves": 650
+        },
+        "taishan": {
+          "gold": 650,
+          "grain": 2700,
+          "reserves": 700
+        },
+        "xuantu": {
+          "gold": 490,
+          "grain": 2050,
+          "reserves": 580
+        }
+      }
+    },
+    "mainland188-06": {
+      "owners": {
+        "nanan": "dong_zhuo",
+        "hefei": "neutral",
+        "guangling": "neutral",
+        "chaisang": "neutral",
+        "xicheng": "neutral",
+        "shangyong": "neutral",
+        "yiling": "neutral",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "han",
+        "langya": "han",
+        "taishan": "han",
+        "xuantu": "han"
+      },
+      "garrisons": {
+        "nanan": [],
+        "hefei": [],
+        "guangling": [],
+        "chaisang": [],
+        "xicheng": [],
+        "shangyong": [],
+        "yiling": [],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "donglai": "漢末尚由漢廷代表東萊郡府。",
+        "langya": "開陽仍屬漢廷。臧霸於黃巾起後從陶謙作戰，此處為區域駐防配置。",
+        "taishan": "泰山仍以漢廷代表郡府，應劭於189年受任，在此開局尚未駐泰山。",
+        "xuantu": "《後漢書·郡國志》列玄菟為幽州屬郡。本劇本以漢廷代表郡府。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "donglai": {
+          "gold": 690,
+          "grain": 3000,
+          "reserves": 680
+        },
+        "langya": {
+          "gold": 675,
+          "grain": 2900,
+          "reserves": 665
+        },
+        "taishan": {
+          "gold": 660,
+          "grain": 2750,
+          "reserves": 710
+        },
+        "xuantu": {
+          "gold": 470,
+          "grain": 1925,
+          "reserves": 550
+        }
+      }
+    },
+    "mainland190-01": {
+      "owners": {
+        "nanan": "ma_teng",
+        "hefei": "neutral",
+        "guangling": "zhang_chao",
+        "chaisang": "neutral",
+        "xicheng": "neutral",
+        "shangyong": "neutral",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "neutral",
+        "langya": "tao_qian",
+        "taishan": "liu_dai",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "hefei": [],
+        "guangling": [],
+        "chaisang": [],
+        "xicheng": [],
+        "shangyong": [],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [
+          "san14-candidate-0062"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "donglai": "公孫度渡海收取東萊諸縣的確月與控制範圍未詳，先列東萊地方官署。",
+        "langya": "按徐州形勢歸陶謙。臧霸從陶謙擊黃巾後屯開陽，初平元年確切駐軍情況未詳。",
+        "taishan": "以兗州刺史劉岱代表區域歸屬。應劭於中平六年受任泰山太守。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "donglai": {
+          "gold": 560,
+          "grain": 2150,
+          "reserves": 510
+        },
+        "langya": {
+          "gold": 620,
+          "grain": 2500,
+          "reserves": 640
+        },
+        "taishan": {
+          "gold": 610,
+          "grain": 2400,
+          "reserves": 680
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      },
+      "attested_garrisons": {
+        "taishan": [
+          "san14-candidate-0062"
+        ]
+      }
+    },
+    "mainland191-10": {
+      "owners": {
+        "nanan": "ma_teng",
+        "hefei": "neutral",
+        "guangling": "zhang_chao",
+        "chaisang": "neutral",
+        "xicheng": "neutral",
+        "shangyong": "neutral",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "neutral",
+        "langya": "tao_qian",
+        "taishan": "liu_dai",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "hefei": [],
+        "guangling": [],
+        "chaisang": [],
+        "xicheng": [],
+        "shangyong": [],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [
+          "san14-candidate-0525",
+          "san14-candidate-0545"
+        ],
+        "taishan": [
+          "san14-candidate-0062"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "donglai": "青州諸軍爭奪，黃縣本時點的守軍未詳，先列東萊地方官署。",
+        "langya": "按徐州形勢歸陶謙。臧霸與孫觀聚眾屯開陽，其確切到任時間未詳。",
+        "taishan": "仍按兗州形勢歸劉岱，應劭為史載太守，本年十一月另有其拒黃巾的記載。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "donglai": {
+          "gold": 525,
+          "grain": 2000,
+          "reserves": 490
+        },
+        "langya": {
+          "gold": 620,
+          "grain": 2450,
+          "reserves": 640
+        },
+        "taishan": {
+          "gold": 575,
+          "grain": 2225,
+          "reserves": 630
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      },
+      "attested_garrisons": {
+        "taishan": [
+          "san14-candidate-0062"
+        ]
+      }
+    },
+    "mainland194-06": {
+      "owners": {
+        "nanan": "ma_teng",
+        "hefei": "yuan_shu",
+        "guangling": "tao_qian",
+        "chaisang": "neutral",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "neutral",
+        "langya": "tao_qian",
+        "taishan": "lubu",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "hefei": [
+          "san14-candidate-0379"
+        ],
+        "guangling": [
+          "san14-candidate-0409"
+        ],
+        "chaisang": [],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [
+          "san14-candidate-0525",
+          "san14-candidate-0545"
+        ],
+        "taishan": [
+          "san14-candidate-0043"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "donglai": "袁譚後來進取青州海隅，黃縣易手確月未詳，仍按地方官署配置。",
+        "langya": "按徐州形勢歸陶謙，臧霸與孫觀駐開陽按本傳所述屯地配置。",
+        "taishan": "應劭在曹嵩遇害後離郡。按本劇本兗州東部形勢暫歸呂布，並未確認奉高的實際交接。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "donglai": {
+          "gold": 485,
+          "grain": 1700,
+          "reserves": 455
+        },
+        "langya": {
+          "gold": 475,
+          "grain": 1650,
+          "reserves": 470
+        },
+        "taishan": {
+          "gold": 460,
+          "grain": 1625,
+          "reserves": 500
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      },
+      "attested_garrisons": {
+        "langya": [
+          "san14-candidate-0525"
+        ]
+      }
+    },
+    "mainland196-06": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "li_jue",
+        "hefei": "yuan_shu",
+        "guangling": "shu",
+        "chaisang": "hua_xin",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "yuan_shao",
+        "langya": "shu",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0219"
+        ],
+        "guangling": [
+          "san14-candidate-0683"
+        ],
+        "chaisang": [],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0236"
+        ],
+        "langya": [
+          "san14-candidate-0409"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "按袁譚東進青州的區域形勢歸袁紹。黃縣確切易手時間未詳。",
+        "langya": "按劉備接領徐州後的原定態勢配置。臧霸在本劇本原為在野，保持此設定。",
+        "taishan": "按曹操收復兗州後的區域形勢配置。呂虔後來受任太守，其就任時間未詳。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "xinping": {"gold": 600, "grain": 2600, "reserves": 620},
+        "donglai": {
+          "gold": 515,
+          "grain": 1950,
+          "reserves": 505
+        },
+        "langya": {
+          "gold": 510,
+          "grain": 1810,
+          "reserves": 510
+        },
+        "taishan": {
+          "gold": 550,
+          "grain": 2000,
+          "reserves": 600
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      }
+    },
+    "mainland197-07": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "li_jue",
+        "hefei": "lubu",
+        "guangling": "lubu",
+        "chaisang": "hua_xin",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "yuan_shao",
+        "langya": "zang_ba",
+        "taishan": "lubu",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0254"
+        ],
+        "guangling": [
+          "san14-candidate-0456"
+        ],
+        "chaisang": [],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0416"
+        ],
+        "langya": [
+          "san14-candidate-0308"
+        ],
+        "taishan": [
+          "san14-candidate-0108"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "本劇本為假想開局，東萊沿用袁紹在青州的既有勢力格局。",
+        "langya": "本劇本中臧霸自成勢力，開陽隨其徐州勢力配置，仍維持東海為本拠。",
+        "taishan": "本劇本為假想開局，泰山按東平與山陽的既有格局歸呂布。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "xinping": {"gold": 600, "grain": 2600, "reserves": 620},
+        "donglai": {
+          "gold": 545,
+          "grain": 2000,
+          "reserves": 525
+        },
+        "langya": {
+          "gold": 530,
+          "grain": 1950,
+          "reserves": 575
+        },
+        "taishan": {
+          "gold": 520,
+          "grain": 1900,
+          "reserves": 590
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      }
+    },
+    "mainland198-03": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "li_jue",
+        "hefei": "yuan_shu",
+        "guangling": "wei",
+        "chaisang": "hua_xin",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "yuan_shao",
+        "langya": "zang_ba",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0574"
+        ],
+        "guangling": [
+          "san14-candidate-0683"
+        ],
+        "chaisang": [],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0184"
+        ],
+        "langya": [
+          "san14-candidate-0545",
+          "san14-candidate-0308"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "guangling": [
+          "san14-candidate-0683"
+        ],
+        "langya": [
+          "san14-candidate-0545"
+        ]
+      },
+      "transfers": {
+        "san14-candidate-0683": "shu"
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "按袁譚控制青州東部的區域形勢配置，屬袁紹勢力。",
+        "langya": "呂布尚未覆亡。開陽歸本劇本既有的臧霸勢力，仍維持東海為本拠。",
+        "taishan": "按兗州東部的既有格局歸曹操。呂虔任泰山太守的確切起始時間未詳。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 520, "grain": 2400, "reserves": 550},
+        "xinping": {"gold": 600, "grain": 2600, "reserves": 620},
+        "donglai": {
+          "gold": 560,
+          "grain": 2080,
+          "reserves": 550
+        },
+        "langya": {
+          "gold": 530,
+          "grain": 1900,
+          "reserves": 570
+        },
+        "taishan": {
+          "gold": 580,
+          "grain": 2150,
+          "reserves": 640
+        },
+        "xuantu": {
+          "gold": 460,
+          "grain": 1825,
+          "reserves": 520
+        }
+      }
+    },
+    "mainland200-01": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "neutral",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "yuan_shao",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [],
+        "guangling": [
+          "san14-candidate-0683"
+        ],
+        "chaisang": [
+          "san14-candidate-0379"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0177"
+        ],
+        "langya": [
+          "san14-candidate-0525",
+          "san14-candidate-0545"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "guangling": [
+          "san14-candidate-0683"
+        ],
+        "langya": [
+          "san14-candidate-0525"
+        ]
+      },
+      "transfers": {
+        "san14-candidate-0683": "shu"
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "按袁譚所領青州歸袁紹。管統後見於史料為東萊太守，其就任確年未詳。",
+        "langya": "曹操擒呂布後以臧霸為琅邪相，開陽歸曹操勢力。",
+        "taishan": "泰山歸曹操，呂虔為任期內的守將配置，其就任確月未載。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 650,
+          "grain": 2575,
+          "reserves": 665
+        },
+        "langya": {
+          "gold": 610,
+          "grain": 2375,
+          "reserves": 640
+        },
+        "taishan": {
+          "gold": 660,
+          "grain": 2650,
+          "reserves": 760
+        },
+        "xuantu": {
+          "gold": 490,
+          "grain": 1950,
+          "reserves": 560
+        }
+      }
+    },
+    "mainland201-05": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "ma_teng",
+        "hefei": "yuan_shao",
+        "guangling": "yuan_shao",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "yuan_shao",
+        "yunzhong": "yuan_shao",
+        "donglai": "yuan_shao",
+        "langya": "yuan_shao",
+        "taishan": "yuan_shao",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0534"
+        ],
+        "guangling": [
+          "san14-candidate-0984"
+        ],
+        "chaisang": [
+          "san14-candidate-0379"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0177"
+        ],
+        "langya": [
+          "san14-candidate-0454"
+        ],
+        "taishan": [
+          "san14-candidate-0758"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "本劇本為假想開局，東萊隨青州既有格局歸袁紹。",
+        "langya": "本劇本以袁紹控制徐州，開陽按此格局配置袁方守將。",
+        "taishan": "本劇本以袁紹控制兗州，泰山按此格局配置袁方守將。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 660,
+          "grain": 2675,
+          "reserves": 685
+        },
+        "langya": {
+          "gold": 630,
+          "grain": 2475,
+          "reserves": 670
+        },
+        "taishan": {
+          "gold": 660,
+          "grain": 2550,
+          "reserves": 725
+        },
+        "xuantu": {
+          "gold": 490,
+          "grain": 1950,
+          "reserves": 560
+        }
+      }
+    },
+    "mainland202-06": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "gao_gan",
+        "yunzhong": "gao_gan",
+        "donglai": "yuan_tan",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0956"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0379"
+        ],
+        "xicheng": [
+          "san14-candidate-0597"
+        ],
+        "shangyong": [
+          "san14-candidate-0876"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0177"
+        ],
+        "langya": [
+          "san14-candidate-0525",
+          "san14-candidate-0014"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "hefei": [
+          "san14-candidate-0956"
+        ],
+        "donglai": [
+          "san14-candidate-0177"
+        ],
+        "langya": [
+          "san14-candidate-0525"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "依袁氏分裂後東萊太守管統從袁譚的史載分配。管統就任確月未載。",
+        "langya": "曹操平呂布後以臧霸為琅邪相。開陽沿用曹方歸屬。",
+        "taishan": "按曹方既有兗州格局配置。呂虔任泰山太守的就任確月未載。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 615,
+          "grain": 2450,
+          "reserves": 650
+        },
+        "langya": {
+          "gold": 640,
+          "grain": 2525,
+          "reserves": 690
+        },
+        "taishan": {
+          "gold": 680,
+          "grain": 2725,
+          "reserves": 780
+        },
+        "xuantu": {
+          "gold": 490,
+          "grain": 1950,
+          "reserves": 560
+        }
+      },
+      "transfers": {
+        "san14-candidate-0177": "yuan_shang"
+      }
+    },
+    "mainland207-09": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "liu_biao",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0956"
+        ],
+        "guangling": [
+          "san14-candidate-0842"
+        ],
+        "chaisang": [
+          "san14-candidate-0379"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0324"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "hefei": [
+          "san14-candidate-0956"
+        ],
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 680,
+          "grain": 2700,
+          "reserves": 680
+        },
+        "langya": {
+          "gold": 670,
+          "grain": 2775,
+          "reserves": 710
+        },
+        "taishan": {
+          "gold": 700,
+          "grain": 2850,
+          "reserves": 795
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland208-10": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "wei",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0962"
+        ],
+        "guangling": [
+          "san14-candidate-0446"
+        ],
+        "chaisang": [
+          "san14-candidate-0703"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0442"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 685,
+          "grain": 2750,
+          "reserves": 690
+        },
+        "langya": {
+          "gold": 680,
+          "grain": 2825,
+          "reserves": 725
+        },
+        "taishan": {
+          "gold": 710,
+          "grain": 2900,
+          "reserves": 810
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "attested_garrisons": {
+        "langya": [
+          "san14-candidate-0525"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland209-06": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "wei",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0446"
+        ],
+        "guangling": [
+          "san14-candidate-0618"
+        ],
+        "chaisang": [
+          "san14-candidate-0379"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0814"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "依假想劇本東部青州格局歸曹操。",
+        "langya": "依假想劇本徐州北部格局歸曹操。",
+        "taishan": "依假想劇本兗州格局歸曹操。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 700,
+          "grain": 2800,
+          "reserves": 700
+        },
+        "langya": {
+          "gold": 690,
+          "grain": 2850,
+          "reserves": 740
+        },
+        "taishan": {
+          "gold": 710,
+          "grain": 2925,
+          "reserves": 815
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      }
+    },
+    "mainland210-11": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wu",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0124"
+        ],
+        "guangling": [
+          "san14-candidate-0092"
+        ],
+        "chaisang": [
+          "san14-candidate-0997"
+        ],
+        "xicheng": [
+          "san14-candidate-0572"
+        ],
+        "shangyong": [
+          "san14-candidate-0517"
+        ],
+        "yiling": [
+          "san14-candidate-0891"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "依假想劇本東部青州格局歸曹操。",
+        "langya": "依假想劇本徐州北部格局歸曹操。",
+        "taishan": "依假想劇本兗州格局歸曹操。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 705,
+          "grain": 2875,
+          "reserves": 715
+        },
+        "langya": {
+          "gold": 690,
+          "grain": 2875,
+          "reserves": 740
+        },
+        "taishan": {
+          "gold": 710,
+          "grain": 2950,
+          "reserves": 825
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      }
+    },
+    "mainland211-07-tongguan": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "ma_teng",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0016"
+        ],
+        "guangling": [
+          "san14-candidate-0102"
+        ],
+        "chaisang": [
+          "san14-candidate-0997"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0801"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 725,
+          "grain": 2950,
+          "reserves": 735
+        },
+        "langya": {
+          "gold": 720,
+          "grain": 3000,
+          "reserves": 765
+        },
+        "taishan": {
+          "gold": 740,
+          "grain": 3100,
+          "reserves": 855
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "attested_garrisons": {
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland212-06": {
+      "owners": {
+        "nanan": "ma_teng",
+        "xinping": "ma_teng",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "cao_zhang",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0579"
+        ],
+        "guangling": [
+          "san14-candidate-0089"
+        ],
+        "chaisang": [
+          "san14-candidate-0997"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0801"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "donglai": "依假想劇本東部青州格局歸曹操。",
+        "langya": "依假想劇本徐州北部格局歸曹操。",
+        "taishan": "依假想劇本兗州格局歸曹操。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 730,
+          "grain": 3025,
+          "reserves": 750
+        },
+        "langya": {
+          "gold": 720,
+          "grain": 3000,
+          "reserves": 765
+        },
+        "taishan": {
+          "gold": 735,
+          "grain": 3050,
+          "reserves": 850
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      }
+    },
+    "mainland212-12": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "zhang_lu",
+        "shangyong": "zhang_lu",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "wei",
+        "yunzhong": "wei",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0962"
+        ],
+        "guangling": [
+          "san14-candidate-0814"
+        ],
+        "chaisang": [
+          "san14-candidate-0997"
+        ],
+        "xicheng": [
+          "san14-candidate-0869"
+        ],
+        "shangyong": [
+          "san14-candidate-0862"
+        ],
+        "yiling": [
+          "san14-candidate-0801"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-mao-hui"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 735,
+          "grain": 3050,
+          "reserves": 755
+        },
+        "langya": {
+          "gold": 725,
+          "grain": 3050,
+          "reserves": 770
+        },
+        "taishan": {
+          "gold": 745,
+          "grain": 3125,
+          "reserves": 865
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "attested_garrisons": {
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland215-08": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0663",
+          "san14-candidate-0913",
+          "san14-candidate-0102"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0997"
+        ],
+        "xicheng": [
+          "san14-candidate-0944"
+        ],
+        "shangyong": [
+          "san14-candidate-0407"
+        ],
+        "yiling": [
+          "san14-candidate-0801"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "hefei": [
+          "san14-candidate-0663",
+          "san14-candidate-0913",
+          "san14-candidate-0102"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 740,
+          "grain": 3100,
+          "reserves": 765
+        },
+        "langya": {
+          "gold": 735,
+          "grain": 3100,
+          "reserves": 780
+        },
+        "taishan": {
+          "gold": 750,
+          "grain": 3150,
+          "reserves": 875
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland217-07": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0663",
+          "san14-candidate-0102"
+        ],
+        "guangling": [
+          "san14-candidate-0672"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0796"
+        ],
+        "shangyong": [
+          "san14-candidate-0814"
+        ],
+        "yiling": [
+          "san14-candidate-0801"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 750,
+          "grain": 3150,
+          "reserves": 785
+        },
+        "langya": {
+          "gold": 740,
+          "grain": 3150,
+          "reserves": 790
+        },
+        "taishan": {
+          "gold": 760,
+          "grain": 3200,
+          "reserves": 890
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "attested_garrisons": {
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland219-07": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "shu",
+        "shangyong": "shu",
+        "yiling": "shu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "hefei": [
+          "san14-candidate-0663"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0373"
+        ],
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "shangyong": [
+          "san14-candidate-0463"
+        ],
+        "yiling": [
+          "san14-candidate-0652"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "historical-xu-xi"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "shangyong": [
+          "san14-candidate-0463"
+        ],
+        "taishan": [
+          "san14-candidate-0980"
+        ]
+      },
+      "transfers": {
+        "san14-candidate-0455": "wei",
+        "san14-candidate-0463": "wei"
+      },
+      "resources": {
+        "nanan": {"gold": 590, "grain": 2550, "reserves": 650},
+        "xinping": {"gold": 650, "grain": 2700, "reserves": 720},
+        "donglai": {
+          "gold": 750,
+          "grain": 3150,
+          "reserves": 785
+        },
+        "langya": {
+          "gold": 745,
+          "grain": 3150,
+          "reserves": 805
+        },
+        "taishan": {
+          "gold": 760,
+          "grain": 3225,
+          "reserves": 900
+        },
+        "xuantu": {
+          "gold": 520,
+          "grain": 2150,
+          "reserves": 670
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland221-07": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "shangyong": [
+          "san14-candidate-0814"
+        ],
+        "yiling": [
+          "san14-candidate-0902"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "historical-sun-kang"
+        ],
+        "langya": [
+          "san14-candidate-0014"
+        ],
+        "taishan": [],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "yiling": [
+          "san14-candidate-0902"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "donglai": {
+          "gold": 780,
+          "grain": 3250,
+          "reserves": 815
+        },
+        "langya": {
+          "gold": 760,
+          "grain": 3250,
+          "reserves": 820
+        },
+        "taishan": {
+          "gold": 780,
+          "grain": 3300,
+          "reserves": 915
+        },
+        "xuantu": {
+          "gold": 630,
+          "grain": 2300,
+          "reserves": 740
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland225-07": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "shangyong": [
+          "san14-candidate-0962"
+        ],
+        "yiling": [
+          "san14-candidate-0902"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [],
+        "taishan": [],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "xicheng": [
+          "san14-candidate-0455"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "donglai": {
+          "gold": 795,
+          "grain": 3325,
+          "reserves": 830
+        },
+        "langya": {
+          "gold": 770,
+          "grain": 3325,
+          "reserves": 840
+        },
+        "taishan": {
+          "gold": 785,
+          "grain": 3375,
+          "reserves": 925
+        },
+        "xuantu": {
+          "gold": 630,
+          "grain": 2300,
+          "reserves": 740
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland227-02": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "shangyong": [
+          "san14-candidate-0796"
+        ],
+        "yiling": [
+          "san14-candidate-0902"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [],
+        "taishan": [],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "xicheng": [
+          "san14-candidate-0455"
+        ],
+        "yiling": [
+          "san14-candidate-0902"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "donglai": {
+          "gold": 800,
+          "grain": 3350,
+          "reserves": 840
+        },
+        "langya": {
+          "gold": 775,
+          "grain": 3375,
+          "reserves": 850
+        },
+        "taishan": {
+          "gold": 790,
+          "grain": 3400,
+          "reserves": 930
+        },
+        "xuantu": {
+          "gold": 630,
+          "grain": 2300,
+          "reserves": 740
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "xuantu": "公孫度於189年據遼東。玄菟的確切接管時間無載，本劇本按公孫氏的遼東勢力範圍配置。"
+      }
+    },
+    "mainland234-02": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "guangwei": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "neutral",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "guangwei": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0682"
+        ],
+        "shangyong": [
+          "san14-candidate-0814"
+        ],
+        "yiling": [
+          "san14-candidate-0838"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0942"
+        ],
+        "langya": [
+          "san14-candidate-0061"
+        ],
+        "taishan": [
+          "historical-expansion-0009"
+        ],
+        "xuantu": [
+          "historical-wang-zan-xuantu"
+        ]
+      },
+      "attested_garrisons": {
+        "yiling": [
+          "san14-candidate-0838"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "guangwei": {"gold": 590, "grain": 2500, "reserves": 660},
+        "donglai": {
+          "gold": 820,
+          "grain": 3450,
+          "reserves": 865
+        },
+        "langya": {
+          "gold": 785,
+          "grain": 3450,
+          "reserves": 875
+        },
+        "taishan": {
+          "gold": 800,
+          "grain": 3450,
+          "reserves": 950
+        },
+        "xuantu": {
+          "gold": 540,
+          "grain": 2100,
+          "reserves": 580
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "guangwei": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。",
+        "xuantu": "《三國志·吳主傳》裴注引《吳書》載233年王贊為玄菟太守。本劇本推定其仍在任。"
+      }
+    },
+    "mainland235-01": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "guangwei": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "wei",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "guangwei": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0450"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0814"
+        ],
+        "shangyong": [
+          "san14-candidate-0374"
+        ],
+        "yiling": [
+          "san14-candidate-0838"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0960"
+        ],
+        "langya": [
+          "san14-candidate-0061"
+        ],
+        "taishan": [
+          "san14-candidate-0273"
+        ],
+        "xuantu": [
+          "historical-wang-zan-xuantu"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "guangwei": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。",
+        "donglai": "依假想劇本青州格局歸魏，駐將為區域分防配置。",
+        "langya": "依假想劇本徐州格局歸魏，駐將為區域分防配置。",
+        "taishan": "依假想劇本兗州格局歸魏，駐將為區域分防配置。",
+        "xuantu": "《三國志·吳主傳》裴注引《吳書》載233年王贊為玄菟太守。本劇本推定其仍在任。"
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "guangwei": {"gold": 590, "grain": 2500, "reserves": 660},
+        "donglai": {
+          "gold": 820,
+          "grain": 3450,
+          "reserves": 870
+        },
+        "langya": {
+          "gold": 785,
+          "grain": 3450,
+          "reserves": 875
+        },
+        "taishan": {
+          "gold": 800,
+          "grain": 3475,
+          "reserves": 950
+        },
+        "xuantu": {
+          "gold": 540,
+          "grain": 2100,
+          "reserves": 580
+        }
+      }
+    },
+    "mainland238-01": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "guangwei": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "shuofang": "wei",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "gongsun"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "guangwei": [],
+        "hefei": [
+          "san14-candidate-0842"
+        ],
+        "guangling": [
+          "san14-candidate-0682"
+        ],
+        "chaisang": [
+          "san14-candidate-0496"
+        ],
+        "xicheng": [
+          "san14-candidate-0980"
+        ],
+        "shangyong": [
+          "san14-candidate-0374"
+        ],
+        "yiling": [
+          "san14-candidate-0838"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [
+          "san14-candidate-0118"
+        ],
+        "langya": [
+          "san14-candidate-0061"
+        ],
+        "taishan": [
+          "san14-candidate-0993"
+        ],
+        "xuantu": [
+          "historical-wang-zan-xuantu"
+        ]
+      },
+      "attested_garrisons": {
+        "yiling": [
+          "san14-candidate-0838"
+        ]
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "guangwei": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。",
+        "donglai": "東萊仍在魏方。籌備遼東戰役期間加配海防資源，為本作配置。",
+        "langya": "開陽仍在魏方。王祥為琅邪臨沂人，駐開陽為區域配置。",
+        "taishan": "奉高仍在魏方。守將為區域分防配置。",
+        "xuantu": "景初二年正月，襄平尚未陷落，玄菟仍歸公孫淵。王贊見載於233年，延續駐任為本作推定。"
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "guangwei": {"gold": 590, "grain": 2500, "reserves": 660},
+        "donglai": {
+          "gold": 850,
+          "grain": 3600,
+          "reserves": 920
+        },
+        "langya": {
+          "gold": 790,
+          "grain": 3450,
+          "reserves": 880
+        },
+        "taishan": {
+          "gold": 805,
+          "grain": 3500,
+          "reserves": 950
+        },
+        "xuantu": {
+          "gold": 590,
+          "grain": 2225,
+          "reserves": 760
+        }
+      }
+    },
+    "mainland249-01": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "guangwei": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "changli": "wei",
+        "pingyang": "wei",
+        "shuofang": "wei",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "wei"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "guangwei": [],
+        "hefei": [
+          "san14-candidate-0077"
+        ],
+        "guangling": [
+          "san14-candidate-0374"
+        ],
+        "chaisang": [
+          "san14-candidate-0900"
+        ],
+        "xicheng": [
+          "san14-candidate-0682"
+        ],
+        "shangyong": [
+          "san14-candidate-0068"
+        ],
+        "yiling": [
+          "san14-candidate-0833"
+        ],
+        "changli": [
+          "san14-candidate-0152"
+        ],
+        "pingyang": [
+          "san14-candidate-0049"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [],
+        "taishan": [],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "chaisang": [
+          "san14-candidate-0900"
+        ],
+        "yiling": [
+          "san14-candidate-0833"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "guangwei": {"gold": 590, "grain": 2500, "reserves": 660},
+        "donglai": {
+          "gold": 870,
+          "grain": 3625,
+          "reserves": 920
+        },
+        "langya": {
+          "gold": 810,
+          "grain": 3575,
+          "reserves": 895
+        },
+        "taishan": {
+          "gold": 820,
+          "grain": 3600,
+          "reserves": 975
+        },
+        "xuantu": {
+          "gold": 500,
+          "grain": 1875,
+          "reserves": 440
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "guangwei": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。",
+        "xuantu": "238年襄平陷落後，《三國志·公孫度傳》載玄菟等郡平定，開局歸曹魏。"
+      }
+    },
+    "mainland263-05": {
+      "owners": {
+        "nanan": "wei",
+        "xinping": "wei",
+        "beidi": "wei",
+        "guangwei": "wei",
+        "hefei": "wei",
+        "guangling": "wei",
+        "chaisang": "wu",
+        "xicheng": "wei",
+        "shangyong": "wei",
+        "yiling": "wu",
+        "changli": "wei",
+        "pingyang": "wei",
+        "hengyang": "wu",
+        "xiangdong": "wu",
+        "jianping": "wu",
+        "shuofang": "wei",
+        "wuyuan": "neutral",
+        "yunzhong": "neutral",
+        "donglai": "wei",
+        "langya": "wei",
+        "taishan": "wei",
+        "xuantu": "wei"
+      },
+      "garrisons": {
+        "nanan": [],
+        "xinping": [],
+        "beidi": [],
+        "guangwei": [],
+        "hefei": [
+          "san14-candidate-0650"
+        ],
+        "guangling": [
+          "san14-candidate-0421"
+        ],
+        "chaisang": [
+          "san14-candidate-0965"
+        ],
+        "xicheng": [
+          "san14-candidate-0313"
+        ],
+        "shangyong": [
+          "san14-candidate-0242"
+        ],
+        "yiling": [
+          "san14-candidate-0833"
+        ],
+        "changli": [
+          "san14-candidate-0139"
+        ],
+        "pingyang": [
+          "san14-candidate-0052"
+        ],
+        "hengyang": [
+          "san14-candidate-0540"
+        ],
+        "xiangdong": [
+          "san14-candidate-0436"
+        ],
+        "jianping": [
+          "san14-candidate-0425"
+        ],
+        "shuofang": [],
+        "wuyuan": [],
+        "yunzhong": [],
+        "donglai": [],
+        "langya": [],
+        "taishan": [],
+        "xuantu": []
+      },
+      "attested_garrisons": {
+        "yiling": [
+          "san14-candidate-0833"
+        ]
+      },
+      "resources": {
+        "nanan": {"gold": 670, "grain": 2880, "reserves": 700},
+        "xinping": {"gold": 760, "grain": 3200, "reserves": 830},
+        "beidi": {"gold": 540, "grain": 2410, "reserves": 610},
+        "guangwei": {"gold": 590, "grain": 2500, "reserves": 660},
+        "donglai": {
+          "gold": 845,
+          "grain": 3500,
+          "reserves": 880
+        },
+        "langya": {
+          "gold": 790,
+          "grain": 3450,
+          "reserves": 875
+        },
+        "taishan": {
+          "gold": 800,
+          "grain": 3500,
+          "reserves": 935
+        },
+        "xuantu": {
+          "gold": 580,
+          "grain": 2175,
+          "reserves": 620
+        }
+      },
+      "opening_notes": {
+        "nanan": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。",
+        "xinping": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。",
+        "beidi": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。",
+        "guangwei": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。",
+        "xuantu": "238年襄平陷落後，《三國志·公孫度傳》載玄菟等郡平定，開局歸曹魏。"
+      }
+    }
+  },
+  "notes": {
+    "nanan": {"basis": "豲道為郡治。漢末歸屬按漢陽、渭水上游的劇本局勢配置，曹魏時仍為獨立郡。", "sources": ["https://www.shidianguji.com/book/CADAL02086646/chapter/1laz9vfm0p8nn"]},
+    "xinping": {"basis": "東漢由安定、扶風析置，治漆；漢末割據時參照漆縣所處的扶風防區。", "sources": ["https://zh.wikisource.org/wiki/後漢書/卷9"]},
+    "beidi": {"basis": "漢末失土後寄治馮翊，以曹魏取得祋祤實土後的關中位置代表北地。", "sources": ["https://zh.wikisource.org/wiki/魏書/卷106下"]},
+    "guangwei": {"basis": "曹魏廣魏郡治臨渭，晉改稱略陽。始置確年有異，按本作234年開局啟用。", "sources": ["https://zh.wikisource.org/wiki/晉書/卷014#秦州"]},
+    "hefei": {
+      "basis": "合肥為漢縣。袁術時的開局依淮南勢力配置，劉馥在200年嚴象死後受曹操任命，入合肥空城建州治。200年正月開局先列空城，任命確月待考。215年張遼、樂進、李典均據合肥。張特253年守的是合肥新城，263年續駐為本作前線配置。假想開局依原劇本淮南態勢。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷112",
+        "https://zh.wikisource.org/zh-hant/三國志/卷15#劉馥",
+        "https://zh.wikisource.org/zh-hant/三國志/卷17#張遼",
+        "https://zh.wikisource.org/zh-hant/三國志/卷04#齊王",
+        "https://ancient-china-books.github.io/zizhitongjian/OEBPS/Text/6207.html"
+      ]
+    },
+    "guangling": {
+      "basis": "廣陵為漢郡縣。190、191開局歸廣陵太守張超，其本人與臧洪仍駐既有東海軍營代理。194、196依徐州交接配置。陳登於呂布使許後由曹操任廣陵太守，198、200開局改屬曹操；所據射陽視作廣陵戰區。魏後續歸屬參照225年曹丕臨江。假想劇本依原定徐州形勢。 190及191年的廣陵開局空防，保留張超與臧洪在原開局的東海配置。",
+      "sources": [
+        "https://www.shidianguji.com/zh/book/LS0004/chapter/1j7fnutqm68u5_21",
+        "https://zh.wikisource.org/zh-hant/三國志/卷07#呂布",
+        "https://zh.wikisource.org/zh-hant/三國志/卷02#文帝"
+      ]
+    },
+    "chaisang": {
+      "basis": "柴桑是漢代豫章郡舊縣。196至198年按本作豫章華歆配置，孫策取豫章後歸孫氏。208年孫權在柴桑，仍保留既有都城與君主駐地。陸抗246年與諸葛恪換屯柴桑，249年依其在柴桑任期配置。 華歆期為區域歸屬，柴桑開局空防以保留華歆與劉壹在豫章。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷112",
+        "https://zh.wikisource.org/zh-hant/三國志/卷13#華歆",
+        "https://zh.wikisource.org/zh-hant/三國志/卷35#諸葛亮",
+        "https://zh.wikisource.org/zh-hant/三國志/卷58#陸抗"
+      ]
+    },
+    "xicheng": {
+      "basis": "早期以漢西城縣表示。張魯時段依漢中—上庸地方關係配置；曹操取漢中後至219年蜀平三郡前列曹軍區域。219年七月按申儀受劉備命為西城太守配置；221年起申儀轉魏興太守屯洵口，西城節點兼作該郡區域代理。申儀因孟達事件被召入朝後，以同勢力其他合適駐將分防。蜀亡前夕歸魏。",
+      "sources": [
+        "https://zh.wikisource.org/zh-hant/三國志/卷40#劉封",
+        "https://zh.wikisource.org/zh-hant/華陽國志/卷二#魏興郡"
+      ]
+    },
+    "shangyong": {
+      "basis": "上庸舊縣與房陵分立。漢末申耽聚眾而與張魯通，後歸曹操。219年七月按申耽降劉備而仍領上庸配置。孟達降魏後屬魏，郡制有分合；申耽降魏後徙居南陽，此後不列為上庸的已證駐將。 後期分駐不改既有房陵出征據點。",
+      "sources": [
+        "https://zh.wikisource.org/zh-hant/三國志/卷40#劉封",
+        "https://zh.wikisource.org/zh-hant/華陽國志/卷二#上庸郡"
+      ]
+    },
+    "yiling": {
+      "basis": "夷陵為漢南郡舊縣，劉表時歸荊州。208年十月赤壁開局在曹軍一側；其後歷史開局按荊州西段歸劉備，219年末孫吳奪荊州後歸吳。221年陸遜督夷陵戰事，222年改西陵。229年步騭接替陸遜督西陵，247年步協繼其所領。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷112",
+        "https://zh.wikisource.org/zh-hant/三國志/卷47#吳主",
+        "https://zh.wikisource.org/zh-hant/三國志/卷52#步騭",
+        "https://zh.wikisource.org/zh-hant/三國志/卷58#陸遜"
+      ]
+    },
+    "changli": {
+      "basis": "244年九月曹魏置昌黎縣，249及263開局均歸魏。遼東將領分守是區域配置，未認作昌黎令。",
+      "sources": [
+        "https://zh.wikisource.org/zh-hant/三國志/卷04#齊王"
+      ]
+    },
+    "pingyang": {
+      "basis": "247年五月曹魏分河東北部置平陽郡，249及263開局均歸魏。採河東及其鄰區將領補防，未認作平陽太守。",
+      "sources": [
+        "https://zh.wikisource.org/zh-hant/三國志/卷04#齊王"
+      ]
+    },
+    "hengyang": {
+      "basis": "257年二月孫吳從長沙西部分置衡陽郡，263開局歸吳。分駐湘水防線的人選為本作配置。",
+      "sources": [
+        "https://www.shidianguji.com/zh/book/LS0004/chapter/1j7fnux22fnsn_304",
+        "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_41779"
+      ]
+    },
+    "xiangdong": {
+      "basis": "257年二月孫吳從長沙東部分置湘東郡，263開局歸吳。分駐湘水防線的人選為本作配置。",
+      "sources": [
+        "https://www.shidianguji.com/zh/book/LS0004/chapter/1j7fnux22fnsn_304",
+        "https://zh.wikisource.org/wiki/宋書/卷37"
+      ]
+    },
+    "jianping": {
+      "basis": "吳孫休260年分宜都立建平，設郡確月未載；263開局歸吳。晉另有建平都尉，275年升郡。建平的分駐將領為三峽沿線區域配置。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/宋書/卷37",
+        "https://zh.wikisource.org/zh-hant/三國志/卷58#陸抗"
+      ]
+    },
+    "shuofang": {
+      "basis": "漢朔方郡在河套西部。本作沿用臨戎舊址，215年正月撤郡後改為邊塞據點，235年正月復置。復置後採用同一地圖節點與後續歸魏的開局，屬遊戲配置。",
+      "sources": [
+        "https://zh.wikisource.org/zh-hans/後漢書/卷113#并州",
+        "https://www.nmgqq.com.cn/quqinggailan/nemenggudashiji/qh/2017-2-16/9787.html",
+        "https://zh.wikisource.org/wiki/三國志/卷01",
+        "https://zh.wikisource.org/wiki/三國志/卷03",
+        "https://ctext.org/wiki.pl?chapter=345396&if=gb",
+        "https://zh.wikisource.org/wiki/晉書/卷014#并州"
+      ],
+      "frontier_outpost": {
+        "from_date": [
+          215,
+          1
+        ],
+        "to_date": [
+          235,
+          1
+        ],
+        "supply_cities": [
+          "anding",
+          "yanmen",
+          "xihe"
+        ],
+        "upkeep_gold": 10
+      },
+      "opening_notes": {
+        "neutral": "東漢末河套西段受邊患及流徙影響，215年又撤朔方郡。未復置前在無可考駐守的開局，按河套地方部眾中立配置。",
+        "wei": "按235年魏明帝復置朔方郡設定。沿用臨戎舊址及後續開局歸魏為本作配置。",
+        "han": "東漢郡國志列為并州屬郡，184年開局以漢廷勢力代表郡府。"
+      },
+      "neutral_label": "河套地方部众（中立）"
+    },
+    "wuyuan": {
+      "basis": "漢五原郡治九原，在今包頭一帶。215年正月撤郡後，以河套九原舊址作為本作邊塞據點。",
+      "sources": [
+        "https://www.nmgqq.com.cn/quqinggailan/nemenggudashiji/qh/2017-2-16/9787.html",
+        "https://zh.wikisource.org/wiki/三國志/卷01",
+        "https://zh.wikisource.org/zh-hans/後漢書/卷113#并州",
+        "https://ctext.org/wiki.pl?chapter=345396&if=gb",
+        "https://zh.wikisource.org/wiki/晉書/卷014#并州",
+        "https://zh.wikisource.org/wiki/三國志/卷15#梁習"
+      ],
+      "frontier_outpost": {
+        "from_date": [
+          215,
+          1
+        ],
+        "supply_cities": [
+          "anding",
+          "yanmen",
+          "xihe"
+        ],
+        "upkeep_gold": 10
+      },
+      "opening_notes": {
+        "neutral": "漢末邊郡受戰亂、流徙影響。沒有足夠依據確認舊址在本劇本由可玩勢力駐守，故按河套地方部眾中立配置。",
+        "han": "東漢郡國志列為并州屬郡，184年開局以漢廷勢力代表郡府。",
+        "yuan_shao": "依本劇本袁紹所領并州北部區域配置；史料可見其部將高幹領并州，舊郡駐軍未詳。",
+        "gao_gan": "袁紹曾令高幹領并州，202年劇本按高幹的晉北勢力範圍配置，舊郡駐軍未詳。",
+        "wei": "曹操平定并州後，梁習安撫邊部並整頓防線。本作依開局所屬的北部防區配置，舊郡駐軍未詳。",
+        "cao_zhang": "212年六月是假想劇本，五原按西河與太原所在的區域劃給曹彰。"
+      },
+      "neutral_label": "河套地方部众（中立）"
+    },
+    "yunzhong": {
+      "basis": "漢雲中郡治雲中，在今托克托縣一帶。215年正月撤郡後，以雲中故城作為本作邊塞據點。",
+      "sources": [
+        "https://www.nmgqq.com.cn/quqinggailan/nemenggudashiji/qh/2017-2-16/9787.html",
+        "https://zh.wikisource.org/wiki/三國志/卷01",
+        "https://zh.wikisource.org/zh-hans/後漢書/卷113#并州",
+        "https://ctext.org/wiki.pl?chapter=345396&if=gb",
+        "https://zh.wikisource.org/wiki/晉書/卷014#并州",
+        "https://zh.wikisource.org/wiki/三國志/卷15#梁習",
+        "https://zh.wikisource.org/wiki/三國志/卷26#牽招"
+      ],
+      "frontier_outpost": {
+        "from_date": [
+          215,
+          1
+        ],
+        "supply_cities": [
+          "yanmen",
+          "xinxing",
+          "xihe",
+          "anding"
+        ],
+        "upkeep_gold": 10
+      },
+      "opening_notes": {
+        "neutral": "漢末邊郡受戰亂、流徙影響。沒有足夠依據確認舊址在本劇本由可玩勢力駐守，故按河套地方部眾中立配置。",
+        "han": "東漢郡國志列為并州屬郡，184年開局以漢廷勢力代表郡府。",
+        "yuan_shao": "依本劇本袁紹所領并州北部區域配置；史料可見其部將高幹領并州，舊郡駐軍未詳。",
+        "gao_gan": "袁紹曾令高幹領并州，202年劇本按高幹的晉北勢力範圍配置，舊郡駐軍未詳。",
+        "wei": "以本劇本雁門一帶所屬的魏方作區域配置。史載曹操平定并州後任梁習整頓邊防，雲中舊郡的駐守情況未詳。"
+      },
+      "neutral_label": "河套地方部众（中立）"
+    },
+    "donglai": {
+      "basis": "東萊郡屬青州，本作用漢代黃縣治所。184、188以漢廷代表郡治；190至194列東萊地方官署，公孫度越海攻取諸縣的確月及控制範圍未詳。196起按袁譚進取青州的區域形勢劃入袁紹，202分配袁譚並置史載東萊太守管統，確切到任月未載。袁譚覆亡後歸曹方；238年海防加備為本作配置。後世地方志對曹魏是否遷治掖縣記載有異，戰役共用黃縣城標。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷112#東萊郡",
+        "https://zh.wikisource.org/wiki/三國志/卷08#公孫度",
+        "https://zh.wikisource.org/wiki/三國志/卷06#袁紹",
+        "https://zh.wikisource.org/wiki/三國志/卷11#王脩",
+        "https://shandong-chorography.org/database/a/section/3/article/12/",
+        "https://shandong-chorography.org/database/a/section/3/article/106/"
+      ]
+    },
+    "langya": {
+      "basis": "琅邪隸徐州，以東漢以來的開陽治所作地圖節點。黃巾前後的漢、陶謙及196年劉備開局按徐州形勢配置；194與198依《臧霸傳》列屯開陽者，臧霸作為既有勢力君主時仍以東海為本拠。曹操平呂布後以臧霸為琅邪相，200年起歷史開局歸曹方。曹魏太和六年封曹敏為琅邪王。黃巾及徐州戰亂期間的資源減少是本作配置。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷42#琅邪孝王京",
+        "https://zh.wikisource.org/wiki/後漢書/卷111#琅邪國",
+        "https://zh.wikisource.org/wiki/三國志/卷18#臧霸",
+        "https://zh.wikisource.org/wiki/三國志/卷20#范陽閔王矩"
+      ]
+    },
+    "taishan": {
+      "basis": "泰山郡屬兗州，以奉高為治。184、188以漢廷代表郡治；190與191按兗州形勢配置劉岱勢力，應劭為史載泰山太守。194年應劭去郡、兗州更張後，依東平與山陽開局歸呂布，為區域推定，奉高交接未有確載。196起歸曹方；呂虔任太守十數年，史料未載就任月。鮑信史載濟北相，保留既有濟北區域代理。戰事期開局儲備較低為本作配置。",
+      "sources": [
+        "https://zh.wikisource.org/wiki/後漢書/卷111#泰山郡",
+        "https://zh.wikisource.org/wiki/後漢書_(四庫全書本)/卷078",
+        "https://zh.wikisource.org/wiki/三國志/卷01",
+        "https://zh.wikisource.org/wiki/三國志/卷18#呂虔",
+        "https://zh.wikisource.org/wiki/晉書/卷014#兗州"
+      ]
+    },
+    "xuantu": {
+      "basis": "玄菟郡為東漢幽州屬郡。治所多次移動，本作採東漢至魏晉的上伯官城址所在的瀋撫一帶，設於襄平東北。初期以漢廷代表郡府。公孫氏據遼東後，納入其實際勢力範圍。景初二年（238）襄平失守後與其他遼東諸郡一併歸魏。開局人口與物資為本作配置。",
+      "sources": [
+        "https://www.chinakongzi.org/kzsf/lsjd/houhanshu/200711/t20071126_35846.htm",
+        "https://www.xuoda.com/ls/sgz/027.htm",
+        "https://zh.wikisource.org/wiki/三國志/卷47#吳主",
+        "https://whly.ln.gov.cn/whly/zfxxgk/fdzdgknr/jyta/srddbjy/sssjrdechy2024n/2024101116145325058/index.shtml"
+      ]
+    }
+  }
+}

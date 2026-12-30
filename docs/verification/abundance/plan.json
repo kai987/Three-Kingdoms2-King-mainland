@@ -1,0 +1,9 @@
+{
+ "control": "dc5eb626f7117bc9ad05e47fb2ff328a0595a5b3",
+ "inputs": "docs/verification/reserves/plan.json",
+ "change": "Only allow up to 20 percent of monetary payroll above a 24-month food floor, retaining the existing 15 percent rule above 12 months. Use the maximum, never stack.",
+ "pilot": ["26305/194-06", "26305/184-02", "20810/201-05", "18402/215-08", "18402/217-07", "20810/219-07", "26305/202-06", "18402/279-11"],
+ "selection": "First three were the largest positive grain gaps at the control, next three were the original Shu cash cases. Then the stalled engineering case and late supplement. No extrapolation from this selected sample.",
+ "screen": {"workersMax":0, "unfundedMax":0, "winterIncreasePointsMax":0.05, "shuRateRelativeMax":1.25, "smallLossIncreasePointsMax":2, "highThreeCombinedStockMustFall":true,"lowCasesMaxMedianDeclinePoints":5},
+ "decision": "Compare 8 pilots directly to control. Stop if any screen fails, the control is then retained. Otherwise complete the remaining 82 of 90 seeds and scenarios. Compare to both original and fiscal controls with unchanged gates, retaining the tested variant only if all six aggregate targets pass. Strict gates still required to enable by default. No further tuning rounds."
+}

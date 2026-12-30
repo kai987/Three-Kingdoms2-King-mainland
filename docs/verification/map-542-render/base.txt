@@ -1,0 +1,21 @@
+f7b6360a53c8ef4e64239b83f255ead635fb8f35
+f7b6360a53c8ef4e64239b83f255ead635fb8f35
+e8b5a09c5504f7fd636eeb7de6cf55fbd1fb7b3c
+## codex/map-537-542...origin/codex/map-537-542
+?? docs/verification/map-542-render/
+?? generated_images/
+.github/workflows/remake.yml:  push:
+.github/workflows/remake.yml:    branches: [main]
+.github/workflows/remake.yml:  pull_request:
+.github/workflows/pages.yml:  workflow_run:
+.github/workflows/pages.yml:    branches: [main]
+.github/workflows/web-checks.yml:  workflow_call:
+desktop and touch results [(4276, 388, 3888), (6726, 18, 6708), (4276, 388, 3888), (6726, 18, 6708)]
+paired-first.txt · redraw 60.650 ms · reuse 28.100 ms · median reduction 53.7%
+542.txt · redraw 112.400 ms · reuse 64.650 ms · median reduction 42.5%
+runtime art bytes 5232372
+[["field","field-combat","idle paints",0],["siege","siege-combat","idle paints",0],["tactical picks",[{"x":16,"y":10},{"x":16,"y":10},{"x":16,"y":10}]],["navy","#3 · 遠射 +3"]] writes 0
+73 verified
+8c747b38b3c5299f2c9c93fbc9b3c24afbd0fbc0138710e3373ca9fd489416fb  AGENTS.md
+dec544a48b09c5c725f109f6470a74fbaf08506b91a5e9db8df558838ac3cf46  docs/testing.md
+1a6211d9552924455be156adf35f3b60572150faabb7837dee18377c612eb44f  docs/verification/map-542-render/plan.md

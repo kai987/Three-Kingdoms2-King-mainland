@@ -1,0 +1,177 @@
+--- orig.js
++++ pilot-fit.cjs
+@@ -192 +192 @@
+- function share(strokes,field,wet,forks,observe){
++ function share(strokes,field,wet,forks,observe,review){
+@@ -354 +354 @@
+-  ramps(paths,field,wet,stops,observe,strokes);
++  ramps(paths,field,wet,stops,observe,strokes,review);
+@@ -374 +374 @@
+- function ramps(paths,field,wet,stops,observe,strokes){
++ function ramps(paths,field,wet,stops,observe,strokes,review){
+@@ -591,0 +592,165 @@
++  easeForks(paths,stops,oneWay,field,wet,review,
++   {flip,round,angle,delta,entry,exit,at,walk,land,crossing,grid,index,crosses});
++ }
++ // Work on the actual visible forks, including the new junctions left by
++ // sharing a bridge. An XY crossing alone never creates a turning movement.
++ function easeForks(paths,stops,oneWay,field,wet,review,tools){
++  const {flip,round,angle,delta,entry,exit,at,walk,land,crossing,grid,index,crosses}=tools;
++  const rad=Math.PI/180,turn=(a,b)=>Math.abs(delta(a,b));
++  const nodes=new Map(),pinned=new Set(),fans=new Map(),runs=[];
++  grid.clear();
++  for(const e of oneWay){
++   index(e);
++   pinned.add(e.a.join());pinned.add(e.b.join());
++  }
++  for(const path of paths){
++   const edges=path.runs.flatMap(r=>r.edges);
++   path.edges=edges;
++   for(let i=0;i<edges.length;i++){
++    const e=edges[i];
++    index(e);
++    e.start=e.a.join();e.end=e.b.join();
++    for(const k of [e.start,e.end])nodes.set(k,(nodes.get(k)||0)+1);
++    if(!i||edges[i-1].end!==e.start)pinned.add(e.start);
++    if(!edges[i+1]||edges[i+1].a.join()!==e.end)pinned.add(e.end);
++   }
++  }
++  for(const path of paths){
++   path.runs=[];
++   const {edges}=path;
++   for(let i=0,j=0;j<edges.length;j++){
++    const start=edges[i].start,end=edges[j].end;
++    if(nodes.get(end)===2&&!pinned.has(end))continue;
++    const run={edges:edges.slice(i,j+1),cuts:[null,null]};
++    i=j+1;
++    runs.push(run);
++    path.runs.push(run);
++    if(start===end)continue;
++    for(const key of [start,end]){
++     if(nodes.get(key)<3)continue;
++     const reverse=key===end;
++     const heading=reverse?exit(edges[j])+Math.PI:entry(run.edges[0]);
++     if(!fans.has(key))fans.set(key,[]);
++     fans.get(key).push({reverse,heading,run});
++    }
++   }
++  }
++  const first=arm=>walk(arm).edges[0];
++  const open=(arm,n)=>{
++   const [here,there]=arm.reverse?[1,0]:[0,1];
++   return !arm.run.cuts[here]&&n+(arm.run.cuts[there]?.n||0)<=arm.run.edges.length;
++  };
++  // Split the original curve at an interior station (de Casteljau).
++  // Both halves keep the same line of travel, even on a sparse survey.
++  function station(arm,s){
++   const {edges,knots}=walk(arm);
++   const n=knots.findIndex(v=>v>=s);
++   if(n<1||!open(arm,n)||knots.at(-1)-s<.45)return;
++   const e=edges[n-1],t=(s-knots[n-1])/(knots[n]-knots[n-1]);
++   const p=round(at(e,t));
++   if(distance(p,e.a)<.16||distance(p,e.b)<.16||wet(...p)||nodes.has(p.join()))return;
++   const u={a:e.a,c:e.c&&round(mix(e.a,e.c,t)),b:p};
++   const v={a:p,c:e.c&&round(mix(e.c,e.b,t)),b:e.b};
++   if(turn(exit(u),entry(v))>1.5*rad)return;
++   return {arm,n,p,heading:entry(v),edges:[...edges.slice(0,n-1),u,v]};
++  }
++  // Two quadratic arcs with a common tangent. Keep forward progress on
++  // both halves, including when the old approach was almost perpendicular.
++  function arc(p,h,q,tail){
++   const length=distance(p,q),axis=angle(p,q);
++   if(length<1.6||turn(axis,h)>67*rad||turn(tail,axis)>55*rad)return;
++   const shift=(a,b,t)=>round([a[0]+Math.cos(b)*t,a[1]+Math.sin(b)*t]);
++   const c=shift(p,h,length*.255),d=shift(q,tail,-length*.24);
++   const m=round(mix(c,d,.5)),middle=angle(c,d);
++   if(turn(h,middle)>80*rad||turn(tail,middle)>64*rad)return;
++   return [{a:p,c,b:m},{a:m,c:d,b:q}];
++  }
++  function connector(arm,p,h,s,n){
++   const {edges,knots,samples}=walk(arm),end=knots[n];
++   const q=edges[n-1].b;
++   const tail=n<edges.length?entry(edges[n]):exit(edges[n-1]);
++   const ramp=arc(p,h,q,tail);
++   if(!ramp)return;
++   const count=Math.ceil((end-s)*9);
++   for(let i=0;i<=count;i++){
++    const t=i/count,x=t<.5?at(ramp[0],2*t):at(ramp[1],2*t-1);
++    // The first part of an upstream take-off still follows the main road.
++    const y=samples[Math.min(samples.length-1,Math.round((s+(end-s)*t)*4))];
++    if(!y||distance(x,y)>3.6||field.cost(x)>field.cost(y)+1.15||!land(x,y))return;
++   }
++   const removed=new Set(arm.reverse?arm.run.edges.slice(-n):arm.run.edges.slice(0,n));
++   if(crosses(ramp,removed))return;
++   return {arm,n,edges:ramp,removed};
++  }
++  function commit(kind,main,branch,host,changes){
++   const start=first(main).a;
++   const changeset=host?[host,...changes]:changes;
++   for(const c of changeset){
++    c.arm.run.cuts[+c.arm.reverse]=c;
++    for(const e of c.edges)index(e);
++   }
++   stops.add(start.join());
++   if(review){
++    const clean=({a,c,b})=>({a,c,b});
++    review({kind,start,from:clean(first(main)),other:clean(first(branch)),
++      ramps:changes.map(r=>r.edges.map(clean))});
++   }
++  }
++  // A close pair may end at a short arm or at a bridge. Search from
++  // the far end back, without passing the next fork or skipping a bank.
++  function extend(main,arm,reach){
++   const {edges,knots,samples}=walk(arm);
++   for(let s=reach;s>=1.4;s-=.375){
++    const host=station(main,s);
++    if(!host||!land(host.p,samples[Math.round(s*4)]))continue;
++    for(let n=1;n<knots.length;n++){
++     const end=knots[n];
++     if(end<s+1.7)continue;
++     if(end>s+8||!open(arm,n))break;
++     const gap=delta(angle(host.p,edges[n-1].b),host.heading);
++     const h=host.heading+Math.sign(gap)*Math.min(Math.abs(gap)+5*rad,23*rad);
++     const branch=connector(arm,host.p,h,s,n);
++     if(!branch)continue;
++     const saved=end-branch.edges.reduce((len,e)=>len+distance(e.a,e.c)+distance(e.c,e.b),0);
++     if(saved<1)continue;
++     return {main,arm,host,branch,saved};
++    }
++   }
++  }
++  const close=[],wide=[];
++  for(const [key,arms] of fans){
++   if(arms.length<3)continue;
++   let smallest=Infinity;
++   const pairs=[];
++   for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++){
++    const a=arms[i],b=arms[j],gap=turn(a.heading,b.heading);
++    pairs.push({a,b,gap});
++    smallest=Math.min(smallest,gap);
++    if(gap>48*rad)continue;
++    const x=walk(a).samples,y=walk(b).samples,limit=Math.min(x.length,y.length,144);
++    let n=0;
++    while(n<limit&&distance(x[n],y[n])<=Math.min(2,.25+.45*n/4))n++;
++    if(n<16)continue;
++    let k=0;
++    while(k<n){
++     if(land(x[k],y[k])){k++;continue}
++     const next=crossing(x,y,k,n);
++     if(next===k)break;
++     k=next;
++    }
++    close.push({a,b,reach:(k-1)/4});
++   }
++   if(smallest>25*rad)wide.push({key,arms,pairs:pairs.sort((a,b)=>a.gap-b.gap)});
++  }
++  for(const {a,b,reach} of close.sort((a,b)=>b.reach-a.reach)){
++   if(reach<1.4||!open(a,1)||!open(b,1))continue;
++   const x=extend(a,b,reach),y=extend(b,a,reach);
++   const best=!y||x&&x.saved>=y.saved?x:y;
++   if(best)commit('share',best.main,best.arm,best.host,[best.branch]);
++  }
++
++  // WIDE
++  for(const {cuts:[head,tail],edges} of runs){
++   if(tail)edges.splice(edges.length-tail.n,tail.n,...flip(tail.edges));
++   if(head)edges.splice(0,head.n,...head.edges);
++  }

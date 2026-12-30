@@ -1,0 +1,24 @@
+desktop 195 max delta 0.00008950284166525409 without active road [] [
+  'zhuya',
+  'normal',
+  998.6,
+  904.4,
+  0.0000604091644840151,
+  true,
+  10.256974006794959
+]
+largest deltas []
+221-07 outpost / first ordinary wall px [ 64.017578125, 62.09765625 ]
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(sizes[0]<sizes[1])
+
+    at visit (/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/map-506/live.cjs:76:3)
+    at async /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/map-506/live.cjs:84:15
+    at async run (/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/docs/verification/map-400/browser.cjs:42:6) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}

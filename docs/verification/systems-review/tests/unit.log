@@ -1,0 +1,18 @@
+test_yinping_loss_is_exact_and_is_not_reapplied_while_waiting_full_city (test_remake_hazard_marches.HazardMarchTests.test_yinping_loss_is_exact_and_is_not_reapplied_while_waiting_full_city) ... ok
+
+----------------------------------------------------------------------
+Ran 249 tests in 290.192s
+
+OK
+tests/test_remake_autosave.cjs
+Autosave: exact JSON bytes, campaign-scoped rotation, legacy migration, UTF-8 budget, prioritized quota fallback, atomic failure, serialized exports, stale request/restore protection, manual-save isolation and bilingual recovery UI passed
+App autosave integration: new/turn/result/settlement/load checkpoints, noncritical commands, rejected operations, busy/stale guards and in-flight retry passed
+tests/test_remake_strategy.cjs
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+tests/test_remake_development_supply_ui.cjs
+development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed
+tests/test_remake_march_supply.cjs
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+tests/test_remake_diplomacy_ui.cjs
+diplomacy UI: bilingual stage and alliance, eleven commands including trade and agreements, live eligibility and command-book guards passed

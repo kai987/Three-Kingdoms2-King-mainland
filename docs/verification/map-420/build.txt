@@ -1,0 +1,8 @@
+split zhangwu:yan:river 956,135:936,84
+split zhangwu:liaoxi:sea 1017,177:1071,157
+split zhangwu:liaodong:sea 1017,177:1071,157
+split bohai:liaoxi:sea 1017,177:1071,157
+split bohai:liaodong:sea 1017,177:1071,157
+split jinan:liaodong:sea 1017,177:1071,157
+split jinan:donglai:sea 1017,177:1071,157
+west, canal, east km [95.3, 122.9, 51.1]

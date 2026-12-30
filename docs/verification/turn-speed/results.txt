@@ -1,0 +1,5 @@
+36/36 paired, 0 unmatched, all views, saves, RNG and dates identical
+shi_xie: 727.3477 -> 725.7570 ms (0.22% less)
+observer: 610.0547 -> 594.9606 ms (2.47% less)
+all: 691.0887 -> 677.7102 ms (1.94% less)
+GIS repeat layer: 13.9141 -> 0.0480 ms (99.65% less)

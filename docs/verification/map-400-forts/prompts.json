@@ -1,0 +1,29 @@
+{
+  "style": "Redesign one transparent standalone city sprite for the player's historical grand strategy map set at the end of the Eastern Han and the Three Kingdoms in China ca. 208 CE. Use the first provided image as the exact CAMERA, sun angle, color harmony and beautiful finely hand-painted realistic miniature rendering reference. Make a new, more period-specific and immediately legible design. Oblique bird's-eye, elevated approximately 32 degrees, orthographic three-quarter with the long FRONT WALL descending gently from left to right on the page. The MAIN GATE is centered along that wall, facing towards LOWER LEFT of the page (southwest, like the first image), right-hand return wall visible. Horizontal landscape canvas 3:2. Fill the canvas with the single city nearly edge-to-edge, fully in frame with only a slim clear margin. Broad, grounded, low silhouette. Historically inspired Chinese Han architecture: slightly sloped, subtly stratified warm tawny rammed-earth ramparts with square crenels and darker stone footings, rectangular timber-lintelled gate passages, warm dark red lacquered heavy timber posts, deep beams and bracket sets, sweeping straight broad hip roofs with modest upturn, charcoal blue-grey ceramic tiles, plain long ridges. Golden afternoon light from upper left, warm ochre highlights, restrained cool shadows, strong large value shapes, warm visible wood grain, fine crafted brushwork, precise edges, highest quality premium historical game illustration. Keep detail subordinate to the big shapes. A small amount of green foliage confined INSIDE the walls. All paths inside lead to the main gate. Transparent RGBA outside the exact silhouette, wall bases end cleanly; no surrounding soil skirt, no exterior shrubs, no roads projecting outside, no water, no moat, no cast shadow outside, no floating plinth, no background color, no faint glow, no border. No characters, flags, banners, text or symbols. No pagodas, no Japanese castles, no Ming/Qing ornate glazed yellow roofs or European turrets. Only ONE isolated city. ",
+  "variants": [
+    {
+      "name": "normal",
+      "refs": [
+        "large",
+        "normal"
+      ],
+      "spec": "TIER 1 — SMALL COUNTY SEAT, compact and unassuming. The second image is the old size reference for the SMALL settlement ONLY; its main gate faces the wrong direction, so turn it to the LOWER LEFT like the first reference. One simple square enclosure, four plain LOW corners without roofed towers. Its defining silhouette is one broad SINGLE ROOF wooden watch gallery above ONE square dark gate with slightly parted red doors. Inside, just one simple low county magistrate hall, three or four small tiled farm dwellings or granaries, one open drill yard with a single tree. This is the smallest tier, deliberately a very simple silhouette with a conspicuous single gate and open space. Width to height about 1.52."
+    },
+    {
+      "name": "large",
+      "refs": [
+        "large"
+      ],
+      "spec": "TIER 2 — MAJOR COMMANDERY CAPITAL. Its defining silhouette is a PAIR of symmetrical tall independent Han QUE watchtowers (漢代雙闕), each with a small charcoal hip roof above a red timber gallery on a high rammed-earth pier, IMMEDIATELY FLANKING the one central front gateway, linked by a much LOWER covered lintel, a clear notch of daylight between their roofs. Make this twin summit portal the visual signature. The paired towers are on the front wall, both towers fully visible. Single extensive rectangular perimeter with low corner lookouts subordinate to the twin gate towers. Inside a crisply organized military compound: one stately wide dark roofed governor's compound on a low dais at rear, a compact row of barracks and houses on either side of the processional street. Mid density. No secondary curtain wall and no imperial palace. Width to height about 1.36."
+    },
+    {
+      "name": "giant",
+      "refs": [
+        "large",
+        "giant"
+      ],
+      "spec": "TIER 3 — VAST IMPERIAL METROPOLIS, the highest tier of the set. Second reference shows the intended power of this tier, redesign using the angle of the FIRST reference, gate facing LOWER LEFT. Iconic silhouette of TWO fully distinct concentric rectangular walled enclosures with a huge elevated Han palace complex above them. Wide triple entrance gatehouse with THREE dark rectangular passages in the front rampart under one continuous wide tile roof and a low centered upper gallery. Square timber corner watchtowers. Inside the outer wall: tightly organized dense wards of tiny, dark cool gray roofed houses lining a broad central avenue. High, light ochre inner palace walls with corner towers clearly visible. The singular focal point: a grand Weiyang-inspired Han audience hall, massive red colonnade, wide sweeping stepped dark bronze tile roofs picked out in burnished warm sunlit bronze-gold ridge trim and small golden finials, layered timber galleries atop a monumental raised earthen terrace with a broad central staircase. Strong warm roof highlights distinguish it from the cooler, darker outer wards. Not a pagoda. A majestic instantly identifiable citadel within a city. Width to height about 1.36."
+    }
+  ],
+  "transparent_background": true
+}

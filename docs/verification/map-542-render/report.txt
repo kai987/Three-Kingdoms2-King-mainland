@@ -1,0 +1,8 @@
+pair 1 ms 12.5 7.1 same samples
+pair 2 ms 12.1 7.6 same samples
+pair 3 ms 12.7 7.2 same samples
+pair 4 ms 13.3 7.1 same samples
+pair 5 ms 11.9 7.5 same samples
+base {'validMovement': 120, 'snapshot': 48, 'selectedField': 48, 'stamps': 480, 'dom': 1200, 'words': 144} requests 30 bytes 124400 medians {'ms': 12.5, 'readMs': 107.1}
+work {'validMovement': 0, 'snapshot': 0, 'selectedField': 24, 'stamps': 109, 'dom': 46, 'words': 11} requests 0 bytes 0 medians {'ms': 7.2, 'readMs': 107.2}
+callback time change -42.4%

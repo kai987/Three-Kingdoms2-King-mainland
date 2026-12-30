@@ -1,0 +1,87 @@
+{
+  "locale": "ja",
+  "errors": [],
+  "player": "han",
+  "title": "文吏候補一覧 · 10/10",
+  "changes": [
+    {
+      "main": [
+        "clerk-000009",
+        "clerk-000010",
+        "clerk-000011",
+        "clerk-000012",
+        "clerk-000014",
+        "clerk-000015",
+        "clerk-000016",
+        "clerk-000017",
+        "clerk-000018",
+        "clerk-000019"
+      ],
+      "used": 0,
+      "revision": 1,
+      "gold": 3420
+    },
+    {
+      "main": [
+        "clerk-000010",
+        "clerk-000011",
+        "clerk-000012",
+        "clerk-000014",
+        "clerk-000015",
+        "clerk-000016",
+        "clerk-000017",
+        "clerk-000018",
+        "clerk-000019",
+        "clerk-000020"
+      ],
+      "used": 1,
+      "revision": 2,
+      "gold": 3360
+    },
+    {
+      "main": [
+        "clerk-000011",
+        "clerk-000012",
+        "clerk-000014",
+        "clerk-000015",
+        "clerk-000016",
+        "clerk-000017",
+        "clerk-000018",
+        "clerk-000019",
+        "clerk-000020"
+      ],
+      "used": 1,
+      "revision": 3,
+      "gold": 3360
+    },
+    {
+      "main": [
+        "clerk-000012",
+        "clerk-000014",
+        "clerk-000015",
+        "clerk-000016",
+        "clerk-000017",
+        "clerk-000018",
+        "clerk-000019",
+        "clerk-000020"
+      ],
+      "used": 2,
+      "revision": 4,
+      "gold": 3320
+    },
+    {
+      "main": [
+        "clerk-000014",
+        "clerk-000015",
+        "clerk-000016",
+        "clerk-000017",
+        "clerk-000018",
+        "clerk-000019",
+        "clerk-000020"
+      ],
+      "used": 3,
+      "revision": 5,
+      "gold": 3260
+    }
+  ]
+}

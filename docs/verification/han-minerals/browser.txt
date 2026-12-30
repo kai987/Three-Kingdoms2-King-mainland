@@ -1,0 +1,33 @@
+all 207 88
+minerals 59 88
+ores 47 66
+salts 15 18
+fuels 4 5
+fire_well 1 1
+coal 3 4
+lead_ore 2 3
+herds 75 0
+materials 182 0
+crafts 98 0
+sea_salt 9 11
+well_salt 3 4
+rock_salt 2 2
+lake_salt 1 1
+iron_ore 24 29
+horses 46 0
+oxen 63 0
+shipwright 15 0
+brocade 3 0
+silver_ore 10 kwai chan
+gold_ore 14 bongmieu romchek hanjia jiameng
+lead_ore 3 guiyang yangshan
+coal 4 wuan kuchacoal
+fire_well 1 huojing
+tin_ore 7 shishi linhe chen gannan knongay bangrin
+salts 15 18
+Punjab 5
+salts 15 18
+ores 47 66
+ores 47 66
+coal working, iron fuel option and stock lock passed
+no revision change, page exceptions or overflow

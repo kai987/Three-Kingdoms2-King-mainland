@@ -1,0 +1,146 @@
+[
+ {
+  "id": "190-01",
+  "full": false,
+  "faction": "yuan_shao",
+  "feedback": true,
+  "dispatch": 1.1999999284744263,
+  "done": 1290.3999999761581,
+  "map": [
+   453.40000009536743
+  ],
+  "sha": "66071b91ca885c43fe9b94200ee81aa7dcdedfa1ead0d8c89ddf99ee2aebdfc0"
+ },
+ {
+  "id": "235-01",
+  "full": false,
+  "faction": "shu",
+  "feedback": true,
+  "dispatch": 1.2000000476837158,
+  "done": 1359.6000000238419,
+  "map": [
+   724
+  ],
+  "sha": "a2296f30ba6249a711f5970fbd802f7a5c335241db8c2488a07f16fed2a01806"
+ },
+ {
+  "id": "208-10",
+  "full": false,
+  "faction": "wu",
+  "feedback": true,
+  "dispatch": 2,
+  "done": 1057.3000000715256,
+  "map": [
+   626.6000000238419
+  ],
+  "sha": "87449a9ed5f8d5ca318bc1d35b7bd9b3db8a9896a9b3c5a96e16f1c3de7060f7"
+ },
+ {
+  "id": "190-01",
+  "full": false,
+  "faction": "yuan_shao",
+  "feedback": true,
+  "dispatch": 1.1999999284744263,
+  "done": 747,
+  "map": [
+   316.1999999284744
+  ],
+  "sha": "66071b91ca885c43fe9b94200ee81aa7dcdedfa1ead0d8c89ddf99ee2aebdfc0"
+ },
+ {
+  "id": "235-01",
+  "full": false,
+  "faction": "shu",
+  "feedback": true,
+  "dispatch": 1.399999976158142,
+  "done": 565.3999999761581,
+  "map": [
+   251.60000002384186
+  ],
+  "sha": "a2296f30ba6249a711f5970fbd802f7a5c335241db8c2488a07f16fed2a01806"
+ },
+ {
+  "id": "208-10",
+  "full": false,
+  "faction": "wu",
+  "feedback": true,
+  "dispatch": 1.2000000476837158,
+  "done": 386.7000000476837,
+  "map": [
+   165.89999997615814
+  ],
+  "sha": "87449a9ed5f8d5ca318bc1d35b7bd9b3db8a9896a9b3c5a96e16f1c3de7060f7"
+ },
+ {
+  "id": "190-01",
+  "full": true,
+  "faction": "yuan_shao",
+  "feedback": true,
+  "dispatch": 1.3000000715255737,
+  "done": 968.6000000238419,
+  "map": [
+   541.5
+  ],
+  "sha": "c077991c60e4ba28e5aec364bbb4124cac00ebc2200cda6878903ad2ade46fee"
+ },
+ {
+  "id": "235-01",
+  "full": true,
+  "faction": "shu",
+  "feedback": true,
+  "dispatch": 2,
+  "done": 1466.6000000238419,
+  "map": [
+   833.8999999761581
+  ],
+  "sha": "84964bfedc5ae5ab70098d5497842d57a4488ebbd7da24af88280a358ae5f982"
+ },
+ {
+  "id": "208-10",
+  "full": true,
+  "faction": "wu",
+  "feedback": true,
+  "dispatch": 2.100000023841858,
+  "done": 1757,
+  "map": [
+   999.1000000238419
+  ],
+  "sha": "382090cd1fd60b5825ca468f0d4a7f6a6f9abdc878115d6a433c0bb399631b37"
+ },
+ {
+  "id": "190-01",
+  "full": true,
+  "faction": "yuan_shao",
+  "feedback": true,
+  "dispatch": 1.899999976158142,
+  "done": 1061.5999999046326,
+  "map": [
+   419.5
+  ],
+  "sha": "c077991c60e4ba28e5aec364bbb4124cac00ebc2200cda6878903ad2ade46fee"
+ },
+ {
+  "id": "235-01",
+  "full": true,
+  "faction": "shu",
+  "feedback": true,
+  "dispatch": 1.6999999284744263,
+  "done": 819.5999999046326,
+  "map": [
+   355.5
+  ],
+  "sha": "84964bfedc5ae5ab70098d5497842d57a4488ebbd7da24af88280a358ae5f982"
+ },
+ {
+  "id": "208-10",
+  "full": true,
+  "faction": "wu",
+  "feedback": true,
+  "dispatch": 1.600000023841858,
+  "done": 515.1000000238419,
+  "map": [
+   217.20000004768372
+  ],
+  "sha": "382090cd1fd60b5825ca468f0d4a7f6a6f9abdc878115d6a433c0bb399631b37"
+ }
+]

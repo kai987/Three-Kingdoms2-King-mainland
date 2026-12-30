@@ -1,0 +1,301 @@
+[
+  {
+    "before": {
+      "straight": 7594,
+      "longestLine": 134
+    },
+    "rounded": 6441,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4246,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "0b80de4f9a2a0f89932f59ba16ac6f9d3e5626de7e7dd2cb4034b282bb6bb519",
+    "cellsChangedByDivides": 502,
+    "scenarios": [
+      "184-02"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7634,
+      "longestLine": 134
+    },
+    "rounded": 6482,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4276,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "7baa5a19e9b0ad913c59c2ee9113497fc41be112fc2a5696e017bd03d0d026b7",
+    "cellsChangedByDivides": 502,
+    "scenarios": [
+      "188-06",
+      "190-01",
+      "191-10"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7729,
+      "longestLine": 134
+    },
+    "rounded": 6556,
+    "straight": 13,
+    "longestLine": 6,
+    "shifted": 4297,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "e767d1332b54a3d9070ce669f3b3b5e1ffd943bc873ad8940ff421db7998d436",
+    "cellsChangedByDivides": 502,
+    "scenarios": [
+      "194-06"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7899,
+      "longestLine": 134
+    },
+    "rounded": 6684,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4395,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "9e794f1017680a100b7533669967e0faec15a88c0cfb1df0662b9666ead5102a",
+    "cellsChangedByDivides": 505,
+    "scenarios": [
+      "196-06",
+      "198-03"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7871,
+      "longestLine": 134
+    },
+    "rounded": 6705,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4431,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "9dbeb1e21dd451d19583b706dad8fa35e2e39a274d66e904d2a68cab71ca6e22",
+    "cellsChangedByDivides": 505,
+    "scenarios": [
+      "197-07"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7923,
+      "longestLine": 134
+    },
+    "rounded": 6718,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4414,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "799eb748b73871500d0208e4db2aa48d1b6c384fc3abb1c3adedf3bb309c30fa",
+    "cellsChangedByDivides": 505,
+    "scenarios": [
+      "200-01",
+      "202-06"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7895,
+      "longestLine": 134
+    },
+    "rounded": 6739,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4450,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "8768725f588ba018f0b58feeec473a0628ff50135301b5372ed3f4d717878e96",
+    "cellsChangedByDivides": 505,
+    "scenarios": [
+      "201-05"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7964,
+      "longestLine": 134
+    },
+    "rounded": 6752,
+    "straight": 14,
+    "longestLine": 6,
+    "shifted": 4437,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "b635d01732b95036071a284662f98b9e6a7da14e67250728970619a96ff6ab90",
+    "cellsChangedByDivides": 505,
+    "scenarios": [
+      "207-09"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7971,
+      "longestLine": 134
+    },
+    "rounded": 6806,
+    "straight": 12,
+    "longestLine": 6,
+    "shifted": 4506,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "6de475171b68212cc8547c151525391d8414a433990b5e0445677d753f703164",
+    "cellsChangedByDivides": 495,
+    "scenarios": [
+      "208-10",
+      "209-06",
+      "210-11",
+      "211-07-tongguan",
+      "212-06",
+      "212-12"
+    ]
+  },
+  {
+    "before": {
+      "straight": 7984,
+      "longestLine": 134
+    },
+    "rounded": 6872,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4542,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "1adecf332ae5dfcc28f8cc5baefc6a81de200ec29ba15d44739f4d9c19748917",
+    "cellsChangedByDivides": 495,
+    "scenarios": [
+      "215-08",
+      "217-07"
+    ]
+  },
+  {
+    "before": {
+      "straight": 8006,
+      "longestLine": 134
+    },
+    "rounded": 6901,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4549,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "5bd78b73c95527cc46e3511f4e216f2fbd5e09f34c2188950218ed9bdfa56ca6",
+    "cellsChangedByDivides": 495,
+    "scenarios": [
+      "219-07"
+    ]
+  },
+  {
+    "before": {
+      "straight": 8083,
+      "longestLine": 134
+    },
+    "rounded": 6981,
+    "straight": 10,
+    "longestLine": 6,
+    "shifted": 4602,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "04a3ef35eed20eb10d827fd23432f82b95def4bb5c6082e94a693787c94baede",
+    "cellsChangedByDivides": 461,
+    "scenarios": [
+      "221-07"
+    ]
+  },
+  {
+    "before": {
+      "straight": 8093,
+      "longestLine": 134
+    },
+    "rounded": 6993,
+    "straight": 9,
+    "longestLine": 6,
+    "shifted": 4607,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "dce72690afed7897b2e6ec06a5983e86cd29121092ff6eb7cf5491255f759bdc",
+    "cellsChangedByDivides": 461,
+    "scenarios": [
+      "225-07",
+      "227-02",
+      "234-02",
+      "235-01",
+      "238-01"
+    ]
+  },
+  {
+    "before": {
+      "straight": 8122,
+      "longestLine": 134
+    },
+    "rounded": 7043,
+    "straight": 9,
+    "longestLine": 2,
+    "shifted": 4668,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "3eb8f057fe535a8a85080132de3f669e7c1fb8fb1b8f9dc3b8ad427a638bf087",
+    "cellsChangedByDivides": 463,
+    "scenarios": [
+      "249-01"
+    ]
+  },
+  {
+    "before": {
+      "straight": 8226,
+      "longestLine": 134
+    },
+    "rounded": 7116,
+    "straight": 11,
+    "longestLine": 6,
+    "shifted": 4698,
+    "gaps": [],
+    "overlap": [],
+    "sea": [],
+    "seeds": [],
+    "partition": "88b938e892648d5e6beac0091bbcf463b01e8658fccd9e78b2f18f1440de9fd0",
+    "cellsChangedByDivides": 462,
+    "scenarios": [
+      "263-05"
+    ]
+  }
+]

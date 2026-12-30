@@ -1,0 +1,37 @@
+{
+  "public_granary_version": 1,
+  "disaster_rules_version": 19,
+  "weather_rules_version": 23,
+  "weather_forecast_version": 231,
+  "weather_options": {
+    "exceptional_cold_wave": true
+  },
+  "ai_logistics_strategy_version": 212,
+  "army_ration_budget_rules_version": 306,
+  "node_refill_rules_version": 3062,
+  "node_wait_rules_version": 307,
+  "route_safety_rules_version": 3053,
+  "route_safety_mode": "full",
+  "transport_emergency_rules_version": 222,
+  "regional_market_rules_version": 301,
+  "regional_trade_automation": true,
+  "strategic_granary_rules_version": 3021,
+  "strategic_granary_options": {
+    "proactive": true,
+    "winter": true,
+    "relay": true,
+    "coordination": true,
+    "return_safety": true
+  },
+  "transport_capacity_rules_version": 303,
+  "transport_capacity_options": {
+    "double_dispatch": true
+  },
+  "transshipment_rules_version": 304,
+  "transport_infrastructure_rules_version": 308,
+  "transport_coordination_rules_version": 30412,
+  "grain_timing_rules_version": 3083,
+  "monsoon_cargo_rules_version": 3089,
+  "monsoon_followup_rules_version": 30810,
+  "field_ambush_rules_version": 310
+}

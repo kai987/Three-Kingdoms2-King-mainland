@@ -1,0 +1,4 @@
+32 river polygons, all original axes retained, 1.5x arc profiles verified.
+jiangling cities/ports/roads/lanes 4 4 19 9 max crossing raster discrepancy px 1.414
+mobei cities/ports/roads/lanes 0 0 0 0 max crossing raster discrepancy px 0
+ganges cities/ports/roads/lanes 2 0 4 0 max crossing raster discrepancy px 1.0

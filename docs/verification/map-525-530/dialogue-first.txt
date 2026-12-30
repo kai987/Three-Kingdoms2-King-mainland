@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Every transport command is explicitly classified
++ actual - expected
+... Skipped lines
+
+  [
+    'ai',
+    'allocate',
+    'allocation_close',
+    'arrivals',
+...
+    'strategic_granary_order',
+-   'strategy',
+    'study_officer',

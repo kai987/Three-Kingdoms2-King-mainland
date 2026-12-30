@@ -1,0 +1,11 @@
+c03c2f848d791091a2c45e7e1910a591358451dcb23f396984e5a0bb55aec0f6  art/map-400-forts/giant.png
+9b8a537a2e941bdd1989e47496c706c8b5ce716ac9a49b13b0874ddb476be8cd  art/map-400-forts/large.png
+30c1c2391bb012a86e69921f35fc7a194d21efe936ddd2efe240a90f00f4c76d  art/map-400-forts/normal.png
+9bb3e391000f2595ff21f939526e5927b0a457dc85a26d3390b0b8d110314506  docs/verification/map-400-forts/README.md
+6950d9d2ad60874ffc72a8b1901beb0ec9bab9b377d079ecc7dce2155f8e81df  docs/verification/map-400-forts/audit.cjs
+efe046bbef431ab83da626f5ffe045d71d085a53c22c37a6ed64885f42fde7ce  docs/verification/map-400-forts/checks.txt
+219092d514c904d4a3d2fe50db229a812885d1240c8e6e409cd93af40d183113  docs/verification/map-400-forts/plan.md
+52f17a8abe307d4bdd7cba69f5a2939d3dac4f046d0667292e7b690e395d1ee2  docs/verification/map-400-forts/prompts.json
+e1e9c3896803f8fb58932d42fa572653186b9cb02feafa7a0699913e0e13fc7e  docs/verification/map-400-forts/measure.cjs
+2fef466b905b38933cbe0be812ad73dcc08c1e1ec3fb3ac516558f586acf45a9  docs/verification/map-400-forts/check.sh
+cb8f44dfccbcfe0eade4fd4414fb5936d3061d824a98656d78afa269257a6e96  docs/verification/map-400-forts/reference.sha256

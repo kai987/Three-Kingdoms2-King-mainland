@@ -1,0 +1,12 @@
+--- map-road-fit.js
++++ round4.js
+@@ -1413,6 +1413,3 @@
+-    // Include the interior of the shoulder. A narrow strip of water
+-    // can fall between the centre and a dry outer sample.
+-    for(let k=0;k<24;k++){
+-     const h=k*Math.PI/12,x=Math.cos(h),y=Math.sin(h);
+-     for(let offset=r;offset>0;offset-=.09)
+-      if(wet(p[0]+offset*x,p[1]+offset*y))return false;
++    for(let k=0;k<12;k++){
++     const h=k*Math.PI/6;
++     if(wet(p[0]+r*Math.cos(h),p[1]+r*Math.sin(h)))return false;

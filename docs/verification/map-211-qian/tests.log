@@ -1,0 +1,259 @@
+### maritime
+......
+----------------------------------------------------------------------
+Ran 6 tests in 2.333s
+
+OK
+
+### route_transit
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.354s
+
+OK
+
+### route_corridors
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 14.773s
+
+OK
+
+### route_timing
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 4.415s
+
+OK
+
+### river_routes
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 6.835s
+
+OK
+
+### march_save_compat
+......
+----------------------------------------------------------------------
+Ran 6 tests in 20.982s
+
+OK
+
+### march_preview
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 10.516s
+
+OK
+
+### march_supply
+............
+----------------------------------------------------------------------
+Ran 12 tests in 8.066s
+
+OK
+
+### route_hazards
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+### road_disasters
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 17.791s
+
+OK
+
+### logistics
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 22.255s
+
+OK
+
+### transport_emergency
+................
+----------------------------------------------------------------------
+Ran 16 tests in 14.525s
+
+OK
+
+### logistics_v211
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.456s
+
+OK
+
+### logistics_v212
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.372s
+
+OK
+
+### army_ration_budget
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 10.476s
+
+OK
+
+### node_refill
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 2.983s
+
+OK
+
+### hazard_marches
+............
+----------------------------------------------------------------------
+Ran 12 tests in 44.577s
+
+OK
+
+### route_render_source
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.059s
+
+OK
+
+### river_network
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 2.205s
+
+OK
+
+### road_history
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+### road_history_sources
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.138s
+
+OK
+
+### southern_route_pairs
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+OK
+
+### northern_route_pairs
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK
+
+### terrain_art
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 20.688s
+
+OK
+
+### fu_river
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.692s
+
+OK
+
+### transport_infrastructure
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 3.730s
+
+OK
+
+### node
+# map_actions
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+# map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+# map_disasters
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+# map_grain
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+# map_military
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+# map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+# map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+# map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+# map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+# map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+# map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+# road_paths
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Old strait transits plus Jianan to Hepu and Jiaozhi
+
+56 !== 54
+
+    at Object.<anonymous> (./tests/test_remake_road_paths.cjs:191:9)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 56,
+  expected: 54,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+# loading_cover
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+# browser_scope
+browser scopes: all 83 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+# capacity_ui
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+# preview_factions
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+# route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+# route_controls
+route controls: actual app helpers, one-route aliases, real alternatives, explicit exploration, target reset, Worker hydration, source references and immutable saves/RNG passed
+# route_options
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+# march_worker
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+
+### roads
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.11: 38 moved sites, 552 connected routes, 56 strait passages, registered rivers and matching military curves
+
+### wasm
+Rust/WASM parity: 26405Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

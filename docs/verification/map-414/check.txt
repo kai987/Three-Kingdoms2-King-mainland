@@ -1,0 +1,2 @@
+han roads unchanged 7 ports 4 sea ports 0 samples 2489 km 45.3 shared 1 11.5 unmatched 0 sea road 0 unmarked crossings 0 bridges []
+d22 roads unchanged 49 ports 15 sea ports 2 samples 37966 km 672.4 shared 7 126.6 unmatched 0 sea road 0 unmarked crossings 0 bridges [('jinan', 'jinan:pingyuan:land'), ('hejian', 'hejian:bohai:land')]

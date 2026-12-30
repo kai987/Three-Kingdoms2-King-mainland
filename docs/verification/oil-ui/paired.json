@@ -1,0 +1,54 @@
+{
+  "version": "156.0.8078.4",
+  "results": [
+    {
+      "id": "1440-zh-Hant",
+      "paths": 270,
+      "pins": 211,
+      "art": 35,
+      "commands": 0,
+      "overflow": 0
+    },
+    {
+      "id": "1440-ja",
+      "paths": 270,
+      "pins": 211,
+      "art": 35,
+      "commands": 0,
+      "overflow": 0
+    },
+    {
+      "id": "390-zh-Hant",
+      "paths": 270,
+      "pins": 211,
+      "art": 32,
+      "commands": 0,
+      "overflow": 0
+    },
+    {
+      "id": "390-ja",
+      "paths": 270,
+      "pins": 211,
+      "art": 32,
+      "commands": 0,
+      "overflow": 0
+    },
+    {
+      "id": "320-zh-Hant",
+      "paths": 270,
+      "pins": 211,
+      "art": 32,
+      "commands": 0,
+      "overflow": 0
+    },
+    {
+      "id": "320-ja",
+      "paths": 270,
+      "pins": 211,
+      "art": 32,
+      "commands": 0,
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

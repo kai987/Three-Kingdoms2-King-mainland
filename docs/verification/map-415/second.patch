@@ -1,0 +1,8 @@
+--- build.py
++++ build.py
+@@ -32,4 +32 @@
+-        # Cover the whole centreline within the column, including steep
+-        # diagonal steps where sampling only at the centre misses a corner.
+-        a,b=sorted([float(f(x)),float(f(x+1))])
+-        wet[min(int(a),round(lo*(1-mix)+(y-1)*mix)):max(int(b)+1,round(hi*(1-mix)+(y+1)*mix)),x]=1
++        wet[round(lo*(1-mix)+(y-1)*mix):round(hi*(1-mix)+(y+1)*mix),x]=1

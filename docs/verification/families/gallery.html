@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家谱 · 跨地域人物图鉴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112721;color:#f7ebd4;font:16px/1.6 "Songti SC","Noto Serif CJK SC",serif}
+main{width:min(1120px,96%);margin:auto;padding:32px 0}
+header{border-block:1px solid #a58856;padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:clamp(22px,3vw,34px);margin:0;font-weight:600;letter-spacing:.08em}
+p{margin:.5em 0;color:#dccba7;font-size:15px}
+button,select{color:inherit;background:none;border:1px solid #b69c68;border-radius:3px;font:inherit;cursor:pointer;padding:6px 12px}
+button[aria-pressed=true]{color:#18271e;background:#dec28a}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
+select{background:#132d26}
+#book{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+section{border-top:1px solid #826f48}
+h2{font-size:17px;color:#efd6a5;font-weight:500;margin:8px 0;letter-spacing:.08em}
+h2 span{color:#b89765;font:13px Georgia;margin-right:12px}
+.faces{display:flex;gap:6px}
+.faces button{padding:0;border:0;flex:1;min-width:0;display:block}
+.faces button:nth-child(3){margin-left:6px}
+img{width:100%;display:block;aspect-ratio:1;object-fit:cover;border:1px solid #967c4f}
+.faces img:hover{border-color:#ffedbf}
+small{display:block;font:12px/2 system-ui;color:#dac7a5;white-space:nowrap}
+dialog{background:#10221e;color:#f2deb7;border:1px solid #c4a46c;padding:14px;width:min(460px,96%)}
+dialog::backdrop{background:#030807d9}
+dialog button{float:right}
+footer{border-top:1px solid #796341;margin:26px 0}
+@media(max-width:840px){#book{grid-template-columns:1fr}small{font-size:clamp(10px,2.6vw,13px)}main{padding:14px 0}.faces{gap:4px}}
+</style>
+<main>
+<header><div><h1>家谱 · 跨地域人物图鉴</h1><p>成年人物原画选录　/　每组从左至右为 50∶50 男女、75∶25 男女</p></div><strong id="count"></strong></header>
+<nav aria-label="筛选"><select id="area" aria-label="地域"></select><button data-sex="0" aria-pressed="true">全部</button><button data-sex="1">男</button><button data-sex="2">女</button></nav>
+<div id="book"></div>
+<footer><p>家谱比例用来选择人物画风。五维能力单独按双亲数值抽取。两种家系方向共用同套画像，图中的成年人均为虚构人物。</p>
+<p>中原等地包括江东、巴蜀和岭南。草原包括鲜卑、乌桓、南匈奴等。东北亚包括夫余、高句丽、三韩及列岛等。西域等地包括西域绿洲、粟特、波斯及中亚。南亚包括犍陀罗与印度诸地。东南亚包括扶南、骠等。</p></footer>
+</main>
+<dialog><img alt=""><p></p><button>关闭</button></dialog>
+<script>
+const regions=['中原等地','草原','东北亚','西域等地','南亚','东南亚'];
+const pairs=[[0,1],[0,3],[0,4],[0,5],[2,2],[1,3],[3,4],[4,5],[0,2],[1,2],[2,3],[2,4],[2,5],[1,4],[1,5],[3,5]];
+const area=document.querySelector('#area'),book=document.querySelector('#book'),modal=document.querySelector('dialog');
+let sex=0;
+for (const [i,name] of ['全部地域',...regions].entries()) area.add(new Option(name,i-1));
+function draw(){
+ book.replaceChildren();
+ let n=0;
+ for(const [i,pair] of pairs.entries()){
+  if(area.value!=-1&&!pair.includes(Number(area.value)))continue;
+  const names=i===4?'东北亚 × 列岛':pair.map(x=>regions[x]).join(' × ');
+  const section=document.createElement('section');
+  section.innerHTML='<h2><span>'+String(i+1).padStart(2,'0')+'</span>'+names+'</h2><div class="faces"></div>';
+  for(let j=0;j<4;j++){
+   if(sex&&j%2!==sex-1)continue;
+   const id=33+i*4+j,button=document.createElement('button'),img=new Image(),label=document.createElement('small');
+   label.textContent=(j<2?'50/50':'75/25')+(j%2?' 女':' 男')+' · '+id;
+   img.src='../../../game/assets/frontier/kin-'+id+'.webp';
+   img.alt=names+'　'+label.textContent;
+   button.append(img,label);
+   button.onclick=()=>{modal.querySelector('img').src=img.src;modal.querySelector('p').textContent=img.alt;modal.showModal()};
+   section.lastChild.append(button);n++;
+  }
+  book.append(section);
+ }
+ document.querySelector('#count').textContent=book.childElementCount+' 组　'+n+' 张';
+}
+area.onchange=draw;
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>{sex=Number(b.dataset.sex);for(const k of document.querySelectorAll('nav button'))k.setAttribute('aria-pressed',k===b);draw()};
+modal.querySelector('button').onclick=()=>modal.close();
+draw();
+</script>
+</html>

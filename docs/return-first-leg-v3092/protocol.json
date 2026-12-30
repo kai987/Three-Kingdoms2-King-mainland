@@ -1,0 +1,50 @@
+{
+  "version": "3.0.9.2",
+  "base": "36cb7c714e8c8995674735e8d21bfea2737d5fb4",
+  "archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+  "cases": [
+    {
+      "name": "shu-221",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "observed",
+      "checkpoint": 62,
+      "decision": 64,
+      "id": 221,
+      "end": 75
+    },
+    {
+      "name": "shu-221-advance",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "advance",
+      "checkpoint": 62,
+      "decision": 64,
+      "id": 221,
+      "end": 75
+    },
+    {
+      "name": "shi-346",
+      "scenario": "208-10",
+      "seed": 931101,
+      "lane": "advance",
+      "checkpoint": 93,
+      "decision": 95,
+      "id": 346,
+      "end": 116
+    }
+  ],
+  "independent": [
+    {
+      "scenario": "227-02",
+      "seed": 932101,
+      "turns": 180
+    },
+    {
+      "scenario": "208-10",
+      "seed": 932102,
+      "turns": 180
+    }
+  ],
+  "acceptance": "Keep default campaign and historic saves. Round-trip original snapshot, match every baseline world and RNG. Compare unchanged departure, lawful paid start refill, affordable supply route to the same lawful receiving city. Only resources and permissions at the original node may inform a decision. No enemy store or transit-only allied grain, guessed future receipts or unpaid commitments. Preserve donor next-city-meal and existing bookings; count actual signed warehouse postings, earliest missing daily meal, return receipt, casualties, elapsed and actual rations consumed, returned people and remaining bag. For routes, compare current directed normal roads with monthly weather, first and subsequent meal debits and legal stocked friendly relay; no new movement command. New runtime behavior only after fixed and held-out reductions without displaced city deficits; if evidence fails, publish verifier and retain default behavior. Distinguish army/convoy, actual missed days, nonreceipt/open returns; totals without subject-matched controls are descriptive."
+}

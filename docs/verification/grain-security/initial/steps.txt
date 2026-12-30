@@ -1,0 +1,146 @@
+start debt 18402/209-06
+start works 18402/209-06
+start debt 20810/210-11
+start debt 20810/201-05
+start debt 20810/196-06
+start debt 18402/198-03
+start works 18402/198-03
+start works 20810/201-05
+5 209-06 36 23.4
+5 196-06 36 24.5
+5 201-05 36 26.3
+5 201-05 36 26.5
+5 209-06 36 26.9
+5 198-03 36 28.4
+5 198-03 36 28.7
+5 210-11 36 28.7
+5 196-06 72 50.1
+5 209-06 72 50.3
+5 201-05 72 55.0
+5 201-05 72 55.5
+5 209-06 72 58.1
+5 198-03 72 58.5
+5 198-03 72 59.0
+5 210-11 72 64.7
+5 196-06 108 86.3
+5 209-06 108 95.4
+5 198-03 108 104.1
+5 198-03 108 104.5
+5 201-05 108 106.1
+5 201-05 108 107.2
+5 209-06 108 114.6
+5 210-11 108 115.9
+5 196-06 144 127.8
+5 198-03 144 144.2
+5 209-06 144 145.0
+5 198-03 144 159.3
+5 201-05 144 166.2
+5 196-06 180 168.0
+5 201-05 144 168.4
+5 196-06 180 complete
+end debt 20810/196-06 False
+start works 20810/196-06
+Traceback (most recent call last):
+  File "tools/tax-long/run.py", line 73, in run
+    game.command('observe_turn',{},game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 977, in command
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "source/remake/campaign.py", line 1577, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "source/remake/campaign.py", line 1626, in _validate_state
+    self._validate_expansion(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "source/remake/campaign_expansion.py", line 1500, in _validate_expansion
+    taxation.validate(self,state)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "source/remake/taxation.py", line 390, in validate
+    check(grain_flow.valid(state,r['flow']))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/taxation.py", line 357, in check
+    raise ValueError('Invalid city tax ledger')
+ValueError: Invalid city tax ledger
+5 198-03 170 error ValueError Invalid city tax ledger
+end debt 18402/198-03 True
+5 210-11 144 177.0
+start works 20810/210-11
+5 209-06 144 178.2
+5 196-06 36 37.7
+5 209-06 180 214.4
+5 209-06 180 complete
+end debt 18402/209-06 False
+5 210-11 36 38.4
+start forecast 18402/209-06
+5 198-03 180 218.9
+5 198-03 180 complete
+end works 18402/198-03 False
+start forecast 18402/198-03
+5 201-05 180 225.4
+5 201-05 180 complete
+end debt 20810/201-05 False
+5 201-05 180 226.4
+start forecast 20810/201-05
+5 201-05 180 complete
+end works 20810/201-05 False
+start forecast 20810/196-06
+5 196-06 72 70.4
+5 209-06 36 28.2
+5 210-11 180 246.3
+5 210-11 180 complete
+end debt 20810/210-11 False
+start forecast 20810/210-11
+5 209-06 180 250.3
+5 209-06 180 complete
+end works 18402/209-06 False
+5 210-11 72 74.4
+5 198-03 36 33.1
+5 201-05 36 30.0
+5 196-06 36 31.5
+5 209-06 72 62.1
+5 210-11 36 31.4
+5 196-06 108 110.8
+5 198-03 72 64.2
+5 201-05 72 59.4
+5 196-06 72 60.4
+5 210-11 108 116.7
+5 210-11 72 69.8
+5 209-06 108 107.7
+Traceback (most recent call last):
+  File "tools/tax-long/run.py", line 78, in run
+    doc['rows'].append(sample(game.state))
+                       ~~~~~~^^^^^^^^^^^^
+  File "tools/grain-security/observe.py", line 80, in record
+    assert counts['balance']==(rows[-1]['balance'] if rows else 0)+counts['borrowed']-counts['repaid']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+5 210-11 76 error AssertionError
+end forecast 20810/210-11 True
+5 196-06 144 156.5
+5 196-06 108 98.7
+5 198-03 108 107.3
+5 201-05 108 101.8
+5 210-11 144 173.4
+5 198-03 144 153.4
+5 196-06 180 205.5
+5 196-06 180 complete
+end works 20810/196-06 False
+5 196-06 144 149.0
+5 209-06 144 164.4
+5 201-05 144 156.5
+5 210-11 180 234.0
+5 198-03 180 191.2
+5 210-11 180 complete
+end works 20810/210-11 False
+5 198-03 180 complete
+end forecast 18402/198-03 False
+5 196-06 180 187.8
+5 196-06 180 complete
+end forecast 20810/196-06 False
+5 209-06 180 211.8
+5 201-05 180 201.2
+5 209-06 180 complete
+5 201-05 180 complete
+end forecast 18402/209-06 False
+end forecast 20810/201-05 False

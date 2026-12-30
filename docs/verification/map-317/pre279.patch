@@ -1,0 +1,8 @@
+--- game/map-chronology.js
++++ game/map-chronology.js
+@@ -34,2 +33,0 @@
+-   // In 279-11 the playable Lujiang is still Wu's Wan, across the
+-   // frontier from Jin's Lu'an. A dynasty boundary alone cannot move it.
+@@ -38 +36 @@
+-    date>=28004?['舒～',116.91,31.21]:jin?['皖（吳）～',116.57,30.63]:['皖～',116.57,30.63],
++    date>=28004?['舒～',116.91,31.21]:jin?['六安～',116.5,31.80]:['皖～',116.57,30.63],

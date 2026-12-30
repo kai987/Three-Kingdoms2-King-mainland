@@ -1,0 +1,74 @@
+{
+  "schema": "regional-map-v2",
+  "chromium": "156.0.8078.4",
+  "pixels": [
+    5408,
+    4096
+  ],
+  "sourcePixels": [
+    10816,
+    8192
+  ],
+  "sourceTiles": {
+    "assets/map-detail/laea-0-0.webp": "fd1733bcd8ecb26208e8dfe0f7f57f7c16be952cedaa5362fdaaad7b0dedc997",
+    "assets/map-detail/laea-1-0.webp": "53954c047952e029744c061d11dbce69a7d5edf54ea38d783488a04348dd6e80",
+    "assets/map-detail/laea-2-0.webp": "e53100baa597f390384483e03a4481f1999a98038edd42a444544d0b62aa8b6b",
+    "assets/map-detail/laea-3-0.webp": "5c853f5bfe99e0273b05b90bdc61eec4457d380e69705360a3c5ff962098b252",
+    "assets/map-detail/laea-0-1.webp": "4683b1721676b699b9936f1f38e0e75fa30ee54193ff95aa6668fa03eb080e07",
+    "assets/map-detail/laea-1-1.webp": "b4e034ee6c6634c5adc24faf59ac988799a52e5e792fd66017aadf5048f1f423",
+    "assets/map-detail/laea-2-1.webp": "217df428bdaf2e0941a1dc0d9e0f57fbeef3b1afd61281d5f441d36ed198498a",
+    "assets/map-detail/laea-3-1.webp": "e43eb971735139fa1d325db891b30187bf270a6dc0d09e55a20cc01023a05869",
+    "assets/map-detail/laea-0-2.webp": "6adbed84deab58c9c3ebda2bf86683da4a653237c671dd8ab37276298abacdf0",
+    "assets/map-detail/laea-1-2.webp": "5d9976d48b0fb044177a01fdbf1d403b75d1104123aa9cbc8dd93d757b21f1cc",
+    "assets/map-detail/laea-2-2.webp": "93dae7196110b50c5f84cb2aaa0e0a3ec97bdffc6e77c5be963c2654e6dba8df",
+    "assets/map-detail/laea-3-2.webp": "506fdc71e5dd0568e04ee915cbebf8b8103054e9f584675e9dd7c79392763b47",
+    "assets/map-detail/laea-0-3.webp": "76a7987d31888566e96202deab625a370ce980b8258bb18c3ee3b34590e6733b",
+    "assets/map-detail/laea-1-3.webp": "248aa14d7c57ad306055afe0c778ba4996d0de3865f94e62de1a0cc9bca5a7f5",
+    "assets/map-detail/laea-2-3.webp": "0262f9df65274f232a17e2c0c404d5a2e5b69b4d4d82744d67ee65a2394ae149",
+    "assets/map-detail/laea-3-3.webp": "1ce22dd119586b8a4115d8cf32f7585c94c848442eb5ef847593f63609ad4f9a"
+  },
+  "projection": "laea",
+  "anchors": "9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af",
+  "preview": "5c4ba0dbe6a1c479294f95fdd5db2a059170c0a143709ef10af48c1c32bbbb46",
+  "forts": {
+    "assets/map-fort-normal.webp": "9297a586b67af7eed7e3c2ed6977bb0ed3b1c5b65120e27e611571e5966a9a64",
+    "assets/map-fort-large.webp": "f70252207acc97409d1a9d79edce27c2293da313360fbff957e4cade139f0c7a",
+    "assets/map-fort-giant.webp": "54ccae9791264128a36d14fc67120ee4537fb45a772b90215a86d1b6e0308e76",
+    "assets/map-fort-outpost.webp": "eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"
+  },
+  "portraits": {
+    "art/map-400-forts/towns/normal.png": "5f9e18c752f8ca95e03fa2aec0db06476bb21d5fccedfd07658654b71ccfcb58",
+    "art/map-400-forts/towns/large.png": "e55c016769f7af4747aac91989904eb59ada4a27ac35b062bf5fbf36a289d52d",
+    "art/map-400-forts/axis/giant.png": "c30e209ba9b30ef22007f1f8e9cbbbc21e060b6b12968fd70a1f94ea9ad97b23"
+  },
+  "inputs": {
+    "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
+    "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
+    "assets/map-wide.webp": "96a9b89273b11796d450c60e1fa54d437e7ad3e22c04d656bcbf23d4b35cfda2",
+    "render_regional_map.cjs": "e893fa77811f8f0cdad061b09e922677455bda912b55fead7cc60dcf56f9e26d",
+    "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
+    "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
+    "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
+    "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
+    "build_atlas_water.py": "31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87",
+    "map-source/regional-land.png": "e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7",
+    "map-source/ridges.png": "cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8",
+    "map-source/forts.png": "046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f",
+    "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
+    "map-relief.js": "28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3",
+    "map-source/geographic-metres.zlib": "dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac",
+    "build_regional_relief.py": "ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab",
+    "map-source/elevation-tiles.sha256": "28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768",
+    "config/water-corrections.json": "26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2",
+    "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
+    "build_geography.py": "e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c",
+    "geographic_routes.py": "335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4",
+    "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
+    "config/geographic-216.json": "2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce",
+    "map-source/geographic-vectors.json": "2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d",
+    "map-source/geographic-tiles.sha256": "c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"
+  },
+  "output": "assets/map-regions.webp",
+  "sha256": "1995456c9d135f4753d12cb128dd584cfba1628dcd0c464567eb3c1b9bba44bb",
+  "bytes": 11370062
+}

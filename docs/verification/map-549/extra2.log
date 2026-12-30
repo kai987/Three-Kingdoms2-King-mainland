@@ -1,0 +1,122 @@
+test_crews_on_both_sides_and_breach (test_remake_company_orders.CompanyTests.test_crews_on_both_sides_and_breach) ... ok
+test_legacy_orders_fill_missing_opponent_only_once (test_remake_company_orders.CompanyTests.test_legacy_orders_fill_missing_opponent_only_once) ... ok
+test_legal_context_and_round_trip (test_remake_company_orders.CompanyTests.test_legal_context_and_round_trip) ... ok
+test_range_screen_pursuit_and_brace (test_remake_company_orders.CompanyTests.test_range_screen_pursuit_and_brace) ... ok
+test_ray_indexes_live_cells_once_per_shot_and_preserves_priority (test_remake_company_orders.CompanyTests.test_ray_indexes_live_cells_once_per_shot_and_preserves_priority) ... ok
+test_unavailable_crews_do_not_work_and_stale_orders_fail (test_remake_company_orders.CompanyTests.test_unavailable_crews_do_not_work_and_stale_orders_fail) ... ok
+test_cli_and_workflow_enforce_the_same_six_shard_contract (test_remake_ci_shards.CampaignCiShardTests.test_cli_and_workflow_enforce_the_same_six_shard_contract) ... ok
+test_explicit_scope_registry_covers_every_current_module (test_remake_ci_shards.CampaignCiShardTests.test_explicit_scope_registry_covers_every_current_module) ... ok
+test_list_only_cli_has_no_unlisted_or_duplicate_files (test_remake_ci_shards.CampaignCiShardTests.test_list_only_cli_has_no_unlisted_or_duplicate_files) ... ok
+test_loader_retains_standard_module_hooks_and_source_imports (test_remake_ci_shards.CampaignCiShardTests.test_loader_retains_standard_module_hooks_and_source_imports) ... ok
+test_partition_contract_rejects_changed_count_duplicates_and_empty_shards (test_remake_ci_shards.CampaignCiShardTests.test_partition_contract_rejects_changed_count_duplicates_and_empty_shards) ... ok
+test_six_shards_cover_every_file_exactly_once (test_remake_ci_shards.CampaignCiShardTests.test_six_shards_cover_every_file_exactly_once) ... ok
+test_two_worker_cli_preserves_module_hooks_and_surfaces_failure (test_remake_ci_shards.CampaignCiShardTests.test_two_worker_cli_preserves_module_hooks_and_surfaces_failure) ... ok
+test_weighted_partitions_cover_all_files_and_balance_two_waves (test_remake_ci_shards.CampaignCiShardTests.test_weighted_partitions_cover_all_files_and_balance_two_waves) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.708s
+
+OK
+test_actual_infantry_field_siege_and_personal_contact (test_remake_battle_command.BattleCommandTests.test_actual_infantry_field_siege_and_personal_contact) ... ok
+test_all_pairs_one_rounding_and_absolute_panel_scale (test_remake_battle_command.BattleCommandTests.test_all_pairs_one_rounding_and_absolute_panel_scale) ... ok
+test_direct_tactic_and_ship_resolution (test_remake_battle_command.BattleCommandTests.test_direct_tactic_and_ship_resolution) ... ok
+test_forecast_batch_fresh_ratings_and_native_parity (test_remake_battle_command.BattleCommandTests.test_forecast_batch_fresh_ratings_and_native_parity) ... ok
+test_governor_counter_and_fractional_wear_only_at_home (test_remake_battle_command.BattleCommandTests.test_governor_counter_and_fractional_wear_only_at_home) ... ok
+test_panel_governor_and_committed_turn_read_once (test_remake_battle_command.BattleCommandTests.test_panel_governor_and_committed_turn_read_once) ... ok
+test_prior_appointments_strict_validation_manual_and_auto (test_remake_battle_command.BattleCommandTests.test_prior_appointments_strict_validation_manual_and_auto) ... ok
+test_training_two_caps_payment_once_and_recruitment (test_remake_battle_command.BattleCommandTests.test_training_two_caps_payment_once_and_recruitment) ... ok
+test_ai_versus_ai_uses_both_sides_shared_effects_and_conserves_soldiers (test_remake_tactical_ai.TacticalAiTests.test_ai_versus_ai_uses_both_sides_shared_effects_and_conserves_soldiers) ... ok
+test_all16_candidates_execute_the_actual_player_effects (test_remake_tactical_ai.TacticalAiTests.test_all16_candidates_execute_the_actual_player_effects) ... ok
+test_ambush_minimum_single_slot_and_side_ownership (test_remake_tactical_ai.TacticalAiTests.test_ambush_minimum_single_slot_and_side_ownership) ... ok
+test_autoresolve_nonprogress_rejects_at_bound_without_invented_losses (test_remake_tactical_ai.TacticalAiTests.test_autoresolve_nonprogress_rejects_at_bound_without_invented_losses) ... ok
+test_candidate_evaluation_never_calls_rng_or_changes_inputs (test_remake_tactical_ai.TacticalAiTests.test_candidate_evaluation_never_calls_rng_or_changes_inputs) ... ok
+test_counter_is_one_shared_action_and_seeded_execution_repeats (test_remake_tactical_ai.TacticalAiTests.test_counter_is_one_shared_action_and_seeded_execution_repeats) ... ok
+test_easy_policy_remains_ordinary_without_stat_or_resource_bonuses (test_remake_tactical_ai.TacticalAiTests.test_easy_policy_remains_ordinary_without_stat_or_resource_bonuses) ... ok
+test_every_tactic_is_a_legal_scored_candidate_on_its_terrain (test_remake_tactical_ai.TacticalAiTests.test_every_tactic_is_a_legal_scored_candidate_on_its_terrain) ... ok
+test_failed_tactic_costs_one_roll_and_emits_stable_person_ids (test_remake_tactical_ai.TacticalAiTests.test_failed_tactic_costs_one_roll_and_emits_stable_person_ids) ... ok
+test_guard_supply_and_surrender_scoring_uses_current_state (test_remake_tactical_ai.TacticalAiTests.test_guard_supply_and_surrender_scoring_uses_current_state) ... ok
+test_morale_prediction_matches_actual_all_damage_spreads (test_remake_tactical_ai.TacticalAiTests.test_morale_prediction_matches_actual_all_damage_spreads) ... ok
+test_real_player_action_roundtrip_keeps_counter_and_rng_deterministic (test_remake_tactical_ai.TacticalAiTests.test_real_player_action_roundtrip_keeps_counter_and_rng_deterministic) ... ok
+test_rust_and_python_return_the_same_ordered_candidates (test_remake_tactical_ai.TacticalAiTests.test_rust_and_python_return_the_same_ordered_candidates) ... ok
+test_stunned_counter_spends_only_one_skip_without_drawing_rng (test_remake_tactical_ai.TacticalAiTests.test_stunned_counter_spends_only_one_skip_without_drawing_rng) ... ok
+test_terrain_energy_stun_used_and_zero_troops_are_hard_bounds (test_remake_tactical_ai.TacticalAiTests.test_terrain_energy_stun_used_and_zero_troops_are_hard_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 11.391s
+
+OK
+Company controls, two projection scales, sight blockers, field reuse, six castle layouts, quick orders and gate transition passed
+WASM 48 pairs, both directions, bounds, martial independence and two governor panel locales passed
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.6
+   Compiling serde_json v1.0.149
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling march-core v0.1.0 (./crates/march-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.95s
+     Running unittests src/lib.rs (build/march-core-target/debug/deps/march_core-c51a481e6a90d6d3)
+
+running 1 test
+test paths::supply_graph_tests::destination_queries_reuse_only_an_identical_graph ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (build/march-core-target/debug/deps/march_core_json-11e1c404784dd0ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/protocol.rs (build/march-core-target/debug/deps/protocol-f087377bc06dc64e)
+
+running 13 tests
+test invalid_ratio_and_troops_reject_float_and_boolean_spellings ... ok
+test malformed_json_and_incomplete_protocol_return_errors_without_panics ... ok
+test neutral_corridors_connect_friendly_destinations_but_never_extend_attack_reach ... ok
+test proportional_survivors_conserve_whole_army_and_input_order ... ok
+test raw_abi_owns_separate_buffers_and_preserves_version ... ok
+test registered_road_sections_match_literal_validation_requests ... ok
+test registry_handles_are_released_without_aliasing_a_new_context ... ok
+test restore_route_checks_reject_malformed_indices_and_months ... ok
+test scalar_direct_ties_use_id_while_batch_ties_preserve_route_order ... ok
+test sea_wind_reverses_with_direction_and_month_but_april_is_unchanged ... ok
+test survival_preview_merges_sea_storm_once_in_first_occurrence_order ... ok
+test tactical_rosters_allow_mid_battle_conversion_and_reinforcements ... ok
+test yinping_direction_and_ziwu_season_use_plain_baseline ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/river.rs (build/march-core-target/debug/deps/river-8eb845398649dabc)
+
+running 4 tests
+test one_way_river_blocks_reverse_quotes_with_a_land_alternative ... ok
+test river_current_is_directional_and_never_seasonal_or_lossy ... ok
+test river_mode_quotes_direct_water_while_land_stays_land ... ok
+test river_rounds_aggregate_water_time_once_and_rejects_invalid_flow ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests march_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking serde_core v1.0.229
+    Checking zmij v1.0.23
+    Checking itoa v1.0.18
+    Checking memchr v2.8.3
+    Checking serde_json v1.0.149
+    Checking serde v1.0.229
+    Checking march-core v0.1.0 (./crates/march-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.01s
+    Finished `release` profile [optimized] target(s) in 0.06s
+    Finished `release` profile [optimized] target(s) in 0.05s
+{"native": "./build/march-core/libmarch_core.dylib", "wasm_bytes": 456647, "sha256": "5c06aa0e80c80b6b11daf9ae5e8d2c3e7cdae519b5fae97bc590fbebfb354112"}

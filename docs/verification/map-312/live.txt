@@ -1,0 +1,46 @@
+before {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    278,
+    'c737e2b0c9ec5e9a2cede8ee396e1eda5e64f062793c74417e95556d29a5d87c'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+camera [ 'regional', 'local', 'regional' ] [
+  '5cf1ce8c2ee42d6aed7ecc1f08e83cab651351fee47b62f0ff4552260b262d78',
+  '2636e46889c9f95ea7f0bfefb21767c4433885fea116c5d3638d17051fd6f9c9'
+]
+camera [ 'regional', 'local', 'regional' ] [
+  '476f6fd1ee59dc6aad7a82f059ee1e927041f2e32474c5b05f2abc76ea4b126d',
+  'fe34399b976ae2de318cabdf205f53e4649f7d1ee8e2d471bb149a332f69807d'
+]
+after {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    278,
+    '9f4a3015f061f109b97cdab8dee784d1ed23f8f195f69edfc891900263117d7b'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+1360 ten pairs, keyboard, reset and layout verified
+390 ten pairs, keyboard, reset and layout verified

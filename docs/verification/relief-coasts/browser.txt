@@ -1,0 +1,5 @@
+start OK
+loaded OK
+turn 2 checksum 78a46cf4a36e9e832837c69a989c000ca4bd830d5e6364ae9f52aabc51bcdd16 matches true
+turn 3 checksum 9ac69980e19dd2a2216b1c1f431607fbaef3cba28345647ea5ed9c36802ecdfb matches true
+turn 4 checksum 4006152732255f2e42a43a88c066c95b6da51a1535e38eb954cbd38786a7fffd matches true

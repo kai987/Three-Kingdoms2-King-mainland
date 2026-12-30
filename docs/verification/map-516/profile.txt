@@ -1,0 +1,46 @@
+false 190-01 206 265 [ 147 ]
+false 235-01 206 263 [ 151 ]
+false 208-10 230 279 [ 154 ]
+false 190-01 215 262 [ 139 ]
+false 235-01 218 262 [ 146 ]
+false 208-10 220 268 [ 148 ]
+[
+  [ '(idle)', '', 0, 908 ],
+  [ '(program)', '', 0, 159 ],
+  [ 'getBoundingClientRect', '', 0, 119 ],
+  [ 'scrollTo', '', 0, 96 ],
+  [ 'draw', 'app.js', 908, 89 ],
+  [ 'get offsetParent', '', 0, 80 ],
+  [ 'get clientWidth', '', 0, 55 ],
+  [ '', 'map-realms.js', 446, 49 ],
+  [ 'update', 'layout.js', 32, 47 ],
+  [ 'rect', 'map-navigation.js', 53, 45 ],
+  [ 'renderMap', 'app.js', 1619, 44 ],
+  [ '', 'map-extent.js', 21, 41 ],
+  [ '(garbage collector)', '', 0, 33 ],
+  [ 'roadLine', 'map-gis.js', 205, 27 ],
+  [ 'districtTrace', 'map-realms.js', 357, 26 ]
+]
+true 190-01 320 408 [ 232 ]
+true 235-01 325 407 [ 238 ]
+true 208-10 337 409 [ 233 ]
+true 190-01 356 430 [ 245 ]
+true 235-01 321 393 [ 233 ]
+true 208-10 335 406 [ 223 ]
+[
+  [ '(idle)', '', 0, 905 ],
+  [ '(program)', '', 0, 231 ],
+  [ 'getBoundingClientRect', '', 0, 172 ],
+  [ 'scrollTo', '', 0, 136 ],
+  [ 'draw', 'app.js', 908, 125 ],
+  [ 'get offsetParent', '', 0, 121 ],
+  [ 'get clientWidth', '', 0, 82 ],
+  [ 'update', 'layout.js', 32, 79 ],
+  [ 'rect', 'map-navigation.js', 53, 58 ],
+  [ 'renderMap', 'app.js', 1619, 54 ],
+  [ 'convert', 'map-extent.js', 19, 44 ],
+  [ 'zone', 'map-realms.js', 90, 39 ],
+  [ '(garbage collector)', '', 0, 39 ],
+  [ 'roadLine', 'map-gis.js', 205, 37 ],
+  [ '', 'map-realms.js', 446, 34 ]
+]

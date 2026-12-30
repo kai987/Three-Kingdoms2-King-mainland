@@ -1,0 +1,57 @@
+wuhuan 4 20 22
+sasan 12 21 23
+khwarazm 4 19 21 25
+vijayapuri 24 12
+matsura 4 23 25
+fumi 23 10 24
+wuhuan 25 9 11 23 24
+gaya 12 19 21
+shule 11 22 25
+pyu 4 19 20 21 23
+sogd 25 20
+tamralipti 12 25
+anuradhapura 22 23 25
+zhangbei 10 23
+yilou 25 10
+sasan 3 2
+okjeo 3 2
+zhangzhung 6 8
+fumi 12 21
+sasan 5 25
+madurai 25 5
+xiongnu 16 21
+dunxun 19 12
+kuna 11 12 23
+yueban 11 23
+tamralipti 9 23
+cheshi 24 12 22 17 20 25
+panpan 10 24
+ujjain 21 23
+dongye 25 21
+sasan 4 20 22
+dayuan 4 20
+wucha 4 21
+balkh 21 22
+danhan 10 11
+panpan 19 20
+saro 22 19
+taxila 5 4 19 24 25
+dunxun 11 17
+tsushima 11 23
+zhangzhung 12 25
+wucha 11 17
+tamralipti 10 20
+gaya 11 20 22
+arsacid 22 23
+dunxun 3 7
+madurai 12 24
+baekje 4 18
+jinlin 9 22
+ito 22 24
+fumi 11 18
+tsushima 4 19
+madurai 21 10 19
+dayuan 2 3
+yediao 11 18
+goguryeo 10 22
+na 2 3

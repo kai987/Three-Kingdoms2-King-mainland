@@ -1,0 +1,24 @@
+tests/test_remake_battle_controls.cjs
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+status 0
+tests/test_remake_battle_view.cjs
+battle view: live canvas/roster/control reuse, keyed ordering, focus/scroll/details, mode/new-battle reset, neutral missing-receipt fallback and shared read-only semantic feedback passed
+status 0
+tests/test_remake_save_transfer.cjs
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+status 0
+tests/test_remake_cloud_save.cjs
+Cloud saves: raw JSON, 5-slot CAS/ABA, cross-device reads, Auth isolation, stale-session and failure checks passed.
+status 0
+tests/test_remake_observer_rss.cjs
+✔ RSS sums simultaneous samples by process role without publishing process IDs (5.306167ms)
+✔ incomplete, duplicated and out-of-scope process readings fail closed (0.333ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.467
+status 0

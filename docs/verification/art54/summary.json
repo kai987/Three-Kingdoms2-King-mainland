@@ -1,0 +1,146 @@
+{
+ "officers": 1084,
+ "versions": {
+  "painting": 1084,
+  "later": 37
+ },
+ "comparedCovers": 50,
+ "referenced": 53,
+ "referencedPeople": 50,
+ "unconfirmedCandidates": [
+  [
+   106,
+   "于禁"
+  ],
+  [
+   131,
+   "王基"
+  ],
+  [
+   183,
+   "郭汜"
+  ],
+  [
+   199,
+   "夏侯渊"
+  ],
+  [
+   269,
+   "颜良"
+  ],
+  [
+   295,
+   "许褚"
+  ],
+  [
+   329,
+   "黄月英"
+  ],
+  [
+   421,
+   "司马师"
+  ],
+  [
+   423,
+   "司马昭"
+  ],
+  [
+   464,
+   "朱然"
+  ],
+  [
+   517,
+   "徐晃"
+  ],
+  [
+   689,
+   "张郃"
+  ],
+  [
+   708,
+   "貂蝉"
+  ],
+  [
+   724,
+   "张宝"
+  ],
+  [
+   818,
+   "杜预"
+  ],
+  [
+   894,
+   "庞德"
+  ]
+ ],
+ "sheets": 157,
+ "initialSheets": 99,
+ "layout": {
+  "1": 6,
+  "2": 47,
+  "3": 37,
+  "4": 67
+ },
+ "candidates": 1531,
+ "firstFraming": 301,
+ "results": {
+  "angle": 153,
+  "eligible": 1191,
+  "margin": 96,
+  "edge": 54,
+  "cropped top": 4,
+  "cover": 9,
+  "insufficient framing for crest or shoulders": 7,
+  "angle+edge": 16,
+  "edge+match": 1
+ },
+ "chosen": 1121,
+ "firstChoice": 882,
+ "size": [
+  274,
+  1254
+ ],
+ "direction": {
+  "F": 333,
+  "L": 310,
+  "LU": 56,
+  "R": 361,
+  "RU": 61
+ },
+ "passes": {
+  "2": 1121
+ },
+ "yaw": [
+  -24.79656,
+  24.947855
+ ],
+ "pitch": [
+  -9.76361,
+  15.917215
+ ],
+ "nearTarget": 817,
+ "header": [
+  0.01824817518248175,
+  0.2819672131147541
+ ],
+ "same": [
+  0.441352,
+  0.967979
+ ],
+ "belowThreshold": [
+  297
+ ],
+ "differentPairs": 846318,
+ "alerts": 2776,
+ "samples": 12,
+ "agePairs": 37,
+ "previousPairs": 42,
+ "previousAboveThreshold": [
+  {
+   "i": 636,
+   "j": 637,
+   "kin": true,
+   "score": 0.884186
+  }
+ ]
+}

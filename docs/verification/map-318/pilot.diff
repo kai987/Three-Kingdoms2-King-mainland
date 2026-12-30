@@ -1,0 +1,86 @@
+--- accepted
++++ trial
+@@ -193 +193 @@
+-  const exits=new Map(),parts=[],candidates=[],stops=new Set();
++  const exits=new Map(),parts=[],candidates=[];
+@@ -196,2 +196 @@
+-  // Coordinates have already been rounded by the fitter.
+-  const keyOf=p=>p.join(' ');
++  const segment=({c,b})=>c?'Q'+pair(c)+' '+pair(b):'L'+pair(b);
+@@ -207 +206 @@
+-     if(!run)rows.push(run={move:restart,edges:[]});
++     if(!run)rows.push(run={move:!a||restart,edges:[]});
+@@ -212 +211 @@
+-    if(forks.has(keyOf(b)))run=null;
++    if(forks.has(pair(b)))run=null;
+@@ -215 +214 @@
+-    const start=keyOf(row.edges[0].a),end=keyOf(row.edges.at(-1).b);
++    const start=pair(row.edges[0].a),end=pair(row.edges.at(-1).b);
+@@ -245,9 +243,0 @@
+-  function connected(x,y,gap){
+-   if(gap<=.15)return true;
+-   if([.25,.5,.75].some(f=>wet(...mix(x,y,f))))return false;
+-   // At a bridge lip the coarse terrain cell can still report water
+-   // for two dry points on the same bank. Trust the finer bank mask
+-   // only for sub-cell separations, never across a slope barrier.
+-   return field.corridor(x,y)||gap<=.75&&(field.water(x)||field.water(y));
+-  }
+-
+@@ -264 +254,4 @@
+-    }else if(!connected(x,y,gap))break;
++    }else{
++     if(gap>.15&&[.25,.5,.75].some(f=>wet(...mix(x,y,f))))break;
++     if(gap>.75&&!field.corridor(x,y))break;
++    }
+@@ -272 +265 @@
+-   if(reach>=Math.max(a.length,b.length)-.41&&keyOf(a.edges.at(-1).b)===keyOf(b.edges.at(-1).b))
++   if(reach>=Math.max(a.length,b.length)-.41&&pair(a.edges.at(-1).b)===pair(b.edges.at(-1).b))
+@@ -297,3 +290,2 @@
+-      const delta=distance(p,q);
+-      if(wet(...p)||wet(...q)||delta>4.1||field.cost(p)>field.cost(q)+1.25||
+-         !connected(p,q,delta)){safe=false;break}
++      if(wet(...p)||wet(...q)||distance(p,q)>4.1||field.cost(p)>field.cost(q)+1.25||
++         distance(p,q)>.75&&!field.corridor(p,q)){safe=false;break}
+@@ -308,4 +300 @@
+-  for(const [key,arms] of exits){
+-   // At a wet fork, sharing an exit must never join unrelated bridges
+-   // end-to-end just because only two strokes are still visible.
+-   if(arms.length>2)stops.add(key.replace(' ',','));
++  for(const arms of exits.values()){
+@@ -316,4 +305,2 @@
+-    // Both orientations matter at three-way forks. One arm may
+-    // become a trunk for a longer approach before this one is handled.
+-    for(const choice of [proposal(a,b,reach),proposal(b,a,reach)])
+-     if(choice)candidates.push(choice);
++    const choice=proposal(a,b,reach)||proposal(b,a,reach);
++    if(choice)candidates.push(choice);
+@@ -331,6 +318,3 @@
+-  // The bridge alignment can also produce an exactly repeated head
+-  // shorter than the minimum length for a shared approach. Lift the pen
+-  // on the second traversal, including reverse quadratics.
+-  const used=new Set();
+-  const trails=strokes.map(({d,directed},i)=>{
+-   if(directed)return d;
++  return strokes.map(({d},i)=>{
++   const rows=parts[i];
++   if(!rows.some(r=>r.changed))return d;
+@@ -338,11 +322,6 @@
+-   for(const {edges,move} of parts[i]){
+-    if(move||!edges.length)end=null;
+-    for(const e of edges){
+-     const a=keyOf(e.a),b=keyOf(e.b);
+-     const key=(a<b?a+':'+b:b+':'+a)+(e.c?'Q'+keyOf(e.c):'');
+-     if(used.has(key)){end=null;continue}
+-     used.add(key);
+-     if(a!==end)ink+='M'+a;
+-     ink+=e.c?'Q'+keyOf(e.c)+' '+b:'L'+b;
+-     end=b;
+-    }
++   for(const {edges,move} of rows){
++    if(!edges.length){end=null;continue}
++    const start=pair(edges[0].a);
++    if(move||start!==end)ink+='M'+start;
++    ink+=edges.map(segment).join('');
++    end=pair(edges.at(-1).b);
+@@ -352 +330,0 @@
+-  return {trails,stops};

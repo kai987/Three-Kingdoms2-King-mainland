@@ -1,0 +1,34 @@
+[
+ {
+  "locale": "zh-Hant",
+  "loading": [
+   "載入劇本中 · 190年",
+   "status",
+   "chapter-wind",
+   true,
+   true
+  ],
+  "cancelled": 0,
+  "rapid": 1,
+  "rollback": true,
+  "begin": true,
+  "back": false,
+  "errors": []
+ },
+ {
+  "locale": "ja",
+  "loading": [
+   "シナリオ読込中 · 190年",
+   "status",
+   "none",
+   true,
+   true
+  ],
+  "cancelled": 0,
+  "rapid": 1,
+  "rollback": true,
+  "begin": false,
+  "back": true,
+  "errors": []
+ }
+]

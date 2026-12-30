@@ -1,0 +1,282 @@
+[
+  {
+    "id": "historical_canal_sui",
+    "key": "sui",
+    "box": [
+      1096.757,
+      453.009,
+      51,
+      30.6
+    ],
+    "name": "睢陽渠",
+    "cut": false,
+    "start": [
+      202,
+      1
+    ],
+    "opens": [
+      202,
+      4
+    ]
+  },
+  {
+    "id": "historical_canal_bai",
+    "key": "bai",
+    "box": [
+      1071.524,
+      376.669,
+      97,
+      58.2
+    ],
+    "name": "白溝",
+    "cut": false,
+    "start": [
+      204,
+      1
+    ],
+    "opens": [
+      204,
+      4
+    ]
+  },
+  {
+    "id": "historical_canal_pinglu",
+    "key": "pinglu",
+    "box": [
+      1116.192,
+      330.975,
+      64,
+      38.4
+    ],
+    "name": "平虜渠",
+    "cut": false,
+    "start": [
+      206,
+      1
+    ],
+    "opens": [
+      206,
+      5
+    ]
+  },
+  {
+    "id": "historical_canal_quan",
+    "key": "quan",
+    "box": [
+      1134.688,
+      283.534,
+      63,
+      37.8
+    ],
+    "name": "泉州渠",
+    "cut": false,
+    "start": [
+      206,
+      1
+    ],
+    "opens": [
+      206,
+      6
+    ]
+  },
+  {
+    "id": "historical_canal_xin",
+    "key": "xin",
+    "box": [
+      1166.961,
+      291.15,
+      56,
+      33.6
+    ],
+    "name": "新河",
+    "cut": true,
+    "start": [
+      206,
+      5
+    ],
+    "opens": [
+      206,
+      11
+    ]
+  },
+  {
+    "id": "historical_canal_li",
+    "key": "li",
+    "box": [
+      1085.35,
+      389.7,
+      51,
+      30.6
+    ],
+    "name": "利漕渠",
+    "cut": true,
+    "start": [
+      213,
+      9
+    ],
+    "opens": [
+      213,
+      12
+    ]
+  },
+  {
+    "id": "historical_canal_jia",
+    "key": "jia",
+    "box": [
+      1057.83,
+      469.35,
+      79,
+      47.4
+    ],
+    "name": "賈侯渠",
+    "cut": true,
+    "start": [
+      221,
+      3
+    ],
+    "opens": [
+      221,
+      7
+    ]
+  },
+  {
+    "id": "historical_canal_taolu",
+    "key": "taolu",
+    "box": [
+      1046.57,
+      472.35,
+      114,
+      68.4
+    ],
+    "name": "討虜渠",
+    "cut": true,
+    "start": [
+      224,
+      2
+    ],
+    "opens": [
+      224,
+      7
+    ]
+  },
+  {
+    "id": "historical_canal_baima",
+    "key": "baima",
+    "box": [
+      1099.12,
+      360.6,
+      57,
+      34.2
+    ],
+    "name": "白馬渠",
+    "cut": true,
+    "start": [
+      238,
+      2
+    ],
+    "opens": [
+      238,
+      6
+    ]
+  },
+  {
+    "id": "historical_canal_lukou",
+    "key": "lukou",
+    "box": [
+      1113.95,
+      340.95,
+      51,
+      30.6
+    ],
+    "name": "魯口渠",
+    "cut": true,
+    "start": [
+      238,
+      4
+    ],
+    "opens": [
+      238,
+      9
+    ]
+  },
+  {
+    "id": "historical_canal_bian",
+    "key": "bian",
+    "box": [
+      1047.56,
+      436.35,
+      66,
+      39.6
+    ],
+    "name": "汴渠整修・廣漕渠",
+    "cut": true,
+    "start": [
+      241,
+      4
+    ],
+    "opens": [
+      242,
+      4
+    ]
+  },
+  {
+    "id": "historical_canal_huaiyang",
+    "key": "huaiyang",
+    "box": [
+      1104.25,
+      477.3,
+      73,
+      43.8
+    ],
+    "name": "廣淮陽渠",
+    "cut": true,
+    "start": [
+      243,
+      2
+    ],
+    "opens": [
+      243,
+      10
+    ]
+  },
+  {
+    "id": "historical_canal_baichi",
+    "key": "baichi",
+    "box": [
+      1071.92,
+      495.9,
+      75,
+      45
+    ],
+    "name": "百尺渠",
+    "cut": true,
+    "start": [
+      243,
+      3
+    ],
+    "opens": [
+      243,
+      9
+    ]
+  },
+  {
+    "id": "historical_canal_pogang",
+    "key": "pogang",
+    "box": [
+      1210.24,
+      531.75,
+      62,
+      37.2
+    ],
+    "name": "破崗瀆・句容中道",
+    "cut": true,
+    "start": [
+      245,
+      8
+    ],
+    "opens": [
+      246,
+      6
+    ]
+  }
+]

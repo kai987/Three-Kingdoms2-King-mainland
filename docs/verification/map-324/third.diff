@@ -1,0 +1,151 @@
+@@ -1720,3 +1720,3 @@
+-    for(const [start,end,arm=.32] of bends){
+-     const c=round(aim(a,d*arm*Math.cos(h+start),d*arm*Math.sin(h+start)));
+-     const f=round(aim(b,-d*arm*Math.cos(h+end),-d*arm*Math.sin(h+end)));
++    for(const [start,end] of bends){
++     const c=round(aim(a,d*.32*Math.cos(h+start),d*.32*Math.sin(h+start)));
++     const f=round(aim(b,-d*.32*Math.cos(h+end),-d*.32*Math.sin(h+end)));
+@@ -1725 +1724,0 @@
+-     if(name==='fork'&&pair.some(e=>field.cost(e.c)>Math.max(field.cost(a.p),field.cost(b.p))+2))continue;
+@@ -1728,7 +1727,7 @@
+-      for(const e of removed)e.keep=false;
+-      const mid={p,adj:[]};
+-      for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
+-       Object.assign(e,{i,keep:true,split:true,rebend:true});
+-       e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
+-      }
+-      if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
++     for(const e of removed)e.keep=false;
++     const mid={p,adj:[]};
++     for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
++      Object.assign(e,{i,keep:true,split:true,rebend:true});
++      e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
++     }
++     if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
+@@ -1740,2 +1739 @@
+-   // stop at live branches, castles and one-way roads. An explicit
+-   // comparison across banks may follow an existing bridge.
++   // stop at live branches, castles, bridges and one-way roads.
+@@ -1792,4 +1790,3 @@
+-    if(!city||!west)return;
+-    const east=junction(city,-4,-6,1.5),bend=junction(city,-4.8,-13,1.2);
+-    const fork=north?junction(city,-8,-7,1.5):bend;
+-    if(!east||!fork||east.town||fork.town||live(east).length!==3||live(fork).length!==3)return;
++    if(!city||!north||!west)return;
++    const east=junction(city,-4,-6,1.5),fork=junction(city,-8,-7,1.5);
++    if(!east||!fork||live(east).length!==3||live(fork).length!==3)return;
+@@ -1798,4 +1795 @@
+-    const via=bend&&bend!==fork&&live(bend).length===3&&!bend.town;
+-    const loop=to(via?bend:east);
+-    const up=north?to(north):from.find(r=>r.points.at(-1).p[1]<city.p[1]-42);
+-    const left=to(west)||from.find(r=>distance(r.points.at(-1).p,west.p)<4);
++    const loop=to(east),up=to(north),left=to(west);
+@@ -1803,2 +1797,2 @@
+-    if(!loop||!up||!left||!south||new Set([loop,up,left]).size!==3)return;
+-    const high=nearest(up.points,aim(east,.4,north?-7.5:-8.7)),low=nearest(left.points,aim(city,-10.3,-6));
++    if(!loop||!up||!left||!south)return;
++    const high=nearest(up.points,aim(east,.4,-7.5)),low=nearest(left.points,aim(fork,-2.4,1.5));
+@@ -1809,12 +1802,0 @@
+-    // Some later openings keep a second road to the northern pass.
+-    // Bring its upper arm into Dongguan before removing the lower loop.
+-    let pass;
+-    if(via){
+-     const extra=arms(bend),down=extra.find(r=>r.points.at(-1)===east);
+-     const ridge=extra.find(r=>r.points.at(-1).p[1]<north.p[1]-18);
+-     if(!down||!ridge)return;
+-     const point=nearest(ridge.points,aim(north,-3,1.3));
+-     for(const e of [...down.path,...head(ridge,point)])cut.add(e);
+-     pass=plan('langya-pass',bend,point,north,point,[[-.62,1.42],[-.25,1.38]],cut,ridge.path[0].i);
+-     if(!pass)return;
+-    }
+@@ -1824 +1806 @@
+-    if(span.c||!spur?.c||directed.has(spur.i))return;
++    if(span.c||!spur?.c)return;
+@@ -1826,2 +1808 @@
+-    const toward=round([landing[0]+2.2,landing[1]-.65]);
+-    if(vertices.has(landing.join())||!clearArc(landing,toward,city.p,.34))return;
++    if(!clearArc(landing,spur.c,city.p,.34))return;
+@@ -1830,3 +1811,3 @@
+-    const right=plan('langya-east',fork,high,east,high,[[.84,-.05],[.73,-.12]],cut,up.path[0].i);
+-    const lower=plan('langya-west',fork,low,low,bank,[[-.46,-1.32],[-.33,-1.22]],cut,left.path[0].i);
+-    if(right&&lower){right();lower();pass?.();spur.c=toward;spur.poly=null;span.split=spur.split=true}
++    const right=plan('langya-east',fork,high,east,high,[[.21,-.05],[.32,-.12],[.1,0]],cut,up.path[0].i);
++    const lower=plan('langya-west',fork,low,low,bank,[[-.55,-.86],[-.33,-.95],[-.5,-1.15]],cut,left.path[0].i);
++    if(right&&lower){right();lower();span.split=spur.split=true}
+@@ -1836,52 +1816,0 @@
+-   // The two Yidu approaches used overlapping bridge decks. Retain
+-   // the northern span and split the road on its far (dry) landing.
+-   function yidu(){
+-    const gate=gates.get('yidu');
+-    if(!gate)return;
+-    const fork=junction(gate,5.5,3,1.2);
+-    if(!fork||fork.town||live(fork).length!==4)return;
+-    const routes=live(fork).filter(e=>other(e,fork).p[1]<fork.p[1]&&other(e,fork).p[0]>fork.p[0]-.5).map(e=>lead(fork,e,true));
+-    if(routes.length!==2||routes.some(r=>!r.path.length))return;
+-    const [up,out]=routes.sort((a,b)=>a.points[1].p[0]-b.points[1].p[0]);
+-    const head=nearest(up.points,aim(fork,4,-4.3)),tip=nearest(up.points,aim(fork,4,-6.3));
+-    const east=nearest(out.points,aim(fork,7,-3));
+-    const j=up.points.indexOf(head),k=up.points.indexOf(tip),n=out.points.indexOf(east);
+-    if(j<2||k<=j||n<3||!wet(...head.p))return;
+-    const cut=new Set([...up.path.slice(j,k),...out.path.slice(0,n)]);
+-    const tee={p:round(aim(head,1.15,-.52)),adj:[]};
+-    if(vertices.has(tee.p.join())||!clearCap(tee.p,.34))return;
+-    if(intersects([{a:head.p,b:tee.p,c:mix(head.p,tee.p,.5)}],cut))return;
+-    const top=plan('yidu-north',fork,tip,tee,tip,[[1.32,.38,.21],[1.23,.38,.24]],cut,up.path[j].i);
+-    const right=plan('yidu-east',fork,east,tee,east,[[-.98,-.28,.21],[-1.04,-.31,.25]],cut,out.path[0].i);
+-    if(!top||!right)return;
+-    const i=up.path[j].i,e={a:head,b:tee,i,split:true,keep:true};
+-    top();right();
+-    head.adj.push(e);tee.adj.push(e);parts[i].push(e);edges.push(e);
+-   }
+-   yidu();
+-   // At the Wusun lake outlet the usable strip narrows just above the
+-   // landing. Split the existing curve a little farther along its tangent.
+-   function lakeside(){
+-    const gate=gates.get('wusun');
+-    if(!gate)return;
+-    const fork=junction(gate,.5,-4.4,1);
+-    if(!fork||fork.town||live(fork).length!==4)return;
+-    const arms=live(fork).filter(e=>other(e,fork).p[0]>fork.p[0]).map(e=>lead(fork,e,true));
+-    if(arms.length!==2||arms.some(r=>!r.path.length))return;
+-    const [north,east]=arms.sort((a,b)=>a.points.at(-1).p[1]-b.points.at(-1).p[1]);
+-    const high=nearest(north.points,aim(fork,5,-9.5)),a=nearest(east.points,aim(fork,5.4,-5));
+-    const arc=east.path[east.points.indexOf(a)],end=arc&&other(arc,a);
+-    if(!arc?.c||a===fork||high===fork||!wet(...end.p))return;
+-    const t=.30,c=round(mix(a.p,arc.c,t)),f=round(mix(arc.c,end.p,t));
+-    const split={p:round(mix(c,f,t)),adj:[]};
+-    if(!clearArc(a.p,c,split.p,.34)||vertices.has(split.p.join()))return;
+-    const cut=new Set(north.path.slice(0,north.points.indexOf(high)));
+-    const branch=plan('wusun',fork,high,split,high,[[.41,.54,.13],[.41,.54,.09],[.35,.54,.15],[.29,.54,.12],[.26,.54,.16]],cut,north.path[0].i);
+-    if(!branch)return;
+-    branch();
+-    arc.a=a;arc.b=split;arc.c=c;arc.split=true;arc.poly=null;
+-    const tail={a:split,b:end,i:arc.i,c:f,keep:true,split:true};
+-    end.adj[end.adj.indexOf(arc)]=tail;
+-    split.adj.push(arc,tail);edges.push(tail);parts[arc.i].push(tail);
+-   }
+-   lakeside();
+@@ -1911 +1840 @@
+-     for(let k=1;k<=side.path.length;k++){
++     for(let k=1;k<side.path.length;k++){
+@@ -1913,3 +1842,3 @@
+-      if(side.at[k]<length+.9||side.at[k]>length+10||d<1.15||d>10)continue;
+-      const h=direction(a.p,b.p),exit=side.path[k]?heading(b,side.path[k])-h:0;
+-      if(turn(h,straight)>1.32||turn(h,along)>1.32||Math.cos(exit)<.5)continue;
++      if(side.at[k]<length+1.4||side.at[k]>length+8||d<1.6||d>8)continue;
++      const h=direction(a.p,b.p),exit=heading(b,side.path[k])-h;
++      if(turn(h,straight)>.91||turn(h,along)>1.18||Math.cos(exit)<.63)continue;
+@@ -1920,2 +1849,2 @@
+-       if(turn(start,straight)>.77||turn(start,h)>1.0)continue;
+-       for(const arm of [.32,.21,.42,.14])bends.push([start-h,exit,arm]);
++       if(turn(start,straight)>.77||turn(start,h)>.65)continue;
++       bends.push([start-h,exit]);
+@@ -1930,5 +1858,0 @@
+-    const tracks=new Map();
+-    function track(e){
+-     if(!tracks.has(e))tracks.set(e,stations(v,e));
+-     return tracks.get(e);
+-    }
+@@ -1937 +1861 @@
+-     const l=track(arms[i]),r=track(arms[j]);
++     const l=stations(v,arms[i]),r=stations(v,arms[j]);

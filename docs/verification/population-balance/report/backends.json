@@ -1,0 +1,32 @@
+[
+  {
+    "path": "18402/23/200-01.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  },
+  {
+    "path": "18402/23/210-11.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  },
+  {
+    "path": "18402/24/200-01.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  },
+  {
+    "path": "18402/24/210-11.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  },
+  {
+    "path": "20810/23/207-09.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  },
+  {
+    "path": "20810/23/210-11.json.gz",
+    "sameRecords": true,
+    "sameDigest": false
+  }
+]

@@ -1,0 +1,31 @@
+--- accepted
++++ trial
+@@ -245,9 +244,0 @@
+-  function connected(x,y,gap){
+-   if(gap<=.15)return true;
+-   if([.25,.5,.75].some(f=>wet(...mix(x,y,f))))return false;
+-   // At a bridge lip the coarse terrain cell can still report water
+-   // for two dry points on the same bank. Trust the finer bank mask
+-   // only for sub-cell separations, never across a slope barrier.
+-   return field.corridor(x,y)||gap<=.75&&(field.water(x)||field.water(y));
+-  }
+-
+@@ -264 +255,4 @@
+-    }else if(!connected(x,y,gap))break;
++    }else{
++     if(gap>.15&&[.25,.5,.75].some(f=>wet(...mix(x,y,f))))break;
++     if(gap>.75&&!field.corridor(x,y))break;
++    }
+@@ -297,3 +291,2 @@
+-      const delta=distance(p,q);
+-      if(wet(...p)||wet(...q)||delta>4.1||field.cost(p)>field.cost(q)+1.25||
+-         !connected(p,q,delta)){safe=false;break}
++      if(wet(...p)||wet(...q)||distance(p,q)>4.1||field.cost(p)>field.cost(q)+1.25||
++         distance(p,q)>.75&&!field.corridor(p,q)){safe=false;break}
+@@ -316,4 +309,2 @@
+-    // Both orientations matter at three-way forks. One arm may
+-    // become a trunk for a longer approach before this one is handled.
+-    for(const choice of [proposal(a,b,reach),proposal(b,a,reach)])
+-     if(choice)candidates.push(choice);
++    const choice=proposal(a,b,reach)||proposal(b,a,reach);
++    if(choice)candidates.push(choice);

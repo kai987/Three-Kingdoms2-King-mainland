@@ -1,0 +1,468 @@
+{
+ "id": "zh-Hant-25",
+ "errors": [],
+ "steps": [
+  {
+   "name": "13-district",
+   "width": 1440,
+   "height": 900,
+   "pageWidth": 1440,
+   "pageHeight": 900,
+   "scroll": 0,
+   "focus": "BODY",
+   "dialog": "dialog",
+   "panel": "district",
+   "tabLabels": [
+    "戰況",
+    "水軍",
+    "五職",
+    "互市",
+    "委任",
+    "家族",
+    "軍團",
+    "會師",
+    "史事",
+    "人脈",
+    "賦役",
+    "民市",
+    "生產",
+    "糧肉魚",
+    "貨市"
+   ],
+   "controls": 44,
+   "small": 24,
+   "selectWithoutLabel": [],
+   "wrappedNumbers": [],
+   "lead": "成都 · 軍團本營\n\n每旬最多使用一本命令書。守備優先補最低守軍，調糧由高至低，出征從本營發兵。\n\n都督 \n劉禪\n薛永\n劉琰\n授權 \n補足守備\n調糧\n墾田\n民市售餘貨\n留糧 \n守備底線 \n轄區\n漢中 · 49538 / 58250\n成都 · 9377 / 140750\n江州 · 2640 / 83500\n雲南 · 1070 / 39250\n永昌 · 1070 / 39250\n武都 · 19489 / 30500\n巴東 · 11462 /"
+  },
+  {
+   "name": "14-narrow",
+   "width": 320,
+   "height": 700,
+   "pageWidth": 320,
+   "pageHeight": 1944,
+   "scroll": 0,
+   "focus": "BODY",
+   "dialog": "dialog",
+   "panel": "food",
+   "tabLabels": [
+    "戰況",
+    "水軍",
+    "五職",
+    "互市",
+    "委任",
+    "家族",
+    "軍團",
+    "會師",
+    "史事",
+    "人脈",
+    "賦役",
+    "民市",
+    "生產",
+    "糧肉魚",
+    "貨市"
+   ],
+   "controls": 18,
+   "small": 0,
+   "selectWithoutLabel": [
+    "foodMethod"
+   ],
+   "wrappedNumbers": [
+    "11,619",
+    "11,619"
+   ],
+   "lead": "成都 · 糧肉魚\n軍民供給\n\n現存　糧 140,750　肉 0　魚 0\n\n月需 7,292　產需差 +5,237　官糧可支 57 旬\n\n首次收成前沿用官糧。\n\n月產預估\t基準\t災損\t實產\n田糧\t11,619\t0\t11,619\n牧群乳肉\t0\t0\t0\n豬禽 · 雞鴨兼養\t505\t0\t505\n淡水魚\t505\t0\t505\n近海魚\t0\t0\t0\n\n本月預留繁育 100 份\n\n肉魚分旬供應。實產含留養，開發與人手影響漁獲。累計折耗 0\n\n糧市與冬賑\n"
+  },
+  {
+   "name": "15-info",
+   "width": 1440,
+   "height": 900,
+   "pageWidth": 1440,
+   "pageHeight": 900,
+   "scroll": 0,
+   "focus": "BODY",
+   "dialog": "dialog",
+   "panel": null,
+   "tabLabels": [],
+   "controls": 0,
+   "small": 0,
+   "selectWithoutLabel": [],
+   "wrappedNumbers": []
+  },
+  {
+   "name": "16-market",
+   "width": 1440,
+   "height": 900,
+   "pageWidth": 1440,
+   "pageHeight": 900,
+   "scroll": 0,
+   "focus": "BODY",
+   "dialog": "dialog",
+   "panel": null,
+   "tabLabels": [],
+   "controls": 0,
+   "small": 0,
+   "selectWithoutLabel": [],
+   "wrappedNumbers": []
+  },
+  {
+   "name": "17-narrowtrade",
+   "width": 390,
+   "height": 844,
+   "pageWidth": 390,
+   "pageHeight": 1989,
+   "scroll": 661,
+   "focus": "BODY",
+   "dialog": "dialog",
+   "panel": "exchange",
+   "tabLabels": [
+    "戰況",
+    "水軍",
+    "五職",
+    "互市",
+    "委任",
+    "家族",
+    "軍團",
+    "會師",
+    "史事",
+    "人脈",
+    "賦役",
+    "民市",
+    "生產",
+    "糧肉魚",
+    "貨市"
+   ],
+   "controls": 31,
+   "small": 0,
+   "selectWithoutLabel": [
+    "direction",
+    "good",
+    "qty",
+    "sort",
+    "bid",
+    "product",
+    "partner",
+    "move",
+    "amount"
+   ],
+   "wrappedNumbers": [],
+   "lead": "成都 · 實物商路　蜀 · 直百錢\n\n現貨　絲帛 × 3　木材 × 3\n軍中待用　—\n\n出售限有需求的鄰城。護送可免聯運集結延誤。\n\n選貨與比價\n採購／調撥\n向外出售\n軍馬 50 匹\n馱馬\n鐵材\n木材\n繩索\n絲帛\n舊庫鹽\n皮革\n茶葉\n香料\n藤材\n農具\n蜀錦\n甲盾\n連弩\n霹靂車\n木牛\n流馬\n糧 100\n石炭\n金礦砂\n銀礦砂\n銅礦石\n鐵礦石\n錫礦石\n鉛礦石\n海鹽\n井鹽\n岩鹽\n池鹽\n金錠\n銀錠\n銅材\n錫材\n鉛材\n青銅\n走舸\n艨艟\n斗艦\n樓船\n"
+  }
+ ],
+ "modes": [
+  "原有糧產",
+  "GIS 自然糧產",
+  "自然糧產＋屯田",
+  "屯田＋史實推廣",
+  "史實推廣＋電腦經營",
+  "電腦經營＋官牛供應",
+  "官牛商隊運輸與互市",
+  "③ 牧場與軍馬",
+  "④ 地域生產與工坊",
+  "⑤ 造船場與船隊",
+  "⑥ 實物易貨與幣制",
+  "⑦ 經營與護送",
+  "⑧ 礦冶與鹽業",
+  "⑨ 糧肉魚與災損（含農牧面積）",
+  "⑩ 食品加工、牲畜與商隊",
+  "⑪ 漁場、水軍與遠征供給",
+  "⑫ 民市與實際產銷計稅",
+  "⑬ 賦役簿・田租與戶調",
+  "⑭ 民廩・納帛與借糧",
+  "⑮ 徭役・雇工與工程",
+  "⑯ 戶籍・失籍與復籍",
+  "⑰ 歷史賦役與智能施政",
+  "⑰改 留俸與小勢力守備（試行）",
+  "⑰再改 工程專款與協餉（試行）",
+  "⑱ 餘糧交易與冬賑（試行）",
+  "⑲ 工糧專儲與提前備糧（試行）"
+ ],
+ "defaultMode": "0",
+ "areaForced": true,
+ "before": [
+  [
+   "direction",
+   "buy"
+  ],
+  [
+   "good",
+   "grain"
+  ],
+  [
+   "qty",
+   "3"
+  ],
+  [
+   "sort",
+   "cheap"
+  ]
+ ],
+ "accessible": "- group \"選貨與比價\":\n  - text: 選貨與比價\n  - combobox:\n    - option \"採購／調撥\" [selected]\n    - option \"向外出售\"\n  - combobox:\n    - option \"軍馬 50 匹\"\n    - option \"馱馬\"\n    - option \"鐵材\"\n    - option \"木材\"\n    - option \"繩索\"\n    - option \"絲帛\"\n    - option \"舊庫鹽\"\n    - option \"皮革\"\n    - option \"茶葉\"\n    - option \"香料\"\n    - option \"藤材\"\n    - option \"農具\"\n    - option \"蜀錦\"\n    - option \"甲盾\"\n    - option \"連弩\"\n    - option \"霹靂車\"\n    - option \"木牛\"\n    - option \"流馬\"\n    - option \"糧 100\" [selected]\n    - option \"石炭\"\n    - option \"金礦砂\"\n    - option \"銀礦砂\"\n    - option \"銅礦石\"\n    - option \"鐵礦石\"\n    - option \"錫礦石\"\n    - option \"鉛礦石\"\n    - option \"海鹽\"\n    - option \"井鹽\"\n    - option \"岩鹽\"\n    - option \"池鹽\"\n    - option \"金錠\"\n    - option \"銀錠\"\n    - option \"銅材\"\n    - option \"錫材\"\n    - option \"鉛材\"\n    - option \"青銅\"\n    - option \"走舸\"\n    - option \"艨艟\"\n    - option \"斗艦\"\n    - option \"樓船\"\n    - option \"糧船\"\n    - option \"海船\"\n    - option \"脯臘 50 份\"\n    - option \"乾鹽魚 50 份\"\n    - option \"肉畜 5 頭\"\n  - combobox:\n    - option \"1 批\"\n    - option \"2 批\"\n    - option \"3 批\" [selected]\n  - combobox:\n    - option \"最低到岸價\" [selected]\n    - option \"最早到貨\"\n  - paragraph: 現有 1407 · 自留 0 · 在途 0 · 本月可外售額 3\n  - button \"查詢商路\"\n  - button \"確認訂單\" [disabled]",
+ "focusAfterEnter": "<body class=\"wide-map-layout\">\n  <header class=\"topbar has-journal\" id=\"map",
+ "after": [
+  [
+   "direction",
+   "buy"
+  ],
+  [
+   "good",
+   "horses"
+  ],
+  [
+   "qty",
+   "1"
+  ],
+  [
+   "sort",
+   "cheap"
+  ]
+ ],
+ "tabTo": "<button data-tab=\"front\" aria-pressed=\"false\">戰況</button>",
+ "targets": [
+  [
+   [
+    16,
+    16
+   ],
+   [
+    184.5625,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    184.5625,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    184.5625,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    184.5625,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    184.5625,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ],
+  [
+   [
+    16,
+    16
+   ],
+   [
+    176.09375,
+    25
+   ]
+  ]
+ ],
+ "shortcuts": [
+  "區域市場與調糧地域市場・糧輸送",
+  "戰略糧倉戦略備蓄",
+  "水陸中轉運輸水陸中継輸送"
+ ]
+}

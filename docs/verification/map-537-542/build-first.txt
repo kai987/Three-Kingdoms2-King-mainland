@@ -1,0 +1,1 @@
+{"output": "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/m542/web", "files": 5602, "bytes": 1049436604, "commit": "5b3a063ea7b952d216d8f72b4f07cc5e6d1921b7", "content_sha256": "5aa244331876fc636342e39ba25674acb869f0aa3431a685a48f67b74fa4dbb4"}

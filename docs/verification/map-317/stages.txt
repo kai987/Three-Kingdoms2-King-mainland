@@ -1,0 +1,19 @@
+build/m317/riveronly.log:Error: mainland184-02 disconnected ["jinan:liaodong:sea",2,"sea",[1203.9,375.6],[1206.651,357.312]]
+build/m317/riverfix.log:Error: mainland184-02 disconnected ["jinan:liaodong:sea",3,"sea",[1210.022,340.422],[1208.34,336.718]]
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+
+before 14340 centres in water 0 >10% 0 max 2.859 mean 0.114 whole max 2.495 max shift 13.561
+lean (np.float64(0.0), np.float64(0.0), 0, 1189.74, 386.6, 0.30368, 0.23068, 0.707) worst 0.0
+badong (np.float64(0.0), np.float64(0.0), 0, 973.28, 561.8, 0.38368, 0.34444, 4.717) worst 0.0
+jiangxia (np.float64(0.227), np.float64(0.283), 0, 1105.658, 588.9, 0.30368, 0.23068, 5.408) worst 0.227
+severe []
+current 14340 centres in water 0 >10% 0 max 3.352 mean 0.103 whole max 2.495 max shift 13.561
+lean (np.float64(0.0), np.float64(0.0), 0, 1189.74, 386.6, 0.30368, 0.23068, 0.707) worst 0.0
+badong (np.float64(0.0), np.float64(0.0), 0, 973.28, 561.8, 0.38368, 0.34444, 4.717) worst 0.0
+jiangxia (np.float64(0.284), np.float64(0.251), 0, 1105.658, 588.9, 0.30368, 0.23068, 5.408) worst 0.284
+severe []
+Sampled walls {'normal': 12933, 'giant': 369, 'large': 945, 'outpost': 93} smaller absolute flags {('local', 'cangwu'): 60, ('local', 'linhe'): 60, ('local', 'anding'): 75, ('local', 'xinping'): 75, ('local', 'lujiang'): 3, ('local', 'hefei'): 3}
+No built walls ['luzon']
+
+  20 passed (4.5m)
+  20 passed (4.4m)

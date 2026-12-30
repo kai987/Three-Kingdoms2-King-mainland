@@ -1,0 +1,6 @@
+total 98 minimum relief 268
+Altai 15 peaks, terrain median/max 1574 3790
+Khangai 16 peaks, terrain median/max 1933 3516
+Khentii 7 peaks, terrain median/max 1388 2433
+Gobi 8 peaks, terrain median/max 1200 2554
+East 1 peaks, terrain median/max 862 1590

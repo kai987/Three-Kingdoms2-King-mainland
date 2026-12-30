@@ -1,0 +1,197 @@
+{
+  "historical_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "historical_archive": "0902c617af153064f42807541933fd8b7a1fdac8",
+  "origin_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "engine_tree": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "protocol": "v3053/summary/checks/protocol.json",
+  "protocol_sha256": "0a6467ea4431f55ea5bec2bd5b4d0dfa9e7e08b2172180de68c71b655a81b860",
+  "game_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "input_packs": {
+    "B1": {
+      "path": "v3053/bundles/v3053-matrix-B1.zip",
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "manifest": "v3053/bundles/v3053-matrix-B1.manifest.json",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "members_verified": 40,
+      "replay_case": "B1-208-10-2026-211",
+      "correction_case": null
+    },
+    "B2": {
+      "path": "v3053/bundles/v3053-matrix-B2.zip",
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "manifest": "v3053/bundles/v3053-matrix-B2.manifest.json",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "members_verified": 40,
+      "replay_case": "B2-208-10-2026-211",
+      "correction_case": "B2-208-10-2026-212"
+    }
+  },
+  "scenario": "208-10",
+  "seed": 2026,
+  "strategy": 211,
+  "arms": {
+    "B1": "safety",
+    "B2": "full"
+  },
+  "schema": "tk2-v3056-plan-v1",
+  "developer_base": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "previous_archive": "eac6b5e4bfce284c33adc9bb59b4a72a8574c19b",
+  "prior_plan_sha256": "09bd934890aa9c5950f4a2aab0098658c81161585f13b862232fdfdc07faf3fc",
+  "native_library_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+  "executor": "ARM64 macOS, CPython 3.13, native Rust, PYTHONHASHSEED=0. One process per attempt.",
+  "opening_boundary": "Replay every original command 1–51 through ordinary game.command and attached Recorder. Verify original state, RNG, revision, call counts, and full ordered original stream for every command. The archived save at 51 confirms only the world. Compare semantic observer hashes across independent attempts.",
+  "input_members": {
+    "B1": {
+      "opening.save.json.gz": {
+        "bytes": 55880,
+        "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+      },
+      "identity.json": {
+        "bytes": 10619,
+        "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+      },
+      "execution.json": {
+        "bytes": 2969,
+        "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3408625,
+        "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+      }
+    },
+    "B2": {
+      "opening.save.json.gz": {
+        "bytes": 55882,
+        "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+      },
+      "identity.json": {
+        "bytes": 10661,
+        "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+      },
+      "execution.json": {
+        "bytes": 2971,
+        "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3435953,
+        "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+      }
+    }
+  },
+  "v3055_controls_sha256": {
+    "B1": "b13034015709ea8d114126ed585f467d95927f942d8961289e332cb5eab86500",
+    "B2": "6f8b73b6c9b8e7c7ab2b9a4600e10debbfa640887a28a99e751f389e40821083"
+  },
+  "boundary_51_sha256": {
+    "B1": "8df9cd92c397ccf991d090cc895073a592afd2f95c39689691c1ceac50986ac0",
+    "B2": "ffc83da26d2dfa9241d1dcca91d6296f8fb92250cc0e27c1ec9777d87bbc0aee"
+  },
+  "code_snapshot": {
+    "tools/economy-balance/test_v3056_observation.py": "e30922b0bd3042e9006e2504b4ea5a2f934bacd88c5bfdc70f22dfaf9d399ad5",
+    "tools/economy-balance/v3055_capture.py": "4e4eaa5060aa713f8d5fd405c92e1eabb22ec92e3781e259768f2f11168574ee",
+    "tools/economy-balance/v305_observe.py": "69d8ead963f6634c9e0566319636f6a432db15f0cda11b9ba98d3b87e9963137",
+    "tools/economy-balance/v3056_replay.py": "c6739ffd2448b326ae439b14decbe985a50e244f780e7a07b462d7cd21f58e8e",
+    "tools/economy-balance/v3056_quotes.py": "80575fe8e3e2adbb6a77b48b5bd11b23f1e43a40a00025fb151d517bfcc3b8d8",
+    "tools/economy-balance/v3056_observation.py": "09b12c301724efa0a163d8106bb1a4a791ecf0f5e060529822eec6efcd947104"
+  },
+  "pre_freeze_fixture_sha256": {
+    "old-repro.json": "f10f452be41fdbf11a832afa9e6e33952b0f9739f654ddaa2f90d786b8af2837",
+    "pre-freeze-minimal.log": "4a6d5cf2c3be5b4cf94c2abe1f3c167b730f08b092c87c981ae9f4af472351a4"
+  },
+  "attempts": {
+    "B1-reference": {
+      "arm": "B1",
+      "reference": true,
+      "recording": false,
+      "end": 53
+    },
+    "B1-off": {
+      "arm": "B1",
+      "recording": false,
+      "end": 53
+    },
+    "B1-on": {
+      "arm": "B1",
+      "recording": true,
+      "end": 53
+    },
+    "B2-off": {
+      "arm": "B2",
+      "recording": false,
+      "end": 52
+    },
+    "B2-on": {
+      "arm": "B2",
+      "recording": true,
+      "end": 52
+    },
+    "B1-validation": {
+      "arm": "B1",
+      "recording": true,
+      "end": 52,
+      "fault": "validation"
+    },
+    "B1-legacy-partial": {
+      "arm": "B1",
+      "recording": true,
+      "end": 52,
+      "fault": "legacy_output"
+    },
+    "B1-diagnostic-partial": {
+      "arm": "B1",
+      "recording": true,
+      "end": 52,
+      "fault": "diagnostic_output"
+    },
+    "B1-rebuilt": {
+      "arm": "B1",
+      "recording": true,
+      "end": 53
+    }
+  },
+  "quotation": {
+    "command": 52,
+    "tick": 510,
+    "terminal_command": 72,
+    "convoy": 42,
+    "owner": "wei",
+    "source": "jiujiang",
+    "target": "xindu",
+    "root": "StrategicAI.support_frontline → logistics.dispatch_ai_supply(xindu, wei)",
+    "route": "Read actual _supply_routes origin and exclusions; _safe_options input, batch provenance, exact raw mode lookups, short-circuits via actual later gates, danger/capacity/day/risk returns, dedup and sort. Link _safe_quote, caller ranks, dispatch quote recheck and matching archival order. Preserve repeats.",
+    "seasonal": "Record actual estimate inputs, climate option/mark cache dependencies, cache hits/misses, Projection and result both directions; record seasonal_meals inputs, divisor, safety and returned parts. Independently verify directions, start_in, weight identities and integer ceil formulas. Use the actual cargo rolling rates and loss scale on neighboring gross amounts, and independently balance plain segment rations, shipping and warehouse ledger.",
+    "accounting": "Authoritative old event log remains in the V3053 input packages. Read exact committed events and originally linked order/delivery/warehouse rows offline. V3055 B/C/190 and the 72-command streams are historical reuse after hash verification."
+  },
+  "transactions": {
+    "policy": "Fail-stop. A failed Recorder/Capture/OriginalStream composition cannot execute again. A fresh isolated process uses verified archived opening, reconstructs committed observer history and runs 52 and 53. One fresh successful recovery covers the three fail-stopped variants.",
+    "validation": "B1 real campaign at command 52: call original game.validate(candidate) exactly once; inject legal rejection after actual observer callbacks and audit postings, before world/RNG/revision assignment. Check that old stream and world remain at 51 and changed mutable observer state cannot escape the isolated attempt.",
+    "legacy_output": "B1 at 52, after world commit: persist one genuine old event and a fragment of the next, then throw. Preserve isolated gzip and counter, prevent same-instance retry and successful seal.",
+    "diagnostic_output": "B1 at 52, after world commit and ordered legacy comparison: persist one genuine quote row and a fragment of the next, then throw. Preserve isolated gzip and counter, prevent same-instance retry and successful seal.",
+    "extra_command": "B1 command 53 is solely the delayed-residue check. All B2 and failure attempts stop by 52. Preserve evidence for any unexpected failure; correct capture tooling and retry the same frozen role and window from opening, with no added business experiments."
+  },
+  "provenance": {
+    "historical_control": "The prior arm-specific ordered event receipts and historical games control the original trajectory. B1-reference additionally runs the original Recorder implementation and captures equivalent internal state digests; B2 observers compare full patched on/off snapshots plus authenticated old receipts.",
+    "measurement": "CPU, monotonic wall and peak RSS of each child process; include input verification, replay, snapshot/serialization and gzip closes; exclude imports, final receipt write, and later independent oracle. Count only still has V3055 Capture and scoped call counters. Do not treat any comparison as total V3055 tool overhead.",
+    "validation": "Four fixture tests before this commit. Add only evidence-backed negative fixtures from the actual replay. Existing required offline runner, current Git scope plus automated full CI with publish=false, no deployment.",
+    "stop": "Stop after both P2 and necessary CI. No change to game/source, settings or RNG; no alternative strategy, long economics, holdout, default changes, merge or deploy. Any unsupported claim stays open."
+  }
+}

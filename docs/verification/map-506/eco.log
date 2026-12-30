@@ -1,0 +1,10 @@
+Overlapping terrestrial ecoregions 211 biomes 12
+Hainan island cells 9143 before (array([232, 268], dtype=uint16), array([3890, 5253]))
+997 901 232 1 Hainan Island monsoon rain forests 0.0 0.0 0.0 1.0 0.0 1.0
+1100 580 657 4 Changjiang Plain evergreen forests 0.0 0.0 0.0 0.0 0.0 1.0
+603 200 827 13 Junggar Basin semi-desert 0.93 0.07 0.0 0.0 0.0 0.0
+840 85 737 8 Selenge-Orkhon forest steppe 0.0 1.0 0.0 0.0 0.0 0.0
+363 728 238 1 Lower Gangetic Plains moist deciduous forests 0.0 0.0 0.0 1.0 1.0 0.0
+1135 325 667 4 Huang He Plain mixed forests 0.0 0.0 0.0 0.0 0.0 0.0
+350 430 759 10 North Tibetan Plateau-Kunlun Mountains alpine desert 0.0 1.0 0.0 0.0 0.0 0.0
+625 595 765 10 Southeast Tibet shrublands and meadows 0.0 0.702 0.298 0.0 0.0 0.298

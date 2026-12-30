@@ -1,0 +1,9 @@
+test_height_changes_time_not_map_distance (test_remake_survey_march.SurveyMarchTests.test_height_changes_time_not_map_distance) ... ok
+test_one_join_per_opening_no_reprice_on_preview_and_legacy_save (test_remake_survey_march.SurveyMarchTests.test_one_join_per_opening_no_reprice_on_preview_and_legacy_save) ... ok
+test_river_distance_includes_access_and_preserves_flow (test_remake_survey_march.SurveyMarchTests.test_river_distance_includes_access_and_preserves_flow) ... ok
+test_shared_quays_keep_each_road_continuous_and_charge_one_passage (test_remake_survey_march.SurveyMarchTests.test_shared_quays_keep_each_road_continuous_and_charge_one_passage) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.775s
+
+OK

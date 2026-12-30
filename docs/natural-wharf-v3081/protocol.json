@@ -1,0 +1,13 @@
+{
+  "baseline": "e82b0b063a3ced66961ee9023d742c0b54b14b81",
+  "opening": "docs/personnel-competition-v3075/opening.json",
+  "scenarios": ["184-02", "200-01", "208-10", "221-07", "227-02"],
+  "discovery_seeds": [2026],
+  "holdout_seeds": [83081237, 83081291],
+  "versions": [3043, 308],
+  "months": 36,
+  "turn_limit": 108,
+  "shortage_alert_fraction": 0.20,
+  "escort_cost_alert_fraction": 0.20,
+  "min_exposed_scenarios_per_stage": 2
+}

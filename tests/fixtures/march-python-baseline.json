@@ -1,0 +1,1439 @@
+{
+  "plain": {
+    "before": {
+      "save": "1c3887ebb8a5a1a2f8f1608b8efb486f0051693c48a11200922dfdc655bcf338",
+      "state": "23472878261028c99e38133f8a6e6b21c698f2d92f5801f693c3c2202e92814d",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "preview": {
+      "save": "1c3887ebb8a5a1a2f8f1608b8efb486f0051693c48a11200922dfdc655bcf338",
+      "state": "23472878261028c99e38133f8a6e6b21c698f2d92f5801f693c3c2202e92814d",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "queued": {
+      "save": "e188b3ac6d808d6fb3cb39e9da810352bc2cf83e4faa8b8ea00d3fe692ecb2e0",
+      "state": "c020c9482047e6e2a61bf3c722385fa2bc64b23c427414704e790703ad6ef9c8",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "quote": {
+      "path": [
+        "jiameng",
+        "zitong",
+        "fuxian"
+      ],
+      "routes": [
+        {
+          "id": "hanzhong:zitong:land@1-2",
+          "from": "jiameng",
+          "to": "zitong",
+          "mode": "land",
+          "terrain": "mountain",
+          "distance_km": 134.3,
+          "land_km": 134.3,
+          "sea_km": 0,
+          "days": 9,
+          "parent_route": "hanzhong:zitong:land",
+          "via": [],
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 49.051533,
+                "chord_px": 48.846699,
+                "shape_ratio": 1.004193405
+              }
+            ]
+          },
+          "base_days": 5,
+          "hazard": null
+        },
+        {
+          "id": "guanghan:zitong:land@1-2",
+          "from": "zitong",
+          "to": "fuxian",
+          "mode": "land",
+          "terrain": "mountain",
+          "distance_km": 63.7,
+          "land_km": 63.7,
+          "sea_km": 0,
+          "days": 5,
+          "parent_route": "guanghan:zitong:land",
+          "via": [],
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 36.015099,
+                "chord_px": 35.805028,
+                "shape_ratio": 1.005867081
+              }
+            ]
+          },
+          "base_days": 3,
+          "hazard": null
+        }
+      ],
+      "days": 14,
+      "months": 1,
+      "turns": 2,
+      "distance_km": 198,
+      "grain_per_officer": 10,
+      "modes": [
+        "land"
+      ]
+    },
+    "arrived": {
+      "save": "4d5158fa506de67b918e97096c7cb818a9ba88f240941d18247fe1acefd440a4",
+      "state": "a26fbf04c1090af17cb3b67567d807da2b8423b928af2675e6ffe23e3420430b",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 3
+    },
+    "troops": [
+      300,
+      300,
+      300
+    ]
+  },
+  "yinping": {
+    "before": {
+      "save": "ed4a8e583730e86818ec585527e1476ab9725a8cbd2a9bf4c9ed9659a2790c3b",
+      "state": "b6c3abeb1a8989885cc8a2735c242476d9a84a86806a15bc61b81102ca864e7a",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "preview": {
+      "save": "ed4a8e583730e86818ec585527e1476ab9725a8cbd2a9bf4c9ed9659a2790c3b",
+      "state": "b6c3abeb1a8989885cc8a2735c242476d9a84a86806a15bc61b81102ca864e7a",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "queued": {
+      "save": "c5179a1502be3c9709a98ccb5c5357152a8d14541f1fcd071bdfc3d685a1e909",
+      "state": "465d0b8471a189af66c95ed55238c65aff5561debd889aa36a3eb6bfe0af9f8b",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "quote": {
+      "path": [
+        "yinping",
+        "shujun"
+      ],
+      "routes": [
+        {
+          "id": "yinping:shujun:land",
+          "from": "yinping",
+          "to": "shujun",
+          "mode": "land",
+          "terrain": "mountain",
+          "distance_km": 459.9,
+          "land_km": 459.9,
+          "sea_km": 0,
+          "days": 32,
+          "special": "yinping",
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 129.20602,
+                "chord_px": 106.282642,
+                "shape_ratio": 1.215683178
+              }
+            ]
+          },
+          "base_days": 16,
+          "hazard": {
+            "kind": "yinping",
+            "label": "阴平险道：全军最终余三分之一",
+            "season": null,
+            "wind": null,
+            "month": 7,
+            "survival_numerator": 1,
+            "survival_denominator": 3,
+            "loss_percent": 66.66666666666667,
+            "loss_percent_min": 66.66666666666667,
+            "loss_percent_max": 66.66666666666667
+          }
+        }
+      ],
+      "days": 32,
+      "months": 2,
+      "turns": 4,
+      "distance_km": 459.9,
+      "grain_per_officer": 5,
+      "modes": [
+        "land"
+      ]
+    },
+    "arrived": {
+      "save": "791dfe78aca5e4f6ff28a276375259e9e3f145673e6055ff3f5e29bde1e4f473",
+      "state": "5c51688ad7bfd569758351602b2fc49cc8350d7fd2b85ac2e9089292ddaa881f",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 4254,
+        "lost": 600
+      },
+      "turn": 5
+    },
+    "troops": [
+      100,
+      100,
+      100
+    ]
+  },
+  "ziwu-rain": {
+    "before": {
+      "save": "107fe49ae26971e8737011d56fe3a05ace2a8621654dfdc648aed99c23b36589",
+      "state": "144210746cdb973521a51eb757983b9fa6123849f5b64d032f06170bf66a5176",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "preview": {
+      "save": "107fe49ae26971e8737011d56fe3a05ace2a8621654dfdc648aed99c23b36589",
+      "state": "144210746cdb973521a51eb757983b9fa6123849f5b64d032f06170bf66a5176",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "queued": {
+      "save": "1db79014ad07f5df38df1ffd4fcc4af101874954fa0dae4747a5dbc38be9472d",
+      "state": "5622a71878c1d941ed8b4855a27dc3499406730c90c961556c6a5bab52eeb2ec",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "quote": {
+      "path": [
+        "hanzhong",
+        "jingzhao"
+      ],
+      "routes": [
+        {
+          "id": "hanzhong:jingzhao:ziwu",
+          "from": "hanzhong",
+          "to": "jingzhao",
+          "mode": "land",
+          "terrain": "mountain",
+          "special": "ziwu",
+          "distance_km": 330.8,
+          "land_km": 330.8,
+          "sea_km": 0,
+          "days": 48,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 97.033562,
+                "chord_px": 95,
+                "shape_ratio": 1.021405916
+              }
+            ]
+          },
+          "base_days": 12,
+          "hazard": {
+            "kind": "ziwu_rain",
+            "label": "子午谷暴雨：减员50%",
+            "season": "rainy",
+            "wind": null,
+            "month": 7,
+            "survival_numerator": 50,
+            "survival_denominator": 100,
+            "loss_percent": 50,
+            "loss_percent_min": 50,
+            "loss_percent_max": 50
+          }
+        }
+      ],
+      "days": 48,
+      "months": 2,
+      "turns": 5,
+      "distance_km": 330.8,
+      "grain_per_officer": 5,
+      "modes": [
+        "land"
+      ]
+    },
+    "arrived": {
+      "save": "b0641fa3cd7bce621794fb462c86e4b0fc3528ac1cde8a65aa72df40c1df53d8",
+      "state": "c9ae7cd95e86b7648fb0c2a6f8fb50a15aed4963b6f166ac37a334759c214957",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 4254,
+        "lost": 450
+      },
+      "turn": 6
+    },
+    "troops": [
+      150,
+      150,
+      150
+    ]
+  },
+  "ziwu-dry": {
+    "before": {
+      "save": "76674b7ab7b4aa9297ffe6aca11840ecd230d89b04327f89cc828bb8f1dd464f",
+      "state": "47cebb3ba495b05bbe90af1b557d611a40e0dbb92d3d415d6c89546fab00861d",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "preview": {
+      "save": "76674b7ab7b4aa9297ffe6aca11840ecd230d89b04327f89cc828bb8f1dd464f",
+      "state": "47cebb3ba495b05bbe90af1b557d611a40e0dbb92d3d415d6c89546fab00861d",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "queued": {
+      "save": "63d9a5ee2069f389d4ca708215c2fd79d3e5756f4c9c0d0636cd5ce6293e4bd1",
+      "state": "5cee4641751f5f20d3702fa9ef20f988947c47106a6cd69329a8ebf7541e6a49",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "quote": {
+      "path": [
+        "hanzhong",
+        "jingzhao"
+      ],
+      "routes": [
+        {
+          "id": "hanzhong:jingzhao:ziwu",
+          "from": "hanzhong",
+          "to": "jingzhao",
+          "mode": "land",
+          "terrain": "mountain",
+          "special": "ziwu",
+          "distance_km": 330.8,
+          "land_km": 330.8,
+          "sea_km": 0,
+          "days": 24,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 97.033562,
+                "chord_px": 95,
+                "shape_ratio": 1.021405916
+              }
+            ]
+          },
+          "base_days": 12,
+          "hazard": {
+            "kind": "ziwu_dry",
+            "label": "子午谷险道：减员20%",
+            "season": "dry",
+            "wind": null,
+            "month": 4,
+            "survival_numerator": 80,
+            "survival_denominator": 100,
+            "loss_percent": 20,
+            "loss_percent_min": 20,
+            "loss_percent_max": 20
+          }
+        }
+      ],
+      "days": 24,
+      "months": 1,
+      "turns": 3,
+      "distance_km": 330.8,
+      "grain_per_officer": 5,
+      "modes": [
+        "land"
+      ]
+    },
+    "arrived": {
+      "save": "c5fc23f2b767a5ca0597870a4bdaaf2b45ba82e0048241c5d1527bb404e39aba",
+      "state": "2f8902a783aca610dce6281b0467775e25250777bd418205acbfcdedddcc2ade",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 42540,
+        "lost": 180
+      },
+      "turn": 31
+    },
+    "troops": [
+      240,
+      240,
+      240
+    ]
+  },
+  "sea-tail": {
+    "before": {
+      "save": "b80c623e8fd28b15747df860dd8fed8e516e10b9846ef6970f57c8eb5c317dd2",
+      "state": "975efac6f7f666279492cd8f8bcece7f2eff981de283ebb3565909c132201b20",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 25524,
+        "lost": 0
+      },
+      "turn": 19
+    },
+    "preview": {
+      "save": "b80c623e8fd28b15747df860dd8fed8e516e10b9846ef6970f57c8eb5c317dd2",
+      "state": "975efac6f7f666279492cd8f8bcece7f2eff981de283ebb3565909c132201b20",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 25524,
+        "lost": 0
+      },
+      "turn": 19
+    },
+    "queued": {
+      "save": "871e95451dcd6d1e4a8214b4abb060d483bb6232b435b2dcee154db9f7b6e2ca",
+      "state": "01eb8741bf90bc0d040469caab6d2fd49b51fda50cfdfc0ab94887e9382dd576",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 25524,
+        "lost": 0
+      },
+      "turn": 19
+    },
+    "quote": {
+      "path": [
+        "hepu",
+        "zhuya"
+      ],
+      "routes": [
+        {
+          "id": "hepu:zhuya:sea",
+          "from": "hepu",
+          "to": "zhuya",
+          "mode": "sea",
+          "terrain": "sea",
+          "distance_km": 296,
+          "land_km": 107.9,
+          "sea_km": 188.1,
+          "days": 8,
+          "draw": [
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  829
+                ],
+                [
+                  548,
+                  832
+                ],
+                [
+                  540,
+                  840
+                ],
+                [
+                  536,
+                  840
+                ],
+                [
+                  532,
+                  844
+                ]
+              ]
+            },
+            {
+              "mode": "sea",
+              "points": [
+                [
+                  532,
+                  844
+                ],
+                [
+                  532,
+                  848
+                ],
+                [
+                  552,
+                  868
+                ]
+              ]
+            },
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  868
+                ],
+                [
+                  552,
+                  872
+                ],
+                [
+                  565,
+                  885
+                ]
+              ]
+            }
+          ],
+          "geo": [
+            [
+              109.4,
+              21.4
+            ],
+            [
+              109.6,
+              20.3
+            ],
+            [
+              110.5,
+              20.4
+            ],
+            [
+              110.5,
+              20.1
+            ]
+          ],
+          "discovery_candidate": false,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 25.970564,
+                "chord_px": 25,
+                "shape_ratio": 1.03882256
+              },
+              {
+                "mode": "sea",
+                "length_px": 31.880451,
+                "chord_px": 31.240999,
+                "shape_ratio": 1.02046836
+              },
+              {
+                "mode": "land",
+                "length_px": 22.384777,
+                "chord_px": 21.400935,
+                "shape_ratio": 1.045971917
+              }
+            ]
+          },
+          "base_days": 10,
+          "hazard": {
+            "kind": "monsoon_storm",
+            "label": "东北季风顺风及暴风雨：全程减员80–90%",
+            "season": "northeast_monsoon",
+            "wind": "tailwind",
+            "month": 1,
+            "loss_percent_min": 80,
+            "loss_percent_max": 90,
+            "loss_percent": null,
+            "survival_numerator": null,
+            "survival_denominator": null,
+            "speed_km_per_day": 120
+          }
+        }
+      ],
+      "days": 8,
+      "months": 1,
+      "turns": 1,
+      "distance_km": 296,
+      "grain_per_officer": 5,
+      "modes": [
+        "sea"
+      ]
+    },
+    "arrived": {
+      "save": "4014f43e7259872db6b0e66dc59b9092868ad81c510047d331d6eb9cc3b94664",
+      "state": "66574a148bb8f70cfc325e09e59b2ac25ba34bfa7c862094b03d15024df59893",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 25524,
+        "lost": 801
+      },
+      "turn": 20
+    },
+    "troops": [
+      33,
+      33,
+      33
+    ]
+  },
+  "sea-head": {
+    "before": {
+      "save": "a136dc73c8e5e848134071283ade5de8c624e0f13b52514d076c0671515aa229",
+      "state": "8af5e335d7571c5423bdad2cd43f793225ee1e1741a1d57abac20cf404d0331a",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "preview": {
+      "save": "a136dc73c8e5e848134071283ade5de8c624e0f13b52514d076c0671515aa229",
+      "state": "8af5e335d7571c5423bdad2cd43f793225ee1e1741a1d57abac20cf404d0331a",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "queued": {
+      "save": "a4a32c55d84ba9f4046d4db7680ed007ac2b3f0058379632b726bc03bcd20a14",
+      "state": "ce2c59de2316967d70565f04539a37aa89a964d8cc7c4b0fed57a42929f8c0a5",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "quote": {
+      "path": [
+        "hepu",
+        "zhuya"
+      ],
+      "routes": [
+        {
+          "id": "hepu:zhuya:sea",
+          "from": "hepu",
+          "to": "zhuya",
+          "mode": "sea",
+          "terrain": "sea",
+          "distance_km": 296,
+          "land_km": 107.9,
+          "sea_km": 188.1,
+          "days": 32,
+          "draw": [
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  829
+                ],
+                [
+                  548,
+                  832
+                ],
+                [
+                  540,
+                  840
+                ],
+                [
+                  536,
+                  840
+                ],
+                [
+                  532,
+                  844
+                ]
+              ]
+            },
+            {
+              "mode": "sea",
+              "points": [
+                [
+                  532,
+                  844
+                ],
+                [
+                  532,
+                  848
+                ],
+                [
+                  552,
+                  868
+                ]
+              ]
+            },
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  868
+                ],
+                [
+                  552,
+                  872
+                ],
+                [
+                  565,
+                  885
+                ]
+              ]
+            }
+          ],
+          "geo": [
+            [
+              109.4,
+              21.4
+            ],
+            [
+              109.6,
+              20.3
+            ],
+            [
+              110.5,
+              20.4
+            ],
+            [
+              110.5,
+              20.1
+            ]
+          ],
+          "discovery_candidate": false,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 25.970564,
+                "chord_px": 25,
+                "shape_ratio": 1.03882256
+              },
+              {
+                "mode": "sea",
+                "length_px": 31.880451,
+                "chord_px": 31.240999,
+                "shape_ratio": 1.02046836
+              },
+              {
+                "mode": "land",
+                "length_px": 22.384777,
+                "chord_px": 21.400935,
+                "shape_ratio": 1.045971917
+              }
+            ]
+          },
+          "base_days": 10,
+          "hazard": {
+            "kind": "monsoon_storm",
+            "label": "西南季风逆风及暴风雨：全程减员80–90%",
+            "season": "southwest_monsoon",
+            "wind": "headwind",
+            "month": 7,
+            "loss_percent_min": 80,
+            "loss_percent_max": 90,
+            "loss_percent": null,
+            "survival_numerator": null,
+            "survival_denominator": null,
+            "speed_km_per_day": 7.5
+          }
+        }
+      ],
+      "days": 32,
+      "months": 2,
+      "turns": 4,
+      "distance_km": 296,
+      "grain_per_officer": 5,
+      "modes": [
+        "sea"
+      ]
+    },
+    "arrived": {
+      "save": "a28dd79f8237472b674233428e1d7c8dc3b7c4b3b20c8922d6b3ebf3bc52d224",
+      "state": "2ba9fd8ea910ce02b57b0cd331095b69b9815aef20e2f0f1b59ff3d0a9d11b29",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 4274,
+        "lost": 801
+      },
+      "turn": 5
+    },
+    "troops": [
+      33,
+      33,
+      33
+    ]
+  },
+  "sea-calm": {
+    "before": {
+      "save": "a54f2428d7a16fb2f8a76308588bfcbc71e42e5ee981ac13cf3b0d19e45ae867",
+      "state": "1e2ac54cbe6765d547dfcaa79ecf2ab9170177f9fdd3d3bd74ed55b7b51724b2",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "preview": {
+      "save": "a54f2428d7a16fb2f8a76308588bfcbc71e42e5ee981ac13cf3b0d19e45ae867",
+      "state": "1e2ac54cbe6765d547dfcaa79ecf2ab9170177f9fdd3d3bd74ed55b7b51724b2",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "queued": {
+      "save": "6671419a0d38f1e41b10d935e2fac13b8648d061a64f05e9e87a2bfe9aece2a5",
+      "state": "06c15cd75c5170d5b12c7afd32091fff8baf540ce0840e7e99b47d71dbc1041c",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 28
+    },
+    "quote": {
+      "path": [
+        "hepu",
+        "zhuya"
+      ],
+      "routes": [
+        {
+          "id": "hepu:zhuya:sea",
+          "from": "hepu",
+          "to": "zhuya",
+          "mode": "sea",
+          "terrain": "sea",
+          "distance_km": 296,
+          "land_km": 107.9,
+          "sea_km": 188.1,
+          "days": 9,
+          "draw": [
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  829
+                ],
+                [
+                  548,
+                  832
+                ],
+                [
+                  540,
+                  840
+                ],
+                [
+                  536,
+                  840
+                ],
+                [
+                  532,
+                  844
+                ]
+              ]
+            },
+            {
+              "mode": "sea",
+              "points": [
+                [
+                  532,
+                  844
+                ],
+                [
+                  532,
+                  848
+                ],
+                [
+                  552,
+                  868
+                ]
+              ]
+            },
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  868
+                ],
+                [
+                  552,
+                  872
+                ],
+                [
+                  565,
+                  885
+                ]
+              ]
+            }
+          ],
+          "geo": [
+            [
+              109.4,
+              21.4
+            ],
+            [
+              109.6,
+              20.3
+            ],
+            [
+              110.5,
+              20.4
+            ],
+            [
+              110.5,
+              20.1
+            ]
+          ],
+          "discovery_candidate": false,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 25.970564,
+                "chord_px": 25,
+                "shape_ratio": 1.03882256
+              },
+              {
+                "mode": "sea",
+                "length_px": 31.880451,
+                "chord_px": 31.240999,
+                "shape_ratio": 1.02046836
+              },
+              {
+                "mode": "land",
+                "length_px": 22.384777,
+                "chord_px": 21.400935,
+                "shape_ratio": 1.045971917
+              }
+            ]
+          },
+          "base_days": 10,
+          "hazard": null
+        }
+      ],
+      "days": 9,
+      "months": 1,
+      "turns": 1,
+      "distance_km": 296,
+      "grain_per_officer": 5,
+      "modes": [
+        "sea"
+      ]
+    },
+    "arrived": {
+      "save": "8f8290701311343be8c5078115e0e95c0b2e54cdd4e7bcd4189db22f9f2d8b6c",
+      "state": "4bc0e8559c03444aec80e7e7f5c37c9acf173deb74300c7bb6a86fb77c407fe5",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 38286,
+        "lost": 0
+      },
+      "turn": 29
+    },
+    "troops": [
+      300,
+      300,
+      300
+    ]
+  },
+  "explore": {
+    "before": {
+      "save": "d250ad7836ebca7a57defb93bfddde9518b87eb0e2b650d350c28e63d91377d7",
+      "state": "60d62530e7501dfc913bf4c5f6438d54c0006137897a9ab40c7113b3ecb708bf",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "preview": {
+      "save": "d250ad7836ebca7a57defb93bfddde9518b87eb0e2b650d350c28e63d91377d7",
+      "state": "60d62530e7501dfc913bf4c5f6438d54c0006137897a9ab40c7113b3ecb708bf",
+      "rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "queued": {
+      "save": "ca9f2de211972062c3ca7e1b662f598734a5f5d92c2780ef1f2fea737f9e5a2b",
+      "state": "912c7f52bbfdeb21cd157b0303cfe82c5aa40cf5a30e1414e3057762d3056775",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 0
+      },
+      "turn": 1
+    },
+    "quote": {
+      "path": [
+        "hepu",
+        "yizhou"
+      ],
+      "routes": [
+        {
+          "id": "explore:hepu:yizhou:sea",
+          "from": "hepu",
+          "to": "yizhou",
+          "mode": "sea",
+          "terrain": "sea",
+          "distance_km": 1457.7,
+          "land_km": 150,
+          "sea_km": 1307.7,
+          "days": 18,
+          "draw": [
+            {
+              "mode": "land",
+              "points": [
+                [
+                  552,
+                  829
+                ],
+                [
+                  548,
+                  832
+                ],
+                [
+                  540,
+                  840
+                ],
+                [
+                  536,
+                  840
+                ],
+                [
+                  532,
+                  844
+                ]
+              ]
+            },
+            {
+              "mode": "sea",
+              "points": [
+                [
+                  532,
+                  844
+                ],
+                [
+                  532,
+                  848
+                ],
+                [
+                  544,
+                  860
+                ],
+                [
+                  556,
+                  860
+                ],
+                [
+                  564,
+                  868
+                ],
+                [
+                  588,
+                  868
+                ],
+                [
+                  596,
+                  876
+                ],
+                [
+                  660,
+                  876
+                ],
+                [
+                  676,
+                  892
+                ],
+                [
+                  716,
+                  892
+                ],
+                [
+                  748,
+                  860
+                ],
+                [
+                  844,
+                  860
+                ],
+                [
+                  868,
+                  836
+                ],
+                [
+                  872,
+                  836
+                ],
+                [
+                  884,
+                  824
+                ],
+                [
+                  952,
+                  824
+                ],
+                [
+                  1064,
+                  712
+                ],
+                [
+                  1068,
+                  712
+                ],
+                [
+                  1072,
+                  708
+                ],
+                [
+                  1080,
+                  708
+                ],
+                [
+                  1084,
+                  704
+                ],
+                [
+                  1088,
+                  704
+                ],
+                [
+                  1092,
+                  700
+                ],
+                [
+                  1096,
+                  700
+                ],
+                [
+                  1100,
+                  696
+                ],
+                [
+                  1104,
+                  696
+                ],
+                [
+                  1108,
+                  692
+                ],
+                [
+                  1112,
+                  692
+                ],
+                [
+                  1116,
+                  688
+                ],
+                [
+                  1120,
+                  688
+                ]
+              ]
+            },
+            {
+              "mode": "land",
+              "points": [
+                [
+                  1120,
+                  688
+                ],
+                [
+                  1124,
+                  688
+                ],
+                [
+                  1136,
+                  700
+                ],
+                [
+                  1140,
+                  703
+                ]
+              ]
+            }
+          ],
+          "geo": [
+            [
+              109.4,
+              21.4
+            ],
+            [
+              109.6,
+              20.3
+            ],
+            [
+              110.5,
+              20.4
+            ],
+            [
+              111.6,
+              21.5
+            ],
+            [
+              112.9,
+              21.8
+            ],
+            [
+              113.6,
+              22.7
+            ],
+            [
+              115,
+              22.5
+            ],
+            [
+              116.9,
+              23.1
+            ],
+            [
+              118.4,
+              24.2
+            ],
+            [
+              119.9,
+              26.3
+            ],
+            [
+              121,
+              25.8
+            ],
+            [
+              120.5,
+              24.6
+            ]
+          ],
+          "discovery_candidate": true,
+          "timing_geometry": {
+            "schema": "tk2-route-timing-v1",
+            "parts": [
+              {
+                "mode": "land",
+                "length_px": 25.970564,
+                "chord_px": 25,
+                "shape_ratio": 1.03882256
+              },
+              {
+                "mode": "sea",
+                "length_px": 668.439148,
+                "chord_px": 608.342009,
+                "shape_ratio": 1.098788409
+              },
+              {
+                "mode": "land",
+                "length_px": 25.970562,
+                "chord_px": 25,
+                "shape_ratio": 1.03882248
+              }
+            ]
+          },
+          "base_days": 49,
+          "hazard": {
+            "kind": "monsoon_storm",
+            "label": "西南季风顺风及暴风雨：全程减员80–90%",
+            "season": "southwest_monsoon",
+            "wind": "tailwind",
+            "month": 7,
+            "loss_percent_min": 80,
+            "loss_percent_max": 90,
+            "loss_percent": null,
+            "survival_numerator": null,
+            "survival_denominator": null,
+            "speed_km_per_day": 120
+          }
+        }
+      ],
+      "days": 18,
+      "months": 1,
+      "turns": 2,
+      "distance_km": 1457.7,
+      "grain_per_officer": 5,
+      "modes": [
+        "sea"
+      ]
+    },
+    "arrived": {
+      "save": "6eb791441f06850b1775790269472d0f97b92337216be95b66833c56de3f72ec",
+      "state": "d0497c7f9ab6d250dbe0e1c02eebb2823d348288bf3984318a22697575b0c92d",
+      "rng": {
+        "state": 525710612,
+        "draws": 1
+      },
+      "soldiers": {
+        "initial": 283620,
+        "recruited": 0,
+        "lost": 801
+      },
+      "turn": 3
+    },
+    "troops": [
+      33,
+      33,
+      33
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+test_song_retires_in_october_upper_and_uses_normal_succession_and_death_event (test_remake_dated_events.DatedEventsTests.test_song_retires_in_october_upper_and_uses_normal_succession_and_death_event) ... ok
+
+----------------------------------------------------------------------
+Ran 156 tests in 250.342s
+
+OK
+tests/test_remake_command_books.cjs
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+tests/test_remake_order_confirm.cjs
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+tests/test_remake_events.cjs
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+tests/test_remake_delegation_ui.cjs
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'100' !== '99'
+
+    at ./tests/test_remake_delegation_ui.cjs:102:202 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '100',
+  expected: '99',
+  operator: 'strictEqual'
+}

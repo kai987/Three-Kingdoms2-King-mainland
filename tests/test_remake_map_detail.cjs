@@ -1,0 +1,127 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {detail,castles}=require('../game/map-landscape.js');
+// All four tiers share only the original wall art and its loading fallback.
+assert.doesNotMatch(castles,/fort-ground|fort-foot|shore-brushes|map-riparian/);
+for(const kind of ['normal','large','giant','outpost']){
+ const group=castles.split('<g id="fort-'+kind+'">')[1].split('</g>')[0];
+ assert.equal((group.match(/<image /g)||[]).length,1);
+ assert(group.includes('map-fort-'+kind+'.webp'));
+ assert.doesNotMatch(group,/<ellipse|<use |<filter/);
+}
+const receipt=require('../game/map-source/extent.json');
+assert.deepEqual(receipt.stats.masterPixels,[1872*8,1800*8]);
+assert.deepEqual(receipt.stats.pixels,[1872*3,1800*3]);
+for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
+ let reads=0,writes=0;
+ const layer={children:[],get firstChild(){return this.children[0]},
+  replaceChildren(){this.children=[];writes++},append(el){el.parentNode=this;this.children.push(el);writes++}};
+ const ships={firstChild:null,set innerHTML(s){this.firstChild=s}};
+ const air={transform:'scale(0)',getAttribute(k){return this[k]},setAttribute(k,v){this[k]=v;writes++}};
+ const box={x:0,y:0,width:w,height:h};
+ const svg={viewBox:{baseVal:box},dataset:{projection},
+  querySelector:s=>s==='#map-detail'?layer:s==='#map-horizon'?air:ships,
+  querySelectorAll:()=>{reads++;return [24,24,79,130,192,240].map((x,i)=>({
+   classList:{contains:name=>(i===2||i===5)&&name==='coastal-lane'},
+   getTotalLength:()=>i===3?19:50,getPointAtLength:s=>({x:i===5&&s>26.5?x-1:x,y:48})}))},
+  ownerDocument:{createElementNS:()=>({dataset:{},setAttribute(k,v){this[k]=v},addEventListener(type,fn){this[type]=fn},remove(){this.parentNode=null;layer.children.splice(layer.children.indexOf(this),1);writes++}})}};
+ for(let row=0;row<n;row++)for(let col=0;col<n;col++){
+  box.x=col*w;box.y=row*h;
+  detail(svg,8);
+  assert.equal(layer.children.length,1);
+  assert.equal(air.transform,`translate(${box.x} ${box.y}) scale(${w} ${h*.35})`);
+  const tile=layer.firstChild;
+  const path='assets/map-detail/'+projection+'-'+col+'-'+row+'.webp';
+  assert.equal(tile.href,'/'+path);
+  assert.deepEqual([tile.x,tile.y,tile.width,tile.height],[box.x-.125,box.y-.125,w+.25,h+.25]);
+  const bytes=fs.readFileSync(__dirname+'/../game/'+path);
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),receipt.outputs[path]);
+  assert(bytes.length<4*1024*1024);
+  assert.equal(bytes.toString('ascii',12,16),'VP8X');
+  assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[w*8+2,h*8+2]);
+  const before=writes;
+  let scans=0;
+  const key=tile.dataset.tile;
+  Object.defineProperty(tile.dataset,'tile',{configurable:true,get(){scans++;return key;}});
+  detail(svg,9);
+  assert.equal(scans,0,'No tile enumeration inside the unchanged window');
+  assert.equal(writes,before);
+  assert.equal(layer.firstChild,tile);
+ }
+ assert.equal(reads,1);
+ assert.match(ships.firstChild,/translate\(24 48\)/);
+ assert.match(ships.firstChild,/href="#merchant-river" data-vessel="river" transform="translate\(24 48\)/);
+ assert.match(ships.firstChild,/href="#merchant-sea" data-vessel="sea" transform="translate\(79 48\)/);
+ assert.deepEqual(Array.from(ships.firstChild.matchAll(/href="#([\w-]+)" data-vessel="\w+" transform="translate\(([^)]+)\) scale\(([^)]+)\)"/g),m=>m.slice(1)),[
+  ['merchant-river','24 48','3.6 3.6'],['merchant-sea','79 48','6 6'],
+  ['guard-river','192 48','4.65 4.65'],['guard-sea','240 48','-7.8 7.8']
+ ]);
+ assert.equal(ships.firstChild.match(/data-vessel=/g).length,4);
+ const failed=layer.firstChild;
+ failed.error();
+ assert.match(failed.href,/\.webp\?retry=1$/);
+ failed.error();
+ assert.equal(layer.children.length,0);
+ detail(svg,8);
+ assert.doesNotMatch(layer.firstChild.href,/retry/);
+ box.x=w/2;box.y=h/2;
+ detail(svg,7);
+ assert.equal(layer.children.length,4);
+ detail(svg,1);
+ assert.equal(air.transform,'scale(0)');
+ assert.equal(layer.children.length,0);
+ assert.equal(reads,1);
+ if(projection==='eqc'){
+  Object.assign(box,{x:0,y:0,width:78,height:75});
+  Object.assign(svg.dataset,{gis:'426',zoom:'24'});
+  detail(svg,4.7);
+  assert.equal(layer.children.length,1);
+  assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
+  for(const [folder,months] of [['winter/',[12,1,2]],['spring/',[3,4,5]],['summer/',[6,7,8]],['',[9,10,11]]]){
+   const previous=layer.firstChild;
+   let first;
+   for(const month of months){
+    svg.dataset.mapMonth=String(month);
+    detail(svg,4.7);
+    assert.equal(layer.children.length,1);
+    assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
+    assert.notEqual(layer.firstChild,previous);
+    if(first)assert.equal(layer.firstChild,first);
+    first=layer.firstChild;
+   }
+  }
+  const native=layer.firstChild;
+  assert.equal(require('../gis/map-contract.json').nativeTilePercent,1200);
+  for(const zoom of ['12','11.9999']){
+   svg.dataset.zoom=zoom;
+   detail(svg,2.35);
+   assert.equal(layer.firstChild,native,'1200% retains the decoded native tile');
+  }
+  svg.dataset.zoom='11.99';
+  detail(svg,2.35);
+  assert.equal(layer.children.length,0);
+  svg.dataset.zoom='12';
+  detail(svg,2.35);
+  assert.equal(layer.children.length,1);
+  assert.equal(layer.firstChild.href,native.href);
+ }
+ console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
+}
+
+// Dredging a mapped river must not replace it with an opaque trench.
+// Works still open by the historical schedule and retain their route path.
+const canals=require('../game/map-canals.js');
+globalThis.GameMapRegistration={path:x=>x};
+for(const [id,w] of Object.entries(GameCanalData)){
+ const [from,to]=w.route.split(':');
+ const canal=w.course.length?id.slice('historical_canal_'.length):null;
+ const routes=[{mode:'river',canal,from,to,draw:[{mode:'river',points:'M0 0L12 8'}]}];
+ const render=([year,month])=>canals.layer(routes,{year,month},p=>p);
+ assert.doesNotMatch(render([180,1]),/data-work-channel/);
+ assert.match(render(w.start),/class="excavation"/);
+ const built=render(w.opens);
+ assert(built.includes('d="M0 0L12 8" data-work-channel="'+id+'"'));
+ assert(built.includes('class="'+(canal?'canal-bed':'canal-dredged')+'"'));
+ assert.equal(built.includes('class="canal-bank"'),!!canal);
+}
+console.log('canal stages',Object.keys(GameCanalData).length);

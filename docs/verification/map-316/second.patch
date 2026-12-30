@@ -1,0 +1,22 @@
+--- a/game/build_fort_sites.py
++++ b/game/build_fort_sites.py
+@@ -97 +97 @@
+-    'lean': (1186,383,1200,398), 'badong': (973,554,979,566),
++    'lean': (1186,383,1200,398), 'badong': (967,554,981,566),
+--- a/game/app.js
++++ b/game/app.js
+@@ -1165 +1165 @@
+-   local[i]={half,rise,flag:5*k,peak:Math.max(rise,3*k+33*cloth)};
++   local[i]={half,rise,flag:5*k};
+@@ -1175 +1175 @@
+- for(const {position:[x,y]} of wharves)indexBox(icons,[x-9,y-9,x+9,y+9]);
++ for(const {position:[x,y]} of wharves)indexBox(icons,[x-12,y-12,x+12,y+12]);
+@@ -1193 +1193 @@
+-   const {half,rise,flag,peak}=local[index];
++   const {half,rise,flag}=local[index];
+@@ -1195,4 +1195 @@
+-   // A quay beside the gate can block the default tablet. Try over
+-   // the pennant before sending the name across the channel.
+-   choices.unshift([dx,-rise-pad*2-.4,'middle'],[0,-peak-pad*2-.4,'middle'],
+-    [dx,-peak-pad*2-.4,'middle'],[0,rise+size+1.4,'middle'],
++   choices.unshift([dx,-rise-pad*2-.4,'middle'],[0,rise+size+1.4,'middle'],

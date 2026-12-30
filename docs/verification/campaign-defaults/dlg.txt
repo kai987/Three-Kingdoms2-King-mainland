@@ -1,0 +1,10 @@
+[WebServer] (node:60635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 2 tests using 1 worker
+(node:60637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5010:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (13.3s)
+(node:60684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:5010:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (14.1s)
+  2 passed (29.4s)

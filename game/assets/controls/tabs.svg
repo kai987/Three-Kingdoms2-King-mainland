@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="77" viewBox="0 0 740 77">
+<title>专题切换 · 切角回纹</title>
+<path id="NW-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 9.5 L9.5 4.5 L35.5 4.5 M4.5 24.5 L13.5 24.5 L13.5 10.5 L9.5 10.5 L9.5 15.5 L24.5 15.5 L24.5 10.5 L30.5 10.5 M9.5 19.5 L19.5 19.5 L19.5 10.5"/>
+<path id="NE-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 9.5 L730.5 4.5 L704.5 4.5 M735.5 24.5 L726.5 24.5 L726.5 10.5 L730.5 10.5 L730.5 15.5 L715.5 15.5 L715.5 10.5 L709.5 10.5 M730.5 19.5 L720.5 19.5 L720.5 10.5"/>
+<path id="SW-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 44.5 L4.5 67.5 L9.5 72.5 L35.5 72.5 M4.5 52.5 L13.5 52.5 L13.5 66.5 L9.5 66.5 L9.5 61.5 L24.5 61.5 L24.5 66.5 L30.5 66.5 M9.5 57.5 L19.5 57.5 L19.5 66.5"/>
+<path id="SE-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 44.5 L735.5 67.5 L730.5 72.5 L704.5 72.5 M735.5 52.5 L726.5 52.5 L726.5 66.5 L730.5 66.5 L730.5 61.5 L715.5 61.5 L715.5 66.5 L709.5 66.5 M730.5 57.5 L720.5 57.5 L720.5 66.5"/>
+<path id="rails-top-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 4.5 L704.5 4.5"/>
+<path id="rails-bottom-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 72.5 L704.5 72.5"/>
+<path id="rails-left-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 44.5"/>
+<path id="rails-right-0" fill="none" stroke="#2b1c0e" stroke-width="3.19" opacity="0.85" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 44.5"/>
+<path id="hair-top-0" fill="none" stroke="#2b1c0e" stroke-width="2.55" opacity="0.58" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 10.5 L707.5 10.5"/>
+<path id="hair-bottom-0" fill="none" stroke="#2b1c0e" stroke-width="2.55" opacity="0.58" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 66.5 L707.5 66.5"/>
+<path id="NW-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 9.5 L9.5 4.5 L35.5 4.5 M4.5 24.5 L13.5 24.5 L13.5 10.5 L9.5 10.5 L9.5 15.5 L24.5 15.5 L24.5 10.5 L30.5 10.5 M9.5 19.5 L19.5 19.5 L19.5 10.5"/>
+<path id="NE-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 9.5 L730.5 4.5 L704.5 4.5 M735.5 24.5 L726.5 24.5 L726.5 10.5 L730.5 10.5 L730.5 15.5 L715.5 15.5 L715.5 10.5 L709.5 10.5 M730.5 19.5 L720.5 19.5 L720.5 10.5"/>
+<path id="SW-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 44.5 L4.5 67.5 L9.5 72.5 L35.5 72.5 M4.5 52.5 L13.5 52.5 L13.5 66.5 L9.5 66.5 L9.5 61.5 L24.5 61.5 L24.5 66.5 L30.5 66.5 M9.5 57.5 L19.5 57.5 L19.5 66.5"/>
+<path id="SE-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 44.5 L735.5 67.5 L730.5 72.5 L704.5 72.5 M735.5 52.5 L726.5 52.5 L726.5 66.5 L730.5 66.5 L730.5 61.5 L715.5 61.5 L715.5 66.5 L709.5 66.5 M730.5 57.5 L720.5 57.5 L720.5 66.5"/>
+<path id="rails-top-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 4.5 L704.5 4.5"/>
+<path id="rails-bottom-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 72.5 L704.5 72.5"/>
+<path id="rails-left-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 44.5"/>
+<path id="rails-right-1" fill="none" stroke="#b08b50" stroke-width="1.64" opacity="1" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 44.5"/>
+<path id="hair-top-1" fill="none" stroke="#b08b50" stroke-width="1" opacity="0.73" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 10.5 L707.5 10.5"/>
+<path id="hair-bottom-1" fill="none" stroke="#b08b50" stroke-width="1" opacity="0.73" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 66.5 L707.5 66.5"/>
+<path id="NW-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 9.5 L9.5 4.5 L35.5 4.5 M4.5 24.5 L13.5 24.5 L13.5 10.5 L9.5 10.5 L9.5 15.5 L24.5 15.5 L24.5 10.5 L30.5 10.5 M9.5 19.5 L19.5 19.5 L19.5 10.5"/>
+<path id="NE-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 9.5 L730.5 4.5 L704.5 4.5 M735.5 24.5 L726.5 24.5 L726.5 10.5 L730.5 10.5 L730.5 15.5 L715.5 15.5 L715.5 10.5 L709.5 10.5 M730.5 19.5 L720.5 19.5 L720.5 10.5"/>
+<path id="SW-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 44.5 L4.5 67.5 L9.5 72.5 L35.5 72.5 M4.5 52.5 L13.5 52.5 L13.5 66.5 L9.5 66.5 L9.5 61.5 L24.5 61.5 L24.5 66.5 L30.5 66.5 M9.5 57.5 L19.5 57.5 L19.5 66.5"/>
+<path id="SE-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 44.5 L735.5 67.5 L730.5 72.5 L704.5 72.5 M735.5 52.5 L726.5 52.5 L726.5 66.5 L730.5 66.5 L730.5 61.5 L715.5 61.5 L715.5 66.5 L709.5 66.5 M730.5 57.5 L720.5 57.5 L720.5 66.5"/>
+<path id="rails-top-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 4.5 L704.5 4.5"/>
+<path id="rails-bottom-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M35.5 72.5 L704.5 72.5"/>
+<path id="rails-left-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M4.5 32.5 L4.5 44.5"/>
+<path id="rails-right-2" fill="none" stroke="#ffdd91" stroke-width="0.689" opacity="0.88" stroke-linecap="square" stroke-linejoin="miter" d="M735.5 32.5 L735.5 44.5"/>
+<path id="hair-top-2" fill="none" stroke="#ffdd91" stroke-width="0.42" opacity="0.48" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 10.5 L707.5 10.5"/>
+<path id="hair-bottom-2" fill="none" stroke="#ffdd91" stroke-width="0.42" opacity="0.48" stroke-linecap="square" stroke-linejoin="miter" d="M32.5 66.5 L707.5 66.5"/>
+</svg>

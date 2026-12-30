@@ -1,0 +1,15 @@
+desktop { x: 422.1875, y: 120, width: 1006.8125, height: 657.21875 } pointer 925.59375 448.609375
+topics, controls, dragging, zoom and model OK { decodes: 1, paints: 1, scenes: 3 }
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(Math.hypot(home.x-pt[0],home.y-pt[1])<.01)
+
+    at check (docs/verification/map-400/interact.cjs:107:2)
+    at async docs/verification/map-400/interact.cjs:117:7
+    at async run (docs/verification/map-400/browser.cjs:42:6) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}

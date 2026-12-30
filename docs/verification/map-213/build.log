@@ -1,0 +1,52 @@
+cf1c92a00d877e0089fb28dbe7d689b9bb5d0acc688be3d16e904fa5be80793f map-relief.js 39092
+{"sha256": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb", "inputs": {"config/river-bends-29.json": "b5a860d2104404386f7d073f4ec9eab6544f12d80ba2f87209bceddacfff428d", "config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90", "map-source/historic-water.svg": "24cf80474725fbcf3b841c9af8bdcdd4fe2c673d5ff212ba9a218a8af358b723", "config/southern-29.json": "194d52dd38d15b6a1d01e37052c9eab1368c254f7375bcc73b8072fa6a13d8b4"}, "lakes": 13, "rivers": 123, "additional": 17815}
+{"check": false, "output": {"path": "game/assets/map-western-range.png", "sha256": "a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23", "rgba_sha256": "0963f1cfa8341685859f0acea52209d782dd973a2ac14dffdf5ec706a5260244"}, "art_pixels": 63868, "applied_pixels": 62250, "protected_art_pixels": 1618, "protected_pixels": 558485, "island_pixels_changed": 32644, "surface_pixels_changed": 360272, "outside_art_pixels_unchanged": 952508}
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","ridges":[28,13,6,4,48,43,113,61,32],"pixels":[5408,4096],"sea":87950,"water":20968,"anchors":"f3fbbf28aa6397528dbfdf2e0e010ceea25e44aae3ccbf15ceee0325d006f97c","forts":{"assets/map-fort-normal.webp":"ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c","assets/map-fort-large.webp":"c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8","assets/map-fort-giant.webp":"379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9","assets/map-fort-outpost.webp":"eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"},"inputs":{"render_regional_map.cjs":"563482ebfb97da569f123e413d214ab15a3a1bd051ae0d8c06967c1815db5537","config/southern-29.json":"194d52dd38d15b6a1d01e37052c9eab1368c254f7375bcc73b8072fa6a13d8b4","build_map_relief.py":"4d5cbb1d046748cfde3ed42877d46710feabe9bff85c8b8852fb2bf5ffb89f1e","config/atlas-28.json":"8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb","map-source/atlas-water.json":"b2688d75925ab46c99c15a07d5fc3d4c51f970e9cfb3c7c65ebe0e69a29479d6","build_atlas_water.py":"31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"cf1c92a00d877e0089fb28dbe7d689b9bb5d0acc688be3d16e904fa5be80793f","map-source/regional-metres.zlib":"e8df75c4e71d42809996d574955779464e340344a751909d5cfa8eb76717ff09","build_regional_relief.py":"e02353a1b5fe4353b8e23fa8070101060178558713e64a975f8f9f3d8a2938c7","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2"},"output":"assets/map-regions.webp","sha256":"85ac686b91d053a363875fcc0839993741290aa0eae80de69a787c4c97ee82e8","bytes":8585892}
+{"bytes":3403444,"sha256":"916ef928134aafccec374ab876adb1a137f05b39af631bcec25582dd9d7e5cee","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"render_seasons.cjs":"b3659829104aa444ba1da2c5deea5a847644f71ec7d2ee1b3e1a0d081759a45a","map-relief.js":"cf1c92a00d877e0089fb28dbe7d689b9bb5d0acc688be3d16e904fa5be80793f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/regional-metres.zlib":"e8df75c4e71d42809996d574955779464e340344a751909d5cfa8eb76717ff09","map-source/atlas-water.json":"b2688d75925ab46c99c15a07d5fc3d4c51f970e9cfb3c7c65ebe0e69a29479d6"},"outputs":{"assets/map-spring.webp":"6f7fc69b5d347622809249619df09bb6528e16791d9bfacccbd91c68167a0093","assets/map-summer.webp":"1c2c8bffbc32b299bdc2874b8655197c590e7043ee7b8f9b8470bc94ac747723","assets/map-autumn.webp":"56ecac1b6f25f23333e0feb928df051959c87d732ffa283ed471a5296308d5ec","assets/map-winter.webp":"03f60907d5283a1560f2b8d8b2b852b36b13adcb26e2f26efe23dd1cb034c5b9","assets/map-land.png":"1ab349657f059616bf8041d65bd45f8e4d283a65c55ac784684581f16914d33a"}}
+{"strokes": 450, "guided": 27, "traced": 317}
++ node tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 564 connected routes, 69 strait passages, registered rivers and matching military curves
++ node build/m213/land.cjs
+explore:wujun:kuaiji:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:linhai:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:nanhai:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:gaoliang:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:hepu:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:jiaozhi:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:jiuzhen:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:rinan:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:zhuya:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+explore:wujun:yizhou:sea 1 [ 1154, 431 ] [ 1154, 431 ]
+10
++ node docs/verification/map-213/lanes.cjs
++ node game/build_map_bridges.cjs --passages
+{
+  "output": "game/assets/map-bridges.json",
+  "legs": 648,
+  "bridges": 275
+}
++ python3 -B game/build_campaigns.py
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": false}
++ node game/build_map_bridges.cjs
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 532,
+  "baked_strokes": 218,
+  "dynamic_strokes": 322,
+  "water_crossings": 294,
+  "unique_bridges": 277,
+  "baked_bridges": 159,
+  "dynamic_bridge_paths": 105,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-209",
+    "bridge-210"
+  ],
+  "zangke_fuling": [
+    "bridge-209",
+    "bridge-211"
+  ]
+}
++ python3 -B game/build_map_presentation.py

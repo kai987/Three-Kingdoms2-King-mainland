@@ -1,0 +1,53 @@
+#!/bin/bash
+# Run from a fresh checkout with Chromium and the web dependencies installed.
+set -euo pipefail
+d=docs/verification/map-318
+b=build/m318
+rev=2eb3a0f9b132d86205579f4987ff2b1f4a66539f
+mkdir -p "$b" build/m315/public
+shasum -a 256 -c "$d/SHA256SUMS" docs/verification/map-315/inputs.sha256 docs/verification/map-317/tiles.sha256
+for port in 8951 8947 8956 18917; do
+  if curl -s --max-time 2 "http://127.0.0.1:$port/" >/dev/null; then
+    echo "Port $port is occupied" >&2
+    exit 1
+  fi
+done
+if [[ ! -d "$b/base-tree" ]]; then git worktree add --detach "$b/base-tree" "$rev"; fi
+test "$(git -C "$b/base-tree" rev-parse HEAD)" = "$rev"
+git -C "$b/base-tree" diff --exit-code HEAD -- game source
+(cd "$b/base-tree" && shasum -a 256 -c ../../../docs/verification/map-318/baseline.sha256 &&
+ npm ci --prefix tools/web-runtime --ignore-scripts && python3 -B game/build_web.py)
+python3 -B game/build_web.py
+bash "$d/check.sh"
+bash docs/verification/map-315/browser.sh
+TK2_STATIC_TEST_PORT=8951 node tests/browser_static_server.mjs "$b/base-tree/build/web" &
+control=$!
+TK2_STATIC_TEST_PORT=8947 node tests/browser_static_server.mjs build/web &
+current=$!
+python3 -m http.server 8956 --bind 127.0.0.1 --directory build/m315/public &
+gallery=$!
+trap 'kill "$control" "$current" "$gallery" 2>/dev/null || true' EXIT
+node "$d/scan.cjs" base
+node "$d/live.cjs" --base
+node "$d/scan.cjs" current
+node "$d/live.cjs"
+cmp "$b/before.json" "$b/after.json"
+node "$d/catalog.cjs"
+node "$d/reserve.cjs"
+node tests/test_remake_map_chronology.cjs --bridges > "$b/routes.tsv"
+cut -f1-10 docs/verification/map-317/routes.tsv > "$b/old-routes.tsv"
+cut -f1-10 "$b/routes.tsv" | cmp - "$b/old-routes.tsv"
+python3 -B "$d/compare.py" current
+python3 -B "$d/near.py" current > "$b/near.tsv"
+python3 -B "$d/bridges.py" > "$b/verified.json"
+python3 -B "$d/bridges.py" --wide > "$b/wide.txt"
+python3 -B "$d/bridges.py" --confluences > "$b/confluences.tsv"
+for f in current-comparison.json verified.json routes.tsv near.tsv wide.txt confluences.tsv; do
+  cmp "$b/$f" "$d/$f"
+done
+shasum -a 256 -c "$d/local.sha256"
+node "$d/view.cjs"
+if [[ "${PILOT:-0}" == 1 ]]; then
+  bash "$d/trials.sh"
+  diff -qr "$b/triple" "$b/current"
+fi

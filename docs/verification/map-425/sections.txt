@@ -1,0 +1,7 @@
+32 rivers x 59 normal sections, all results [('bend', 405), ('bend+bank', 100), ('bend+union', 182), ('ok', 908), ('ok+bank', 79), ('ok+union', 214)]
+4.24 vs 4.25 ports moved 38 roads changed 298
+Sea lines, plotted length, conflicting pairs, shared count
+67 4946.27 149 48
+65 2158.55 0 57
+Kuaiji-Jiaozhi on same water grid: median/P90 distance to land, max turn at .25, length [4.75, 8.24, 103.3, 544.95] [4.4, 6.3, 79.45, 549.52]
+Raster cells 1x, 3x, existing wet, protected, new, max cut-to-seat distance in cells 974833 2819038 1014420 76940 1727678 108.93

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西江与珠江口 · 地图对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:clamp(12px,3vw,36px);color:#e8e1cc;background:#091c19;font:16px/1.55 system-ui,sans-serif}
+h1,h2{font-family:serif;color:#f6db9d}h1{font-size:clamp(24px,5vw,40px);margin:8px 0}h2{margin-top:2em}p{color:#c2cec5;margin:8px 0 16px}a{color:#f5d18b;text-underline-offset:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{padding:10px 16px;background:#17312d;color:inherit;border:1px solid #70877c;font:inherit;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#132a23;background:#ebcd8e;border-color:#ebcd8e}
+#frame{position:relative;max-width:760px;margin:auto;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#frame img{display:block;width:100%;pointer-events:none}
+#old,#line{position:absolute;top:0;left:0}#old{clip-path:inset(0 50% 0 0)}#line{left:50%;height:100%;width:2px;background:#ffe7af;box-shadow:0 0 4px #111;pointer-events:none}
+label{display:flex;align-items:center;margin:8px auto;gap:12px;max-width:760px;white-space:nowrap}
+input{accent-color:#f5cc86;height:32px;width:100%;cursor:ew-resize}
+#raw{text-align:center}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section img{display:block;width:100%;margin-top:8px}section a:nth-child(n+3) img{max-width:390px}
+@media(max-width:550px){button{font-size:14px;padding:7px 10px}section{gap:10px}}
+</style>
+<h1>西江与珠江口</h1>
+<p>184 年 2 月 · 油画地图。拖动分界线，左边为旧图，右边为新图。</p>
+<nav aria-label="对照位置">
+<button data-id="loop-off" aria-pressed="true">西江南岸</button>
+<button data-id="loop" aria-pressed="false">道路与津渡</button>
+<button data-id="delta-close" aria-pressed="false">珠江口</button>
+<button data-id="guangling" aria-pressed="false">广陵海岸</button>
+</nav>
+<p id="note"></p>
+<div id="frame"><img id="new" src="after-loop-off.jpg" alt="修订后"><img id="old" src="before-loop-off.jpg" alt="修订前"><div id="line"></div></div>
+<label>旧图<input type="range" min="0" max="100" value="50" aria-label="显示旧图的比例">新图</label>
+<p id="raw"><a href="before-loop-off.jpg">看旧图</a>　<a href="after-loop-off.jpg">看新图</a>　<a href="pearl.svg">河网对照</a></p>
+<h2>商队与合同</h2>
+<p>234 年蜀汉实机操作。点图查看原尺寸。</p>
+<section>
+<a href="sign.jpg">广汉向蜀郡供粮<img loading="lazy" src="sign.jpg" alt="签订三个月采购合同"></a>
+<a href="caravan.jpg">查看在途商队<img loading="lazy" src="caravan.jpg" alt="蜀郡粮队"></a>
+<a href="phone.jpg">手机地图入口<img loading="lazy" src="phone.jpg" alt="手机商路面板"></a>
+<a href="sale.jpg">巴东向宜都售丝<img loading="lazy" src="sale.jpg" alt="六个月销售合同"></a>
+</section>
+<script>
+const notes=['已隐藏交通图层。看苍梧以南的大闭环，罗定江、新兴江分别向北汇入西江。','两条南下道路按新河面重设津渡，陆路走向不变。','对照番禺以南的海湾和洲岛。采用距今约两千年的复原推定，岸线留有不确定性。','放大观察外框与海岸的贴合变化。'];
+const $=s=>document.querySelector(s), range=$('input'), frame=$('#frame');
+function show(){ $('#old').style.clipPath='inset(0 '+(100-range.value)+'% 0 0)';$('#line').style.left=range.value+'%' }
+range.oninput=show;
+function slide(e){const b=frame.getBoundingClientRect();range.value=(e.clientX-b.left)*100/b.width;show()}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);slide(e)};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))slide(e)};
+const controls=[...document.querySelectorAll('button')];
+controls.forEach((b,i)=>b.onclick=()=>{
+ controls.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ $('#note').textContent=notes[i];
+ ['before','after'].forEach((s,j)=>{const url=s+'-'+b.dataset.id+'.jpg';$(j?'#new':'#old').src=url;$('#raw').children[j].href=url});
+});
+controls[0].click();
+</script>
+</html>

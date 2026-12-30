@@ -1,0 +1,9 @@
+{"scene": "208-10", "turn": 2, "counts": {"diplomacy": 16, "plan": 151, "action": 71, "settle": 4}, "sha256": "1ebdaba58029957421104f910cc3d8a91909c743cf386861c5300b8954ec3e4c"}
+{"scene": "208-10", "turn": 3, "counts": {"diplomacy": 16, "plan": 136, "action": 19, "settle": 5}, "sha256": "6b0e5fe37e5c13b30eddc7426d4e782a0d6daca32a5627bed385189f1d56509e"}
+{"scene": "208-10", "turn": 4, "counts": {"diplomacy": 16, "plan": 134, "action": 13, "settle": 3}, "sha256": "f734ddc4aa8842581f825e2d6230842e93026acbe0963e2358e2c065f8a13093"}
+{"scene": "190-01", "turn": 2, "counts": {"diplomacy": 29, "plan": 108, "action": 20, "settle": 6}, "sha256": "7c18db70c93ace3f990c3391e37638111c1f7f8a356a8fc70eccdde8f43f9165"}
+{"scene": "190-01", "turn": 3, "counts": {"diplomacy": 28, "plan": 99, "action": 24, "settle": 8}, "sha256": "21576614d21c57622993cda61336497b9c33baf6d98d98e3578fb24ccba29351"}
+{"scene": "190-01", "turn": 4, "counts": {"diplomacy": 28, "plan": 97, "action": 22, "settle": 5}, "sha256": "837292a6b8cf688cca25efcdc27d294c9ee079b9b83c47690450b2bf502f80c7"}
+{"scene": "235-01", "turn": 2, "counts": {"diplomacy": 5, "plan": 155, "action": 5, "settle": 1}, "sha256": "0b30d19d053aa2e404a91ae7d143f2f6b00e1bab3e257e63aa33fc58f6518333"}
+{"scene": "235-01", "turn": 3, "counts": {"diplomacy": 5, "plan": 147, "action": 18, "settle": 3}, "sha256": "be61528f8265d7fd7c07a813e94d5c6559cf90a17b279f3fbf046805a95a3a24"}
+{"scene": "235-01", "turn": 4, "counts": {"diplomacy": 5, "plan": 148, "action": 24, "settle": 1}, "sha256": "95725aeb3db5956fdfb8b81506d4f3f8bce4609bfb2c3a5def3b41985d26345f"}

@@ -1,0 +1,403 @@
+--- a/source/remake/browser_runtime.py
++++ b/source/remake/browser_runtime.py
+@@ -168 +168 @@
+-                return self.session.industry_quote(**self._query(url, ('city','good','count','revision','direction')))
++                return self.session.industry_quote(**self._query(url, ('city','good','count','revision')))
+--- a/source/remake/campaign.py
++++ b/source/remake/campaign.py
+@@ -910,5 +910 @@
+-                            council = candidate.extension[strategy.KEY]
+-                            industry.synchronize(candidate,council)
+-                            if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
+-                                from . import merchandise
+-                                merchandise.policies(self,candidate,council['industry'])
++                            industry.synchronize(candidate,candidate.extension[strategy.KEY])
+@@ -1590,2 +1586 @@
+-            +southern_mission.in_transit_troops(state)
+-            +sum(f.get('crew',0) for f in state.extension.get('strategy_council',{}).get('fleets',{}).values()))
++            +southern_mission.in_transit_troops(state))
+--- a/source/remake/city_economy.py
++++ b/source/remake/city_economy.py
+@@ -308 +308 @@
+-def absent_troops(game, state, *, marching=None):
++def absent_troops(game, state):
+@@ -312 +312 @@
+-    absent = (_marching(game, state) if marching is None else marching) - diplomatic_envoys(state)
++    absent = _marching(game, state) - diplomatic_envoys(state)
+--- a/source/remake/industry.py
++++ b/source/remake/industry.py
+@@ -106 +106 @@
+-def initial(state,city,stage):
++def initial(state,city,stage,previous=None):
+@@ -111,0 +112,4 @@
++    if previous:
++        row['level'] = previous['level']
++        if previous['stock']:
++            change(row,strategy_economy.product(key),previous['stock'])
+@@ -128 +132 @@
+-            serial=1,planned=state.turn-1,losses={})
++            serial=1,planned=state.turn-1,losses={},totals={})
+@@ -137 +141 @@
+-            r = p['towns'][key]
++            r = p['towns'].setdefault(key,initial(state,state.cities[key],stage))
+@@ -141,3 +145,5 @@
+-                # Old inventory takes precedence over opening resource grants.
+-                require(old['stock']<=LIMIT)
+-                change(r,good,min(old['stock'],LIMIT-stock(r,good)))
++                extra = min(old['stock'],LIMIT-stock(r,good))
++                change(r,good,extra)
++                if extra<old['stock']:
++                    # Old inventory takes precedence over opening resource grants.
++                    require(old['stock']<=LIMIT)
+@@ -159,4 +164,0 @@
+-        if quarter(state)>row['season']:
+-            row.update(raised=0,season=quarter(state))
+-            row['mature']+=sum(n for q,n in row['brood'] if q<=row['season'])
+-            row['brood']=[a for a in row['brood'] if a[0]>row['season']]
+@@ -412,0 +415,2 @@
++    if p['stage']>=6:
++        merchandise.policies(game,state,p)
+@@ -415,0 +420,4 @@
++        if quarter(state)>r['season']:
++            r.update(raised=0,season=quarter(state))
++            r['mature']+=sum(n for q,n in r['brood'] if q<=r['season'])
++            r['brood']=[a for a in r['brood'] if a[0]>r['season']]
+@@ -434 +442,2 @@
+-def view(game,state,council,ports,*,marching=None):
++def view(game,state,council,ports):
++    from . import merchandise
+@@ -439 +448 @@
+-        absent = game._march_ids(state) if marching is None else marching
++        absent = game._march_ids(state)
+@@ -453 +462,2 @@
+-        return dict(cities=result,goods=list(goods(p)),prices=PRICE)
++        return dict(cities=result,goods=list(goods(p)),prices=PRICE,
++                    offers=merchandise.offers(game,state,p,holds))
+@@ -460 +470 @@
+-          'carrier','unclaimed','combat','notes','policy','serial','planned','losses'})
++          'carrier','unclaimed','combat','notes','policy','serial','planned','losses','totals'})
+@@ -474 +484 @@
+-    for table in ('unclaimed','losses'):
++    for table in ('unclaimed','losses','totals'):
+@@ -476,3 +485,0 @@
+-    for name in p['unclaimed']:
+-        owner,city,g=name.split('|')
+-        valid(owner in game.catalog.factions and city in state.cities and g in goods(p))
+@@ -500,2 +506,0 @@
+-        if len(r['cargo'])>1:
+-            valid(r['buyer']!=r['seller'] and r['cargo'][0]['good']!=r['cargo'][1]['good'])
+@@ -512,2 +516,0 @@
+-            if not r['returning']:
+-                valid(item['paid']==item['fee']*item['elapsed']//item['days'])
+@@ -519 +521,0 @@
+-                      and step['city'] in (edge['from'],edge['to'])
+@@ -554,6 +555,0 @@
+-            if w['good'] in RECIPES:
+-                valid(p['stage']>=4 and r['level']>=RECIPES[w['good']][0]
+-                      and w['inputs']==RECIPES[w['good']][3] and w['left']<=RECIPES[w['good']][1])
+-            else:
+-                valid(p['stage']>=5 and max(1,r['yard'])>=shipyards.TIERS[w['good']]
+-                      and w['left']<=shipyards.DAYS[w['good']])
+--- a/source/remake/industry_ai.py
++++ b/source/remake/industry_ai.py
+@@ -4 +4 @@
+-               payroll, shipyards)
++               payroll, shipyards, strategy)
+@@ -38,8 +38 @@
+-    requested=set(indexed)
+-    occupied=set()
+-    busy=set()
+-    for f in council['fleets'].values():
+-        occupied.add(f['base'])
+-        if f['mission']=='rebase':
+-            occupied.add(f['target'])
+-        busy.add(f['captain'])
++    requested={(k,g) for k,g in indexed}
+@@ -48 +41 @@
+-            if command_books.remaining(state,owner)<(1 if owner==state.player else 2) or owner in state.extension['pending_succession']:
++            if command_books.remaining(state,owner)<(1 if owner==state.player else 3) or owner in state.extension['pending_succession']:
+@@ -59 +51,0 @@
+-            budget=city.gold//10
+@@ -64 +56 @@
+-                n=min(budget//36,rank-r['raised'],r['mature'],ind.room(p,key,horse,indexed))
++                n=min(rank-r['raised'],r['mature'],ind.room(p,key,horse,indexed))
+@@ -76,14 +68 @@
+-            # A staffed shipyard can sell one surplus fighter to a friendly
+-            # harbour. No automatic military export from a player's warehouse.
+-            if (ports[key] and key in occupied and r['yard'] and owner!=state.player
+-                    and ind.region(key)[3] and not r['works'] and not stock(r,'fighter')
+-                    and (key,'fighter') not in requested):
+-                if r['yard']==1 and budget>=300:
+-                    ind.pay(state,city,r,300)
+-                    r['yard']=2
+-                    continue
+-                plan=shipyards.plans(state,p,key,ports[key],indexed)['fighter']
+-                if plan['eligible'] and plan['price']<=budget:
+-                    shipyards.construct(state,p,city,'fighter',plan)
+-                    continue
+-            if ports[key] and key not in occupied:
++            if ports[key] and not shipyards.berthed(council,key):
+@@ -91,0 +71 @@
++                    busy={f['captain'] for f in council['fleets'].values()}
+@@ -97 +77 @@
+-                if r['yard'] and not stock(r,choice) and not any(w['good']==choice for w in r['works']):
++                if r['yard'] and not stock(r,choice):
+@@ -99 +79 @@
+-                    if plan['eligible'] and plan['price']<=budget:
++                    if plan['eligible']:
+@@ -106,2 +86 @@
+-                    if ind.master(state,city,r,absent):
+-                        actor=r['master']
++                    r['master']=actor
+@@ -110 +88,0 @@
+-                        r['master']=actor
+@@ -122,2 +100 @@
+-                    source=p['towns'][src]
+-                    if not stock(source,need) or (s.owner==state.player and need not in source['exports']):
++                    if s.owner==state.player or not stock(p['towns'][src],need):
+@@ -128 +105 @@
+-                    if best['cash']+best['fee']+5<=min(120,budget) and best['days']<=90:
++                    if best['cash']+best['fee']<=120 and best['days']<=90:
+@@ -133 +110 @@
+-            if not r['level'] and budget>=150 and city.gold>=gold_floor+500 and metrics[key]['industry']>=200:
++            if not r['level'] and city.gold>=gold_floor+500 and metrics[key]['industry']>=200:
+@@ -136 +113 @@
+-            elif ports[key] and not r['yard'] and budget>=150 and city.gold>=gold_floor+500:
++            elif ports[key] and not r['yard'] and city.gold>=gold_floor+500:
+--- a/source/remake/merchandise.py
++++ b/source/remake/merchandise.py
+@@ -164,19 +163,0 @@
+-def harbour_capacity(game,state):
+-    """Index once per inquiry; a new order always starts a new read scope."""
+-    memo=ag.batch_cache(game,state)
+-    if 'harbours' not in memo:
+-        occupied=defaultdict(int)
+-        local=set()
+-        council=state.extension[strategy.KEY]
+-        for f in council['fleets'].values():
+-            occupied[f['base']]+=1
+-            local.add((f['owner'],f['base']))
+-            if f['mission']=='rebase':
+-                occupied[f['target']]+=1
+-        for order in council[ind.FIELD]['orders']:
+-            if order['cargo'][0]['good'] in strategy.HULLS and not order['returning']:
+-                occupied[order['target']]+=1
+-        memo['harbours']=(occupied,local)
+-    return memo['harbours']
+-
+-
+@@ -188,6 +169,3 @@
+-    if good in strategy.HULLS:
+-        occupied,stationed = harbour_capacity(game,state)
+-        slots = max(1,p['towns'][buyer.id]['yard'])
+-        if n!=1 or occupied.get(buyer.id,0)>=slots:
+-            return []
+-    if available(p,seller,good)<n or space(p,buyer,good,holds)<n:
++    if good in strategy.HULLS and n!=1:
++        return []
++    if quota(p,seller,buyer.owner,good)<n or space(p,buyer,good,holds)<n:
+@@ -200,8 +177,0 @@
+-    row=p['towns'][seller.id]
+-    if quota(p,seller,buyer.owner,good)<n:
+-        # A computer port can explicitly offer a spare ship after equipping its own fleet.
+-        if not (p['stage']>=7 and good=='fighter' and not local and seller.owner!=state.player
+-                and terms[0] in ('friendly','commerce') and row['yard']>=2
+-                and good not in row['exports'] and not row['used'].get(good)
+-                and stock(row,good)>=n and (seller.owner,seller.id) in stationed):
+-            return []
+@@ -264,9 +234,6 @@
+-def buyers(game,state,p,seller,good,n,holds,target=None):
+-    """Solicit nearby customers. Re-check treasury, demand and directed route at sale."""
+-    if available(p,seller,good)<n:
+-        return
+-    net = roads.network(game,state,seller.owner)
+-    adjacent = sorted({e.target for e in net.edges.values() if e.source==seller.id})
+-    for key in adjacent:
+-        buyer = state.cities[key]
+-        if target and target!=key or buyer.owner in ('neutral',seller.owner):
++def offers(game,state,p,holds):
++    # Keep the city panel small. Expand a full set for one inquiry on demand.
++    stores = suppliers(state,p)
++    result = {}
++    for key,c in state.cities.items():
++        if c.owner!=state.player:
+@@ -274,8 +241,12 @@
+-        if buyer.gold<500 or available(p,buyer,good)+holds.get((key,good),0)+n> (1 if good in strategy.HULLS else 3):
+-            continue
+-        for bid in quotes(game,state,p,buyer,seller,good,n,holds,barter=False):
+-            if buyer.gold>=500+bid['cash']+bid['fee']:
+-                yield bid
+-
+-
+-def inquiry(game,state,city_id,good,n,direction='buy'):
++        brief = {}
++        for g in ind.goods(p):
++            if space(p,c,g,holds)<=0:
++                continue
++            sources = [s.id for s in stores[g] if s.id!=key and quota(p,s,c.owner,g)>0]
++            if sources:
++                brief[g]=sources
++        result[key]=brief
++    return result
++
++
++def inquiry(game,state,city_id,good,n):
+@@ -283 +254 @@
+-    require(direction in ('buy','sell') and p and type(city_id) is str and city_id in state.cities and
++    require(p and type(city_id) is str and city_id in state.cities and
+@@ -289,2 +259,0 @@
+-        if direction=='sell':
+-            return list(buyers(game,state,p,c,good,n,holds))
+@@ -304 +273 @@
+-def dispatch(state,p,bid,escort=False,aid='',*,sale=False):
++def dispatch(state,p,bid,escort=False,aid=''):
+@@ -316 +285 @@
+-    command_books.spend(state,seller if sale else buyer,'strategy')
++    command_books.spend(state,buyer,'strategy')
+@@ -356,7 +325 @@
+-        sale = op=='sell'
+-        if sale:
+-            require(seller.id==city.id and not data['escort'] and not data['aid'] and
+-                    type(q.get('target')) is str and q['target'] in state.cities)
+-            choices = buyers(game,state,p,city,q['good'],q['amount'],ind.incoming(p),q['target'])
+-        else:
+-            choices = quotes(game,state,p,city,seller,q['good'],q['amount'],ind.incoming(p))
++        choices = quotes(game,state,p,city,seller,q['good'],q['amount'],ind.incoming(p))
+@@ -364,2 +327,2 @@
+-        require(op in ('buy','sell') and chosen,'報價或庫存已變動，請重新查價。')
+-        dispatch(state,p,chosen,data['escort'],data['aid'],sale=sale)
++        require(op=='buy' and chosen,'報價或庫存已變動，請重新查價。')
++        dispatch(state,p,chosen,data['escort'],data['aid'])
+@@ -399 +362 @@
+-            if not patrolled(game,state,owner,e.key):
++            if not patrolled(state,owner,e.key):
+@@ -415,6 +378,3 @@
+-def patrolled(game,state,owner,route):
+-    memo = ag.batch_cache(game,state)
+-    if 'patrols' not in memo:
+-        memo['patrols'] = {(f['owner'],f['route']) for f in state.extension[strategy.KEY]['fleets'].values()
+-                           if f['mission']=='patrol' and not f['remaining']}
+-    return (owner,route) in memo['patrols']
++def patrolled(state,owner,route):
++    return any(f['owner']==owner and f['mission']=='patrol' and not f['remaining'] and f['route']==route
++               for f in state.extension[strategy.KEY]['fleets'].values())
+@@ -426 +386 @@
+-        name = owner+'|'+key+'|'+g
++        name = owner+'|'+g
+@@ -432 +392 @@
+-            ind.count(p,'unclaimed',owner+'|'+key+'|grain',n-added)
++            ind.count(p,'unclaimed',owner+'|grain',n-added)
+@@ -451 +410,0 @@
+-    token = r['cargo'][1] if len(r['cargo'])>1 else None
+@@ -454,2 +413 @@
+-                   amount=first['amount'],cash=cash,paid=sum(a['paid'] for a in r['cargo']),
+-                   payment=token['good'] if token else '',units=token['amount'] if token else 0)
++                   amount=first['amount'],cash=cash,paid=sum(a['paid'] for a in r['cargo']))
+@@ -458 +416 @@
+-    for owner,k in ((r['buyer'],r['target']),(r['seller'],r['source'])):
++    for owner,k in {(r['buyer'],r['target']),(r['seller'],r['source'])}:
+@@ -463,13 +420,0 @@
+-    if p['unclaimed']:
+-        holds=ind.incoming(p)
+-        for name,count in list(p['unclaimed'].items()):
+-            owner,key,g=name.split('|')
+-            city=state.cities[key]
+-            if city.owner!=owner:
+-                continue
+-            n=min(count,space(p,city,g,holds))
+-            if n>0:
+-                put(state,p,owner,key,g,n)
+-                p['unclaimed'][name]-=n
+-                if not p['unclaimed'][name]:
+-                    del p['unclaimed'][name]
+--- a/source/remake/military_budget.py
++++ b/source/remake/military_budget.py
+@@ -36,3 +35,0 @@
+-    for f in state.extension.get('strategy_council',{}).get('fleets',{}).values():
+-        if f.get('crew'):
+-            totals[f['owner']] += f['crew']
+--- a/source/remake/military_map.py
++++ b/source/remake/military_map.py
+@@ -76,2 +76 @@
+-    marching = game._march_ids(state)
+-    absent = city_economy.absent_troops(game, state,marching=marching)
++    absent = city_economy.absent_troops(game, state)
+@@ -90 +89 @@
+-                council=strategy.view(game,state,routes,graph,marching=marching))
++                council=strategy.view(game,state,routes,graph))
+--- a/source/remake/session.py
++++ b/source/remake/session.py
+@@ -470 +470 @@
+-    def industry_quote(self, city, good, count, revision, direction='buy'):
++    def industry_quote(self, city, good, count, revision):
+@@ -476 +476 @@
+-            return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
++            return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count)))
+--- a/source/remake/shipyards.py
++++ b/source/remake/shipyards.py
+@@ -36 +35,0 @@
+-            state.soldiers['lost']+=f['crew']
+@@ -182,27 +180,0 @@
+-def defend(game,state,council):
+-    ships=council['fleets']
+-    threats=[f for f in ships.values() if f['mission']=='blockade']
+-    if not threats:
+-        return
+-    stationed=defaultdict(list)
+-    for f in ships.values():
+-        if not f['sealed'] and not f['mission'] and f['captain'] is not None:
+-            stationed[f['base']].append(f)
+-    routes=st.lanes(game,state)
+-    busy=game._march_ids(state)
+-    for enemy in threats:
+-        city=state.cities[enemy['target']]
+-        route=routes.get(enemy['route'])
+-        if (city.owner in ('neutral',state.player) or city.owner!=enemy['enemy']
+-                or st.other(route,city.id)!=enemy['base'] or city.grain<1000
+-                or not command_books.can_spend(state,city.owner)):
+-            continue
+-        guard=max((f for f in stationed[city.id] if not f['mission'] and f['captain'] not in busy
+-                   and f['owner']==city.owner and st.HULLS[f['hull']][4] in ('both',route['mode'])),
+-                  key=lambda f:st.fleet_strength(state,f),default=None)
+-        if guard:
+-            command_books.spend(state,city,'strategy')
+-            guard.update(mission='patrol',route=route['id'],target=enemy['base'],enemy=enemy['owner'],
+-                         remaining=max(1,ceil(route['days']/10)))
+-
+-
+@@ -281 +252,0 @@
+-                state.soldiers['lost']+=f['crew']
+--- a/source/remake/specialists.py
++++ b/source/remake/specialists.py
+@@ -48 +48 @@
+-def view(game, state, *, marching=None):
++def view(game, state):
+@@ -52,5 +52 @@
+-    if marching is None:
+-        workers = available(game,state,owner)
+-    else:
+-        away = marching | {u['id'] for side in ('attackers','defenders') for u in (state.battle or {}).get(side,())}
+-        workers = d._available(state,owner,d._owned_ids(state,owner),away)
++    workers = available(game,state,owner)
+--- a/source/remake/strategic_ai.py
++++ b/source/remake/strategic_ai.py
+@@ -1286,4 +1285,0 @@
+-    council=x.get('strategy_council',{})
+-    if council.get('industry',{}).get('stage',0)>=7:
+-        from . import industry_ai
+-        industry_ai.plan(campaign,state,council)
+--- a/source/remake/strategy.py
++++ b/source/remake/strategy.py
+@@ -50 +50 @@
+-def view(game, state, routes, graph, *, marching=None):
++def view(game, state, routes, graph):
+@@ -69 +69 @@
+-    return dict(industry=industry.view(game,state,state.extension.get(KEY,{}),ports,marching=marching),specialists=specialists.view(game,state,marching=marching),freight=freight,**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
++    return dict(industry=industry.view(game,state,state.extension.get(KEY,{}),ports),specialists=specialists.view(game,state),freight=freight,**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
+@@ -365,0 +366,3 @@
++    if stage>=7:
++        from . import industry_ai
++        industry_ai.plan(game,state,pool)
+@@ -367,2 +369,0 @@
+-        from . import shipyards
+-        shipyards.defend(game,state,pool)

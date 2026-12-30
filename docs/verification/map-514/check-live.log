@@ -1,0 +1,78 @@
+desktop [ 'mainland208-10', true, 208, 210, 0, 63 ]
+{
+  purusa: 47781,
+  nagara: 28675,
+  kabul: 28958,
+  kapisa: 30651,
+  balkh: 28572,
+  emshi: 72369,
+  termez: 21159,
+  dalverzin: 39931,
+  khovd: 359509,
+  orkhon: 299147,
+  tuul: 158656,
+  kerulen: 303497,
+  selenga: 250283,
+  zhangbei: 164171
+} outside [ 'iki' ] []
+live [
+  'realm_balkh',
+  {
+    purusa: 'realm_taxila',
+    nagara: 'realm_taxila',
+    kabul: 'realm_taxila',
+    kapisa: 'realm_taxila',
+    balkh: 'realm_balkh',
+    emshi: 'realm_balkh',
+    termez: 'realm_balkh',
+    dalverzin: 'realm_balkh',
+    khovd: 'realm_selenga',
+    orkhon: 'realm_selenga',
+    tuul: 'realm_zhangbei',
+    kerulen: 'realm_zhangbei',
+    selenga: 'realm_selenga',
+    zhangbei: 'realm_zhangbei'
+  },
+  0,
+  6,
+  16
+] []
+touch [ 'mainland208-10', true, 208, 210, 0, 63 ]
+{
+  purusa: 47781,
+  nagara: 28675,
+  kabul: 28958,
+  kapisa: 30651,
+  balkh: 28572,
+  emshi: 72369,
+  termez: 21159,
+  dalverzin: 39931,
+  khovd: 359509,
+  orkhon: 299147,
+  tuul: 158656,
+  kerulen: 303497,
+  selenga: 250283,
+  zhangbei: 164171
+} outside [ 'iki' ] []
+live [
+  'realm_selenga',
+  {
+    purusa: 'realm_taxila',
+    nagara: 'realm_taxila',
+    kabul: 'realm_taxila',
+    kapisa: 'realm_taxila',
+    balkh: 'realm_taxila',
+    emshi: 'realm_taxila',
+    termez: 'realm_taxila',
+    dalverzin: 'realm_taxila',
+    khovd: 'realm_selenga',
+    orkhon: 'realm_selenga',
+    tuul: 'realm_zhangbei',
+    kerulen: 'realm_zhangbei',
+    selenga: 'realm_selenga',
+    zhangbei: 'realm_zhangbei'
+  },
+  0,
+  6,
+  16
+] []

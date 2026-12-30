@@ -1,0 +1,14 @@
+e3e4b0fdc2ae88976e14d1f90ce6c0e8ff302eb7 wall 1037 jobs 12675 max browser start after build 14 last verify / browser-ui (touch-chromium, 1)
+campaign-rules last finish 845
+campaign-soak-replay last finish 652
+browser-ui last finish 994
+rules before, limited, rejected reorder 683 683 683
+replay before, limited 486 614
+browser start target True wall target True
+004e86ce9a3913354085af8e0f5b6a50f7b244f5 wall 1087 jobs 12074 max browser start after build 209 last verify / browser-ui (desktop-chromium, 4)
+campaign-rules last finish 802
+campaign-soak-replay last finish 645
+browser-ui last finish 1060
+rules before, limited, rejected reorder 615 669 704
+replay before, limited 416 521
+browser start target False wall target False

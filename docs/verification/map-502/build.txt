@@ -1,0 +1,5 @@
+Full sheets 48 added water vs 4.23 520892 event cells 3679
+national 230 fords {'retired': 32, 'unmatched': 4}
+GPKG [('seats', 4270), ('ports', 121), ('roads', 484), ('passes', 256), ('crossings', 489), ('piers', 134), ('ferries', 233), ('approaches', 6), ('lanes', 313), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 460), ('valleys', 3)]
+world 230 fords {'retired': 33, 'unmatched': 4}
+GPKG [('seats', 5890), ('ports', 145), ('roads', 569), ('passes', 256), ('crossings', 565), ('piers', 158), ('ferries', 233), ('approaches', 6), ('lanes', 328), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 460), ('valleys', 3)]

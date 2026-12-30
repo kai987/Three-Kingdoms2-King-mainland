@@ -1,0 +1,130 @@
+{
+  "badong": {
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 2386,
+          "state": 1548656693
+        },
+        "state": "b58266cacea3cccb44eeaf9c812de13f1fe3cea11584d308bdc18e1a3b7f109e",
+        "turn": 47
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 2437,
+          "state": 1109237591
+        },
+        "state": "bbf56213c80e90b4b4f08ebd5432a64ed00dd2c1442eaf85a91ef6e172c2ccb3",
+        "turn": 48
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 2499,
+          "state": 1034307443
+        },
+        "state": "ee58570da907aa97f89111cadaf0b7570ea4e427bd3de2b0d988a8f32a5ad525",
+        "turn": 49
+      }
+    ]
+  },
+  "guangling-211": {
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 584,
+          "state": 791627278
+        },
+        "state": "8f94e5c1eb86bd1f90fb21f376a5eda05b31d99a9c48ffbb05c34ebb8a1ac2fe",
+        "turn": 13
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 606,
+          "state": 4105581580
+        },
+        "state": "7d8a4e3bcebda5d4271e8e0136edc98da4e1584eb3e935b700f6a2eee410693f",
+        "turn": 14
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 639,
+          "state": 1060799399
+        },
+        "state": "83edc414772fa00b1ef5e4c7085f8bd76b6fc82fd69c4fc4509298c913a69afd",
+        "turn": 15
+      }
+    ]
+  },
+  "guangling-212": {
+    "receipt_tick": 120,
+    "expected_action": "start_return",
+    "legacy_action": "start_return",
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 281,
+          "state": 2314024603
+        },
+        "state": "55161d6aa32b55ac0b055cb3256b74b9262bc58f8d718697fdabe9790290ffd2",
+        "turn": 8
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 328,
+          "state": 3977110718
+        },
+        "state": "572088afd4d4cd9a2e4eafc3b4951c34a867cad303839f2e9550908e82c4c239",
+        "turn": 9
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 365,
+          "state": 1201613179
+        },
+        "state": "37676e8941771220539201731dca9d318a0f583b2f5b8cd0a1cfdeed5b933592",
+        "turn": 10
+      }
+    ]
+  },
+  "jiameng": {
+    "legacy_commands": [
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 204,
+          "state": 1587107928
+        },
+        "state": "8d3f44a5042fdcdd6c1b0ab95dca51b59c6d62ee2a5ba6022c30c3d5db651318",
+        "turn": 6
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 390,
+          "state": 3028911879
+        },
+        "state": "60dec134f06efcbd83071cccb2511b7e7952d6153c665273d6ce3dca9092ae17",
+        "turn": 7
+      },
+      {
+        "action": "observe_turn",
+        "rng": {
+          "draws": 400,
+          "state": 84861002
+        },
+        "state": "d57fa2b944a1f9d55b145ba7bf4017279e56da6d8438c78bfe437a1bae72de49",
+        "turn": 8
+      }
+    ],
+    "receipt_tick": 80
+  }
+}

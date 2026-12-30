@@ -1,0 +1,18 @@
+{
+  "mobei": {
+    "ends": 56,
+    "gradient": 81.7685
+  },
+  "ganges": {
+    "ends": 1,
+    "gradient": 120.2309
+  },
+  "elsewhere": {
+    "ends": 195,
+    "gradient": 119.1012
+  },
+  "world": {
+    "ends": 252,
+    "gradient": 115.7138
+  }
+}

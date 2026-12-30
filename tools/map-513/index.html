@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封面重绘与帝服像 · 三国</title>
+<style>
+:root{color-scheme:dark;--gold:#edcb86;--ink:#071513;--line:#435549;--light:#fff2d3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 3%,#16352f,transparent 50%),var(--ink);color:var(--light);font:16px/1.6 system-ui,sans-serif}
+main{width:min(1160px,94vw);margin:auto;padding:28px 0 44px}
+header,nav,.tools,.section{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2,b,.caption{font-family:"Songti SC","STSong",serif;letter-spacing:.07em}
+h1,h2{margin:0;font-size:clamp(21px,3.4vw,31px);font-weight:600}
+em{font:600 12px/1.6 system-ui;color:var(--gold);letter-spacing:.17em}
+small,footer{color:#bec9b7;font-size:14px}footer{margin-top:20px}
+a{color:var(--gold);text-underline-offset:4px}
+nav{margin:18px 0 14px}
+select,button{min-width:40px;min-height:40px;padding:7px 13px;border-radius:4px;font:inherit;color:var(--light);border:1px solid #65796d;background:#112b26;cursor:pointer}
+select{flex:1;min-width:0;width:0;font-weight:600}
+button:hover,select:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#canvas{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;border:1px solid #756447;background:#03110f}
+#canvas img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;user-select:none;pointer-events:none}
+#canvas.zoom{aspect-ratio:auto;height:clamp(320px,53vh,680px)}
+#canvas.zoom img{object-fit:none;object-position:var(--x) var(--y)}
+#after{clip-path:inset(0 0 0 var(--split))}
+#bar{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#ffe093;box-shadow:0 0 7px #0008;transform:translateX(-50%)}
+#bar:after{content:'‹  ›';display:grid;place-items:center;height:42px;width:42px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#10241fd9;border:1px solid #ffda95;color:#ffe6b6;border-radius:100%;font-size:22px}
+#compare{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#canvas:focus-within{outline:2px solid var(--gold)}
+.caption{position:absolute;top:12px;left:12px;background:#03140fe3;padding:.22em .8em;font-size:14px}
+.caption.right{left:auto;right:12px;color:#ffe0a7}
+.tools{margin-top:12px}
+.tools span{display:flex;gap:10px;align-items:center}
+.section{margin:36px auto 12px;padding-top:23px;border-top:1px solid var(--line)}
+#court{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+figure{margin:0;position:relative}
+figure img{width:100%;display:block;aspect-ratio:1;border:1px solid #907344}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+b{font-size:21px}
+figcaption img{width:48px;border-radius:50%}
+figcaption span{flex:1}
+figcaption a{font-size:14px}
+@media(max-width:650px){main{padding-top:15px}#court{grid-template-columns:1fr 1fr;gap:16px 10px}.tools small{order:3;width:100%}.tools span{font-size:14px}.caption{font-size:12px;top:6px}button,select{font-size:14px;padding:6px}figcaption img{width:39px}b{font-size:17px}select{padding:4px}h2{font-size:22px}header{gap:3px}.section{margin-top:25px}}
+</style>
+<main>
+<header><div><em>三国　／　5.13</em><h1>封面重绘对照</h1></div><small>208 幅　·　3840 × 2160　·　局部重绘合成</small></header>
+<nav><button id="prev" aria-label="上一幅">‹</button><select id="scene" aria-label="选择封面"></select><button id="next" aria-label="下一幅">›</button></nav>
+<div id="canvas" style="--split:38%">
+<img id="before" alt="原版封面"><img id="after" alt="重绘封面">
+<div class="caption">原版</div><div class="caption right">重绘</div><div id="bar"></div>
+<input type="range" id="compare" aria-label="拖动对比原版和重绘" min="0" max="100" value="38">
+</div>
+<div class="tools">
+<span><button id="zoom" aria-pressed="false">放大重绘区域</button><button id="whole">只看新版</button></span>
+<small id="status" aria-live="polite"></small>
+<a id="open" target="_blank" rel="noopener">打开 4K 图 ↗</a></div>
+<div class="section"><h2>帝服像</h2><small>点开大像或头像可查看原尺寸</small></div>
+<div id="court"></div>
+<footer>普通装束保留在游戏中。帝服按君主身份和国号启用，曹操一幅用于假想进程。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const court=[['0521','曹操','魏'],['0952','刘备','汉'],['0553','孙权','吴'],['0032','袁术','仲']];
+for(const [key,name,title] of court){
+ const fm='san14-candidate-'+key+'.webp';
+ const image=(path,desc)=>'<a target="_blank" rel="noopener" href="'+path+'"><img loading="lazy" alt="'+desc+'" src="'+path+'"></a>';
+ $('court').insertAdjacentHTML('beforeend','<figure>'+image('royal/'+fm,name+'帝服像')+'<figcaption>'+image('royal/thumb/'+fm,name+'头像')+'<span><b>'+name+'</b>　<small>'+title+'</small></span><a href="regular/'+fm+'" target="_blank" rel="noopener">旧像</a></figcaption></figure>');
+}
+const slider=$('compare'),stage=$('canvas'),select=$('scene');
+function split(){stage.style.setProperty('--split',slider.value+'%');$('whole').textContent=slider.value==='0'?'左右对比':'只看新版';$('bar').hidden=slider.value==='0'||slider.value==='100';stage.querySelector('.caption').hidden=slider.value==='0';stage.querySelector('.right').hidden=slider.value==='100'}
+slider.oninput=split;
+$('whole').onclick=()=>{slider.value=slider.value==='0'?50:0;split()};
+let current;
+function position(){
+ if(!current)return;
+ const width=stage.clientWidth,height=stage.clientHeight;
+ const offset=(size,screen,focus)=>Math.round(Math.max(screen-size,Math.min(0,screen/2-focus)))+'px';
+ stage.style.setProperty('--x',offset(3840,width,current.left+current.width/2));
+ stage.style.setProperty('--y',offset(2160,height,current.top+current.height/2));
+}
+$('zoom').onclick=()=>{
+ const on=stage.classList.toggle('zoom');
+ $('zoom').setAttribute('aria-pressed',String(on));$('zoom').textContent=on?'返回全图':'放大重绘区域';
+ position();
+};
+window.addEventListener('resize',position);
+async function init(){
+ const data=await (await fetch('frames.json')).json();
+ for(const row of data)select.add(new Option(String(row.n).padStart(3,'0')+'　'+row.title,row.n));
+ let token=0;
+ async function show(number){
+  const row=data.find(f=>f.n===number)||data.find(f=>f.n===52);
+  const request=++token;
+  select.value=row.n;history.replaceState(null,'','#'+row.n);
+  $('status').textContent='正在读取两幅图…';
+  const name=row.id+'.webp';
+  const pair=['old/','new/'].map(folder=>{const image=new Image();image.src=folder+name;return image});
+  try{
+   await Promise.all(pair.map(img=>img.decode()));
+   if(request!==token)return;
+   current=row;
+   $('before').src=pair[0].src;$('after').src=pair[1].src;$('open').href=pair[1].src;
+   position();
+   $('status').textContent='左右拖动对比　·　重绘范围 '+row.width+' × '+row.height;
+  }catch(err){if(request===token)$('status').textContent='未能加载该幅图片'}
+ }
+ $('prev').onclick=()=>show(data[(select.selectedIndex+data.length-1)%data.length].n);
+ $('next').onclick=()=>show(data[(select.selectedIndex+1)%data.length].n);
+ select.onchange=()=>show(+select.value);
+ await show(Number(location.hash.slice(1))||52);
+}
+init().catch(()=>{$('status').textContent='未能加载封面清单'});
+</script>
+</html>

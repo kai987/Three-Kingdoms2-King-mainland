@@ -1,0 +1,5 @@
+Restored missing cache files: 2900
+Recovered independently and matched: 2900
+Expected refusal: Refusing to overwrite: build/m510/lakes.zip
+Expected guard stop: Drift in map input: build/m510/lakes.zip
+Unchanged physical-v1.zip SHA-256 20882916fe8096c43dc536c2fd39250d712bb58cd202bce6e8f75c779a8c041a

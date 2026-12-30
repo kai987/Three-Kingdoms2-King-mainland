@@ -1,0 +1,212 @@
+diff --git a/source/remake/browser_runtime.py b/source/remake/browser_runtime.py
+index 1cee7950f..e9eaa5ea3 100644
+--- a/source/remake/browser_runtime.py
++++ b/source/remake/browser_runtime.py
+@@ -35,7 +35,7 @@ COMMANDS = frozenset(('new', 'strategy', 'persuade_officer', 'recruit_officer',
+                      'dispatch_transport', 'search_treasure', 'reward_officer',
+                      'sell_treasure', 'set_governor', 'set_treasury_policy',
+                      'develop_land','develop_industry','develop_population',
+-                     'develop_town','expand_granary','rebuild_city','relieve_city','epidemic_response','treat_officer','study_officer','trade_grain','regional_market_order','strategic_granary_order',
++                     'develop_town','expand_granary','rebuild_city','relieve_city','epidemic_response','treat_officer','study_officer','trade_grain','regional_market_order','strategic_granary_order','grain_policy',
+                      'transshipment_order', 'infrastructure_order', 'dispatch_road_relief', 'road_safety_exit', 'field_response',
+                      'buy_equipment','improve_prevention','set_facility_policy','equip_owned'))
+ 
+diff --git a/source/remake/facilities.py b/source/remake/facilities.py
+index 2014e22ca..943daa8e9 100644
+--- a/source/remake/facilities.py
++++ b/source/remake/facilities.py
+@@ -921,7 +921,8 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
+             gold_floor, grain_floor = reserves[key]
+             row, available = pool['cities'][key], min(budget, max(0, city.gold-gold_floor))
+             choice = None
+-            can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
++            can_trade = (policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
++                         and grain_rotation.policy(state, key) != 'manual')
+             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
+                 quote = _trade_quote(game, state, city, row['town'], 'buy', seats=seats)
+                 batch = quote['batch_grain']
+diff --git a/source/remake/grain_rotation.py b/source/remake/grain_rotation.py
+index 3b6d678b8..4b9f1ab19 100644
+--- a/source/remake/grain_rotation.py
++++ b/source/remake/grain_rotation.py
+@@ -63,14 +63,19 @@ def extract(lots, qty, *, purpose='fifo', now=0):
+         if not qty:
+             break
+     if qty:
++        # Commands are transactional. Fail closed on impossible cargo or quality.
+         raise ValueError('Insufficient grain of selected quality')
+     lots[:] = [r for r in lots if r[2]]
+     return result
+ 
+ 
+-def _site(game, key):
++def variety(game, key):
+     lon, lat = game.catalog.data['city_coordinates'][key]
+-    return dict(kind=int(lat < 33 and lon >= 98), lots=[], market=[], policy='auto',
++    return int(lat < 33 and lon >= 98)
++
++
++def _site(game, key):
++    return dict(kind=variety(game, key), lots=[], market=[], policy='auto',
+                 fraction=0, lost=0, exposed=0, bought=0, sold=0)
+ 
+ 
+@@ -283,7 +288,7 @@ def census(state):
+     return result
+ 
+ 
+-def validate(state):
++def validate(state, game=None):
+     data = ledger(state)
+     now = month(state)
+     if (type(data) is not dict or set(data) != {'version','period','traded','cities','loads'}
+@@ -313,6 +318,7 @@ def validate(state):
+         if (type(r) is not dict or r.keys() != fields or r['policy'] not in POLICIES
+                 or any(type(r[n]) is not int or not 0 <= r[n] <= 100_000_000 for n in nums)
+                 or r['kind'] > 1 or r['fraction'] >= SCALE or r['lost'] > r['exposed']
++                or game is not None and r['kind'] != variety(game,key)
+                 or check(r['lots']) != state.cities[key].grain
+                 or check(r['market']) != state.extension['grain_market'][key]['stock']):
+             raise ValueError(f'Grain ledger imbalance {key}')
+@@ -323,10 +329,12 @@ def validate(state):
+         raise ValueError(f'Invalid grain consignment {key} {cargo.get(key)} vs {sizes.get(key)}')
+ 
+ 
+-def advice(state, city, monthly, front):
++def advice(state, city, monthly, front, available=None):
+     from . import fiscal, strategic_granary
+     row = ledger(state)['cities'][city.id]
+-    stock = strategic_granary.available(state, city) - fiscal.commitments(state, city)[1]
++    if available is None:
++        available = strategic_granary.available(state, city)
++    stock = available - fiscal.commitments(state, city)[1]
+     months = {'auto':12, 'reserve':24, 'manual':12, 'sell':6}[row['policy']]
+     if front:
+         months = max(36, months)
+@@ -444,6 +452,14 @@ def field_return(state, side, qty):
+              unpack(state,'battle:'+side,qty))
+ 
+ 
++def warehouse(state, row, site, amount):
++    # Outstanding and captured consignments stay at the physical quay.
++    if ledger(state) and amount:
++        live = sum(row['balances'][k] for k in ('cargo','bank0','bank1','rations'))
++        pack(state, 'warehouse:'+site,
++             unpack(state, 'chain:'+str(row['id']), amount, remaining=live))
++
++
+ def inventory(state):
+     """Join transit lots to live carriers. Rebuild after a movement or change of custody."""
+     ext = state.extension
+@@ -471,6 +487,8 @@ def inventory(state):
+             sizes['fleet:'+key] = fleet['cargo']+fleet['provisions']
+     for key, qty in ext.get('operational_rules', {}).get('quay', {}).items():
+         sizes['quay:'+key] = qty
++    for key, node in ext.get('transport_infrastructure', {}).get('nodes', {}).items():
++        sizes['warehouse:'+key] = node['seized'] + node['unclaimed']
+     for key, job in ext.get('transport_infrastructure', {}).get('jobs', {}).items():
+         sizes['chain:'+key] = sum(job['balances'][k] for k in ('cargo','bank0','bank1','rations'))
+     for section in ('envoys','envoy_refunds'):
+@@ -491,3 +509,38 @@ def inventory(state):
+     for row in ext.get('battle_reinforcement_returns', ()):
+         sizes[support_id(row)] = row['grain']
+     return {k:v for k,v in sizes.items() if v}
++
++
++def outlook(game, state, city, capacity, troops, front, available):
++    """Read-only. Forecast today's batches with no receipts, withdrawals or future shocks."""
++    from . import granary_safety, operations, payroll
++    key = city.id
++    row = ledger(state)['cities'][key]
++    now = month(state)
++    lots = [lot[:] for lot in row['lots']]
++    bands = [0]*6
++    weight = 0
++    rice = 0
++    for date, kind, qty in lots:
++        bands[bisect_right(CUTS, now-date)] += qty
++        weight += qty*(now-date)
++        rice += (kind % 2)*qty
++    oldest = lots[0][0] if lots else None
++    projected = city.grain
++    fraction = row['fraction']
++    for start in range(now, now+12):
++        factor = exposure(game, state, key, capacity, projected, start, {})
++        n, fraction = decay(lots, start, factor, fraction)
++        projected -= n
++    needs = monthly_need(game, state, key, troops)
++    sell, send = advice(state, city, needs + payroll.monthly_due(state, city)['grain'], front, available)
++    site = granary_safety.site(state, key)
++    level = state.extension['public_granary']['levels'].get(key, 0)
++    residual = (100-10*level)*(100-15*site.get('fort',0))
++    fire = residual*(100+(100-site.get('durability',100))//2)//10000
++    return dict(policy=row['policy'], bands=bands, rice=rice, capacity=capacity,
++                age=round(weight/max(1,city.grain),1), oldest=[oldest//12, oldest%12+1] if oldest is not None else None,
++                projected=city.grain-projected, monthly=needs, loss=row['lost'], sold=row['sold'], bought=row['bought'],
++                sell=sell, transfer=max(0,send-sell), automatic=operations.allowed(state, city, 'grain'),
++                humidity=exposure(game,state,key,capacity,city.grain,now,{}), fire=fire,
++                durability=site.get('durability',100), fort=site.get('fort',0))
+diff --git a/source/remake/granary_planning.py b/source/remake/granary_planning.py
+index 1253a6f4f..cf5c77225 100644
+--- a/source/remake/granary_planning.py
++++ b/source/remake/granary_planning.py
+@@ -1,4 +1,5 @@
+ """Read-only nine-turn city forecasts and custody-aware route comparisons."""
++from . import grain_rotation
+ from collections import Counter, defaultdict
+ from hashlib import sha256
+ import json
+@@ -593,6 +594,9 @@ def view(game,state):
+     relays = [row for row in granary_relay.entries(state).values() if row['owner']==owner]
+     entries = {}
+     coordinated = reserve.enabled(state,'coordination')
++    if grain_rotation.ledger(state):
++        troops = city_economy.garrison_grain(game, state)
++        seats = public_granary.headquarters(game, state)
+     for key, forecast in plan.cities.items():
+         city, budget = state.cities[key],plan.budgets[key]
+         spec = profile(game,state,city,budget,forecast)
+@@ -616,6 +620,10 @@ def view(game,state):
+                                ending, receipts, getattr(forecast, 'storage_limit', logistics.LIMIT)),
+                            missing=gap[1]) for i,((income,due,receipts),ending,gap) in
+                            enumerate(zip(forecast.timeline,forecast.balances,forecast.gaps),1)])
++        if grain_rotation.ledger(state):
++            limit = public_granary.capacity(game, state, city, seats)
++            entries[key]['rotation'] = grain_rotation.outlook(
++                game, state, city, limit, troops, budget['front'] or budget['threatened'], account['available'])
+         if reserve.candidate(state):
+             demand = granary_demand.for_city(game, state, plan, key)
+             receipts = [dict(item, expected_date=None if item['status']=='blocked' else
+diff --git a/source/remake/public_granary.py b/source/remake/public_granary.py
+index 939cd9cbd..a58d6a474 100644
+--- a/source/remake/public_granary.py
++++ b/source/remake/public_granary.py
+@@ -174,7 +174,7 @@ def validate(game, state):
+     if pool['version'] == 2:
+         if 'rotation' in pool:
+             fields.add('rotation')
+-            grain_rotation.validate(state)
++            grain_rotation.validate(state, game)
+         fields.update(('safety', 'ai_turn'))
+     if set(pool) != fields:
+         raise ValueError('Public granary fields')
+diff --git a/source/remake/transport_infrastructure.py b/source/remake/transport_infrastructure.py
+index ab9356925..18c0fbfe6 100644
+--- a/source/remake/transport_infrastructure.py
++++ b/source/remake/transport_infrastructure.py
+@@ -535,6 +535,7 @@ def _finish(game,state,row,tick,city=None,reason='returned'):
+         for i,site in enumerate(row['banks']):
+             account=f'bank{i}'
+             stored=row['balances'][account]
++            grain_rotation.warehouse(state, row, site, stored)
+             _post(state,row,tick,'release_stock',account,'warehoused',stored)
+             ledger['nodes'][site]['unclaimed']+=stored
+         for account in ('cargo','rations'):
+@@ -757,6 +758,7 @@ def synchronize(game,state):
+                 row=ledger['jobs'][key]
+                 account=f"bank{row['banks'].index(site)}"
+                 seized=row['balances'][account]
++                grain_rotation.warehouse(state, row, site, seized)
+                 _post(state,row,tick,'seizure',account,'captured',seized)
+                 node['seized']+=seized
+                 row.update(cancel=True,blocked='permission')

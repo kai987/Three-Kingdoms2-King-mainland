@@ -1,0 +1,4 @@
+{"turn": 2, "owners": {"dingxiang": "neutral", "shangjun": "neutral"}, "commands": {"new": 1, "depart": 2, "end_turn": 1, "ai": 1, "arrivals": 3, "battle_place": 6, "battle_move": 6, "attack": 3, "siege_form": 3, "siege_orders": 22, "siege_step": 22, "settle": 2, "duel_action": 2, "battle_wait": 1}}
+{"turn": 3, "owners": {"dingxiang": "yuan_shao", "shangjun": "neutral"}, "commands": {"new": 1, "depart": 2, "end_turn": 2, "ai": 2, "arrivals": 5, "battle_place": 6, "battle_move": 6, "attack": 3, "siege_form": 3, "siege_orders": 22, "siege_step": 22, "settle": 3, "duel_action": 2, "battle_wait": 1}}
+{"turn": 4, "owners": {"dingxiang": "yuan_shao", "shangjun": "yuan_shao"}, "commands": {"new": 1, "depart": 2, "end_turn": 3, "ai": 3, "arrivals": 7, "battle_place": 6, "battle_move": 6, "attack": 3, "siege_form": 3, "siege_orders": 22, "siege_step": 22, "settle": 4, "duel_action": 2, "battle_wait": 1}}
+in transit and post-capture compact saves OK

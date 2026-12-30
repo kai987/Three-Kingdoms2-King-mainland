@@ -1,0 +1,2498 @@
+[
+ {
+  "n": 1,
+  "title": "184年起事前・張角傳道",
+  "id": "zhang-jiao",
+  "src": "game/assets/loading/history/4k/zhang-jiao.webp",
+  "small": "game/assets/loading/history/zhang-jiao.webp",
+  "before": "3cd124e1c75ca44ea0f102bb8cb9dffcf179d2373479972e3f519576a5f6a2bd",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 2,
+  "title": "184年・黃巾起義",
+  "id": "184-02",
+  "src": "game/assets/loading/history/4k/184-02.webp",
+  "small": "game/assets/loading/history/184-02.webp",
+  "before": "e964abd867b1c1c2fb010ccc74161142280435fc4e68c73e010b9ac9037d8ddc",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 3,
+  "title": "184年・長社，皇甫嵩火攻",
+  "id": "changshe",
+  "src": "game/assets/loading/history/4k/changshe.webp",
+  "small": "game/assets/loading/history/changshe.webp",
+  "before": "7d62810f785b1866582e6ec234f5e4a76c59c74ebbc2f8ec8a3569f99ee0f6c5",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 4,
+  "title": "184年・張角病逝",
+  "id": "record-101",
+  "src": "game/assets/loading/history/4k/record-101.webp",
+  "small": "game/assets/loading/history/record-101.webp",
+  "before": "e9af9175af7b3d3c38ab10e41dd3af994fb4208b4bb72e5d94b6756d261e497f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 5,
+  "title": "184年・廣宗，張梁戰死",
+  "id": "guangzong",
+  "src": "game/assets/loading/history/4k/guangzong.webp",
+  "small": "game/assets/loading/history/guangzong.webp",
+  "before": "71630faea61635990e052775051b6485643c8f2369a0d61cc228f983fe7cae84",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 6,
+  "title": "184年・涼州起兵",
+  "id": "record-003",
+  "src": "game/assets/loading/history/4k/record-003.webp",
+  "small": "game/assets/loading/history/record-003.webp",
+  "before": "9483d58c5fddf1947bd5c10bd710ba96ddea94674c81d33cdedbeb512724c57b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 7,
+  "title": "186年・韓遂奪取涼州兵權",
+  "id": "record-102",
+  "src": "game/assets/loading/history/4k/record-102.webp",
+  "small": "game/assets/loading/history/record-102.webp",
+  "before": "c8519a5253369a8fc940b36fad8632d669984d770d776bc85ad708ed5fac435e",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 8,
+  "title": "188年・劉焉奏請設州牧",
+  "id": "record-004",
+  "src": "game/assets/loading/history/4k/record-004.webp",
+  "small": "game/assets/loading/history/record-004.webp",
+  "before": "1f7ba19c5db9e660be67ebfdb85693730387182591c68cc4ba5636cc5ca6d0a6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 9,
+  "title": "188年6月 · 漢朝搖搖欲墜",
+  "id": "188-06",
+  "src": "game/assets/loading/history/4k/188-06.webp",
+  "small": "game/assets/loading/history/188-06.webp",
+  "before": "5dc08e31fd2870b5f7ffc11955f094491c083a1a9566efffa3826206c116b627",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 10,
+  "title": "188年・劉虞出鎮幽州",
+  "id": "record-005",
+  "src": "game/assets/loading/history/4k/record-005.webp",
+  "small": "game/assets/loading/history/record-005.webp",
+  "before": "9b04cfd5b0892593e9f40e32f176614518ed9001263c897e1ddb8441e1571aa4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 11,
+  "title": "189年・幽州平定張純之亂",
+  "id": "record-103",
+  "src": "game/assets/loading/history/4k/record-103.webp",
+  "small": "game/assets/loading/history/record-103.webp",
+  "before": "079b041ffde2606bae132950e6f7fe1bbe59c2f01184f322c80edfec6b702435",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 12,
+  "title": "189年・何進入宮，宦官設伏",
+  "id": "record-006",
+  "src": "game/assets/loading/history/4k/record-006.webp",
+  "small": "game/assets/loading/history/record-006.webp",
+  "before": "c923a61d3417cd81e9448c6fc5ed5e6792d10bb6ac3f99891c75f80eaa7b33fe",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 13,
+  "title": "189年・十常侍之亂",
+  "id": "record-104",
+  "src": "game/assets/loading/history/4k/record-104.webp",
+  "small": "game/assets/loading/history/record-104.webp",
+  "before": "379293b66cb05cb430ce46e8d111f4af3eedd7d849859afd9790720f25fd7270",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 14,
+  "title": "189年・董卓入洛",
+  "id": "record-105",
+  "src": "game/assets/loading/history/4k/record-105.webp",
+  "small": "game/assets/loading/history/record-105.webp",
+  "before": "c063f09ea112a630d5143bd6be3fdd4269740e16a3d10f63fb80276ba1a49301",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 15,
+  "title": "189年・董卓廢少帝",
+  "id": "record-007",
+  "src": "game/assets/loading/history/4k/record-007.webp",
+  "small": "game/assets/loading/history/record-007.webp",
+  "before": "9603f5a133da20f981aa7a08575924da22815ff1e69258eef44f64c736acac72",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 16,
+  "title": "189年・漢獻帝即位",
+  "id": "record-106",
+  "src": "game/assets/loading/history/4k/record-106.webp",
+  "small": "game/assets/loading/history/record-106.webp",
+  "before": "455d943c2911ec07644b6de60c4d83a475563cfc52c96b8862fe9d8406b9cb69",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 17,
+  "title": "190年・關東聯軍討董",
+  "id": "190-01",
+  "src": "game/assets/loading/history/4k/190-01.webp",
+  "small": "game/assets/loading/history/190-01.webp",
+  "before": "dbd5c41ed122c277a5c52e11a6f2c7e8c06e6d2cb9d1c08ef514352ea2549992",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 18,
+  "title": "190年・董卓遷都長安",
+  "id": "record-107",
+  "src": "game/assets/loading/history/4k/record-107.webp",
+  "small": "game/assets/loading/history/record-107.webp",
+  "before": "657fea83dcb83452c1bcde373e8855a80dfc075daeb1d2b289272c328ad65d31",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 19,
+  "title": "190年・汴水之戰，曹操遇伏",
+  "id": "record-009",
+  "src": "game/assets/loading/history/4k/record-009.webp",
+  "small": "game/assets/loading/history/record-009.webp",
+  "before": "17bf8e3887d1dda9a9ee9b7653f35d4b12c042d88ff4a26bb3f3d12fe6c68523",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 20,
+  "title": "191年・孫堅陽人破董軍",
+  "id": "record-108",
+  "src": "game/assets/loading/history/4k/record-108.webp",
+  "small": "game/assets/loading/history/record-108.webp",
+  "before": "14e4827d72670716aab5292e35123dd96d625bf149cc62450ec45209891bb455",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 21,
+  "title": "191年・孫堅進洛陽",
+  "id": "record-010",
+  "src": "game/assets/loading/history/4k/record-010.webp",
+  "small": "game/assets/loading/history/record-010.webp",
+  "before": "3221d6e32446fc4d146c2ef7a3d883160a618145b1fdca66b785015d7c53132f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 22,
+  "title": "191年・袁紹入主冀州",
+  "id": "record-109",
+  "src": "game/assets/loading/history/4k/record-109.webp",
+  "small": "game/assets/loading/history/record-109.webp",
+  "before": "e3705490db16c36ff6f957fa45900c2ca56ce8cca67a7567f41ce55cd83bfdf1",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 23,
+  "title": "191年10月 · 二袁的意圖",
+  "id": "191-10",
+  "src": "game/assets/loading/history/4k/191-10.webp",
+  "small": "game/assets/loading/history/191-10.webp",
+  "before": "ff6505bf2f685792cfb6b9129f8522b99a0a6e4d4c9c74739cdf1034fcb3dfbb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 24,
+  "title": "初平年間・孫堅進兵襄陽",
+  "id": "record-011",
+  "src": "game/assets/loading/history/4k/record-011.webp",
+  "small": "game/assets/loading/history/record-011.webp",
+  "before": "1b9ab36b86111596aba252e1870ff88432380f6a331b56f7c6cf8788ec23cafc",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 25,
+  "title": "191年・孫堅殞於峴山",
+  "id": "record-110",
+  "src": "game/assets/loading/history/4k/record-110.webp",
+  "small": "game/assets/loading/history/record-110.webp",
+  "before": "d7ab09c569778657aa89be4aaf029ff687f7442646b32462f9aa172cde862a17",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 26,
+  "title": "192年・王允與呂布誅董卓",
+  "id": "record-012",
+  "src": "game/assets/loading/history/4k/record-012.webp",
+  "small": "game/assets/loading/history/record-012.webp",
+  "before": "a412535a291b63b97810d09ed66cbcf9447b9a64ef60785d94de8e359a0caf8a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 27,
+  "title": "192年・李傕郭汜反攻長安",
+  "id": "record-111",
+  "src": "game/assets/loading/history/4k/record-111.webp",
+  "small": "game/assets/loading/history/record-111.webp",
+  "before": "ec182c235aa6d2996e3933f4bea104cfa128041a4217aad21cdbec944d78fed6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 28,
+  "title": "192年・曹操收編青州兵",
+  "id": "record-013",
+  "src": "game/assets/loading/history/4k/record-013.webp",
+  "small": "game/assets/loading/history/record-013.webp",
+  "before": "7846a055d838b17bac4bd8b32dc1e39d2ab9e636a8e6ccc1d9642aceb24b11b6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 29,
+  "title": "193年・曹操初征徐州",
+  "id": "record-112",
+  "src": "game/assets/loading/history/4k/record-112.webp",
+  "small": "game/assets/loading/history/record-112.webp",
+  "before": "ab72ba5f12a1c87fe876f86497a24dc7647bc2a46e6725fa2f83f37b22329864",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 30,
+  "title": "194年6月 · 群雄割據",
+  "id": "194-06",
+  "src": "game/assets/loading/history/4k/194-06.webp",
+  "small": "game/assets/loading/history/194-06.webp",
+  "before": "5f1e7946e0823920e21a5ac184afc54f08c76b9d6dde0cd1fd8588cc4f314d1f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 31,
+  "title": "194年・陳宮迎呂布入兗州",
+  "id": "record-014",
+  "src": "game/assets/loading/history/4k/record-014.webp",
+  "small": "game/assets/loading/history/record-014.webp",
+  "before": "cb1c1dd02cb158cd024b8a1023b48e7c29389fcd059f11f4908e9bf0e0c524fb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 32,
+  "title": "194年・曹操回師兗州",
+  "id": "record-113",
+  "src": "game/assets/loading/history/4k/record-113.webp",
+  "small": "game/assets/loading/history/record-113.webp",
+  "before": "1c36aa448c18bf8099ccf8e1036ce03bd032e8a4b9380aff2ab01dc1671ad615",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 33,
+  "title": "194年・兗州蝗災",
+  "id": "record-015",
+  "src": "game/assets/loading/history/4k/record-015.webp",
+  "small": "game/assets/loading/history/record-015.webp",
+  "before": "4dc8eb8eafe80cb2315c80d6df823774f706f4949fa43ff767385495ad42055e",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 34,
+  "title": "194年・關中與兗州大饑",
+  "id": "record-114",
+  "src": "game/assets/loading/history/4k/record-114.webp",
+  "small": "game/assets/loading/history/record-114.webp",
+  "before": "8d61a641a463b23bb139b1dd795664d5ebf7bd9c0e6e5a8405ef3b19cbffb25d",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 35,
+  "title": "194年・陶謙病逝",
+  "id": "record-194",
+  "src": "game/assets/loading/history/4k/record-194.webp",
+  "small": "game/assets/loading/history/record-194.webp",
+  "before": "4fa62376e0a1b9cc6f4d4b6895be2e4ece5693ff45b92f425c0e743f6a3a56db",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 36,
+  "title": "194年・劉備領徐州",
+  "id": "record-016",
+  "src": "game/assets/loading/history/4k/record-016.webp",
+  "small": "game/assets/loading/history/record-016.webp",
+  "before": "e5142f672292b9d92be7c3a4ac065f4e2cb341e86ffe79107803c8611bafd3cd",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 37,
+  "title": "195年・孫策渡江",
+  "id": "record-115",
+  "src": "game/assets/loading/history/4k/record-115.webp",
+  "small": "game/assets/loading/history/record-115.webp",
+  "before": "f12adc6ac3adc0bef5f4a9894c716ccb7ba7f3e31e153cba1da4a8faecc001be",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 38,
+  "title": "196年・曹操奉迎漢獻帝",
+  "id": "spring-town",
+  "src": "game/assets/loading/4k/spring-town.webp",
+  "small": "game/assets/loading/refined/spring-town.webp",
+  "before": "f738cdb5bc2c743cfc427923949e6acab0309e2aa332c19336cf29c3e846b6d2",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 39,
+  "title": "196年・漢獻帝遷都許縣",
+  "id": "196-06",
+  "src": "game/assets/loading/history/4k/196-06.webp",
+  "small": "game/assets/loading/history/196-06.webp",
+  "before": "8198be091f16e4a9024c70b4fba75abf8a06ab479d25ac6191135418691e9108",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 40,
+  "title": "196年・棗祗倡議屯田",
+  "id": "record-116",
+  "src": "game/assets/loading/history/4k/record-116.webp",
+  "small": "game/assets/loading/history/record-116.webp",
+  "before": "50fb024dfe4c188f904e44866709cdc0577477dcbf25988bbffae5304acdf067",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 41,
+  "title": "196年・許下屯田",
+  "id": "record-018",
+  "src": "game/assets/loading/history/4k/record-018.webp",
+  "small": "game/assets/loading/history/record-018.webp",
+  "before": "88c7d4d34833f30bea8c683d5f6d0d43f63bd452d3cd6bdc0030da0add4df634",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 42,
+  "title": "197年・張繡反擊曹營",
+  "id": "record-195",
+  "src": "game/assets/loading/history/4k/record-195.webp",
+  "small": "game/assets/loading/history/record-195.webp",
+  "before": "194e6084f4d337ea4036e43566c7db19500159ab0a43022e0290cf595f04c93e",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 43,
+  "title": "197年・典韋戰死宛城",
+  "id": "record-019",
+  "src": "game/assets/loading/history/4k/record-019.webp",
+  "small": "game/assets/loading/history/record-019.webp",
+  "before": "7fbaa4f4c1b90f91f4e1cd10c1088e489766ef1c38508d21fe4ee33fc82a72e4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 44,
+  "title": "197年・曹昂讓馬遇難",
+  "id": "record-117",
+  "src": "game/assets/loading/history/4k/record-117.webp",
+  "small": "game/assets/loading/history/record-117.webp",
+  "before": "e8f378f26efd2738960b826f3929b812f3e3c518cbd05c3ecfb8f0bdc7d82f92",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 45,
+  "title": "197年・袁術稱帝",
+  "id": "record-020",
+  "src": "game/assets/loading/history/4k/record-020.webp",
+  "small": "game/assets/loading/history/record-020.webp",
+  "before": "2db5134c12b11f57f9520722ec6a36781b3a0c214ed2f603b1cce864f343e72b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 46,
+  "title": "198年・曹操東征呂布",
+  "id": "record-118",
+  "src": "game/assets/loading/history/4k/record-118.webp",
+  "small": "game/assets/loading/history/record-118.webp",
+  "before": "cf5781add440a895b263b798d309120e381d102f95c6a7a916909c50cd7f9940",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 47,
+  "title": "198年・下邳，呂布被圍",
+  "id": "198-03",
+  "src": "game/assets/loading/history/4k/198-03.webp",
+  "small": "game/assets/loading/history/198-03.webp",
+  "before": "5f1930039c340e4f6a4877f9d152a9576bad2e425d676fb2cba82d6a44fcbb43",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 48,
+  "title": "199年・易京陷落，公孫瓚敗亡",
+  "id": "record-022",
+  "src": "game/assets/loading/history/4k/record-022.webp",
+  "small": "game/assets/loading/history/record-022.webp",
+  "before": "3bb71734000cfb81bd42825528ff96f58f203aa6f5a9237ad436fb66ac8e4452",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 49,
+  "title": "199年・劉備東行截袁術",
+  "id": "record-119",
+  "src": "game/assets/loading/history/4k/record-119.webp",
+  "small": "game/assets/loading/history/record-119.webp",
+  "before": "0e73631a772d350b25704f5d7eb41cea42278f30622ec1886d8078a3ee53da11",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 50,
+  "title": "199年・劉備誅車冑",
+  "id": "record-120",
+  "src": "game/assets/loading/history/4k/record-120.webp",
+  "small": "game/assets/loading/history/record-120.webp",
+  "before": "ebea21ac752a726418e0d3c8c931338c717212e6f43f9ff62195e5383cbe5644",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 51,
+  "title": "199年・劉備重據徐州",
+  "id": "record-023",
+  "src": "game/assets/loading/history/4k/record-023.webp",
+  "small": "game/assets/loading/history/record-023.webp",
+  "before": "0fec149791608c25eb2267a2839b87bf0834d2e586378a6e57b8e705059e2006",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 52,
+  "title": "200年・白馬之戰，萬眾取首",
+  "id": "baima",
+  "src": "game/assets/loading/history/4k/baima.webp",
+  "small": "game/assets/loading/history/baima.webp",
+  "before": "0a50b2ba1be97c406a2a308487e59b367bbfdd34f9df8bd58c25c87afd6df28a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 53,
+  "title": "200年・孫策遇刺",
+  "id": "record-123",
+  "src": "game/assets/loading/history/4k/record-123.webp",
+  "small": "game/assets/loading/history/record-123.webp",
+  "before": "6d5e5a098103e7f855742b0a7c64a03528f19a05b7e2818a3c8fa8ed54f5198f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 54,
+  "title": "200年・孫策託付江東，孫權繼位",
+  "id": "record-026",
+  "src": "game/assets/loading/history/4k/record-026.webp",
+  "small": "game/assets/loading/history/record-026.webp",
+  "before": "de60846acc66d178234b17205f0ff86b5c1a5627289ac2ba7282012e3479bc5d",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 55,
+  "title": "200年・官渡兩軍對峙",
+  "id": "record-122",
+  "src": "game/assets/loading/history/4k/record-122.webp",
+  "small": "game/assets/loading/history/record-122.webp",
+  "before": "950c7fd8332237c965d42d74446e12e0176091a5cea20b23d296e1e990179040",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 56,
+  "title": "200年・劉備初赴汝南",
+  "id": "record-124",
+  "src": "game/assets/loading/history/4k/record-124.webp",
+  "small": "game/assets/loading/history/record-124.webp",
+  "before": "bb524399170feb9ea59e53cf30eb1aa32a6f641c51ca02a3fb37262d0510e651",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 57,
+  "title": "200年・許攸夜投曹營",
+  "id": "record-121",
+  "src": "game/assets/loading/history/4k/record-121.webp",
+  "small": "game/assets/loading/history/record-121.webp",
+  "before": "b9aef54e0371627815c605bd0ea7f0c5b33ed8d083e48a745f670dbe0a82b903",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 58,
+  "title": "200年・夜襲烏巢",
+  "id": "200-01",
+  "src": "game/assets/loading/history/4k/200-01.webp",
+  "small": "game/assets/loading/history/200-01.webp",
+  "before": "1293dcde3771d6297f2ce254f44cb076a38f842e02471f4da7130e8b87da7170",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 59,
+  "title": "201年・劉備再赴汝南",
+  "id": "record-125",
+  "src": "game/assets/loading/history/4k/record-125.webp",
+  "small": "game/assets/loading/history/record-125.webp",
+  "before": "a4ee1d48cac2126ab4a9186d430d3957aebb57d85b93d017e0fd611f3bd7cb6e",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 60,
+  "title": "201年・劉備自汝南投奔劉表",
+  "id": "record-027",
+  "src": "game/assets/loading/history/4k/record-027.webp",
+  "small": "game/assets/loading/history/record-027.webp",
+  "before": "b5a55bbed99228497520ee959dd2b7cf11a8330cf9204a2d9b37e34d5202ead1",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 61,
+  "title": "202年・袁紹病逝",
+  "id": "record-028",
+  "src": "game/assets/loading/history/4k/record-028.webp",
+  "small": "game/assets/loading/history/record-028.webp",
+  "before": "96f7577da6f3a99659a677af924d8b3a633bedf9f4495925d4adbd9375d5072f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 62,
+  "title": "202年・袁氏繼嗣之爭",
+  "id": "record-126",
+  "src": "game/assets/loading/history/4k/record-126.webp",
+  "small": "game/assets/loading/history/record-126.webp",
+  "before": "d1baf62cd226dfce1094ba00701580489498ffb7ed287706f9d6607b12a4a54a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 63,
+  "title": "202年・袁譚袁尚爭河北",
+  "id": "202-06",
+  "src": "game/assets/loading/history/4k/202-06.webp",
+  "small": "game/assets/loading/history/202-06.webp",
+  "before": "2352389acb16ddcce44613e0b690329046aaaab3fcde358f6f66bdf8ad9b0e61",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 64,
+  "title": "202年・曹操北攻黎陽",
+  "id": "record-127",
+  "src": "game/assets/loading/history/4k/record-127.webp",
+  "small": "game/assets/loading/history/record-127.webp",
+  "before": "18db8038995cce8fe81f092759ab00d6482918aa9781823eafc44b10cf1b4464",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 65,
+  "title": "204年・曹操決水圍鄴",
+  "id": "record-030",
+  "src": "game/assets/loading/history/4k/record-030.webp",
+  "small": "game/assets/loading/history/record-030.webp",
+  "before": "7a9d8902819c2c7008b9cd033e29fc44e0ddb173854781484e4b6a6805cc70c3",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 66,
+  "title": "205年・南皮破袁譚",
+  "id": "record-128",
+  "src": "game/assets/loading/history/4k/record-128.webp",
+  "small": "game/assets/loading/history/record-128.webp",
+  "before": "a4c2dac23c742378abb5abe7401692403e489fbb2371fb9588efa12c039cebe9",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 67,
+  "title": "206年・開渠通運",
+  "id": "record-031",
+  "src": "game/assets/loading/history/4k/record-031.webp",
+  "small": "game/assets/loading/history/record-031.webp",
+  "before": "cdadb1a4ab3b8fd843cb2326b1a035d22b9500144132f82d2395202b7c88fa20",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 68,
+  "title": "207年・北征烏桓",
+  "id": "record-129",
+  "src": "game/assets/loading/history/4k/record-129.webp",
+  "small": "game/assets/loading/history/record-129.webp",
+  "before": "84327ce43a81719aaa6114b873d89b1c186f805c33f30e35b7fc3a7d77ffe300",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 69,
+  "title": "207年・白狼山，曹操北征烏桓",
+  "id": "winter-beacon",
+  "src": "game/assets/loading/4k/winter-beacon.webp",
+  "small": "game/assets/loading/refined/winter-beacon.webp",
+  "before": "d82627e31e5bce3be9dcf32b919df4f3edbd3697c2b92e214c304de7f3d5b94d",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 70,
+  "title": "207年・徐庶薦諸葛亮",
+  "id": "record-130",
+  "src": "game/assets/loading/history/4k/record-130.webp",
+  "small": "game/assets/loading/history/record-130.webp",
+  "before": "12cf283b198b0412ed3db34b54766f0a557dd8c0490d5fe4ac07c6b7f8e90088",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 71,
+  "title": "207年・三顧茅廬",
+  "id": "207-09",
+  "src": "game/assets/loading/history/4k/207-09.webp",
+  "small": "game/assets/loading/history/207-09.webp",
+  "before": "af355019c96095040c69e2959b1b9c2ea635d8199a5c1aecd3031dc85f877337",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 72,
+  "title": "207年・隆中對",
+  "id": "longzhong",
+  "src": "game/assets/loading/history/4k/longzhong.webp",
+  "small": "game/assets/loading/history/longzhong.webp",
+  "before": "617ec8cc790df610ac1d1e3c38476c583b369823f06326320e4b1025ab2c00a4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 73,
+  "title": "208年・孫權攻江夏，破黃祖",
+  "id": "record-033",
+  "src": "game/assets/loading/history/4k/record-033.webp",
+  "small": "game/assets/loading/history/record-033.webp",
+  "before": "6470b8bdcfb61391c21ffdb2d9e817cbd971f77ce5f271adb30ed9c606a6cd5c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 74,
+  "title": "208年・劉表病逝",
+  "id": "record-131",
+  "src": "game/assets/loading/history/4k/record-131.webp",
+  "small": "game/assets/loading/history/record-131.webp",
+  "before": "d235a2b206d5a4f6ed120374e1f4fd1ae9b7e0ace9eb1ad4f92aebe74555b940",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 75,
+  "title": "208年・劉備攜民南行",
+  "id": "record-034",
+  "src": "game/assets/loading/history/4k/record-034.webp",
+  "small": "game/assets/loading/history/record-034.webp",
+  "before": "cd97c3531f9552a51b77ee1d0ee9e21e961a0d58963dde6e839bd480f42ab2c2",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 76,
+  "title": "208年・曹軍長坂追擊",
+  "id": "record-132",
+  "src": "game/assets/loading/history/4k/record-132.webp",
+  "small": "game/assets/loading/history/record-132.webp",
+  "before": "34982a97c0addbc2a0f6e7b56737c148e005ab9fd860a565774b5876939531c4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 77,
+  "title": "208年・曹操南征荊州",
+  "id": "river-dusk",
+  "src": "game/assets/loading/4k/river-dusk.webp",
+  "small": "game/assets/loading/refined/river-dusk.webp",
+  "before": "e337940a7dcdcb75276b009fd5c9bfec1bd2c73ac199958761845dd54976142c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 78,
+  "title": "208年・劉琮降曹，荊州易主",
+  "id": "record-036",
+  "src": "game/assets/loading/history/4k/record-036.webp",
+  "small": "game/assets/loading/history/record-036.webp",
+  "before": "b8584a1bbbeee066bb3169aa2f96196d7565510f1af11725df08c808d322b7c0",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 79,
+  "title": "208年・長坂，趙雲護主脫險",
+  "id": "changban",
+  "src": "game/assets/loading/history/4k/changban.webp",
+  "small": "game/assets/loading/history/changban.webp",
+  "before": "7be83914d17e3615809170f39c163e82a2e8ad9942372f37d18ac8eb6850ffef",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 80,
+  "title": "208年・張飛長坂斷後",
+  "id": "record-134",
+  "src": "game/assets/loading/history/4k/record-134.webp",
+  "small": "game/assets/loading/history/record-134.webp",
+  "before": "c30f7aa3f8a05bc9dd99fdef69636a1e5c1e89cd464f4071744db38bfbf0da79",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 81,
+  "title": "208年・關羽引舟接應",
+  "id": "record-135",
+  "src": "game/assets/loading/history/4k/record-135.webp",
+  "small": "game/assets/loading/history/record-135.webp",
+  "before": "7580e746dec890e8bcf2cb922b286e5ab7af3ded9086ea40c35bc90f6c583e08",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 82,
+  "title": "208年・曹操進據江陵",
+  "id": "record-133",
+  "src": "game/assets/loading/history/4k/record-133.webp",
+  "small": "game/assets/loading/history/record-133.webp",
+  "before": "450e6fa664c66e957c9b89546019061c97547ab7c582cfed6375e0bd06250fcb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 83,
+  "title": "208年・魯肅會劉備",
+  "id": "record-136",
+  "src": "game/assets/loading/history/4k/record-136.webp",
+  "small": "game/assets/loading/history/record-136.webp",
+  "before": "9079a8b201ee3a7851bda6cfe754c1ddbb24303194194a4c76d978fab3826c09",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 84,
+  "title": "208年・孔明使吳",
+  "id": "record-038",
+  "src": "game/assets/loading/history/4k/record-038.webp",
+  "small": "game/assets/loading/history/record-038.webp",
+  "before": "0a4f421dcdf655c8b8a16fcd504ebb85164dfd315f8f3349ec015d99065b2dde",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 85,
+  "title": "208年・孫劉締盟",
+  "id": "record-137",
+  "src": "game/assets/loading/history/4k/record-137.webp",
+  "small": "game/assets/loading/history/record-137.webp",
+  "before": "6d96216d9bab7b96a284785024e4fc3a4af321bf332675c0f5184d450d74e2f6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 86,
+  "title": "208年・曹軍南下，軍中疫起",
+  "id": "record-040",
+  "src": "game/assets/loading/history/4k/record-040.webp",
+  "small": "game/assets/loading/history/record-040.webp",
+  "before": "5ad6cb1d6c9e919bbb5a8d7d2ac4c2fdf76ab8745b65635c44b304b49edd9c9f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 87,
+  "title": "208年・程普領右部督",
+  "id": "record-196",
+  "src": "game/assets/loading/history/4k/record-196.webp",
+  "small": "game/assets/loading/history/record-196.webp",
+  "before": "d426c5952bf158b59fe79e997958dd5c1d1c6898f52bdfb1a67e32c0163d47ce",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 88,
+  "title": "208年・黃蓋詐降",
+  "id": "record-138",
+  "src": "game/assets/loading/history/4k/record-138.webp",
+  "small": "game/assets/loading/history/record-138.webp",
+  "before": "70b8b6f6a6103d500f6a8a6e981e7c953eff656f4eb650485b11917e7d0e595b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 89,
+  "title": "208年・赤壁，周瑜督戰",
+  "id": "red-fleet",
+  "src": "game/assets/loading/4k/red-fleet.webp",
+  "small": "game/assets/loading/refined/red-fleet.webp",
+  "before": "50a0820073ecc5a742f347f92ab76765bd9dbb133740926faf79181aaa2ab3cb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 90,
+  "title": "208年・赤壁，黃蓋火攻",
+  "id": "208-10",
+  "src": "game/assets/loading/history/4k/208-10.webp",
+  "small": "game/assets/loading/history/208-10.webp",
+  "before": "5561b9685e310af9106627c422606429ed808d15a485a28c047773c117ef7254",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 91,
+  "title": "208年・曹操敗走華容道",
+  "id": "record-042",
+  "src": "game/assets/loading/history/4k/record-042.webp",
+  "small": "game/assets/loading/history/record-042.webp",
+  "before": "b4bcdbaba5c25576097831ca9409b001ee8e9cc337d46947effa568abd56faaa",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 92,
+  "title": "208年・周瑜、程普爭江陵",
+  "id": "record-043",
+  "src": "game/assets/loading/history/4k/record-043.webp",
+  "small": "game/assets/loading/history/record-043.webp",
+  "before": "3621e1c593c17bb7d6a9d592e11033bc5fe5645b4bece8edfc5890708a73ad3c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 93,
+  "title": "209年・劉備南征荊南四郡",
+  "id": "record-044",
+  "src": "game/assets/loading/history/4k/record-044.webp",
+  "small": "game/assets/loading/history/record-044.webp",
+  "before": "22779f0dd3cee2f664eb58147512549caf8b180bcb7db6f6e71934d911aa14d9",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 94,
+  "title": "209年・孫劉聯姻",
+  "id": "record-045",
+  "src": "game/assets/loading/history/4k/record-045.webp",
+  "small": "game/assets/loading/history/record-045.webp",
+  "before": "191644223b23b7f1ccb21c5f5342c8a796be14ea7e5a74e12d7992af5dfe7274",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 95,
+  "title": "211年・潼關，馬超迎戰曹操",
+  "id": "211-07-tongguan",
+  "src": "game/assets/loading/history/4k/211-07-tongguan.webp",
+  "small": "game/assets/loading/history/211-07-tongguan.webp",
+  "before": "1ec3ca0907bff8999902d41da9a32683e6b345b0296512ddea13e21bbf9008b8",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 96,
+  "title": "211年・曹操與韓遂陣前敘舊",
+  "id": "record-047",
+  "src": "game/assets/loading/history/4k/record-047.webp",
+  "small": "game/assets/loading/history/record-047.webp",
+  "before": "b130a1934a1d142110956eeebf102dead8a60387d15224e5b0c77f54af4ddf2c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 97,
+  "title": "211年・馬超疑韓遂",
+  "id": "record-198",
+  "src": "game/assets/loading/history/4k/record-198.webp",
+  "small": "game/assets/loading/history/record-198.webp",
+  "before": "0e1a94d1aaebd53921ad9a2d6a219f3bb41e2fbd05242e89f0ef557c460830d0",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 98,
+  "title": "211年・劉璋迎劉備入蜀",
+  "id": "record-048",
+  "src": "game/assets/loading/history/4k/record-048.webp",
+  "small": "game/assets/loading/history/record-048.webp",
+  "before": "7d456ae7f65f6e63305bb2ef7a79f918cf50c4bc5f9891e9bf71466913492199",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 99,
+  "title": "212年・劉備駐葭萌",
+  "id": "record-139",
+  "src": "game/assets/loading/history/4k/record-139.webp",
+  "small": "game/assets/loading/history/record-139.webp",
+  "before": "626e87f0190073fe76de122f6f3a1535a2b2a5729e16fac0f6df277aed046e48",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 100,
+  "title": "212年・劉備與劉璋決裂",
+  "id": "record-140",
+  "src": "game/assets/loading/history/4k/record-140.webp",
+  "small": "game/assets/loading/history/record-140.webp",
+  "before": "4318d7e7f8112b4b6d52e6819f90e907ae9a714b9e99d62159ebc13e07cb85be",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 101,
+  "title": "212年・劉備進兵益州",
+  "id": "212-12",
+  "src": "game/assets/loading/history/4k/212-12.webp",
+  "small": "game/assets/loading/history/212-12.webp",
+  "before": "ac659d1bf3cde5682fe8c82e6d49ff618444cdc9bb4bbf69a4539e44ce6fc768",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 102,
+  "title": "213年・濡須對峙，孫權觀軍",
+  "id": "record-051",
+  "src": "game/assets/loading/history/4k/record-051.webp",
+  "small": "game/assets/loading/history/record-051.webp",
+  "before": "9f54a511d2f0bffbae2b780ca6d0f8a37bc7d412e4336e3ae2cda39e608f3055",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 103,
+  "title": "213年・曹操受封魏公",
+  "id": "record-143",
+  "src": "game/assets/loading/history/4k/record-143.webp",
+  "small": "game/assets/loading/history/record-143.webp",
+  "before": "5bd0a6146170b6990a1674f6eb6ac569289d2e8fd172b706483e2334b143d1f6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 104,
+  "title": "213年・劉備圍雒城",
+  "id": "record-141",
+  "src": "game/assets/loading/history/4k/record-141.webp",
+  "small": "game/assets/loading/history/record-141.webp",
+  "before": "fb61cff1e0247ae047e637b1ce4ecd5c4bb723a4996b4b055f1c5d0afa9d5617",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 105,
+  "title": "建安年間・龐統中矢",
+  "id": "record-050",
+  "src": "game/assets/loading/history/4k/record-050.webp",
+  "small": "game/assets/loading/history/record-050.webp",
+  "before": "f359a7bb02fed77f083d38f7a82973f5bb3b937b2075be2fc0e419c340366832",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 106,
+  "title": "214年・劉璋獻成都",
+  "id": "record-142",
+  "src": "game/assets/loading/history/4k/record-142.webp",
+  "small": "game/assets/loading/history/record-142.webp",
+  "before": "ba9022f2b06a1ac4508ed1742be2b47582d0a5ba11c0fd27d15d10aedaf05d8b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 107,
+  "title": "215年・曹操夜取陽平關",
+  "id": "record-052",
+  "src": "game/assets/loading/history/4k/record-052.webp",
+  "small": "game/assets/loading/history/record-052.webp",
+  "before": "60f8e7e9ae65d67d35bc3ff6d93bcebd63b3d1aae50a35569efcda8c72f27c2e",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 108,
+  "title": "215年・曹操進漢中",
+  "id": "record-144",
+  "src": "game/assets/loading/history/4k/record-144.webp",
+  "small": "game/assets/loading/history/record-144.webp",
+  "before": "a4d9088f83fb027e99dbe1b795722b5d762489b09faa21bfaf3a28aa272df187",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 109,
+  "title": "215年・孫劉爭奪荊州",
+  "id": "record-145",
+  "src": "game/assets/loading/history/4k/record-145.webp",
+  "small": "game/assets/loading/history/record-145.webp",
+  "before": "1670081af07cbe56db009df65a595bf0e97f0e99835193ef49427fcbb79d9271",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 110,
+  "title": "215年・湘水劃界，兩家分荊州",
+  "id": "record-053",
+  "src": "game/assets/loading/history/4k/record-053.webp",
+  "small": "game/assets/loading/history/record-053.webp",
+  "before": "0fe71fc96c6e97093c324b5c37351b571708ae5a2fa30c040668215905e1c692",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 111,
+  "title": "215年・逍遙津，張遼突陣",
+  "id": "xiaoyao",
+  "src": "game/assets/loading/history/4k/xiaoyao.webp",
+  "small": "game/assets/loading/history/xiaoyao.webp",
+  "before": "40c1de181e02d42378d8180b6b9d73c398c76f28c8b78c2cf2e964448d6d1444",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 112,
+  "title": "215年・合肥撤軍，孫權躍津",
+  "id": "215-08",
+  "src": "game/assets/loading/history/4k/215-08.webp",
+  "small": "game/assets/loading/history/215-08.webp",
+  "before": "b113c16ce94da1acf6adc9c852c1ab971f0f5899af968c452d990a04d035df57",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 113,
+  "title": "215年・張魯歸降，府庫交曹",
+  "id": "record-055",
+  "src": "game/assets/loading/history/4k/record-055.webp",
+  "small": "game/assets/loading/history/record-055.webp",
+  "before": "d5a116955e5f8a86baabb8fcf0e5e378705c8e0fb61f596d07b2ef15ed059822",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 114,
+  "title": "216年・曹操進位魏王",
+  "id": "record-146",
+  "src": "game/assets/loading/history/4k/record-146.webp",
+  "small": "game/assets/loading/history/record-146.webp",
+  "before": "86c9504e6268c88de72c1c47ca68b4f61bc2afd4fb1b4f02da24c5cd41447aea",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 115,
+  "title": "217年・劉備與法正籌謀漢中",
+  "id": "record-056",
+  "src": "game/assets/loading/history/4k/record-056.webp",
+  "small": "game/assets/loading/history/record-056.webp",
+  "before": "ff95065903e126a11420fe627b8d99b872f0d9b1e85341ac1f3c13a43c9758b6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 116,
+  "title": "217年・北方大疫",
+  "id": "record-147",
+  "src": "game/assets/loading/history/4k/record-147.webp",
+  "small": "game/assets/loading/history/record-147.webp",
+  "before": "2562f8742e8ab97afd1756e10707744da1e480bcd92bf8d520f769c010196bf4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 117,
+  "title": "218年・劉備進取漢中",
+  "id": "record-148",
+  "src": "game/assets/loading/history/4k/record-148.webp",
+  "small": "game/assets/loading/history/record-148.webp",
+  "before": "6e3992108cbb1da92b63a3e6e373e769a257375945e03293ad8a6faf08444dff",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 118,
+  "title": "218年・侯音據宛",
+  "id": "record-149",
+  "src": "game/assets/loading/history/4k/record-149.webp",
+  "small": "game/assets/loading/history/record-149.webp",
+  "before": "e293550b7cd7e802eb95a56165f75435791164a7818377e0aadaa176016747ea",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 119,
+  "title": "219年・定軍山，黃忠出擊",
+  "id": "217-07",
+  "src": "game/assets/loading/history/4k/217-07.webp",
+  "small": "game/assets/loading/history/217-07.webp",
+  "before": "85fdfb59543a561d3845712fd9d87ea24892cb6d34d70cfeb86ca7af027d29e5",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 120,
+  "title": "219年・曹仁平定宛城",
+  "id": "record-058",
+  "src": "game/assets/loading/history/4k/record-058.webp",
+  "small": "game/assets/loading/history/record-058.webp",
+  "before": "3485f7dc1be8fb73e69d844f5f95a3eebe3dbce4aae6363a6c2056d599d979c6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 121,
+  "title": "219年・曹操撤出漢中",
+  "id": "record-150",
+  "src": "game/assets/loading/history/4k/record-150.webp",
+  "small": "game/assets/loading/history/record-150.webp",
+  "before": "4e9bb55ad511da4dcab6b2a8ed4cc2f7abc2302421ea8653ffca5368a06278b6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 122,
+  "title": "219年・劉備進位漢中王",
+  "id": "record-061",
+  "src": "game/assets/loading/history/4k/record-061.webp",
+  "small": "game/assets/loading/history/record-061.webp",
+  "before": "02f37a1a792b61cf6ff4cb19837888db6dcef0edc1366922df5c7f9a0e0bb917",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 123,
+  "title": "219年・關羽北攻襄樊",
+  "id": "record-151",
+  "src": "game/assets/loading/history/4k/record-151.webp",
+  "small": "game/assets/loading/history/record-151.webp",
+  "before": "fe34f91d5a917ce52cf35c1b4035bf9c2635e629bfcb154ed3a71234d23df171",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 124,
+  "title": "219年・漢水暴漲",
+  "id": "record-199",
+  "src": "game/assets/loading/history/4k/record-199.webp",
+  "small": "game/assets/loading/history/record-199.webp",
+  "before": "ba587de0462f8570bda4d5a49a589c886ef74776793ab21209e8959476ba7f20",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 125,
+  "title": "219年・樊城，水淹七軍",
+  "id": "219-07",
+  "src": "game/assets/loading/history/4k/219-07.webp",
+  "small": "game/assets/loading/history/219-07.webp",
+  "before": "8febd41b2a98ea4d87acf1a3bf3ee920da550c8841a35ab54fa47741b8776c23",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 126,
+  "title": "219年・呂蒙白衣渡江",
+  "id": "white-robes",
+  "src": "game/assets/loading/history/4k/white-robes.webp",
+  "small": "game/assets/loading/history/white-robes.webp",
+  "before": "8f4f4672b243085aa56c4ed64cbf55359dd5c0855b873db81b77628b4bb55ce7",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 127,
+  "title": "219年・關羽敗走麥城",
+  "id": "record-152",
+  "src": "game/assets/loading/history/4k/record-152.webp",
+  "small": "game/assets/loading/history/record-152.webp",
+  "before": "73d3017f4c99f980f04795f84f8fc3d4ca40754e1c4d1b9697125d0c9956432f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 128,
+  "title": "220年・曹操病逝",
+  "id": "record-153",
+  "src": "game/assets/loading/history/4k/record-153.webp",
+  "small": "game/assets/loading/history/record-153.webp",
+  "before": "7d635f7566e69cac8d3556176ee1a9b8433e0ab40fa3c6b5244170dcbe68e144",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 129,
+  "title": "220年・曹丕受禪，魏代漢",
+  "id": "record-062",
+  "src": "game/assets/loading/history/4k/record-062.webp",
+  "small": "game/assets/loading/history/record-062.webp",
+  "before": "2f5f45f4c5a3bf6ebe51df30a9df611ead94b65c2d916156d766a7036306c22a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 130,
+  "title": "221年・劉備成都稱帝",
+  "id": "record-154",
+  "src": "game/assets/loading/history/4k/record-154.webp",
+  "small": "game/assets/loading/history/record-154.webp",
+  "before": "e4dae6d38238d1a0fe427e18b0b1d464b4fb783096954b34ed7b904774571643",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 131,
+  "title": "221年7月 · 夷陵前夕",
+  "id": "221-07",
+  "src": "game/assets/loading/history/4k/221-07.webp",
+  "small": "game/assets/loading/history/221-07.webp",
+  "before": "59ae2b3daf7c2e31eba26f292d2f9cd2b359c453faf4fe16e95a670720acd5a2",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 132,
+  "title": "222年・夷陵，陸遜火燒連營",
+  "id": "yiling",
+  "src": "game/assets/loading/history/4k/yiling.webp",
+  "small": "game/assets/loading/history/yiling.webp",
+  "before": "9a21515abd5c25f26865050d779210b69154441095106d185cb3a2a832854c17",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 133,
+  "title": "223年・永安託孤，孔明受命",
+  "id": "record-064",
+  "src": "game/assets/loading/history/4k/record-064.webp",
+  "small": "game/assets/loading/history/record-064.webp",
+  "before": "45764a39069a33af5a91d988c0eb82309f651dcdc6cd79a60c482208a68d1587",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 134,
+  "title": "223年・諸葛亮輔政",
+  "id": "record-155",
+  "src": "game/assets/loading/history/4k/record-155.webp",
+  "small": "game/assets/loading/history/record-155.webp",
+  "before": "0b21f32be23ce2cf58fc764849a2acac5a9641e726931a6bceb5cf4b5e295f07",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 135,
+  "title": "223年・鄧芝使吳",
+  "id": "record-065",
+  "src": "game/assets/loading/history/4k/record-065.webp",
+  "small": "game/assets/loading/history/record-065.webp",
+  "before": "0d79a9cda1869305237532f14761bdfce3b2e9df1f3d003688ec234fb7690ffe",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 136,
+  "title": "223年・蜀吳復交",
+  "id": "record-200",
+  "src": "game/assets/loading/history/4k/record-200.webp",
+  "small": "game/assets/loading/history/record-200.webp",
+  "before": "47b34b190787342a7d69add2dbb8e745ccb0962b1fa8867a18754a3222562e72",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 137,
+  "title": "225年・諸葛亮南征",
+  "id": "225-07",
+  "src": "game/assets/loading/history/4k/225-07.webp",
+  "small": "game/assets/loading/history/225-07.webp",
+  "before": "a387e87d74dc28a573f6a59b367fb8ad6433425dc23f5fdd9e0cf555b8adc532",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 138,
+  "title": "225年・南中傳說，孟獲被擒",
+  "id": "record-197",
+  "src": "game/assets/loading/history/4k/record-197.webp",
+  "small": "game/assets/loading/history/record-197.webp",
+  "before": "504ed87aba951dc3274febd9fc44422460567ab893fee839ce79224c914984ab",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 139,
+  "title": "225年・南中傳說，孟獲獲釋",
+  "id": "record-067",
+  "src": "game/assets/loading/history/4k/record-067.webp",
+  "small": "game/assets/loading/history/record-067.webp",
+  "before": "bcb9eb15e45c8fc0d1e1da45609af96b2f8275c3ea233654bf6fd9e805ecddaf",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 140,
+  "title": "226年・曹丕駕崩",
+  "id": "record-156",
+  "src": "game/assets/loading/history/4k/record-156.webp",
+  "small": "game/assets/loading/history/record-156.webp",
+  "before": "4754ab29fd57544b9ca02a51a753d920eaaf0092e62005058e7558c541caa51a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 141,
+  "title": "226年・曹叡繼位",
+  "id": "record-068",
+  "src": "game/assets/loading/history/4k/record-068.webp",
+  "small": "game/assets/loading/history/record-068.webp",
+  "before": "dbd5aa4353563edfd7b6d8ebc6ba374a34d4b1f4397be8e8358aa0898bb18695",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 142,
+  "title": "226年・孫權再攻江夏",
+  "id": "record-157",
+  "src": "game/assets/loading/history/4k/record-157.webp",
+  "small": "game/assets/loading/history/record-157.webp",
+  "before": "4a83dded35196279acd8549da590e01ddaf9b7e2bbb3ee610d18a9e3aca05322",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 143,
+  "title": "227年・諸葛亮上出師表",
+  "id": "227-02",
+  "src": "game/assets/loading/history/4k/227-02.webp",
+  "small": "game/assets/loading/history/227-02.webp",
+  "before": "ddf08e6bc7c10907224fcb537941df52cc31f78f6fd3fe616095445185cd8747",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 144,
+  "title": "227年・漢中演兵，推演八陣圖",
+  "id": "eight-formations",
+  "src": "game/assets/loading/history/4k/eight-formations.webp",
+  "small": "game/assets/loading/history/eight-formations.webp",
+  "before": "29674e94ecffdef01ae99720679d950d46ea7f871da2eb2da56a0051416489a9",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 145,
+  "title": "228年・隴右響應",
+  "id": "record-158",
+  "src": "game/assets/loading/history/4k/record-158.webp",
+  "small": "game/assets/loading/history/record-158.webp",
+  "before": "64e4c66d10b197687fb71d1fa8000eb609e392e11915846e65f34caee75f876b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 146,
+  "title": "228年・街亭失守",
+  "id": "record-159",
+  "src": "game/assets/loading/history/4k/record-159.webp",
+  "small": "game/assets/loading/history/record-159.webp",
+  "before": "3e90a47bfabddde6c1a2538cf33aa9bb01585bd5ed5ff2bba86d7b1769d675e8",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 147,
+  "title": "228年・馬謖獲罪",
+  "id": "record-160",
+  "src": "game/assets/loading/history/4k/record-160.webp",
+  "small": "game/assets/loading/history/record-160.webp",
+  "before": "53415fa48a305398d03c2e51df699623da7ee78ac395c97be56ed53e7482b307",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 148,
+  "title": "228年・石亭之戰，陸遜破曹休",
+  "id": "record-071",
+  "src": "game/assets/loading/history/4k/record-071.webp",
+  "small": "game/assets/loading/history/record-071.webp",
+  "before": "20da34d0c0ebbf245f0074d46247ee3bff50dd1e24b950ea46c9c460cc0a2871",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 149,
+  "title": "228年・陳倉攻防，郝昭守城",
+  "id": "record-070",
+  "src": "game/assets/loading/history/4k/record-070.webp",
+  "small": "game/assets/loading/history/record-070.webp",
+  "before": "58f174f706caf40023d13daa6ba9f3b5114f3b1bbc933f218c387f1301723419",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 150,
+  "title": "229年・武都陰平之役",
+  "id": "record-161",
+  "src": "game/assets/loading/history/4k/record-161.webp",
+  "small": "game/assets/loading/history/record-161.webp",
+  "before": "d890eba7f751af7181109e596cfdbedd8ec5ae9335c9c5ca61843934c81d43a1",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 151,
+  "title": "229年・孫權武昌稱帝",
+  "id": "record-163",
+  "src": "game/assets/loading/history/4k/record-163.webp",
+  "small": "game/assets/loading/history/record-163.webp",
+  "before": "03bfb665ad5bf8fa7566ee2db562c7115fe88c7a88c9792053e5ce7fd3f6f5d8",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 152,
+  "title": "230年・衛溫、諸葛直出海",
+  "id": "record-072",
+  "src": "game/assets/loading/history/4k/record-072.webp",
+  "small": "game/assets/loading/history/record-072.webp",
+  "before": "4378a16af98a0f8ebf4f6ee196eec5e4d6f12699b1b39dff81711676f411bbda",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 153,
+  "title": "231年・再出祁山",
+  "id": "record-162",
+  "src": "game/assets/loading/history/4k/record-162.webp",
+  "small": "game/assets/loading/history/record-162.webp",
+  "before": "fd896e818efabd02776ccf35e52d2be44ebd17cc7b997d4b66e53be131cff1e8",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 154,
+  "title": "231–234年・巧思，連弩與木牛流馬",
+  "id": "wooden-ox",
+  "src": "game/assets/loading/history/4k/wooden-ox.webp",
+  "small": "game/assets/loading/history/wooden-ox.webp",
+  "before": "09cad5f1f636f8bf082969a6ee424ff9ca8bb6012f7c9f225ee4ef398e5d21b7",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 155,
+  "title": "234年・五丈原屯田，軍民雜耕",
+  "id": "record-074",
+  "src": "game/assets/loading/history/4k/record-074.webp",
+  "small": "game/assets/loading/history/record-074.webp",
+  "before": "23fc482aeaa10c78d315cb5ff3be714769f9111629fed1df404ed708caa9e3eb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 156,
+  "title": "234年・秋風五丈原",
+  "id": "234-02",
+  "src": "game/assets/loading/history/4k/234-02.webp",
+  "small": "game/assets/loading/history/234-02.webp",
+  "before": "44c796d251c8e2b9308d81f082e2cf3af63646d4c5f48ad863666aa12b6dea84",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 157,
+  "title": "234年・諸葛亮病逝五丈原",
+  "id": "record-164",
+  "src": "game/assets/loading/history/4k/record-164.webp",
+  "small": "game/assets/loading/history/record-164.webp",
+  "before": "19f41b6c0d4b05c130c1dffdb5e6daee5088d089759ab2d83fbeda76c6995a2c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 158,
+  "title": "234年・魏延楊儀之爭",
+  "id": "record-165",
+  "src": "game/assets/loading/history/4k/record-165.webp",
+  "small": "game/assets/loading/history/record-165.webp",
+  "before": "42ab226822e0d097e3001f77020d353e40a92d9814c6c14741771260c6a843a6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 159,
+  "title": "235年・軻比能遇刺",
+  "id": "record-166",
+  "src": "game/assets/loading/history/4k/record-166.webp",
+  "small": "game/assets/loading/history/record-166.webp",
+  "before": "75cfebffc5b2814edebd830469963877aa91c234b7917f80a70856927f5c0b8f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 160,
+  "title": "237年・公孫淵自立燕王",
+  "id": "record-075",
+  "src": "game/assets/loading/history/4k/record-075.webp",
+  "small": "game/assets/loading/history/record-075.webp",
+  "before": "735296b371cda9855a8edb985ba6d5521d3dd846addcbdfc4960db7bb967010a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 161,
+  "title": "238年・司馬懿進軍遼東",
+  "id": "238-01",
+  "src": "game/assets/loading/history/4k/238-01.webp",
+  "small": "game/assets/loading/history/238-01.webp",
+  "before": "a8630987b611acb6a25ce680ded12845d392156898dfdc633b82c0db7312f4b4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 162,
+  "title": "238年・卑彌呼遣使",
+  "id": "record-168",
+  "src": "game/assets/loading/history/4k/record-168.webp",
+  "small": "game/assets/loading/history/record-168.webp",
+  "before": "cb11cbe00b0a2aa9db332b9d8c1573092470511170f148790375c6fe33a92872",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 163,
+  "title": "238年・司馬懿圍襄平",
+  "id": "record-167",
+  "src": "game/assets/loading/history/4k/record-167.webp",
+  "small": "game/assets/loading/history/record-167.webp",
+  "before": "9a071f799743521bff8f6d872696a19f47e592b9739b52828754afd3a1200f19",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 164,
+  "title": "景初年間・冊封親魏倭王",
+  "id": "record-077",
+  "src": "game/assets/loading/history/4k/record-077.webp",
+  "small": "game/assets/loading/history/record-077.webp",
+  "before": "9b04fa2a5aece778cda877c00cea52ed37e553b0cadd6ff5d4302539c373302b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 165,
+  "title": "240年・姜維出隴西",
+  "id": "record-169",
+  "src": "game/assets/loading/history/4k/record-169.webp",
+  "small": "game/assets/loading/history/record-169.webp",
+  "before": "7a3f40f1db9fe6d7933d0fa1f5ff3366d226840fc4fc488a93aa4686ac54afe1",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 166,
+  "title": "244年・曹爽伐蜀",
+  "id": "record-171",
+  "src": "game/assets/loading/history/4k/record-171.webp",
+  "small": "game/assets/loading/history/record-171.webp",
+  "before": "1b18161f4fbb31dd8cdf90330dd92378e667065f48c71adb6aeabcbeb7039c76",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 167,
+  "title": "244年・興勢之役，王平據險",
+  "id": "record-079",
+  "src": "game/assets/loading/history/4k/record-079.webp",
+  "small": "game/assets/loading/history/record-079.webp",
+  "before": "175dc79baf0d281355a3f3da34795d91cb768b66117b22900110f3c5914579ab",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 168,
+  "title": "247年・姜維出洮西",
+  "id": "record-170",
+  "src": "game/assets/loading/history/4k/record-170.webp",
+  "small": "game/assets/loading/history/record-170.webp",
+  "before": "ac059046297b44d6acae47a2ce1fc8225290e47d1a116f12e85ec6b1cbe7eafc",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 169,
+  "title": "247年・姜維接應治無戴",
+  "id": "record-078",
+  "src": "game/assets/loading/history/4k/record-078.webp",
+  "small": "game/assets/loading/history/record-078.webp",
+  "before": "f7e6d864dd97d7e10fe7a6a4b6e93896ef6271d2baec39ecf4d3a612388323cd",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 170,
+  "title": "249年・高平陵之變",
+  "id": "249-01",
+  "src": "game/assets/loading/history/4k/249-01.webp",
+  "small": "game/assets/loading/history/249-01.webp",
+  "before": "edd8ea0eb6557e054d4dbcbba2cf7376bbaf2061201a2762a4a43e1599dcb76f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 171,
+  "title": "249年・司馬氏掌政",
+  "id": "record-172",
+  "src": "game/assets/loading/history/4k/record-172.webp",
+  "small": "game/assets/loading/history/record-172.webp",
+  "before": "82e5c8550f663fdb48a70343f1d8c9d143e255f492d33f741560c24cafeaa1e1",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 172,
+  "title": "249年・姜維築城麴山",
+  "id": "record-176",
+  "src": "game/assets/loading/history/4k/record-176.webp",
+  "small": "game/assets/loading/history/record-176.webp",
+  "before": "d9099760a432113607ffe3018e0913edad3a4a9a8104ff64c5e2490ee0ac8b18",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 173,
+  "title": "250年・姜維出西平",
+  "id": "record-177",
+  "src": "game/assets/loading/history/4k/record-177.webp",
+  "small": "game/assets/loading/history/record-177.webp",
+  "before": "883c47cef72d6330c7d71ab5403c33dee45cc7282235f674ed967cbaf9c91ce4",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 174,
+  "title": "251年・淮南一叛，王凌之謀",
+  "id": "record-173",
+  "src": "game/assets/loading/history/4k/record-173.webp",
+  "small": "game/assets/loading/history/record-173.webp",
+  "before": "76910cfe49ede9bdb611661545523ef34e49477a99d37a3b27aa978a6a150078",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 175,
+  "title": "252年・東興之戰，丁奉雪中突擊",
+  "id": "record-082",
+  "src": "game/assets/loading/history/4k/record-082.webp",
+  "small": "game/assets/loading/history/record-082.webp",
+  "before": "51009c86c0ec6d8f53373d6d8bf1ea325c287d3cdb6904076319bb283012aecc",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 176,
+  "title": "253年・姜維圍南安",
+  "id": "record-178",
+  "src": "game/assets/loading/history/4k/record-178.webp",
+  "small": "game/assets/loading/history/record-178.webp",
+  "before": "d4dc5b7b26f7266a8289c14a171fcff5958f0a489d67852bb0d52b7db9b6ebe9",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 177,
+  "title": "253年・諸葛恪圍新城",
+  "id": "record-183",
+  "src": "game/assets/loading/history/4k/record-183.webp",
+  "small": "game/assets/loading/history/record-183.webp",
+  "before": "15b2329bd8a1ce88f2d69c5cd05eae03fa569a626c15ffbf6938ba50f32588d6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 178,
+  "title": "253年・諸葛恪遇害",
+  "id": "record-184",
+  "src": "game/assets/loading/history/4k/record-184.webp",
+  "small": "game/assets/loading/history/record-184.webp",
+  "before": "71c4167a63f840a2eb449f1433f5368b11b90c818e3aee0b2955880ec5d6a423",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 179,
+  "title": "254年・姜維進狄道",
+  "id": "record-179",
+  "src": "game/assets/loading/history/4k/record-179.webp",
+  "small": "game/assets/loading/history/record-179.webp",
+  "before": "c5631c810e8a23c672e9f66c437d64aa2ae9c219929643e8b9af68af79029a7a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 180,
+  "title": "255年・淮南二叛，毌丘儉文欽起兵",
+  "id": "record-174",
+  "src": "game/assets/loading/history/4k/record-174.webp",
+  "small": "game/assets/loading/history/record-174.webp",
+  "before": "60b2e9f76afc23635fc90621c3bf318afc032bb9e6674cc23092326f9410a3cb",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 181,
+  "title": "255年・洮西大捷",
+  "id": "record-180",
+  "src": "game/assets/loading/history/4k/record-180.webp",
+  "small": "game/assets/loading/history/record-180.webp",
+  "before": "2b248a24352c4a7f90f711d672860328c6acde8f6732e72cdabce99dc134128f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 182,
+  "title": "256年・段谷之敗",
+  "id": "record-181",
+  "src": "game/assets/loading/history/4k/record-181.webp",
+  "small": "game/assets/loading/history/record-181.webp",
+  "before": "4f10ce06ae6ec2a3516d7e95a2f5a24f185546cdca7e219549f1eae3432b7a74",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 183,
+  "title": "257年・淮南三叛，壽春之圍",
+  "id": "record-175",
+  "src": "game/assets/loading/history/4k/record-175.webp",
+  "small": "game/assets/loading/history/record-175.webp",
+  "before": "6d287e28aea1b253802eb4d437edf914af17f6b0205135407097cd03fc9ad296",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 184,
+  "title": "257年・姜維出駱谷",
+  "id": "record-182",
+  "src": "game/assets/loading/history/4k/record-182.webp",
+  "small": "game/assets/loading/history/record-182.webp",
+  "before": "85d83c031d73ba517a73e70c6ff959428a82a35ba869f4f4808b9e843eae8773",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 185,
+  "title": "260年・甘露之變",
+  "id": "ganlu",
+  "src": "game/assets/loading/history/4k/ganlu.webp",
+  "small": "game/assets/loading/history/ganlu.webp",
+  "before": "24ac06350f2da793733df5f8730eabab38cda19aa09f19be1a12199f46913c1a",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 186,
+  "title": "262年・侯和失利，姜維退軍",
+  "id": "record-081",
+  "src": "game/assets/loading/history/4k/record-081.webp",
+  "small": "game/assets/loading/history/record-081.webp",
+  "before": "71aa24f126b5a1d3a63045b30ed590106118677b37784293a16d9971f5eb7648",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 187,
+  "title": "263年・魏軍伐蜀",
+  "id": "record-185",
+  "src": "game/assets/loading/history/4k/record-185.webp",
+  "small": "game/assets/loading/history/record-185.webp",
+  "before": "bdc24891759f4d31690208d3435a6bf593025f56b4e5806cca84a77405f3720c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 188,
+  "title": "263年・姜維據守劍閣",
+  "id": "record-085",
+  "src": "game/assets/loading/history/4k/record-085.webp",
+  "small": "game/assets/loading/history/record-085.webp",
+  "before": "1217befad6862bcf4170b53171aa07e7f15278956b6653d9c8dc2c65df04d08b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 189,
+  "title": "263年・鄧艾偷渡陰平",
+  "id": "263-05",
+  "src": "game/assets/loading/history/4k/263-05.webp",
+  "small": "game/assets/loading/history/263-05.webp",
+  "before": "7e87bcf0441dace08c1f5f9b38d29898ee7dfc0672cb6e51aebde563f2bafa7d",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 190,
+  "title": "263年・諸葛瞻戰死綿竹",
+  "id": "record-187",
+  "src": "game/assets/loading/history/4k/record-187.webp",
+  "small": "game/assets/loading/history/record-187.webp",
+  "before": "b651889a90660cd9929ff1a0c6d93d29b1531543cc6e9fc323decbf748fd464c",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 191,
+  "title": "263年・成都請降",
+  "id": "record-186",
+  "src": "game/assets/loading/history/4k/record-186.webp",
+  "small": "game/assets/loading/history/record-186.webp",
+  "before": "8acdb89a4e4e17bf86dfd15412230d7f922a38cc586ecbb37e86a9671127954d",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 192,
+  "title": "264年・成都兵變，鍾會之亂",
+  "id": "record-086",
+  "src": "game/assets/loading/history/4k/record-086.webp",
+  "small": "game/assets/loading/history/record-086.webp",
+  "before": "120538387717a1ce7b1e4522b29347863b132b076355deb34919d49823f64cb2",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 193,
+  "title": "265年・司馬炎受禪建晉",
+  "id": "record-188",
+  "src": "game/assets/loading/history/4k/record-188.webp",
+  "small": "game/assets/loading/history/record-188.webp",
+  "before": "d1bd86c58258bf8e04565c2b50db5a13a990bdd221824ecb5b9f2441208a77fa",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 194,
+  "title": "272年・步闡據西陵",
+  "id": "record-189",
+  "src": "game/assets/loading/history/4k/record-189.webp",
+  "small": "game/assets/loading/history/record-189.webp",
+  "before": "874aae34ac684c8dfbc6e5eb091480f86516397ca100bd9506e1a65fff55e3e0",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 195,
+  "title": "272年・西陵之戰，陸抗築圍",
+  "id": "record-087",
+  "src": "game/assets/loading/history/4k/record-087.webp",
+  "small": "game/assets/loading/history/record-087.webp",
+  "before": "9a430e34547ceba72e0f21cd84b996863ca147bd59ffbfc8123b05df36314737",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 196,
+  "title": "278年・羊祜籌劃伐吳",
+  "id": "record-190",
+  "src": "game/assets/loading/history/4k/record-190.webp",
+  "small": "game/assets/loading/history/record-190.webp",
+  "before": "cdeceeb68339da52a042dea999b907a953bac11d2f814ff7a4eb173ce7c568f6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 197,
+  "title": "279年・晉軍伐吳",
+  "id": "279-11",
+  "src": "game/assets/loading/history/4k/279-11.webp",
+  "small": "game/assets/loading/history/279-11.webp",
+  "before": "8e9d4f2e8914195f1d0858c7659b2d96206790c1aca500451ba7dbda015e2360",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 198,
+  "title": "279年・賈充節度諸軍",
+  "id": "record-191",
+  "src": "game/assets/loading/history/4k/record-191.webp",
+  "small": "game/assets/loading/history/record-191.webp",
+  "before": "da671efbe6c7deaa5e556afdd3872d976bfa2d8cd9d97d9865032cf74f22e4f5",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 199,
+  "title": "280年・王濬以筏排鐵錐",
+  "id": "record-192",
+  "src": "game/assets/loading/history/4k/record-192.webp",
+  "small": "game/assets/loading/history/record-192.webp",
+  "before": "2e0ac5ece6f9a8b4339059301d6791b78b14a97d707f2775116b10394bc5a9e3",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 200,
+  "title": "280年・王濬破江中鐵鎖",
+  "id": "record-089",
+  "src": "game/assets/loading/history/4k/record-089.webp",
+  "small": "game/assets/loading/history/record-089.webp",
+  "before": "9bf244237681bb5545b8fc5122faad5785ac7a15d7e495e077abf322c41c8426",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 201,
+  "title": "280年・王濬入建業",
+  "id": "record-193",
+  "src": "game/assets/loading/history/4k/record-193.webp",
+  "small": "game/assets/loading/history/record-193.webp",
+  "before": "d848ff050e85d6d02d3702da64ed97cf310574cf76634d5b32460b36b1fb587b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 202,
+  "title": "280年・孫皓降晉，天下歸一",
+  "id": "record-090",
+  "src": "game/assets/loading/history/4k/record-090.webp",
+  "small": "game/assets/loading/history/record-090.webp",
+  "before": "38b32ed2c089562e3c3b0a091d4a62f39f41998527edd1cbcae90f28e19acec3",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 203,
+  "title": "197年・假想・皇帝呂布",
+  "id": "197-07",
+  "src": "game/assets/loading/history/4k/197-07.webp",
+  "small": "game/assets/loading/history/197-07.webp",
+  "before": "fbcc583faf5c90cc26f0a650fd0cefe594ee63485620e2244df68b0ad720f86f",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 204,
+  "title": "201年・假想・華北霸者・袁紹",
+  "id": "201-05",
+  "src": "game/assets/loading/history/4k/201-05.webp",
+  "small": "game/assets/loading/history/201-05.webp",
+  "before": "8b97f70fd2714c21ef20d05823902728361069ab7cd05fc31db6f40c582f97d6",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 205,
+  "title": "209年・假想・志在千里",
+  "id": "209-06",
+  "src": "game/assets/loading/history/4k/209-06.webp",
+  "small": "game/assets/loading/history/209-06.webp",
+  "before": "5d355c52e80cc7bf27d188679da054b19032d68289ec22e82ff10c494e0a6082",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 206,
+  "title": "210年・假想・二分天下之計",
+  "id": "210-11",
+  "src": "game/assets/loading/history/4k/210-11.webp",
+  "small": "game/assets/loading/history/210-11.webp",
+  "before": "c9afd359e910ed1a503e251032ff1eae842072f24e5bac9dae42bc4fdf453343",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 207,
+  "title": "212年・假想・錦馬超展翅高飛",
+  "id": "212-06",
+  "src": "game/assets/loading/history/4k/212-06.webp",
+  "small": "game/assets/loading/history/212-06.webp",
+  "before": "36316f631674924db716e05b0cdec6abd6fe87480733d4b8d4071b2f6e02497b",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ {
+  "n": 208,
+  "title": "235年・假想・越過秋風",
+  "id": "235-01",
+  "src": "game/assets/loading/history/4k/235-01.webp",
+  "small": "game/assets/loading/history/235-01.webp",
+  "before": "b7c559a965b97f1bf37774221347ab884f546bd628ea817420ef78597d5d4731",
+  "size": [
+   1672,
+   941
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+UI 2.0 | codex/chibi-zhou-yu | tested worktree on 97a015c3f1557987564c0cd19d153920cfcd9e93
+v24.22.3
+Python 3.13.16
+Version 1.64.1
+loading_cover PASS
+preview_factions PASS
+capacity_ui PASS
+original_ui PASS
+portraits PASS
+civil_portraits PASS
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.486s
+
+OK
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+{"output": "build/web", "files": 5727, "bytes": 812092205, "commit": "97a015c3f1557987564c0cd19d153920cfcd9e93", "content_sha256": "7d2705430b99f50f9a4f0ef6071c470ee14806a33cf95127d54ac7cb23c43a63"}
+  368078 game/assets/ui20/court-rulers.webp
+  355658 game/assets/ui20/menu.webp
+  277750 game/assets/ui20/surfaces.webp
+  550714 game/assets/ui20/title.webp
+ 1552200 total
+game/assets/ui20/court-rulers.webp local + static byte match
+game/assets/ui20/menu.webp local + static byte match
+game/assets/ui20/surfaces.webp local + static byte match
+game/assets/ui20/title.webp local + static byte match
+--- smoke ---
+  ✓  1 [desktop-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (14.0s)
+  ✓  2 [touch-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (15.2s)
+  2 passed (31.3s)
+--- ref ---
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (15.4s)
+  1 passed (16.4s)
+--- shorttest ---
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (31.3s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (33.2s)
+  2 passed (1.1m)
+--- materials ---
+  ✓  1 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (11.8s)
+  ✓  2 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:83:1 › missing wordmark keeps the text title and start action (5.9s)
+  ✓  3 [touch-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (11.9s)
+  -  4 [touch-chromium] › docs/verification/ui-2.0/materials.spec.mjs:83:1 › missing wordmark keeps the text title and start action
+  1 skipped
+  3 passed (31.5s)
+--- animated ---
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (22.9s)
+  1 passed (24.2s)
+No failed or retried browser checks. Deliberate request failure only on desktop. Touch is Chromium emulation.

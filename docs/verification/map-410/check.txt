@@ -1,0 +1,5 @@
+Synthetic slope max error (deg) 4.973799150320701e-14
+GeoTIFF / packed layers matched 3888000 cells. Below -10 m 29
+Direct source samples 120 max error (m) 2.8991699196012632e-05
+Coordinate round trips 43 max error (EQC) 2.2737367544323206e-13
+Registered on game water [] display on game water [] display outside ['琅邪'] ports on dry mask []

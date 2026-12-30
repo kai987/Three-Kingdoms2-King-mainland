@@ -1,0 +1,12 @@
+--- round4.js
++++ third.js
+@@ -1467,6 +1467,3 @@
+-      const reverse=a.p[0]>b.p[0];
+-      const [start,u,z,end]=reverse?[b.p,f,c,a.p]:[a.p,c,f,b.p];
+-      const finish=round(mix(end,z,.2));
+-      const shelf=t=>round([mix(start,end,t)[0],finish[1]+.45*(.75-t)]);
+-      ctrls.splice(0,2,round(mix(start,u,.26)),shelf(.15),shelf(.36),shelf(.58),shelf(.72),finish);
+-      if(reverse)ctrls.reverse();
++      const u=round(mix(a.p,c,.31)),z=round(mix(b.p,f,.2));
++      const shelf=t=>round([mix(a.p,b.p,t)[0],z[1]+.45*(.75-t)]);
++      ctrls.splice(0,2,u,shelf(.16),shelf(.36),shelf(.58),shelf(.72),z);

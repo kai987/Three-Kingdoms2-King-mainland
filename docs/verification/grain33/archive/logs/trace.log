@@ -1,0 +1,139 @@
+city 4522231120 None 68500 run:129 command:458 command:754 _new:579 __init__:7
+lot 4522231120 [[2209, 0, 68500]] 68500 one:46 run:129 command:458 command:1050 reconcile:162 reconcile:122
+lot 4534546512 [[2209, 0, 68500]] 68500 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4534546512 68500 68642 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4534546512 68642 63861 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4534546512 [[2209, 0, 68642]] 63861 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4529624144 [[2209, 0, 63861]] 63861 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:640 load:153 take:134
+city 4529624144 63861 59417 _ai:1232 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:641
+lot 4529624144 [[2209, 0, 59417]] 59417 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4529624144 59417 59559 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4529624144 59559 55978 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4529624144 [[2209, 0, 59559]] 55978 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4538771152 [[2209, 0, 55978]] 55978 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:640 load:153 take:134
+city 4538771152 55978 49514 _ai:1232 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:641
+lot 4538771152 [[2209, 0, 49514]] 49514 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4538771152 49514 49656 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4538771152 49656 49016 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+lot 4538771152 [[2209, 0, 49656]] 49016 _complete_turn:1397 _process_march_supply:80 process_march_supply:603 advance_unit:421 load:153 take:134
+city 4538771152 49016 48079 run:1406 _complete_turn:1397 _process_march_supply:80 process_march_supply:603 advance_unit:422
+lot 4538771152 [[2209, 0, 48079]] 48079 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:256
+city 4538771152 48079 48073 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:260
+lot 4538771152 [[2209, 0, 48073]] 48073 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:111 crop:128
+city 4538771152 48073 53094 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:112
+city 4538771152 53094 53094 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:304
+lot 4538771152 [[2209, 0, 48073], [2210, 0, 5021]] 53094 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:111 crop:128
+city 4538771152 53094 54650 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:112
+city 4538771152 54650 52360 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1383 settle_turn_grain:395
+lot 4538771152 [[2209, 0, 48073], [2210, 0, 6577]] 52360 observe:88 command:1011 synchronize:642 settle_payroll:464 in_kind:272 payable:177
+lot 4538771152 [[2209, 0, 45783], [2210, 0, 6577]] 52360 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:104 payable:177
+lot 4538771152 [[2209, 0, 45783], [2210, 0, 6577]] 52360 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:127 take:134
+city 4538771152 52360 52310 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:128
+lot 4538771152 [[2209, 0, 45733], [2210, 0, 6577]] 52310 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4538069840 [[2209, 0, 45733], [2210, 0, 6577]] 52310 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:640 load:153 take:134
+city 4538069840 52310 46351 _ai:1232 _expanded_ai:1445 run:1363 reinforce:1044 _queue_march:641
+lot 4538069840 [[2209, 0, 45733], [2210, 0, 618]] 46351 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4538069840 46351 46472 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4538069840 46472 46232 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+city 4538069840 46232 45143 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4538069840 [[2209, 0, 45733], [2210, 0, 739]] 45143 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+city 4545559632 45143 44591 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1121 run_automatic:1061
+lot 4545559632 [[2209, 0, 44404], [2210, 0, 739]] 44591 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4545559632 44591 44712 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4545559632 44712 44472 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+city 4545559632 44472 43378 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4545559632 [[2209, 0, 43852], [2210, 0, 860]] 43378 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+city 4541987408 43378 42826 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1121 run_automatic:1061
+lot 4541987408 [[2209, 0, 42518], [2210, 0, 860]] 42826 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4541987408 42826 42947 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4541987408 42947 42707 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+lot 4541987408 [[2209, 0, 41966], [2210, 0, 981]] 42707 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:256
+city 4541987408 42707 42700 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:260
+lot 4541987408 [[2209, 0, 41719], [2210, 0, 981]] 42700 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:111 crop:128
+city 4541987408 42700 46967 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:112
+city 4541987408 46967 46967 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:304
+lot 4541987408 [[2209, 0, 41719], [2210, 0, 981], [2211, 0, 4267]] 46967 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:111 crop:128
+city 4541987408 46967 48289 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:112
+city 4541987408 48289 47182 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1383 settle_turn_grain:395
+lot 4541987408 [[2209, 0, 41719], [2210, 0, 981], [2211, 0, 5589]] 47182 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1432 stabilize:363
+lot 4541987408 [[2209, 0, 40612], [2210, 0, 981], [2211, 0, 5589]] 47182 observe:88 command:1011 synchronize:642 settle_payroll:464 in_kind:272 payable:177
+lot 4541987408 [[2209, 0, 40612], [2210, 0, 981], [2211, 0, 5589]] 47182 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:104 payable:177
+lot 4541987408 [[2209, 0, 40612], [2210, 0, 981], [2211, 0, 5589]] 47182 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:127 take:134
+city 4541987408 47182 47172 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:128
+lot 4541987408 [[2209, 0, 40602], [2210, 0, 981], [2211, 0, 5589]] 47172 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+city 4545565904 47172 46620 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1121 run_automatic:1061
+city 4545565904 46620 46386 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1121 run_automatic:1061
+lot 4545565904 [[2209, 0, 40602], [2210, 0, 981], [2211, 0, 5589]] 46386 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4545565904 46386 46521 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4545565904 46521 46281 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+city 4545565904 46281 45160 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4545565904 [[2209, 0, 39816], [2210, 0, 981], [2211, 0, 5724]] 45160 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4550114128 [[2209, 0, 38455], [2210, 0, 981], [2211, 0, 5724]] 45160 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4550114128 45160 45227 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4550114128 45227 44987 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+city 4550114128 44987 43866 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+lot 4550114128 [[2209, 0, 38455], [2210, 0, 981], [2211, 0, 5791]] 43866 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4550565840 [[2209, 0, 37094], [2210, 0, 981], [2211, 0, 5791]] 43866 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4550565840 43866 44001 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4550565840 44001 43761 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+lot 4550565840 [[2209, 0, 37094], [2210, 0, 981], [2211, 0, 5926]] 43761 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:256
+city 4550565840 43761 43753 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1415 age:260
+lot 4550565840 [[2209, 0, 36847], [2210, 0, 981], [2211, 0, 5925]] 43753 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:111 crop:128
+city 4550565840 43753 48522 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:303 credit_crop:112
+city 4550565840 48522 48522 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1353 post:304
+lot 4550565840 [[2209, 0, 36847], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 4769]] 48522 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:111 crop:128
+city 4550565840 48522 49753 _complete_turn:1416 scoped:269 _monthly_calendar:1378 month_rollover:483 credit_crop:112
+city 4550565840 49753 48637 run:1406 _complete_turn:1416 scoped:269 _monthly_calendar:1383 settle_turn_grain:395
+lot 4550565840 [[2209, 0, 36847], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48637 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1432 stabilize:363
+lot 4550565840 [[2209, 0, 35731], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48637 observe:88 command:1011 synchronize:642 settle_payroll:464 in_kind:272 payable:177
+lot 4550565840 [[2209, 0, 35731], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48637 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:104 payable:177
+lot 4550565840 [[2209, 0, 35731], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48637 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:127 take:134
+city 4550565840 48637 48627 command:1011 synchronize:642 settle_payroll:478 observed:67 pay_city:128
+lot 4550565840 [[2209, 0, 35721], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48627 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+lot 4556189520 [[2209, 0, 35721], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6000]] 48627 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+city 4556189520 48627 48769 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1188
+city 4556189520 48769 48529 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1225
+city 4556189520 48529 47411 _ai:1232 _expanded_ai:1445 run:1406 _complete_turn:1418 settle_turn_grain:395
+city 4556189520 47411 47269 run:1406 _complete_turn:1430 settle:366 settle:176 charge:121
+lot 4556189520 [[2209, 0, 35721], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6142]] 47269 one:46 run:135 observe:88 command:1050 reconcile:162 reconcile:122
+city 4550423120 47269 47283 run:1249 _open_ai_queue:1193 run_ai:114 expand_granary:303 perform:245
+lot 4550423120 [[2209, 0, 34221], [2210, 0, 981], [2211, 0, 5925], [2212, 0, 6142]] 47283 _observe_turn:1242 _ai:1232 _expanded_ai:1445 run:1394 finish_faction_turn:1187 crop:128
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 990, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1242, in _observe_turn
+    self._ai(state, {'turn': state.turn})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1232, in _ai
+    return self._expanded_ai(state, payload)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign_expansion.py", line 1445, in _expanded_ai
+    return run(self,state,payload)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/strategic_ai.py", line 1394, in run
+    finish_faction_turn(campaign, state, owner,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                        outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        priority_fronts=fronts,
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+                        settlement_owners=None if previous is None else (previous, owner))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/domestic.py", line 1187, in finish_faction_turn
+    grain_rotation.crop(state, city, harvest['grain'])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 128, in crop
+    add(sync(state, city), [(month(state), row['kind'], qty)])
+        ~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/grain33/trace.py", line 13, in track
+    return s(state,c)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 113, in sync
+    raise ValueError(f'Untracked grain receipt {city.id} {-diff}')
+ValueError: Untracked grain receipt nanyang 14
+184-02 18402 24 10 error 10.3

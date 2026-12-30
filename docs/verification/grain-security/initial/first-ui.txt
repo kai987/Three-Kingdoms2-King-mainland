@@ -1,0 +1,45 @@
+[ 'fmt is not defined' ] 俸。七月至二月提前調運，缺運費時可由境內供糧城補足。到貨後入倉。
+
+保鮮與食鹽 · 不加工
+
+每旬處理上限 200 份。乾製留六成，存 3 旬。鹽漬留八成，存 9 旬，每百份耗鹽 1 批。
+
+庫鹽 0　累耗 0
+
+不加工
+乾製
+鹽漬
+設定工藝
+逐批效期
+肉畜存欄
+
+存欄 84　種畜 84　可出欄 0　累計繁育 0　損失 0
+
+耕牛、軍馬不出欄。貨市可交易活畜和耐藏品，鮮品只供本地。
+
+商隊與交割
+—
+漁場與軍需
+
+漁場等級 0/2　在業漁戶 40　水軍徵用 0
+
+擴建漁場 · 20 人 · 資金120
+
+在水軍基地編隊會徵調漁戶，解散後復工。
+
+遠征部隊在己方城站按日領耐藏品，累計 0
+
+本城人力簿　常住 196,700 人
+
+一般住民 177,030 · 漁戶 40 · 牧戶 20 · 可調 19,610
+
+常住人口一成可調用。水手由預備兵轉任，護軍與軍屯另列軍籍。缺工時生產順延。
+返回
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-settlement]') to be visible[22m
+
+    at tools/grain-security/browser.cjs:54:35 {
+  log: [ "  - waiting for locator('[data-settlement]') to be visible" ],
+  name: 'TimeoutError'
+}

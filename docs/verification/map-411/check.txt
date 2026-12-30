@@ -1,0 +1,6 @@
+35 studies 23 sources 93 citations 80 route links
+GeoPackage / GeoJSON 99 features identical, EPSG:4326, geometry and bounds OK
+15 baselines, max EQC discrepancy 2.5421149729252077e-13 fixed towns 28
+No original line or ferry record: ['ji', 'ru', 'yanjin', 'baima', 'cangting', 'zhanggong']
+Proposed centres on current land: ['p-wei', 'p-qinghe', 'p-youbeiping', 'p-lu', 'p-langya', 'baima', 'cangting']
+Port shifts (km) {'p-wei': 19.1, 'p-qinghe': 32.3, 'p-yuyang': 31.2, 'p-youbeiping': 24.9, 'p-lu': 32.3, 'p-langya': 30.8}

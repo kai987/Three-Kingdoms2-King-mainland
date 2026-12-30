@@ -1,0 +1,11 @@
+--- a/paint.cpp
++++ b/paint.cpp
+@@ -136,7 +136,7 @@
+             // Two pairs of adjacent field windows caught the same tree clumps
+             // in the lower Yangtze. Reframe one brush in each pair. Brush
+             // coordinates (not tile coordinates) keep their natural feather.
+-            if(u==53&&v==33){id=CROP;cx=842;cy=500;}
++            if(u==53&&v==33){cx=680;cy=360;}
+             if(u==52&&v==32){cx=634;cy=288;}
+         }
+         if(id==STEPPE){cx=218+460*a;cy=251+381*b;}

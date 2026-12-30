@@ -1,0 +1,10 @@
+{
+  "base": {
+    "commit": "08f3c0492b22e5763298b5cc82d31c7cde443dca",
+    "content_sha256": "a99b28e4d961a9fa87ffbc83dc6cfd97c84544cc485c5004f1c6d4e40d3d9486"
+  },
+  "military": {
+    "commit": "447e46ff4f7ae860736b7775282bf1fc22aeb968",
+    "content_sha256": "a218644f54e2d75db51ac785692ef319d42e06b067463d33c5c331afb7ed3780"
+  }
+}

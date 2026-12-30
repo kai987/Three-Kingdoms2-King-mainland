@@ -1,0 +1,33 @@
+....................................................................................................
+----------------------------------------------------------------------
+Ran 100 tests in 81.658s
+
+OK
+HTTP state transport: identity=23160612 bytes, gzip=3828150 bytes
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 40.741s
+
+OK
+...............................................................................observation: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+.......
+----------------------------------------------------------------------
+Ran 86 tests in 29.461s
+
+OK
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+openings 30 seats 6580 owner changes 60 sections 330 strokes 352
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and one safe observer recovery passed
+i18n runtime: 68 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed

@@ -1,0 +1,32 @@
+{
+  "rows": 128,
+  "inputs": 16000,
+  "candidate": {
+    "zh-Hant": {
+      "walks": 1,
+      "elements": 129,
+      "texts": 128,
+      "next": {
+        "walks": 0,
+        "elements": 1,
+        "texts": 1
+      },
+      "peak": 12000
+    },
+    "ja": {
+      "walks": 1,
+      "elements": 129,
+      "texts": 128,
+      "next": {
+        "walks": 0,
+        "elements": 1,
+        "texts": 1
+      },
+      "peak": 12000
+    },
+    "retainedRecentUrl": true,
+    "diagnostics": 9001,
+    "outputSha256": "f90dd533a25f6a3f29802d8a5b6abfd775b868156be784252798cbfffab9ce66"
+  }
+}
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed

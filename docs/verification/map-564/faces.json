@@ -1,0 +1,289 @@
+{
+ "san14-candidate-0526": {
+  "offset": 0.03002,
+  "margin": 0.24435,
+  "pitch": 16.1471,
+  "frame": [
+   460,
+   395,
+   480,
+   0
+  ],
+  "observed": [
+   465,
+   380,
+   540,
+   0
+  ],
+  "maximum": [
+   0.8219707012176514,
+   "san14-candidate-0647"
+  ],
+  "review": []
+ },
+ "san14-candidate-0945": {
+  "offset": 0.04079,
+  "margin": 0.21123,
+  "pitch": 7.8641,
+  "frame": [
+   445,
+   440,
+   510,
+   0
+  ],
+  "observed": [
+   465,
+   450,
+   580,
+   0
+  ],
+  "maximum": [
+   0.684615969657898,
+   "san14-candidate-0725"
+  ],
+  "review": []
+ },
+ "san14-candidate-0501": {
+  "offset": 0.01656,
+  "margin": 0.28085,
+  "pitch": -6.4931,
+  "frame": [
+   470,
+   410,
+   480,
+   0
+  ],
+  "observed": [
+   470,
+   420,
+   560,
+   0
+  ],
+  "cao_pi": 0.6543645858764648,
+  "maximum": [
+   0.7197878360748291,
+   "san14-candidate-0053"
+  ],
+  "review": []
+ },
+ "san14-candidate-0345": {
+  "offset": 0.00679,
+  "margin": 0.28062,
+  "pitch": 6.222,
+  "frame": [
+   480,
+   465,
+   510,
+   0
+  ],
+  "observed": [
+   480,
+   460,
+   580,
+   0
+  ],
+  "maximum": [
+   0.828392744064331,
+   "san14-candidate-0377"
+  ],
+  "review": []
+ },
+ "san14-candidate-0529": {
+  "offset": 0.04116,
+  "margin": 0.29926,
+  "pitch": 19.1017,
+  "frame": [
+   545,
+   475,
+   480,
+   1
+  ],
+  "observed": [
+   555,
+   450,
+   560,
+   1
+  ],
+  "maximum": [
+   0.7638474702835083,
+   "san14-candidate-0503"
+  ],
+  "review": []
+ },
+ "san14-candidate-0530": {
+  "offset": 0.01978,
+  "margin": 0.28581,
+  "pitch": 2.7616,
+  "frame": [
+   470,
+   495,
+   550,
+   0
+  ],
+  "observed": [
+   460,
+   490,
+   580,
+   0
+  ],
+  "maximum": [
+   0.8279441595077515,
+   "san14-candidate-0389"
+  ],
+  "review": []
+ },
+ "san14-candidate-0578": {
+  "offset": 0.01999,
+  "margin": 0.22189,
+  "pitch": 0.9615,
+  "frame": [
+   450,
+   500,
+   540,
+   0
+  ],
+  "observed": [
+   445,
+   490,
+   580,
+   0
+  ],
+  "maximum": [
+   0.7175063490867615,
+   "san14-candidate-0813"
+  ],
+  "review": []
+ },
+ "san14-candidate-0554": {
+  "offset": 0.01897,
+  "margin": 0.27404,
+  "pitch": 6.9312,
+  "frame": [
+   525,
+   335,
+   480,
+   0
+  ],
+  "observed": [
+   535,
+   340,
+   540,
+   0
+  ],
+  "maximum": [
+   0.8091194033622742,
+   "san14-candidate-0526"
+  ],
+  "review": []
+ },
+ "san14-candidate-0952@royal": {
+  "offset": 0.01845,
+  "margin": 0.30238,
+  "pitch": 7.4502,
+  "frame": [
+   530,
+   325,
+   480,
+   1
+  ],
+  "observed": [
+   530,
+   335,
+   480,
+   1
+  ],
+  "maximum": [
+   0.8211807608604431,
+   "san14-candidate-0960@later"
+  ],
+  "review": []
+ },
+ "san14-candidate-0032@royal": {
+  "offset": 0.00193,
+  "margin": 0.27246,
+  "pitch": 25.9872,
+  "frame": [
+   515,
+   325,
+   480,
+   0
+  ],
+  "observed": [
+   515,
+   325,
+   480,
+   0
+  ],
+  "maximum": [
+   0.7807188034057617,
+   "world-dunxun-chief"
+  ],
+  "review": []
+ },
+ "san14-candidate-0521@royal": {
+  "offset": 0.00173,
+  "margin": 0.22224,
+  "pitch": 13.6055,
+  "frame": [
+   545,
+   350,
+   480,
+   1
+  ],
+  "observed": [
+   545,
+   350,
+   480,
+   1
+  ],
+  "maximum": [
+   0.8182715773582458,
+   "san14-candidate-0106"
+  ],
+  "review": []
+ },
+ "san14-candidate-0553@royal": {
+  "offset": 0.02576,
+  "margin": 0.32324,
+  "pitch": 3.7986,
+  "frame": [
+   500,
+   360,
+   480,
+   0
+  ],
+  "observed": [
+   510,
+   355,
+   480,
+   0
+  ],
+  "maximum": [
+   0.7629419565200806,
+   "san14-candidate-0521"
+  ],
+  "review": []
+ },
+ "san14-candidate-0553@royal@later": {
+  "offset": 0.00439,
+  "margin": 0.30312,
+  "pitch": 6.4243,
+  "frame": [
+   505,
+   355,
+   480,
+   0
+  ],
+  "observed": [
+   505,
+   355,
+   480,
+   0
+  ],
+  "maximum": [
+   0.76946622133255,
+   "san14-candidate-0124"
+  ],
+  "review": []
+ }
+}

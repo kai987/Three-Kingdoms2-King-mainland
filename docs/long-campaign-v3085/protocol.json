@@ -1,0 +1,49 @@
+{
+  "baseline": "beb133d3b6732bc358225646b3c782cbdf240ec1",
+  "opening": "docs/personnel-competition-v3075/opening.json",
+  "scenarios": [
+    "184-02",
+    "200-01",
+    "208-10",
+    "227-02"
+  ],
+  "seeds": [
+    850501,
+    850502
+  ],
+  "screen_turns": 180,
+  "extended_turns": 720,
+  "browser_year_offsets": [
+    0,
+    2,
+    4
+  ],
+  "browser_windows": [
+    [
+      11,
+      21
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      12,
+      21
+    ]
+  ],
+  "browser_repeats": 5,
+  "extension_selection": [
+    "highest sum of outstanding ordinary convoy turns at the five-year boundary",
+    "highest five-year observed native command CPU p95 among the remaining campaigns"
+  ],
+  "tie_break": "scenario then seed ascending",
+  "continuation": "relaunch from opening without reloading and replay independently from original 180-turn checkpoint; compare every common suffix turn through finish or turn 720",
+  "release_gates": [
+    "zero domain, RNG, military/convoy receipts or staff divergence after reload",
+    "account for open convoy identities against actual departure and terminal receipts",
+    "normal, month and year crossings measured at actual dates on the same browser with no diagnostics",
+    "investigate sustained waits or repeatable latency outliers before proposing rules or performance changes"
+  ],
+  "integrated_main": "5d205c370e2ca2f7a9c4b2d0467e14a2aaf64023"
+}

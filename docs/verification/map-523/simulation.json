@@ -1,0 +1,65 @@
+{
+  "groups": {
+    "restore": 8,
+    "redraw": 5,
+    "late": 27,
+    "keep": 23,
+    "crown": 11
+  },
+  "threshold": 0.85,
+  "comparisons": 748472,
+  "before": 32,
+  "simulated": 32,
+  "added": [],
+  "removed": [],
+  "nearest": [
+    {
+      "n": 681,
+      "person": "王濬",
+      "other": "赵咨",
+      "similarity": 0.773959
+    },
+    {
+      "n": 698,
+      "person": "田豫",
+      "other": "湟中羌尉",
+      "similarity": 0.826256
+    },
+    {
+      "n": 813,
+      "person": "杜琼",
+      "other": "王平",
+      "similarity": 0.714184
+    },
+    {
+      "n": 1040,
+      "person": "韩暨",
+      "other": "毌丘甸",
+      "similarity": 0.792499
+    },
+    {
+      "n": 1057,
+      "person": "董昭",
+      "other": "對馬國主",
+      "similarity": 0.826256
+    },
+    {
+      "n": 1090,
+      "person": "是仪",
+      "other": "丁固",
+      "similarity": 0.802343
+    },
+    {
+      "n": 713,
+      "person": "赵俨",
+      "other": "梁纲",
+      "similarity": 0.824229
+    },
+    {
+      "n": 875,
+      "person": "王思",
+      "other": "田丰",
+      "similarity": 0.723344
+    }
+  ]
+}

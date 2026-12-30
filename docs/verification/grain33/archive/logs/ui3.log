@@ -1,0 +1,96 @@
+sent reserve {
+  kind: 'grain_policy',
+  payload: { city: 'shujun', policy: 'reserve' },
+  revision: 5
+}
+got reserve [ 6, true, 'reserve' ]
+sent sell {
+  kind: 'grain_policy',
+  payload: { city: 'shujun', policy: 'sell' },
+  revision: 6
+}
+got sell [ 7, true, 'sell' ]
+sent manual {
+  kind: 'grain_policy',
+  payload: { city: 'shujun', policy: 'manual' },
+  revision: 7
+}
+got manual [ 8, true, 'manual' ]
+sent auto {
+  kind: 'grain_policy',
+  payload: { city: 'shujun', policy: 'auto' },
+  revision: 8
+}
+got auto [ 9, true, 'auto' ]
+{"age":{"policy":"auto","bands":[140750,0,0,0,0,0],"rice":140750,"capacity":480000,"age":0,"oldest":[234,1],"projected":832,"monthly":7292,"loss":0,"sold":0,"bought":0,"sell":0,"transfer":52506,"automatic":false,"humidity":100,"fire":100,"durability":100,"fort":0},"excess":0}
+{
+  "browser": "156.0.8078.4",
+  "overflow": 0,
+  "version": 3,
+  "config": {
+    "faction": "shu",
+    "seed": 2026,
+    "scenario": "mainland234-02",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "public_granary_version": 2,
+    "disaster_rules_version": 20,
+    "disaster_cost_version": 1,
+    "weather_rules_version": 23,
+    "weather_forecast_version": 231,
+    "weather_options": {
+      "exceptional_cold_wave": true,
+      "coastal_ice": true
+    },
+    "ai_logistics_strategy_version": 212,
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 308,
+    "transport_coordination_rules_version": 30412,
+    "grain_timing_rules_version": 3083,
+    "monsoon_cargo_rules_version": 3089,
+    "monsoon_followup_rules_version": 30810,
+    "field_ambush_rules_version": 310,
+    "grain_rotation": true,
+    "terrain_march": true,
+    "farmland": true,
+    "local_finance": true,
+    "adaptive_payroll": true,
+    "civic_affairs": true,
+    "households": true,
+    "officer_bonds": true,
+    "agriculture": 5,
+    "cattle_freight": true,
+    "industry": 8,
+    "food": 3,
+    "city_revenue": 1,
+    "taxation": 5,
+    "fiscal_balance": 4,
+    "grain_delivery": 2,
+    "operational_rules": 24,
+    "realm_support": true,
+    "winter_supply": true,
+    "full_world": true,
+    "campaign_id": "9397d9da138bbbcb3f00bcc3d3d628f1"
+  },
+  "errors": []
+}

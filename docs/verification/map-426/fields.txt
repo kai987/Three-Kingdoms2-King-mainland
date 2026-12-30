@@ -1,0 +1,2 @@
+road centre pixels 155278 distinct seat points 226
+tiles 36 wet 122668089 road clear band 1433880

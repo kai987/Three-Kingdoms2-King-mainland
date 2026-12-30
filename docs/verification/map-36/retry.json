@@ -1,0 +1,47 @@
+{
+ "events": [
+  {
+   "down": false,
+   "retry": null,
+   "ok": false
+  },
+  {
+   "down": false,
+   "retry": "1",
+   "ok": true
+  },
+  {
+   "down": true,
+   "retry": null,
+   "ok": false
+  },
+  {
+   "down": true,
+   "retry": "1",
+   "ok": false
+  }
+ ],
+ "craft": [
+  [
+   "river",
+   46,
+   425,
+   275,
+   "map-river-boat.webp",
+   64
+  ],
+  [
+   "sea",
+   15,
+   457,
+   427,
+   "map-sea-junk.webp",
+   64
+  ]
+ ],
+ "background": [
+  5616,
+  5400,
+  "visible"
+ ]
+}

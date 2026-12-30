@@ -1,0 +1,4107 @@
+{
+  "schema": "tk2-map-source-v1",
+  "reviewed_on": "2026-10-22",
+  "description": "Approved map pixels and presentation metadata promoted as canonical inputs. Historical plan/page hashes are provenance only; builders never read those former development files.",
+  "approved_asset_sha256": {
+    "map-basin.png": "c90171f28cc5d839038c59348b9c734906d661954f5a01f77ec76698e094fa18",
+    "map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "map-clean.png": "bbe033c944ba1547ca12c7d0cbd50d930c8a49befce5fbcc767cf5afbfc77c7e",
+    "map-navigation.png": "3cf81b31f08fe73ff5f9acd7627e009de9e4250664088c2d7cfc54f31bd2f683",
+    "map.png": "30946ef6877db09f7fb44c7d0cfe729614983613619095428ff3a270c0881edd",
+    "map-road-centers.png": "0bb3df1ad7a8507aae55d38b9a1f9e48599936b9d7c720482b58f69623c5c0ba"
+  },
+  "native_castle_sprite": {
+    "sourceRect": [
+      112,
+      64,
+      8,
+      8
+    ],
+    "width": 8,
+    "height": 8,
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        6,
+        6,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        6,
+        6,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2
+      ],
+      [
+        2,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "anchors": {
+    "schema": "rendered-v42-city-positions-v1",
+    "map_sha256": "30946ef6877db09f7fb44c7d0cfe729614983613619095428ff3a270c0881edd",
+    "source": "expansion/map/city-map-city-sea-plan-v42.json displayArtX/displayArtY; crop x136",
+    "positions": {
+      "liaodong": [
+        1194,
+        78
+      ],
+      "fanyang": [
+        874,
+        112
+      ],
+      "taiyuan": [
+        731,
+        181
+      ],
+      "qi": [
+        1010,
+        233
+      ],
+      "wei": [
+        796,
+        254
+      ],
+      "xihe": [
+        670,
+        234
+      ],
+      "wuwei": [
+        124,
+        120
+      ],
+      "anding": [
+        434,
+        270
+      ],
+      "jingzhao": [
+        497,
+        336
+      ],
+      "jincheng": [
+        278,
+        256
+      ],
+      "donghai": [
+        1036,
+        326
+      ],
+      "shanyang": [
+        917,
+        306
+      ],
+      "henan": [
+        695,
+        346
+      ],
+      "yiyang": [
+        736,
+        449
+      ],
+      "yingchuan": [
+        776,
+        351
+      ],
+      "danyang": [
+        1050,
+        427
+      ],
+      "jiujiang": [
+        945,
+        406
+      ],
+      "yuzhang": [
+        904,
+        579
+      ],
+      "jiaozhi": [
+        387,
+        853
+      ],
+      "yulin": [
+        550,
+        771
+      ],
+      "jiangxia": [
+        817,
+        496
+      ],
+      "nanjun": [
+        691,
+        503
+      ],
+      "cangwu": [
+        635,
+        776
+      ],
+      "changsha": [
+        727,
+        577
+      ],
+      "lingling": [
+        656,
+        655
+      ],
+      "hanzhong": [
+        421,
+        411
+      ],
+      "shujun": [
+        214,
+        502
+      ],
+      "bajun": [
+        398,
+        553
+      ],
+      "yunnan": [
+        82,
+        681
+      ],
+      "yongchang": [
+        27,
+        684
+      ],
+      "xincheng": [
+        610,
+        427
+      ],
+      "nanyang": [
+        709,
+        400
+      ],
+      "bohai": [
+        951,
+        191
+      ],
+      "tianshui": [
+        370,
+        362
+      ],
+      "lujiang": [
+        925,
+        454
+      ],
+      "guiyang": [
+        730,
+        671
+      ],
+      "beihai": [
+        1046,
+        250
+      ],
+      "dongjun": [
+        833,
+        284
+      ],
+      "chenliu": [
+        827,
+        340
+      ],
+      "runan": [
+        835,
+        410
+      ],
+      "qiao": [
+        892,
+        356
+      ],
+      "xiapi": [
+        996,
+        351
+      ],
+      "wudu": [
+        304,
+        364
+      ],
+      "badong": [
+        555,
+        476
+      ],
+      "wujun": [
+        1142,
+        456
+      ],
+      "wuling": [
+        660,
+        545
+      ],
+      "kuaiji": [
+        1142,
+        512
+      ],
+      "yizhou": [
+        1140,
+        703
+      ],
+      "lelang": [
+        1276,
+        157
+      ],
+      "daifang": [
+        1296,
+        190
+      ],
+      "zitong": [
+        315,
+        433
+      ],
+      "guanghan": [
+        255,
+        470
+      ],
+      "wenshan": [
+        173,
+        454
+      ],
+      "baxi": [
+        382,
+        450
+      ],
+      "qianwei": [
+        213,
+        554
+      ],
+      "jiangyang": [
+        281,
+        563
+      ],
+      "hanjia": [
+        140,
+        515
+      ],
+      "zhuti": [
+        230,
+        651
+      ],
+      "yuexi": [
+        130,
+        619
+      ],
+      "zangke": [
+        432,
+        655
+      ],
+      "jianning": [
+        231,
+        711
+      ],
+      "xinggu": [
+        298,
+        751
+      ],
+      "yinping": [
+        250,
+        402
+      ],
+      "fuling": [
+        474,
+        549
+      ],
+      "xindu": [
+        1058,
+        522
+      ],
+      "poyang": [
+        969,
+        568
+      ],
+      "luling": [
+        828,
+        630
+      ],
+      "yidu": [
+        647,
+        472
+      ],
+      "qichun": [
+        874,
+        512
+      ],
+      "linhe": [
+        658,
+        728
+      ],
+      "nanhai": [
+        741,
+        775
+      ],
+      "gaoliang": [
+        696,
+        812
+      ],
+      "hepu": [
+        552,
+        829
+      ],
+      "jiuzhen": [
+        370,
+        902
+      ],
+      "rinan": [
+        422,
+        1009
+      ],
+      "yan": [
+        918,
+        98
+      ],
+      "yuyang": [
+        965,
+        66
+      ],
+      "shanggu": [
+        862,
+        68
+      ],
+      "dai": [
+        808,
+        100
+      ],
+      "liaoxi": [
+        1037,
+        127
+      ],
+      "changshan": [
+        798,
+        184
+      ],
+      "zhongshan": [
+        826,
+        149
+      ],
+      "anping": [
+        860,
+        181
+      ],
+      "pingyuan": [
+        918,
+        202
+      ],
+      "jinan": [
+        973,
+        227
+      ],
+      "jiyin": [
+        881,
+        308
+      ],
+      "dongping": [
+        920,
+        265
+      ],
+      "henei": [
+        666,
+        301
+      ],
+      "hedong": [
+        657,
+        385
+      ],
+      "hongnong": [
+        620,
+        346
+      ],
+      "fengyi": [
+        567,
+        327
+      ],
+      "fufeng": [
+        420,
+        341
+      ],
+      "longxi": [
+        306,
+        330
+      ],
+      "shangdang": [
+        733,
+        266
+      ],
+      "xiangyang": [
+        764,
+        403
+      ],
+      "zhuya": [
+        565,
+        885
+      ]
+    }
+  },
+  "presentation": {
+    "schema": "map-presentation-v1",
+    "city_names": {
+      "shujun": {
+        "displayName": "成都",
+        "state": "益州",
+        "polity": "蜀汉",
+        "role": "益州治所、蜀汉国都"
+      },
+      "jingzhao": {
+        "displayName": "长安",
+        "state": "雍州",
+        "polity": "曹魏",
+        "role": "雍州治所"
+      },
+      "henan": {
+        "displayName": "洛阳",
+        "state": "司隶",
+        "polity": "曹魏",
+        "role": "司隶治所、曹魏国都；沿用通行写法洛阳，古籍亦作雒阳"
+      },
+      "danyang": {
+        "displayName": "建业",
+        "state": "扬州",
+        "polity": "孙吴",
+        "role": "孙吴扬州治所、229年以后国都",
+        "source": "https://zh.wikisource.org/zh-hant/三國志/卷47",
+        "before212": "秣陵",
+        "name_source": "https://dfz.nanjing.gov.cn/gzdt/202403/t20240315_4186987.html"
+      },
+      "taiyuan": {
+        "displayName": "晋阳",
+        "state": "并州",
+        "polity": "曹魏",
+        "role": "并州治所"
+      },
+      "qi": {
+        "displayName": "临淄",
+        "state": "青州",
+        "polity": "曹魏",
+        "role": "青州治所"
+      },
+      "wuwei": {
+        "displayName": "姑臧",
+        "state": "凉州",
+        "polity": "曹魏",
+        "role": "凉州治所"
+      },
+      "jiujiang": {
+        "displayName": "寿春",
+        "state": "扬州",
+        "polity": "曹魏",
+        "role": "曹魏扬州治所；233年迁合肥新城的记载保留为后续剧本年代分支",
+        "source": "https://www.huainan.gov.cn/zjhn/hngk/"
+      },
+      "nanjun": {
+        "displayName": "江陵",
+        "state": "荆州",
+        "polity": "孙吴",
+        "role": "孙吴荆州治所"
+      },
+      "nanhai": {
+        "displayName": "番禺",
+        "state": "交州",
+        "polity": "孙吴",
+        "role": "交州治所；约230年交广合治，保留南海郡行政名称",
+        "source": "https://www.yuexiu.gov.cn/zjyx/yxgk/jzyg/"
+      },
+      "yan": {
+        "displayName": "蓟",
+        "state": "幽州",
+        "polity": "曹魏",
+        "role": "幽州治所；行政名称为燕郡",
+        "source": "https://zh.wikipedia.org/wiki/曹魏行政區劃"
+      },
+      "anping": {
+        "displayName": "信都",
+        "state": "冀州",
+        "polity": "曹魏",
+        "role": "冀州治所；行政名称为安平郡",
+        "source": "https://zh.wikipedia.org/wiki/曹魏行政區劃"
+      },
+      "wei": {
+        "displayName": "邺",
+        "state": "冀州",
+        "role": "汉末冀州治所、曹操魏王都；保留魏郡节点",
+        "source": "https://whly.hebei.gov.cn/c/2023-07-26/573174.html"
+      },
+      "shanyang": {
+        "displayName": "昌邑",
+        "state": "兖州",
+        "role": "汉末兖州治所；只更改显示城名，不模拟此后的州治迁移",
+        "source": "https://jnmz.jining.gov.cn/art/2019/9/10/art_9455_2033181.html"
+      },
+      "yingchuan": {
+        "displayName": "许昌",
+        "before221": "许县",
+        "aliases": [
+          "许昌",
+          "许县",
+          "许都",
+          "颍川"
+        ],
+        "role": "沿用既有许昌坐标节点，保留颍川内部ID；汉末城名为许县，221年改许昌",
+        "source": "https://xuchang.gov.cn/zjxc/walkIntoXC.html"
+      },
+      "liaodong": {
+        "displayName": "襄平",
+        "settlementName": "襄平县",
+        "administrativeName": "辽东郡",
+        "aliases": [
+          "襄平",
+          "襄平县",
+          "辽东",
+          "辽东郡"
+        ],
+        "detail": "襄平县 · 原郡名：辽东郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷113#幽州",
+        "evidence": "《后汉书·郡国五》辽东郡条列襄平；当前节点沿用辽阳一带的位置。"
+      },
+      "bohai": {
+        "displayName": "南皮",
+        "settlementName": "南皮县",
+        "administrativeName": "渤海郡",
+        "aliases": [
+          "南皮",
+          "南皮县",
+          "渤海",
+          "渤海郡",
+          "勃海郡"
+        ],
+        "detail": "南皮县 · 原郡名：渤海郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷110#勃海郡",
+        "evidence": "《后汉书·郡国二》勃海郡条列南皮；按现有南皮节点选取城名，不外推到西汉等其他时期。"
+      },
+      "dongjun": {
+        "displayName": "濮阳",
+        "settlementName": "濮阳县",
+        "administrativeName": "东郡",
+        "aliases": [
+          "濮阳",
+          "濮阳县",
+          "东郡"
+        ],
+        "detail": "濮阳县 · 原郡名：东郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷111#東郡",
+        "evidence": "《后汉书·郡国三》东郡条列濮阳；当前节点沿用濮阳一带的位置。"
+      },
+      "nanyang": {
+        "displayName": "宛城",
+        "settlementName": "宛县",
+        "administrativeName": "南阳郡",
+        "aliases": [
+          "宛城",
+          "宛",
+          "宛县",
+          "南阳",
+          "南阳郡"
+        ],
+        "detail": "宛县 · 原郡名：南阳郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷112#南陽郡",
+        "evidence": "《后汉书·郡国四》南阳郡条列宛；宛城为该县城的游戏显示名称。"
+      },
+      "yuzhang": {
+        "displayName": "南昌",
+        "settlementName": "南昌县",
+        "administrativeName": "豫章郡",
+        "aliases": [
+          "南昌",
+          "南昌县",
+          "豫章",
+          "豫章郡"
+        ],
+        "detail": "南昌县 · 原郡名：豫章郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷112#豫章郡",
+        "evidence": "《后汉书·郡国四》豫章郡条列南昌；替代历史地图资料中误指福建南安的来源链接。"
+      },
+      "wujun": {
+        "displayName": "吴",
+        "settlementName": "吴县",
+        "administrativeName": "吴郡",
+        "aliases": [
+          "吴",
+          "吴县",
+          "吴郡"
+        ],
+        "detail": "吴县 · 吴郡治",
+        "source": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_32054",
+        "evidence": "CHGIS吴郡条明确记载治吴县，并列《后汉书》《吴郡图经续记》出处；地图简称吴，详情保留县名。"
+      },
+      "kuaiji": {
+        "displayName": "山阴",
+        "settlementName": "山阴县",
+        "administrativeName": "会稽郡",
+        "aliases": [
+          "山阴",
+          "山阴县",
+          "会稽",
+          "会稽郡"
+        ],
+        "detail": "山阴县 · 原郡名：会稽郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷112#會稽郡",
+        "evidence": "《后汉书·郡国四》会稽条记本治吴，分置吴郡后移山阴。"
+      },
+      "bajun": {
+        "displayName": "江州",
+        "settlementName": "江州县",
+        "administrativeName": "巴郡",
+        "aliases": [
+          "江州",
+          "江州县",
+          "巴郡"
+        ],
+        "detail": "江州县 · 原郡名：巴郡",
+        "source": "https://zh.wikisource.org/zh-hant/華陽國志/卷一#巴郡",
+        "evidence": "《华阳国志·巴志》巴郡条明载江州县，郡治；对应现有重庆主城一带节点。"
+      },
+      "baxi": {
+        "displayName": "阆中",
+        "settlementName": "阆中县",
+        "administrativeName": "巴西郡",
+        "aliases": [
+          "阆中",
+          "阆中县",
+          "巴西",
+          "巴西郡"
+        ],
+        "detail": "阆中县 · 原郡名：巴西郡",
+        "source": "https://zh.wikisource.org/zh-hant/華陽國志/卷一#巴西郡",
+        "evidence": "《华阳国志·巴志》巴西郡条明载阆中县，郡治；早期剧本仍使用既定96城节点，不据此声称巴西郡已设立。"
+      },
+      "guanghan": {
+        "displayName": "雒城",
+        "settlementName": "雒县",
+        "administrativeName": "广汉郡",
+        "aliases": [
+          "雒城",
+          "雒",
+          "雒县",
+          "广汉",
+          "广汉郡"
+        ],
+        "detail": "雒县 · 原郡名：广汉郡",
+        "source": "https://zh.wikisource.org/zh-hant/後漢書/卷113#益州",
+        "evidence": "《后汉书·郡国五》广汉条列雒，刺史治；雒城是县城的显示称呼，不声称所有剧本年代均为益州治所。"
+      },
+      "xiping": {
+        "displayName": "西平",
+        "detail": "今青海西宁附近。"
+      },
+      "zhangye": {
+        "displayName": "张掖",
+        "detail": "觻得（今甘肃张掖附近）；新增西北节点。"
+      },
+      "jiuquan": {
+        "displayName": "酒泉",
+        "detail": "禄福（今甘肃酒泉附近）；新增西北节点。"
+      },
+      "dunhuang": {
+        "displayName": "敦煌",
+        "detail": "敦煌县（今甘肃敦煌附近）；新增西北节点。"
+      }
+    },
+    "colors": {
+      "wei": "#fcfcfc",
+      "shu": "#f8b800",
+      "wu": "#f85898",
+      "han": "#fcfcfc",
+      "yellow_turban": "#f8b800",
+      "yuan_shao": "#a4e4fc",
+      "han_fu": "#3cbcfc",
+      "liu_biao": "#b8b8f8",
+      "liu_dai": "#f878f8",
+      "liu_zhang": "#00e8d8",
+      "liu_yan": "#00e8d8",
+      "ma_teng": "#fca044",
+      "yuan_shu": "#f8d878",
+      "gongsun": "#b8f818",
+      "gongsun_zan": "#b8f818",
+      "liu_yu": "#58d854",
+      "dong_zhuo": "#f83800",
+      "li_jue": "#f83800",
+      "sun_jian": "#f85898",
+      "lubu": "#f87858",
+      "zhang_chao": "#fc7460",
+      "shi_xie": "#94b0fc",
+      "zhang_yang": "#d8b8f8",
+      "kong_rong": "#58f898",
+      "tao_qian": "#fcbcb0",
+      "liu_you": "#f8d8f8",
+      "wang_lang": "#f8b8f8",
+      "zhang_lu": "#c8c8c8",
+      "neutral": "#ffffff"
+    },
+    "castle_fill_pixels": [
+      [
+        -4,
+        -4
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -12,
+        4
+      ],
+      [
+        -8,
+        4
+      ],
+      [
+        -4,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        -12,
+        8
+      ],
+      [
+        -8,
+        8
+      ],
+      [
+        -4,
+        8
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "name_policy": "Use approved state-seat and settlement labels for the existing board nodes; retain commandery IDs and original catalog names. These labels do not simulate every administrative foundation or relocation.",
+    "date_policy": "Match the original single-line year/month frame; preview chapter dates before starting.",
+    "labelled_city_ids": [
+      "shujun",
+      "jingzhao",
+      "henan",
+      "danyang",
+      "taiyuan",
+      "qi",
+      "wuwei",
+      "jincheng",
+      "longxi",
+      "tianshui",
+      "wudu",
+      "jiujiang",
+      "nanjun",
+      "nanhai",
+      "yan",
+      "anping",
+      "wei",
+      "shanyang",
+      "yingchuan",
+      "liaodong",
+      "bohai",
+      "dongjun",
+      "nanyang",
+      "yuzhang",
+      "wujun",
+      "kuaiji",
+      "bajun",
+      "baxi",
+      "guanghan",
+      "xiping",
+      "zhangye",
+      "jiuquan",
+      "dunhuang",
+      "yinping"
+    ],
+    "added_land_roads": [
+      {
+        "from": "yinping",
+        "to": "shujun",
+        "names": [
+          "阴平",
+          "成都"
+        ],
+        "new_branch": [
+          [
+            250,
+            402
+          ],
+          [
+            231,
+            406
+          ],
+          [
+            218,
+            412
+          ],
+          [
+            207,
+            420
+          ],
+          [
+            200,
+            431
+          ],
+          [
+            196,
+            447
+          ],
+          [
+            196,
+            461
+          ],
+          [
+            199,
+            477
+          ],
+          [
+            205,
+            491
+          ],
+          [
+            214,
+            502
+          ]
+        ],
+        "drawing_policy": "Follow the reviewed westward curve directly from Yinping to Chengdu. Crossing the existing east-west road does not add a city stop."
+      }
+    ],
+    "expansion_connections": [
+      {
+        "from": "wuwei",
+        "to": "zhangye",
+        "mode": "land",
+        "terrain": "plain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                253,
+                188
+              ],
+              [
+                246,
+                170
+              ],
+              [
+                222,
+                164
+              ],
+              [
+                215,
+                156
+              ],
+              [
+                209,
+                128
+              ],
+              [
+                208,
+                104
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "from": "zhangye",
+        "to": "jiuquan",
+        "mode": "land",
+        "terrain": "desert",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                208,
+                104
+              ],
+              [
+                178,
+                100
+              ],
+              [
+                146,
+                88
+              ],
+              [
+                116,
+                88
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "from": "jiuquan",
+        "to": "dunhuang",
+        "mode": "land",
+        "terrain": "desert",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                116,
+                88
+              ],
+              [
+                90,
+                86
+              ],
+              [
+                62,
+                84
+              ],
+              [
+                32,
+                82
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "from": "xiping",
+        "to": "jincheng",
+        "mode": "land",
+        "terrain": "mountain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                154,
+                232
+              ],
+              [
+                182,
+                218
+              ],
+              [
+                202,
+                222
+              ],
+              [
+                218,
+                218
+              ],
+              [
+                235,
+                218
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                235,
+                218
+              ],
+              [
+                256,
+                243
+              ],
+              [
+                267,
+                276
+              ],
+              [
+                273,
+                293
+              ],
+              [
+                280,
+                306
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "from": "xiping",
+        "to": "wuwei",
+        "mode": "land",
+        "terrain": "mountain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                154,
+                232
+              ],
+              [
+                182,
+                218
+              ],
+              [
+                202,
+                222
+              ],
+              [
+                218,
+                218
+              ],
+              [
+                235,
+                218
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                235,
+                218
+              ],
+              [
+                242,
+                207
+              ],
+              [
+                253,
+                188
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "from": "kuaiji",
+        "to": "nanhai",
+        "mode": "sea",
+        "sea_only": true,
+        "via": "东冶沿海中转（航路点，非新增城池）",
+        "geo": [
+          [
+            121.3,
+            29.8
+          ],
+          [
+            121,
+            28
+          ],
+          [
+            119.9,
+            26.3
+          ],
+          [
+            118.4,
+            24.2
+          ],
+          [
+            116.9,
+            23.1
+          ],
+          [
+            115,
+            22.5
+          ],
+          [
+            113.6,
+            22.7
+          ]
+        ],
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                1142,
+                512
+              ],
+              [
+                1180,
+                516
+              ],
+              [
+                1186,
+                522
+              ],
+              [
+                1186,
+                534
+              ],
+              [
+                1188,
+                536
+              ]
+            ]
+          },
+          {
+            "mode": "sea",
+            "points": [
+              [
+                1188,
+                536
+              ],
+              [
+                1188,
+                548
+              ],
+              [
+                1192,
+                552
+              ],
+              [
+                1192,
+                560
+              ],
+              [
+                1196,
+                564
+              ],
+              [
+                1196,
+                572
+              ],
+              [
+                1192,
+                576
+              ],
+              [
+                1192,
+                580
+              ],
+              [
+                1188,
+                584
+              ],
+              [
+                1188,
+                588
+              ],
+              [
+                1184,
+                592
+              ],
+              [
+                1184,
+                596
+              ],
+              [
+                1160,
+                620
+              ],
+              [
+                1160,
+                624
+              ],
+              [
+                1156,
+                628
+              ],
+              [
+                1156,
+                632
+              ],
+              [
+                1124,
+                664
+              ],
+              [
+                1124,
+                668
+              ],
+              [
+                1120,
+                672
+              ],
+              [
+                1120,
+                676
+              ],
+              [
+                1084,
+                712
+              ],
+              [
+                1080,
+                712
+              ],
+              [
+                1076,
+                716
+              ],
+              [
+                1072,
+                716
+              ],
+              [
+                1056,
+                732
+              ],
+              [
+                1048,
+                732
+              ],
+              [
+                1044,
+                736
+              ],
+              [
+                1040,
+                736
+              ],
+              [
+                1024,
+                752
+              ],
+              [
+                1008,
+                752
+              ],
+              [
+                1000,
+                760
+              ],
+              [
+                996,
+                760
+              ],
+              [
+                976,
+                780
+              ],
+              [
+                972,
+                780
+              ],
+              [
+                968,
+                784
+              ],
+              [
+                944,
+                784
+              ],
+              [
+                944,
+                792
+              ],
+              [
+                940,
+                796
+              ],
+              [
+                940,
+                800
+              ],
+              [
+                936,
+                800
+              ],
+              [
+                936,
+                804
+              ],
+              [
+                932,
+                808
+              ],
+              [
+                880,
+                808
+              ],
+              [
+                876,
+                812
+              ],
+              [
+                872,
+                812
+              ],
+              [
+                868,
+                816
+              ],
+              [
+                860,
+                816
+              ],
+              [
+                860,
+                820
+              ],
+              [
+                860,
+                820
+              ],
+              [
+                860,
+                828
+              ],
+              [
+                856,
+                832
+              ],
+              [
+                856,
+                836
+              ],
+              [
+                852,
+                840
+              ],
+              [
+                852,
+                852
+              ],
+              [
+                844,
+                860
+              ],
+              [
+                828,
+                860
+              ],
+              [
+                816,
+                848
+              ],
+              [
+                816,
+                844
+              ],
+              [
+                812,
+                840
+              ],
+              [
+                812,
+                836
+              ],
+              [
+                808,
+                832
+              ],
+              [
+                808,
+                824
+              ],
+              [
+                804,
+                820
+              ],
+              [
+                804,
+                824
+              ],
+              [
+                796,
+                824
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                796,
+                824
+              ],
+              [
+                796,
+                820
+              ],
+              [
+                784,
+                808
+              ],
+              [
+                788,
+                804
+              ],
+              [
+                784,
+                800
+              ],
+              [
+                772,
+                800
+              ],
+              [
+                768,
+                796
+              ],
+              [
+                760,
+                796
+              ],
+              [
+                744,
+                780
+              ],
+              [
+                741,
+                775
+              ]
+            ]
+          }
+        ],
+        "coastal_controls": [
+          [
+            1186,
+            534
+          ],
+          [
+            1196,
+            564
+          ],
+          [
+            1184,
+            594
+          ],
+          [
+            1154,
+            632
+          ],
+          [
+            1120,
+            674
+          ],
+          [
+            1072,
+            714
+          ],
+          [
+            1008,
+            748
+          ],
+          [
+            938,
+            780
+          ],
+          [
+            844,
+            818
+          ],
+          [
+            800,
+            818
+          ],
+          [
+            774,
+            802
+          ]
+        ]
+      },
+      {
+        "from": "nanhai",
+        "to": "gaoliang",
+        "mode": "sea",
+        "geo": [
+          [
+            113.6,
+            22.7
+          ],
+          [
+            112.9,
+            21.8
+          ],
+          [
+            111.6,
+            21.5
+          ]
+        ],
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                741,
+                775
+              ],
+              [
+                744,
+                780
+              ],
+              [
+                760,
+                796
+              ],
+              [
+                768,
+                796
+              ],
+              [
+                772,
+                800
+              ],
+              [
+                784,
+                800
+              ],
+              [
+                788,
+                804
+              ],
+              [
+                784,
+                808
+              ],
+              [
+                796,
+                820
+              ],
+              [
+                796,
+                824
+              ]
+            ]
+          },
+          {
+            "mode": "sea",
+            "points": [
+              [
+                796,
+                824
+              ],
+              [
+                796,
+                828
+              ],
+              [
+                792,
+                832
+              ],
+              [
+                792,
+                836
+              ],
+              [
+                788,
+                840
+              ],
+              [
+                788,
+                844
+              ],
+              [
+                784,
+                848
+              ],
+              [
+                772,
+                848
+              ],
+              [
+                768,
+                844
+              ],
+              [
+                764,
+                844
+              ],
+              [
+                764,
+                844
+              ],
+              [
+                756,
+                844
+              ],
+              [
+                752,
+                848
+              ],
+              [
+                740,
+                848
+              ],
+              [
+                736,
+                852
+              ],
+              [
+                728,
+                852
+              ],
+              [
+                728,
+                856
+              ],
+              [
+                716,
+                856
+              ],
+              [
+                716,
+                852
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                716,
+                852
+              ],
+              [
+                716,
+                848
+              ],
+              [
+                720,
+                844
+              ],
+              [
+                720,
+                836
+              ],
+              [
+                696,
+                812
+              ]
+            ]
+          }
+        ],
+        "coastal_controls": [
+          [
+            774,
+            802
+          ],
+          [
+            754,
+            830
+          ],
+          [
+            724,
+            840
+          ],
+          [
+            700,
+            838
+          ]
+        ]
+      },
+      {
+        "from": "gaoliang",
+        "to": "hepu",
+        "mode": "sea",
+        "geo": [
+          [
+            111.6,
+            21.5
+          ],
+          [
+            110.5,
+            20.3
+          ],
+          [
+            109.8,
+            20.1
+          ],
+          [
+            109,
+            21
+          ]
+        ],
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                696,
+                812
+              ],
+              [
+                720,
+                836
+              ],
+              [
+                720,
+                844
+              ],
+              [
+                716,
+                848
+              ],
+              [
+                716,
+                852
+              ]
+            ]
+          },
+          {
+            "mode": "sea",
+            "points": [
+              [
+                716,
+                852
+              ],
+              [
+                716,
+                856
+              ],
+              [
+                728,
+                856
+              ],
+              [
+                732,
+                860
+              ],
+              [
+                732,
+                872
+              ],
+              [
+                728,
+                876
+              ],
+              [
+                728,
+                880
+              ],
+              [
+                716,
+                892
+              ],
+              [
+                676,
+                892
+              ],
+              [
+                672,
+                888
+              ],
+              [
+                672,
+                864
+              ],
+              [
+                668,
+                868
+              ],
+              [
+                640,
+                868
+              ],
+              [
+                640,
+                856
+              ],
+              [
+                636,
+                860
+              ],
+              [
+                628,
+                860
+              ],
+              [
+                624,
+                864
+              ],
+              [
+                620,
+                864
+              ],
+              [
+                620,
+                868
+              ],
+              [
+                612,
+                868
+              ],
+              [
+                604,
+                876
+              ],
+              [
+                596,
+                876
+              ],
+              [
+                584,
+                864
+              ],
+              [
+                584,
+                868
+              ],
+              [
+                564,
+                868
+              ],
+              [
+                556,
+                860
+              ],
+              [
+                544,
+                860
+              ],
+              [
+                532,
+                848
+              ],
+              [
+                532,
+                844
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                532,
+                844
+              ],
+              [
+                536,
+                840
+              ],
+              [
+                540,
+                840
+              ],
+              [
+                548,
+                832
+              ],
+              [
+                552,
+                829
+              ]
+            ]
+          }
+        ],
+        "coastal_controls": [
+          [
+            700,
+            838
+          ],
+          [
+            674,
+            846
+          ],
+          [
+            638,
+            850
+          ],
+          [
+            610,
+            852
+          ],
+          [
+            576,
+            854
+          ],
+          [
+            542,
+            836
+          ]
+        ]
+      },
+      {
+        "from": "wuwei",
+        "to": "jincheng",
+        "mode": "land",
+        "terrain": "mountain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                253,
+                188
+              ],
+              [
+                242,
+                207
+              ],
+              [
+                235,
+                218
+              ]
+            ]
+          },
+          {
+            "mode": "land",
+            "points": [
+              [
+                235,
+                218
+              ],
+              [
+                256,
+                243
+              ],
+              [
+                267,
+                276
+              ],
+              [
+                273,
+                293
+              ],
+              [
+                280,
+                306
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "new_city_ids": [
+      "xiping",
+      "zhangye",
+      "jiuquan",
+      "dunhuang",
+      "wuwei"
+    ],
+    "castle_outline_pixels": [
+      [
+        -8,
+        -8
+      ],
+      [
+        -4,
+        -8
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        4,
+        -8
+      ],
+      [
+        -8,
+        -4
+      ],
+      [
+        4,
+        -4
+      ],
+      [
+        -16,
+        0
+      ],
+      [
+        -12,
+        0
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        -16,
+        4
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        -16,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        -16,
+        12
+      ],
+      [
+        -12,
+        12
+      ],
+      [
+        -8,
+        12
+      ],
+      [
+        -4,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "background": "/assets/map-basin.png",
+    "background_sha256": "c90171f28cc5d839038c59348b9c734906d661954f5a01f77ec76698e094fa18",
+    "campaign_background_sha256": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "source_html_sha256": "bf3684b48772332a1dd8084cb0f33c61cbe034e5d4642b13ae648682aa6233d1",
+    "mountain_recolors": {
+      "source_sha256": "c90171f28cc5d839038c59348b9c734906d661954f5a01f77ec76698e094fa18",
+      "method": "Render the green face pixels of the three approved mountain silhouettes and a 6-pixel green-only contour expansion using a clipped SVG color matrix; original raster, black shadows, roads, river and cities remain unchanged.",
+      "color_matrix": [
+        0,
+        1.7,
+        0,
+        0,
+        0,
+        0,
+        0.6,
+        0,
+        0,
+        0,
+        0,
+        0.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "patches": [
+        {
+          "id": "chengdu-west-1",
+          "bounds": [
+            91,
+            316,
+            156,
+            362
+          ],
+          "runs": [
+            [
+              316,
+              112,
+              8
+            ],
+            [
+              317,
+              112,
+              9
+            ],
+            [
+              318,
+              112,
+              10
+            ],
+            [
+              319,
+              112,
+              11
+            ],
+            [
+              320,
+              108,
+              15
+            ],
+            [
+              321,
+              108,
+              15
+            ],
+            [
+              322,
+              106,
+              18
+            ],
+            [
+              323,
+              106,
+              12
+            ],
+            [
+              323,
+              120,
+              4
+            ],
+            [
+              324,
+              106,
+              11
+            ],
+            [
+              324,
+              121,
+              2
+            ],
+            [
+              325,
+              106,
+              11
+            ],
+            [
+              325,
+              122,
+              1
+            ],
+            [
+              326,
+              106,
+              10
+            ],
+            [
+              327,
+              106,
+              9
+            ],
+            [
+              328,
+              106,
+              8
+            ],
+            [
+              329,
+              106,
+              8
+            ],
+            [
+              330,
+              100,
+              14
+            ],
+            [
+              331,
+              100,
+              16
+            ],
+            [
+              332,
+              98,
+              20
+            ],
+            [
+              333,
+              98,
+              20
+            ],
+            [
+              333,
+              136,
+              2
+            ],
+            [
+              334,
+              100,
+              18
+            ],
+            [
+              334,
+              134,
+              7
+            ],
+            [
+              335,
+              100,
+              18
+            ],
+            [
+              335,
+              136,
+              8
+            ],
+            [
+              336,
+              100,
+              17
+            ],
+            [
+              336,
+              137,
+              10
+            ],
+            [
+              337,
+              100,
+              17
+            ],
+            [
+              337,
+              141,
+              7
+            ],
+            [
+              338,
+              100,
+              17
+            ],
+            [
+              338,
+              141,
+              8
+            ],
+            [
+              339,
+              100,
+              1
+            ],
+            [
+              339,
+              102,
+              15
+            ],
+            [
+              339,
+              136,
+              2
+            ],
+            [
+              339,
+              142,
+              8
+            ],
+            [
+              340,
+              103,
+              14
+            ],
+            [
+              340,
+              135,
+              5
+            ],
+            [
+              340,
+              142,
+              9
+            ],
+            [
+              341,
+              102,
+              15
+            ],
+            [
+              341,
+              123,
+              3
+            ],
+            [
+              341,
+              130,
+              3
+            ],
+            [
+              341,
+              135,
+              9
+            ],
+            [
+              341,
+              147,
+              5
+            ],
+            [
+              342,
+              101,
+              16
+            ],
+            [
+              342,
+              122,
+              4
+            ],
+            [
+              342,
+              129,
+              4
+            ],
+            [
+              342,
+              136,
+              17
+            ],
+            [
+              343,
+              100,
+              17
+            ],
+            [
+              343,
+              122,
+              5
+            ],
+            [
+              343,
+              129,
+              5
+            ],
+            [
+              343,
+              137,
+              11
+            ],
+            [
+              343,
+              150,
+              4
+            ],
+            [
+              344,
+              100,
+              17
+            ],
+            [
+              344,
+              122,
+              6
+            ],
+            [
+              344,
+              130,
+              25
+            ],
+            [
+              345,
+              100,
+              16
+            ],
+            [
+              345,
+              122,
+              7
+            ],
+            [
+              345,
+              131,
+              24
+            ],
+            [
+              346,
+              98,
+              17
+            ],
+            [
+              346,
+              123,
+              7
+            ],
+            [
+              346,
+              132,
+              23
+            ],
+            [
+              347,
+              98,
+              16
+            ],
+            [
+              347,
+              124,
+              6
+            ],
+            [
+              347,
+              133,
+              23
+            ],
+            [
+              348,
+              96,
+              17
+            ],
+            [
+              348,
+              123,
+              8
+            ],
+            [
+              348,
+              134,
+              22
+            ],
+            [
+              349,
+              96,
+              16
+            ],
+            [
+              349,
+              123,
+              8
+            ],
+            [
+              349,
+              134,
+              21
+            ],
+            [
+              350,
+              92,
+              2
+            ],
+            [
+              350,
+              96,
+              15
+            ],
+            [
+              350,
+              118,
+              3
+            ],
+            [
+              350,
+              123,
+              10
+            ],
+            [
+              350,
+              135,
+              20
+            ],
+            [
+              351,
+              92,
+              2
+            ],
+            [
+              351,
+              96,
+              13
+            ],
+            [
+              351,
+              113,
+              1
+            ],
+            [
+              351,
+              117,
+              16
+            ],
+            [
+              351,
+              136,
+              19
+            ],
+            [
+              352,
+              92,
+              16
+            ],
+            [
+              352,
+              111,
+              4
+            ],
+            [
+              352,
+              117,
+              6
+            ],
+            [
+              352,
+              124,
+              11
+            ],
+            [
+              352,
+              137,
+              17
+            ],
+            [
+              353,
+              92,
+              15
+            ],
+            [
+              353,
+              110,
+              5
+            ],
+            [
+              353,
+              117,
+              36
+            ],
+            [
+              354,
+              91,
+              16
+            ],
+            [
+              354,
+              108,
+              7
+            ],
+            [
+              354,
+              117,
+              35
+            ],
+            [
+              355,
+              91,
+              24
+            ],
+            [
+              355,
+              116,
+              34
+            ],
+            [
+              356,
+              91,
+              58
+            ],
+            [
+              357,
+              92,
+              56
+            ],
+            [
+              358,
+              93,
+              7
+            ],
+            [
+              358,
+              102,
+              18
+            ],
+            [
+              358,
+              128,
+              17
+            ],
+            [
+              359,
+              94,
+              6
+            ],
+            [
+              359,
+              102,
+              18
+            ],
+            [
+              359,
+              128,
+              14
+            ],
+            [
+              360,
+              104,
+              6
+            ],
+            [
+              360,
+              134,
+              3
+            ],
+            [
+              361,
+              104,
+              6
+            ]
+          ],
+          "pixels": 1348
+        },
+        {
+          "id": "chengdu-west-2",
+          "bounds": [
+            84,
+            454,
+            154,
+            496
+          ],
+          "runs": [
+            [
+              454,
+              106,
+              10
+            ],
+            [
+              455,
+              106,
+              10
+            ],
+            [
+              456,
+              106,
+              12
+            ],
+            [
+              457,
+              106,
+              12
+            ],
+            [
+              458,
+              106,
+              14
+            ],
+            [
+              459,
+              106,
+              14
+            ],
+            [
+              460,
+              104,
+              8
+            ],
+            [
+              460,
+              113,
+              11
+            ],
+            [
+              461,
+              104,
+              7
+            ],
+            [
+              461,
+              114,
+              10
+            ],
+            [
+              462,
+              102,
+              9
+            ],
+            [
+              462,
+              115,
+              11
+            ],
+            [
+              463,
+              102,
+              8
+            ],
+            [
+              463,
+              117,
+              9
+            ],
+            [
+              464,
+              94,
+              6
+            ],
+            [
+              464,
+              102,
+              7
+            ],
+            [
+              464,
+              118,
+              12
+            ],
+            [
+              465,
+              94,
+              6
+            ],
+            [
+              465,
+              102,
+              6
+            ],
+            [
+              465,
+              121,
+              9
+            ],
+            [
+              466,
+              92,
+              16
+            ],
+            [
+              466,
+              122,
+              12
+            ],
+            [
+              467,
+              92,
+              17
+            ],
+            [
+              467,
+              122,
+              12
+            ],
+            [
+              468,
+              90,
+              20
+            ],
+            [
+              468,
+              123,
+              13
+            ],
+            [
+              469,
+              90,
+              21
+            ],
+            [
+              469,
+              126,
+              10
+            ],
+            [
+              470,
+              88,
+              23
+            ],
+            [
+              470,
+              127,
+              20
+            ],
+            [
+              471,
+              88,
+              23
+            ],
+            [
+              471,
+              128,
+              22
+            ],
+            [
+              472,
+              88,
+              8
+            ],
+            [
+              472,
+              98,
+              13
+            ],
+            [
+              472,
+              116,
+              1
+            ],
+            [
+              472,
+              130,
+              21
+            ],
+            [
+              473,
+              88,
+              7
+            ],
+            [
+              473,
+              96,
+              14
+            ],
+            [
+              473,
+              115,
+              3
+            ],
+            [
+              473,
+              121,
+              3
+            ],
+            [
+              473,
+              126,
+              4
+            ],
+            [
+              473,
+              132,
+              20
+            ],
+            [
+              474,
+              86,
+              24
+            ],
+            [
+              474,
+              114,
+              5
+            ],
+            [
+              474,
+              121,
+              10
+            ],
+            [
+              474,
+              135,
+              18
+            ],
+            [
+              475,
+              86,
+              8
+            ],
+            [
+              475,
+              95,
+              15
+            ],
+            [
+              475,
+              114,
+              5
+            ],
+            [
+              475,
+              121,
+              13
+            ],
+            [
+              475,
+              137,
+              16
+            ],
+            [
+              476,
+              84,
+              26
+            ],
+            [
+              476,
+              114,
+              21
+            ],
+            [
+              476,
+              139,
+              9
+            ],
+            [
+              476,
+              151,
+              2
+            ],
+            [
+              477,
+              84,
+              25
+            ],
+            [
+              477,
+              116,
+              32
+            ],
+            [
+              477,
+              151,
+              3
+            ],
+            [
+              478,
+              84,
+              6
+            ],
+            [
+              478,
+              91,
+              17
+            ],
+            [
+              478,
+              116,
+              15
+            ],
+            [
+              478,
+              132,
+              16
+            ],
+            [
+              478,
+              151,
+              3
+            ],
+            [
+              479,
+              84,
+              23
+            ],
+            [
+              479,
+              111,
+              2
+            ],
+            [
+              479,
+              116,
+              6
+            ],
+            [
+              479,
+              123,
+              8
+            ],
+            [
+              479,
+              133,
+              15
+            ],
+            [
+              479,
+              151,
+              2
+            ],
+            [
+              480,
+              84,
+              22
+            ],
+            [
+              480,
+              110,
+              12
+            ],
+            [
+              480,
+              124,
+              24
+            ],
+            [
+              480,
+              150,
+              3
+            ],
+            [
+              481,
+              84,
+              21
+            ],
+            [
+              481,
+              106,
+              16
+            ],
+            [
+              481,
+              124,
+              24
+            ],
+            [
+              481,
+              150,
+              3
+            ],
+            [
+              482,
+              84,
+              19
+            ],
+            [
+              482,
+              105,
+              18
+            ],
+            [
+              482,
+              125,
+              22
+            ],
+            [
+              482,
+              150,
+              2
+            ],
+            [
+              483,
+              84,
+              17
+            ],
+            [
+              483,
+              104,
+              44
+            ],
+            [
+              483,
+              150,
+              1
+            ],
+            [
+              484,
+              88,
+              12
+            ],
+            [
+              484,
+              103,
+              45
+            ],
+            [
+              485,
+              88,
+              13
+            ],
+            [
+              485,
+              102,
+              47
+            ],
+            [
+              486,
+              92,
+              55
+            ],
+            [
+              487,
+              92,
+              53
+            ],
+            [
+              488,
+              96,
+              24
+            ],
+            [
+              488,
+              122,
+              8
+            ],
+            [
+              488,
+              135,
+              7
+            ],
+            [
+              489,
+              96,
+              24
+            ],
+            [
+              489,
+              121,
+              9
+            ],
+            [
+              489,
+              135,
+              4
+            ],
+            [
+              490,
+              120,
+              9
+            ],
+            [
+              490,
+              135,
+              1
+            ],
+            [
+              491,
+              120,
+              10
+            ],
+            [
+              492,
+              120,
+              10
+            ],
+            [
+              493,
+              118,
+              9
+            ],
+            [
+              494,
+              117,
+              4
+            ],
+            [
+              495,
+              107,
+              4
+            ],
+            [
+              495,
+              117,
+              1
+            ]
+          ],
+          "pixels": 1436
+        },
+        {
+          "id": "chengdu-west-3",
+          "bounds": [
+            82,
+            536,
+            164,
+            599
+          ],
+          "runs": [
+            [
+              536,
+              106,
+              8
+            ],
+            [
+              537,
+              106,
+              8
+            ],
+            [
+              538,
+              104,
+              12
+            ],
+            [
+              539,
+              104,
+              12
+            ],
+            [
+              540,
+              100,
+              18
+            ],
+            [
+              541,
+              100,
+              18
+            ],
+            [
+              542,
+              94,
+              17
+            ],
+            [
+              542,
+              112,
+              10
+            ],
+            [
+              543,
+              94,
+              17
+            ],
+            [
+              543,
+              113,
+              9
+            ],
+            [
+              544,
+              92,
+              18
+            ],
+            [
+              544,
+              114,
+              9
+            ],
+            [
+              545,
+              92,
+              18
+            ],
+            [
+              545,
+              115,
+              8
+            ],
+            [
+              546,
+              92,
+              17
+            ],
+            [
+              546,
+              116,
+              7
+            ],
+            [
+              547,
+              92,
+              16
+            ],
+            [
+              547,
+              119,
+              3
+            ],
+            [
+              548,
+              90,
+              18
+            ],
+            [
+              548,
+              120,
+              2
+            ],
+            [
+              549,
+              90,
+              17
+            ],
+            [
+              549,
+              121,
+              1
+            ],
+            [
+              550,
+              88,
+              20
+            ],
+            [
+              551,
+              88,
+              21
+            ],
+            [
+              552,
+              88,
+              22
+            ],
+            [
+              553,
+              88,
+              23
+            ],
+            [
+              554,
+              88,
+              23
+            ],
+            [
+              555,
+              88,
+              22
+            ],
+            [
+              556,
+              90,
+              20
+            ],
+            [
+              557,
+              90,
+              20
+            ],
+            [
+              557,
+              131,
+              2
+            ],
+            [
+              558,
+              88,
+              22
+            ],
+            [
+              558,
+              132,
+              4
+            ],
+            [
+              558,
+              137,
+              3
+            ],
+            [
+              559,
+              88,
+              22
+            ],
+            [
+              559,
+              133,
+              9
+            ],
+            [
+              560,
+              86,
+              10
+            ],
+            [
+              560,
+              98,
+              12
+            ],
+            [
+              560,
+              134,
+              10
+            ],
+            [
+              561,
+              86,
+              4
+            ],
+            [
+              561,
+              91,
+              2
+            ],
+            [
+              561,
+              94,
+              2
+            ],
+            [
+              561,
+              98,
+              13
+            ],
+            [
+              561,
+              136,
+              9
+            ],
+            [
+              562,
+              84,
+              5
+            ],
+            [
+              562,
+              93,
+              18
+            ],
+            [
+              562,
+              125,
+              2
+            ],
+            [
+              562,
+              137,
+              8
+            ],
+            [
+              563,
+              84,
+              4
+            ],
+            [
+              563,
+              92,
+              19
+            ],
+            [
+              563,
+              124,
+              3
+            ],
+            [
+              563,
+              129,
+              4
+            ],
+            [
+              563,
+              138,
+              1
+            ],
+            [
+              563,
+              140,
+              8
+            ],
+            [
+              564,
+              86,
+              1
+            ],
+            [
+              564,
+              91,
+              20
+            ],
+            [
+              564,
+              116,
+              3
+            ],
+            [
+              564,
+              123,
+              4
+            ],
+            [
+              564,
+              128,
+              6
+            ],
+            [
+              564,
+              137,
+              3
+            ],
+            [
+              564,
+              142,
+              7
+            ],
+            [
+              565,
+              89,
+              22
+            ],
+            [
+              565,
+              115,
+              5
+            ],
+            [
+              565,
+              122,
+              5
+            ],
+            [
+              565,
+              128,
+              7
+            ],
+            [
+              565,
+              136,
+              4
+            ],
+            [
+              565,
+              144,
+              6
+            ],
+            [
+              566,
+              88,
+              23
+            ],
+            [
+              566,
+              115,
+              5
+            ],
+            [
+              566,
+              122,
+              19
+            ],
+            [
+              566,
+              146,
+              5
+            ],
+            [
+              567,
+              87,
+              24
+            ],
+            [
+              567,
+              115,
+              6
+            ],
+            [
+              567,
+              123,
+              19
+            ],
+            [
+              567,
+              148,
+              4
+            ],
+            [
+              568,
+              85,
+              24
+            ],
+            [
+              568,
+              116,
+              20
+            ],
+            [
+              568,
+              139,
+              10
+            ],
+            [
+              568,
+              150,
+              3
+            ],
+            [
+              569,
+              84,
+              24
+            ],
+            [
+              569,
+              117,
+              6
+            ],
+            [
+              569,
+              124,
+              13
+            ],
+            [
+              569,
+              140,
+              14
+            ],
+            [
+              570,
+              84,
+              24
+            ],
+            [
+              570,
+              118,
+              5
+            ],
+            [
+              570,
+              125,
+              13
+            ],
+            [
+              570,
+              140,
+              15
+            ],
+            [
+              571,
+              84,
+              22
+            ],
+            [
+              571,
+              117,
+              7
+            ],
+            [
+              571,
+              127,
+              11
+            ],
+            [
+              571,
+              139,
+              17
+            ],
+            [
+              572,
+              82,
+              24
+            ],
+            [
+              572,
+              116,
+              8
+            ],
+            [
+              572,
+              128,
+              28
+            ],
+            [
+              573,
+              82,
+              23
+            ],
+            [
+              573,
+              115,
+              9
+            ],
+            [
+              573,
+              130,
+              28
+            ],
+            [
+              574,
+              84,
+              19
+            ],
+            [
+              574,
+              111,
+              3
+            ],
+            [
+              574,
+              116,
+              9
+            ],
+            [
+              574,
+              132,
+              27
+            ],
+            [
+              575,
+              84,
+              18
+            ],
+            [
+              575,
+              106,
+              3
+            ],
+            [
+              575,
+              110,
+              5
+            ],
+            [
+              575,
+              117,
+              8
+            ],
+            [
+              575,
+              133,
+              27
+            ],
+            [
+              576,
+              86,
+              15
+            ],
+            [
+              576,
+              106,
+              9
+            ],
+            [
+              576,
+              117,
+              8
+            ],
+            [
+              576,
+              127,
+              3
+            ],
+            [
+              576,
+              134,
+              27
+            ],
+            [
+              577,
+              86,
+              14
+            ],
+            [
+              577,
+              104,
+              12
+            ],
+            [
+              577,
+              117,
+              14
+            ],
+            [
+              577,
+              133,
+              7
+            ],
+            [
+              577,
+              141,
+              20
+            ],
+            [
+              578,
+              90,
+              10
+            ],
+            [
+              578,
+              102,
+              7
+            ],
+            [
+              578,
+              110,
+              30
+            ],
+            [
+              578,
+              142,
+              20
+            ],
+            [
+              579,
+              90,
+              11
+            ],
+            [
+              579,
+              102,
+              38
+            ],
+            [
+              579,
+              142,
+              21
+            ],
+            [
+              580,
+              94,
+              45
+            ],
+            [
+              580,
+              142,
+              21
+            ],
+            [
+              581,
+              94,
+              46
+            ],
+            [
+              581,
+              141,
+              22
+            ],
+            [
+              582,
+              94,
+              70
+            ],
+            [
+              583,
+              94,
+              69
+            ],
+            [
+              584,
+              104,
+              8
+            ],
+            [
+              584,
+              118,
+              9
+            ],
+            [
+              584,
+              128,
+              35
+            ],
+            [
+              585,
+              104,
+              8
+            ],
+            [
+              585,
+              118,
+              9
+            ],
+            [
+              585,
+              128,
+              35
+            ],
+            [
+              586,
+              118,
+              7
+            ],
+            [
+              586,
+              136,
+              26
+            ],
+            [
+              587,
+              118,
+              4
+            ],
+            [
+              587,
+              136,
+              25
+            ],
+            [
+              588,
+              116,
+              5
+            ],
+            [
+              588,
+              138,
+              22
+            ],
+            [
+              589,
+              114,
+              6
+            ],
+            [
+              589,
+              139,
+              19
+            ],
+            [
+              590,
+              114,
+              6
+            ],
+            [
+              590,
+              139,
+              18
+            ],
+            [
+              591,
+              114,
+              13
+            ],
+            [
+              591,
+              136,
+              19
+            ],
+            [
+              592,
+              105,
+              1
+            ],
+            [
+              592,
+              115,
+              13
+            ],
+            [
+              592,
+              134,
+              20
+            ],
+            [
+              593,
+              104,
+              2
+            ],
+            [
+              593,
+              116,
+              13
+            ],
+            [
+              593,
+              135,
+              17
+            ],
+            [
+              594,
+              103,
+              4
+            ],
+            [
+              594,
+              118,
+              13
+            ],
+            [
+              594,
+              136,
+              15
+            ],
+            [
+              595,
+              102,
+              6
+            ],
+            [
+              595,
+              118,
+              13
+            ],
+            [
+              595,
+              137,
+              11
+            ],
+            [
+              596,
+              102,
+              7
+            ],
+            [
+              596,
+              119,
+              11
+            ],
+            [
+              596,
+              140,
+              2
+            ],
+            [
+              597,
+              102,
+              7
+            ],
+            [
+              597,
+              115,
+              1
+            ],
+            [
+              597,
+              119,
+              8
+            ],
+            [
+              598,
+              102,
+              7
+            ],
+            [
+              598,
+              115,
+              8
+            ]
+          ],
+          "pixels": 2287
+        }
+      ],
+      "green_contour_expansion_pixels": 6
+    },
+    "inactive_castle_ids": [
+      "yiyang",
+      "yidu",
+      "xindu",
+      "daifang"
+    ],
+    "inactive_castle_ground": "/assets/map-city-ground.png"
+  },
+  "provenance": {
+    "plan": {
+      "path": "expansion/map/city-map-city-sea-plan-v42.json",
+      "sha256": "ae41aa5671d269db81e91cbf529262aa9d5999b50da469eaa123cc7f43e22777"
+    },
+    "rendered_page": {
+      "path": "expansion/map/city-map-city-sea-preview-v42.html",
+      "sha256": "bf3684b48772332a1dd8084cb0f33c61cbe034e5d4642b13ae648682aa6233d1"
+    },
+    "original_castle_policy": "Preserve the approved native8x8 castle rows and current32px fill/outline masks; no new painting or geometry."
+  }
+}

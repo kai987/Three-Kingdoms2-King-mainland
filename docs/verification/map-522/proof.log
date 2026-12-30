@@ -1,0 +1,7 @@
+build/m522/after.jsonl [ 57  43 250 196 285 393   0   0   0   0]
+centering max 0.005368 margin min 0.083494 errors 0 []
+painted / reflected / reflected originals 180 198 160
+Counter({3: 294, 5: 293, 4: 285, 2: 154, 0: 151, 1: 43})
+{'total': 1224, 'changed': 180, 'actions': Counter({'保留': 1044, '精修': 94, '另行调整': 57, '重绘': 29}), 'scanned': 748472, 'unmatched': 0, 'before': 143, 'after': 32, 'womenMax': 0.810881, 'womenPairs': 0, 'new': 0, 'changedOver': 0, 'down': 0, 'largestOffset': 0.005368, 'minimumMargin': 0.083494, 'onePass': [282, 1104], 'variants': 224, 'rejected': 44}
+New high-resolution art 18 min crop span 192.15
+Smaller than baseline [('辛宪英', 410, 409), ('孙鲁育', 410, 409)]

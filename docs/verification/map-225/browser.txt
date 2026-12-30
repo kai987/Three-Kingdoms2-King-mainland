@@ -1,0 +1,4 @@
+Running 2 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5793:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (19.4s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:5793:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (20.6s)
+  2 passed (42.0s)

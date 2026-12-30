@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地方文吏 · 同組重繪對照</title>
+<style>
+*{box-sizing:border-box}body{max-width:1660px;margin:0 auto;padding:24px clamp(12px,3vw,50px);background:#0c211f;color:#f9e9c8;font:16px/1.6 system-ui,sans-serif}
+header,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2{margin:0;color:#ffe1a3;font:600 27px/1.5 "Songti TC",serif;letter-spacing:.07em}
+h2{font-size:20px}a{color:#e8c685;text-underline-offset:4px;font-size:14px}
+p,output{margin:6px 0 12px;font-size:14px;color:#bfd2c9}
+nav{position:sticky;top:0;z-index:1;padding:12px 0;background:#0c211ff5;border-block:1px solid #93774a}
+output{margin:0 4px 0 auto}
+select{max-width:100%;padding:6px 9px;border:1px solid #8e805c;background:#15332f;color:#f9e9c8;border-radius:4px;font:inherit;cursor:pointer}
+main{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--panel)),1fr));gap:16px}
+article{min-width:0;padding:12px;background:#142f2b;border-top:2px solid #9a7941}
+section{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+figure{min-width:0;margin:0;text-align:center}figure div{display:flex;flex-direction:column;align-items:center;gap:6px}
+img{display:block;max-width:100%;width:var(--side);height:auto;outline:1px solid #615a42}figcaption{font-size:13px;color:#bcd0c8;margin-top:6px}
+b{font-weight:500;color:#ffdb93}figure:first-child img{outline:2px solid #d4a85c}
+@media(max-width:630px){body{padding:12px 8px}nav{position:static}h1{font-size:22px}select{font-size:14px}article{padding:10px 6px}output{width:100%}}
+</style>
+<header><h1>地方文吏 · 同組重繪對照</h1><a href="gallery.html">全部人物 ↗</a></header>
+<p>39 個地域庫　·　57 組　·　保留 57 張，重繪 83 張。每組首張金框為保留圖，編號取自原檔名。點圖可看原尺寸。</p>
+<nav>
+<select id="pool" aria-label="肖像庫"><option value="">全部地域</option></select>
+<select id="mode" aria-label="版本"><option value="both">上排原圖，下排現役</option><option value="after">只看現役</option><option value="before">只看原圖</option></select>
+<select id="size" aria-label="尺寸"><option value="160">詳情 160</option><option value="40">名冊 40</option><option value="274">原圖 274</option></select>
+<output aria-live="polite"></output></nav>
+<main></main>
+<script>
+const sets=/* SETS */[]
+const pool=document.querySelector('#pool'),size=document.querySelector('#size'),mode=document.querySelector('#mode'),main=document.querySelector('main')
+const cultures=new Map(sets.map(([key,label])=>[key,label]))
+for(const [key,label] of cultures)pool.add(new Option(label,key))
+function draw(){
+ const rows=sets.filter(([k])=>!pool.value||pool.value===k)
+ main.style.setProperty('--side',size.value+'px')
+ main.style.setProperty('--panel',({40:342,160:530,274:890})[size.value]+'px')
+ document.querySelector('output').textContent=rows.length+' 組　'+rows.reduce((a,b)=>a+b[2].length-1,0)+' 張重繪'
+ main.replaceChildren()
+ for(const [key,label,people] of rows){
+  const article=document.createElement('article')
+  article.innerHTML='<header><h2>'+label+'</h2><a href="gallery.html#'+key+'" target="_blank">本組 20 人 ↗</a></header><section></section>'
+  for(const [n,[file,name]] of people.entries()){
+   const figure=document.createElement('figure'),images=document.createElement('div')
+   for(const version of ['before','after']){
+    if(!['both',version].includes(mode.value))continue
+    const url=version==='before'&&n?'before/'+file.split('/').at(-1):'assets/'+file
+    const img=new Image(),link=document.createElement('a')
+    img.alt=label+' '+name+(version==='before'?' 原圖':' 現役')
+    img.src=link.href=url;link.target='_blank';link.append(img);images.append(link)
+   }
+   const id=file.split('-').at(-1).split('.')[0].padStart(2,'0')
+   const caption=document.createElement('figcaption')
+   caption.innerHTML='<b>'+id+(n?'':' 保留')+'</b> '+name
+   figure.append(images,caption);article.querySelector('section').append(figure)
+  }
+  main.append(article)
+ }
+}
+function navigate(){
+ pool.value=cultures.has(location.hash.slice(1))?location.hash.slice(1):''
+ draw()
+}
+size.onchange=mode.onchange=draw
+pool.onchange=()=>{location.hash=pool.value;draw();scrollTo(0,0)}
+window.onhashchange=navigate
+navigate()
+</script></html>

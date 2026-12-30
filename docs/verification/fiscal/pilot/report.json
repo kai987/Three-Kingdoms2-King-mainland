@@ -1,0 +1,242 @@
+[
+ {
+  "arm": "budget",
+  "base": {
+   "arrears": 76,
+   "cities": 1539,
+   "hungry": 0,
+   "lost": 33,
+   "small": 60
+  },
+  "key": "184-02",
+  "n": 12,
+  "save": "8ab657a81bb5c2493126af94f2bb0f8fdac84995f619d701bc681a98e863ab68",
+  "trial": {
+   "arrears": 0,
+   "cities": 1537,
+   "hungry": 0,
+   "lost": 33,
+   "small": 60
+  }
+ },
+ {
+  "arm": "budget",
+  "base": {
+   "arrears": 0,
+   "cities": 2332,
+   "hungry": 0,
+   "lost": 44,
+   "small": 64
+  },
+  "key": "196-06",
+  "n": 12,
+  "save": "0a3a4693e1393c1d732856e83aca2eead9065d8c2b68e8d5743f1eea08a1547f",
+  "trial": {
+   "arrears": 0,
+   "cities": 2327,
+   "hungry": 0,
+   "lost": 33,
+   "small": 64
+  }
+ },
+ {
+  "arm": "budget",
+  "base": {
+   "arrears": 100,
+   "cities": 2490,
+   "hungry": 0,
+   "lost": 32,
+   "small": 61
+  },
+  "key": "208-10",
+  "n": 12,
+  "save": "bf07b6b7f484c410af3915145dc8f48c11f8454b032c8ce714871be78bd65097",
+  "trial": {
+   "arrears": 100,
+   "cities": 2506,
+   "hungry": 0,
+   "lost": 34,
+   "small": 61
+  }
+ },
+ {
+  "arm": "budget",
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "hungry": 0,
+   "lost": 38,
+   "small": 52
+  },
+  "key": "234-02",
+  "n": 12,
+  "save": "c2dda4530d2a7768df9c10d50d7a84532fe51349ec5fc5c063a92449a744c8e4",
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "hungry": 0,
+   "lost": 39,
+   "small": 52
+  }
+ },
+ {
+  "arm": "budget",
+  "base": {
+   "arrears": 0,
+   "cities": 2688,
+   "hungry": 0,
+   "lost": 35,
+   "small": 52
+  },
+  "key": "263-05",
+  "n": 12,
+  "save": "27540d19e8b882ef643c63649362a1c1be9c12523037ca6a1d4ca9ea99453a39",
+  "trial": {
+   "arrears": 0,
+   "cities": 2688,
+   "hungry": 0,
+   "lost": 26,
+   "small": 52
+  }
+ },
+ {
+  "arm": "books",
+  "base": {
+   "arrears": 76,
+   "cities": 1539,
+   "hungry": 0,
+   "lost": 33,
+   "small": 60
+  },
+  "key": "184-02",
+  "n": 12,
+  "save": "d83ee205038617be170b3b3ce8ed5428bf31b9e8b6288bc914fbcb5e50eb6a45",
+  "trial": {
+   "arrears": 0,
+   "cities": 1534,
+   "hungry": 0,
+   "lost": 33,
+   "small": 60
+  }
+ },
+ {
+  "arm": "books",
+  "base": {
+   "arrears": 0,
+   "cities": 2332,
+   "hungry": 0,
+   "lost": 44,
+   "small": 64
+  },
+  "key": "196-06",
+  "n": 12,
+  "save": "50085a12ac48cbf1f704601bc28ba9ba5edcdca64c2da9532c3353c1fe323784",
+  "trial": {
+   "arrears": 0,
+   "cities": 2327,
+   "hungry": 0,
+   "lost": 33,
+   "small": 64
+  }
+ },
+ {
+  "arm": "books",
+  "base": {
+   "arrears": 100,
+   "cities": 2490,
+   "hungry": 0,
+   "lost": 32,
+   "small": 61
+  },
+  "key": "208-10",
+  "n": 12,
+  "save": "f038bb112fe2da40753426dd2b2835af05537e925dc47237b6d0035e48a071f9",
+  "trial": {
+   "arrears": 103,
+   "cities": 2506,
+   "hungry": 0,
+   "lost": 35,
+   "small": 61
+  }
+ },
+ {
+  "arm": "books",
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "hungry": 0,
+   "lost": 38,
+   "small": 52
+  },
+  "key": "234-02",
+  "n": 12,
+  "save": "2dae92797c3987ba550f62fa23c3d5984c8957ef0772389a74394e539c02f4e1",
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "hungry": 0,
+   "lost": 43,
+   "small": 52
+  }
+ },
+ {
+  "arm": "books",
+  "base": {
+   "arrears": 0,
+   "cities": 2688,
+   "hungry": 0,
+   "lost": 35,
+   "small": 52
+  },
+  "key": "263-05",
+  "n": 12,
+  "save": "1e084fac207e4c038596ec6eef56a7406682a672c0be9c8af653b4bf6aed1a6f",
+  "trial": {
+   "arrears": 0,
+   "cities": 2688,
+   "hungry": 0,
+   "lost": 26,
+   "small": 52
+  }
+ },
+ {
+  "arm": "candidate",
+  "base": {
+   "arrears": 11214,
+   "cities": 33482,
+   "hungry": 121,
+   "lost": 56,
+   "small": 60
+  },
+  "key": "184-02",
+  "n": 180,
+  "save": "85ea01d405464f3461449e57a0f35509bcfdf148e3635a50218497e4704823d8",
+  "trial": {
+   "arrears": 11377,
+   "cities": 32141,
+   "hungry": 38,
+   "lost": 30,
+   "small": 60
+  }
+ },
+ {
+  "arm": "candidate",
+  "base": {
+   "arrears": 21923,
+   "cities": 39026,
+   "hungry": 17,
+   "lost": 61,
+   "small": 61
+  },
+  "key": "208-10",
+  "n": 180,
+  "save": "e955b72bbfbb0f6a4cb2fa45b5435945634d08f614a1a1dbd83e06dcd6c2e182",
+  "trial": {
+   "arrears": 19520,
+   "cities": 38505,
+   "hungry": 46,
+   "lost": 43,
+   "small": 61
+  }
+ }
+]

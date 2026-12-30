@@ -1,0 +1,68 @@
+Profiles 663 472 matched
+Restored necks 61
+Water cells changed 2658565 under protected lines 0
+Mouth adjustments 16 of 20
+channel_profiles 663
+vegetation 232
+tidal_reaches 16
+rim_hydro 155
+district_index 6310 unchanged
+district_shapes 427 unchanged
+seats 5890 unchanged
+ports 145 unchanged
+piers 158 unchanged
+roads 569 unchanged
+road_sections 1780 unchanged
+ferries 231 unchanged
+crossings 563 unchanged
+lanes 328 unchanged
+playable_bridges 6 unchanged
+playable_roads 16 unchanged
+rim_routes 16 unchanged
+voyages 324 unchanged
+epochs 30 unchanged
+[('拉维河', 0.25, 2.21875), ('象泉河', 0.5, 2.65625), ('奇纳布河', 0.5, 2.96875), ('印度河', 1.25, 4.84375)]
+Raster round trips OK
+Indus prior 33 33 4.1 51 51 1.4 342 342 1.4
+Indus 5.48 33 33 4.1 51 51 3.825 312 342 5.513
+Chenab prior 40 40 3.525 33 33 0.625
+Chenab 5.48 40 40 2.163 33 33 3.0
+Sutlej prior 34 34 3.25 27 27 0.625
+Sutlej 5.48 34 34 2.725 27 27 2.875
+Ravi prior 25 25 2.7 8 8 0.4
+Ravi 5.48 25 25 1.75 8 8 4.35
+Indus main reaches connected to ocean 3049 points
+Indus upper 75–78E prior 3.325
+Indus upper 75–78E 5.48 2.475
+Matched water/land samples 1357185 Counter({'seat': 6310, 'land': 1091, 'crossing': 522, 'pier': 158, 'port': 145, 'explore': 142, 'river': 90, 'sea': 80, 'conditional': 16, 'rim road': 16, 'approach': 6, 'rim crossing': 6, 'ferry': 3})
+Roads 569 ports 145 ways 328 voyages 324
+Protected cells 4254127 changed 0
+Lost junctions 0
+openings 30 profiles 788 Counter({'land': 12745, 'water': 8282, 'elevated': 5316, 'deferred': 2613})
+native and reference 4722
+browser WASM vs Python 4722
+encoded 14
+encoded 28
+encoded 42
+encoded 56
+encoded 70
+encoded 84
+encoded 98
+encoded 112
+encoded 126
+encoded 140
+encoded 154
+encoded 168
+encoded 182
+encoded 196
+core 264 pixel-identical raw overlap, mean RGB step 6.378569696969696 max 15.4812
+join 24 pixel-identical raw overlap, mean RGB step 7.396095833333335 max 13.0115
+rim 76 pixel-identical raw overlap, mean RGB step 8.0886197368421 max 14.9603
+Ecological stations [ 314, 312, 318, 295, 253 ]
+entry [ 75.81163434903044, 666, 4.8 ]
+gujarat [ -12, 816, 11 ] /assets/map-426/eqc--1-5.webp /assets/map-426/eqc-0-5.webp
+punjab [ 0, 566, 10 ] /assets/map-426/eqc--1-3.webp /assets/map-426/eqc-0-3.webp /assets/map-426/eqc--1-4.webp /assets/map-426/eqc-0-4.webp
+kushan [ -48, 466, 17 ] /assets/map-426/eqc--1-3.webp /assets/map-426/eqc-0-3.webp /assets/map-426/eqc--1-2.webp /assets/map-426/eqc-0-2.webp
+selenga [ 890.5, -29.4, 13 ] /assets/map-426/eqc-5--1.webp /assets/map-426/eqc-6--1.webp /assets/map-426/eqc-5-0.webp /assets/map-426/eqc-6-0.webp
+indus [ 75.81163434903044, 666, 4.8 ] /assets/map-426/eqc--1-4.webp /assets/map-426/eqc-0-4.webp
+No missing browser resources or script errors

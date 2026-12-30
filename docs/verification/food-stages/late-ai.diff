@@ -1,0 +1,21 @@
+--- a/source/remake/strategy.py
++++ b/source/remake/strategy.py
+@@ -369,3 +368,0 @@
+-        if 'food' in state.extension:
+-            from . import food_trade
+-            food_trade.manage(game,state)
+--- a/source/remake/campaign.py
++++ b/source/remake/campaign.py
+@@ -1277,0 +1278,3 @@
++        if 'food' in state.extension:
++            from . import food_trade
++            food_trade.manage(self,state)
+--- a/source/remake/food_trade.py
++++ b/source/remake/food_trade.py
+@@ -208,2 +208 @@
+-        short = 3*need > sum(row['harvest'].get('output',()))-row['harvest'].get('retained',0)
+-        if (gap>0 and key not in arrivals) or (gap<=0 and short and water>=240 and row['level']<2 and c.gold>=1200):
++        if (gap>0 and key not in arrivals) or (gap<=0 and water>=240 and row['level']<2 and c.gold>=1200):
+@@ -224 +223 @@
+-        elif command_books.remaining(state,owner)>=3 and workforce.free(state,p,key,batch)>=20:
++        elif workforce.free(state,p,key,batch)>=20 and water>=240:

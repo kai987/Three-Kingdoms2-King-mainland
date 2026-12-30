@@ -1,0 +1,14 @@
+core finished 137 distinct images
+AssertionError [ERR_ASSERTION]: eqc--2-5
+
+true !== false
+
+    at inspect (tools/map-512/verify.cjs:17:9)
+    at async tools/map-512/verify.cjs:42:54 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

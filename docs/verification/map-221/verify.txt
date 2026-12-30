@@ -1,0 +1,18 @@
+python3 -B game/build_campaigns.py --check
+OK
+python3 -B game/build_history.py --check
+OK
+python3 -B game/build_canals.py --check
+OK
+node game/build_route_geometry.cjs --output build/m221/geometry.verify.json
+OK
+cmp build/m221/geometry.verify.json game/config/route-geometry.json
+OK
+node game/build_map_bridges.cjs --geographic --check
+OK
+node game/render_regional_map.cjs --check
+OK
+node game/render_seasons.cjs --check
+OK
+python3 -B game/build_geography.py build/m221 --check
+OK

@@ -1,0 +1,9 @@
+# Diagnostic comparison on a shared Mac
+
+The primary Stage 5.5 trial has ended at its first preflight timeout. Its files, thresholds and outcome are final. Retain A. No diagnostic result may qualify C or trigger confirmation or memory acceptance. This supplement was specified from host counters, before inspecting command latencies. Never pool these observations with the primary trial.
+
+Use the same three revisions, input hashes, Chromium and unchanged command timers. Repeat the full balanced schedule independently. Six restored blocks per checkpoint cover every permutation, three commands per build per block. Three five-command blocks per checkpoint rotate the three positions. No other local builds or tests. Leave the user's unrelated workloads alone.
+
+Here the control is within-block matching of observed CPU and load across the three sessions under background work. Require a two-second preflight of at least 25% CPU idle and one-minute load at most 12. During each session require at least 12% average CPU idle and peak one-minute load at most 14. Additionally require the range of session CPU idle averages to be no more than 6 percentage points within a block, and the range of session load peaks no more than 2.5. Compare the whole triplet only. These thresholds accommodate the sustained workload recorded in the primary preflights and add relative controls across builds. They cannot establish performance on an idle host.
+
+Repeat only on environmental failure, same order, up to four retries. Keep every session. A preflight that does not pass within 20 minutes stops the diagnostic. Continue to the next scheduled block after five environmental failures. Separately report all initial attempts, complete matched blocks and any of those matched blocks also satisfying the original load limits. No latency-dependent selection. Report actual sample counts, failures and exclusions for every checkpoint. Stop on a checksum mismatch.

@@ -1,0 +1,47 @@
+--- final
++++ pilot
+@@ -118,15 +118,7 @@
+    if(kind[q]===side){sum+=rgb[3*q+1];count++}
+   }
+   const wave=Math.max(-22,Math.min(42,rgb[3*p+1]-sum/count));
+-  // An isolated patch of shelf inside a broad river must retain the
+-  // deeper channel colour. Estimate the sea fraction across the mouth.
+-  let sea=0,water=0;
+-  for(let y=-32;y<=32;y+=4)for(let x=-32;x<=32;x+=4){
+-   const q=kind[p+y*W+x];
+-   if(q)water++;
+-   if(q===2)sea++;
+-  }
+-  const tide=(side===1?-1:1)*t+(1-t)*(sea/water-.5)*1.68;
++  const tide=(side===1?-1:1)*t;
+   rgba[4*i]=Math.round(30+wave*.84+10*tide);
+   rgba[4*i+1]=Math.round(112+wave+23*tide);
+   rgba[4*i+2]=Math.round(122+wave+8*tide);
+@@ -134,12 +126,10 @@
+  }
+  // Compression leaves a narrow bright rim where the two pigments met.
+  // Feather only that rim, keeping the incoming and offshore waves sharp.
+- // Use the same water painting to carry uninterrupted ripples through
+- // shelf fragments. Only the high-frequency residual is transferred.
+  const raw=Buffer.from(rgba);
+  for(let i=0;i<w*h;i++){
+   if(dist[i]>=12)continue;
+-  const f=1-dist[i]/12;
++  const f=(1-dist[i]/12)**2;
+   const sums=[0,0,0];
+   let n=0;
+   for(let j=-2;j<=2;j++)for(let k=-3;k<=3;k++){
+@@ -148,12 +138,7 @@
+    for(let c=0;c<3;c++)sums[c]+=raw[q+c];
+    n++;
+   }
+-  const x=i%w,y=Math.floor(i/w);
+-  const sample=(500*scale+y)*W+1320*scale+x;
+-  let light=0;
+-  for(let a=-4;a<=4;a++)light+=rgb[3*(sample+a*W)+1];
+-  const ripple=Math.max(-20,Math.min(30,rgb[3*sample+1]-light/9));
+-  for(let c=0;c<3;c++)rgba[4*i+c]=Math.round(f*(sums[c]/n+ripple*.74)+(1-f)*raw[4*i+c]);
++  for(let c=0;c<3;c++)rgba[4*i+c]=Math.round(f*sums[c]/n+(1-f)*raw[4*i+c]);
+  }
+  const colour=(p,c)=>{const k=index(p)*4;return rgb[3*p+c]+(rgba[k+c]-rgb[3*p+c])*rgba[k+3]/255};
+  const mean=fn=>pairs.reduce((v,[p,q])=>v+Math.hypot(...[0,1,2].map(c=>fn(p,c)-fn(q,c))),0)/pairs.length;

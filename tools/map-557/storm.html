@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>珠江口台风 · 逐旬实机记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061919;color:#ffefcf;font:16px/1.6 "Songti SC",serif}
+main{width:min(96%,1240px,120vh);margin:1.2rem auto}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,30px);font-weight:600;letter-spacing:.1em;margin:0}
+small,p{color:#bdd0c7}img{display:block;width:100%;height:auto;border:1px solid #af9458;margin:.85rem 0}
+button,a{font:inherit;color:#f6d69a}button{padding:.42em .85em;cursor:pointer;border:1px solid #ae9255;background:#102d2d;flex:1;white-space:nowrap}
+button[aria-pressed=true]{background:#f5dc9e;color:#1e241a}p{margin:.6rem 0;font-family:system-ui,sans-serif;font-size:14px}
+</style>
+<main>
+<header><h1>珠江口台风</h1><small>188 年 6 月开局　观战　种子 156</small><a href="./#zhouhu">州胡港勘察图</a></header>
+<img width="1240" height="790" src="phase1.jpg" alt="南海上空的台风正在接近珠江口">
+<nav aria-label="逐旬查看"><button>生成</button><button aria-pressed="true">逼近</button><button>登陆</button><button>减弱</button><button>消散前</button></nav>
+<p aria-live="polite"></p>
+<p>每张图都取自实机，镜头随风眼移动。云团按地图比例显示。第六旬已消散。</p>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')],img=document.querySelector('img');
+function show(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const phase=['六月上旬','六月中旬','六月下旬','七月上旬','七月中旬'][i];
+ img.alt=phase+' · '+buttons[i].textContent;
+ img.src='phase'+i+'.jpg';
+ document.querySelector('p').textContent=img.alt+'　云团直径约 '+[327,608,760,570,365][i]+' 公里';
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(1);
+</script>
+</html>

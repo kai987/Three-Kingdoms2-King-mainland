@@ -1,0 +1,10 @@
+{
+  "files": 5183,
+  "bytes": 718701314,
+  "commit": "b1c9beae50ef16c4c4a93d133b8bbfc86dc47eca",
+  "content_sha256": "157616bc6743519b2fe2755a8dd27f5476764b66ab6e36e3f1f4a281f41a5603",
+  "rust": {
+    "wasm_bytes": 455039,
+    "sha256": "ca1d017d9d2a675f7daf6c393bc9beb088a95e443fab5c5d84966cab62ba2071"
+  }
+}

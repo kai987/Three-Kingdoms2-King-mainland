@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賦役試行 · 五年對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e6;color:#142f2b;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1030px;margin:auto;padding:24px}header{background:#102f2b;color:#fff7df;border-bottom:4px solid #bc8e51}
+h1,h2{font-family:serif;margin:0 0 8px}h1{font-size:clamp(26px,5vw,40px)}h2{font-size:22px;margin-top:28px}
+small{font-size:14px}p{margin:8px 0 14px}header small{color:#e0bf88;letter-spacing:2px}
+section{background:#fffdf8;padding:18px;border:1px solid #c9c0ac;box-shadow:0 5px 10px #39280c09}
+nav,#stats,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+select,button{color:inherit;background:white;border:1px solid #aaa28e;font:inherit;padding:5px 10px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true],tr.on button{background:#174e47;color:white}svg{width:100%;display:block;overflow:visible}
+.legend{justify-content:flex-start;margin:20px 0 4px}.legend span{font-weight:600}.a{color:#14635b}.b,.warn{color:#a53d24}
+input{width:100%;accent-color:#18564c}#stats{font-size:15px}#stats b{display:block;font-size:clamp(17px,3.6vw,26px)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;background:#fffdf8;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid #e0d7c7}th{background:#d8decf}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#e2e7dc}
+td button{width:100%;text-align:left}tr.on{background:#f3e6c8}#reading{font-weight:600;margin-top:16px}footer{color:#54615a;font-size:14px;margin:16px 0}
+@media(max-width:600px){main,header>div{padding:14px}section{padding:12px}.legend{font-size:13px}button{padding:5px 8px}th,td{padding:6px}#stats{gap:5px;justify-content:space-around}#stats b{font-size:16px}}
+</style>
+<header><div><small>全域觀戰　／　固定種子 18402</small><h1>賦役試行 · 五年對照</h1>
+每局 180 旬，含 29 個正式劇本及 279 年補充劇本。圖中只計有主城池。兩組各自推進戰事與經濟。</div></header>
+<main><section id="viewer">
+<nav><label>開局　<select id="scenario"></select></label><div id="buttons"><button>庫金</button> <button>庫糧</button> <button>人口</button></div></nav>
+<div class="legend"><span class="a">━ ⑭ 民廩</span><span class="b">┄ ⑰ 歷史賦役</span><small>淺綠帶為⑭上下 5%</small></div>
+<svg role="img" aria-label="兩組逐旬存量" id="chart"></svg>
+<input aria-label="結算旬次" type="range" id="tick" min="0" value="180" max="180">
+<div id="stats" aria-live="polite"></div><div id="reading"></div>
+</section>
+<h2>各劇本的最大偏差與民生變化</h2>
+<p>前三欄為全程最大絕對偏差。後三欄為⑰減⑭，正值代表負擔增加。紅字標出超過門檻的讀數。點選開局可切換上圖。</p>
+<div class="scroll"><table><thead><tr><th>開局</th><th>庫金</th><th>庫糧</th><th>人口</th><th>冬季缺糧</th><th>欠俸</th><th>小勢力消失</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer>存量按⑭為分母，最低取 1。冬季缺糧按缺糧城旬比重，欠俸按每百城旬欠俸武將人旬，小勢力按開局一至二城且期末已無城的勢力比重。三項惡化上限各為 2。另有逐勢力存量偏差與存續差異檢查，詳見原始報告。各局僅一個種子，無法由本圖單獨推斷因果。</footer></main>
+<script>
+const data=/*DATA*/[];
+const el=id=>document.getElementById(id),menu=el('scenario'),tick=el('tick'),chart=el('chart'),btns=[...el('buttons').children];
+const number=n=>n.toLocaleString('zh-TW'),signed=n=>(n>0?'+':'')+n.toFixed(2),keys=['gold','grain','population'];
+let k=0;
+data.forEach(([name,lines,rates,first,peak],i)=>{
+ menu.add(new Option(name,i));
+ const tr=el('list').insertRow();
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{menu.value=i;show();el('viewer').scrollIntoView()};tr.insertCell().append(b);
+ function cell(value,red){const c=tr.insertCell();c.textContent=value;if(red)c.className='warn'}
+ for(const key of keys)cell(peak[key].toFixed(2)+'%',peak[key]>5);
+ for(const key of ['winter','arrears','smallLoss']){
+  const r=rates[key];cell(r?signed(r[2]):'—',r&&r[2]>2);
+ }
+});
+function show(){
+ const [name,pair,rates,first,peak]=data[menu.selectedIndex],limit=Math.min(...pair.map(s=>s.length-1));
+ tick.max=limit;
+ const i=Number(tick.value),[a,b]=pair.map(p=>p[i][k]),delta=(b-a)*100/Math.max(a,1);
+ const width=Math.max(chart.clientWidth,255),height=width>520?272:185,x0=width>520?92:62,y0=16;
+ const step=Math.max(...pair.flatMap(s=>s.map(r=>r[k])),1)*1.06/4;
+ const x=j=>x0+(width-x0-12)*j/180,y=v=>height-24-(height-y0-24)*v/(4*step);
+ const path=(s,f=1)=>s.map((r,j)=>x(j)+','+y(r[k]*f));
+ const fmt=n=>width>520?number(Math.round(n)):Intl.NumberFormat('zh-TW',{notation:'compact',maximumFractionDigits:1}).format(n);
+ let svg='';
+ for(let j=0;j<=4;j++){
+  const h=y(j*step);
+  svg+='<path d="M'+x0+' '+h+'H'+(width-12)+'" stroke="#dfddd5"/><text x="'+(x0-7)+'" y="'+(h+4)+'" text-anchor="end">'+fmt(step*j)+'</text>';
+ }
+ for(let j=0;j<=180;j+=36)svg+='<text x="'+x(j)+'" y="'+(height-5)+'" text-anchor="middle">'+j+'</text>';
+ svg+='<polygon fill="#d2e7d8" points="'+path(pair[0],1.05).concat(path(pair[0],.95).reverse()).join(' ')+'"/>';
+ ['#14635b','#b04a26'].forEach((color,n)=>{
+  svg+='<polyline points="'+path(pair[n]).join(' ')+'" fill="none" stroke-width="2" stroke="'+color+'" stroke-dasharray="'+(n?'5 3':'none')+'"/>';
+ });
+ svg+='<path d="M'+x(i)+' 14V'+(height-24)+'" stroke="#544329" opacity=".6"/>';
+ for(const [n,v] of [a,b].entries())svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+(n?'#b04a26':'#14635b')+'"/>';
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ chart.innerHTML='<g font-size="12" fill="#58615b">'+svg+'</g>';
+ el('stats').innerHTML=['進度<b>'+i+' 旬</b>','⑭<b class="a">'+number(a)+'</b>','⑰<b class="b">'+number(b)+'</b>','差異<b>'+signed(delta)+'%</b>'].map(x=>'<span>'+x+'</span>').join('');
+ el('reading').textContent='全圖存量首次超過 5%　'+(first.world?'第 '+first.world+' 旬':'未超過')+'　·　'+btns[k].textContent+'最大偏差 '+peak[keys[k]].toFixed(2)+'%';
+ btns.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===k)));
+ [...el('list').rows].forEach((r,n)=>r.classList.toggle('on',n===menu.selectedIndex));
+}
+btns.forEach((b,n)=>b.onclick=()=>{k=n;show()});
+menu.onchange=tick.oninput=window.onresize=show;
+if(data.length)show();
+</script></html>

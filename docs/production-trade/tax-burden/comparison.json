@@ -1,0 +1,1205 @@
+{
+  "cases": 23640,
+  "runs": {
+    "184-02/0/0/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 0,
+      "rebate": 34784,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/0/0/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 0,
+      "rebate": 34784,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/0/10/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 3505,
+      "rebate": 31279,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/0/10/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 3505,
+      "rebate": 31279,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/0/20/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 6980,
+      "rebate": 27804,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/0/20/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 102409,
+      "outside": 6980,
+      "rebate": 27804,
+      "loan": 0,
+      "deficit": 95,
+      "oldDeficit": 75
+    },
+    "184-02/75/0/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 128466,
+      "outside": 0,
+      "rebate": 8727,
+      "loan": 0,
+      "deficit": 82,
+      "oldDeficit": 75
+    },
+    "184-02/75/0/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 128466,
+      "outside": 0,
+      "rebate": 8727,
+      "loan": 0,
+      "deficit": 82,
+      "oldDeficit": 75
+    },
+    "184-02/75/10/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 125829,
+      "outside": 3505,
+      "rebate": 7859,
+      "loan": 0,
+      "deficit": 85,
+      "oldDeficit": 75
+    },
+    "184-02/75/10/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 125829,
+      "outside": 3505,
+      "rebate": 7859,
+      "loan": 0,
+      "deficit": 85,
+      "oldDeficit": 75
+    },
+    "184-02/75/20/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 123239,
+      "outside": 6980,
+      "rebate": 6974,
+      "loan": 0,
+      "deficit": 89,
+      "oldDeficit": 75
+    },
+    "184-02/75/20/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 123239,
+      "outside": 6980,
+      "rebate": 6974,
+      "loan": 0,
+      "deficit": 89,
+      "oldDeficit": 75
+    },
+    "184-02/100/0/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 137193,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 75,
+      "oldDeficit": 75
+    },
+    "184-02/100/0/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 137193,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 75,
+      "oldDeficit": 75
+    },
+    "184-02/100/10/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 133688,
+      "outside": 3505,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 79,
+      "oldDeficit": 75
+    },
+    "184-02/100/10/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 133688,
+      "outside": 3505,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 79,
+      "oldDeficit": 75
+    },
+    "184-02/100/20/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 130213,
+      "outside": 6980,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 80,
+      "oldDeficit": 75
+    },
+    "184-02/100/20/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 130213,
+      "outside": 6980,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 80,
+      "oldDeficit": 75
+    },
+    "184-02/125/0/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 137193,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 75,
+      "oldDeficit": 75
+    },
+    "184-02/125/0/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 141530,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 4337,
+      "deficit": 73,
+      "oldDeficit": 75
+    },
+    "184-02/125/10/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 133688,
+      "outside": 3505,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 79,
+      "oldDeficit": 75
+    },
+    "184-02/125/10/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 137592,
+      "outside": 3505,
+      "rebate": 0,
+      "loan": 3904,
+      "deficit": 75,
+      "oldDeficit": 75
+    },
+    "184-02/125/20/0": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 130213,
+      "outside": 6980,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 80,
+      "oldDeficit": 75
+    },
+    "184-02/125/20/1": {
+      "n": 115,
+      "oldIn": 137193,
+      "incoming": 133687,
+      "outside": 6980,
+      "rebate": 0,
+      "loan": 3474,
+      "deficit": 79,
+      "oldDeficit": 75
+    },
+    "208-10/0/0/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 0,
+      "rebate": 78376,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/0/0/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 0,
+      "rebate": 78376,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/0/10/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 7902,
+      "rebate": 70474,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/0/10/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 7902,
+      "rebate": 70474,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/0/20/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 15725,
+      "rebate": 62651,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/0/20/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 238000,
+      "outside": 15725,
+      "rebate": 62651,
+      "loan": 0,
+      "deficit": 122,
+      "oldDeficit": 92
+    },
+    "208-10/75/0/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 296707,
+      "outside": 0,
+      "rebate": 19669,
+      "loan": 0,
+      "deficit": 100,
+      "oldDeficit": 92
+    },
+    "208-10/75/0/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 296707,
+      "outside": 0,
+      "rebate": 19669,
+      "loan": 0,
+      "deficit": 100,
+      "oldDeficit": 92
+    },
+    "208-10/75/10/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 290788,
+      "outside": 7902,
+      "rebate": 17686,
+      "loan": 0,
+      "deficit": 103,
+      "oldDeficit": 92
+    },
+    "208-10/75/10/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 290788,
+      "outside": 7902,
+      "rebate": 17686,
+      "loan": 0,
+      "deficit": 103,
+      "oldDeficit": 92
+    },
+    "208-10/75/20/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 284941,
+      "outside": 15725,
+      "rebate": 15710,
+      "loan": 0,
+      "deficit": 108,
+      "oldDeficit": 92
+    },
+    "208-10/75/20/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 284941,
+      "outside": 15725,
+      "rebate": 15710,
+      "loan": 0,
+      "deficit": 108,
+      "oldDeficit": 92
+    },
+    "208-10/100/0/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 316376,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 92,
+      "oldDeficit": 92
+    },
+    "208-10/100/0/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 316376,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 92,
+      "oldDeficit": 92
+    },
+    "208-10/100/10/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 308474,
+      "outside": 7902,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 97,
+      "oldDeficit": 92
+    },
+    "208-10/100/10/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 308474,
+      "outside": 7902,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 97,
+      "oldDeficit": 92
+    },
+    "208-10/100/20/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 300651,
+      "outside": 15725,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 98,
+      "oldDeficit": 92
+    },
+    "208-10/100/20/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 300651,
+      "outside": 15725,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 98,
+      "oldDeficit": 92
+    },
+    "208-10/125/0/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 316376,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 92,
+      "oldDeficit": 92
+    },
+    "208-10/125/0/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 326163,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 9787,
+      "deficit": 87,
+      "oldDeficit": 92
+    },
+    "208-10/125/10/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 308474,
+      "outside": 7902,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 97,
+      "oldDeficit": 92
+    },
+    "208-10/125/10/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 317271,
+      "outside": 7902,
+      "rebate": 0,
+      "loan": 8797,
+      "deficit": 92,
+      "oldDeficit": 92
+    },
+    "208-10/125/20/0": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 300651,
+      "outside": 15725,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 98,
+      "oldDeficit": 92
+    },
+    "208-10/125/20/1": {
+      "n": 205,
+      "oldIn": 316376,
+      "incoming": 308465,
+      "outside": 15725,
+      "rebate": 0,
+      "loan": 7814,
+      "deficit": 97,
+      "oldDeficit": 92
+    },
+    "234-02/0/0/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 0,
+      "rebate": 96832,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/0/0/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 0,
+      "rebate": 96832,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/0/10/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 9758,
+      "rebate": 87074,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/0/10/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 9758,
+      "rebate": 87074,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/0/20/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 19422,
+      "rebate": 77410,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/0/20/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 308031,
+      "outside": 19422,
+      "rebate": 77410,
+      "loan": 0,
+      "deficit": 120,
+      "oldDeficit": 91
+    },
+    "234-02/75/0/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 380581,
+      "outside": 0,
+      "rebate": 24282,
+      "loan": 0,
+      "deficit": 100,
+      "oldDeficit": 91
+    },
+    "234-02/75/0/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 380581,
+      "outside": 0,
+      "rebate": 24282,
+      "loan": 0,
+      "deficit": 100,
+      "oldDeficit": 91
+    },
+    "234-02/75/10/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 373268,
+      "outside": 9758,
+      "rebate": 21837,
+      "loan": 0,
+      "deficit": 103,
+      "oldDeficit": 91
+    },
+    "234-02/75/10/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 373268,
+      "outside": 9758,
+      "rebate": 21837,
+      "loan": 0,
+      "deficit": 103,
+      "oldDeficit": 91
+    },
+    "234-02/75/20/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 366035,
+      "outside": 19422,
+      "rebate": 19406,
+      "loan": 0,
+      "deficit": 106,
+      "oldDeficit": 91
+    },
+    "234-02/75/20/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 366035,
+      "outside": 19422,
+      "rebate": 19406,
+      "loan": 0,
+      "deficit": 106,
+      "oldDeficit": 91
+    },
+    "234-02/100/0/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 404863,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 91
+    },
+    "234-02/100/0/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 404863,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 91
+    },
+    "234-02/100/10/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 395105,
+      "outside": 9758,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 96,
+      "oldDeficit": 91
+    },
+    "234-02/100/10/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 395105,
+      "outside": 9758,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 96,
+      "oldDeficit": 91
+    },
+    "234-02/100/20/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 385441,
+      "outside": 19422,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 99,
+      "oldDeficit": 91
+    },
+    "234-02/100/20/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 385441,
+      "outside": 19422,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 99,
+      "oldDeficit": 91
+    },
+    "234-02/125/0/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 404863,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 91
+    },
+    "234-02/125/0/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 416955,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 12092,
+      "deficit": 87,
+      "oldDeficit": 91
+    },
+    "234-02/125/10/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 395105,
+      "outside": 9758,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 96,
+      "oldDeficit": 91
+    },
+    "234-02/125/10/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 405978,
+      "outside": 9758,
+      "rebate": 0,
+      "loan": 10873,
+      "deficit": 91,
+      "oldDeficit": 91
+    },
+    "234-02/125/20/0": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 385441,
+      "outside": 19422,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 99,
+      "oldDeficit": 91
+    },
+    "234-02/125/20/1": {
+      "n": 219,
+      "oldIn": 404863,
+      "incoming": 395098,
+      "outside": 19422,
+      "rebate": 0,
+      "loan": 9657,
+      "deficit": 96,
+      "oldDeficit": 91
+    },
+    "235-01/0/0/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 0,
+      "rebate": 97759,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/0/0/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 0,
+      "rebate": 97759,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/0/10/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 9848,
+      "rebate": 87911,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/0/10/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 9848,
+      "rebate": 87911,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/0/20/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 19608,
+      "rebate": 78151,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/0/20/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 314579,
+      "outside": 19608,
+      "rebate": 78151,
+      "loan": 0,
+      "deficit": 124,
+      "oldDeficit": 94
+    },
+    "235-01/75/0/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 387824,
+      "outside": 0,
+      "rebate": 24514,
+      "loan": 0,
+      "deficit": 105,
+      "oldDeficit": 94
+    },
+    "235-01/75/0/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 387824,
+      "outside": 0,
+      "rebate": 24514,
+      "loan": 0,
+      "deficit": 105,
+      "oldDeficit": 94
+    },
+    "235-01/75/10/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 380434,
+      "outside": 9848,
+      "rebate": 22056,
+      "loan": 0,
+      "deficit": 108,
+      "oldDeficit": 94
+    },
+    "235-01/75/10/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 380434,
+      "outside": 9848,
+      "rebate": 22056,
+      "loan": 0,
+      "deficit": 108,
+      "oldDeficit": 94
+    },
+    "235-01/75/20/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 373138,
+      "outside": 19608,
+      "rebate": 19592,
+      "loan": 0,
+      "deficit": 112,
+      "oldDeficit": 94
+    },
+    "235-01/75/20/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 373138,
+      "outside": 19608,
+      "rebate": 19592,
+      "loan": 0,
+      "deficit": 112,
+      "oldDeficit": 94
+    },
+    "235-01/100/0/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 412338,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 94,
+      "oldDeficit": 94
+    },
+    "235-01/100/0/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 412338,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 94,
+      "oldDeficit": 94
+    },
+    "235-01/100/10/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 402490,
+      "outside": 9848,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 102,
+      "oldDeficit": 94
+    },
+    "235-01/100/10/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 402490,
+      "outside": 9848,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 102,
+      "oldDeficit": 94
+    },
+    "235-01/100/20/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 392730,
+      "outside": 19608,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 104,
+      "oldDeficit": 94
+    },
+    "235-01/100/20/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 392730,
+      "outside": 19608,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 104,
+      "oldDeficit": 94
+    },
+    "235-01/125/0/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 412338,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 94,
+      "oldDeficit": 94
+    },
+    "235-01/125/0/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 424543,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 12205,
+      "deficit": 91,
+      "oldDeficit": 94
+    },
+    "235-01/125/10/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 402490,
+      "outside": 9848,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 102,
+      "oldDeficit": 94
+    },
+    "235-01/125/10/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 413470,
+      "outside": 9848,
+      "rebate": 0,
+      "loan": 10980,
+      "deficit": 94,
+      "oldDeficit": 94
+    },
+    "235-01/125/20/0": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 392730,
+      "outside": 19608,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 104,
+      "oldDeficit": 94
+    },
+    "235-01/125/20/1": {
+      "n": 222,
+      "oldIn": 412338,
+      "incoming": 402483,
+      "outside": 19608,
+      "rebate": 0,
+      "loan": 9753,
+      "deficit": 102,
+      "oldDeficit": 94
+    },
+    "263-05/0/0/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 0,
+      "rebate": 114561,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/0/0/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 0,
+      "rebate": 114561,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/0/10/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 11531,
+      "rebate": 103030,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/0/10/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 11531,
+      "rebate": 103030,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/0/20/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 22968,
+      "rebate": 91593,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/0/20/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 360630,
+      "outside": 22968,
+      "rebate": 91593,
+      "loan": 0,
+      "deficit": 119,
+      "oldDeficit": 81
+    },
+    "263-05/75/0/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 446474,
+      "outside": 0,
+      "rebate": 28717,
+      "loan": 0,
+      "deficit": 92,
+      "oldDeficit": 81
+    },
+    "263-05/75/0/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 446474,
+      "outside": 0,
+      "rebate": 28717,
+      "loan": 0,
+      "deficit": 92,
+      "oldDeficit": 81
+    },
+    "263-05/75/10/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 437830,
+      "outside": 11531,
+      "rebate": 25830,
+      "loan": 0,
+      "deficit": 97,
+      "oldDeficit": 81
+    },
+    "263-05/75/10/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 437830,
+      "outside": 11531,
+      "rebate": 25830,
+      "loan": 0,
+      "deficit": 97,
+      "oldDeficit": 81
+    },
+    "263-05/75/20/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 429270,
+      "outside": 22968,
+      "rebate": 22953,
+      "loan": 0,
+      "deficit": 102,
+      "oldDeficit": 81
+    },
+    "263-05/75/20/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 429270,
+      "outside": 22968,
+      "rebate": 22953,
+      "loan": 0,
+      "deficit": 102,
+      "oldDeficit": 81
+    },
+    "263-05/100/0/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 475191,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 81,
+      "oldDeficit": 81
+    },
+    "263-05/100/0/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 475191,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 81,
+      "oldDeficit": 81
+    },
+    "263-05/100/10/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 463660,
+      "outside": 11531,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 90,
+      "oldDeficit": 81
+    },
+    "263-05/100/10/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 463660,
+      "outside": 11531,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 90,
+      "oldDeficit": 81
+    },
+    "263-05/100/20/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 452223,
+      "outside": 22968,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 81
+    },
+    "263-05/100/20/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 452223,
+      "outside": 22968,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 81
+    },
+    "263-05/125/0/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 475191,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 81,
+      "oldDeficit": 81
+    },
+    "263-05/125/0/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 489499,
+      "outside": 0,
+      "rebate": 0,
+      "loan": 14308,
+      "deficit": 77,
+      "oldDeficit": 81
+    },
+    "263-05/125/10/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 463660,
+      "outside": 11531,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 90,
+      "oldDeficit": 81
+    },
+    "263-05/125/10/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 476526,
+      "outside": 11531,
+      "rebate": 0,
+      "loan": 12866,
+      "deficit": 81,
+      "oldDeficit": 81
+    },
+    "263-05/125/20/0": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 452223,
+      "outside": 22968,
+      "rebate": 0,
+      "loan": 0,
+      "deficit": 91,
+      "oldDeficit": 81
+    },
+    "263-05/125/20/1": {
+      "n": 224,
+      "oldIn": 475191,
+      "incoming": 463649,
+      "outside": 22968,
+      "rebate": 0,
+      "loan": 11426,
+      "deficit": 90,
+      "oldDeficit": 81
+    }
+  }
+}

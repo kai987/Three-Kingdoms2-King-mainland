@@ -1,0 +1,740 @@
+[
+  {
+    "case": "234-02",
+    "seed": 18402,
+    "version": 1,
+    "turns": [
+      {
+        "turn": 2,
+        "stock": 8943814,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 3,
+        "stock": 8741146,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 4,
+        "stock": 9025054,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 5,
+        "stock": 8867820,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 6,
+        "stock": 8713843,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 7,
+        "stock": 8969445,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 8,
+        "stock": 8776993,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 9,
+        "stock": 8630054,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 10,
+        "stock": 8935612,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 11,
+        "stock": 8728052,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 12,
+        "stock": 8560701,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 13,
+        "stock": 8855473,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 14,
+        "stock": 8674651,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 15,
+        "stock": 8540294,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 16,
+        "stock": 8850160,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 17,
+        "stock": 8661125,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 18,
+        "stock": 8493661,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 19,
+        "stock": 8792640,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 20,
+        "stock": 8585093,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 21,
+        "stock": 8427170,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 22,
+        "stock": 8724142,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 23,
+        "stock": 8522645,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 24,
+        "stock": 8374673,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 25,
+        "stock": 8753649,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 221,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 26,
+        "stock": 8549565,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 221,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 27,
+        "stock": 8422422,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 28,
+        "stock": 8698609,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 29,
+        "stock": 8491499,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 30,
+        "stock": 8359886,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 31,
+        "stock": 8611266,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 32,
+        "stock": 8440179,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 33,
+        "stock": 8294071,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 34,
+        "stock": 8618395,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 35,
+        "stock": 8441812,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 36,
+        "stock": 8281563,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      },
+      {
+        "turn": 37,
+        "stock": 8598680,
+        "damaged": 0,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 223,
+        "works": 0,
+        "loss": 0
+      }
+    ],
+    "stop": "complete",
+    "save": "beb81af8e68e5a202d14e3834c531af2330d7251ae134158e1b034adc138cba3"
+  },
+  {
+    "case": "234-02",
+    "seed": 18402,
+    "version": 2,
+    "turns": [
+      {
+        "turn": 2,
+        "stock": 8927269,
+        "damaged": 20,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 6053
+      },
+      {
+        "turn": 3,
+        "stock": 8717569,
+        "damaged": 25,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 7379
+      },
+      {
+        "turn": 4,
+        "stock": 8998211,
+        "damaged": 33,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 0,
+        "loss": 8311
+      },
+      {
+        "turn": 5,
+        "stock": 8838816,
+        "damaged": 40,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 7031
+      },
+      {
+        "turn": 6,
+        "stock": 8676637,
+        "damaged": 52,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 8819
+      },
+      {
+        "turn": 7,
+        "stock": 8926367,
+        "damaged": 55,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 12369
+      },
+      {
+        "turn": 8,
+        "stock": 8735064,
+        "damaged": 59,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 3,
+        "loss": 6830
+      },
+      {
+        "turn": 9,
+        "stock": 8583194,
+        "damaged": 59,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 2351
+      },
+      {
+        "turn": 10,
+        "stock": 8895258,
+        "damaged": 58,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 2796
+      },
+      {
+        "turn": 11,
+        "stock": 8690740,
+        "damaged": 60,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 4,
+        "loss": 6532
+      },
+      {
+        "turn": 12,
+        "stock": 8518264,
+        "damaged": 64,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 10883
+      },
+      {
+        "turn": 13,
+        "stock": 8817959,
+        "damaged": 66,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 5217
+      },
+      {
+        "turn": 14,
+        "stock": 8635796,
+        "damaged": 70,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 3,
+        "loss": 1926
+      },
+      {
+        "turn": 15,
+        "stock": 8505407,
+        "damaged": 72,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 6124
+      },
+      {
+        "turn": 16,
+        "stock": 8804060,
+        "damaged": 82,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 21056
+      },
+      {
+        "turn": 17,
+        "stock": 8610112,
+        "damaged": 89,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 3,
+        "loss": 34998
+      },
+      {
+        "turn": 18,
+        "stock": 8438189,
+        "damaged": 91,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 3,
+        "loss": 6980
+      },
+      {
+        "turn": 19,
+        "stock": 8731492,
+        "damaged": 96,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 3,
+        "loss": 18389
+      },
+      {
+        "turn": 20,
+        "stock": 8525408,
+        "damaged": 99,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 22333
+      },
+      {
+        "turn": 21,
+        "stock": 8352432,
+        "damaged": 100,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 4438
+      },
+      {
+        "turn": 22,
+        "stock": 8641140,
+        "damaged": 103,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 6334
+      },
+      {
+        "turn": 23,
+        "stock": 8444991,
+        "damaged": 107,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 1,
+        "loss": 7161
+      },
+      {
+        "turn": 24,
+        "stock": 8314131,
+        "damaged": 108,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 220,
+        "works": 2,
+        "loss": 3797
+      },
+      {
+        "turn": 25,
+        "stock": 8675271,
+        "damaged": 109,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 221,
+        "works": 1,
+        "loss": 7712
+      },
+      {
+        "turn": 26,
+        "stock": 8455705,
+        "damaged": 110,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 221,
+        "works": 2,
+        "loss": 1657
+      },
+      {
+        "turn": 27,
+        "stock": 8314490,
+        "damaged": 113,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 3531
+      },
+      {
+        "turn": 28,
+        "stock": 8628452,
+        "damaged": 114,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 2,
+        "loss": 18295
+      },
+      {
+        "turn": 29,
+        "stock": 8427286,
+        "damaged": 115,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 2,
+        "loss": 6607
+      },
+      {
+        "turn": 30,
+        "stock": 8251401,
+        "damaged": 125,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 13940
+      },
+      {
+        "turn": 31,
+        "stock": 8518012,
+        "damaged": 124,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 3,
+        "loss": 7909
+      },
+      {
+        "turn": 32,
+        "stock": 8336508,
+        "damaged": 125,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 3474
+      },
+      {
+        "turn": 33,
+        "stock": 8173393,
+        "damaged": 125,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 2266
+      },
+      {
+        "turn": 34,
+        "stock": 8487989,
+        "damaged": 129,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 9379
+      },
+      {
+        "turn": 35,
+        "stock": 8295917,
+        "damaged": 132,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 2,
+        "loss": 5561
+      },
+      {
+        "turn": 36,
+        "stock": 8146118,
+        "damaged": 132,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 2498
+      },
+      {
+        "turn": 37,
+        "stock": 8472182,
+        "damaged": 132,
+        "shortage": 0,
+        "missing": 0,
+        "meals": 222,
+        "works": 1,
+        "loss": 5525
+      }
+    ],
+    "stop": "complete",
+    "save": "43a61687a43b35d00979ee7e8006c3d5ba4450c0007199ab2814b6dd18fa9198"
+  }
+]

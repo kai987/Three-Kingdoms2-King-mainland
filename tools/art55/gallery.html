@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武将重绘 · 写实历史油画</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ede2cb;background:#131a1a;font:16px system-ui,sans-serif;--s:176px}
+header{padding:16px max(16px,4vw);background:#162424f7;border-bottom:1px solid #605442;position:sticky;top:0;z-index:1}
+h1,h2{font:600 24px "Songti SC",serif;letter-spacing:.06em;margin:0}h2{font-size:20px}
+h1,nav,footer,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+small,figcaption,#total{font:14px system-ui;color:#cbb58e}small{letter-spacing:0}
+nav{margin-top:12px}input,select,button{font:inherit;color:inherit;background:#253635;border:1px solid #6c6554;padding:7px 11px;border-radius:4px}
+input{width:12em}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(2 * var(--s) + 54px)),1fr));gap:16px;padding:22px 4vw}
+article{padding:14px 8px 10px;min-width:0;text-align:center;background:#1d2a29;border:1px solid #384642}article.feature{grid-column:span 1}
+figure{min-width:0;margin:0;flex:0 1 var(--s)}section,footer{justify-content:center}section{margin-top:10px;flex-wrap:nowrap}
+figcaption{line-height:2;white-space:nowrap}a{color:#ddc494;text-underline-offset:3px}figure a{display:block;cursor:zoom-in}img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+footer{padding-bottom:26px}article p{margin:3px 0 0;color:#b1b8b1;font-size:13px}
+#empty{text-align:center;padding:40px}
+@media(max-width:580px){body{font-size:14px}header{padding:10px}h1{font-size:19px}h2{font-size:17px}nav{gap:6px}button,input,select{padding:5px 7px}input{width:10em}main{padding:12px 8px;gap:10px}section{gap:5px}figcaption{font-size:12px}}
+</style>
+<header><h1>武将重绘 <small>写实历史油画 · 162 人 166 张</small></h1>
+<nav><input id="q" type="search" placeholder="姓名或编号" aria-label="姓名或编号"><select id="filter" aria-label="范围"><option value="">全部画像</option><option value="cover">封面人物</option><option value="age">同人分龄</option><option value="later">仅晚年</option></select>
+<select id="scale" aria-label="显示尺寸"><option value="40">头像 40</option><option value="176" selected>标准 176</option><option value="274">大图 274</option></select>
+<button id="prev">上一页</button><a href="./pairs.html">逐对复核</a><span id="total"></span><button id="next">下一页</button></nav></header>
+<main></main><div id="empty" hidden>没有找到这名武将</div><footer><button id="more">下一页</button></footer>
+<script>
+const people=__ROWS__, by=id=>document.getElementById(id);
+const counts=new Map();
+for(const r of people)counts.set(r.key,(counts.get(r.key)||0)+1);
+const priorities=['王濬','皇甫嵩','诸葛瞻','郝昭','张梁','陈宫','是仪','来敏','孙资','张杨','呼延勒','狗邪韓國主'];
+function rank(r){const i=priorities.indexOf(r.name);return i>=0?i:r.cover?20:counts.get(r.key)>1?30:40}
+people.sort((a,b)=>rank(a)-rank(b)||a.id-b.id);
+const figure=(src,title,flip=false)=>'<figure><a href="'+src+'" target="_blank" rel="noopener"><img style="transform:scaleX('+ (flip?-1:1) +')" alt="'+title+'" src="'+src+'"></a><figcaption>'+title+'</figcaption></figure>';
+let page=0;
+function draw(delta=0){
+ const f=by('filter').value,q=by('q').value.trim().toLowerCase();
+ const items=people.filter(r=>(!q||r.name.includes(q)||r.key.includes(q)||String(r.id)===q)&&(!f||(f==='cover'?r.cover:f==='age'?counts.get(r.key)>1:r.group===f)));
+ const n=Math.max(1,Math.ceil(items.length/24));page=Math.max(0,Math.min(page+delta,n-1));
+ document.body.style.setProperty('--s',by('scale').value+'px');
+ document.querySelector('main').innerHTML=items.slice(page*24,page*24+24).map(r=>'<article><h2>'+r.name+' <small>'+(r.group==='later'?'晚年':'常服')+'</small></h2><section>'+figure('old/'+r.id+'.webp','原画像',r.flip)+(r.cover?figure('refs/'+r.id+'.png','封面参照'):'')+figure('new/'+r.id+'.webp','新画像',r.flip)+'</section><p>'+(r.cover?'<a href="covers/'+r.cover+'" target="_blank" rel="noopener">'+r.title+'</a> · ':'')+r.side+' × '+r.side+'</p></article>').join('');
+ by('empty').hidden=items.length>0;
+ by('total').textContent=items.length+' 张 · '+(page+1)+' / '+n;
+ by('prev').disabled=page===0;by('next').disabled=by('more').disabled=page+1===n;
+ window.scrollTo(0,0);
+}
+by('next').onclick=by('more').onclick=()=>draw(1);by('prev').onclick=()=>draw(-1);
+for(const id of ['q','filter'])by(id).oninput=()=>{page=0;draw()};
+by('scale').onchange=()=>draw();
+const params=new URLSearchParams(location.search);
+by('q').value=params.get('q')||'';by('filter').value=params.get('show')||'';draw();
+</script></html>

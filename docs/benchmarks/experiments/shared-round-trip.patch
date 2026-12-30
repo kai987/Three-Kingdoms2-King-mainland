@@ -1,0 +1,57 @@
+diff --git a/source/remake/transport_candidates.py b/source/remake/transport_candidates.py
+index a82c4c5b..f4c90150 100644
+--- a/source/remake/transport_candidates.py
++++ b/source/remake/transport_candidates.py
+@@ -66,11 +66,21 @@ class Pass:
+         def directed(route):
+             return tuple((leg['id'], leg['from'], leg['to'], leg['days'],
+                           leg.get('water_days'), leg.get('embark_days')) for leg in route['routes'])
+-        key = directed(quote), directed(back), march_supply.ration_units(state, ids), march_supply.denominator(), strict
+-        if key in self.trips:
+-            self.work['trip_cache_hits'] += 1
+-            return self.trips[key]
+         seasonal = winter_climate.forecast_enabled(state)
++        outward = winter_travel._planning_forecasts(game, state, quote) if seasonal and self.route_query else None
++        backward = winter_travel._planning_forecasts(game, state, back) if outward is not None else None
++        units = march_supply.ration_units(state, ids)
++        if backward is not None:
++            # Both canonical dictionaries are retained by the same weather snapshot.
++            # Eligibility is evaluated by each new scheduler; only physical trip terms cross it.
++            cache = outward
++            key = 'protected_round_trip', id(backward), units, march_supply.denominator(), strict
++        else:
++            cache = self.trips
++            key = directed(quote), directed(back), units, march_supply.denominator(), strict
++        if key in cache:
++            self.work['trip_cache_hits'] += 1
++            return cache[key]
+         if not seasonal or not self.route_query:
+             days, return_days = (winter_travel.quote_days(game, state, leg) for leg in (quote, back))
+         facts, conservative = None, None
+@@ -78,7 +88,7 @@ class Pass:
+             facts = winter_forecast.estimate(game, state, quote)
+             returning = winter_forecast.estimate(game, state, back, start_in=facts['expected_arrival_days'])
+             if any(result['bounded'] or result['currently_blocked'] for result in (facts, returning)):
+-                self.trips[key] = None
++                cache[key] = None
+                 return None
+             days, return_days = facts['expected_arrival_days'], returning['expected_arrival_days']
+             if strict:
+@@ -87,7 +97,7 @@ class Pass:
+                 conservative_back = winter_forecast.estimate(game, state, back, start_in=conservative_days,
+                                                             conservative=True)
+                 if conservative['bounded'] or conservative_back['bounded']:
+-                    self.trips[key] = None
++                    cache[key] = None
+                     return None
+                 returning = dict(returning, total_ration_weight=max(returning['total_ration_weight'],
+                                                     conservative_back['total_ration_weight']))
+@@ -101,7 +111,7 @@ class Pass:
+             conservative_days = days
+             protected = logistics.escort_rations(game, state, ids, quote, back)
+         result = days, return_days, conservative_days, protected, facts, conservative
+-        self.trips[key] = result
++        cache[key] = result
+         self.work['measured_trips'] += 1
+         return result
+ 

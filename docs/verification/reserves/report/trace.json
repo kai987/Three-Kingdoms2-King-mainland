@@ -1,0 +1,30 @@
+{
+ "districts": {
+  "18402/217-07": {
+   "insufficient": 0,
+   "isolated": 5932,
+   "months": 48,
+   "paid": 3036,
+   "unpaid": 5932
+  },
+  "20810/219-07": {
+   "insufficient": 0,
+   "isolated": 4831,
+   "months": 48,
+   "paid": 1754,
+   "unpaid": 4831
+  }
+ },
+ "winter": {
+  "18402/215-08": {
+   "gaps": 26,
+   "recentDonor": 0,
+   "recentRotation": 0
+  },
+  "20810/219-07": {
+   "gaps": 60,
+   "recentDonor": 16,
+   "recentRotation": 0
+  }
+ }
+}

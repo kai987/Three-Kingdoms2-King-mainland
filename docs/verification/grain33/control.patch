@@ -1,0 +1,15 @@
+diff --git a/source/remake/logistics.py b/source/remake/logistics.py
+index 9322aeb27..b7a42d2e4 100644
+--- a/source/remake/logistics.py
++++ b/source/remake/logistics.py
+@@ -1546,6 +1546,10 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
+         quotes = _supply_routes(game, state, owner, pairs, policy)
+         by_policy[permissions] = quotes
+         for source, escort, gold, grain in donors:
++            # A relief donor may satisfy the transport policy but be below
++            # its stricter payroll floor. It cannot fund an outgoing load.
++            if gold < 0:
++                continue
+             policy=transport_capacity.ai_policy(state,owner,pool['cities'][source.id]['policy'],automatic=True)
+             if physical:
+                 choices=_safe_options(game,state,source,target,policy,quotes=quotes)

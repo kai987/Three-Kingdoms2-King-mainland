@@ -1,0 +1,93 @@
+{
+ "key": "r01",
+ "sha": "7c6bad77a0f4266881d750e458b5b9e5a21c4b44ae6d1c220bc2c527b4f21f2d",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   44,
+   47
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   50,
+   56
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1117,
+   "id": "san14-candidate-0035",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1117.webp",
+   "hash": "bf6f9a9dea51d7c084eed74a37d564f7328a3cdac9147b40e5f0b6c0f140f16b"
+  },
+  {
+   "num": 1147,
+   "id": "san14-candidate-0034",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1147.webp",
+   "hash": "a6f631720022fa09cecc59a9a6ecd3b1c54e457fd0387a21f7d26206a062c7bd"
+  },
+  {
+   "num": 1148,
+   "id": "san14-candidate-0037",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1148.webp",
+   "hash": "65b4e36a5437d38cc139d8bf9751a0f4e596ccc50aed4959cfb7c3c8dd105460"
+  },
+  {
+   "num": 1125,
+   "id": "san14-candidate-0268",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1125.webp",
+   "hash": "d13b132bd37fab43493db4270bd221e3ab1dc79ce7703812f04dd5ae968c3309"
+  },
+  {
+   "num": 1152,
+   "id": "san14-candidate-0264",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1152.webp",
+   "hash": "cd399ecb07e70428d7d337b2f1475279b7cdba32a3b502888b36ef79db896b63"
+  },
+  {
+   "num": 1137,
+   "id": "san14-candidate-0666",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1137.webp",
+   "hash": "3f1851ccb7580659ba1dca47dd964b03aca05e0547184bf2d8e09b7077a5242a"
+  },
+  {
+   "num": 1110,
+   "id": "historical-song-jian",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1110.webp",
+   "hash": "55bc1f141edebe91ad8e456e881ae30ab2b9939d5a30c6b047485146845e8619"
+  },
+  {
+   "num": 1131,
+   "id": "san14-candidate-0826",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1131.webp",
+   "hash": "0cdbbc063d003add6f9d217c15deb358626fa354e262c14ccc24ee54769b7a6a"
+  },
+  {
+   "num": 1132,
+   "id": "san14-candidate-0653",
+   "side": 410,
+   "path": "build/m520/tiles/r01-1132.webp",
+   "hash": "36214915711b8ae13bdedd3edfed602810292fe15cde6806b72b13eaac316325"
+  }
+ ]
+}

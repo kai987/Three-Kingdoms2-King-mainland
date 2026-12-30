@@ -1,0 +1,25 @@
+test_remake_route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+test_remake_map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+test_remake_map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+test_remake_map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+test_remake_map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+test_remake_map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+test_regional_map_is_current_and_its_inputs_are_not_published (test_remake_web_build.WebBuildBoundaries.test_regional_map_is_current_and_its_inputs_are_not_published) ... ok
+test_painted_city_textures_are_published_versioned_and_checked (test_remake_web_build.WebBuildBoundaries.test_painted_city_textures_are_published_versioned_and_checked) ... ok
+test_season_layers_publish_static_assets_and_refuse_stale_art (test_remake_web_build.WebBuildBoundaries.test_season_layers_publish_static_assets_and_refuse_stale_art) ... ok
+test_terrain_image_cache_key_tracks_the_published_bitmap (test_remake_web_build.WebBuildBoundaries.test_terrain_image_cache_key_tracks_the_published_bitmap) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.751s
+
+OK

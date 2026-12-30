@@ -1,0 +1,160 @@
+### terrain
+{"check": false, "output": {"path": "game/assets/map-western-range.png", "sha256": "a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23", "rgba_sha256": "0963f1cfa8341685859f0acea52209d782dd973a2ac14dffdf5ec706a5260244"}, "art_pixels": 63868, "applied_pixels": 62250, "protected_art_pixels": 1618, "protected_pixels": 558485, "island_pixels_changed": 32644, "surface_pixels_changed": 360272, "outside_art_pixels_unchanged": 952508}
+
+### check
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+
+### build
+{"output": "./build/web", "files": 5172, "bytes": 703816448, "commit": "ad2e67f434954bdb74cf8803986c1548f3b71673", "content_sha256": "3b1f12fe2873e12796bb18e92571ba6238f475524ace17353fac85a042ed9385"}
+
+### chart
+Running 1 test using 1 worker
+
+(node:27890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+234-02 xindu:wujun:river 18 days
+234-02 xindu:kuaiji:river 13 days
+234-02 xindu:liaodong:sea 257 days
+234-02 xindu:nanhai:sea 32 days
+234-02 xindu:hepu:sea 37 days
+234-02 xindu:jiaozhi:sea 40 days
+  ✓  1 [desktop-chromium] › docs/verification/map-211-qian/chart.spec.mjs:3:1 › 234 coastline, fleet approaches and island bearings (13.4s)
+
+  1 passed (17.3s)
+
+### browser
+[WebServer] (node:27930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:27931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:568:1 › faction resources show current allies and large factions receive 40 command books (14.7s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (9.8s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.1s)
+
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1569:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.8s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:2432:1 › daily marching grain loads once and consumes actual days through visible transfer controls (14.1s)
+  ✓  6 [desktop-chromium] › tests/browser_ui.spec.mjs:2560:1 › city size labels and the report adapt to available space while retaining map controls (6.0s)
+  ✘  7 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (39.1s)
+(node:32294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  8 [desktop-chromium] › tests/browser_ui.spec.mjs:4680:1 › march preview discloses a downstream depot shortage before moving officers (10.2s)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#map-march-preview').locator('[data-march-option]').filter({ hasText: /水路/ })
+    Expected pattern: /金城.*朔方/
+    Received string:  "內河水路内陸水路 · 17日金城 → 臨戎"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" locator('#map-march-preview').locator('[data-march-option]').filter({ hasText: /水路/ }) with timeout 30000ms
+      - waiting for locator('#map-march-preview').locator('[data-march-option]').filter({ hasText: /水路/ })
+        63 × locator resolved to <li data-march-option="river">…</li>
+           - unexpected value "內河水路内陸水路 · 17日金城 → 臨戎"
+
+
+      3169 |  await expect(preview.locator('[data-march-status="available"]')).toBeVisible();
+      3170 |  const downstream=preview.locator('[data-march-option]').filter({hasText:/水路/});
+    > 3171 |  await expect(downstream).toContainText(/金城.*朔方/);
+           |                           ^
+      3172 |  await expect(downstream).toContainText(/17\s*日/);
+      3173 |  await expect(downstream.locator('.map-march-path')).toBeInViewport({ratio:0.98});
+      3174 |  const availableLine=segments('available').locator('.map-march-line').first();
+        at ./tests/browser_ui.spec.mjs:3171:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/qian/web/browser_ui-map-march-previ-2f195-ainst-a-one-way-restriction-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/qian/web/browser_ui-map-march-previ-2f195-ainst-a-one-way-restriction-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction
+  7 passed (1.9m)
+
+### yellow-empty
+[WebServer] (node:35494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:35495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (39.9s)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#continue-map-departure')
+        - locator resolved to <button disabled class="primary" id="continue-map-departure">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        58 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      3182 |  expect(await tacticalSave(page)).toEqual(forwardSave,'Inspecting the downstream route does not change the save or RNG');
+      3183 |  await historyScreenshot(page,testInfo,'march-preview-yellow-river-downstream',{fullPage:false});
+    > 3184 |  await continueDeparture.click();
+           |                          ^
+      3185 |  await expect(page.locator('#departure-target')).toHaveValue('shuofang');
+      3186 |  await expect(segments('available')).toHaveCount(0);
+      3187 |  await closeDialog(page);
+        at ./tests/browser_ui.spec.mjs:3184:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/qian/yellow/browser_ui-map-march-previ-2f195-ainst-a-one-way-restriction-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/qian/yellow/browser_ui-map-march-previ-2f195-ainst-a-one-way-restriction-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction
+
+### yellow
+[WebServer] (node:35609) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:35610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (14.0s)
+
+  1 passed (15.3s)
+
+### pan
+[WebServer] (node:34189) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:34262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.8s)
+(node:35280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (11.0s)
+
+  2 passed (22.7s)

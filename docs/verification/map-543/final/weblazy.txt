@@ -1,0 +1,1 @@
+Legacy textures at startup 0, loaded before tactic 30 second tactic new requests 0, writes 0

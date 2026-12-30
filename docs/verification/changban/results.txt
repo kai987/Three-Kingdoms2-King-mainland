@@ -1,0 +1,15 @@
+Ran 107 tests in 51.462s
+
+OK
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+  ✓  1 [desktop-chromium] › docs/verification/changban/carousel.spec.mjs:3:1 › Changban between Longzhong and Chibi, with both weapons visible (9.8s)
+  ✓  2 [touch-chromium] › docs/verification/changban/carousel.spec.mjs:3:1 › Changban between Longzhong and Chibi, with both weapons visible (10.0s)
+  2 passed (21.7s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:828:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (14.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (44.1s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:828:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (15.5s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (44.0s)
+  4 passed (2.0m)
+A {'single': 176, 'batch': 1057, 'pops': 714777, 'staged_deepcopy': 11, 'staged_fork': 0}
+B {'single': 176, 'batch': 1057, 'pops': 618093, 'staged_deepcopy': 0, 'staged_fork': 11}
+12/12 observer profiles matched

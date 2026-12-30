@@ -1,0 +1,233 @@
+eco_id	region	biome	cover	grid_cells	dunes	open	scrub
+135	Admiralty Islands lowland rain forests	1	moist	1	0	0	0
+136	Banda Sea Islands moist deciduous forests	1	moist	473	0	0	0
+137	Biak-Numfoor rain forests	1	moist	172	0	0	0
+138	Buru rain forests	1	moist	548	0	0	0
+139	Central Range Papuan montane rain forests	1	moist	8242	0	0	0
+140	Halmahera rain forests	1	moist	1707	0	0	0
+148	Northern New Guinea lowland rain and freshwater swamp forests	1	moist	6848	0	0	0
+149	Northern New Guinea montane rain forests	1	moist	1392	0	0	0
+151	Seram rain forests	1	moist	1220	0	0	0
+154	Southern New Guinea freshwater swamp forests	1	moist	5951	0	0	0
+155	Southern New Guinea lowland rain forests	1	moist	7143	0	0	0
+156	Sulawesi lowland rain forests	1	moist	7357	0	0	0
+157	Sulawesi montane rain forests	1	moist	4785	0	0	0
+160	Vogelkop montane rain forests	1	moist	1386	0	0	0
+161	Vogelkop-Aru lowland rain forests	1	moist	4896	0	0	0
+162	Yapen rain forests	1	moist	155	0	0	0
+163	Lesser Sundas deciduous forests	2	deciduous	2510	0	0	0
+165	Sumba deciduous forests	2	deciduous	550	0	0	0
+166	Timor and Wetar deciduous forests	2	deciduous	1844	0	0	0
+183	Cape York Peninsula tropical savanna	7	savanna	17	0	0.55	0.37
+188	Trans Fly savanna and grasslands	7	savanna	1697	0	0.55	0.37
+195	Papuan Central Range sub-alpine grasslands	10	alpine	827	0	1	0
+217	New Guinea mangroves	14	mangrove	1452	0	0	0
+218	Andaman Islands rain forests	1	moist	374	0	0	0
+219	Borneo lowland rain forests	1	moist	27006	0	0	0
+220	Borneo montane rain forests	1	moist	7522	0	0	0
+221	Borneo peat swamp forests	1	moist	4249	0	0	0
+222	Brahmaputra Valley semi-evergreen forests	1	moist	4009	0	0	0
+223	Cardamom Mountains rain forests	1	moist	2849	0	0	0
+224	Chao Phraya freshwater swamp forests	1	moist	2549	0	0	0
+225	Chao Phraya lowland moist deciduous forests	1	moist	1328	0	0	0
+226	Chin Hills-Arakan Yoma montane forests	1	moist	2005	0	0	0
+228	East Deccan moist deciduous forests	1	moist	22983	0	0	0
+229	Eastern Java-Bali montane rain forests	1	moist	1011	0	0	0
+230	Eastern Java-Bali rain forests	1	moist	3430	0	0	0
+231	Greater Negros-Panay rain forests	1	moist	2258	0	0	0
+232	Hainan Island monsoon rain forests	1	moist	1043	0	0	0
+233	Himalayan subtropical broadleaf forests	1	moist	2724	0	0	0
+234	Irrawaddy freshwater swamp forests	1	moist	993	0	0	0
+235	Irrawaddy moist deciduous forests	1	moist	9373	0	0	0
+236	Jian Nan subtropical evergreen forests	1	moist	46607	0	0	0
+237	Kayah-Karen montane rain forests	1	moist	7939	0	0	0
+238	Lower Gangetic Plains moist deciduous forests	1	moist	17640	0	0	0
+239	Luang Prabang montane rain forests	1	moist	4772	0	0	0
+240	Luzon montane rain forests	1	moist	556	0	0	0
+241	Luzon rain forests	1	moist	6235	0	0	0
+242	Malabar Coast moist forests	1	moist	2311	0	0	0
+243	Maldives-Lakshadweep-Chagos Archipelago tropical moist forests	1	moist	35	0	0	0
+244	Meghalaya subtropical forests	1	moist	2916	0	0	0
+245	Mentawai Islands rain forests	1	moist	401	0	0	0
+246	Mindanao montane rain forests	1	moist	1164	0	0	0
+247	Mindanao-Eastern Visayas rain forests	1	moist	6702	0	0	0
+248	Mindoro rain forests	1	moist	654	0	0	0
+249	Mizoram-Manipur-Kachin rain forests	1	moist	9382	0	0	0
+250	Myanmar coastal rain forests	1	moist	4399	0	0	0
+251	Nansei Islands subtropical evergreen forests	1	moist	297	0	0	0
+252	Nicobar Islands rain forests	1	moist	107	0	0	0
+253	North Western Ghats moist deciduous forests	1	moist	3180	0	0	0
+254	North Western Ghats montane rain forests	1	moist	2034	0	0	0
+255	Northern Annamites rain forests	1	moist	3131	0	0	0
+256	Northern Indochina subtropical forests	1	moist	29790	0	0	0
+257	Northern Khorat Plateau moist deciduous forests	1	moist	1123	0	0	0
+258	Northern Thailand-Laos moist deciduous forests	1	moist	2804	0	0	0
+259	Northern Triangle subtropical forests	1	moist	3788	0	0	0
+260	Northern Vietnam lowland rain forests	1	moist	1494	0	0	0
+261	Orissa semi-evergreen forests	1	moist	1508	0	0	0
+262	Palawan rain forests	1	moist	915	0	0	0
+263	Peninsular Malaysian montane rain forests	1	moist	1082	0	0	0
+264	Peninsular Malaysian peat swamp forests	1	moist	223	0	0	0
+265	Peninsular Malaysian rain forests	1	moist	7961	0	0	0
+266	Red River freshwater swamp forests	1	moist	723	0	0	0
+267	South China Sea Islands	1	moist	2	0	0	0
+268	South China-Vietnam subtropical evergreen forests	1	moist	15266	0	0	0
+269	South Taiwan monsoon rain forests	1	moist	175	0	0	0
+270	South Western Ghats moist deciduous forests	1	moist	1515	0	0	0
+271	South Western Ghats montane rain forests	1	moist	1463	0	0	0
+272	Southern Annamites montane rain forests	1	moist	3024	0	0	0
+273	Southwest Borneo freshwater swamp forests	1	moist	2339	0	0	0
+274	Sri Lanka lowland rain forests	1	moist	793	0	0	0
+275	Sri Lanka montane rain forests	1	moist	197	0	0	0
+276	Sulu Archipelago rain forests	1	moist	143	0	0	0
+277	Sumatran freshwater swamp forests	1	moist	1138	0	0	0
+278	Sumatran lowland rain forests	1	moist	16381	0	0	0
+279	Sumatran montane rain forests	1	moist	4614	0	0	0
+280	Sumatran peat swamp forests	1	moist	5532	0	0	0
+281	Sundaland heath forests	1	moist	4825	0	0	0
+282	Sundarbans freshwater swamp forests	1	moist	1001	0	0	0
+283	Taiwan subtropical evergreen forests	1	moist	2306	0	0	0
+284	Tenasserim-South Thailand semi-evergreen rain forests	1	moist	6260	0	0	0
+285	Tonle Sap freshwater swamp forests	1	moist	1668	0	0	0
+286	Tonle Sap-Mekong peat swamp forests	1	moist	1878	0	0	0
+287	Upper Gangetic Plains moist deciduous forests	1	moist	18638	0	0	0
+288	Western Java montane rain forests	1	moist	1672	0	0	0
+289	Western Java rain forests	1	moist	2639	0	0	0
+290	Central Deccan Plateau dry deciduous forests	2	deciduous	16015	0	0	0
+291	Central Indochina dry forests	2	deciduous	20956	0	0	0
+292	Chhota-Nagpur dry deciduous forests	2	deciduous	8427	0	0	0
+293	East Deccan dry-evergreen forests	2	deciduous	1642	0	0	0
+294	Irrawaddy dry forests	2	deciduous	2360	0	0	0
+295	Khathiar-Gir dry deciduous forests	2	deciduous	18517	0	0	0
+296	Narmada Valley dry deciduous forests	2	deciduous	11614	0	0	0
+297	North Deccan dry deciduous forests	2	deciduous	3927	0	0	0
+298	South Deccan Plateau dry deciduous forests	2	deciduous	5300	0	0	0
+299	Southeast Indochina dry evergreen forests	2	deciduous	8076	0	0	0
+300	Southern Vietnam lowland dry forests	2	deciduous	2273	0	0	0
+301	Sri Lanka dry-zone dry evergreen forests	2	deciduous	3079	0	0	0
+302	Himalayan subtropical pine forests	3	pine	5625	0	0	0
+303	Luzon tropical pine forests	3	pine	471	0	0	0
+304	Northeast India-Myanmar pine forests	3	pine	677	0	0	0
+305	Sumatran tropical pine forests	3	pine	174	0	0	0
+306	Eastern Himalayan broadleaf forests	4	broadleaf	5913	0	0	0
+307	Northern Triangle temperate forests	4	broadleaf	767	0	0	0
+308	Western Himalayan broadleaf forests	4	broadleaf	4150	0	0	0
+309	Eastern Himalayan subalpine conifer forests	5	pine	1960	0	0	0
+310	Western Himalayan subalpine conifer forests	5	pine	2987	0	0	0
+311	Terai-Duar savanna and grasslands	7	savanna	2454	0	0.55	0.37
+312	Rann of Kutch seasonal salt marsh	9	salt marsh	1925	0	1	0
+313	Kinabalu montane alpine meadows	10	alpine	42	0	1	0
+314	Aravalli west thorn scrub forests	13	thorn	34884	0	0.31	1
+315	Deccan thorn scrub forests	13	thorn	22350	0	0.31	1
+316	Godavari-Krishna mangroves	13	mangrove	469	0	0	0
+317	Indus Valley desert	13	desert	1442	1	0	0
+318	Thar desert	13	desert	16941	1	0	0
+319	Indochina mangroves	14	mangrove	1738	0	0	0
+320	Indus River Delta-Arabian Sea mangroves	14	mangrove	400	0	0	0
+321	Myanmar Coast mangroves	14	mangrove	1390	0	0	0
+322	Sunda Shelf mangroves	14	mangrove	2381	0	0	0
+323	Sundarbans mangroves	14	mangrove	1376	0	0	0
+626	Ogasawara subtropical moist forests	1	moist	6	0	0	0
+627	Palau tropical moist forests	1	moist	32	0	0	0
+638	Yap tropical dry forests	2	deciduous	7	0	0	0
+642	Guizhou Plateau broadleaf and mixed forests	1	moist	19285	0	0	0
+643	Yunnan Plateau subtropical evergreen forests	1	moist	16793	0	0	0
+653	Central China Loess Plateau mixed forests	4	broadleaf	28969	0	0	0
+655	Central Korean deciduous forests	4	broadleaf	8280	0	0	0
+656	Changbai Mountains mixed forests	4	broadleaf	7914	0	0	0
+657	Changjiang Plain evergreen forests	4	broadleaf	32160	0	0	0
+659	Daba Mountains evergreen forests	4	broadleaf	12474	0	0	0
+666	Hokkaido deciduous forests	4	broadleaf	2707	0	0	0
+667	Huang He Plain mixed forests	4	broadleaf	33742	0	0	0
+669	Manchurian mixed forests	4	broadleaf	46183	0	0	0
+670	Nihonkai evergreen forests	4	broadleaf	1697	0	0	0
+671	Nihonkai montane deciduous forests	4	broadleaf	6603	0	0	0
+673	Northeast China Plain deciduous forests	4	broadleaf	20320	0	0	0
+677	Qin Ling Mountains deciduous forests	4	broadleaf	9323	0	0	0
+680	Sichuan Basin evergreen broadleaf forests	4	broadleaf	7169	0	0	0
+681	Southern Korea evergreen forests	4	broadleaf	1120	0	0	0
+682	Taiheiyo evergreen forests	4	broadleaf	10591	0	0	0
+683	Taiheiyo montane deciduous forests	4	broadleaf	3269	0	0	0
+684	Tarim Basin deciduous forests and steppe	4	broadleaf	4488	0	0	0
+685	Ussuri broadleaf and mixed forests	4	broadleaf	18194	0	0	0
+687	Western Siberian hemiboreal forests	4	broadleaf	25247	0	0	0
+690	Altai montane forest and forest steppe	5	pine	13497	0	0	0
+693	Da Hinggan-Dzhagdy Mountains conifer forests	5	pine	25425	0	0	0
+694	East Afghan montane conifer forests	5	pine	1499	0	0	0
+696	Helanshan montane conifer forests	5	pine	1999	0	0	0
+697	Hengduan Mountains subalpine conifer forests	5	pine	7191	0	0	0
+698	Hokkaido montane conifer forests	5	pine	3122	0	0	0
+699	Honshu alpine conifer forests	5	pine	934	0	0	0
+700	Khangai Mountains conifer forests	5	pine	283	0	0	0
+702	Northeast Himalayan subalpine conifer forests	5	pine	3329	0	0	0
+704	Nujiang Langcang Gorge alpine conifer and mixed forests	5	pine	6006	0	0	0
+705	Qilian Mountains conifer forests	5	pine	1298	0	0	0
+706	Qionglai-Minshan conifer forests	5	pine	5886	0	0	0
+707	Sayan montane conifer forests	5	pine	37036	0	0	0
+709	Tian Shan montane conifer forests	5	pine	2377	0	0	0
+710	East Siberian taiga	6	taiga	201893	0	0	0
+714	Northeast Siberian taiga	6	taiga	1336	0	0	0
+715	Okhotsk-Manchurian taiga	6	taiga	41255	0	0	0
+716	Sakhalin Island taiga	6	taiga	6673	0	0	0
+718	Trans-Baikal conifer forests	6	taiga	20078	0	0	0
+719	Urals montane forest and taiga	6	taiga	433	0	0	0
+720	West Siberian taiga	6	taiga	80096	0	0	0
+721	Alai-Western Tian Shan steppe	8	steppe	10674	0	1	0
+724	Altai steppe and semi-desert	8	steppe	7886	0	1	0
+726	Daurian forest steppe	8	steppe	20478	0	1	0
+728	Emin Valley steppe	8	steppe	5922	0	1	0
+730	Gissaro-Alai open woodlands	8	steppe	13858	0	1	0
+731	Kazakh forest steppe	8	steppe	40241	0	1	0
+732	Kazakh steppe	8	steppe	71674	0	1	0
+733	Kazakh upland steppe	8	steppe	7132	0	1	0
+734	Mongolian-Manchurian grassland	8	steppe	80422	0	1	0
+736	Sayan Intermontane steppe	8	steppe	3429	0	1	0
+737	Selenge-Orkhon forest steppe	8	steppe	21915	0	1	0
+738	South Siberian forest steppe	8	steppe	17776	0	1	0
+740	Tian Shan foothill arid steppe	8	steppe	11176	0	1	0
+741	Amur meadow steppe	9	wet meadow	11797	0	0.55	0
+742	Bohai Sea saline meadow	9	saline meadow	927	0	0.7	0
+743	Nenjiang River grassland	9	wet meadow	2127	0	0.55	0
+746	Suiphun-Khanka meadows and forest meadows	9	wet meadow	3021	0	0.55	0
+748	Yellow Sea saline meadow	9	saline meadow	407	0	0.7	0
+749	Altai alpine meadow and tundra	10	alpine	8606	0	1	0
+750	Central Tibetan Plateau alpine steppe	10	alpine	47552	0	1	0
+751	Eastern Himalayan alpine shrub and meadows	10	alpine	8679	0	1	0
+752	Ghorat-Hazarajat alpine meadow	10	alpine	5100	0	1	0
+753	Hindu Kush alpine meadow	10	alpine	2220	0	1	0
+754	Karakoram-West Tibetan Plateau alpine steppe	10	alpine	10986	0	1	0
+755	Khangai Mountains alpine meadow	10	alpine	3458	0	1	0
+756	Kopet Dag woodlands and forest steppe	10	alpine	928	0	1	0
+757	Kuh Rud and Eastern Iran montane woodlands	10	alpine	2703	0	1	0
+759	North Tibetan Plateau-Kunlun Mountains alpine desert	10	alpine	29254	0	1	0
+760	Northwestern Himalayan alpine shrub and meadows	10	alpine	3765	0	1	0
+761	Ordos Plateau steppe	10	alpine	17283	0	1	0
+762	Pamir alpine desert and tundra	10	alpine	9494	0	1	0
+763	Qilian Mountains subalpine meadows	10	alpine	5909	0	1	0
+764	Sayan alpine meadows and tundra	10	alpine	8271	0	1	0
+765	Southeast Tibet shrublands and meadows	10	alpine	34531	0	1	0
+766	Sulaiman Range alpine meadows	10	alpine	1768	0	1	0
+767	Tian Shan montane steppe and meadows	10	alpine	24049	0	1	0
+768	Tibetan Plateau alpine shrublands and meadows	10	alpine	20541	0	1	0
+769	Western Himalayan alpine shrub and meadows	10	alpine	5118	0	1	0
+770	Yarlung Zanbo arid steppe	10	alpine	4291	0	1	0
+782	Trans-Baikal Bald Mountain tundra	11	tundra	24540	0	1	0
+807	Afghan Mountains semi-desert	13	semi desert	1043	0.32	0.68	0.27
+808	Alashan Plateau semi-desert	13	semi desert	56721	0.32	0.68	0.27
+813	Badghyz and Karabil semi-desert	13	semi desert	10503	0.32	0.68	0.27
+814	Baluchistan xeric woodlands	13	xeric wood	21106	0	0.35	0.76
+816	Central Afghan Mountains xeric woodlands	13	xeric wood	10489	0	0.35	0.76
+817	Central Asian northern desert	13	desert	41598	1	0	0
+818	Central Asian riparian woodlands	13	riparian wood	5608	0	0	0
+819	Central Asian southern desert	13	desert	28222	1	0	0
+820	Central Persian desert basins	13	desert	3754	1	0	0
+824	Eastern Gobi desert steppe	13	desert steppe	24687	0.1	0.9	0.16
+825	Gobi Lakes Valley desert steppe	13	desert steppe	12520	0.1	0.9	0.16
+826	Great Lakes Basin desert steppe	13	desert steppe	15055	0.1	0.9	0.16
+827	Junggar Basin semi-desert	13	semi desert	27496	0.32	0.68	0.27
+828	Kazakh semi-desert	13	semi desert	47896	0.32	0.68	0.27
+834	Paropamisus xeric woodlands	13	xeric wood	7219	0	0.35	0.76
+835	Qaidam Basin semi-desert	13	semi desert	15320	0.32	0.68	0.27
+838	Registan-North Pakistan sandy desert	13	desert	20270	1	0	0
+841	South Iran Nubo-Sindian desert and semi-desert	13	semi desert	7308	0.32	0.68	0.27
+843	Taklimakan desert	13	desert	61128	1	0	0

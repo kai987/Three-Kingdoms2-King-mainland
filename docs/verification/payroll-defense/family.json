@@ -1,0 +1,10 @@
+{
+  "additional": "Separate fixed-holdings 720-month sensitivity. Preserve all main economic comparisons, no replacement. Recalculate 360-month and 720-month gates on the same trajectories. Report payroll, unpaid receipts, waiting and peak, including the last year and second half. No mixing of overlapping time windows.",
+  "engine": "tools/population-balance/panel.py",
+  "stage": 24,
+  "months": 720,
+  "rules": "docs/verification/population-balance/plan.json",
+  "arms": ["passive","active"],
+  "support": true,
+  "diagnostics": "Replay 210-11 20810 stage 23 and additionally the highest arrears and peak cases of new 23 if different, with detailed bills. Compare save hash and every row with telemetry removed. No tuning or replacement."
+}

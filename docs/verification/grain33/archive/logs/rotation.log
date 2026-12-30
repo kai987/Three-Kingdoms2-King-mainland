@@ -1,0 +1,424 @@
+188-06 20810 24 36 running 52.2
+184-02 20810 24 36 running 55.2
+188-06 18402 24 36 running 55.6
+191-10 18402 24 36 running 59.2
+184-02 18402 24 36 running 59.8
+190-01 20810 24 36 running 65.2
+191-10 20810 24 36 running 69.4
+190-01 18402 24 36 running 70.7
+188-06 18402 24 72 running 110.1
+188-06 20810 24 72 running 110.5
+184-02 20810 24 72 running 120.5
+184-02 18402 24 72 running 131.6
+191-10 20810 24 72 running 132.9
+191-10 18402 24 72 running 134.8
+190-01 20810 24 72 running 135.6
+190-01 18402 24 72 running 142.0
+188-06 20810 24 108 running 177.7
+188-06 18402 24 108 running 190.3
+184-02 20810 24 108 running 192.2
+191-10 20810 24 108 running 216.1
+191-10 18402 24 108 running 223.4
+190-01 18402 24 108 running 224.5
+190-01 20810 24 108 running 236.1
+184-02 18402 24 108 running 237.5
+188-06 20810 24 144 running 253.7
+188-06 18402 24 144 running 278.9
+184-02 20810 24 144 running 284.5
+191-10 18402 24 144 running 312.5
+191-10 20810 24 144 running 314.5
+190-01 18402 24 144 running 319.3
+184-02 18402 24 144 running 330.4
+190-01 20810 24 144 running 336.6
+188-06 20810 24 180 running 348.9
+188-06 20810 24 180 complete 350.8
+188-06 18402 24 180 running 382.2
+188-06 18402 24 180 complete 383.8
+191-10 18402 24 180 running 392.5
+191-10 18402 24 180 complete 394.1
+184-02 20810 24 180 running 394.8
+184-02 20810 24 180 complete 397.2
+190-01 18402 24 180 running 418.6
+190-01 18402 24 180 complete 419.8
+191-10 20810 24 180 running 427.4
+191-10 20810 24 180 complete 429.7
+184-02 18402 24 180 running 432.2
+184-02 18402 24 180 complete 433.8
+194-06 18402 24 36 running 82.6
+190-01 20810 24 180 running 445.1
+190-01 20810 24 180 complete 446.7
+194-06 20810 24 36 running 65.7
+196-06 20810 24 36 running 64.5
+196-06 18402 24 36 running 69.5
+197-07 18402 24 36 running 76.5
+197-07 20810 24 36 running 72.0
+198-03 18402 24 36 running 73.2
+194-06 18402 24 72 running 159.5
+194-06 20810 24 72 running 130.3
+198-03 20810 24 36 running 75.7
+196-06 20810 24 72 running 127.5
+196-06 18402 24 72 running 134.1
+197-07 20810 24 72 running 132.3
+198-03 18402 24 72 running 141.9
+197-07 18402 24 72 running 156.1
+194-06 20810 24 108 running 194.0
+194-06 18402 24 108 running 234.3
+198-03 20810 24 72 running 140.7
+196-06 18402 24 108 running 199.6
+196-06 20810 24 108 running 198.6
+197-07 20810 24 108 running 211.8
+194-06 20810 24 144 running 266.0
+198-03 18402 24 108 running 217.8
+197-07 18402 24 108 running 238.6
+194-06 18402 24 144 running 310.9
+198-03 20810 24 108 running 221.9
+196-06 20810 24 144 running 277.7
+196-06 18402 24 144 running 284.1
+197-07 20810 24 144 running 280.2
+194-06 20810 24 180 running 341.2
+194-06 20810 24 180 complete 342.6
+198-03 18402 24 144 running 302.0
+194-06 18402 24 180 running 385.7
+194-06 18402 24 180 complete 387.5
+197-07 18402 24 144 running 324.4
+198-03 20810 24 144 running 303.8
+196-06 20810 24 180 running 365.9
+196-06 20810 24 180 complete 368.2
+196-06 18402 24 180 running 380.6
+196-06 18402 24 180 complete 382.7
+200-01 18402 24 36 running 70.3
+197-07 20810 24 180 running 377.4
+197-07 20810 24 180 complete 380.0
+200-01 20810 24 36 running 71.3
+201-05 18402 24 36 running 64.3
+198-03 18402 24 180 running 407.0
+198-03 18402 24 180 complete 409.6
+201-05 20810 24 36 running 73.8
+198-03 20810 24 180 running 409.5
+197-07 18402 24 180 running 437.2
+198-03 20810 24 180 complete 411.5
+197-07 18402 24 180 complete 439.3
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 990, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1244, in _observe_turn
+    self._ai(state, {'turn': state.turn})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1234, in _ai
+    return self._expanded_ai(state, payload)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign_expansion.py", line 1445, in _expanded_ai
+    return run(self,state,payload)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/strategic_ai.py", line 1394, in run
+    finish_faction_turn(campaign, state, owner,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                        outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        priority_fronts=fronts,
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+                        settlement_owners=None if previous is None else (previous, owner))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/domestic.py", line 1140, in finish_faction_turn
+    city_development.auto_turn(game, state, owner, shortages=shortages, checked_unrest=True,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               budgets=economy_plan.budgets if economy_plan else None)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/agriculture.py", line 269, in scoped
+    return func(game, state, *args, **kwargs)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/city_development.py", line 876, in auto_turn
+    receipt = execute(game, state, order, owner, batch_absent=absent)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/city_development.py", line 589, in execute
+    raise GameError({'disabled': '本戰役未啟用都市開發。', 'at_capacity': '開發與統治度已達上限。',
+    ...<2 lines>...
+                    .get(offer['reason'], '請選擇本城健康、在場且可任職的執行武將。'))
+remake.errors.GameError: 須預留三個月官俸、欠薪與在建工程款。
+200-01 18402 24 65 error 142.1
+200-01 20810 24 72 running 146.2
+202-06 18402 24 36 running 90.5
+201-05 18402 24 72 running 137.6
+202-06 20810 24 36 running 78.9
+207-09 18402 24 36 running 74.1
+201-05 20810 24 72 running 156.1
+207-09 20810 24 36 running 76.0
+208-10 18402 24 36 running 79.0
+202-06 18402 24 72 running 175.9
+200-01 20810 24 108 running 251.2
+202-06 20810 24 72 running 161.2
+201-05 18402 24 108 running 241.1
+207-09 20810 24 72 running 148.3
+207-09 18402 24 72 running 153.4
+201-05 20810 24 108 running 247.2
+208-10 18402 24 72 running 172.6
+202-06 18402 24 108 running 275.1
+202-06 20810 24 108 running 251.2
+200-01 20810 24 144 running 356.9
+207-09 20810 24 108 running 252.4
+207-09 18402 24 108 running 254.6
+201-05 18402 24 144 running 350.0
+201-05 20810 24 144 running 349.1
+208-10 18402 24 108 running 263.6
+202-06 20810 24 144 running 339.0
+202-06 18402 24 144 running 380.6
+200-01 20810 24 180 running 484.3
+200-01 20810 24 180 complete 486.2
+207-09 18402 24 144 running 365.8
+207-09 20810 24 144 running 366.3
+201-05 18402 24 180 running 468.9
+201-05 18402 24 180 complete 471.2
+208-10 18402 24 144 running 374.1
+201-05 20810 24 180 running 475.6
+201-05 20810 24 180 complete 477.8
+208-10 20810 24 36 running 60.8
+202-06 20810 24 180 running 448.0
+202-06 18402 24 180 running 482.2
+202-06 20810 24 180 complete 449.5
+202-06 18402 24 180 complete 484.2
+209-06 18402 24 36 running 59.1
+209-06 20810 24 36 running 56.3
+207-09 20810 24 180 running 464.8
+207-09 18402 24 180 running 467.4
+207-09 20810 24 180 complete 466.8
+207-09 18402 24 180 complete 468.5
+208-10 18402 24 180 running 465.8
+208-10 18402 24 180 complete 467.0
+208-10 20810 24 72 running 115.9
+210-11 18402 24 36 running 51.3
+210-11 20810 24 36 running 53.3
+209-06 18402 24 72 running 126.3
+209-06 20810 24 72 running 110.2
+211-07-tongguan 20810 24 36 running 54.8
+211-07-tongguan 18402 24 36 running 58.5
+212-06 18402 24 36 running 55.8
+210-11 18402 24 72 running 116.1
+210-11 20810 24 72 running 116.6
+208-10 20810 24 108 running 193.7
+211-07-tongguan 20810 24 72 running 106.4
+209-06 20810 24 108 running 182.7
+209-06 18402 24 108 running 201.7
+211-07-tongguan 18402 24 72 running 122.5
+212-06 18402 24 72 running 122.9
+210-11 20810 24 108 running 190.2
+210-11 18402 24 108 running 193.4
+208-10 20810 24 144 running 264.5
+211-07-tongguan 20810 24 108 running 168.2
+209-06 18402 24 144 running 272.5
+209-06 20810 24 144 running 267.5
+211-07-tongguan 18402 24 108 running 200.7
+212-06 18402 24 108 running 196.7
+210-11 20810 24 144 running 282.8
+208-10 20810 24 180 running 355.8
+208-10 20810 24 180 complete 357.4
+211-07-tongguan 20810 24 144 running 260.8
+210-11 18402 24 144 running 296.9
+209-06 18402 24 180 running 361.2
+209-06 18402 24 180 complete 362.3
+212-06 18402 24 144 running 278.5
+209-06 20810 24 180 running 361.6
+209-06 20810 24 180 complete 363.3
+211-07-tongguan 18402 24 144 running 298.7
+212-06 20810 24 36 running 52.8
+212-12 18402 24 36 running 50.5
+210-11 20810 24 180 running 377.3
+212-12 20810 24 36 running 50.4
+210-11 20810 24 180 complete 378.6
+211-07-tongguan 20810 24 180 running 350.4
+211-07-tongguan 20810 24 180 complete 352.1
+212-06 20810 24 72 running 104.9
+212-06 18402 24 180 running 356.2
+212-06 18402 24 180 complete 357.7
+210-11 18402 24 180 running 408.6
+210-11 18402 24 180 complete 410.1
+212-12 18402 24 72 running 103.1
+211-07-tongguan 18402 24 180 running 388.4
+211-07-tongguan 18402 24 180 complete 389.7
+215-08 18402 24 36 running 46.5
+212-12 20810 24 72 running 105.2
+215-08 20810 24 36 running 48.2
+217-07 18402 24 36 running 43.7
+212-06 20810 24 108 running 169.3
+217-07 20810 24 36 running 49.0
+219-07 18402 24 36 running 48.0
+212-12 18402 24 108 running 168.0
+215-08 18402 24 72 running 106.7
+215-08 20810 24 72 running 107.2
+212-12 20810 24 108 running 174.5
+217-07 18402 24 72 running 98.7
+217-07 20810 24 72 running 105.8
+212-06 20810 24 144 running 230.9
+219-07 18402 24 72 running 104.4
+212-12 18402 24 144 running 235.6
+215-08 18402 24 108 running 178.5
+217-07 18402 24 108 running 169.7
+212-12 20810 24 144 running 248.0
+215-08 20810 24 108 running 188.8
+212-06 20810 24 180 running 301.4
+212-06 20810 24 180 complete 302.7
+217-07 20810 24 108 running 183.3
+219-07 18402 24 108 running 175.0
+212-12 18402 24 180 running 302.2
+212-12 18402 24 180 complete 303.2
+215-08 18402 24 144 running 251.8
+219-07 20810 24 36 running 44.2
+221-07 18402 24 36 running 38.5
+217-07 18402 24 144 running 250.7
+212-12 20810 24 180 running 327.6
+212-12 20810 24 180 complete 328.9
+215-08 20810 24 144 running 278.2
+217-07 20810 24 144 running 255.2
+219-07 18402 24 144 running 245.7
+219-07 20810 24 72 running 96.1
+221-07 20810 24 36 running 42.6
+215-08 18402 24 180 running 325.3
+215-08 18402 24 180 complete 326.4
+221-07 18402 24 72 running 93.7
+219-07 18402 24 180 running 317.1
+217-07 18402 24 180 running 338.3
+219-07 18402 24 180 complete 318.2
+217-07 18402 24 180 complete 339.5
+217-07 20810 24 180 running 333.0
+217-07 20810 24 180 complete 334.3
+221-07 20810 24 72 running 94.8
+225-07 18402 24 36 running 45.3
+219-07 20810 24 108 running 166.4
+215-08 20810 24 180 running 376.2
+215-08 20810 24 180 complete 377.9
+221-07 18402 24 108 running 162.5
+227-02 20810 24 36 running 41.0
+227-02 18402 24 36 running 43.7
+225-07 20810 24 36 running 44.3
+225-07 18402 24 72 running 97.7
+234-02 18402 24 36 running 48.5
+221-07 20810 24 108 running 159.4
+219-07 20810 24 144 running 238.7
+225-07 20810 24 72 running 91.1
+227-02 20810 24 72 running 97.1
+221-07 18402 24 144 running 244.3
+227-02 18402 24 72 running 120.8
+225-07 18402 24 108 running 160.5
+234-02 18402 24 72 running 104.6
+225-07 20810 24 108 running 153.0
+221-07 20810 24 144 running 240.9
+219-07 20810 24 180 running 315.3
+219-07 20810 24 180 complete 316.6
+227-02 20810 24 108 running 178.6
+225-07 18402 24 144 running 226.5
+234-02 18402 24 108 running 168.9
+221-07 18402 24 180 running 330.7
+221-07 18402 24 180 complete 331.9
+227-02 18402 24 108 running 205.9
+234-02 20810 24 36 running 50.1
+225-07 20810 24 144 running 227.9
+221-07 20810 24 180 running 325.5
+221-07 20810 24 180 complete 326.8
+235-01 18402 24 36 running 51.6
+227-02 20810 24 144 running 254.0
+234-02 18402 24 144 running 238.9
+225-07 18402 24 180 running 298.8
+225-07 18402 24 180 complete 300.3
+234-02 20810 24 72 running 106.4
+227-02 18402 24 144 running 275.4
+235-01 20810 24 36 running 50.0
+225-07 20810 24 180 running 303.7
+225-07 20810 24 180 complete 304.9
+235-01 18402 24 72 running 108.6
+238-01 18402 24 36 running 48.8
+227-02 20810 24 180 running 336.7
+234-02 18402 24 180 running 316.7
+234-02 18402 24 180 complete 317.7
+227-02 20810 24 180 complete 337.8
+227-02 18402 24 180 running 351.8
+234-02 20810 24 108 running 184.2
+227-02 18402 24 180 complete 353.0
+235-01 20810 24 72 running 118.6
+238-01 20810 24 36 running 63.6
+238-01 18402 24 72 running 106.7
+249-01 20810 24 36 running 45.7
+249-01 18402 24 36 running 49.6
+263-05 18402 24 36 running 46.9
+235-01 18402 24 108 running 209.2
+234-02 20810 24 144 running 268.4
+238-01 18402 24 108 running 171.2
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 990, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1244, in _observe_turn
+    self._ai(state, {'turn': state.turn})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1234, in _ai
+    return self._expanded_ai(state, payload)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign_expansion.py", line 1445, in _expanded_ai
+    return run(self,state,payload)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/strategic_ai.py", line 1319, in run
+    if route_safety.open_ai(campaign,state,city.owner):
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/route_safety.py", line 520, in open_ai
+    _commit(game,state,row,offer)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/route_safety.py", line 418, in _commit
+    row = logistics.dispatch(game,state,dict(source=source.id,target=offer['origin'],officers=[offer['officer']],
+        route_mode='land',cargo=dict(gold=0,grain=offer['cargo'],reserves=0)),offer['owner'],road_order=offer)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/logistics.py", line 1191, in dispatch
+    raise GameError('途中經過未結盟勢力的轄區，無法借道運輸。')
+remake.errors.GameError: 途中經過未結盟勢力的轄區，無法借道運輸。
+235-01 20810 24 103 error 195.5
+238-01 20810 24 72 running 131.6
+249-01 20810 24 72 running 106.0
+263-05 18402 24 72 running 96.3
+249-01 18402 24 72 running 115.5
+263-05 20810 24 36 running 49.6
+235-01 18402 24 144 running 296.0
+238-01 18402 24 144 running 241.8
+238-01 20810 24 108 running 202.2
+263-05 18402 24 108 running 154.4
+234-02 20810 24 180 running 347.7
+249-01 20810 24 108 running 174.0
+234-02 20810 24 180 complete 349.4
+249-01 18402 24 108 running 185.4
+263-05 20810 24 72 running 110.8
+279-11 18402 24 36 running 35.3
+263-05 18402 24 144 running 219.5
+238-01 18402 24 180 running 313.9
+238-01 18402 24 180 complete 315.1
+235-01 18402 24 180 running 386.5
+238-01 20810 24 144 running 282.7
+249-01 20810 24 144 running 247.0
+235-01 18402 24 180 complete 388.1
+279-11 18402 24 72 running 75.3
+249-01 18402 24 144 running 266.1
+279-11 20810 24 36 running 47.0
+263-05 20810 24 108 running 194.1
+263-05 18402 24 180 running 290.4
+263-05 18402 24 180 complete 291.6
+279-11 18402 24 108 running 129.6
+249-01 20810 24 180 running 322.7
+279-11 20810 24 72 running 82.9
+249-01 20810 24 180 complete 324.2
+249-01 18402 24 180 running 333.9
+238-01 20810 24 180 running 370.1
+249-01 18402 24 180 complete 334.7
+238-01 20810 24 180 complete 371.6
+279-11 18402 24 144 running 179.0
+263-05 20810 24 144 running 259.7
+279-11 20810 24 108 running 117.7
+279-11 18402 24 180 running 216.9
+279-11 18402 24 180 complete 217.5
+279-11 20810 24 144 running 153.9
+263-05 20810 24 180 running 301.4
+263-05 20810 24 180 complete 301.9
+279-11 20810 24 180 running 183.6
+279-11 20810 24 180 complete 184.1

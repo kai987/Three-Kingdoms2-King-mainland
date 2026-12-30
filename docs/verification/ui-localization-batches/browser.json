@@ -1,0 +1,30 @@
+{
+  "chromium": "156.0.8078.4",
+  "base": "d9c87dcd160e17fa2a1a4258cf5c40ec0118d734",
+  "control": {
+    "counts": {
+      "zh-Hant": {
+        "initialWalks": 130,
+        "reinsertWalks": 1
+      },
+      "ja": {
+        "initialWalks": 130,
+        "reinsertWalks": 1
+      }
+    },
+    "outputSha256": "be997c91487fceec6e015c638fa7820c12864b011efb81a51ca803c66fc83d8a"
+  },
+  "candidate": {
+    "counts": {
+      "zh-Hant": {
+        "initialWalks": 2,
+        "reinsertWalks": 1
+      },
+      "ja": {
+        "initialWalks": 2,
+        "reinsertWalks": 1
+      }
+    },
+    "outputSha256": "be997c91487fceec6e015c638fa7820c12864b011efb81a51ca803c66fc83d8a"
+  }
+}

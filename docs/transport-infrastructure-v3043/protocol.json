@@ -1,0 +1,498 @@
+{
+  "schema": "tk2-v3043-protocol-v1",
+  "refs": {
+    "main": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "integrated_base": "63facea8bcd48bb2ed853291419f9509f4755073",
+    "v3042": "e21704834237279a962ee2109aef505e8f53ffc9",
+    "v3042_archive": "df4e9be6c2e9c9d515753fca0dec96f2afb41e86",
+    "v30412": "ee77813df2f156ed0522c343a76a8af271e1dcc3",
+    "v30412_archive": "d7fb838a59646c593cf49ab54dfae196c2bef58b"
+  },
+  "archive_source_sha256": {
+    "summary/checks/replay-inputs.json": "b44744db8b3739e322b72b3ece388eea771449b36bc8e934ab8062b570f949ef",
+    "summary/checks/protocol.json": "3d2b04381ec1ab1c5c78e551634ec589918a7e47fdd512885c0292ac3bf2dda6",
+    "SHA256SUMS.txt": "ae428ffe5c6384fbd9437e609b6c278b19778837544e44e0ff2bcd03b3245099",
+    "summary/checks/source-and-run-identity.json": "8aafc537e1cb35b097f06ac4a64a9248f02bd8397324c3b5ad327741c0763543",
+    "summary/checks/quick-completed.json": "96bdc2645a892e8d55a2a2fb1a6c964d39f8a203f02701e3281e0a6e14549bce"
+  },
+  "historical_coverage_sha256": "c0e9c2ed24d03c748e3be0ac2a2fa5d0d4f3fa2a77c08b1dff8f041c6d39f183",
+  "scenario_sha256": {
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/188-06.json": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc",
+    "game/data/campaigns/190-01.json": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610",
+    "game/data/campaigns/191-10.json": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026",
+    "game/data/campaigns/194-06.json": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7",
+    "game/data/campaigns/196-06.json": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882",
+    "game/data/campaigns/197-07.json": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf",
+    "game/data/campaigns/198-03.json": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541",
+    "game/data/campaigns/200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "game/data/campaigns/201-05.json": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0",
+    "game/data/campaigns/202-06.json": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/209-06.json": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb",
+    "game/data/campaigns/210-11.json": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762",
+    "game/data/campaigns/211-07-tongguan.json": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c",
+    "game/data/campaigns/212-06.json": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148",
+    "game/data/campaigns/212-12.json": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23",
+    "game/data/campaigns/215-08.json": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a",
+    "game/data/campaigns/217-07.json": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb",
+    "game/data/campaigns/219-07.json": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6",
+    "game/data/campaigns/221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "game/data/campaigns/225-07.json": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "game/data/campaigns/234-02.json": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+    "game/data/campaigns/235-01.json": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8",
+    "game/data/campaigns/238-01.json": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6",
+    "game/data/campaigns/249-01.json": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "map_and_rules_sha256": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90",
+    "game/config/navigation-geometry.json": "2709e86f84874c6c9681addc2f5fb9e5c421a4774de8d804131c7043cba7c4a1",
+    "game/config/route-geometry.json": "1a553b38df834823a08a2febe752dc3e0523d7c22fec8d15056336a191108199",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "source/remake/infrastructure_sites.py": "cb397aa5149774c77376f768d10d2501d85196bc116d9c11fa357f2383f6a093",
+    "source/remake/command_books.py": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298"
+  },
+  "groups": {
+    "S0": {
+      "base": "K0",
+      "facility_version": 0
+    },
+    "S1": {
+      "base": "K0",
+      "facility_version": 3042
+    },
+    "S2": {
+      "base": "K0",
+      "facility_version": 3043
+    },
+    "C0": {
+      "base": "L2",
+      "facility_version": 0
+    },
+    "C1": {
+      "base": "L2",
+      "facility_version": 3042
+    },
+    "C2": {
+      "base": "L2",
+      "facility_version": 3043
+    }
+  },
+  "matrix": [
+    {
+      "group": "S0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S0",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S0",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S1",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S1",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S2",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "S2",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C0",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C1",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "months": 24,
+      "turns": 72
+    },
+    {
+      "group": "C2",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "months": 24,
+      "turns": 72
+    }
+  ],
+  "pairs": [
+    [
+      "S1",
+      "S2"
+    ],
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "S0",
+      "S2"
+    ],
+    [
+      "C0",
+      "C2"
+    ],
+    [
+      "S0",
+      "C2"
+    ],
+    [
+      "S0",
+      "S1"
+    ],
+    [
+      "C0",
+      "C1"
+    ]
+  ],
+  "natural": {
+    "agriculture": 2,
+    "market": 301,
+    "granary": 302,
+    "emergency": 222,
+    "weather": 23,
+    "forecast": 231,
+    "urban_transshipment": 0,
+    "exceptional_cold_wave": false,
+    "concurrency_only_flags": {
+      "concurrency": true,
+      "physical_capacity": false,
+      "mode_aware_ai_policy": false,
+      "throughput_ranking": false,
+      "double_dispatch": false
+    },
+    "workers_max": 4,
+    "complete_requires_turns": 72,
+    "exploration_budget": 0,
+    "historical_weather_upgrade": false
+  },
+  "selection": {
+    "deadline": "facility strictly before the cutoff; existing military receipt metric inclusive",
+    "local_weather": "compare legacy forecast to daily fixed-weather cargo projection; future weather is not guaranteed",
+    "equal_or_mixed_costs": "retain direct unless there is a proved advantage with no adverse dimension",
+    "uncertain_improvement": "compare relay lower estimate with direct upper estimate",
+    "emergency": "effective direct upper bound is zero; positive relay lower estimate; requires safe export, currently available books for all legs, shared dispatch, legal return and full estimated rations",
+    "costs": [
+      "source_grain",
+      "route_loss",
+      "rations",
+      "books",
+      "arrival_day",
+      "return_day",
+      "officer_days",
+      "slot_days",
+      "earliest_reuse_day"
+    ],
+    "logistics": "unchanged custody, dispatch limit, speed, cargo rules and default settings",
+    "direct_uncertainty": "Current frozen route is not a proof of missed deadline. Retain direct when comparison is uncertain.",
+    "opening_sources": "Keep post-domestic eligibility, source policies and all existing priority channels; only compare affordable same-source dispatch with the same cargo ceiling and escort."
+  },
+  "audit": {
+    "complete_city_postings": [
+      "grain",
+      "gold",
+      "ownership"
+    ],
+    "no_resource_sampling": true,
+    "diagnosis_detail_limit": null,
+    "checks": [
+      "per-write arithmetic",
+      "account continuity",
+      "opening and terminal save closure",
+      "facility batches, capacity, books, receipts, occupancy",
+      "city and unit consumption",
+      "winter request and receipt denominators",
+      "pairs and warnings"
+    ],
+    "phase_order": "a committed strategic command; exact local day/tick when provided by the producer"
+  },
+  "fixed": {
+    "checkpoints": 5,
+    "expected_original_targets": 89,
+    "return_slots": 23,
+    "southern_windows": 8,
+    "archived_convoys": 8,
+    "dangerous_windows": [
+      "xuantu-before-44",
+      "weimieshu-before-60"
+    ],
+    "historically_unobserved": [
+      "wei",
+      "fufeng",
+      402
+    ],
+    "blocked_history": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634-concurrency-only"
+    ],
+    "minimum_verified": {
+      "S0": 88,
+      "S1": 88,
+      "S2": 88,
+      "C0": 89,
+      "C1": 89,
+      "C2": 89
+    }
+  },
+  "economics": {
+    "absolute_negative_from_zero": true,
+    "positive_natural_landing_required": true,
+    "negative_ratio_pct": 20,
+    "military_rate_percentage_points": -5,
+    "survival_percentage_points": -10,
+    "mean_cpu_ratio_pct": 30,
+    "request_winter_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "warning_metrics": {
+      "20_percent": [
+        "shortage_city_turns",
+        "city_food_missing",
+        "march_food_missing",
+        "march_hunger_days",
+        "march_hunger_losses",
+        "convoy_hunger_losses",
+        "unresolved_grain"
+      ],
+      "5_percentage_points": [
+        "timely_grain_rate",
+        "original_deadline_grain_rate",
+        "timely_order_rate"
+      ],
+      "10_percentage_points": [
+        "small_faction_survival_rate"
+      ],
+      "30_percent_mean_cpu": [
+        "mean_turn_cpu"
+      ]
+    },
+    "p95_natural": "Report separately; use frozen 30% P95 warning for paired host performance probes."
+  },
+  "performance": {
+    "host": "same ARM64 macOS and Rust backend",
+    "old_samples": [
+      "north-snow",
+      "chibi-late"
+    ],
+    "active_samples": [
+      "moving_and_partly_stored",
+      "two_chains_one_berth",
+      "warehouse_reserved_near_limit",
+      "waiting_cancel_return"
+    ],
+    "repeats": 10,
+    "turns": 3,
+    "warmup": 1,
+    "independent_process": true,
+    "interleave": "rotate arms each repeat; no other locally heavy jobs",
+    "quantile": "nearest rank P95/P99; with 30 samples P99 is max",
+    "p95_warning_pct": 30,
+    "p95_applicability": "compare with V3042, assess node, active-policy and combined arms separately",
+    "cpu_timing": "seconds process_time and perf_counter, evidence I/O included only in observed arm",
+    "worker": "same browser/build fixture where applicable; CDP heap and backing store"
+  },
+  "stage_scope": {
+    "G4": "not_run",
+    "G5": "not_run",
+    "pending_history_can_be_blocked": true
+  },
+  "publication": {
+    "commit_and_push": true,
+    "deploy": false,
+    "pr": false
+  }
+}

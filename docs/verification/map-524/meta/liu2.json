@@ -1,0 +1,27 @@
+{
+ "key": "liu2",
+ "sha": "7819af48dced2a6c5e8a29f4b3a74e5114f27f0d58be2ec10911f1e148242423",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1221,
+   "id": "san14-candidate-0952",
+   "side": 1254,
+   "path": "build/m524/tiles/liu2-1221.webp",
+   "hash": "ce44cec2abe07af92ab665b58a83c4d5557559c888fdd69e303decd30a08bf96"
+  }
+ ]
+}

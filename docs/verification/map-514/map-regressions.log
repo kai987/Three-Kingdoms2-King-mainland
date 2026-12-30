@@ -1,0 +1,6 @@
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts

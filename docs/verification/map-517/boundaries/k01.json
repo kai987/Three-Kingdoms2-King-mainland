@@ -1,0 +1,93 @@
+{
+ "key": "k01",
+ "sha": "c3985daa496ab541d0a76125a6f8b73e614ff94df73827d392115aeef9c4809f",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   55,
+   49
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   46,
+   42
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1130,
+   "id": "san14-candidate-0024",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1130.webp",
+   "hash": "9d2cbf5c8fd4095c26d5e2bf83caaeffe7d5e090360b6a4a3afc5e927291bd3c"
+  },
+  {
+   "num": 1194,
+   "id": "world-toma-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1194.webp",
+   "hash": "5224c9e36bc6ce63731613b541ce114593134a35a24a67278f3186aa97626b1c"
+  },
+  {
+   "num": 1172,
+   "id": "san14-candidate-0345",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1172.webp",
+   "hash": "2103500c32c786579429c1711dc3962ac30dc5ca04ad7aadb3b7e8fe704cd2e8"
+  },
+  {
+   "num": 1208,
+   "id": "world-anuradhapura-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1208.webp",
+   "hash": "b8d1f03d65cdaaa81fbb277c4130332536da600ad86b9fab934db6431c92a8b4"
+  },
+  {
+   "num": 1146,
+   "id": "historical-goguryeo-sansang",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1146.webp",
+   "hash": "ae189f5852fe382c6cd88d616ade3395190a0f17fb42ca34c6870ce14461f14c"
+  },
+  {
+   "num": 1192,
+   "id": "world-yamatai-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1192.webp",
+   "hash": "1979e76628b28ecc3e07a41c64b0870eabb0dff915edd21dbf0281c1bedc49de"
+  },
+  {
+   "num": 1189,
+   "id": "world-ito-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1189.webp",
+   "hash": "823f2ef2b832bdf45d13e43f9b40a075891db621a85d0d0f8a437f3b6e3f8fe4"
+  },
+  {
+   "num": 1186,
+   "id": "world-tsushima-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1186.webp",
+   "hash": "78867682eb908e6b05a5e30439e317bc2fc747ce65d0e437012f40b8ca976420"
+  },
+  {
+   "num": 1179,
+   "id": "world-qiuci-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k01-1179.webp",
+   "hash": "5539d264c4a58f01f167a2370f78e9ed10e883625b6e907c495a170960e22260"
+  }
+ ]
+}

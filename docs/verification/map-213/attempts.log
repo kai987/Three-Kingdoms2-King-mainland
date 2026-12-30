@@ -1,0 +1,360 @@
+Traceback (most recent call last):
+  File "game/build_map_relief.py", line 97, in <module>
+    expected = build().encode()
+               ~~~~~^^
+  File "game/build_map_relief.py", line 75, in build
+    water = compile_water({i for i,c in enumerate(costs) if not c})
+  File "game/build_atlas_water.py", line 177, in build
+    named, rivers, lakes = waterways(sea)
+                           ~~~~~~~~~^^^^^
+  File "game/build_atlas_water.py", line 164, in waterways
+    raise ValueError('disconnected '+key)
+ValueError: disconnected estuary
+
++ python3 -B -m unittest test_remake_maritime test_remake_river_routes test_remake_route_corridors test_remake_route_transit test_remake_route_timing test_remake_march_preview test_remake_march_save_compat test_remake_transport_infrastructure test_remake_route_render_source test_remake_route_hazards test_remake_road_disasters test_remake_river_network test_remake_terrain_art
+........F..............................F..............F...F...................................................F.FF.FFFF........................
+======================================================================
+FAIL: test_jincheng_shuofang_yellow_river_is_downstream_only (test_remake_river_routes.RiverRouteTests.test_jincheng_shuofang_yellow_river_is_downstream_only) (chapter='188-06')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_river_routes.py", line 115, in test_jincheng_shuofang_yellow_river_is_downstream_only
+    self.assertIsNotNone(quote)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_pujin_and_dangyang_connect_across_a_hostile_detour_both_ways (test_remake_route_transit.HistoricalTransitTests.test_pujin_and_dangyang_connect_across_a_hostile_detour_both_ways)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_route_transit.py", line 104, in test_pujin_and_dangyang_connect_across_a_hostile_detour_both_ways
+    self.assertEqual([(r['id'],r['days']) for r in result['routes']],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(f'{a}:{b}:{tag}:land',days)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('fengyi:hedong:pujin:land', 8)] != [('fengyi:hedong:pujin:land', 7)]
+
+First differing element 0:
+('fengyi:hedong:pujin:land', 8)
+('fengyi:hedong:pujin:land', 7)
+
+- [('fengyi:hedong:pujin:land', 8)]
+?                               ^
+
++ [('fengyi:hedong:pujin:land', 7)]
+?                               ^
+
+
+======================================================================
+FAIL: test_one_way_yellow_river_uses_only_the_downstream_leg (test_remake_march_preview.MarchPreviewTests.test_one_way_yellow_river_uses_only_the_downstream_leg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_march_preview.py", line 68, in test_one_way_yellow_river_uses_only_the_downstream_leg
+    self.assertEqual(blocked['restrictions'][0]['via'], ['longxi'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['longxi', 'nanan'] != ['longxi']
+
+First list contains 1 additional elements.
+First extra element 1:
+'nanan'
+
+- ['longxi', 'nanan']
++ ['longxi']
+
+======================================================================
+FAIL: test_transfer_preview_quotes_and_commits_the_same_supplied_detour (test_remake_march_preview.MarchPreviewTests.test_transfer_preview_quotes_and_commits_the_same_supplied_detour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_march_preview.py", line 230, in test_transfer_preview_quotes_and_commits_the_same_supplied_detour
+    self.assertEqual((quote['primary']['days'], quote['primary']['path'][1]), (54, 'guanghan'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (55, 'guanghan') != (54, 'guanghan')
+
+First differing element 0:
+55
+54
+
+- (55, 'guanghan')
+?   ^
+
++ (54, 'guanghan')
+?   ^
+
+
+======================================================================
+FAIL: test_one_epicentre_different_local_intensities_and_repair_times (test_remake_road_disasters.RoadDisasters.test_one_epicentre_different_local_intensities_and_repair_times)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 235, in test_one_epicentre_different_local_intensities_and_repair_times
+    self.assertEqual([(r['intensity'],r['alternative']['days']) for r in info], alternatives)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(9, 62), (7, 62)] != [(9, 59), (7, 59)]
+
+First differing element 0:
+(9, 62)
+(9, 59)
+
+- [(9, 62), (7, 62)]
+?      ^^       ^^
+
++ [(9, 59), (7, 59)]
+?      ^^       ^^
+
+
+======================================================================
+FAIL: test_shared_section_endpoints_batches_and_transport_cache (test_remake_road_disasters.RoadDisasters.test_shared_section_endpoints_batches_and_transport_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 173, in test_shared_section_endpoints_batches_and_transport_cache
+    self.assertEqual(reference['days'], 10 if a == 'jiameng' else 40)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 41 != 40
+
+======================================================================
+FAIL: test_state_changes_once_per_turn_preview_observer_and_month_rollover (test_remake_road_disasters.RoadDisasters.test_state_changes_once_per_turn_preview_observer_and_month_rollover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 140, in test_state_changes_once_per_turn_preview_observer_and_month_rollover
+    self.assertEqual((row['alternative']['days'], row['alternative']['extra']), (39, 24))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (40, 24) != (39, 24)
+
+First differing element 0:
+40
+39
+
+- (40, 24)
+?  ^^
+
++ (39, 24)
+?  ^^
+
+
+======================================================================
+FAIL: test_transport_and_transfer_wait_eat_reload_and_arrive_once (test_remake_road_disasters.RoadDisasters.test_transport_and_transfer_wait_eat_reload_and_arrive_once) (command='transfer', seed=17833)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 299, in test_transport_and_transfer_wait_eat_reload_and_arrive_once
+    self.assertEqual(supply['route_days'], 10 if turn == 2 else 25 if turn == arrival else 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16 != 15
+
+======================================================================
+FAIL: test_transport_and_transfer_wait_eat_reload_and_arrive_once (test_remake_road_disasters.RoadDisasters.test_transport_and_transfer_wait_eat_reload_and_arrive_once) (command='transfer', seed=563792)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 299, in test_transport_and_transfer_wait_eat_reload_and_arrive_once
+    self.assertEqual(supply['route_days'], 10 if turn == 2 else 25 if turn == arrival else 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16 != 15
+
+======================================================================
+FAIL: test_transport_and_transfer_wait_eat_reload_and_arrive_once (test_remake_road_disasters.RoadDisasters.test_transport_and_transfer_wait_eat_reload_and_arrive_once) (command='dispatch_transport', seed=17833)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 299, in test_transport_and_transfer_wait_eat_reload_and_arrive_once
+    self.assertEqual(supply['route_days'], 10 if turn == 2 else 25 if turn == arrival else 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16 != 15
+
+======================================================================
+FAIL: test_transport_and_transfer_wait_eat_reload_and_arrive_once (test_remake_road_disasters.RoadDisasters.test_transport_and_transfer_wait_eat_reload_and_arrive_once) (command='dispatch_transport', seed=563792)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_road_disasters.py", line 299, in test_transport_and_transfer_wait_eat_reload_and_arrive_once
+    self.assertEqual(supply['route_days'], 10 if turn == 2 else 25 if turn == arrival else 15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 16 != 15
+
+----------------------------------------------------------------------
+Ran 140 tests in 109.294s
+
+FAILED (failures=11)
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_map_bridges.cjs
+node:assert:128
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Yunzhong–Yanmen crosses the Fen River once
+
+2 !== 1
+
+    at Object.<anonymous> (tests/test_remake_map_bridges.cjs:42:9)
+    at Module._compile (node:internal/modules/cjs/loader:1723:14)
+    at Object..js (node:internal/modules/cjs/loader:1888:10)
+    at Module.load (node:internal/modules/cjs/loader:1458:32)
+    at Function._load (node:internal/modules/cjs/loader:1275:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:234:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:151:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual'
+}
+
+Node.js v23.7.0
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 564 connected routes, 69 strait passages, registered rivers and matching military curves
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_route_geometry.cjs
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_route_options.cjs
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
++ for unit in map_people map_realms map_topics map_terrain map_navigation map_render_cache map_bridges road_paths route_geometry route_options march_worker
++ node tests/test_remake_march_worker.cjs
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+
++ python3 -B docs/verification/map-213/legacy.py
+Traceback (most recent call last):
+  File "docs/verification/map-213/legacy.py", line 27, in <module>
+    assert index.curves[saved_id] == piece['d']
+           ~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'd59d587921390812'
++ python3 -B docs/verification/map-212/legacy.py
+Traceback (most recent call last):
+  File "docs/verification/map-212/legacy.py", line 59, in <module>
+    old_quote = evaluate_leg(data,previous,a,b,month)
+  File "source/remake/route_hazards.py", line 254, in evaluate_leg
+    return _python_evaluate_leg(data, route, source, target, departure_month)
+  File "source/remake/route_hazards.py", line 233, in _python_evaluate_leg
+    leg = _base_leg(data, route, source, target, departure_month)
+  File "source/remake/route_hazards.py", line 141, in _base_leg
+    raise ValueError('Route does not permit this direction')
+ValueError: Route does not permit this direction
++ python3 -B docs/verification/map-212/directions.py
++ node tools/browser-tests/node_modules/@playwright/test/cli.js test --workers=1 --reporter=list --project desktop-chromium --config docs/verification/map-213/browser.config.mjs --output build/m213/chart
+
+Running 1 test using 1 worker
+
+  ✓  1 [desktop-chromium] › docs/verification/map-213/chart.spec.mjs:3:1 › 208 historical mouths, landings and navigable waterways (3.9s)
+
+  1 passed (7.9s)
+
++ python3 -B game/build_web.py
+Traceback (most recent call last):
+  File "game/build_web.py", line 379, in <module>
+    main()
+    ~~~~^^
+  File "game/build_web.py", line 372, in main
+    result = build(args.output)
+  File "game/build_web.py", line 341, in build
+    copy_pyodide(staging)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "game/build_web.py", line 273, in copy_pyodide
+    raise ValueError('Run npm ci --prefix tools/web-runtime --ignore-scripts first') from None
+ValueError: Run npm ci --prefix tools/web-runtime --ignore-scripts first
+
++ python3 -B game/build_web.py
+{"output": "build/web", "files": 5172, "bytes": 703831095, "commit": "1088499ad715d6de39e6020ad443bd4002d2906d", "content_sha256": "c1d262a9b74dd06d32d3239fb34f0d27191b35bafdfc37f60ae10003f1d272d3"}
++ node tools/browser-tests/node_modules/@playwright/test/cli.js test --workers=1 --reporter=list --project desktop-chromium --config docs/verification/map-22/browser.config.mjs --output build/m213/static --grep 'map mouse/touch pan|city road beds survive|Map 2[.]1 realm|Map 2[.]4 track|map march preview shows|march preview discloses'
+
+Running 6 tests using 1 worker
+
+  ✘  1 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (5.2s)
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.7s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.8s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (13.9s)
+Traceback (most recent call last):
+  File "tests/browser_march_supply_fixture.py", line 50, in <module>
+    print(json.dumps(fixture(), ensure_ascii=False, separators=(',', ':')))
+                     ~~~~~~~^^
+  File "tests/browser_march_supply_fixture.py", line 21, in fixture
+    assert primary['days'] == 54 and primary['path'][1] == 'guanghan'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+  ✘  5 [desktop-chromium] › tests/browser_ui.spec.mjs:4687:1 › march preview discloses a downstream depot shortage before moving officers (912ms)
+
+  ✓  6 [desktop-chromium] › tests/browser_ui.spec.mjs:5445:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.0s)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+
+    Error: River at 340,494
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 65
+    Received:   -146
+
+      1009 |  for(const {x,y,rgba:[r,g,b,a]} of visibleWater.points){
+      1010 |   expect(a).toBe(255);
+    > 1011 |   expect(b-r,`River at ${x},${y}`).toBeGreaterThan(65);
+           |                                    ^
+      1012 |   expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
+      1013 |  }
+      1014 |  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
+        at tests/browser_ui.spec.mjs:1011:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/m213/static/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/m213/static/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-desktop-chromium/error-context.md
+
+  2) [desktop-chromium] › tests/browser_ui.spec.mjs:4687:1 › march preview discloses a downstream depot shortage before moving officers
+
+    Error: Command failed: python3 -B tests/browser_march_supply_fixture.py
+    Traceback (most recent call last):
+      File "tests/browser_march_supply_fixture.py", line 50, in <module>
+        print(json.dumps(fixture(), ensure_ascii=False, separators=(',', ':')))
+                         ~~~~~~~^^
+      File "tests/browser_march_supply_fixture.py", line 21, in fixture
+        assert primary['days'] == 54 and primary['path'][1] == 'guanghan'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    AssertionError
+
+
+      4686 |
+      4687 | test('march preview discloses a downstream depot shortage before moving officers',async({page},testInfo)=>{
+    > 4688 |  const save=execFileSync('python3',['-B',new URL('./browser_march_supply_fixture.py',import.meta.url).pathname],
+           |             ^
+      4689 |   {maxBuffer:2*1024*1024});
+      4690 |  await opening(page);
+      4691 |  await page.locator('#load').click();
+        at tests/browser_ui.spec.mjs:4688:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/m213/static/browser_ui-march-preview-d-51b18-tage-before-moving-officers-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/m213/static/browser_ui-march-preview-d-51b18-tage-before-moving-officers-desktop-chromium/error-context.md
+
+  2 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+    [desktop-chromium] › tests/browser_ui.spec.mjs:4687:1 › march preview discloses a downstream depot shortage before moving officers
+  4 passed (1.1m)
+
+........
+----------------------------------------------------------------------
+Ran 8 tests in 12.381s
+
+OK

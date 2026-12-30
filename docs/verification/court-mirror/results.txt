@@ -1,0 +1,81 @@
+Baseline 8bd1c89f · court-controls (READ_BASE=1)
+{"mobile":false,"dividers":[["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"]]}
+{"name":"cover","mobile":false,"count":3,"missing":[]}
+{"name":"settings","mobile":false,"count":2,"missing":[]}
+{"name":"setup","mobile":false,"count":21,"missing":[]}
+{"name":"city","mobile":false,"count":13,"missing":[]}
+{"name":"diplomacy","mobile":false,"count":2,"missing":[]}
+{"mobile":true,"dividers":[["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"]]}
+{"name":"cover","mobile":true,"count":3,"missing":[]}
+{"name":"settings","mobile":true,"count":2,"missing":[]}
+{"name":"setup","mobile":true,"count":20,"missing":[]}
+{"name":"city","mobile":true,"count":13,"missing":[]}
+{"name":"diplomacy","mobile":true,"count":2,"missing":[]}
+  2 passed (25.0s)
+Initial alignment
+{"button":{"x":79,"y":303.09375,"width":404.28125,"height":71.03125},"heading":818.328125,"portrait":{"x":1254,"y":94.453125,"width":398,"height":352.875},"zoom":"2.5","labels":15}
+Final build
+{"output": "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/web", "files": 5754, "bytes": 813258659, "commit": "8bd1c89f08c55bdc39afaa6df418fa688951ff2c", "content_sha256": "7d034285b9d5f77fd2efc168dbd2954bc4d866efbd71745e2ed864fe4602e6b0"}
+25/25 local responses identical
+game 23 dual-axis frames, 3822 segments, 1 scalloped return
+build/web 23 dual-axis frames, 3822 segments, 1 scalloped return
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.936s
+
+OK
+court-mirror
+{"mobile":false,"size":[132,46,0],"failures":[]}
+{"mobile":true,"size":[76,40,0],"failures":[]}
+  ✓  2 [desktop-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (12.8s)
+  ✓  1 [touch-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (13.0s)
+  2 passed (14.7s)
+court-alignment
+{"button":{"x":79,"y":303.09375,"width":404.28125,"height":71.03125},"heading":834.328125,"portrait":{"x":1254,"y":94.453125,"width":398,"height":352.875},"zoom":"2.5","labels":15}
+{"width":1672,"height":941,"orders":249.75,"clearance":19.109375,"overflow":0,"anchored":true}
+{"width":1920,"height":1080,"orders":285.59375,"clearance":108.625,"overflow":0,"anchored":true}
+{"width":1500,"height":820,"orders":181.96875,"clearance":41.9375,"overflow":0,"anchored":true}
+{"width":1440,"height":900,"orders":158,"clearance":75.0625,"overflow":0,"anchored":false}
+{"width":1280,"height":800,"orders":147.1875,"clearance":21.390625,"overflow":0,"anchored":false}
+{"width":1280,"height":720,"orders":92,"clearance":6.578125,"overflow":0,"anchored":false}
+{"width":1024,"height":820,"orders":158,"clearance":19.703125,"overflow":0,"anchored":false}
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (13.9s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (8.0s)
+  2 passed (22.8s)
+ui-2.0
+  ✓  1 [touch-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (13.7s)
+  ✓  2 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (13.8s)
+  -  3 [touch-chromium] › docs/verification/ui-2.0/materials.spec.mjs:83:1 › missing wordmark keeps the text title and start action
+  ✓  4 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:83:1 › missing wordmark keeps the text title and start action (6.2s)
+  1 skipped
+  3 passed (20.8s)
+court-menu-v2
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.0s)
+  1 passed (14.7s)
+court-menu
+  ✓  1 [desktop-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (15.6s)
+  ✓  2 [touch-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (16.0s)
+  2 passed (16.8s)
+court-controls
+{"mobile":false,"dividers":[["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"]]}
+{"name":"cover","mobile":false,"count":3,"missing":[]}
+{"name":"settings","mobile":false,"count":2,"missing":[]}
+{"mobile":true,"dividers":[["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"]]}
+{"name":"cover","mobile":true,"count":3,"missing":[]}
+{"name":"settings","mobile":true,"count":2,"missing":[]}
+{"name":"setup","mobile":false,"count":21,"missing":[]}
+{"name":"setup","mobile":true,"count":20,"missing":[]}
+{"name":"city","mobile":false,"count":13,"missing":[]}
+{"name":"city","mobile":true,"count":13,"missing":[]}
+{"name":"diplomacy","mobile":false,"count":2,"missing":[]}
+{"name":"diplomacy","mobile":true,"count":2,"missing":[]}
+  ✓  2 [desktop-chromium] › docs/verification/court-controls/controls.spec.mjs:4:1 › menu trim, action states and nested controls (12.1s)
+  ✓  1 [touch-chromium] › docs/verification/court-controls/controls.spec.mjs:4:1 › menu trim, action states and nested controls (12.5s)
+  2 passed (13.4s)
+topics
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1657:1 › Map 2.0 switches live topics without resetting the camera or changing saves (16.4s)
+  1 passed (17.4s)

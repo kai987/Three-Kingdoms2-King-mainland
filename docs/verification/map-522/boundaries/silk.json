@@ -1,0 +1,93 @@
+{
+ "key": "silk",
+ "sha": "fccca1ac8e6b299fd3b54ae546420ed52f8015b0b62323010219192c8b24083b",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   50,
+   58
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   64,
+   66
+  ]
+ },
+ "tiles": [
+  {
+   "num": 16,
+   "id": "san14-candidate-0565",
+   "side": 410,
+   "path": "build/m522/tiles/silk-16.webp",
+   "hash": "e106cfaa05e0976a756d28147778e69ea2a3ed07fdcfd247a69f6e5e4ff19961"
+  },
+  {
+   "num": 22,
+   "id": "san14-candidate-0157",
+   "side": 410,
+   "path": "build/m522/tiles/silk-22.webp",
+   "hash": "9383e90408d32bfbfe156d776f2a87d329151a8a0698349bb355a7680ea1b941"
+  },
+  {
+   "num": 66,
+   "id": "san14-candidate-0120",
+   "side": 410,
+   "path": "build/m522/tiles/silk-66.webp",
+   "hash": "80fc0d13f45fdab3b2742b4610b52ba76cfea367903a7d964b04e3fd91e0cbba"
+  },
+  {
+   "num": 69,
+   "id": "san14-candidate-0163",
+   "side": 410,
+   "path": "build/m522/tiles/silk-69.webp",
+   "hash": "3ce413fe20bfe95c09be32e5cc1a8c9e0f5dc98afd74d461776937d99c95f9c6"
+  },
+  {
+   "num": 81,
+   "id": "san14-candidate-0558",
+   "side": 410,
+   "path": "build/m522/tiles/silk-81.webp",
+   "hash": "ef273f4ccb45abe8751ec1bbf6e458537a7bfdbc3249802dd27dabdfe95d5818"
+  },
+  {
+   "num": 85,
+   "id": "san14-candidate-0636",
+   "side": 410,
+   "path": "build/m522/tiles/silk-85.webp",
+   "hash": "0512bbf02fc1f667449a091fdf784fbc3e4740b30ebd9dcb220b7aca197f6800"
+  },
+  {
+   "num": 87,
+   "id": "san14-candidate-0750",
+   "side": 410,
+   "path": "build/m522/tiles/silk-87.webp",
+   "hash": "58cece06cf1ed9027da1f7db8e641ba7228a34fcec920b27c7175f46ce4d5a53"
+  },
+  {
+   "num": 94,
+   "id": "san14-candidate-0841",
+   "side": 410,
+   "path": "build/m522/tiles/silk-94.webp",
+   "hash": "8da8ae26a111edb13e7541c606bbf17175c1e312eb93f3789678bcffd567f1b2"
+  },
+  {
+   "num": 96,
+   "id": "san14-candidate-0864",
+   "side": 410,
+   "path": "build/m522/tiles/silk-96.webp",
+   "hash": "f81d08285483f5d43451ce92658ba15fb47f4e85db86102249ce30bb1782cd34"
+  }
+ ]
+}

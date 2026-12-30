@@ -1,0 +1,212 @@
+eco_id	half_unit_cells	biome	name
+135	4	1	Admiralty Islands lowland rain forests
+136	1926	1	Banda Sea Islands moist deciduous forests
+137	719	1	Biak-Numfoor rain forests
+138	2182	1	Buru rain forests
+139	33007	1	Central Range Papuan montane rain forests
+140	6766	1	Halmahera rain forests
+148	27392	1	Northern New Guinea lowland rain and freshwater swamp forests
+149	5564	1	Northern New Guinea montane rain forests
+151	4893	1	Seram rain forests
+154	23852	1	Southern New Guinea freshwater swamp forests
+155	28575	1	Southern New Guinea lowland rain forests
+156	29417	1	Sulawesi lowland rain forests
+157	19136	1	Sulawesi montane rain forests
+160	5540	1	Vogelkop montane rain forests
+161	19555	1	Vogelkop-Aru lowland rain forests
+162	616	1	Yapen rain forests
+163	10071	2	Lesser Sundas deciduous forests
+165	2198	2	Sumba deciduous forests
+166	7367	2	Timor and Wetar deciduous forests
+183	64	7	Cape York Peninsula tropical savanna
+188	6820	7	Trans Fly savanna and grasslands
+195	3290	10	Papuan Central Range sub-alpine grasslands
+217	5767	14	New Guinea mangroves
+218	1478	1	Andaman Islands rain forests
+219	107989	1	Borneo lowland rain forests
+220	30148	1	Borneo montane rain forests
+221	17039	1	Borneo peat swamp forests
+222	16040	1	Brahmaputra Valley semi-evergreen forests
+223	11426	1	Cardamom Mountains rain forests
+224	10170	1	Chao Phraya freshwater swamp forests
+225	5308	1	Chao Phraya lowland moist deciduous forests
+226	8078	1	Chin Hills-Arakan Yoma montane forests
+228	91961	1	East Deccan moist deciduous forests
+229	4041	1	Eastern Java-Bali montane rain forests
+230	13711	1	Eastern Java-Bali rain forests
+231	8995	1	Greater Negros-Panay rain forests
+232	4154	1	Hainan Island monsoon rain forests
+233	10907	1	Himalayan subtropical broadleaf forests
+234	3993	1	Irrawaddy freshwater swamp forests
+235	37460	1	Irrawaddy moist deciduous forests
+236	186404	1	Jian Nan subtropical evergreen forests
+237	31778	1	Kayah-Karen montane rain forests
+238	70548	1	Lower Gangetic Plains moist deciduous forests
+239	19121	1	Luang Prabang montane rain forests
+240	2198	1	Luzon montane rain forests
+241	24965	1	Luzon rain forests
+242	9217	1	Malabar Coast moist forests
+243	140	1	Maldives-Lakshadweep-Chagos Archipelago tropical moist forests
+244	11679	1	Meghalaya subtropical forests
+245	1637	1	Mentawai Islands rain forests
+246	4625	1	Mindanao montane rain forests
+247	26819	1	Mindanao-Eastern Visayas rain forests
+248	2613	1	Mindoro rain forests
+249	37424	1	Mizoram-Manipur-Kachin rain forests
+250	17611	1	Myanmar coastal rain forests
+251	1143	1	Nansei Islands subtropical evergreen forests
+252	431	1	Nicobar Islands rain forests
+253	12740	1	North Western Ghats moist deciduous forests
+254	8108	1	North Western Ghats montane rain forests
+255	12494	1	Northern Annamites rain forests
+256	119140	1	Northern Indochina subtropical forests
+257	4473	1	Northern Khorat Plateau moist deciduous forests
+258	11209	1	Northern Thailand-Laos moist deciduous forests
+259	15176	1	Northern Triangle subtropical forests
+260	6009	1	Northern Vietnam lowland rain forests
+261	6004	1	Orissa semi-evergreen forests
+262	3661	1	Palawan rain forests
+263	4356	1	Peninsular Malaysian montane rain forests
+264	906	1	Peninsular Malaysian peat swamp forests
+265	31759	1	Peninsular Malaysian rain forests
+266	2902	1	Red River freshwater swamp forests
+267	9	1	South China Sea Islands
+268	61140	1	South China-Vietnam subtropical evergreen forests
+269	702	1	South Taiwan monsoon rain forests
+270	6099	1	South Western Ghats moist deciduous forests
+271	5817	1	South Western Ghats montane rain forests
+272	12111	1	Southern Annamites montane rain forests
+273	9277	1	Southwest Borneo freshwater swamp forests
+274	3196	1	Sri Lanka lowland rain forests
+275	782	1	Sri Lanka montane rain forests
+276	591	1	Sulu Archipelago rain forests
+277	4579	1	Sumatran freshwater swamp forests
+278	65518	1	Sumatran lowland rain forests
+279	18467	1	Sumatran montane rain forests
+280	22108	1	Sumatran peat swamp forests
+281	19364	1	Sundaland heath forests
+282	3992	1	Sundarbans freshwater swamp forests
+283	9223	1	Taiwan subtropical evergreen forests
+284	24964	1	Tenasserim-South Thailand semi-evergreen rain forests
+285	6693	1	Tonle Sap freshwater swamp forests
+286	7567	1	Tonle Sap-Mekong peat swamp forests
+287	74560	1	Upper Gangetic Plains moist deciduous forests
+288	6677	1	Western Java montane rain forests
+289	10610	1	Western Java rain forests
+290	64042	2	Central Deccan Plateau dry deciduous forests
+291	83826	2	Central Indochina dry forests
+292	33726	2	Chhota-Nagpur dry deciduous forests
+293	6601	2	East Deccan dry-evergreen forests
+294	9470	2	Irrawaddy dry forests
+295	72844	2	Khathiar-Gir dry deciduous forests
+296	46520	2	Narmada Valley dry deciduous forests
+297	15713	2	North Deccan dry deciduous forests
+298	21198	2	South Deccan Plateau dry deciduous forests
+299	32220	2	Southeast Indochina dry evergreen forests
+300	9082	2	Southern Vietnam lowland dry forests
+301	12324	2	Sri Lanka dry-zone dry evergreen forests
+302	22341	3	Himalayan subtropical pine forests
+303	1871	3	Luzon tropical pine forests
+304	2716	3	Northeast India-Myanmar pine forests
+305	692	3	Sumatran tropical pine forests
+306	23657	4	Eastern Himalayan broadleaf forests
+307	3036	4	Northern Triangle temperate forests
+308	16701	4	Western Himalayan broadleaf forests
+309	7849	5	Eastern Himalayan subalpine conifer forests
+310	11366	5	Western Himalayan subalpine conifer forests
+311	9843	7	Terai-Duar savanna and grasslands
+313	146	10	Kinabalu montane alpine meadows
+314	65911	13	Aravalli west thorn scrub forests
+315	89357	13	Deccan thorn scrub forests
+316	1842	13	Godavari-Krishna mangroves
+317	574	13	Indus Valley desert
+318	31065	13	Thar desert
+319	6921	14	Indochina mangroves
+320	567	14	Indus River Delta-Arabian Sea mangroves
+321	5589	14	Myanmar Coast mangroves
+322	9450	14	Sunda Shelf mangroves
+323	5562	14	Sundarbans mangroves
+618	1	1	Carolines tropical moist forests
+626	23	1	Ogasawara subtropical moist forests
+627	124	1	Palau tropical moist forests
+638	25	2	Yap tropical dry forests
+642	77160	1	Guizhou Plateau broadleaf and mixed forests
+643	67186	1	Yunnan Plateau subtropical evergreen forests
+653	115764	4	Central China Loess Plateau mixed forests
+655	33125	4	Central Korean deciduous forests
+656	31581	4	Changbai Mountains mixed forests
+657	128525	4	Changjiang Plain evergreen forests
+659	49914	4	Daba Mountains evergreen forests
+666	10833	4	Hokkaido deciduous forests
+667	135087	4	Huang He Plain mixed forests
+669	143305	4	Manchurian mixed forests
+670	6783	4	Nihonkai evergreen forests
+671	26574	4	Nihonkai montane deciduous forests
+673	81346	4	Northeast China Plain deciduous forests
+677	37360	4	Qin Ling Mountains deciduous forests
+680	28657	4	Sichuan Basin evergreen broadleaf forests
+681	4519	4	Southern Korea evergreen forests
+682	42275	4	Taiheiyo evergreen forests
+683	13105	4	Taiheiyo montane deciduous forests
+684	17990	4	Tarim Basin deciduous forests and steppe
+685	70098	4	Ussuri broadleaf and mixed forests
+690	40360	5	Altai montane forest and forest steppe
+693	15483	5	Da Hinggan-Dzhagdy Mountains conifer forests
+696	7971	5	Helanshan montane conifer forests
+697	28753	5	Hengduan Mountains subalpine conifer forests
+698	12472	5	Hokkaido montane conifer forests
+699	3684	5	Honshu alpine conifer forests
+700	1103	5	Khangai Mountains conifer forests
+702	13409	5	Northeast Himalayan subalpine conifer forests
+704	23928	5	Nujiang Langcang Gorge alpine conifer and mixed forests
+705	5173	5	Qilian Mountains conifer forests
+706	23528	5	Qionglai-Minshan conifer forests
+707	1162	5	Sayan montane conifer forests
+709	9456	5	Tian Shan montane conifer forests
+715	30686	6	Okhotsk-Manchurian taiga
+716	9714	6	Sakhalin Island taiga
+718	23435	6	Trans-Baikal conifer forests
+721	769	8	Alai-Western Tian Shan steppe
+724	30812	8	Altai steppe and semi-desert
+726	39068	8	Daurian forest steppe
+728	23685	8	Emin Valley steppe
+730	9701	8	Gissaro-Alai open woodlands
+731	108	8	Kazakh forest steppe
+732	16544	8	Kazakh steppe
+733	17240	8	Kazakh upland steppe
+734	314064	8	Mongolian-Manchurian grassland
+737	73549	8	Selenge-Orkhon forest steppe
+740	43072	8	Tian Shan foothill arid steppe
+741	35133	9	Amur meadow steppe
+742	3710	9	Bohai Sea saline meadow
+743	8511	9	Nenjiang River grassland
+746	12092	9	Suiphun-Khanka meadows and forest meadows
+748	1613	9	Yellow Sea saline meadow
+749	29467	10	Altai alpine meadow and tundra
+750	190209	10	Central Tibetan Plateau alpine steppe
+751	34850	10	Eastern Himalayan alpine shrub and meadows
+754	43272	10	Karakoram-West Tibetan Plateau alpine steppe
+755	13853	10	Khangai Mountains alpine meadow
+759	116961	10	North Tibetan Plateau-Kunlun Mountains alpine desert
+760	13363	10	Northwestern Himalayan alpine shrub and meadows
+761	69135	10	Ordos Plateau steppe
+762	30014	10	Pamir alpine desert and tundra
+763	23661	10	Qilian Mountains subalpine meadows
+764	680	10	Sayan alpine meadows and tundra
+765	138076	10	Southeast Tibet shrublands and meadows
+767	94378	10	Tian Shan montane steppe and meadows
+768	82217	10	Tibetan Plateau alpine shrublands and meadows
+769	20576	10	Western Himalayan alpine shrub and meadows
+770	17202	10	Yarlung Zanbo arid steppe
+808	226903	13	Alashan Plateau semi-desert
+814	7434	13	Baluchistan xeric woodlands
+817	67172	13	Central Asian northern desert
+818	4536	13	Central Asian riparian woodlands
+824	98705	13	Eastern Gobi desert steppe
+825	50118	13	Gobi Lakes Valley desert steppe
+826	45324	13	Great Lakes Basin desert steppe
+827	109843	13	Junggar Basin semi-desert
+828	52998	13	Kazakh semi-desert
+834	261	13	Paropamisus xeric woodlands
+835	61268	13	Qaidam Basin semi-desert
+843	244497	13	Taklimakan desert

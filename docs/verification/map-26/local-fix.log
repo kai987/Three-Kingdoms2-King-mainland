@@ -1,0 +1,109 @@
+=== local-red ===
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '/assets/map-spring.webp?v=map26',
++   '/assets/map-land.png?v=map26'
+-   '/assets/map-spring.webp',
+-   '/assets/map-land.png'
+  ]
+
+    at Object.<anonymous> (tests/test_remake_map_terrain.cjs:119:10)
+    at Module._compile (node:internal/modules/cjs/loader:1871:14)
+    at Object..js (node:internal/modules/cjs/loader:2002:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ '/assets/map-spring.webp?v=map26', '/assets/map-land.png?v=map26' ],
+  expected: [ '/assets/map-spring.webp', '/assets/map-land.png' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+
+=== local-node ===
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+
+=== local-http ===
+test_audit_caps_and_failed_delivery (test_remake_http_server.HTTPBoundaryTests.test_audit_caps_and_failed_delivery) ... ok
+test_body_deadline_releases_idle_and_trickling_clients (test_remake_http_server.HTTPBoundaryTests.test_body_deadline_releases_idle_and_trickling_clients) ... ok
+test_cross_site_links_only_open_the_static_top_level_shell (test_remake_http_server.HTTPBoundaryTests.test_cross_site_links_only_open_the_static_top_level_shell) ... ok
+test_framing_and_ambiguous_json_never_reach_commands (test_remake_http_server.HTTPBoundaryTests.test_framing_and_ambiguous_json_never_reach_commands) ... ok
+test_gzip_negotiation_and_save_bytes (test_remake_http_server.HTTPBoundaryTests.test_gzip_negotiation_and_save_bytes) ... ok
+test_observer_negotiation_preserves_revision_and_legacy_reads (test_remake_http_server.HTTPBoundaryTests.test_observer_negotiation_preserves_revision_and_legacy_reads) ... ok
+test_pkce_entry_does_not_log_auth_codes_or_expose_state (test_remake_http_server.HTTPBoundaryTests.test_pkce_entry_does_not_log_auth_codes_or_expose_state) ... ok
+test_read_only_march_preview_requires_unambiguous_current_query (test_remake_http_server.HTTPBoundaryTests.test_read_only_march_preview_requires_unambiguous_current_query) ... ok
+test_shutdown_waits_for_an_admitted_transaction (test_remake_http_server.HTTPBoundaryTests.test_shutdown_waits_for_an_admitted_transaction) ... ok
+test_static_revalidation_and_symlink_allowlist (test_remake_http_server.HTTPBoundaryTests.test_static_revalidation_and_symlink_allowlist) ... ok
+test_transfer_preview_posts_a_read_only_revision_bound_selection (test_remake_http_server.HTTPBoundaryTests.test_transfer_preview_posts_a_read_only_revision_bound_selection) ... ok
+test_untrusted_requests_are_rejected_before_state_access (test_remake_http_server.HTTPBoundaryTests.test_untrusted_requests_are_rejected_before_state_access) ... ok
+test_valid_slow_body_gets_a_fresh_response_timeout (test_remake_http_server.HTTPBoundaryTests.test_valid_slow_body_gets_a_fresh_response_timeout) ... ok
+test_versioned_assets_keep_the_static_allowlist_and_etag_contract (test_remake_http_server.HTTPBoundaryTests.test_versioned_assets_keep_the_static_allowlist_and_etag_contract) ... ok
+test_worker_admission_and_idle_header_timeout_are_bounded (test_remake_http_server.HTTPBoundaryTests.test_worker_admission_and_idle_header_timeout_are_bounded) ... ok
+test_season_layers_publish_static_assets_and_refuse_stale_art (test_remake_web_build.WebBuildBoundaries.test_season_layers_publish_static_assets_and_refuse_stale_art) ... ok
+test_terrain_image_cache_key_tracks_the_published_bitmap (test_remake_web_build.WebBuildBoundaries.test_terrain_image_cache_key_tracks_the_published_bitmap) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.086s
+
+OK
+
+=== local-build ===
+{"output": "build/web", "files": 5166, "bytes": 695825546, "commit": "ab9274dbb8da8741a147bf5769562d0a004c3e57", "content_sha256": "43df7c8d92360ec986bb43f8e0f70644c1bc270acb0bf68ae388a42195e47677"}
+
+=== local-pw ===
+Running 1 test using 1 worker
+
+(node:15825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (13.1s)
+
+  1 passed (17.3s)
+
+=== static-fix ===
+[WebServer] (node:18878) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:18897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (13.2s)
+(node:20145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (13.0s)
+
+  2 passed (28.0s)
+
+=== touch-fix ===
+Running 1 test using 1 worker
+
+(node:20796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [touch-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (11.5s)
+
+  1 passed (15.1s)
+
+=== local-urls ===
+path previous_key previous_status bare_status revalidation_status sha256
+/assets/map-regions.webp regional-map-v1 404 200 304 557a383a955c64b27dafe4b4664cc2ab9bbc48b24b693548b635ac2cab3b8941
+/assets/map-spring.webp map26 404 200 304 736175f69bc7a07cabea602d46f0fa0fe508ce6b4c20bfd4d5a3af92ca4ce236
+/assets/map-summer.webp map26 404 200 304 757e01a4cace794595d6abdb585a6fa09861e9610c2825db428aab3586d2183d
+/assets/map-autumn.webp map26 404 200 304 f8740d49a5c0d066f4f2701e66460ef3f9db8efcdb0c27dbd8ddd196a975b787
+/assets/map-winter.webp map26 404 200 304 9ee309b93e9d57379c418be5f16765c1b85089bee06542dcc650796a6340f7c9
+/assets/map-land.png map26 404 200 304 f8c621e66b130293225a6bd53e83ad786177aa15ef347ae1bf3143d299914346

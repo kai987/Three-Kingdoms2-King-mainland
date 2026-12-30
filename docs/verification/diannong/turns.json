@@ -1,0 +1,78 @@
+{
+  "rules": "5adcec18160141c042c30aa5383f24784b1e12da49c1876e7912de9ca1f04a6f",
+  "options": {
+    "seed": 2026,
+    "faction": "observer",
+    "agriculture": 5,
+    "industry": 8,
+    "cattle_freight": true,
+    "terrain_march": true,
+    "farmland": true,
+    "food": 3,
+    "city_revenue": 1,
+    "taxation": 5,
+    "fiscal_balance": 4,
+    "grain_delivery": 2,
+    "operational_rules": 24,
+    "disaster_cost_version": 1,
+    "full_world": true
+  },
+  "samples": {
+    "campaigns/196-06.json": {
+      "turns": 13,
+      "target": "yingchuan",
+      "kind": "office",
+      "hits": [
+        [
+          196,
+          10
+        ]
+      ],
+      "checksum": "74a6866f5b68654dcf50baed98c9f23bba4e086993b198e20711de17a8570e61",
+      "owner": "wei",
+      "label": "许县"
+    },
+    "campaigns/227-02.json": {
+      "turns": 250,
+      "target": "piling",
+      "kind": "city_founded",
+      "hits": [
+        [
+          234,
+          1
+        ]
+      ],
+      "checksum": "a20f091c077c1080c11e2dde2de8ccef6cbbb20f926f5bd89da56c42f3acb07c",
+      "owner": "wei",
+      "label": "毗陵典農校尉"
+    },
+    "campaigns/263-05.json": {
+      "turns": 25,
+      "target": "xiangcheng",
+      "kind": "city_founded",
+      "hits": [
+        [
+          264,
+          1
+        ]
+      ],
+      "checksum": "e8a57c4e04444d5f06d157183c315b97fe7330b1da60e7e28c7b68fa4f4587cc",
+      "owner": "wei",
+      "label": "襄城郡"
+    },
+    "supplements/279-11.json": {
+      "turns": 43,
+      "target": "piling",
+      "kind": "city_renamed",
+      "hits": [
+        [
+          281,
+          1
+        ]
+      ],
+      "checksum": "d0a638272e8b2055c24c28be428f512aaa151c049707a02eef714f9a9ee5cc52",
+      "owner": "wu",
+      "label": "毗陵郡"
+    }
+  }
+}

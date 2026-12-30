@@ -1,0 +1,18 @@
+opening desktop
+field gis-221
+renderer webgl2
+board [ 1984, 1464, 708 ]
+zoom 1.8 3 pan 1, builds 1
+攻方 · 參戰 4276 · 損失 388 · 餘 3888
+守方 · 參戰 6726 · 損失 18 · 餘 6708
+戰日 2 · 單挑繳獲 0 件
+settled
+opening touch
+field gis-221
+renderer webgl2
+board [ 1984, 1464, 364 ]
+zoom 1.8 3 pan 1, builds 1
+攻方 · 參戰 4276 · 損失 388 · 餘 3888
+守方 · 參戰 6726 · 損失 18 · 餘 6708
+戰日 2 · 單挑繳獲 0 件
+settled

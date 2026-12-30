@@ -1,0 +1,1832 @@
+{
+ "18402/215-08": {
+  "candidate": {
+   "counts": {
+    "goldDue": 199053,
+    "goldMissing": 27488,
+    "grainDue": 403013,
+    "grainMissing": 40,
+    "inKind": 4466,
+    "inKindGrain": 748882,
+    "mines": 30,
+    "routine": 294,
+    "routineBooks": 0,
+    "surrenders": 15,
+    "unfunded": 0
+   },
+   "final": [
+    222,
+    100093,
+    5641628,
+    6590269,
+    0,
+    246,
+    0,
+    501759,
+    0,
+    0,
+    7620,
+    29,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 5729,
+    "officerTurns": 13107,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1224,
+     "officerTurns": 176,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1371,
+     "officerTurns": 2812,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1381,
+     "officerTurns": 3199,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1454,
+     "officerTurns": 3355,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1523,
+     "officerTurns": 3741,
+     "present": 36
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 30296,
+    "goldDue": 191279,
+    "goldMissing": 0,
+    "grainDue": 387657,
+    "grainMissing": 3624,
+    "inKind": 6303,
+    "inKindGrain": 1111610,
+    "issued": 4527,
+    "mines": 25,
+    "paid": 30296,
+    "rotatingCities": 2251,
+    "routine": 256,
+    "routineBooks": 0,
+    "shuCovered": 14069,
+    "shuMissing": 0,
+    "surrenders": 11,
+    "unfunded": 0
+   },
+   "final": [
+    222,
+    119961,
+    4731024,
+    6367743,
+    1,
+    15,
+    0,
+    502437,
+    0,
+    0,
+    2840,
+    14,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 4611,
+    "officerTurns": 0,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1041,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1179,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1165,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1153,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1114,
+     "officerTurns": 0,
+     "present": 36
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    223,
+    151765,
+    5740428,
+    6142474,
+    0,
+    255,
+    0,
+    490490,
+    0,
+    0,
+    2540,
+    13,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 6185,
+    "officerTurns": 9006,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1235,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1511,
+     "officerTurns": 731,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1536,
+     "officerTurns": 2762,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1531,
+     "officerTurns": 2814,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1607,
+     "officerTurns": 2699,
+     "present": 36
+    }
+   ]
+  },
+  "projects": {
+   "counts": {
+    "goldDue": 193177,
+    "goldMissing": 28685,
+    "grainDue": 391803,
+    "grainMissing": 544,
+    "inKind": 4648,
+    "inKindGrain": 773238,
+    "mines": 26,
+    "routine": 256,
+    "routineBooks": 0,
+    "surrenders": 14,
+    "unfunded": 0
+   },
+   "final": [
+    223,
+    130165,
+    5848151,
+    6518613,
+    0,
+    296,
+    0,
+    439971,
+    0,
+    0,
+    2960,
+    19,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 6389,
+    "officerTurns": 14647,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1238,
+     "officerTurns": 91,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1577,
+     "officerTurns": 2781,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1602,
+     "officerTurns": 3865,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1651,
+     "officerTurns": 4068,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1559,
+     "officerTurns": 3933,
+     "present": 36
+    }
+   ]
+  },
+  "salaries": {
+   "counts": {
+    "covered": 27000,
+    "goldDue": 195621,
+    "goldMissing": 1327,
+    "grainDue": 395931,
+    "grainMissing": 977,
+    "inKind": 4429,
+    "inKindGrain": 715029,
+    "issued": 0,
+    "mines": 25,
+    "paid": 27000,
+    "routine": 252,
+    "routineBooks": 0,
+    "surrenders": 15,
+    "unfunded": 0
+   },
+   "final": [
+    222,
+    122244,
+    5774527,
+    6485113,
+    1,
+    16,
+    0,
+    471992,
+    0,
+    0,
+    1550,
+    15,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 6301,
+    "officerTurns": 0,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1238,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1556,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1587,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1512,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1646,
+     "officerTurns": 0,
+     "present": 36
+    }
+   ]
+  }
+ },
+ "18402/217-07": {
+  "candidate": {
+   "counts": {
+    "goldDue": 191336,
+    "goldMissing": 32348,
+    "grainDue": 386048,
+    "grainMissing": 6364,
+    "inKind": 2049,
+    "inKindGrain": 354655,
+    "mines": 19,
+    "routine": 225,
+    "routineBooks": 0,
+    "surrenders": 9,
+    "unfunded": 0
+   },
+   "final": [
+    227,
+    147319,
+    5421440,
+    6541450,
+    6,
+    298,
+    0,
+    503229,
+    0,
+    0,
+    800,
+    22,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2115,
+    "officerTurns": 8646,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 667,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 506,
+     "officerTurns": 1109,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 520,
+     "officerTurns": 2516,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 539,
+     "officerTurns": 2500,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 550,
+     "officerTurns": 2521,
+     "present": 36
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 25925,
+    "goldDue": 191867,
+    "goldMissing": 5958,
+    "grainDue": 386743,
+    "grainMissing": 9331,
+    "inKind": 4631,
+    "inKindGrain": 829244,
+    "issued": 3320,
+    "mines": 23,
+    "paid": 25925,
+    "rotatingCities": 1923,
+    "routine": 218,
+    "routineBooks": 0,
+    "shuCovered": 3036,
+    "shuMissing": 5932,
+    "surrenders": 8,
+    "unfunded": 0
+   },
+   "final": [
+    226,
+    134021,
+    4350475,
+    6378972,
+    1,
+    68,
+    0,
+    555539,
+    0,
+    0,
+    1900,
+    24,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2391,
+    "officerTurns": 5354,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 660,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 576,
+     "officerTurns": 842,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 591,
+     "officerTurns": 1543,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 612,
+     "officerTurns": 1493,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 612,
+     "officerTurns": 1476,
+     "present": 36
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    225,
+    160342,
+    4814703,
+    5989587,
+    5,
+    274,
+    0,
+    484326,
+    0,
+    0,
+    1340,
+    19,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2871,
+    "officerTurns": 7465,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 766,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 686,
+     "officerTurns": 1079,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 720,
+     "officerTurns": 2051,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 722,
+     "officerTurns": 2179,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 743,
+     "officerTurns": 2156,
+     "present": 36
+    }
+   ]
+  },
+  "projects": {
+   "counts": {
+    "goldDue": 192298,
+    "goldMissing": 34004,
+    "grainDue": 387601,
+    "grainMissing": 6880,
+    "inKind": 2151,
+    "inKindGrain": 364578,
+    "mines": 20,
+    "routine": 226,
+    "routineBooks": 0,
+    "surrenders": 8,
+    "unfunded": 0
+   },
+   "final": [
+    226,
+    146169,
+    4918771,
+    6517904,
+    2,
+    316,
+    0,
+    520304,
+    0,
+    0,
+    2170,
+    21,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2065,
+    "officerTurns": 8647,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 667,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 506,
+     "officerTurns": 1109,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 524,
+     "officerTurns": 2516,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 531,
+     "officerTurns": 2452,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 504,
+     "officerTurns": 2570,
+     "present": 36
+    }
+   ]
+  },
+  "salaries": {
+   "counts": {
+    "covered": 26881,
+    "goldDue": 191472,
+    "goldMissing": 3794,
+    "grainDue": 386219,
+    "grainMissing": 5469,
+    "inKind": 2661,
+    "inKindGrain": 455361,
+    "issued": 0,
+    "mines": 22,
+    "paid": 26881,
+    "routine": 240,
+    "routineBooks": 0,
+    "surrenders": 6,
+    "unfunded": 0
+   },
+   "final": [
+    227,
+    106319,
+    5493079,
+    6737382,
+    0,
+    50,
+    0,
+    528883,
+    0,
+    0,
+    1330,
+    16,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2018,
+    "officerTurns": 3305,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 667,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 506,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 504,
+     "officerTurns": 768,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 504,
+     "officerTurns": 1277,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 504,
+     "officerTurns": 1260,
+     "present": 36
+    }
+   ]
+  }
+ },
+ "18402/279-11": {
+  "candidate": {
+   "counts": {
+    "goldDue": 83090,
+    "goldMissing": 1476,
+    "grainDue": 169416,
+    "grainMissing": 0,
+    "inKind": 673,
+    "inKindGrain": 130386,
+    "mines": 26,
+    "routine": 203,
+    "routineBooks": 0,
+    "surrenders": 7,
+    "unfunded": 0
+   },
+   "final": [
+    234,
+    224792,
+    12289400,
+    10216854,
+    0,
+    26,
+    0,
+    540551,
+    0,
+    0,
+    240,
+    10,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 501,
+    "goldDue": 83575,
+    "goldMissing": 0,
+    "grainDue": 170363,
+    "grainMissing": 0,
+    "inKind": 4572,
+    "inKindGrain": 782545,
+    "issued": 3957,
+    "mines": 25,
+    "paid": 501,
+    "rotatingCities": 2319,
+    "routine": 205,
+    "routineBooks": 0,
+    "surrenders": 17,
+    "unfunded": 0
+   },
+   "final": [
+    233,
+    269057,
+    12275457,
+    10323568,
+    0,
+    0,
+    0,
+    416645,
+    0,
+    0,
+    1360,
+    7,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    234,
+    356919,
+    13665779,
+    9898149,
+    1,
+    7,
+    0,
+    306088,
+    0,
+    0,
+    130,
+    1,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  }
+ },
+ "20810/219-07": {
+  "candidate": {
+   "counts": {
+    "goldDue": 179232,
+    "goldMissing": 26558,
+    "grainDue": 362641,
+    "grainMissing": 487,
+    "inKind": 3288,
+    "inKindGrain": 548625,
+    "mines": 23,
+    "routine": 212,
+    "routineBooks": 0,
+    "surrenders": 3,
+    "unfunded": 0
+   },
+   "final": [
+    225,
+    184150,
+    6305911,
+    7435029,
+    2,
+    229,
+    0,
+    457699,
+    0,
+    0,
+    9970,
+    14,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2015,
+    "officerTurns": 11885,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 609,
+     "officerTurns": 350,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 496,
+     "officerTurns": 2587,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 506,
+     "officerTurns": 3356,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 504,
+     "officerTurns": 3021,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 509,
+     "officerTurns": 2921,
+     "present": 36
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 16987,
+    "goldDue": 171458,
+    "goldMissing": 5725,
+    "grainDue": 347759,
+    "grainMissing": 2131,
+    "inKind": 7380,
+    "inKindGrain": 1270931,
+    "issued": 4099,
+    "mines": 27,
+    "paid": 16987,
+    "rotatingCities": 1734,
+    "routine": 224,
+    "routineBooks": 0,
+    "shuCovered": 1754,
+    "shuMissing": 4831,
+    "surrenders": 11,
+    "unfunded": 0
+   },
+   "final": [
+    223,
+    163349,
+    5870927,
+    7116717,
+    3,
+    88,
+    0,
+    455558,
+    0,
+    0,
+    3260,
+    9,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 1658,
+    "officerTurns": 4379,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 601,
+     "officerTurns": 308,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 339,
+     "officerTurns": 693,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 455,
+     "officerTurns": 1332,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 432,
+     "officerTurns": 1233,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 432,
+     "officerTurns": 1121,
+     "present": 36
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    225,
+    187116,
+    5909653,
+    6689918,
+    3,
+    206,
+    0,
+    431583,
+    0,
+    0,
+    3440,
+    23,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 2802,
+    "officerTurns": 5845,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 547,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 606,
+     "officerTurns": 1104,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 692,
+     "officerTurns": 1463,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 748,
+     "officerTurns": 1697,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 756,
+     "officerTurns": 1581,
+     "present": 36
+    }
+   ]
+  },
+  "projects": {
+   "counts": {
+    "goldDue": 178957,
+    "goldMissing": 28543,
+    "grainDue": 363037,
+    "grainMissing": 68,
+    "inKind": 3130,
+    "inKindGrain": 484753,
+    "mines": 24,
+    "routine": 241,
+    "routineBooks": 0,
+    "surrenders": 4,
+    "unfunded": 0
+   },
+   "final": [
+    223,
+    118379,
+    5271394,
+    7135354,
+    1,
+    285,
+    0,
+    635905,
+    0,
+    0,
+    2390,
+    24,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 1931,
+    "officerTurns": 12234,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 618,
+     "officerTurns": 585,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 449,
+     "officerTurns": 3035,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 408,
+     "officerTurns": 3535,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 471,
+     "officerTurns": 3003,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 603,
+     "officerTurns": 2661,
+     "present": 36
+    }
+   ]
+  },
+  "salaries": {
+   "counts": {
+    "covered": 15818,
+    "goldDue": 167350,
+    "goldMissing": 7898,
+    "grainDue": 339065,
+    "grainMissing": 1042,
+    "inKind": 3911,
+    "inKindGrain": 625421,
+    "issued": 0,
+    "mines": 23,
+    "paid": 15818,
+    "routine": 218,
+    "routineBooks": 0,
+    "surrenders": 10,
+    "unfunded": 0
+   },
+   "final": [
+    223,
+    204961,
+    7001482,
+    7233117,
+    1,
+    119,
+    0,
+    474259,
+    0,
+    0,
+    2680,
+    5,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 1538,
+    "officerTurns": 5880,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 618,
+     "officerTurns": 178,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 457,
+     "officerTurns": 1911,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 361,
+     "officerTurns": 1404,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 360,
+     "officerTurns": 1320,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 360,
+     "officerTurns": 1245,
+     "present": 36
+    }
+   ]
+  }
+ },
+ "20810/263-05": {
+  "candidate": {
+   "counts": {
+    "goldDue": 115714,
+    "goldMissing": 4357,
+    "grainDue": 235930,
+    "grainMissing": 2109,
+    "inKind": 1451,
+    "inKindGrain": 265174,
+    "mines": 23,
+    "routine": 216,
+    "routineBooks": 0,
+    "surrenders": 12,
+    "unfunded": 0
+   },
+   "final": [
+    232,
+    256794,
+    10547195,
+    8855758,
+    0,
+    54,
+    0,
+    444308,
+    0,
+    0,
+    1140,
+    4,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 3394,
+    "officerTurns": 16,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 997,
+     "officerTurns": 71,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1012,
+     "officerTurns": 16,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 954,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 758,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 670,
+     "officerTurns": 0,
+     "present": 36
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 2855,
+    "goldDue": 117817,
+    "goldMissing": 0,
+    "grainDue": 240103,
+    "grainMissing": 678,
+    "inKind": 5092,
+    "inKindGrain": 873982,
+    "issued": 3653,
+    "mines": 21,
+    "paid": 2855,
+    "rotatingCities": 2072,
+    "routine": 224,
+    "routineBooks": 0,
+    "shuCovered": 7,
+    "shuMissing": 0,
+    "surrenders": 12,
+    "unfunded": 0
+   },
+   "final": [
+    231,
+    215415,
+    9590326,
+    9277788,
+    0,
+    0,
+    0,
+    498694,
+    0,
+    0,
+    1110,
+    7,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 4630,
+    "officerTurns": 0,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 997,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1070,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1123,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1204,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1233,
+     "officerTurns": 0,
+     "present": 36
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    234,
+    188153,
+    9428615,
+    8967740,
+    1,
+    78,
+    0,
+    474148,
+    0,
+    0,
+    4040,
+    8,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 0,
+    "cityTurns": 4431,
+    "officerTurns": 14,
+    "present": 144
+   },
+   "years": [
+    {
+     "absent": 0,
+     "cityTurns": 1078,
+     "officerTurns": 7,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1144,
+     "officerTurns": 8,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1099,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1106,
+     "officerTurns": 0,
+     "present": 36
+    },
+    {
+     "absent": 0,
+     "cityTurns": 1082,
+     "officerTurns": 6,
+     "present": 36
+    }
+   ]
+  }
+ },
+ "26305/202-06": {
+  "candidate": {
+   "counts": {
+    "goldDue": 172394,
+    "goldMissing": 14004,
+    "grainDue": 351005,
+    "grainMissing": 0,
+    "inKind": 3661,
+    "inKindGrain": 676135,
+    "mines": 25,
+    "routine": 304,
+    "routineBooks": 0,
+    "surrenders": 10,
+    "unfunded": 0
+   },
+   "final": [
+    214,
+    85905,
+    6267272,
+    6889642,
+    0,
+    137,
+    0,
+    475823,
+    0,
+    0,
+    340,
+    15,
+    600,
+    0,
+    0
+   ],
+   "shortage": 48000,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 35,
+     "cityTurns": 1,
+     "officerTurns": 0,
+     "present": 1
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "final": {
+   "counts": {
+    "covered": 15445,
+    "goldDue": 184331,
+    "goldMissing": 597,
+    "grainDue": 374377,
+    "grainMissing": 488,
+    "inKind": 8912,
+    "inKindGrain": 1600774,
+    "issued": 6585,
+    "mines": 29,
+    "paid": 15445,
+    "rotatingCities": 3051,
+    "routine": 321,
+    "routineBooks": 0,
+    "surrenders": 20,
+    "unfunded": 0
+   },
+   "final": [
+    216,
+    71870,
+    5407177,
+    6815342,
+    2,
+    7,
+    0,
+    516666,
+    0,
+    0,
+    740,
+    11,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 35,
+     "cityTurns": 1,
+     "officerTurns": 0,
+     "present": 1
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "original": {
+   "counts": {},
+   "final": [
+    216,
+    94577,
+    5297112,
+    6786478,
+    0,
+    243,
+    0,
+    511774,
+    0,
+    0,
+    2080,
+    24,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 35,
+     "cityTurns": 1,
+     "officerTurns": 0,
+     "present": 1
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "projects": {
+   "counts": {
+    "goldDue": 168556,
+    "goldMissing": 13069,
+    "grainDue": 342975,
+    "grainMissing": 0,
+    "inKind": 2636,
+    "inKindGrain": 484506,
+    "mines": 24,
+    "routine": 302,
+    "routineBooks": 0,
+    "surrenders": 10,
+    "unfunded": 0
+   },
+   "final": [
+    214,
+    106052,
+    6280846,
+    6820450,
+    0,
+    75,
+    0,
+    459709,
+    0,
+    0,
+    520,
+    19,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 35,
+     "cityTurns": 1,
+     "officerTurns": 0,
+     "present": 1
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  },
+  "salaries": {
+   "counts": {
+    "covered": 12082,
+    "goldDue": 176445,
+    "goldMissing": 1694,
+    "grainDue": 358671,
+    "grainMissing": 1017,
+    "inKind": 5784,
+    "inKindGrain": 1004787,
+    "issued": 0,
+    "mines": 24,
+    "paid": 12082,
+    "routine": 308,
+    "routineBooks": 0,
+    "surrenders": 8,
+    "unfunded": 0
+   },
+   "final": [
+    214,
+    68506,
+    5560923,
+    6860289,
+    0,
+    0,
+    0,
+    379424,
+    0,
+    0,
+    360,
+    11,
+    0,
+    0,
+    0
+   ],
+   "shortage": 0,
+   "unpaid": {
+    "absent": 144,
+    "cityTurns": 0,
+    "officerTurns": 0,
+    "present": 0
+   },
+   "years": [
+    {
+     "absent": 35,
+     "cityTurns": 1,
+     "officerTurns": 0,
+     "present": 1
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    },
+    {
+     "absent": 36,
+     "cityTurns": 0,
+     "officerTurns": 0,
+     "present": 0
+    }
+   ]
+  }
+ }
+}

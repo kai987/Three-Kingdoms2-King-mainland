@@ -1,0 +1,7 @@
+sample all walls painted 195 sizes 50
+regular all walls painted 195 sizes 50
+nanjun [ 1047.315, 582.003 ] [ 9, 1 ]
+wei [ 1101.14, 415.4 ] [ 9, 1 ]
+henan [ 1052.34, 459.1 ] [ 9, 1 ]
+badong [ 973.28, 561.8 ] [ 9, 1 ]
+verified 196 196

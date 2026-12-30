@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1050, in command
+    public_granary.reconcile(self, candidate)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/public_granary.py", line 162, in reconcile
+    grain_rotation.reconcile(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 122, in reconcile
+    sync(state, city)
+    ~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 113, in sync
+    raise ValueError(f'Untracked grain receipt {city.id} {-diff}')
+ValueError: Untracked grain receipt jiuzhen 1047
+184-02 18402 24 0 error 2.0

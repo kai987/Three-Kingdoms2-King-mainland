@@ -1,0 +1,6 @@
+baseline openings 29 factions 58
+all 2855 flag min (0.02413056287892334, 0.01171474898605785, '263-05', 'lu_xing', 'shu') mixed min (0.02413056287892334, 0.01171474898605785, '263-05', 'lu_xing', 'shu') pairs below 0.10 / 0.14 32 343
+adjacent 551 flag min (0.02413056287892334, 0.01171474898605785, '263-05', 'lu_xing', 'shu') mixed min (0.02413056287892334, 0.01171474898605785, '263-05', 'lu_xing', 'shu') pairs below 0.10 / 0.14 9 68
+candidate openings 29 factions 58
+all 2855 flag min (0.1412317690289427, 0.07393697537800825, '188-06', 'ding_yuan', 'liu_yu') mixed min (0.14468277186219386, 0.054568377375816386, '190-01', 'bao_xin', 'zhang_yang') pairs below 0.10 / 0.14 0 0
+adjacent 551 flag min (0.19208326219992755, 0.08908245474802777, '197-07', 'kong_rong', 'zang_ba') mixed min (0.19332434780036561, 0.07760885774191685, '190-01', 'han_fu', 'zhang_yang') pairs below 0.10 / 0.14 0 0

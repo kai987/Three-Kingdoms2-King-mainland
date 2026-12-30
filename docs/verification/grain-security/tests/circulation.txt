@@ -1,0 +1,16 @@
+test_cash_floor_and_winter_credit_cap (test_remake_grain_flow.Circulation.test_cash_floor_and_winter_credit_cap) ... ok
+test_food_reservation_and_delegation (test_remake_grain_flow.Circulation.test_food_reservation_and_delegation) ... ok
+test_foreign_export_limits_and_settlement (test_remake_grain_flow.Circulation.test_foreign_export_limits_and_settlement) ... ok
+test_integrity_and_legacy (test_remake_grain_flow.Circulation.test_integrity_and_legacy) ... ok
+test_merchant_order_real_route_live_embargo_and_delivery (test_remake_grain_flow.Circulation.test_merchant_order_real_route_live_embargo_and_delivery) ... ok
+test_multiple_receivers_one_owner_one_order_one_route_scan (test_remake_grain_flow.Circulation.test_multiple_receivers_one_owner_one_order_one_route_scan) ... ok
+test_player_and_observer_exactly_once (test_remake_grain_flow.Circulation.test_player_and_observer_exactly_once) ... ok
+test_real_processing_and_market_conservation (test_remake_grain_flow.Circulation.test_real_processing_and_market_conservation) ... ok
+test_repayment_once_and_change_of_owner (test_remake_grain_flow.Circulation.test_repayment_once_and_change_of_owner) ... ok
+test_return_prevents_phantom_trade_revenue (test_remake_grain_flow.Circulation.test_return_prevents_phantom_trade_revenue) ... ok
+test_scarcity_cannot_mint_or_charge_twice (test_remake_grain_flow.Circulation.test_scarcity_cannot_mint_or_charge_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 16.230s
+
+OK

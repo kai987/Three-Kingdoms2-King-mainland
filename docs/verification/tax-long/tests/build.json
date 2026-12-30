@@ -1,0 +1,8 @@
+{
+  "output": "build/tax-long/site",
+  "files": 4852,
+  "bytes": 2014482693,
+  "commit": "4cda66c5c2e9d8eeb12fe605367667f164d94891",
+  "content_sha256": "0c5813a9dd5a4f47d39be8179564e6f5f8322f772d9769972a863c5452247899",
+  "commit_note": "Base revision used for the preview build identifier. The actual working-tree changes are identified by SHA256SUMS."
+}

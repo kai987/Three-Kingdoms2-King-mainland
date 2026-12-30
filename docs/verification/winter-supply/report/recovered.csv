@@ -1,0 +1,4 @@
+case,seed,stage,completed,reason,equalThrough,replayed
+200-01,18402,22,131,ValueError('Equipment reserve contents'),131,180
+200-01,18402,23,131,ValueError('Equipment reserve contents'),131,180
+200-01,18402,24,131,ValueError('Equipment reserve contents'),131,180

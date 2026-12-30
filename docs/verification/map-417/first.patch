@@ -1,0 +1,34 @@
+--- tools/map-417/build.py
++++ tools/map-417/build.py
+@@ -33,25 +32,0 @@
+-network={}
+-def soften(xy,road,i):
+-    # Smooth the octile search path across a whole bend. At the junction
+-    # the approaching tangent shares the nearer heading of the trunk.
+-    from scipy.interpolate import CubicHermiteSpline
+-    n=len(xy)
+-    tangent=road[min(len(road)-1,i+4)]-road[max(0,i-4)]
+-    tangent=tangent/np.linalg.norm(tangent)
+-    if tangent@(xy[-1]-xy[-8])<0:tangent=-tangent
+-    for sigma in [n*.16,n*.1,n*.055,2]:
+-        curve=nd.gaussian_filter1d(np.pad(xy,((n,n),(0,0)),mode='reflect',reflect_type='odd'),sigma,axis=0)[n:n*2]
+-        curve[[0,-1]]=xy[[0,-1]]
+-        for span in [min(28,n//4),min(15,n//5),6]:
+-            j=n-span-1
+-            delta=curve[-1]-curve[j]
+-            direction=delta/np.linalg.norm(delta)
+-            end=tangent+.40*direction
+-            end/=np.linalg.norm(end)
+-            fit=CubicHermiteSpline([0,span],curve[[j,-1]],[curve[j]-curve[j-1],end*np.linalg.norm(delta)/span])
+-            result=np.vstack([curve[:j],fit(np.arange(span+1))])
+-            check=(result[:-1,None]+np.diff(result,axis=0)[:,None]*np.linspace(0,1,20)[None,:,None]).reshape(-1,2)
+-            if np.min(nd.map_coordinates(bank,(check[:,::-1]-.5).T,order=1))>1.15:
+-                return result
+-    raise ValueError('no safe approach')
+-
+@@ -59,2 +34 @@
+-    network[key]=pix(points)
+-    for i,(x,y) in enumerate(network[key]):
++    for i,(x,y) in enumerate(pix(points)):
+@@ -88 +61,0 @@
+-        line=soften(line,network[target],i)

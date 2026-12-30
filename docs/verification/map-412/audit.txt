@@ -1,0 +1,9 @@
+lane keys 322 in sheet 127 changed 19 samples 219157 dry 0 deferred 3
+wei@811,278 1102.312,425.938 -> 1102.4,431.1
+qinghe@873,245 1147.688,393.438 -> 1156.48,396.6
+lu@945,286 1162.938,425.438 -> 1170.26,430.8
+langya@1001,287 1201.562,439.688 -> 1207.18,446.1
+yuyang@117.2,39.87 1175.201,303.9 -> 1182.48,309.3
+youbeiping@118.72,39.7 1214.72,309 -> 1217.32,315.3
+campaign voyages 266 touching 124 disconnected 0
+ports 15 / changed 6 / fixed 9 / towns dry 28 / projection and date reset OK

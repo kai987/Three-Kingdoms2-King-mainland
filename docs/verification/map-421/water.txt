@@ -1,0 +1,30 @@
+Pearl bay additional cells 1161 modern elevation median/max [-1. 12.]
+Han 421,439:475,444 previous dry samples 281
+Han 475,444:556,453 previous dry samples 0
+coastal branch 1056,308:1095,329
+coastal branch 400,908:451,879
+coastal branch 1148,568:1155,587
+canal outlet 115.78,33.85 892,366
+transfer li 812,277:836,249 6.36
+transfer lukou 855,166:898,136 0.965
+transfer pogang 1050,401:1089,406 2.172
+transfer baima 831,198:879,168 0.0
+transfer baima 863,224:941,165 0.0
+transfer taolu 767,359:881,398 0.0
+transfer jia 767,359:881,398 0.0
+transfer bian 710,316:811,278 0.0
+transfer baichi 816,432:904,386 0.0
+water constrained han:upper 1.01
+water constrained huai:upper 0.94
+water constrained 996 379:1069 359 0.21
+water constrained 1086 613:1104 620 0.22
+water constrained estuary 0.19
+water constrained yongding 2.32
+water constrained hutuo 11.8
+water constrained fuyang 4.09
+water constrained zhang 19.56
+water constrained shu_huai 2.27
+water constrained datong_east 1.01
+water constrained daling 0.99
+strokes 220 in grid 220 scattered dry samples 35
+ports 121 lanes 315 voyages 276

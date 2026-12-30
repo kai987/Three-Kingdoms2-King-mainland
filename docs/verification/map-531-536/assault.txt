@@ -1,0 +1,4 @@
+ladder 11 result
+parley 12 result
+ram 11 result
+stone 9 result

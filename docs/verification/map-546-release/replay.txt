@@ -1,0 +1,11 @@
+51447276865 desktop-chromium 84 1927117 1369073 -
+51452493706 desktop-chromium 84 1896150 1703162 -
+51594034849 desktop-chromium 84 1848231 1507936 -
+51666623143 desktop-chromium 84 1656882 1321122 -
+51687030460 desktop-chromium 86 1773169 1575788 soldier-field-frames,soldier-castle-frames
+51447276865 touch-chromium 84 1988839 1690216 -
+51452493706 touch-chromium 84 1436103 1359505 -
+51594034849 touch-chromium 84 1966137 1452507 -
+51666623143 touch-chromium 84 2020517 1811626 -
+51687030460 touch-chromium 86 1863281 1624653 soldier-field-frames,soldier-castle-frames
+Held-out peak case sums, mean ms: 1941899 1718139.5

@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全域水陆勘误图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071d19;color:#f6ead2;font:16px/1.6 "PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1360px;margin:auto;padding:28px 4%}
+header,.title,.stat,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #987643;padding-bottom:18px;margin-bottom:22px}
+h1,h2,p{margin:0}h1,h2,button,a{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:bold;letter-spacing:.04em}
+h1{font-size:32px}h1,h2{color:#ffdf9b}h2{font-size:28px}small,p{color:#bbd2c6;font-size:15px}
+a,button{font-size:17px;padding:6px 13px;cursor:pointer;color:#ffe5af;background:#0c2b24;border:1px solid #9f7d48;text-decoration:none}
+button:hover,a:hover{background:#245445}
+button[aria-pressed=true],a{background:linear-gradient(115deg,#d3a55f,#ffe3a2 50%,#c6944c);color:#221b0b}
+a:hover{color:#fff}
+article{display:grid;grid-template-columns:minmax(0,1fr) 234px;gap:28px;align-items:start}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav button{white-space:nowrap}
+nav button:nth-child(-n+2){grid-column:span 2;display:flex;justify-content:space-between}
+nav small{font:14px/1.6 sans-serif;color:inherit}
+h3{color:#dfc28e;font-size:15px;font-weight:500;letter-spacing:.08em;margin:0 0 9px}
+#map{width:100%;aspect-ratio:1.84;display:block;outline:1px solid #977b48;outline-offset:3px;border:1px solid #dcbd7d;background:#092824;margin:14px 0 20px}
+.stat{justify-content:flex-start;gap:18px;margin-bottom:6px}
+strong{font:600 23px/1.4 Georgia,serif;color:#f8da97}
+i{font-style:normal;color:#afdacf}
+#key{font-size:15px;letter-spacing:.03em}
+aside p{padding-top:15px;font-size:14px}
+@media(max-width:850px){article{display:flex;flex-direction:column;gap:16px}nav{grid-template-columns:repeat(4,1fr);width:100%}nav button{font-size:16px;padding:6px}aside,div.panel{width:100%}main{padding:15px}h1{font-size:26px}h2{font-size:22px}header{gap:8px;margin-bottom:12px}a{padding:4px 9px;font-size:16px}.stat{gap:7px}strong{font-size:19px}#map{aspect-ratio:1.45}.title{gap:6px}#key{width:100%}}
+</style>
+<main>
+<header><div><h1>全域水陆勘误图</h1><p>208 年 · 赤壁之战　全域地图　共修正 44 格</p></div>
+<a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">进入游戏 ↗</a></header>
+<article>
+<div class="panel">
+<div class="title"><section><h2 id="city"></h2><span id="key"></span></section><button id="mask" aria-pressed="true">隐藏标记</button></div>
+<svg id="map" aria-label="地形近景与修正格" role="img" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="stat"><small>估算陆地面积</small><strong id="area"></strong><span>km²</span><i id="diff"></i></div>
+<p id="note" aria-live="polite"></p>
+</div>
+<aside><h3>选择修正位置</h3><nav id="places"></nav>
+<p>标记显示原分类有误的网格。底图取自游戏近景，未叠加城池、道路或势力色。面积按游戏网格估算。</p></aside>
+</article></main>
+<script>
+const rows=/*DATA*/[],names={okjeo:'东沃沮',huangzhong:'湟中羌',anding:'安定',jingzhao:'京兆',bajun:'巴郡',nanjun:'南郡',lelang:'乐浪',fufeng:'扶风',zhangye:'张掖',julu:'钜鹿',jiameng:'葭萌',fuxian:'涪县'};
+const $=key=>document.getElementById(key),fmt=n=>n.toLocaleString('en-US');
+let show=true;
+function pick(row){
+ const {id,before,after,cells,type}=row,land=type==='land',delta=after-before;
+ for(const b of $('places').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
+ $('city').textContent=names[id];
+ const color=land?'#ffdb77':'#71eaff';
+ $('key').style.color=color;
+ $('key').textContent=cells.length+' 格　'+(land?'水面 → 陆地':'陆地 → 水面');
+ $('area').textContent=fmt(before)+' → '+fmt(after);
+ $('diff').textContent=(delta>0?'+':'−')+fmt(Math.abs(delta))+' km²';
+ $('note').textContent=cells.length===1?'城址所在网格已按全域底图计入陆地，城池坐标不变。':land?'旧行政区水面标记覆盖了陆地。修正后，这些格子重新计入陆地面积。':'旧行政区把水面计入了陆地。修正后，这些格子仍归属本区，计算陆地面积时扣除。';
+ const points=cells.map(p=>[2*(p%936),2*Math.floor(p/936)]);
+ const center=i=>(Math.min(...points.map(p=>p[i]))+Math.max(...points.map(p=>p[i])))/2+1;
+ const width=points.length===1?66:92,x=center(0)-width/2,y=center(1)-width/3;
+ const m=$('map');m.setAttribute('viewBox',[x,y,width,width*2/3].join(' '));
+ let tiles='';
+ for(let i=Math.floor(x/312);i<=Math.floor((x+width)/312);i++)for(let j=Math.floor(y/300);j<=Math.floor((y+width*2/3)/300);j++)
+  tiles+='<image x="'+(i*312-.125)+'" y="'+(j*300-.125)+'" width="312.25" height="300.25" href="eqc-'+i+'-'+j+'.webp" preserveAspectRatio="none"/>';
+ const marks=points.map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="2" height="2"/>').join('');
+ m.innerHTML=tiles+'<g id="marks" fill="'+color+'" fill-opacity=".33" stroke="'+color+'" stroke-width=".17" style="display:'+(show?'inline':'none')+'">'+marks+'</g>';
+}
+for(const row of rows){
+ const button=document.createElement('button');
+ button.dataset.id=row.id;button.textContent=names[row.id];
+ if(row.cells.length>1)button.innerHTML+='<small>'+row.cells.length+' 格</small>';
+ button.onclick=()=>pick(row);$('places').append(button);
+}
+$('mask').onclick=()=>{
+ show=!show;$('marks').style.display=show?'inline':'none';
+ $('mask').setAttribute('aria-pressed',String(show));$('mask').textContent=show?'隐藏标记':'显示标记';
+};
+pick(rows[0]);
+</script></html>

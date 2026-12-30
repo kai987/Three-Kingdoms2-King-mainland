@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 990, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1242, in _observe_turn
+    self._ai(state, {'turn': state.turn})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1232, in _ai
+    return self._expanded_ai(state, payload)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign_expansion.py", line 1445, in _expanded_ai
+    return run(self,state,payload)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/strategic_ai.py", line 1394, in run
+    finish_faction_turn(campaign, state, owner,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                        outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        priority_fronts=fronts,
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+                        settlement_owners=None if previous is None else (previous, owner))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/domestic.py", line 1187, in finish_faction_turn
+    grain_rotation.crop(state, city, harvest['grain'])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 128, in crop
+    add(sync(state, city), [(month(state), row['kind'], qty)])
+        ~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/grain_rotation.py", line 113, in sync
+    raise ValueError(f'Untracked grain receipt {city.id} {-diff}')
+ValueError: Untracked grain receipt nanyang 14
+184-02 18402 24 10 error 8.7

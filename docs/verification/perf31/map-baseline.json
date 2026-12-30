@@ -1,0 +1,26 @@
+{
+  "game/map-commerce.js": {
+    "baseline": "c9759547b734adf7055dcc53ae0870afbf046109c574dbe9275fe0aa6b85487c",
+    "border75": "02751f6e103d21863a7bf76e3830864b1faa2973fd4daf402d7657b5ff913f6c"
+  },
+  "game/map-disasters.js": {
+    "baseline": "c75bf8cad44db1257c9abc14fe30b4da152b16b36dd264bdcae565f0b48c8eac",
+    "border75": "f3492e5d7408c620e85ea1d36d503f6f781798900a39f9c730cd5190fb0bc1eb"
+  },
+  "game/map-grain.js": {
+    "baseline": "b5fb0f083a37be1cea05c73ccfac2459d687bee3be72aae90a4ab762f0543225",
+    "border75": "9ef283b4918fc4396389e34f46ef8bfb5d0815674ba35cb823a2ef42ac5dc6ee"
+  },
+  "game/map-landscape.js": {
+    "baseline": "deaec3f7ff556453305bb66d46407228e333fa76cdd3265c063e6b0d200b015c",
+    "border75": "9a62296f929e61e3d06f088a8bf516b2850ec27807657e2d974b4d8d9adf9f1e"
+  },
+  "game/map-military.js": {
+    "baseline": "2e01ce2f29d6f2412818838ac86bd29a56e17c1e21341a3b9d3d58597d87dc03",
+    "border75": "642ce9a00b9efe31e8cf13142dc804a27bc90f757f6e4d3e3adb8a29eac87121"
+  },
+  "game/map-rim.js": {
+    "baseline": "e01a82175ca4c6002211c0abf945404aa00555b7240eb7b26511aa1ca4ebe7b2",
+    "border75": "1f125c6726d54f8c3920ac20548793a23a7acbd7d908ddbe78761ba4542d936c"
+  }
+}

@@ -1,0 +1,30 @@
++ python3 -B game/build_history_arc.py --check
++ python3 -m unittest test_remake_web_build.EventSceneStaticBoundaries
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.920s
+
+OK
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_events.cjs
+events: 240 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_dialogue.cjs
+dialogue: all 240 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_survey_art.cjs
+110 paintings including 15 revisions, 99 preserved pairs, 264 hanging strands, Ganlu sweeps, scene links and Cao Rui verified
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_loading_cover.cjs
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
++ for t in events dialogue survey_art loading_cover map_disasters economy_supply_events
++ node tests/test_remake_economy_supply_events.cjs
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
++ node tools/event-oils/encode.cjs --check
+--check 259 distinct 2172x724 banners, 93 cover pairs
++ node tools/event-oils/encode.cjs --replay
+--replay 259 distinct 2172x724 banners, 93 cover pairs

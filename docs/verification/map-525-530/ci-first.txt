@@ -1,0 +1,1 @@
+2026-12-24T23:21:30.3309391Z run_campaign_tests.py: error: Python test inventory differs: unregistered=['tests/test_remake_strategy.py']; missing=[]

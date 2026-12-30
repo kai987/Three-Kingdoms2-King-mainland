@@ -1,0 +1,6 @@
+jiangxia 82 -> 82 wet pixels 0
+nanjun 102 -> 102 wet pixels 0
+yidu 82 -> 68 wet pixels 0
+yiling 82 -> 70 wet pixels 0
+pataliputra 102 -> 102 wet pixels 0
+campa 82 -> 82 wet pixels 0

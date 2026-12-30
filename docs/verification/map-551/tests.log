@@ -1,0 +1,11 @@
+test_independent_cache_and_safe_restore (__main__.BaselineTests.test_independent_cache_and_safe_restore) ... ok
+test_linked_target_rejected (__main__.BaselineTests.test_linked_target_rejected) ... ok
+test_no_partial_import (__main__.BaselineTests.test_no_partial_import) ... ok
+test_original_receipts_and_no_game_assets (__main__.BaselineTests.test_original_receipts_and_no_game_assets) ... ok
+test_read_only_and_exact_membership (__main__.BaselineTests.test_read_only_and_exact_membership) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.029s
+
+OK
+Restored missing cache files: 2

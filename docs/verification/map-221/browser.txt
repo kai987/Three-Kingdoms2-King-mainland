@@ -1,0 +1,26 @@
+Python
+Running 2 tests using 1 worker
+
+(node:17838) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › docs/verification/map-221/chart.spec.mjs:3:1 › Map 2.21 northern districts from setup to population (12.9s)
+(node:18023) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › docs/verification/map-221/chart.spec.mjs:3:1 › Map 2.21 northern districts from setup to population (18.3s)
+
+  2 passed (36.1s)
+
+Static Pyodide
+[WebServer] (node:18354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:18355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › docs/verification/map-221/chart.spec.mjs:3:1 › Map 2.21 northern districts from setup to population (11.2s)
+(node:18384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › docs/verification/map-221/chart.spec.mjs:3:1 › Map 2.21 northern districts from setup to population (12.9s)
+
+  2 passed (25.7s)

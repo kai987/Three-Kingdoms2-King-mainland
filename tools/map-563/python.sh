@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+export PYTHONPATH=source:tests PYTHONDONTWRITEBYTECODE=1
+nice -n 15 python3 -m unittest test_remake_india test_remake_world_campaign test_remake_xiyu test_remake_rim \
+ test_remake_history_arc test_remake_world_climate test_remake_web_build test_remake_island_weather \
+ test_remake_survey_march test_remake_view_transport test_remake_garrison_postings test_remake_faction_counts \
+ test_remake_road_disasters test_remake_march_preview test_remake_portrait_static

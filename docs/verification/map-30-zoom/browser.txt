@@ -1,0 +1,6 @@
+Running 4 tests using 2 workers
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.9s)
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (28.7s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:5956:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (38.2s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5956:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (39.2s)
+  4 passed (1.2m)

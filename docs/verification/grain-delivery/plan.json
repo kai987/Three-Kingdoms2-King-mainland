@@ -1,0 +1,17 @@
+{
+  "base":"d0eb7148fb37fd941844a3c96582aa43ac42ab78",
+  "pages":"ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+  "rules":"docs/verification/map-567/rules.json",
+  "options":"docs/verification/tax-long/plan.json",
+  "control":"⑲ fiscal_balance=4, taxation=5",
+  "arms":[0,1,2],
+  "field":"grain_delivery",
+  "scope":"⑳ warehouse, strategic stock and incoming shipments. ㉑ friendly grain trades via common cargo. Bilingual order form safety and wrapping. No geography, yield or tax change.",
+  "seed":18402,
+  "fixture":"234-02 shu full world, compare controls and repeated commands, reload and settlement",
+  "observer":["184-02","208-10","234-02"],
+  "turns":3,
+  "thresholds":{"missing":0,"duplicate":0,"unapproved_stock":0,"overflow_new_grain":0,"instant_remote_trade_21":0,"books_per_order":1,"ui_errors":0,"wrapped_numeric":0,"reset_draft":0},
+  "browser":{"locales":["zh-Hant","ja"],"widths":[1440,390,320]},
+  "admission":"Technical only. New rules opt-in. No change to long-run gates or production default."
+}

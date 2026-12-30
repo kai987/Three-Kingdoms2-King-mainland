@@ -1,0 +1,162 @@
+loading_cover
+208 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map_detail
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+map_disasters
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+map_extent
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4715531
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4715532
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4715530
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4715530
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4715531
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4715532
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4715534
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4715535
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4715534
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+map_history
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+map_harbours
+Harbour overlays, dates, projections, relay and cache reuse verified
+map_grain
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 12.564s
+
+OK

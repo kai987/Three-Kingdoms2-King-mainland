@@ -1,0 +1,31 @@
+test_531_atlas (__main__.Checks.test_531_atlas) ... ok
+test_531_deployment (__main__.Checks.test_531_deployment) ... ok
+test_532_terrain (__main__.Checks.test_532_terrain) ... ERROR
+
+======================================================================
+ERROR: test_532_terrain (__main__.Checks.test_532_terrain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./docs/verification/map-531-536/checks.py", line 71, in test_532_terrain
+    self.assertIsNone(siege._ray_target(dict(units=[p,e]),p,[e]))
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./source/remake/siege.py", line 275, in _ray_target
+    found=next((p for p in row['units'] if _live(p)and p['x']==x and p['y']==y),None)
+  File "./source/remake/siege.py", line 275, in <genexpr>
+    found=next((p for p in row['units'] if _live(p)and p['x']==x and p['y']==y),None)
+                                           ~~~~~^^^
+  File "./source/remake/siege.py", line 110, in _live
+    return not piece['withdrawn'] and (piece['health']>1 if piece['kind']=='general' else piece['troops']>0)
+                                                            ~~~~~^^^^^^^^
+KeyError: 'kind'
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.756s
+
+FAILED (errors=1)
+hanzhong 25 central [14, 0, 154, 112, 308, 1] 115
+nanjun 235 central [82, 0, 240, 251, 15, 1] 71
+jiangxia 234 central [77, 0, 217, 283, 11, 1] 48
+selenga 196 steppe [10, 121, 164, 55, 238, 1] 11
+kabul 186 dry [2, 40, 57, 5, 484, 1] 26
+30 6310 228

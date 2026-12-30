@@ -1,0 +1,10 @@
+{
+ "control":"9eb371c033a5e3fe48304addb99f4e2108e7dba2",
+ "input":"docs/verification/grain-flow/plan.json",
+ "seeds":[18402,20810,26305],"turns":180,"stage":5,
+ "focus":["18402/209-06","18402/198-03","20810/201-05","20810/196-06","20810/210-11"],
+ "arms":["debt","works","forecast","final"],
+ "scope":"29 official and 279-11, 3 seeds. Direct comparison to grain-flow 18, historical stocks to 17, payroll ceiling from reserves. Replay highest outstanding credit, both site delays, highest winter incidence and highest arrears increase from 18. Cumulative isolation on these five, then all 90 full cases. Retain every run and stop.",
+ "targets":{"maxDebtVsControl":0.5,"maxRationShortage":0,"maxUnfunded":0,"minDeliveredBeforeSeptember":1,"maxWinterHungryPct":0.094562,"maxUnpaidPer100":4.897006,"maxSmallLossIncreasePoints":2,"maxAbsoluteMedianGrainVsOriginalPct":5},
+ "strict":"Preserve original per-date and per-case thresholds for both comparisons with 18 and 17. No dropped starts, skipped dates, duplicate settlement or missing save. Fail closed on divergence."
+}

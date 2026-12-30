@@ -1,0 +1,3 @@
+v16 shipped defaults, turn 13, 8 cities, compact save OK
+v16 shipped defaults, turn 16, 20 cities, compact save OK
+v16 shipped defaults, turn 19, 34 cities, compact save OK

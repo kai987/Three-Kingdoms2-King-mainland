@@ -1,0 +1,8 @@
+Running 6 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:668:1 › new campaigns select the latest experiments and localize the observer transport ledger (5.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1832:1 › Map 1.6 links historical drought and epidemics to Disaster 1.8 records (15.2s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:5321:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (21.2s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:668:1 › new campaigns select the latest experiments and localize the observer transport ledger (5.7s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:1832:1 › Map 1.6 links historical drought and epidemics to Disaster 1.8 records (15.1s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:5321:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (21.5s)
+  6 passed (1.4m)

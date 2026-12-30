@@ -1,0 +1,282 @@
++ export PYTHONPATH=source:game:tests
++ PYTHONPATH=source:game:tests
++ shasum -a 256 -c docs/verification/map-361/inputs.sha256
+game/map-geography.js: OK
+game/map-extent.js: OK
+game/map-registration.js: OK
+game/land-chart.js: OK
+game/world-chart.js: OK
+game/map-geo-bridges.js: OK
+game/assets/map-bridges.json: OK
+game/assets/city-positions.json: OK
+game/config/river-network.json: OK
+game/map-source/atlas-water.json: OK
+game/map-source/road-relief.zlib: OK
+game/assets/map-wide-land.png: OK
+game/assets/map-land.png: OK
+game/assets/map-wide.webp: OK
+game/assets/map-regions.webp: OK
+game/assets/map-fort-giant.webp: OK
+game/assets/map-fort-large.webp: OK
+game/assets/map-fort-normal.webp: OK
+game/assets/map-fort-outpost.webp: OK
+game/assets/map-detail/eqc-0-0.webp: OK
+game/assets/map-detail/eqc-0-1.webp: OK
+game/assets/map-detail/eqc-0-2.webp: OK
+game/assets/map-detail/eqc-0-3.webp: OK
+game/assets/map-detail/eqc-0-4.webp: OK
+game/assets/map-detail/eqc-0-5.webp: OK
+game/assets/map-detail/eqc-1-0.webp: OK
+game/assets/map-detail/eqc-1-1.webp: OK
+game/assets/map-detail/eqc-1-2.webp: OK
+game/assets/map-detail/eqc-1-3.webp: OK
+game/assets/map-detail/eqc-1-4.webp: OK
+game/assets/map-detail/eqc-1-5.webp: OK
+game/assets/map-detail/eqc-2-0.webp: OK
+game/assets/map-detail/eqc-2-1.webp: OK
+game/assets/map-detail/eqc-2-2.webp: OK
+game/assets/map-detail/eqc-2-3.webp: OK
+game/assets/map-detail/eqc-2-4.webp: OK
+game/assets/map-detail/eqc-2-5.webp: OK
+game/assets/map-detail/eqc-3-0.webp: OK
+game/assets/map-detail/eqc-3-1.webp: OK
+game/assets/map-detail/eqc-3-2.webp: OK
+game/assets/map-detail/eqc-3-3.webp: OK
+game/assets/map-detail/eqc-3-4.webp: OK
+game/assets/map-detail/eqc-3-5.webp: OK
+game/assets/map-detail/eqc-4-0.webp: OK
+game/assets/map-detail/eqc-4-1.webp: OK
+game/assets/map-detail/eqc-4-2.webp: OK
+game/assets/map-detail/eqc-4-3.webp: OK
+game/assets/map-detail/eqc-4-4.webp: OK
+game/assets/map-detail/eqc-4-5.webp: OK
+game/assets/map-detail/eqc-5-0.webp: OK
+game/assets/map-detail/eqc-5-1.webp: OK
+game/assets/map-detail/eqc-5-2.webp: OK
+game/assets/map-detail/eqc-5-3.webp: OK
+game/assets/map-detail/eqc-5-4.webp: OK
+game/assets/map-detail/eqc-5-5.webp: OK
+game/assets/map-detail/laea-0-0.webp: OK
+game/assets/map-detail/laea-0-1.webp: OK
+game/assets/map-detail/laea-0-2.webp: OK
+game/assets/map-detail/laea-0-3.webp: OK
+game/assets/map-detail/laea-1-0.webp: OK
+game/assets/map-detail/laea-1-1.webp: OK
+game/assets/map-detail/laea-1-2.webp: OK
+game/assets/map-detail/laea-1-3.webp: OK
+game/assets/map-detail/laea-2-0.webp: OK
+game/assets/map-detail/laea-2-1.webp: OK
+game/assets/map-detail/laea-2-2.webp: OK
+game/assets/map-detail/laea-2-3.webp: OK
+game/assets/map-detail/laea-3-0.webp: OK
+game/assets/map-detail/laea-3-1.webp: OK
+game/assets/map-detail/laea-3-2.webp: OK
+game/assets/map-detail/laea-3-3.webp: OK
+game/map-canal-data.js: OK
+game/map-canals.js: OK
+game/map-history.css: OK
+game/render_extent.cjs: OK
+game/render_regional_map.cjs: OK
+game/map-source/riparian.png: OK
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_actions.cjs
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_boundaries.cjs
+{
+  "visits": 4111,
+  "land": 3096649,
+  "guided": 2429789,
+  "before": 1784956,
+  "after": 2242129,
+  "changed": 3995
+}
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_bridges.cjs
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_extent.cjs
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4714339
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4714340
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4714338
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4714338
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4714339
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4714340
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4714342
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4714343
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4714342
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_geography.cjs
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_grain.cjs
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_history.cjs
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_military.cjs
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_trails.cjs
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
++ python3 -B -m unittest test_remake_web_build test_remake_map_presentation
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 55.270s
+
+OK

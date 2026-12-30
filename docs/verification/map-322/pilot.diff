@@ -1,0 +1,97 @@
+--- fit.js
++++ pilot-fit.js
+@@ -1408,13 +1407,0 @@
+-  // Check the whole road bed along the normal. Only the end caps need
+-  // discs, and alternative bends frequently share the same two caps.
+-  const caps=new Map();
+-  function clearCap(p,r){
+-   const key=p.join()+'/'+r;
+-   if(caps.has(key))return caps.get(key);
+-   let dry=!wet(...p);
+-   for(let k=0;k<32&&dry;k++){
+-    const h=k*Math.PI/16,x=Math.cos(h),y=Math.sin(h);
+-    for(let t=r;t>0;t-=.08)if(wet(p[0]+t*x,p[1]+t*y)){dry=false;break}
+-   }
+-   caps.set(key,dry);return dry;
+-  }
+@@ -1422,4 +1409,3 @@
+-   if(!clearCap(a,r)||!clearCap(b,r))return false;
+-   const n=Math.max(16,Math.ceil((distance(a,c)+distance(c,b))*18));
+-   for(let j=1;j<n;j++){
+-    const t=j/n,u=mix(a,c,t),v=mix(c,b,t),p=mix(u,v,t);
++   const n=Math.max(16,Math.ceil((distance(a,c)+distance(c,b))*16));
++   for(let j=0;j<=n;j++){
++    const t=j/n,p=mix(mix(a,c,t),mix(c,b,t),t);
+@@ -1427,3 +1413,6 @@
+-    const len=distance(u,v)||1,x=(v[1]-u[1])/len,y=(u[0]-v[0])/len;
+-    for(let offset=r;offset>0;offset-=.07){
+-     if(wet(p[0]+offset*x,p[1]+offset*y)||wet(p[0]-offset*x,p[1]-offset*y))return false;
++    // Include the interior of the shoulder. A narrow strip of water
++    // can fall between the centre and a dry outer sample.
++    for(let k=0;k<24;k++){
++     const h=k*Math.PI/12,x=Math.cos(h),y=Math.sin(h);
++     for(let offset=r;offset>0;offset-=.09)
++      if(wet(p[0]+offset*x,p[1]+offset*y))return false;
+@@ -1466 +1454,0 @@
+-    if(!clearCap(a.p,r)||!clearCap(b.p,r))continue;
+@@ -1518,52 +1506 @@
+-  // Where a long sweep cannot fit, trim the two incident curves in place.
+-  // Their de Casteljau controls give the exact entry and departure tangents.
+-  function fillet(v,arms){
+-   if(arms.some(e=>directed.has(e.i)||e.rebend))return;
+-   const [l,r]=arms,removed=new Set(arms);
+-   const span=Math.min(1.9,...arms.map(e=>distance(v.p,other(e,v).p)*.78));
+-   function trim(e,size){
+-    const p=v.p,q=other(e,v).p,c=e.c||mix(p,q,.5),t=size/distance(p,q);
+-    const u=mix(p,c,t),w=mix(c,q,t),x=mix(u,w,t);
+-    return {e,p:round(x),c:round(mix(x,u,.64)),outer:e.c&&round(w)};
+-   }
+-   for(const fraction of [1,.76,.52,.32,.22]){
+-    if(span*fraction<.16)break;
+-    const a=trim(l,span*fraction),b=trim(r,span*fraction);
+-    const m=round(mix(a.c,b.c,.5));
+-    if(distance(a.p,b.p)<.25||[a.p,m,b.p].some(p=>vertices.has(p.join())))continue;
+-    const pair=[{a:a.p,c:a.c,b:m},{a:m,c:b.c,b:b.p}];
+-    // Inside an existing span, keep the centreline submerged. On land,
+-    // leave a dry shoulder. A water/land transition stays at its bank.
+-    const deck=wet(...v.p),landing=wet(...a.p)!==wet(...b.p);
+-    if(landing){
+-     // On an existing approach only a single transition is allowed.
+-     // Retain a nearly straight landing where the bridge crosses the bank.
+-     const shore=wet(...a.p)?a:b;
+-     if(!wet(...other(shore.e,v).p)&&!deck)continue;
+-     let crossings=0,last=wet(...a.p);
+-     for(const {a,c,b} of pair)for(let j=1;j<=32;j++){
+-      const t=j/32,water=wet(...mix(mix(a,c,t),mix(c,b,t),t));
+-      if(water!==last)crossings++;
+-      last=water;
+-     }
+-     if(crossings!==1)continue;
+-    }else if(deck){
+-     if(pair.some(({a,c,b})=>Array.from({length:33},(_,k)=>k/32)
+-      .some(t=>!wet(...mix(mix(a,c,t),mix(c,b,t),t)))))continue;
+-    }else if(pair.some(({a,c,b})=>!clearArc(a,c,b,.31)))continue;
+-    if(intersects(pair,removed))continue;
+-    const mid={p:m,adj:[]};
+-    v.adj=[];
+-    for(const {e,p,c,outer} of [a,b]){
+-     const end={p,adj:[e]};
+-     if(e.a===v)e.a=end;else e.b=end;
+-     e.c=outer;e.split=true;e.poly=null;
+-     const link={a:end,b:mid,c,i:e.i,keep:true,rebend:true,split:true};
+-     end.adj.push(link);mid.adj.push(link);edges.push(link);parts[e.i].push(link);
+-    }
+-    if(inspect)inspect({kind:'fillet',start:v.p,deck,landing,pair});
+-    return;
+-   }
+-  }
+-  // Resolve the tightest reversals before spending space on wider bends.
+-  for(const pass of [0,1,2])for(const v of vertices.values()){
++  for(const v of vertices.values()){
+@@ -1575,5 +1512 @@
+-   if(pass===2){
+-    if(angle>Math.PI/3)fillet(v,arms);
+-   }else if((angle>Math.PI/3)===!!pass){
+-    reroute(v,choices(v,arms[0]),choices(v,arms[1]),pass===1);
+-   }
++   reroute(v,choices(v,arms[0]),choices(v,arms[1]),angle>Math.PI/3);

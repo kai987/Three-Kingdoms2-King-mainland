@@ -1,0 +1,2 @@
+regional pixels (min, 5%, median, 95%, max) [5.0, 10.0, 18.0, 19.0, 21.0]
+within 5-10% 1067 of 1220

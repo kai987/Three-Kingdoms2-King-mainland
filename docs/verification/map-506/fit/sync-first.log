@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/map-502/build.py", line 272, in <module>
+    build()
+    ~~~~~^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/map-502/build.py", line 242, in build
+    assert game.read_bytes()==(survey/game.name).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,13 @@
+build/m222/funan.json d54bf6a85477f143c77fc0a887259d58c63907fc9b4b73b59cd3db33b3394f38
+1 227 2 1 historical_wu_southern_mission historical-zhu-ying-wu historical-kang-tai-wu
+4 227 3 1 luzon_landing
+10 227 5 1 southern_linyi historical-zhu-ying-wu historical-kang-tai-wu
+24 227 9 21 southern_funan historical-zhu-ying-wu historical-kang-tai-wu
+37 228 2 1 southern_dunxun historical-zhu-ying-wu historical-kang-tai-wu
+51 228 6 21 southern_panpan historical-zhu-ying-wu historical-kang-tai-wu
+64 228 11 1 southern_sidiao historical-zhu-ying-wu historical-kang-tai-wu
+78 229 3 21 southern_yediao historical-zhu-ying-wu historical-kang-tai-wu
+105 229 12 21 southern_pyu historical-zhu-ying-wu historical-kang-tai-wu
+118 230 5 1 southern_shan historical-zhu-ying-wu historical-kang-tai-wu
+139 230 12 1 officer_appeared historical-zhu-ying-wu
+139 230 12 1 officer_appeared historical-kang-tai-wu

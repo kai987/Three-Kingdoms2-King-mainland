@@ -1,0 +1,15 @@
+test_clearing_uses_exact_proportions_and_respects_floor (test_remake_reserves.Reserves.test_clearing_uses_exact_proportions_and_respects_floor) ... ok
+test_monthly_clearing_once_and_only_connected (test_remake_reserves.Reserves.test_monthly_clearing_once_and_only_connected) ... ok
+test_pause_resume_funding_and_capture (test_remake_reserves.Reserves.test_pause_resume_funding_and_capture) ... ok
+test_route_changes_ownership_and_direction (test_remake_reserves.Reserves.test_route_changes_ownership_and_direction) ... ok
+test_same_turn_price_reserves_transport_and_never_double_bills (test_remake_reserves.Reserves.test_same_turn_price_reserves_transport_and_never_double_bills) ... ok
+test_saved_deposit_receipt_and_forged_amounts (test_remake_reserves.Reserves.test_saved_deposit_receipt_and_forged_amounts) ... ok
+test_surplus_rotation_and_emergency_overlap (test_remake_reserves.Reserves.test_surplus_rotation_and_emergency_overlap) ... ok
+test_three_turns_both_seats_roundtrip (test_remake_reserves.Reserves.test_three_turns_both_seats_roundtrip) ... ok
+test_two_crews_survive_cash_shock_and_transport_debt (test_remake_reserves.Reserves.test_two_crews_survive_cash_shock_and_transport_debt) ... ok
+test_understaffed_hold_free_labor_and_last_shift_release (test_remake_reserves.Reserves.test_understaffed_hold_free_labor_and_last_shift_release) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 40.418s
+
+OK

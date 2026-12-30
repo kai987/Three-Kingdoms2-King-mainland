@@ -1,0 +1,70 @@
+header{height:70px}
+main{height:calc(100dvh - 70px);grid-template-columns:1fr 390px}
+aside{padding:17px 21px;scrollbar-width:thin}
+.bar,.toolbar,.picker,.toolbar label,.grades,.exports,.mapkey{display:flex;align-items:center}
+.toolbar,.bar{justify-content:space-between}
+.toolbar,.mapkey{background:var(--paper);border-block:1px solid var(--edge);padding:9px 18px;font-size:13px}
+.toolbar label{gap:8px}
+.toolbar nav,#tabs{display:flex;padding:3px;border-radius:6px;background:#e8e8da}
+.toolbar button,#tabs button{padding:6px 16px;border-radius:4px;min-height:33px}
+#tabs button{padding:5px 2px;flex:1;font-size:14px}
+#tabs b{margin-left:5px;font:13px Georgia}
+#research h2{margin:0;font-size:20px}
+#tabs,.picker,.flags{margin-top:11px}
+.picker{gap:6px}
+.picker select{min-width:0;font-size:16px;font-weight:600}
+.picker button{flex:none;width:37px;height:38px;border:1px solid #c7cab9;border-radius:4px;font:22px Georgia;background:#fffdf5}
+#decision{font-weight:600;letter-spacing:.025em}
+#focus,#related,.exports a{font-size:13px;color:#095e56;font-weight:600}
+#focus:hover,#related:hover,.exports a:hover{text-decoration:underline}
+#detail p{font-size:14px;line-height:1.6;margin:9px 0;color:#28493e}
+#detail p.limit{font-size:13px;color:#71523c}
+#detail .metric{font:12px/1.8 Menlo,monospace;border-block:1px solid var(--edge);padding:5px 0;margin:9px 0}
+.metric strong{font-weight:600;display:inline-block;min-width:4.6em}
+.grades{gap:14px;font-size:13px}
+.grades b{border-radius:3px;padding:1px 6px;font-weight:600}
+.g高{color:#115747;background:#d6e7d9}
+.g中{color:#795316;background:#f2e5bd}
+.g低{color:#87391f;background:#f4dcd0}
+#trace{margin-top:12px}
+h3{margin:0;font:700 16px "Songti SC",serif}
+#refs details{margin:4px 0;border-bottom:1px solid #e3dfd1}
+#refs details summary{padding:5px 0;font-weight:500;color:#21483f}
+#refs small{font-size:11px}
+#refs p{margin:2px 0 9px;font-size:13px}
+#method{margin-block:10px}
+.exports{justify-content:space-between;gap:4px;flex-wrap:wrap;padding:10px 0 14px;border-block:1px solid var(--edge);margin-bottom:16px}
+.exports a{text-decoration:none}
+.mapkey{gap:18px;flex-wrap:wrap;justify-content:center;padding-block:8px}
+.mapkey span{display:inline-flex;gap:5px;align-items:center}
+.mapkey i{font:normal 16px Georgia}
+.mapkey .old{color:#18526a}
+.mapkey .new{color:#ac3f16}
+.mapkey .hold{color:#186443}
+.mapkey .ford{color:#6f3374}
+#readout{min-height:100px}
+#detail .conflict{color:#973513;font-weight:600}
+.toolbar nav button:hover:not([aria-pressed=true]),#tabs button:hover:not([aria-pressed=true]){background:#dfe2d2}
+@media(max-width:1000px){main{grid-template-columns:1fr 335px}aside{padding:12px 14px}.mapkey{gap:9px;font-size:12px}.toolbar button{padding-inline:10px}}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ header{height:58px}
+ main{height:auto;display:flex;flex-direction:column}
+ aside{overflow:visible;border:0}
+ #map{height:min(95vw,49dvh);flex:none}
+ .toolbar{padding:5px 9px;font-size:12px}
+ .toolbar button{padding:5px 10px}
+ .toolbar label{gap:5px}
+ .mapkey{padding:5px 2px;font-size:11px;gap:9px}
+ .mapkey span{gap:3px}
+ #tabs,.picker,.flags{margin-top:7px}
+ #tabs button{min-height:38px}
+ #research h2{font-size:18px}
+ .hint{display:none}
+ #zoom{display:none}
+ #research .exports{gap:8px}
+}
+@media(max-height:530px) and (min-width:681px){
+ header{height:45px}main{height:calc(100dvh - 45px);grid-template-columns:1fr 285px}
+ .toolbar{padding:3px 10px}.mapkey{padding-block:3px}.hint{padding:2px 8px}
+}
+@media(max-width:370px){.toolbar button{padding-inline:7px}header{padding-inline:8px}h1{font-size:18px}h1 span{font-size:13px}}

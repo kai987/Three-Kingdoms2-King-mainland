@@ -1,0 +1,6 @@
+Running 4 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3604:1 › first batch of real Worker openings keeps preview and live initial stats aligned (2.0m)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4857:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (27.0s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:3604:1 › first batch of real Worker openings keeps preview and live initial stats aligned (2.1m)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:4857:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (29.3s)
+  4 passed (5.2m)

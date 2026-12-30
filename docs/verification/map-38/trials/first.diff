@@ -1,0 +1,66 @@
+--- a/game/river_widths.py
++++ b/game/river_widths.py
+@@ -45,7 +45,7 @@
+ # Shared northern reaches. The Hai carries the combined flow downstream.
+ WIDTHS.update({
+     'hai': (3.47, 3.88), 'zhang': (1.1, 2.54), 'fuyang': (.99, 1.76),
+-    'hutuo': (1.16, 2.29), 'ziya': (2.12, 3.47), 'daqing': (1.04, 2.04),
++    'hutuo': (1.06, 2.04), 'ziya': (2.12, 3.47), 'daqing': (1.04, 2.04),
+     'yang': (.97, 1.49), 'yongding': (1.09, 2.46), 'lu': (1.18, 2.24),
+     'chaobai': (.98, 1.65), 'baigou': (1.38, 1.38),
+     'quanzhou': (1.32, 1.32), 'pinglu': (1.32, 1.32),
+--- a/game/river_curves.py
++++ b/game/river_curves.py
+@@ -76,25 +76,7 @@
+     xy['lei'] = xy['lei'][:-1].copy()
+     xy['xiang:xiangdong:hengyang'] = np.insert(xy['xiang:xiangdong:hengyang'], 2, xy['lei'][-1], axis=0)
+     xy['zi'] = np.vstack((xy['zi'][:-2], xy['xiang:changsha:yuan'][-1]))
+-    xy['bailong'] = np.vstack((xy['bailong'][:4], [857.54, 497.61], [862.17, 501.26],
+-                               xy['jialing_head'][-2]))
+-    # The last Xiao and Xiang chords left a needle of land at the two
+-    # Lingling crossings. Keep the common bed on the approach to both.
+-    fork = [1029.68, 720.52]
+-    xy['xiao'] = np.vstack((xy['xiao'][:-1], [1034.31, 734.48], [1032.18, 727.45], fork))
+-    xy['xiang_head'] = np.insert(xy['xiang_head'], -1, fork, axis=0)
+-    # Bring the Hutuo around the north bank at Changshan. A narrow
+-    # channel here must remain legible on the small regional chart too.
+-    xy['hutuo'][7] = [1102.14, 353.90]
+-    # Shape the long valley turns above Fuling and south of Dongting.
+-    xy['wu'] = np.vstack((xy['wu'][:7], [919.20, 657.76], [918.85, 652.87],
+-                          [921.10, 646.67], [919.59, 641.85], [915.52, 636.83],
+-                          xy['wu'][8], [919.5, 627.96], [919.03, 623.44], xy['wu'][9:]))
+-    xy['xiang:changsha:yuan'] = np.insert(xy['xiang:changsha:yuan'], 2, [1064.18, 639.08], axis=0)
+-    xy['xiang:xiangdong:hengyang'] = np.insert(xy['xiang:xiangdong:hengyang'], 2, [1057.96, 685.31], axis=0)
+-    xy['xiang:lingling:xiangdong'] = np.vstack((xy['xiang:lingling:xiangdong'][0],
+-            [1032.69,711.57], [1034.92,706.08], [1040.06,704.51], [1045.71,701.58],
+-            [1050.20,697.02], xy['xiang:lingling:xiangdong'][-1]))
++    xy['bailong'] = np.vstack((xy['bailong'][:-2], xy['jialing_head'][-2]))
+     xy['gong'][-1] = xy['gan_head'][2]
+     xy['sui'] = np.vstack((xy['sui'][:-2], xy['si'][9]))
+     xy['yu'] = xy['yu'][:-1]
+@@ -104,7 +86,6 @@
+     xy['qian'] = np.vstack((xy['qian'][:3], xy['1058 532:1115 501'],
+                             xy['1115 501:1131 503'][1:], xy['1131 503:1145 483'][1:], xy['qian'][-1]))
+     xy['liao'][7] = xy['taizi'][-1]
+-    xy['qian'] = np.insert(xy['qian'], 3, [1218.76, 613.77], axis=0)
+     return {'zhang': first, 'daqing': second}
+
+
+@@ -114,7 +95,7 @@
+     Subdivide long chords by physical length. The same local terrain limits
+     apply on both sides of a tile edge. No runtime or campaign randomness.
+     """
+-    if key in CANALS or key=='yu':
++    if key in CANALS or key in DENSE or key=='yu':
+         return p
+     p = p[np.r_[True, np.linalg.norm(np.diff(p, axis=0), axis=1)>.01]]
+     rng = np.random.default_rng(int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], 'big'))
+@@ -177,7 +158,7 @@
+         p = curves[key]
+         d = station(p)
+         start, end = [row['points'][i][-1] for i in (0,-1)]
+-        widths = [start, end]
++        widths = np.linspace(start, end, 2)
+         if key=='ziya':
+             i,j = [np.argmin(np.linalg.norm(p-q,axis=1)) for q in joins.values()]
+             w = np.interp(d, [0,d[i],d[j],d[-1]], [start,2.56,3.04,3.47])

@@ -1,0 +1,6 @@
+184-02 winter /assets/map-426/winter/eqc-6-3.webp /assets/map-426/winter/eqc-7-3.webp /assets/map-426/winter/eqc-6-4.webp /assets/map-426/winter/eqc-7-4.webp
+198-03 spring /assets/map-426/spring/eqc-6-3.webp /assets/map-426/spring/eqc-7-3.webp /assets/map-426/spring/eqc-6-4.webp /assets/map-426/spring/eqc-7-4.webp
+194-06 summer /assets/map-426/summer/eqc-6-3.webp /assets/map-426/summer/eqc-7-3.webp /assets/map-426/summer/eqc-6-4.webp /assets/map-426/summer/eqc-7-4.webp
+208-10 autumn /assets/map-426/eqc-6-3.webp /assets/map-426/eqc-7-3.webp /assets/map-426/eqc-6-4.webp /assets/map-426/eqc-7-4.webp
+{ stable: true, changed: true, names: '冬冬春春春夏夏夏秋秋秋冬' } 71 stations 乾季 · 今旬 平常 10月の平年値 · 0.2 °C · 7 mm 1旬あたりの降雪確率 20%
+narrow viewport and campaign city sheet OK, no HTTP or page errors

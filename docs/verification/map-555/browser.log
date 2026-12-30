@@ -1,0 +1,7 @@
+start [ 184, 2, 'yellow_turban', 2, 23 ]
+city [184,2,2,true,true,true]
+modal undefined
+bay {"counts":[123,8,7,8],"fields":23,"ships":83,"blocked":0}
+river {"counts":[123,8,7,8],"fields":23,"ships":83,"blocked":0}
+south {"counts":[123,8,7,8],"fields":23,"ships":83,"blocked":0}
+phone {"counts":[123,8,7,8],"fields":23,"ships":83,"blocked":0}

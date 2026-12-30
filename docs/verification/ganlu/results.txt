@@ -1,0 +1,44 @@
+Baseline d05e4a0d10449dbc6b188596b592999def6a5c15 with Ganlu working tree, one browser worker
+Python 3.13.16
+v24.22.3
+..........................................................................................................
+----------------------------------------------------------------------
+Ran 106 tests in 127.339s
+
+OK
+mainland249-01 / Wei / seed 2026 / normal / Python / no AI orders
+1 249 1 1 san14-candidate-0529
+208 254 10 1 san14-candidate-0530
+409 260 5 1 san14-candidate-0530
+May compact save SHA-256 eeb69bf10044f80b8e8d0fa19af23a9e5822c5c6f55c2365f663d96b81f2f1e7
+May after choice {'branch': 'record', 'relation': 0, 'troops': 10000, 'gold': 0, 'grain': 0, 'morale': -10}
+412 260 6 1 san14-candidate-0503
+June historical receipts 1 event id 22628
+June save SHA-256 33202636e12dd433f51513e7b57eab3e025952aebbb86388ea6b596d3d257ff0
+Initial static build and device runs
+{"output": "build/web", "files": 5706, "bytes": 803059798, "commit": "d05e4a0d10449dbc6b188596b592999def6a5c15", "content_sha256": "fdfffdae87ffc62696b587a8ff5649fc6a8ce4e84be5a5c4d0411be04a97cc2a"}
+build/ganlu/interactions.log:Running 2 tests using 1 worker
+build/ganlu/interactions.log:  ✓  1 [desktop-chromium] › docs/verification/ganlu/ganlu.spec.mjs:7:1 › Ganlu decision from an imported Wei campaign (11.4s)
+build/ganlu/interactions.log:  ✓  2 [touch-chromium] › docs/verification/ganlu/ganlu.spec.mjs:7:1 › Ganlu decision from an imported Wei campaign (12.1s)
+build/ganlu/interactions.log:  2 passed (25.5s)
+build/ganlu/browser.log:Running 4 tests using 1 worker
+build/ganlu/browser.log:  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4900:1 › published event backdrops decode from the verified web build (7.3s)
+build/ganlu/browser.log:  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (42.0s)
+build/ganlu/browser.log:  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:4900:1 › published event backdrops decode from the verified web build (7.8s)
+build/ganlu/browser.log:  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (43.0s)
+build/ganlu/browser.log:  4 passed (1.7m)
+After regenerating chapter text and static allowlist
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 21.197s
+
+OK
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+dialogue: all 200 events, 67 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+{"output": "build/web", "files": 5706, "bytes": 803059861, "commit": "d05e4a0d10449dbc6b188596b592999def6a5c15", "content_sha256": "f013190b724824b118838300cdb16f1180907d5215ee2c7620cc85162536fff4"}
+Running 2 tests using 1 worker
+  ✓  1 [desktop-chromium] › docs/verification/ganlu/ganlu.spec.mjs:7:1 › Ganlu decision from an imported Wei campaign (11.5s)
+  ✓  2 [touch-chromium] › docs/verification/ganlu/ganlu.spec.mjs:7:1 › Ganlu decision from an imported Wei campaign (11.8s)
+  2 passed (25.2s)

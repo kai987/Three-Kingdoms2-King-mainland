@@ -1,0 +1,81 @@
+{
+  "mainland184-02": [],
+  "mainland188-06": [
+    "historical_youzhou_pacification"
+  ],
+  "mainland190-01": [
+    "historical_dong_zhuo_coalition"
+  ],
+  "mainland191-10": [
+    "historical_sun_jian_jingzhou"
+  ],
+  "mainland194-06": [
+    "historical_yanzhou_counteroffensive"
+  ],
+  "mainland196-06": [
+    "historical_welcome_han_emperor"
+  ],
+  "mainland198-03": [],
+  "mainland200-01": [],
+  "mainland202-06": [],
+  "mainland207-09": [
+    "historical_three_visits",
+    "historical_wuhuan_expedition"
+  ],
+  "mainland208-10": [
+    "historical_sun_liu_alliance"
+  ],
+  "mainland211-07-tongguan": [
+    "historical_tongguan"
+  ],
+  "mainland212-12": [
+    "historical_yizhou_campaign"
+  ],
+  "mainland215-08": [
+    "historical_hefei"
+  ],
+  "mainland217-07": [
+    "historical_hanzhong_preparation"
+  ],
+  "mainland219-07": [
+    "historical_xiangfan"
+  ],
+  "mainland221-07": [
+    "historical_yiling"
+  ],
+  "mainland225-07": [
+    "historical_nanzhong"
+  ],
+  "mainland227-02": [
+    "historical_memorial"
+  ],
+  "mainland234-02": [
+    "historical_wuzhang"
+  ],
+  "mainland238-01": [
+    "historical_liaodong"
+  ],
+  "mainland249-01": [
+    "historical_gaopingling"
+  ],
+  "mainland263-05": [
+    "historical_wei_invades_shu"
+  ],
+  "mainland279-11": [],
+  "record": [
+    [
+      "historical_arc_fire",
+      "record"
+    ],
+    [
+      "historical_arc_huang",
+      "record"
+    ]
+  ],
+  "diverge": [
+    [
+      "historical_arc_huang",
+      "diverge"
+    ]
+  ]
+}

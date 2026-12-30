@@ -1,0 +1,4 @@
+    Error: browserContext.close: ENOENT: no such file or directory, open 'build/browser-results/.playwright-artifacts-1/traces/ac2b753ffc9fd35fcc1a-231b6f40144100ad25d1-recording8.trace'
+  1 failed
+  9 passed (2.9m)
+Error: http://127.0.0.1:18917/Three-Kingdoms2-King-mainland/ is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.

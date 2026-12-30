@@ -1,0 +1,18 @@
+#test-rates{border:1px solid #dbb676;background:#153632;color:#ffe1aa;font:600 15px/1.35 var(--ui);padding:6px 12px;white-space:nowrap}
+#test-lab{width:min(530px,94vw);height:auto;max-height:92dvh;background:#142d2b;color:#fff1cf;border:3px double #d8b377;padding:18px;font:16px/1.5 var(--ui)}
+#test-lab::backdrop{background:#0c1418b5}
+#test-lab :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:12px}
+#test-lab h2{font:600 22px/1.4 var(--ui);color:#ffdc98;margin:0}
+#test-lab p{font-size:15px;color:#eee0bc;margin:12px 0}
+#test-lab label{display:grid;align-items:center;grid-template-columns:1.1fr 1fr 72px auto;gap:7px;padding:10px 0;border-block-start:1px solid #6c7358}
+#test-lab input{width:100%;min-width:0;accent-color:#e9bb6a}
+#test-lab input[type=number]{color:#ffe8b4;text-align:right;background:#0d201e;border:1px solid #91835b;padding:7px}
+#test-lab button{border:1px solid #bc9a63;color:#ffe7be;background:transparent;padding:7px 13px}
+#test-lab .primary{background:#f1c577;color:#241b10;font-weight:bold}
+#test-lab output{color:#ffbdac}
+#test-lab :focus-visible,#test-rates:focus-visible{outline:2px solid #fff6bf;outline-offset:2px}
+@media(max-width:500px){
+ #test-lab label{grid-template-columns:1fr 70px auto}
+ #test-lab label span{grid-column:1/-1}
+ #test-rates{font-size:13px;padding:5px 7px}
+}

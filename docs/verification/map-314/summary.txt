@@ -1,0 +1,36 @@
+overview 90 openings
+median 57.48 61.32
+parallel 36 48
+max_road_gap 0.0495 0.0498
+max_land 0.2799 0.2999
+dry_spans 0 0
+near % 26.09 28.11
+208 world 449 434 119 57.72 46 1563.804
+
+close 90 openings
+median 64.56 66.29
+parallel 13 21
+max_road_gap 0.0565 0.0614
+max_land 0.2191 0.3781
+dry_spans 0 0
+near % 29.56 32.2
+208 world 411 400 126 64.98 17 1278.753
+
+approaches 90 openings
+median 83.46 83.82
+parallel 1 2
+max_road_gap 0.0652 0.0694
+max_land 0.1997 0.2383
+dry_spans 0 0
+near % 79.86 82.19
+208 world 403 393 316 83.64 1 986.184
+initial residuals {(0.904, 6.921, 902.641, 464.999): 14, (30.324, 7.781, 1164.19, 520.844): 60, (30.157, 8.318, 831.727, 376.654): 30}
+
+handoffs 90 openings
+median 83.45 83.82
+parallel 0 0
+max_road_gap 0.0652 0.0694
+max_land 0.1997 0.2383
+dry_spans 0 0
+near % 79.67 81.93
+208 world 404 394 316 83.63 0 986.161

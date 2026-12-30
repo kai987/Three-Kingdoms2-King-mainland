@@ -1,0 +1,30 @@
+{
+  "base": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+  "input_archive": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+  "original": "raw/paired/release/227-02-870701",
+  "convoy": 260,
+  "original_delivered": 536,
+  "turns": 180,
+  "holdouts": [
+    {
+      "scenario": "227-02",
+      "seed": 880801,
+      "turns": 180
+    },
+    {
+      "scenario": "208-10",
+      "seed": 880802,
+      "turns": 180
+    }
+  ],
+  "opening": "docs/personnel-competition-v3075/opening.json",
+  "gate": "Only implement an off-by-default rule for an actionable, payable missed opportunity with information at that point. Respect original delivery, protected stores, officers, land and sea permissions, travel time and receiving limits. Separate ordinary pre-capture navigation from a later rescue opportunity. Never use later ownership to recommend early docking.",
+  "checks": [
+    "Verify all original 180 post-command world/RNG records",
+    "Audit both direction quotes and actual expense, loading, transit, delivery and capture",
+    "Review the 450 stationary days and each real AI decision; retain all costs and blockers",
+    "Check ordinary and compact saves crossing the sea and waiting, and previous 188, 402, 160, 1638 and 226 cases",
+    "Compare registered independent seeds per real receipt, waiting, hunger, rations, original delivery, and report sample limits",
+    "Gate release on exact PR and main, verify published code and real save-file interaction"
+  ]
+}

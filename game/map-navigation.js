@@ -1,0 +1,248 @@
+/* A presentation-only camera. Zoom is relative to a full, fitted map. */
+'use strict';
+(function(root){
+ const MIN_ZOOM=1,MAX_ZOOM=4,DRAG_THRESHOLD=6;
+ const finite=(value,fallback)=>Number.isFinite(value)?value:fallback;
+ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+ class Camera{
+  constructor(world,width,height,initial={}){
+   if(!world||!(world.width>0)||!(world.height>0)||![world.x??0,world.y??0,world.width,world.height].every(Number.isFinite))throw new TypeError('Invalid map bounds');
+   initial=initial??{};
+   this.world={x:world.x??0,y:world.y??0,width:world.width,height:world.height};
+   this.x=finite(initial.x,this.world.x+world.width/2);this.y=finite(initial.y,this.world.y+world.height/2);
+   this.filling=!!initial.filling;
+   this.maxZoom=Math.max(MIN_ZOOM,finite(world.maxZoom,MAX_ZOOM));
+   this.zoom=clamp(finite(initial.zoom,1),MIN_ZOOM,this.maxZoom);this.resize(width,height);
+  }
+  resize(width,height){
+   this.viewportWidth=Math.max(1,finite(width,1));this.viewportHeight=Math.max(1,finite(height,1));
+   const aspect=this.viewportWidth/this.viewportHeight;
+   this.fitWidth=Math.max(this.world.width,this.world.height*aspect);this.fitHeight=this.fitWidth/aspect;
+   return this.filling?this.fill():this.constrain();
+  }
+  constrain(){
+   const w=this.fitWidth/this.zoom,h=this.fitHeight/this.zoom,b=this.world;
+   this.x=w>=b.width?b.x+b.width/2:clamp(this.x,b.x+w/2,b.x+b.width-w/2);
+   this.y=h>=b.height?b.y+b.height/2:clamp(this.y,b.y+h/2,b.y+b.height-h/2);
+   return this;
+  }
+  snapshot(){return {x:this.x,y:this.y,zoom:this.zoom,...(this.filling?{filling:true}:{})};}
+  box(){return {x:this.x-this.fitWidth/this.zoom/2,y:this.y-this.fitHeight/this.zoom/2,width:this.fitWidth/this.zoom,height:this.fitHeight/this.zoom};}
+  point(u=.5,v=.5){const b=this.box();return {x:b.x+u*b.width,y:b.y+v*b.height};}
+  zoomAt(zoom,u=.5,v=.5,anchor=this.point(u,v)){
+   this.filling=false;this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,this.maxZoom);
+   this.x=anchor.x-(u-.5)*this.fitWidth/this.zoom;this.y=anchor.y-(v-.5)*this.fitHeight/this.zoom;
+   return this.constrain();
+  }
+  panPixels(dx,dy){
+   this.x-=finite(dx,0)*this.fitWidth/this.zoom/this.viewportWidth;
+   this.y-=finite(dy,0)*this.fitHeight/this.zoom/this.viewportHeight;
+   return this.constrain();
+  }
+  focus(x,y,zoom=3){this.filling=false;this.x=finite(x,this.x);this.y=finite(y,this.y);this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,this.maxZoom);return this.constrain();}
+  fill(x=this.x,y=this.y){
+   // Track rotation and the delayed native fullscreen resize until the
+   // user requests a different zoom or a specific destination.
+   this.focus(x,y,Math.max(this.fitWidth/this.world.width,this.fitHeight/this.world.height));
+   this.filling=true;
+   return this;
+  }
+  reset(){return this.focus(this.world.x+this.world.width/2,this.world.y+this.world.height/2,1);}
+ }
+ function sceneMotion(svg,viewport,active,within=()=>true){
+  // Transform the complete rendered scene, including its SVG interaction layer.
+  // Rebase when we leave the cached margin, and settle before the next hit test.
+  let bounds=null;
+  return {
+   active,
+   rect:()=>bounds,
+   move(box,w,h){
+    if(!within(box))return false;
+    const anchor=svg.viewBox.baseVal;
+    const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
+    const over=.27*s;
+    if(s>1.34||dx>w*over||dy>h*over||dx+w*(s+over)<w||dy+h*(s+over)<h)return false;
+    if(!bounds){
+     bounds=svg.getBoundingClientRect();
+     viewport.classList.add('moving');
+    }
+    svg.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    return true;
+   },
+   reset(){
+    if(!bounds)return;
+    bounds=null;
+    svg.style.removeProperty('transform');viewport.classList.remove('moving');
+   }
+  };
+ }
+ function attach(svg,{world,initial,onChange=()=>{},motion}){
+  // Keep click coordinates and the SVG viewBox synchronous outside a drag.
+  // The ordinary map keeps its immediate wheel and pinch feedback.
+  if(!motion&&svg.id==='world-map'&&svg.parentElement?.classList.contains('map-frame')&&
+     svg.ownerDocument.defaultView.requestAnimationFrame){
+   const viewport=svg.ownerDocument.createElement('div');
+   viewport.className='map-viewport';
+   svg.before(viewport);viewport.append(svg);
+   motion=sceneMotion(svg,viewport,()=>pointers.size===1&&gestured&&!pinch);
+  }
+  const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
+  const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
+  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
+  const now=()=>win.performance.now();
+  function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
+  // Accumulate every input delta in world space. Commit only the last
+  // camera of a frame while the scene is moving. Commands, resize
+  // and the end of a drag always expose the final camera synchronously.
+  let frame=null,settle=null;
+  function cancelFrame(){
+   if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
+   if(settle!==null){win.clearTimeout(settle);settle=null;}
+   motion?.reset();
+  }
+  function requestPaint(){
+   if(!motion?.active()||!win.requestAnimationFrame){paint();return;}
+   if(settle!==null){win.clearTimeout(settle);settle=null;}
+   if(frame===null)frame=win.requestAnimationFrame(()=>{
+    frame=null;
+    if(!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
+    else if(!pointers.size){
+     settle=win.setTimeout(paint,125);
+    }
+   });
+  }
+  function local(point){const r=rect();return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
+  function capture(id){try{svg.setPointerCapture(id);}catch{}}
+  function release(id){try{if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}catch{}}
+  function startPinch(){
+   const [a,b]=[...pointers.values()],center={x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2},p=local(center);
+   pinch={distance:Math.max(1,Math.hypot(a.current.x-b.current.x,a.current.y-b.current.y)),zoom:camera.zoom,anchor:camera.point(p.x,p.y)};
+   gestured=true;svg.classList.add('dragging');for(const id of pointers.keys())capture(id);
+  }
+  function down(e){
+   if(settle!==null||(frame!==null&&!pointers.size))paint();
+   if(e.pointerType!=='touch'&&e.button!==0)return;
+   // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
+   // the district below the fingertip, but commit only after gesture checks.
+   const pick=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
+    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset:null;
+   touchedDistrict=pick?.districtHit||pick?.district;
+   if(!pointers.size){gestured=false;suppressUntil=0;}
+   const current={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,{origin:current,current,last:current,dragging:false});
+   if(pointers.size>=2){startPinch();e.preventDefault();}
+  }
+  function move(e){
+   const p=pointers.get(e.pointerId);if(!p)return;
+   p.current={x:e.clientX,y:e.clientY};
+   if(pointers.size>=2){
+    const[a,b]=[...pointers.values()],center=local({x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2});
+    const distance=Math.max(1,Math.hypot(a.current.x-b.current.x,a.current.y-b.current.y));
+    camera.zoomAt(pinch.zoom*distance/pinch.distance,center.x,center.y,pinch.anchor);e.preventDefault();requestPaint();return;
+   }
+   if(!p.dragging&&Math.hypot(p.current.x-p.origin.x,p.current.y-p.origin.y)<DRAG_THRESHOLD)return;
+   p.dragging=true;gestured=true;capture(e.pointerId);svg.classList.add('dragging');e.preventDefault();
+   camera.panPixels(p.current.x-p.last.x,p.current.y-p.last.y);p.last=p.current;requestPaint();
+  }
+  function finish(e){
+   // Transferring implicit touch capture from a child to the SVG bubbles
+   // a loss from that child. The pointer is still dragging on the map.
+   if(e.type==='lostpointercapture'&&e.target!==svg)return;
+   if(!pointers.has(e.pointerId))return;
+   if(frame!==null||motion?.rect())paint();
+   pointers.delete(e.pointerId);release(e.pointerId);pinch=null;
+   if(pointers.size>=2)startPinch();
+   else if(pointers.size===1){const p=[...pointers.values()][0];p.origin=p.last=p.current;p.dragging=gestured;}
+   else{svg.classList.remove('dragging');if(gestured)suppressUntil=now()+700;}
+  }
+  function shouldSuppressClick(e){return e.detail!==0&&(gestured&&pointers.size>0||now()<suppressUntil);}
+  const actions={};
+  function click(e){
+   if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();return;}
+   if(e.detail&&e.pointerType==='touch'){
+    const id=touchedDistrict;
+    touchedDistrict=null;
+    if(id&&actions.district&&svg.hasAttribute('data-districts')){
+     e.preventDefault();e.stopImmediatePropagation();actions.district(id);
+    }else actions.tap?.(e);
+   }
+  }
+  function zoomBy(factor,clientX,clientY,defer=false){
+   if(!(factor>0)||!Number.isFinite(factor))return;
+   const p=Number.isFinite(clientX)&&Number.isFinite(clientY)?local({x:clientX,y:clientY}):{x:.5,y:.5};
+   camera.zoomAt(camera.zoom*factor,p.x,p.y);if(defer)requestPaint();else paint();
+  }
+  function wheel(e){
+   e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
+   zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true);
+  }
+  function resize(){if(motion?.rect())paint();const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
+  function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options));}
+  listen(svg,'pointerdown',down);listen(win,'pointermove',move,{passive:false});listen(win,'pointerup',finish);listen(win,'pointercancel',finish);listen(svg,'lostpointercapture',finish);
+  listen(svg,'wheel',wheel,{passive:false});listen(svg,'click',click,true);
+  const observer=typeof win.ResizeObserver==='function'?new win.ResizeObserver(resize):null;
+  if(observer)observer.observe(svg);else listen(win,'resize',resize);
+  paint();
+  return {
+   actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
+   fill(x,y){resize();camera.fill(x,y);paint();},
+   focus(x,y,zoom=3){camera.focus(x,y,zoom);paint();},reset(){camera.reset();paint();},
+   destroy(){destroyed=true;cancelFrame();for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
+  };
+ }
+ // Work in screen pixels. A hit box growing in world units would swallow
+ // adjacent targets, especially in the central plains at overview zoom.
+ function nearCities(points,x,y,scale,radius=19){
+  return points.map(([id,cx,cy])=>({id,distance:Math.hypot(cx-x,cy-y)*scale}))
+   .filter(p=>p.distance<=radius).sort((a,b)=>a.distance-b.distance).map(p=>p.id);
+ }
+ function bindPicker(nav,svg,points,choose,normalize,aliases=()=>new Map()){
+  const doc=svg.ownerDocument,byId=id=>doc.getElementById(id);
+  const picker=byId('map-picker'),query=byId('map-query'),list=byId('map-matches');
+  const open=ids=>{
+   const options=Array.from(byId('city-jump').options);
+   const byValue=new Map(options.map(o=>[o.value,o])),extra=aliases();
+   const rows=(ids?ids.map(id=>byValue.get(id)):options).filter(Boolean)
+    .map(o=>({id:o.value,name:o.textContent,key:normalize(o.textContent+'|'+(extra.get(o.value)||'')),disabled:o.disabled}));
+   const show=()=>{
+    const key=normalize(query.value);
+    const matches=rows.filter(row=>row.key.includes(key));
+    list.replaceChildren(...matches.map(row=>{
+     const button=doc.createElement('button');
+     button.type='button';button.textContent=row.name;button.disabled=row.disabled;
+     button.onclick=()=>{picker.close();choose(row.id,!!ids);};
+     return button;
+    }));
+    list.scrollTop=0;byId('map-empty').hidden=!!matches.length;
+   };
+   byId('map-search-title').hidden=!!ids;byId('map-near-title').hidden=!ids;
+   query.hidden=!!ids;query.value='';query.oninput=show;
+   query.onkeydown=e=>{
+    if(!e.isComposing&&e.key==='Enter'){e.preventDefault();list.querySelector('button:enabled')?.click();}
+   };
+   show();picker.showModal();
+   (ids?list.querySelector('button:enabled'):query)?.focus();
+  };
+  picker.onkeydown=e=>{
+   if(e.key==='Escape'&&!e.isComposing){
+    e.preventDefault();e.stopPropagation();picker.close();
+   }
+  };
+  byId('map-find').onclick=()=>open(null);
+  byId('map-picker-close').onclick=()=>picker.close();
+  nav.actions.tap=e=>{
+   // The district itself is an exact touch target, even at overview zoom.
+   if(svg.hasAttribute?.('data-districts'))return;
+   if(e.target.closest('.selectable-realm,[data-map-wharf],[data-city-label],[data-road-sign],[data-disaster-city],[data-field-unit]'))return;
+   const rect=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;
+   const scale=rect.width/box.width;
+   if(scale*42>=38)return;
+   const ids=nearCities(points,box.x+(e.clientX-rect.left)/scale,box.y+(e.clientY-rect.top)/scale,scale);
+   if(!ids.length)return;
+   e.stopImmediatePropagation();e.preventDefault();
+   if(ids.length===1)choose(ids[0],true);else open(ids);
+  };
+ }
+ const api={MIN_ZOOM,MAX_ZOOM,Camera,attach,sceneMotion,nearCities,bindPicker};
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.MapNavigation=api;
+})(typeof window==='object'?window:null);

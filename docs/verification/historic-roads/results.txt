@@ -1,0 +1,248 @@
+Python 3.13.16
+v24.18.0
+Verified archive: 2897 objects, 1967165244 bytes
+First water checks (unresolved one-dimensional crossing indexes, zero-based)
+spring detail []
+spring world []
+spring expanded [11]
+summer detail []
+summer world [11]
+summer expanded [3, 11]
+autumn detail []
+autumn world []
+autumn expanded []
+winter detail []
+winter world []
+winter expanded []
+After realignment
+spring detail []
+spring world []
+spring expanded []
+summer detail []
+summer world []
+summer expanded []
+autumn detail []
+autumn world []
+autumn expanded []
+winter detail []
+winter world []
+winter expanded []
+Jhelum sea True
+Chenab sea True
+Ravi sea True
+Beas sea True
+Sutlej sea True
+OK
+30 openings, 420 territory pins, 960 directional march lines
+tests/test_remake_world_chart.cjs
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+OK
+----------------------------------------------------------------------
+Ran 173 tests in 207.376s
+
+OK
+OK tests/test_remake_audio.cjs
+OK tests/test_remake_audio_commands.cjs
+OK tests/test_remake_autosave.cjs
+OK tests/test_remake_battle_command.cjs
+OK tests/test_remake_battle_controls.cjs
+OK tests/test_remake_battle_enhancement.cjs
+OK tests/test_remake_battle_fit.cjs
+OK tests/test_remake_battle_markers.cjs
+OK tests/test_remake_battle_render_cache.cjs
+OK tests/test_remake_battle_scene.cjs
+OK tests/test_remake_battle_view.cjs
+OK tests/test_remake_battlefields.cjs
+OK tests/test_remake_browser_boot.cjs
+OK tests/test_remake_browser_client.cjs
+OK tests/test_remake_browser_scope.cjs
+OK tests/test_remake_browser_snapshot.cjs
+OK tests/test_remake_browser_timings.cjs
+OK tests/test_remake_calendar_ui.cjs
+OK tests/test_remake_capacity_ui.cjs
+OK tests/test_remake_ceremonial_strands.cjs
+OK tests/test_remake_civil_portraits.cjs
+OK tests/test_remake_civil_staff.cjs
+OK tests/test_remake_cloud_recovery.cjs
+OK tests/test_remake_cloud_save.cjs
+OK tests/test_remake_cloud_ui.cjs
+OK tests/test_remake_command_books.cjs
+OK tests/test_remake_company_orders.cjs
+OK tests/test_remake_court_dress.cjs
+OK tests/test_remake_delegation_ui.cjs
+OK tests/test_remake_development_supply_ui.cjs
+OK tests/test_remake_dialogue.cjs
+OK tests/test_remake_diplomacy_ui.cjs
+OK tests/test_remake_duel_appearance.cjs
+OK tests/test_remake_economy_supply_events.cjs
+OK tests/test_remake_equipment.cjs
+OK tests/test_remake_events.cjs
+OK tests/test_remake_facilities.cjs
+OK tests/test_remake_i18n_batches.cjs
+OK tests/test_remake_i18n_runtime.cjs
+OK tests/test_remake_imperial_portraits.cjs
+OK tests/test_remake_journal.cjs
+OK tests/test_remake_library_status.cjs
+OK tests/test_remake_loading_cover.cjs
+OK tests/test_remake_map_actions.cjs
+OK tests/test_remake_map_bank_bends.cjs
+OK tests/test_remake_map_boundaries.cjs
+OK tests/test_remake_map_bridge_fit.cjs
+OK tests/test_remake_map_bridges.cjs
+OK tests/test_remake_map_canal_art.cjs
+OK tests/test_remake_map_chibi.cjs
+OK tests/test_remake_map_chronology.cjs
+OK tests/test_remake_map_coasts.cjs
+OK tests/test_remake_map_corridors.cjs
+OK tests/test_remake_map_detail.cjs
+OK tests/test_remake_map_diannong.cjs
+OK tests/test_remake_map_disasters.cjs
+OK tests/test_remake_map_extent.cjs
+OK tests/test_remake_map_fork_banks.cjs
+OK tests/test_remake_map_fort_sites.cjs
+OK tests/test_remake_map_geography.cjs
+OK tests/test_remake_map_grain.cjs
+OK tests/test_remake_map_harbours.cjs
+OK tests/test_remake_map_history.cjs
+OK tests/test_remake_map_ice.cjs
+OK tests/test_remake_map_junctions.cjs
+OK tests/test_remake_map_military.cjs
+OK tests/test_remake_map_navigation.cjs
+OK tests/test_remake_map_people.cjs
+OK tests/test_remake_map_ramps.cjs
+OK tests/test_remake_map_realms.cjs
+OK tests/test_remake_map_render_cache.cjs
+OK tests/test_remake_map_river_curves.cjs
+OK tests/test_remake_map_road_fit.cjs
+OK tests/test_remake_map_road_merges.cjs
+OK tests/test_remake_map_road_sharing.cjs
+OK tests/test_remake_map_round_bends.cjs
+OK tests/test_remake_map_sailing.cjs
+OK tests/test_remake_map_shore.cjs
+OK tests/test_remake_map_surface.cjs
+OK tests/test_remake_map_survey.cjs
+OK tests/test_remake_map_terrain.cjs
+OK tests/test_remake_map_title_centres.cjs
+OK tests/test_remake_map_topics.cjs
+OK tests/test_remake_map_trails.cjs
+OK tests/test_remake_march_supply.cjs
+OK tests/test_remake_march_worker.cjs
+OK tests/test_remake_mian.cjs
+OK tests/test_remake_observer_rss.cjs
+OK tests/test_remake_officer_choices.cjs
+OK tests/test_remake_officer_controls.cjs
+OK tests/test_remake_officer_paintings.cjs
+OK tests/test_remake_officer_selection.cjs
+OK tests/test_remake_order_confirm.cjs
+OK tests/test_remake_original_ui.cjs
+OK tests/test_remake_placement_ui.cjs
+OK tests/test_remake_portrait_eras.cjs
+OK tests/test_remake_portraits.cjs
+OK tests/test_remake_preview_factions.cjs
+OK tests/test_remake_resupply_ui.cjs
+OK tests/test_remake_rim.cjs
+OK tests/test_remake_road_paths.cjs
+OK tests/test_remake_route_controls.cjs
+OK tests/test_remake_route_geometry.cjs
+OK tests/test_remake_route_options.cjs
+OK tests/test_remake_ruler_oils.cjs
+OK tests/test_remake_save_transfer.cjs
+OK tests/test_remake_siege_ui.cjs
+OK tests/test_remake_soldier_assets.cjs
+OK tests/test_remake_soldier_combat_actions.cjs
+OK tests/test_remake_soldier_combat_assets.cjs
+OK tests/test_remake_soldier_scene.cjs
+OK tests/test_remake_strategy.cjs
+OK tests/test_remake_survey_art.cjs
+OK tests/test_remake_tactic_boundaries.cjs
+OK tests/test_remake_tactic_effects_ui.cjs
+OK tests/test_remake_treasure_transport_ui.cjs
+OK tests/test_remake_treasury.cjs
+OK tests/test_remake_tutorial.cjs
+OK tests/test_remake_view_cache.cjs
+OK tests/test_remake_world_chart.cjs
+----------------------------------------------------------------------
+Ran 6 tests in 27.970s
+
+OK
+preview {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+roads {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+liao {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+luoyang {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+donglai {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+atlas {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+phone {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+Start 1440-zh-Hant-full-oil
+1440-zh-Hant-full-oil true 16 []
+Start 390-zh-Hant-full-oil
+390-zh-Hant-full-oil true 16 []
+Start 320-ja-full-oil
+320-ja-full-oil true 16 []
+Start 1024-zh-Hant-stable-court
+1024-zh-Hant-stable-court true 12 []
+0
+----------------------------------------------------------------------
+Ran 17 tests in 25.741s
+
+OK
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+234-02 1440 42 jinniu chencang baoxie ziwu tangluo yinping micang qishan hanshui anshang wuguan xiaohan hexi zhongdao xindao nandao lulong coast guandu wanluo xuwan zhiguan taihang baixing fukou jingxing feihu puyin jundu ruxu niuzhu yishe minyue wuyi shanyue jingxiang xiaohe qitian mengjin aocang jieting yiling
+234-02 390 39 jinniu chencang baoxie ziwu tangluo yinping micang qishan hanshui anshang wuguan xiaohan hexi lulong coast guandu wanluo xuwan zhiguan taihang baixing fukou jingxing feihu puyin jundu ruxu niuzhu yishe minyue wuyi shanyue jingxiang xiaohe qitian mengjin aocang jieting yiling
+263-05 1280 43 jinniu chencang baoxie ziwu tangluo yinping micang qishan hanshui maoniu anshang wuguan xiaohan hexi zhongdao xindao nandao lulong coast guandu wanluo xuwan zhiguan taihang baixing fukou jingxing feihu puyin jundu ruxu niuzhu yishe minyue wuyi shanyue jingxiang xiaohe qitian mengjin aocang jieting yiling
+0

@@ -1,0 +1,2 @@
+sea edges 67 to 65 shared 57
+GPKG [('seats', 4270), ('ports', 121), ('roads', 484), ('passes', 256), ('crossings', 488), ('piers', 134), ('ferries', 220), ('approaches', 6), ('lanes', 313), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 434), ('valleys', 3)]

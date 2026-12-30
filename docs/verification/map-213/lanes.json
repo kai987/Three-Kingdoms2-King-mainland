@@ -1,0 +1,444 @@
+{
+  "seaLegs": 328,
+  "detoured": 213,
+  "pearlWest": [
+    "nanhai:gaoliang:sea",
+    "explore:nanhai:hepu:sea",
+    "explore:nanhai:jiaozhi:sea",
+    "explore:nanhai:jiuzhen:sea",
+    "explore:nanhai:rinan:sea",
+    "explore:nanhai:zhuya:sea"
+  ],
+  "after": {},
+  "waterways": {
+    "jiangyang:bajun:river": [
+      346
+    ],
+    "bajun:fuling:river": [
+      431
+    ],
+    "fuling:badong:river": [
+      506
+    ],
+    "badong:yidu:river": [
+      118,
+      87,
+      190
+    ],
+    "yidu:nanjun:river": [
+      270
+    ],
+    "nanjun:jiangxia:river": [
+      249,
+      415
+    ],
+    "jiangxia:wuchang:river": [
+      137,
+      127
+    ],
+    "wuchang:qichun:river": [
+      106
+    ],
+    "qichun:lujiang:river": [
+      67,
+      150,
+      285
+    ],
+    "lujiang:danyang:river": [
+      633
+    ],
+    "danyang:wujun:river": [
+      90,
+      178
+    ],
+    "jiangxia:changsha:river": [
+      415,
+      149,
+      161
+    ],
+    "hanzhong:xincheng:river": [
+      257,
+      415,
+      237
+    ],
+    "xincheng:xiangyang:river": [
+      575
+    ],
+    "xiangyang:jiangxia:river": [
+      910,
+      137
+    ],
+    "fufeng:jingzhao:river": [
+      346
+    ],
+    "jingzhao:fengyi:river": [
+      326
+    ],
+    "fengyi:hongnong:river": [
+      326,
+      8
+    ],
+    "hongnong:hedong:river": [
+      75
+    ],
+    "hedong:henan:river": [
+      166
+    ],
+    "henan:henei:river": [
+      89
+    ],
+    "henei:wei:river": [
+      549
+    ],
+    "wei:dongjun:river": [
+      74
+    ],
+    "dongjun:qinghe:river": [
+      259
+    ],
+    "qinghe:pingyuan:river": [
+      295
+    ],
+    "pingyuan:jinan:river": [
+      177
+    ],
+    "shujun:qianwei:river": [
+      248
+    ],
+    "qianwei:nanguang:river": [
+      368
+    ],
+    "nanguang:jiangyang:river": [
+      228
+    ],
+    "jiameng:baxi:river": [
+      183
+    ],
+    "baxi:bajun:river": [
+      471,
+      280
+    ],
+    "lingling:changsha:river": [
+      72,
+      91,
+      238
+    ],
+    "wuling:changsha:river": [
+      257,
+      161
+    ],
+    "wuling:jiangxia:river": [
+      257,
+      149,
+      415
+    ],
+    "linchuan:yuzhang:river": [
+      166
+    ],
+    "yuzhang:poyang:river": [
+      76
+    ],
+    "poyang:lujiang:river": [
+      98,
+      285
+    ],
+    "runan:jiujiang:river": [
+      487,
+      195
+    ],
+    "yulin:cangwu:river": [
+      307
+    ],
+    "cangwu:nanhai:river": [
+      602
+    ],
+    "badong:nanjun:river": [
+      118,
+      87,
+      190,
+      270
+    ],
+    "jiangxia:qichun:river": [
+      137,
+      127,
+      106
+    ],
+    "luling:yuzhang:river": [
+      286,
+      166
+    ],
+    "qiao:jiujiang:river": [
+      113,
+      195
+    ],
+    "fuxian:bajun:river": [
+      472,
+      280
+    ],
+    "guangling:danyang:river": [
+      90
+    ],
+    "guangling:wujun:river": [
+      178
+    ],
+    "chaisang:qichun:river": [
+      67
+    ],
+    "chaisang:lujiang:river": [
+      150,
+      285
+    ],
+    "chaisang:poyang:river": [
+      150,
+      98
+    ],
+    "xicheng:hanzhong:river": [
+      257
+    ],
+    "xicheng:shangyong:river": [
+      415
+    ],
+    "shangyong:xincheng:river": [
+      237
+    ],
+    "yiling:yidu:river": [
+      190
+    ],
+    "yiling:jianping:river": [
+      87
+    ],
+    "yiling:nanjun:river": [
+      190,
+      270
+    ],
+    "jianping:badong:river": [
+      118
+    ],
+    "hengyang:changsha:river": [
+      238
+    ],
+    "hengyang:xiangdong:river": [
+      91
+    ],
+    "xiangdong:lingling:river": [
+      72
+    ],
+    "jincheng:shuofang:river": [
+      1101
+    ],
+    "qiao:xiapi:river": [
+      113,
+      195,
+      265
+    ],
+    "lu:pengcheng:river": [
+      302
+    ],
+    "pengcheng:xiapi:river": [
+      184
+    ],
+    "chenliu:pengcheng:river": [
+      647
+    ],
+    "chenliu:liang:river": [
+      184
+    ],
+    "liang:xiapi:river": [
+      594
+    ],
+    "chenliu:qiao:river": [
+      335
+    ],
+    "yingchuan:ruyin:river": [
+      561
+    ],
+    "ruyin:jiujiang:river": [
+      63,
+      246
+    ],
+    "runan:ruyin:river": [
+      144,
+      204,
+      63
+    ],
+    "hefei:jiujiang:river": [
+      215
+    ],
+    "xiapi:jiujiang:river": [
+      145,
+      162,
+      265
+    ],
+    "xiapi:guangling:river": [
+      145,
+      190
+    ],
+    "xindu:wujun:river": [
+      314,
+      229
+    ],
+    "xindu:kuaiji:river": [
+      314,
+      73
+    ],
+    "xuantu:liaodong:river": [
+      350,
+      100
+    ],
+    "langya:xiapi:river": [
+      310
+    ],
+    "wei:qinghe:river": [
+      161,
+      158
+    ],
+    "qinghe:bohai:river": [
+      433
+    ],
+    "julu:hejian:river": [
+      278
+    ],
+    "hejian:zhangwu:river": [
+      234,
+      164
+    ],
+    "julu:zhangwu:river": [
+      278,
+      370,
+      104
+    ],
+    "zhangwu:yan:river": [
+      104,
+      264
+    ],
+    "yan:yuyang:river": [
+      127,
+      241
+    ],
+    "xindu:liaodong:sea": [
+      314,
+      73,
+      106,
+      146,
+      100
+    ],
+    "xindu:nanhai:sea": [
+      314,
+      73,
+      106
+    ],
+    "xindu:hepu:sea": [
+      314,
+      73,
+      106
+    ],
+    "xindu:jiaozhi:sea": [
+      314,
+      73,
+      106
+    ],
+    "liaodong:lelang:sea": [
+      100,
+      146
+    ],
+    "liaodong:daifang:sea": [
+      100,
+      146
+    ],
+    "liaoxi:liaodong:sea": [
+      146,
+      100
+    ],
+    "zhangwu:liaoxi:sea": [
+      104,
+      178
+    ],
+    "zhangwu:liaodong:sea": [
+      104,
+      178,
+      146,
+      100
+    ],
+    "bohai:liaoxi:sea": [
+      149,
+      178
+    ],
+    "bohai:liaodong:sea": [
+      149,
+      178,
+      146,
+      100
+    ],
+    "bohai:beihai:sea": [
+      149,
+      178
+    ],
+    "jinan:liaodong:sea": [
+      150,
+      146,
+      100
+    ],
+    "jinan:donglai:sea": [
+      150
+    ],
+    "xiapi:liaodong:sea": [
+      351,
+      146,
+      100
+    ],
+    "xiapi:wujun:sea": [
+      351
+    ],
+    "danyang:liaodong:sea": [
+      90,
+      178,
+      35,
+      146,
+      100
+    ],
+    "jianan:danyang:sea": [
+      84,
+      35,
+      178,
+      90
+    ],
+    "jianan:wujun:sea": [
+      84
+    ],
+    "jianan:kuaiji:sea": [
+      84
+    ],
+    "jianan:liaodong:sea": [
+      84,
+      146,
+      100
+    ],
+    "jianan:nanhai:sea": [
+      84
+    ],
+    "jianan:hepu:sea": [
+      84
+    ],
+    "jianan:jiaozhi:sea": [
+      84
+    ]
+  },
+  "jiangsuLand": 3345,
+  "sharedSeaStrokes": 61,
+  "newLinks": 49,
+  "newSeaLegs": 173,
+  "islets": {
+    "penghu": 17,
+    "liuqiu": 3,
+    "batanes": 19
+  },
+  "standards": {
+    "wei": "魏",
+    "shu": "漢",
+    "wu": "吳",
+    "goguryeo": "高",
+    "wuhuan": "烏",
+    "yuan_shu": "仲"
+  },
+  "unadjustedCrossings": 136
+}

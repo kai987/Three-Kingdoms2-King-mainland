@@ -1,0 +1,7 @@
+river-boat 384 262 1 33
+river-guard 400 320 1 30
+sea-junk 416 373 1 40
+sea-tower 448 394 1 41
+quay-ferry 192 186 0 41
+quay-river 288 261 1 55
+quay-sea 416 232 1 43

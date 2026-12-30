@@ -1,0 +1,36 @@
+{
+ "name": "desktop",
+ "timings": [
+  {
+   "version": "4.0",
+   "id": "jinan",
+   "ms": 996.6999999284744
+  },
+  {
+   "version": "3.26",
+   "id": "pingyuan",
+   "ms": 950.7000000476837
+  },
+  {
+   "version": "3.26",
+   "id": "jinan",
+   "ms": 937.8000000715256
+  },
+  {
+   "version": "4.0",
+   "id": "pingyuan",
+   "ms": 943.3999999761581
+  }
+ ],
+ "moving": [
+  "translate3d(64.0002px, 16px, 0px) scale(1)",
+  486.1877136230469,
+  136.00003051757812,
+  1006.8125
+ ],
+ "stats": {
+  "decodes": 1,
+  "paints": 1,
+  "scenes": 7
+ }
+}

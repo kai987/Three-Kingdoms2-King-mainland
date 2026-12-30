@@ -1,0 +1,42 @@
+{"scenarios": 29, "fictional": 6, "historical": 23, "people": 1943, "rulers": 360, "corrections": 129, "chronology": 117, "check": false, "write": true}
+{"scenarios": 29, "fictional": 6, "historical": 23, "people": 1943, "rulers": 360, "corrections": 129, "chronology": 117, "check": true, "write": false}
+{"changes": 686, "chronology": 104, "faction_openings": 111, "fictional": 6, "historical": 23, "new_people": 22, "people": 1083, "scenarios": 29}
+{"changes": 686, "chronology": 104, "faction_openings": 111, "fictional": 6, "historical": 23, "new_people": 22, "people": 1083, "scenarios": 29}
+{"added_source_row_id": "cnblogs-line-0229", "bound_people": 224, "retained": 223, "unbound": 13}
+{"original_records": 237, "bound_people": 221, "unbound_original_records": 16, "policy": "retained_evidence_only; current_campaign_stats_unchanged", "historical_first_import_people": 220, "historical_first_import_audit": {"changed_people": 214, "prior_default_changes": 89, "prior_design_changes": 125, "unchanged_original_values": 6}}
+{"exact": 693, "patterns": 100, "terms": 37, "names": 2552}
+{"locale": "zh-Hant", "phrases": 665, "characters": 3980}
+tests/test_remake_audio.cjs
+audio: shared page mixer and cover/title scene hold, original music and one-shots, bounded loading, alias caching, fallback, mute/disposal and diagnostics passed
+tests/test_remake_audio_commands.cjs
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+tests/test_remake_autosave.cjs
+tests/test_remake_battle_controls.cjs
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+tests/test_remake_battle_enhancement.cjs
+battle enhanced art: 1310720 exact original formation pixels, 18 preserved v1 poses, 90 v1 coats; 1248 independently painted action frames, 14750034 protected coat pixels, 39668525 preserved rider/weapon pixels and 484432 untouched red detail pixels
+tests/test_remake_battle_fit.cjs
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+tests/test_remake_battle_markers.cjs
+original markers:132 native frames, exact atlas bounds, separate commander/palette tiles, effective original types and immutable baseline profiles passed
+tests/test_remake_battle_scene.cjs
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+tests/test_remake_battle_view.cjs
+battle view: live canvas/roster/control reuse, keyed ordering, focus/scroll/details, mode/new-battle reset, neutral missing-receipt fallback and shared read-only semantic feedback passed
+tests/test_remake_battlefields.cjs
+battlefield bindings: 158 explicit city choices, honest source labels, full-grid/path validation, immutable deterministic selection, two metadata reads/no image preload, bilingual labels and bounded failure passed
+tests/test_remake_browser_boot.cjs
+Browser worker boot: fresh manifest, reusable SHA URLs, actual running version, canonical boundaries, verified parallel startup, bounded retries/streams/LRU and unchanged dispatch passed
+tests/test_remake_browser_client.cjs
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and one safe observer recovery passed
+tests/test_remake_browser_scope.cjs
+browser scopes: all 83 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+tests/test_remake_browser_timings.cjs
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+tests/test_remake_calendar_ui.cjs
+Calendar UI: ten-day periods, monthly/yearly rollover, arrival dates and invalid inputs passed
+tests/test_remake_capacity_ui.cjs
+ReferenceError: newCampaignRules is not defined
+    at start (evalmachine.<anonymous>:73:11)
+    at $.onclick (evalmachine.<anonymous>:80:56)
+    at tests/test_remake_capacity_ui.cjs:221:68

@@ -1,0 +1,240 @@
++ export PYTHONPATH=source:game:tests
++ PYTHONPATH=source:game:tests
++ shasum -a 256 -c docs/verification/map-30/geometry.sha256
+game/map-geography.js: OK
+game/map-extent.js: OK
+game/map-registration.js: OK
+game/land-chart.js: OK
+game/world-chart.js: OK
+game/map-geo-bridges.js: OK
+game/assets/map-bridges.json: OK
+game/assets/city-positions.json: OK
+game/config/river-network.json: OK
+game/map-source/atlas-water.json: OK
+game/map-source/road-relief.zlib: OK
+game/assets/map-wide-land.png: OK
+game/assets/map-land.png: OK
++ python3 -B game/build_land_chart.py --check
+World bridges 89 on 41 routes
+457 92 139 51 14
++ node game/build_map_bridges.cjs --geographic --check
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 534,
+  "baked_strokes": 218,
+  "dynamic_strokes": 325,
+  "water_crossings": 406,
+  "unique_bridges": 369,
+  "baked_bridges": 195,
+  "dynamic_bridge_paths": 126,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-261"
+  ],
+  "zangke_fuling": [
+    "bridge-261"
+  ]
+}
++ node game/render_regional_map.cjs --check
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","pixels":[5408,4096],"sourcePixels":[5616,5400],"projection":"laea","anchors":"9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af","preview":"87df39fcc35f9c1bb61e06f7a5bdfa7e83cbe1ccc624f8f6b6e9cc042b5a5a38","forts":{"assets/map-fort-normal.webp":"d1b0610b6e20631d0e53197a4e1752083d4a65b6fd7f5dd5db004767114f7fa6","assets/map-fort-large.webp":"d22803ba3784e5803795310a347905629091c0f53d251c30dc253b3c273ed2f2","assets/map-fort-giant.webp":"d321ff20cb561279b6f771afb3d2b7947f814bf9918317b025816263f044e50d","assets/map-fort-outpost.webp":"73a3d736383b68b36731412c2d851ea0d7bee0ee8ca173e68e8d1e5fd3f25e20"},"inputs":{"campaign_crop.cjs":"30335f91c124ed89cbc9295cebbbf02f34954dcd155877b47436e5f3b4913c21","map-extent.js":"ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801","assets/map-wide.webp":"47907cd85d91407e0689bfec3fa5bc29b71886f5f8c7a7ca7dca8439c7a8e178","render_regional_map.cjs":"13e7de4ef3db6da733235e1adb29a3506d687311f14e7d6875d89d0f194c53c1","config/southern-29.json":"7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25","build_map_relief.py":"1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172","config/atlas-28.json":"8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","build_atlas_water.py":"31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"e93ff4edbd99ac36714eba426e3de481adfa221a492f7cbb6e313b9a68ae5122","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","build_regional_relief.py":"ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2","map-geography.js":"d15474d48a077d3bd6009fe958453a50c63825425326d550433202c86dfef2b8","build_geography.py":"4178e8b9fddea70e8c11e8f2f7ea08dd46da6905c9d57cba2ded1e9aeb09da0f","geographic_routes.py":"335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4","geographic_grid.py":"c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad","config/geographic-216.json":"a79971ea6ff585c10b36c1a0b543c746269a52846fd45239fdb28d6bd065c7e0","map-source/geographic-vectors.json":"2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d","map-source/geographic-tiles.sha256":"c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"},"output":"assets/map-regions.webp","sha256":"8fb657195be68fc4e263dc0f436e9c9c2f6f250118001a19e66a7fd24db066f8","bytes":7168322}
++ node game/render_seasons.cjs --check
+{"bytes":2767752,"sha256":"72e1fa2e03a7ef2f61c2825fa905a4a45a3cb515616780f44919a8ebd0614b04","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"campaign_crop.cjs":"30335f91c124ed89cbc9295cebbbf02f34954dcd155877b47436e5f3b4913c21","map-extent.js":"ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801","assets/map-wide-spring.webp":"48bc31290849687f19fe6b849f5692a0a1b3b351ab8d9c3f8475526dd8d49ea9","assets/map-wide-summer.webp":"ffb7aa617ab23ad669ec70fd0951070d1332412d3871791e1421babfd29914f5","assets/map-wide-autumn.webp":"5dc75a8e9aed9a5273931a2d7ada232bec0529062a71a0bbed3790b583dd9947","assets/map-wide-winter.webp":"3491f8bd9b8ed0b096a89eaaf34379e434792197cc7816794eaac957f128bb68","assets/map-wide-land.png":"9d0cb0f1089bbf5c9a72dae7097e7c390681875140d8a287638eda090709ccba","render_seasons.cjs":"5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","map-geography.js":"d15474d48a077d3bd6009fe958453a50c63825425326d550433202c86dfef2b8"},"outputs":{"assets/map-spring.webp":"1f23598f7d42d48b0079b2d70a0abe8dbf5eb961acd74ea971f1eb34399114f2","assets/map-summer.webp":"56caa35c45315e3981336abcc230d013c7f6763f899c00c75a4c765ccb01843b","assets/map-autumn.webp":"435e1768efb5a004e6baee6c3ad97f545d477504c25713928c53a3ac79352541","assets/map-winter.webp":"c786ed111fe88c473457f1ec48b5055c0bcb1d53f12a109a53a9ca98f948897e","assets/map-land.png":"6d6382aa5e70e4fb63faa2c6da58507886876b0969f9ce73bf3b6002dae2dbbd"}}
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_actions.cjs
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_boundaries.cjs
+{
+  "visits": 4111,
+  "land": 3098998,
+  "guided": 2430760,
+  "before": 1794040,
+  "after": 2245483,
+  "changed": 3992
+}
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_bridges.cjs
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_extent.cjs
+Faction colors: 2855 pairs including 551 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4717915
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4717914
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4717914
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4717914
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4717915
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4717915
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4717913
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4717915
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4717915
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4717913
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4717915
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4717915
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4717914
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4717913
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4717913
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4717913
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4717915
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4717915
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4717915
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4717915
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4717915
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4717915
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4717917
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4717919
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 369
+}
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_geography.cjs
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 369 bridges
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_grain.cjs
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_history.cjs
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_military.cjs
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
++ for f in 'tests/test_remake_map*.cjs' tests/test_remake_road_paths.cjs
++ node tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
++ python3 -B -m unittest test_remake_web_build test_remake_map_presentation
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 59.613s
+
+OK

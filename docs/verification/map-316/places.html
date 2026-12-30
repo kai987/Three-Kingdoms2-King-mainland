@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤壁战役 · 城池与水系核对表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081d1b;color:#f7ebd0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1090px,92%);margin:3vh auto 8vh}a{color:#edcb92;text-underline-offset:4px}
+header,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+small,summary,output{color:#e1bb7b}h1{font:600 clamp(25px,3.5vw,38px) "Kaiti SC",serif;letter-spacing:.08em;margin:.4em 0}
+p{margin:.6em 0}details{padding:.75em 0;border-block:1px solid #735f40;margin-bottom:1.2em}summary{cursor:pointer}
+input,select{max-width:100%;border-radius:3px;background:#10332d;border:1px solid #8b7048;color:inherit;padding:.4em .8em;font:inherit}
+div{overflow:auto;max-height:65vh;margin:14px 0}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:.64em .75em;border-bottom:1px solid #31504a;text-align:left}
+th{position:sticky;top:0;background:#1b3f37;color:#eac58b;font-weight:500}
+td:nth-last-child(-n+3){text-align:right}tbody tr:hover{background:#15352e}
+td:first-child{color:#f8ce8b}td:nth-child(2){color:#c5d7ca}
+footer{color:#b9c7bb;font-size:.91em}
+</style>
+<main>
+<header><small>建安十三年十月　·　赤壁之战　/　Map 3.16</small><a href="./">查看十组实机对照 ↗</a></header>
+<h1>城池与水系核对表</h1>
+<p>全图有 214 个地点，其中 21 处原表存疑，3 处使用代用点。按剧本分期的治所也可能有异说。表中经纬度为定位参考，城图会沿岸稍作避让。</p>
+<details open><summary>历史位置仍有疑问的地方</summary>
+<p>北海仍取剧县附近，平寿、营陵的迁治年代有待核实。朱崖沿用岛上据点，史图另有徐闻说。<a href="https://www.aisixiang.com/data/189384.html">庐江</a>和<a href="https://tgaz.fudan.edu.cn/tgaz/placename/hvd_34528">江夏</a>在魏吴分治时都只保留一个同名据点。</p>
+<p><a href="https://iqh.ruc.edu.cn/old/zglsdlyj/lsdl_lzjj/xqzmddlyj/ce0562770dd44c5e810cea4f9788582b.htm">东汉黄河</a>在千乘境内入海，现图尾段接到较晚的岸线。<a href="https://swj.wuhan.gov.cn/tzdt/jcss/202310/t20231030_2290375.html">汉水入江口</a>与<a href="https://cjournal.hep.com.cn/1000-2383/CN/1159923810020549166">江汉平原古湖群</a>沿用示意画法。本轮保留河流走向。</p>
+</details>
+<form role="search" onsubmit="return false">
+<input type="search" aria-label="搜索城池" placeholder="城名、治所或拼音代号">
+<select aria-label="核对范围">
+<option value="">全部地点</option><option value="原表存疑">原表存疑</option><option value="代用點">代用点</option>
+<option value="見分期考證">按剧本分期</option><option value="外圍示意">外围示意</option><option value="沿用原表定位">沿用原表</option>
+</select><output aria-live="polite"></output></form>
+<div><table><thead><tr><th>城池</th><th>定位依据</th><th>208 年参考</th><th>东经 / 北纬</th><th>原压水</th><th>新压水</th><th>跨剧本最高</th></tr></thead><tbody></tbody></table></div>
+<footer>前两项压水率取赤壁开局全域近景，末列取新版 30 个剧本、90 组地图中的最大值。百分比按城墙下半部与底图水色的重叠面积估算。破折号表示该开局没有建城图像。地点名采用游戏繁体，波浪号标记近似定位或年代。</footer>
+</main>
+<script>
+const rows=/*ROWS*/[];
+const $=s=>document.querySelector(s),pct=n=>n&&n!=='—'?Number(n).toFixed(2)+'%':'—';
+function show(){
+ const q=$('input').value.trim().toLowerCase(),group=$('select').value,body=$('tbody');
+ body.replaceChildren();
+ for(const row of rows){
+  const {p,a,alias}=row;
+  if((group&&p[14]!==group)||!p.concat(alias).join(' ').toLowerCase().includes(q))continue;
+  const tr=body.insertRow();
+  for(const value of [p[1],p[14],p[8]==='—'?p[3]:p[8],(+p[9]).toFixed(2)+' / '+(+p[10]).toFixed(2),pct(a[7]),pct(a[8]),pct(a[5])])tr.insertCell().textContent=value;
+ }
+ $('output').textContent=body.rows.length+' 处';
+}
+$('input').oninput=$('select').onchange=show;show();
+</script>
+</html>

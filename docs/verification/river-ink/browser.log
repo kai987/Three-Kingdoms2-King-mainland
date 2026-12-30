@@ -1,0 +1,25 @@
+preview {
+  network: 'false',
+  layers: undefined,
+  d22: undefined,
+  lane: [ 'inline', '1.2px, 3.4px', 'non-scaling-stroke' ],
+  shared: [ 'none', '1.2px, 3.4px', 'non-scaling-stroke' ],
+  sections: 94,
+  solid: 518950,
+  paired: 2468,
+  missing: 0,
+  bank: 'none'
+}
+campaign {
+  network: 'false',
+  layers: 'history',
+  d22: undefined,
+  lane: [ 'inline', '1.2px, 3.4px', 'non-scaling-stroke' ],
+  shared: [ 'none', '1.2px, 3.4px', 'non-scaling-stroke' ],
+  sections: 94,
+  solid: 518950,
+  paired: 2468,
+  missing: 0,
+  bank: 'none'
+}
+preview, campaign, mobile, survey passed

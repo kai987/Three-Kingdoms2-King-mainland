@@ -1,0 +1,1774 @@
+{
+ "unpaired": [],
+ "game": {
+  "before": {
+   "nodes": 300,
+   "empty": 15,
+   "zero": 7,
+   "duplicate": 0,
+   "edges": 2705,
+   "length": 19356.023
+  },
+  "after": {
+   "nodes": 278,
+   "empty": 0,
+   "zero": 0,
+   "duplicate": 0,
+   "edges": 2687,
+   "length": 18983.838
+  },
+  "routes": {
+   "runs": 507,
+   "changed": 48,
+   "shared_forks": 25
+  },
+  "anchors": 403,
+  "components": 12,
+  "added_water": 0,
+  "cities": 196,
+  "bridges": 410,
+  "water": 138
+ },
+ "setup": {
+  "mainland184-02-0": {
+   "before": {
+    "nodes": 186,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1764,
+    "length": 12019.57
+   },
+   "after": {
+    "nodes": 171,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1751,
+    "length": 11755.718
+   },
+   "routes": {
+    "runs": 390,
+    "changed": 32,
+    "shared_forks": 17
+   },
+   "anchors": 302,
+   "components": 4,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 317,
+   "water": 105
+  },
+  "mainland184-02-1": {
+   "before": {
+    "nodes": 271,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2571,
+    "length": 18556.464
+   },
+   "after": {
+    "nodes": 250,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2555,
+    "length": 18228.425
+   },
+   "routes": {
+    "runs": 473,
+    "changed": 41,
+    "shared_forks": 22
+   },
+   "anchors": 376,
+   "components": 11,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 396,
+   "water": 120
+  },
+  "mainland188-06-0": {
+   "before": {
+    "nodes": 186,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1764,
+    "length": 12019.57
+   },
+   "after": {
+    "nodes": 171,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1751,
+    "length": 11755.718
+   },
+   "routes": {
+    "runs": 390,
+    "changed": 32,
+    "shared_forks": 17
+   },
+   "anchors": 302,
+   "components": 4,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 317,
+   "water": 105
+  },
+  "mainland188-06-1": {
+   "before": {
+    "nodes": 271,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2571,
+    "length": 18556.464
+   },
+   "after": {
+    "nodes": 250,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2555,
+    "length": 18228.425
+   },
+   "routes": {
+    "runs": 473,
+    "changed": 41,
+    "shared_forks": 22
+   },
+   "anchors": 376,
+   "components": 11,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 396,
+   "water": 120
+  },
+  "mainland190-01-0": {
+   "before": {
+    "nodes": 186,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1764,
+    "length": 12019.57
+   },
+   "after": {
+    "nodes": 171,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1751,
+    "length": 11755.718
+   },
+   "routes": {
+    "runs": 390,
+    "changed": 32,
+    "shared_forks": 17
+   },
+   "anchors": 302,
+   "components": 4,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 317,
+   "water": 105
+  },
+  "mainland190-01-1": {
+   "before": {
+    "nodes": 271,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2571,
+    "length": 18556.464
+   },
+   "after": {
+    "nodes": 250,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2555,
+    "length": 18228.425
+   },
+   "routes": {
+    "runs": 473,
+    "changed": 41,
+    "shared_forks": 22
+   },
+   "anchors": 376,
+   "components": 11,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 396,
+   "water": 120
+  },
+  "mainland191-10-0": {
+   "before": {
+    "nodes": 186,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1764,
+    "length": 12019.57
+   },
+   "after": {
+    "nodes": 171,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1751,
+    "length": 11755.718
+   },
+   "routes": {
+    "runs": 390,
+    "changed": 32,
+    "shared_forks": 17
+   },
+   "anchors": 302,
+   "components": 4,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 317,
+   "water": 105
+  },
+  "mainland191-10-1": {
+   "before": {
+    "nodes": 271,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2571,
+    "length": 18556.464
+   },
+   "after": {
+    "nodes": 250,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2555,
+    "length": 18228.425
+   },
+   "routes": {
+    "runs": 473,
+    "changed": 41,
+    "shared_forks": 22
+   },
+   "anchors": 376,
+   "components": 11,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 396,
+   "water": 120
+  },
+  "mainland194-06-0": {
+   "before": {
+    "nodes": 188,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1770,
+    "length": 12058.413
+   },
+   "after": {
+    "nodes": 173,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1757,
+    "length": 11794.561
+   },
+   "routes": {
+    "runs": 392,
+    "changed": 32,
+    "shared_forks": 17
+   },
+   "anchors": 305,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 317,
+   "water": 105
+  },
+  "mainland194-06-1": {
+   "before": {
+    "nodes": 273,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2577,
+    "length": 18595.307
+   },
+   "after": {
+    "nodes": 252,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2561,
+    "length": 18267.269
+   },
+   "routes": {
+    "runs": 475,
+    "changed": 41,
+    "shared_forks": 22
+   },
+   "anchors": 379,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 396,
+   "water": 120
+  },
+  "mainland196-06-0": {
+   "before": {
+    "nodes": 193,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1799,
+    "length": 12293.855
+   },
+   "after": {
+    "nodes": 177,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1783,
+    "length": 12010.132
+   },
+   "routes": {
+    "runs": 398,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 310,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 321,
+   "water": 107
+  },
+  "mainland196-06-1": {
+   "before": {
+    "nodes": 278,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2606,
+    "length": 18830.749
+   },
+   "after": {
+    "nodes": 256,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2587,
+    "length": 18482.84
+   },
+   "routes": {
+    "runs": 481,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 384,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 400,
+   "water": 122
+  },
+  "mainland197-07-0": {
+   "before": {
+    "nodes": 197,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1822,
+    "length": 12394.831
+   },
+   "after": {
+    "nodes": 181,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1806,
+    "length": 12111.108
+   },
+   "routes": {
+    "runs": 402,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 313,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 322,
+   "water": 112
+  },
+  "mainland197-07-1": {
+   "before": {
+    "nodes": 282,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2629,
+    "length": 18931.725
+   },
+   "after": {
+    "nodes": 260,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2610,
+    "length": 18583.816
+   },
+   "routes": {
+    "runs": 485,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 387,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 401,
+   "water": 127
+  },
+  "mainland198-03-0": {
+   "before": {
+    "nodes": 193,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1799,
+    "length": 12293.855
+   },
+   "after": {
+    "nodes": 177,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1783,
+    "length": 12010.132
+   },
+   "routes": {
+    "runs": 398,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 310,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 321,
+   "water": 107
+  },
+  "mainland198-03-1": {
+   "before": {
+    "nodes": 278,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2606,
+    "length": 18830.749
+   },
+   "after": {
+    "nodes": 256,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2587,
+    "length": 18482.84
+   },
+   "routes": {
+    "runs": 481,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 384,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 400,
+   "water": 122
+  },
+  "mainland200-01-0": {
+   "before": {
+    "nodes": 197,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1819,
+    "length": 12396.846
+   },
+   "after": {
+    "nodes": 181,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1803,
+    "length": 12113.123
+   },
+   "routes": {
+    "runs": 403,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 313,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 323,
+   "water": 107
+  },
+  "mainland200-01-1": {
+   "before": {
+    "nodes": 282,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2626,
+    "length": 18933.74
+   },
+   "after": {
+    "nodes": 260,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2607,
+    "length": 18585.83
+   },
+   "routes": {
+    "runs": 486,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 387,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 402,
+   "water": 122
+  },
+  "mainland201-05-0": {
+   "before": {
+    "nodes": 201,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1842,
+    "length": 12497.822
+   },
+   "after": {
+    "nodes": 185,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1826,
+    "length": 12214.099
+   },
+   "routes": {
+    "runs": 407,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 316,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 324,
+   "water": 112
+  },
+  "mainland201-05-1": {
+   "before": {
+    "nodes": 286,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2649,
+    "length": 19034.716
+   },
+   "after": {
+    "nodes": 264,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2630,
+    "length": 18686.806
+   },
+   "routes": {
+    "runs": 490,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 390,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 403,
+   "water": 127
+  },
+  "mainland202-06-0": {
+   "before": {
+    "nodes": 197,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1819,
+    "length": 12396.846
+   },
+   "after": {
+    "nodes": 181,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1803,
+    "length": 12113.123
+   },
+   "routes": {
+    "runs": 403,
+    "changed": 33,
+    "shared_forks": 17
+   },
+   "anchors": 313,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 323,
+   "water": 108
+  },
+  "mainland202-06-1": {
+   "before": {
+    "nodes": 282,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2626,
+    "length": 18933.74
+   },
+   "after": {
+    "nodes": 260,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2607,
+    "length": 18585.83
+   },
+   "routes": {
+    "runs": 486,
+    "changed": 42,
+    "shared_forks": 22
+   },
+   "anchors": 387,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 402,
+   "water": 123
+  },
+  "mainland207-09-0": {
+   "before": {
+    "nodes": 207,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1858,
+    "length": 12648.775
+   },
+   "after": {
+    "nodes": 191,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1843,
+    "length": 12340.777
+   },
+   "routes": {
+    "runs": 415,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 323,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 326,
+   "water": 118
+  },
+  "mainland207-09-1": {
+   "before": {
+    "nodes": 292,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2665,
+    "length": 19185.668
+   },
+   "after": {
+    "nodes": 270,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2647,
+    "length": 18813.484
+   },
+   "routes": {
+    "runs": 498,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 397,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 405,
+   "water": 133
+  },
+  "mainland208-10-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland208-10-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland209-06-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland209-06-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland210-11-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland210-11-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland211-07-tongguan-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland211-07-tongguan-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland212-06-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland212-06-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland212-12-0": {
+   "before": {
+    "nodes": 215,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1898,
+    "length": 12819.129
+   },
+   "after": {
+    "nodes": 199,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1883,
+    "length": 12511.131
+   },
+   "routes": {
+    "runs": 424,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 329,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 331,
+   "water": 123
+  },
+  "mainland212-12-1": {
+   "before": {
+    "nodes": 300,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2705,
+    "length": 19356.023
+   },
+   "after": {
+    "nodes": 278,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2687,
+    "length": 18983.838
+   },
+   "routes": {
+    "runs": 507,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 403,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 410,
+   "water": 138
+  },
+  "mainland215-08-0": {
+   "before": {
+    "nodes": 224,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1928,
+    "length": 12988.18
+   },
+   "after": {
+    "nodes": 208,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1913,
+    "length": 12680.182
+   },
+   "routes": {
+    "runs": 433,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 335,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 334,
+   "water": 130
+  },
+  "mainland215-08-1": {
+   "before": {
+    "nodes": 309,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2735,
+    "length": 19525.074
+   },
+   "after": {
+    "nodes": 287,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2717,
+    "length": 19152.889
+   },
+   "routes": {
+    "runs": 516,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 409,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 413,
+   "water": 145
+  },
+  "mainland217-07-0": {
+   "before": {
+    "nodes": 224,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1928,
+    "length": 12988.18
+   },
+   "after": {
+    "nodes": 208,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1913,
+    "length": 12680.182
+   },
+   "routes": {
+    "runs": 433,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 335,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 334,
+   "water": 130
+  },
+  "mainland217-07-1": {
+   "before": {
+    "nodes": 309,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2735,
+    "length": 19525.074
+   },
+   "after": {
+    "nodes": 287,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2717,
+    "length": 19152.889
+   },
+   "routes": {
+    "runs": 516,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 409,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 413,
+   "water": 145
+  },
+  "mainland219-07-0": {
+   "before": {
+    "nodes": 226,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1940,
+    "length": 13060.013
+   },
+   "after": {
+    "nodes": 210,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1925,
+    "length": 12752.015
+   },
+   "routes": {
+    "runs": 435,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 336,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 337,
+   "water": 130
+  },
+  "mainland219-07-1": {
+   "before": {
+    "nodes": 311,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2747,
+    "length": 19596.907
+   },
+   "after": {
+    "nodes": 289,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2729,
+    "length": 19224.722
+   },
+   "routes": {
+    "runs": 518,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 410,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 416,
+   "water": 145
+  },
+  "mainland221-07-0": {
+   "before": {
+    "nodes": 234,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1953,
+    "length": 13167.49
+   },
+   "after": {
+    "nodes": 218,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1938,
+    "length": 12859.493
+   },
+   "routes": {
+    "runs": 443,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 343,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 133
+  },
+  "mainland221-07-1": {
+   "before": {
+    "nodes": 319,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2760,
+    "length": 19704.384
+   },
+   "after": {
+    "nodes": 297,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2742,
+    "length": 19332.2
+   },
+   "routes": {
+    "runs": 526,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 417,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 148
+  },
+  "mainland225-07-0": {
+   "before": {
+    "nodes": 240,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1959,
+    "length": 13204.201
+   },
+   "after": {
+    "nodes": 224,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1944,
+    "length": 12896.203
+   },
+   "routes": {
+    "runs": 449,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 349,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 140
+  },
+  "mainland225-07-1": {
+   "before": {
+    "nodes": 325,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2766,
+    "length": 19741.094
+   },
+   "after": {
+    "nodes": 303,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2748,
+    "length": 19368.91
+   },
+   "routes": {
+    "runs": 532,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 423,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 155
+  },
+  "mainland227-02-0": {
+   "before": {
+    "nodes": 240,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1959,
+    "length": 13204.201
+   },
+   "after": {
+    "nodes": 224,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1944,
+    "length": 12896.203
+   },
+   "routes": {
+    "runs": 449,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 349,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 140
+  },
+  "mainland227-02-1": {
+   "before": {
+    "nodes": 325,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2766,
+    "length": 19741.094
+   },
+   "after": {
+    "nodes": 303,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2748,
+    "length": 19368.91
+   },
+   "routes": {
+    "runs": 532,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 423,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 155
+  },
+  "mainland234-02-0": {
+   "before": {
+    "nodes": 240,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1959,
+    "length": 13204.201
+   },
+   "after": {
+    "nodes": 224,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1944,
+    "length": 12896.203
+   },
+   "routes": {
+    "runs": 449,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 349,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 140
+  },
+  "mainland234-02-1": {
+   "before": {
+    "nodes": 325,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2766,
+    "length": 19741.094
+   },
+   "after": {
+    "nodes": 303,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2748,
+    "length": 19368.91
+   },
+   "routes": {
+    "runs": 532,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 423,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 155
+  },
+  "mainland235-01-0": {
+   "before": {
+    "nodes": 240,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1959,
+    "length": 13204.201
+   },
+   "after": {
+    "nodes": 224,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1944,
+    "length": 12896.203
+   },
+   "routes": {
+    "runs": 449,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 349,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 140
+  },
+  "mainland235-01-1": {
+   "before": {
+    "nodes": 325,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2766,
+    "length": 19741.094
+   },
+   "after": {
+    "nodes": 303,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2748,
+    "length": 19368.91
+   },
+   "routes": {
+    "runs": 532,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 423,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 155
+  },
+  "mainland238-01-0": {
+   "before": {
+    "nodes": 240,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1959,
+    "length": 13204.201
+   },
+   "after": {
+    "nodes": 224,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1944,
+    "length": 12896.203
+   },
+   "routes": {
+    "runs": 449,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 349,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 340,
+   "water": 140
+  },
+  "mainland238-01-1": {
+   "before": {
+    "nodes": 325,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2766,
+    "length": 19741.094
+   },
+   "after": {
+    "nodes": 303,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2748,
+    "length": 19368.91
+   },
+   "routes": {
+    "runs": 532,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 423,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 419,
+   "water": 155
+  },
+  "mainland249-01-0": {
+   "before": {
+    "nodes": 253,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 1987,
+    "length": 13373.646
+   },
+   "after": {
+    "nodes": 237,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 1972,
+    "length": 13065.648
+   },
+   "routes": {
+    "runs": 462,
+    "changed": 39,
+    "shared_forks": 20
+   },
+   "anchors": 360,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 346,
+   "water": 152
+  },
+  "mainland249-01-1": {
+   "before": {
+    "nodes": 338,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2794,
+    "length": 19910.539
+   },
+   "after": {
+    "nodes": 316,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2776,
+    "length": 19538.355
+   },
+   "routes": {
+    "runs": 545,
+    "changed": 48,
+    "shared_forks": 25
+   },
+   "anchors": 434,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 425,
+   "water": 167
+  },
+  "mainland263-05-0": {
+   "before": {
+    "nodes": 255,
+    "empty": 15,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 2033,
+    "length": 13663.652
+   },
+   "after": {
+    "nodes": 239,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2019,
+    "length": 13337.539
+   },
+   "routes": {
+    "runs": 467,
+    "changed": 43,
+    "shared_forks": 22
+   },
+   "anchors": 361,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 359,
+   "water": 140
+  },
+  "mainland263-05-1": {
+   "before": {
+    "nodes": 340,
+    "empty": 15,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2840,
+    "length": 20200.546
+   },
+   "after": {
+    "nodes": 318,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2823,
+    "length": 19810.246
+   },
+   "routes": {
+    "runs": 550,
+    "changed": 52,
+    "shared_forks": 27
+   },
+   "anchors": 435,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 438,
+   "water": 155
+  },
+  "mainland279-11-0": {
+   "before": {
+    "nodes": 272,
+    "empty": 17,
+    "zero": 1,
+    "duplicate": 0,
+    "edges": 2082,
+    "length": 13942.284
+   },
+   "after": {
+    "nodes": 254,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2069,
+    "length": 13598.626
+   },
+   "routes": {
+    "runs": 482,
+    "changed": 47,
+    "shared_forks": 24
+   },
+   "anchors": 373,
+   "components": 5,
+   "added_water": 0,
+   "cities": 160,
+   "bridges": 361,
+   "water": 152
+  },
+  "mainland279-11-1": {
+   "before": {
+    "nodes": 357,
+    "empty": 17,
+    "zero": 7,
+    "duplicate": 0,
+    "edges": 2889,
+    "length": 20479.177
+   },
+   "after": {
+    "nodes": 333,
+    "empty": 0,
+    "zero": 0,
+    "duplicate": 0,
+    "edges": 2873,
+    "length": 20071.334
+   },
+   "routes": {
+    "runs": 565,
+    "changed": 56,
+    "shared_forks": 29
+   },
+   "anchors": 447,
+   "components": 12,
+   "added_water": 0,
+   "cities": 214,
+   "bridges": 440,
+   "water": 167
+  }
+ }
+}

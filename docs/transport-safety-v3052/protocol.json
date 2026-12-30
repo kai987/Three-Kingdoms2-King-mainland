@@ -1,0 +1,556 @@
+{
+  "product": "V3.0.5.2",
+  "state": "formal_protocol_before_formal_outcomes",
+  "start": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+  "diagnostic_plan": {
+    "commit": "ad0e1f72320e32891ca3cd2fee2aa4d910ecc8d8",
+    "sha256": "b8366e6fe812b8af46c47732b3c8ec216d29af1a21c305670679545c8b5695e6",
+    "results_identity_sha256": {
+      "211": {
+        "ordinary": "e24466dc2bbcefd0d054af24bf65c2c98ae72fdc602b568b913952859f5c5dcd",
+        "candidate": "86edb55e670cf7a7921845d4422febeb023f32987261c7d00eb491025bb596d5"
+      },
+      "212": {
+        "ordinary": "c5c3c49161ecf271b97e481c861b771468c9b97faeefd7c243ea1206a2438f08",
+        "candidate": "8dfba273fe2b094cb6721455e313c918ea4219416b32884b1fd10f7babdc00c5"
+      }
+    }
+  },
+  "references": {
+    "v305": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+    "v3051": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+    "stable": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "B0_execution": "57939de908562d7a0f6e3ae06f24100642755dc9"
+  },
+  "selection": {
+    "policy": "costed_custody",
+    "clauses": [
+      "lawful local receipt when projected home cargo does not exceed rations",
+      "funded home in the same lawful exit corridor when refuge fits the independent bag and safe continuation preserves more grain than the entire movement charge"
+    ],
+    "why": "The 211 differential is a lawful missed local receipt with an avoidable ration/cargo cost, with reduced short-window field hunger. The 212 action reconstructed the stable actual home posting and date from the same entry. Its 12-turn aggregate field gap did not change; it is an explicitly unproven long-window economic claim. No post-diagnosis threshold tuning.",
+    "entry_resolution": [
+      "211 same state b6ec9ab3a392… home projected 13902, provisions 15110, local chosen",
+      "212 same state 3bdc58c8337c… refuge cost 388 vs bag 837, home provisions 1394, predicted cargo 4838, home chosen"
+    ]
+  },
+  "version_policy": {
+    "off": "unchanged, feature not in new saves by default",
+    "305": "exact old",
+    "3051": "existing custody and receipts unchanged",
+    "3052": "new automatic choice, same semantics in safety and full, full also old limited road rescue",
+    "event_schema": 2,
+    "migration": "none"
+  },
+  "classification": {
+    "business": [
+      "source/remake/route_safety.py opted-in automatic selection"
+    ],
+    "diagnostics": [
+      "route safety observed reasons",
+      "source/remake/route_observation.py",
+      "travel, battle supply, surrender observation call sites"
+    ],
+    "interface": [
+      "game/app.js experimental new campaign version selection and localized labels; preserves stored version"
+    ],
+    "independent": [
+      "tools/economy-balance/v3052_*.py source-independent ledger checks"
+    ],
+    "test": [
+      "targeted tests plus exact-SHA full CI with publish=false"
+    ]
+  },
+  "base_options": {
+    "starts": 15,
+    "planned_turns": 1080,
+    "workers_max": 4,
+    "base_options": {
+      "economy_rules_version": 2,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "weather_rules_version": 23,
+      "weather_forecast_version": 231,
+      "transport_emergency_rules_version": 222
+    },
+    "disabled": [
+      "transport_coordination_rules_version",
+      "transport_capacity_rules_version",
+      "transshipment_rules_version",
+      "transport_infrastructure_rules_version",
+      "exceptional_cold_wave"
+    ],
+    "short_case": "Report separately, only equal exposure and complete 72-turn arms qualify for 24-month admission. Technical or raw evidence failure stops the affected set."
+  },
+  "game_inputs_sha256": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "matrix": [
+    {
+      "id": "B0-184-02-2026-211",
+      "group": "B0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-184-02-2026-211",
+      "group": "B1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-184-02-2026-211",
+      "group": "B2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-207-09-2034-211",
+      "group": "B0",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-207-09-2034-211",
+      "group": "B1",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-207-09-2034-211",
+      "group": "B2",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-208-10-2026-211",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-208-10-2026-211",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-208-10-2026-211",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-208-10-2026-212",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-208-10-2026-212",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-208-10-2026-212",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B0-263-05-2026-211",
+      "group": "B0",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "reused"
+    },
+    {
+      "id": "B1-263-05-2026-211",
+      "group": "B1",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    },
+    {
+      "id": "B2-263-05-2026-211",
+      "group": "B2",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72,
+      "identity": "new_run"
+    }
+  ],
+  "matrix_references": {
+    "v305": {
+      "B0-184-02-2026-211": {
+        "identity_sha256": "82283917ccd393eef19533a63737cdb5493b972be08a0e9cc87de73d36f17d84",
+        "opening_sha256": "e07249b5e36e623ae99d60d1cc1b363edf675f9a7ccf434ba100f42379cf8860",
+        "commands_sha256": "22ff30acb6813e9a6fc9f00ec476a707a8e98e1b2bfff72b7e9d475d7cdb09e1"
+      },
+      "B0-207-09-2034-211": {
+        "identity_sha256": "d815750729f46788244939ddaa387e596d8ce6c59767048096d82b6382565da7",
+        "opening_sha256": "f133263c0ebf5cafdb72f924157d7cc5518552b9ba67effa191b98d001fa5e81",
+        "commands_sha256": "3d15fee71afe6997edcde9567f780bca9635ae804191c78ab1bf31bd2bb4d228"
+      },
+      "B0-208-10-2026-211": {
+        "identity_sha256": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2",
+        "opening_sha256": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01",
+        "commands_sha256": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd"
+      },
+      "B0-208-10-2026-212": {
+        "identity_sha256": "79bf6a9dfb7d09a4ac03d2105554c420807f71308960b2e4c37a36b5fcab20e7",
+        "opening_sha256": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+        "commands_sha256": "14f429ef0159a9c8b17232871559d974bec628e587c511b46a3d01c3269cb70e"
+      },
+      "B0-263-05-2026-211": {
+        "identity_sha256": "0716ba47c3c87b9fc9efa6d3ec52de001da8e64a1a116790f19b360371ee84d3",
+        "opening_sha256": "5caaeb49a25c995b812b7aeae57dec2d583886f4c7510102b9e6113e9b1971c9",
+        "commands_sha256": "b1db5e0c0473976b933a541360a006481e799a26772cd262f1c07ce8cfa2764d"
+      },
+      "B1-184-02-2026-211": {
+        "identity_sha256": "7db51ca457d3db3121f3671518bee999929fd290561bb2d1475f217c0d1f3157",
+        "opening_sha256": "c267add7b154947c9448ef0fc1dc108911e9f3579ccfe6890866ad434e0f111b",
+        "commands_sha256": "398eeef2a94d543de12d8b3c0722735f2b97c607a373d7e2b7f993d342221f0b"
+      },
+      "B1-207-09-2034-211": {
+        "identity_sha256": "965ee6f4c98219ae6cfdba6de00309883380baeab8cb919e291fb556a2dbbec7",
+        "opening_sha256": "a6c71557d5f89e2f0a3a7044f7e844b5fbb851892a9616928ab27bb3b6bffb99",
+        "commands_sha256": "46ddcebacd98068c43e0b81649cefb2ff5def200f4af6a0cb707847dc1e977f7"
+      },
+      "B1-208-10-2026-211": {
+        "identity_sha256": "488bc09ed37ca914394107dd2f9fc211296390065f9e5b80663b65ed17e98bd8",
+        "opening_sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+        "commands_sha256": "5b9e6adc9197772592bfb5a7dc538cbbd4387641258c541886ca9eb92010875e"
+      },
+      "B1-208-10-2026-212": {
+        "identity_sha256": "17ba0fc4e33424811241e7a5816c61db3de139fe30c8f5d305cf50eefbd21f91",
+        "opening_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+        "commands_sha256": "34286f2c6506100c4bf7822497a2f3e109ad023c8ffd40937950f333d7eb34f9"
+      },
+      "B1-263-05-2026-211": {
+        "identity_sha256": "82e4b42aa21491c240ecc87707607a173aa6eb90244e4d0ebaa18d8279f693b4",
+        "opening_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+        "commands_sha256": "2864b15fb1bb47b866e1ec521b37659f9657aa407c9be0536463a5fd8ecae5ad"
+      },
+      "B2-184-02-2026-211": {
+        "identity_sha256": "2c1a6d9435127a596eaf665f343b8e1341314bc47cdeb1c1b10d46e1ec89fbcf",
+        "opening_sha256": "9374d8fddd1af99279143d3716306e710630555656bbf9f639f3beed829fe9ed",
+        "commands_sha256": "fc56e955c4e2fcb8220d65732d16de5aef4e473d9c123e96cd96a200d0e73cb2"
+      },
+      "B2-207-09-2034-211": {
+        "identity_sha256": "09a6efc3b4121c7262c460f5cafe53720b861e80802d286847399fd463ea86fe",
+        "opening_sha256": "1d1ed4d230142614137f0cac168a260e15cdc08143d9c83fdba4767930f6b4c4",
+        "commands_sha256": "5fdacd8296d02288dcbacd22c19453f7d1bd22b1c4a0254a82340e84ba9581d5"
+      },
+      "B2-208-10-2026-211": {
+        "identity_sha256": "b89bbe9067d2670485f60f13e13da7d2f932dbb5a0578cd704de4e2c239be766",
+        "opening_sha256": "3a383988bd3cea2ddf0aaf57840e064e070a9e5d5178c34edd74b374463dccad",
+        "commands_sha256": "d1f9a6b01d933b35f50d64de04365e2bfd0bd682e24020a9342d1a8a25cade0a"
+      },
+      "B2-208-10-2026-212": {
+        "identity_sha256": "566b657d35940287387dd23bbae6e8969265ac88f32d8a83117368b60867ad49",
+        "opening_sha256": "540088d57b28751618cbedc34ba1a33b204536c191990b36e412d04fe4b00e03",
+        "commands_sha256": "92341134b9107e3a9bd8189e1679e59e2811940a9bacaf639a3ed1e672bebcdf"
+      },
+      "B2-263-05-2026-211": {
+        "identity_sha256": "91de6ec7294fe05d05e486b69a6c6c9b8fccb1a9af5041868215cb4bc2c7431a",
+        "opening_sha256": "624f6f0d52172bb4eb1663d6099a19ababc4f818d57130cb963df17af79126c4",
+        "commands_sha256": "183928b9984909f8637841b8c047185f1eec41906d52751f63123cfb0b4a3d36"
+      }
+    },
+    "v3051": {
+      "B1-184-02-2026-211": {
+        "identity_sha256": "bb0dddbde834fe40443aa771c23912cc07766b07934eb1cf51018c17ce64eb79",
+        "opening_sha256": "71338772b20a3a372b8f2e63ada003785b760f1436895783008dc8b042a84163",
+        "commands_sha256": "81642cdc2dd6c82c0d421c20f0357327ceac79d02f3cdd3754496f2f61f93a68"
+      },
+      "B1-207-09-2034-211": {
+        "identity_sha256": "23c301d3c6a57eaced72360a5eac8852480bce4633f962b503046b9ab574156b",
+        "opening_sha256": "be427c9c1cdcbb6ae3d795ca2d4b5e2b3e978ecad9f353dd442cc26b3a7e3a5c",
+        "commands_sha256": "529422495e1d8f55ff0c58e267637624cdd2c07ac03f9a53291862f74b3af070"
+      },
+      "B1-208-10-2026-211": {
+        "identity_sha256": "7be8cadfbc1363aa95720cb0b2160ac5c7c3706b04fa1085742187dfe653fe02",
+        "opening_sha256": "a815da26b3b76c27450c2ff8da44168acb8b883b0051f87989234e0655e1d3d4",
+        "commands_sha256": "50fb749e116a4fed19180e415b2a019d6bd3dd4670c8d0b34731b267634ffa28"
+      },
+      "B1-208-10-2026-212": {
+        "identity_sha256": "49934a05d16df526504c761ed9845cfd3cd21e0e880164271a35831bd0e4a841",
+        "opening_sha256": "7b173c463ac58c7edee70d1678ef20d8396505fa823eb1a967a6d2bfa9df3b75",
+        "commands_sha256": "60d8edf07934df1fdb17755be61ee2c962242414c05368570673a8d4fd3d88f2"
+      },
+      "B1-263-05-2026-211": {
+        "identity_sha256": "e86d3da804fabc13ba74095a76fd99551b04aa6d0c25c7934507a6d5525ea093",
+        "opening_sha256": "37c496ba33eaff4a37f1f297c90af0ddd08a952f06062f171f6d20724955bff5",
+        "commands_sha256": "052e085a34e49704ba440a107cd66a20dcd3ec06d7b78ce18948e2507004a91c"
+      },
+      "B2-184-02-2026-211": {
+        "identity_sha256": "e4efee94df39b993901e8ed07d1f188dc3ed39694ec882bc985250b612eb6ea6",
+        "opening_sha256": "8d61f6a3fe45f85adc436b6cd94151afbc15dae8578df320152c35a7e5d3caf6",
+        "commands_sha256": "65db13546700d1d915313199e707196a04234f7147f44e7ec1e1e2b2929ad72c"
+      },
+      "B2-207-09-2034-211": {
+        "identity_sha256": "a155b9ddd95f61a44a0486e11cd810b9c9118871e16e3f72246c1590665633e3",
+        "opening_sha256": "069013a370f14d37ddc5e449349027ff0be79abd5fd51d40d95ff2d2f972d584",
+        "commands_sha256": "8eb7290d6f4e2b82c981acb26d14bb6c6ea1b8e92c64a29632a748a8d831de50"
+      },
+      "B2-208-10-2026-211": {
+        "identity_sha256": "e5582228bd7ec3d07ed381f783cee58e48a7dbad623ff189841b48391fdbaf3c",
+        "opening_sha256": "4bad8cf9fa244d49a5722deae246390ac5ae190c6aaecd730ce708a23b88aa5f",
+        "commands_sha256": "864d5220dc1292819ba8edd3dbf13bd9eb7a4d5df5273009dc5f551d970db072"
+      },
+      "B2-208-10-2026-212": {
+        "identity_sha256": "5e1349faed36d19bc0f43af3f8d81a45429d69eff8d8e6da49502784ca5b26d3",
+        "opening_sha256": "bedbb07d98ae9cbd7c839d46160db6cea3b208eb1bebd1cefa05bc40e181991e",
+        "commands_sha256": "d0249221d1559369de050e922a8e4460db454cf168753794e9700624b4c685ae"
+      },
+      "B2-263-05-2026-211": {
+        "identity_sha256": "326ffd70589936db086a8ccf25c69d046629a9a3490ad7fb11d9531a03d2603b",
+        "opening_sha256": "1179d4523014ca0b60aae2433149124dd38415fb25dc23b59222619daa445ff1",
+        "commands_sha256": "9220f279dbf480e838813c76543144d156a878020cc052a78671d6a8c699fd10"
+      }
+    }
+  },
+  "supplement": {
+    "identity": "supplemental_replay",
+    "group": "old B2",
+    "runs": 5,
+    "turns_each": 72,
+    "check": "all committed full state hashes and RNG/draws against exact original; old raw never modified",
+    "ends": "fixed old endpoint CSV, 19 original requests, 14 removal/transfer, 4 open, 1 prior convoy returned; no tail planned"
+  },
+  "fixed": {
+    "inputs": {
+      "chibi-long": {
+        "file": "inputs/original-v3042/fixed/chibi-long.json.gz",
+        "sha256": "76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9",
+        "turn": 393,
+        "stop": 402,
+        "scenario": "208-10",
+        "strategy": 211,
+        "seed": 2026
+      },
+      "convoy-1228": {
+        "file": "inputs/original-v3042/fixed/convoy-1228.json.gz",
+        "sha256": "96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50",
+        "turn": 406,
+        "stop": 415,
+        "scenario": "208-10",
+        "strategy": 211,
+        "seed": 2026
+      },
+      "convoy-219": {
+        "file": "inputs/original-v3042/fixed/convoy-219.json.gz",
+        "sha256": "b42c78f15b337fc62ad9c78d5ab73e9a5b99a5a7c89a4269b10937597667f960",
+        "turn": 122,
+        "stop": 131,
+        "scenario": "207-09",
+        "strategy": 211,
+        "seed": 2034
+      },
+      "yellow-212-winter": {
+        "file": "inputs/original-v3042/fixed/yellow-212-winter.json.gz",
+        "sha256": "7a23d58373770c32fb021ddc25bf734e6847598ac6694192342d39edffa33a85",
+        "turn": 33,
+        "stop": 42,
+        "scenario": "184-02",
+        "strategy": 212,
+        "seed": 2026
+      },
+      "yellow-long": {
+        "file": "inputs/original-v3042/fixed/yellow-long.json.gz",
+        "sha256": "90a26b2663246c03d7bc413c3c12bed5f8e0d19dee739f2fb3e85c3dd6a41837",
+        "turn": 401,
+        "stop": 410,
+        "scenario": "184-02",
+        "strategy": 211,
+        "seed": 2026
+      }
+    },
+    "reference_sha256": {
+      "inputs/original-v3042/reference/spatial-grain-capability-funnel.csv": "58cf3574addebc812700ac6fa167452c8337002beb88b54662b344c78a4875cf",
+      "inputs/original-v3042/reference/source-task-blockers.csv": "ad5bd62d87be4e7fe59c64841a606dacaa4e9fdc4b70eec144085c342789942e"
+    },
+    "reuse_B0": true,
+    "rerun": [
+      "B1",
+      "B2"
+    ],
+    "targets_per_arm": 89,
+    "observed_targets": 88,
+    "return_slots": 23
+  },
+  "history": {
+    "inputs": {
+      "3634": {
+        "file": "raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz",
+        "sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+        "turn": 715,
+        "stop": 727,
+        "scenario": "208-10",
+        "owner": "liu_zhang",
+        "kind": "convoy",
+        "id": 3634
+      },
+      "1860": {
+        "file": "inputs/original-v3042/historical/1860.json.gz",
+        "sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4",
+        "turn": 621,
+        "stop": 633,
+        "extended_stop": 639,
+        "scenario": "208-10",
+        "owner": "liu_zhang",
+        "kind": "convoy",
+        "id": 1860
+      },
+      "111": {
+        "file": "inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz",
+        "sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472",
+        "turn": 60,
+        "stop": 67,
+        "scenario": "263-05",
+        "owner": "shu",
+        "kind": "march",
+        "id": 111
+      },
+      "fixed_expected": 89,
+      "return_expected": 23,
+      "unavailable_history": [
+        "126",
+        "1685",
+        "1706",
+        "1723",
+        "1902",
+        "2095",
+        "3634-concurrency-only"
+      ]
+    },
+    "rerun": [
+      "B1",
+      "B2"
+    ],
+    "reuse_B0": true,
+    "scope": [
+      "3634",
+      "1860",
+      "111"
+    ]
+  },
+  "controlled": {
+    "cases": [
+      "safety_jiameng",
+      "safety_guangling_211",
+      "safety_guangling_212",
+      "580/291"
+    ],
+    "backends": [
+      "python",
+      "rust"
+    ],
+    "preserve": [
+      "old 305 exact from original controlled input",
+      "old 3051 complete replay prefix and legacy receipt",
+      "3052 observe on/off and compact/regular at public controlled reuse boundaries",
+      "existing observer rollback"
+    ]
+  },
+  "comparisons": {
+    "against": [
+      "historical stable B0",
+      "same arm V305",
+      "same arm V3051",
+      "same-candidate B2-B1"
+    ],
+    "thresholds": {
+      "unfavorable_quantity_increase": 0.2,
+      "strict": true,
+      "absolute_zero_to_positive": true,
+      "rate_drop_percentage_points": 5,
+      "small_faction_survival_drop_percentage_points": 10,
+      "winter_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "performance": {
+    "backends": [
+      "rust"
+    ],
+    "repeats": 10,
+    "fresh_process_per_sample": true,
+    "warmup_turns": 1,
+    "measured_turns": 3,
+    "absolute_p95_cpu_seconds": {
+      "fixed": 3,
+      "active": 10
+    },
+    "peak_mib": 512,
+    "relative_cpu_alert_strict": 0.3,
+    "scopes": [
+      "Badong lawfully receive",
+      "Guangling start/keep return",
+      "Jiameng custody protection",
+      "real active planner/candidates and committed transitions observer on/off",
+      "north snow and late-Chibi unaffected reference with same-machine current workload where applicable"
+    ],
+    "natural_peak_note": "Independent high water per fresh process. RSS probe budget applies only to the probes."
+  },
+  "matrix_gate": "After candidate actual selection, technical/save and original supplement/fixed independent checks; on economic warnings preserve all frozen outcomes.",
+  "not_run": [
+    "five-year",
+    "twenty-year",
+    "holdout",
+    "production deployment"
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山河圖誌　地圖 3.6 實機對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b1b;color:#f8eacb;font-family:Georgia,"Kaiti TC",serif}main{max-width:1344px;margin:auto;padding:18px 20px 40px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #896d40;padding-bottom:12px}h1{font-size:25px;letter-spacing:.1em;color:#f8db9d;line-height:1.25;margin:0 auto 0 0}nav{margin:14px 0}button,select,a{font:inherit;font-size:16px;text-decoration:none;color:#ebd6b2;padding:7px 13px;border:1px solid #886f46;background:#0c2b29;cursor:pointer;border-radius:2px}
+button:hover,a:hover,select:hover{border-color:#e8be7d}button[aria-pressed=true]{background:#e6c58b;color:#1b241b}
+#scene{max-width:100%;width:fit-content;margin:auto;position:relative;outline:1px solid #c09c5b;--split:45%}
+img{display:block;max-width:100%;max-height:calc(100svh - 228px);min-height:180px;object-fit:contain;user-select:none}
+#prior{width:100%;height:100%;position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0;touch-action:pan-y}
+#scene:focus-within{outline:2px solid #edc073}
+#bar{position:absolute;left:var(--split);top:0;bottom:0;box-shadow:0 0 5px #160f02;border-left:2px solid #ffe2ac}
+#bar:before{content:"◂ ▸";white-space:nowrap;position:absolute;top:50%;left:0;transform:translate(-52%,-50%);padding:7px 8px;background:#132625;border:1px solid #f7df98;color:#f7df98;border-radius:50%}
+p{font-size:16px;line-height:1.6;margin:12px 0 4px}footer{justify-content:center;margin-top:14px}#tip{color:#cbb78e;font-size:14px}#game{margin-left:auto}
+@media(max-width:650px){main{padding:14px 10px}h1{font-size:21px}button,select,a{font-size:14px;padding:7px}nav{gap:5px}img{min-height:0}#tip{width:100%;text-align:center}}
+section{border-top:1px solid #72502d;margin-top:24px}h2{color:#e7c079;font-size:19px;letter-spacing:.14em}
+#refs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#refs img{height:auto;width:100%;min-height:0;max-height:none}figure{margin:0}
+figure a{display:block;padding:0}figcaption{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+@media(max-width:720px){#refs{grid-template-columns:auto}#game{font-size:13px}h1{font-size:18px}nav{justify-content:center}}
+</style>
+<main>
+<header><h1>山河圖誌　地圖 3.6</h1><a id="game" href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">進入遊戲 ↗</a></header>
+<nav aria-label="取景位置"><button data-view="xu">許昌</button><button data-view="yang">江陵</button><button data-view="grand">全圖</button><button data-view="same">遠近景同位對照</button><select aria-label="更多取景"></select><a id="full" target="_blank" rel="noopener">查看新版原圖 ↗</a></nav>
+<div id="scene"><img id="latest" alt="地圖 3.6"><img id="prior" alt="地圖 3.5"><i id="bar"></i><input type="range" min="0" max="100" value="45" aria-label="舊圖顯示比例"></div>
+<footer><button data-pos="100">3.5 舊版</button><button data-pos="45">拖動對照</button><button data-pos="0">3.6 新版</button><span id="tip">左側為舊版，右側為新版。拖動分界線或使用方向鍵。</span></footer>
+<p id="note"></p>
+<section aria-labelledby="reference"><h2 id="reference">美術概念稿</h2><div id="refs">
+<figure><a target="_blank" rel="noopener" href="grand-concept.png"><img alt="勢力總覽概念稿" src="grand-concept.png"></a><figcaption>勢力總覽 <button data-view="grand">對應實機 ↑</button></figcaption></figure><figure><a target="_blank" rel="noopener" href="xu-concept.png"><img alt="許昌近景概念稿" src="xu-concept.png"></a><figcaption>許昌近景 <button data-view="xu">對應實機 ↑</button></figcaption></figure><figure><a target="_blank" rel="noopener" href="yang-concept.png"><img alt="江陵近景概念稿" src="yang-concept.png"></a><figcaption>江陵近景 <button data-view="yang">對應實機 ↑</button></figcaption></figure>
+</div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const views={
+ xu:['許昌 · 中原','查看城門前的土路、城腳林叢、河岸碎石和中原的麥田。'],
+ same:['遠近景 · 同一視框','左側使用縮小的遠景底圖，右側使用高清圖塊。兩側均為 3.6，固定鏡頭及勢力色，單獨檢查色差。'],
+ qilian:['祁連山 · 西北高地','比較乾燥地區的山脊、岩面及坡向明暗。'],
+ dadu:['大渡河 · 川西','查看峽谷中的水面、河岸與林木。'],
+ nanpan:['南盤江 · 西南山地','比較狹長河谷與林地交界。'],
+ yalu:['鴨綠江 · 東北','比較東北山林與河岸。'],
+ nu:['怒江 · 縱谷','比較平行山脈的脊線和河谷層次。'],
+ ye:['鄴城 · 白溝','比較白溝水色、岸邊碎石與巨城牆腳的植被。'],
+ coast:['東萊 · 渤海航道','比較北側海面波光與山東沿海丘陵。'],
+ yang:['江陵 · 長江','查看江面反光與沿岸灘地。'],
+ badong:['巴東 · 峽谷','沿江查看林蔭下的水色、岩岸和山谷。'],
+ steppe:['漠北 · 全景','本圖北界為北緯 50°。由西向東查看山系、盆地及開闊草原的過渡。'],
+ altai:['阿爾泰山','西部高嶺與山間盆地。山峰位置及傾向取自遊戲高程格網。'],
+ khangai:['杭愛山','中央高地、河谷及北坡林地。'],
+ khentii:['肯特山','濕潤山林向南過渡至草原。'],
+ gobi:['戈壁','戈壁山地與乾燥平原，降低低起伏區的峰巒密度。'],
+ east:['東部草原','東部草原保留較寬闊的平地。'],
+ far:['鄴城 · 遠景 710%','同一個中心點，畫面使用高清母圖縮小的總圖。'],
+ near:['鄴城 · 近景 720%','與 710% 取景對照。放大後沿用同一幅山形、農田與河岸。'],
+ cangwu:['蒼梧 · 山林','劇本選擇地圖的河谷與近岸。'],
+ grand:['赤壁之戰 · 劇本總覽','比較勢力色下的總圖與山水紋理。']
+};
+const sel=$('select'),range=$('input');
+for(const [key,[title]] of Object.entries(views))sel.add(new Option(title,key));
+function split(x){
+ range.value=x;
+ $('#scene').style.setProperty('--split',x+'%');
+ $('#bar').hidden=x===100||x===0;
+ for(const btn of document.querySelectorAll('[data-pos]'))btn.setAttribute('aria-pressed',Number(btn.dataset.pos)===x);
+}
+function scene(){
+ const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'ye';
+ sel.value=key;
+ const same=key==='same';
+ $('[data-pos="100"]').textContent=same?'遠景底圖':'3.5 舊版';
+ $('[data-pos="0"]').textContent=same?'近景圖塊':'3.6 新版';
+ $('#prior').alt=same?'3.6 遠景底圖':'地圖 3.5';
+ $('#tip').textContent=same?'固定同一地點與比例，拖動比較兩種解析度。':'左側為舊版，右側為新版。拖動分界線或使用方向鍵。';
+ $('#latest').src=key+'-map.png';
+ $('#prior').src=key+'-old.png';
+ $('#full').href=key+'-map.png';
+ $('#note').textContent=views[key].join('　');
+ for(const btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',btn.dataset.view===key);
+ split(45);
+}
+range.oninput=()=>split(+range.value);
+sel.onchange=()=>location.hash=sel.value;
+for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{location.hash=btn.dataset.view;window.scrollTo(0,0)};
+for(const btn of document.querySelectorAll('[data-pos]'))btn.onclick=()=>split(+btn.dataset.pos);
+window.onhashchange=scene;
+scene();
+</script>
+</html>

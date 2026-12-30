@@ -1,0 +1,23 @@
+490 414 wet 91 19 fu:fuxian:dianjiang d=0.11 w=3.38
+498 434 wet 87 17 fu:fuxian:dianjiang d=0.53 w=3.52
+506 438 wet 91 19 fu:fuxian:dianjiang d=0.81 w=3.58
+510 448 wet 86 18 fu:fuxian:dianjiang d=0.98 w=3.64
+514 450 wet 89 16 fu:fuxian:dianjiang d=0.15 w=3.66
+516 456 wet 87 17 fu:fuxian:dianjiang d=0.33 w=3.70
+522 458 wet 89 17 fu:fuxian:dianjiang d=0.61 w=3.74
+530 466 wet 91 19 jialing:dianjiang:bajun d=0.80 w=3.87
+828 158 wet 87 17 956 135:992 154 d=0.54 w=0.00
+758 192 FAIL -31 -29 hutuo d=1.19 w=1.64
+796 166 wet 96 20 daqing d=0.16 w=1.48
+806 146 wet 82 10 yongding d=0.83 w=2.21
+816 370 wet 89 17 wo:qiao:huai d=0.03 w=2.69
+456 424 wet 90 15 min_head d=0.28 w=2.78
+466 442 wet 78 12 min:shujun:qianwei d=1.43 w=3.37
+400 546 wet 75 13 Yalong d=0.98 w=3.21
+395 566 wet 87 17 Yalong d=0.39 w=3.35
+435 546 wet 91 22 Jinsha d=0.86 w=3.72
+704 206 wet 98 19 fen d=0.52 w=2.35
+608 312 wet 90 20 jing d=0.08 w=3.16
+900 330 wet 89 16 huai:upper d=0.55 w=4.01
+944 392 wet 83 15 1105 409:1113 409 d=0.42 w=0.00
+902 382 wet 80 11 hangou d=1.56 w=1.40

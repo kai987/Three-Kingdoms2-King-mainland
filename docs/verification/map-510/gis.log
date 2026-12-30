@@ -1,0 +1,38 @@
+bank orkhon 800.97 76.2
+bank 971886 -124.24549 380.8219
+taxila-569531631 9 1
+569531631-59942 9 0
+59942-59885 10 0
+59885-59668 5 0
+59668-961886 21 0
+961886-961905 4 0
+961886-971886 7 1
+971886-971739 7 0
+khovd-orkhon 77 1
+orkhon-tuul 30 0
+tuul-kerulen 31 0
+selenga-tuul 29 1
+selenga-orkhon 36 1
+kerulen-suli 51 1
+tuul-kebi 31 0
+kebi-budu 22 0
+569531631 land
+59942 land
+59885 land
+59668 land
+961886 land
+961905 land
+971886 land
+971739 land
+khovd land
+orkhon land
+tuul land
+kerulen land
+selenga land
+kebi land
+panels 196
+places 38
+ranges 8
+hydro 155
+routes 16
+crossings 6

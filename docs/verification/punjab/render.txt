@@ -1,0 +1,14 @@
+Verified archive: 2897 objects, 1967165244 bytes
+Jhelum restored cells 63
+Chenab restored cells 87
+Ravi restored cells 180
+Beas restored cells 136
+Sutlej restored cells 270
+crossings [([37.4375, 519.0], [38.875, 520.4375], 2.033), ([53.125, 525.125], [54.75, 526.75], 2.298), ([65.56532953, 545.0], [66.75, 546.3304881], 1.781), ([81.63182847, 559.0], [83.0, 560.23487961], 1.843), ([94.1230055, 569.25], [94.1875, 571.625], 2.376)]
+extent 35.25 97.25 517.125 579.75 15018 south 0
+72 0 3 8.63s
+spring tile and both overviews
+summer tile and both overviews
+autumn tile and both overviews
+winter tile and both overviews
+{"output": "build/cross/site", "files": 4852, "bytes": 2014223350, "commit": "54fef0f3d7d6dbdee3319052b19f628966e1f32b", "content_sha256": "8a28cea339f5add3a850eb325816789c055cac220272b831814b84425df37203"}

@@ -1,0 +1,77 @@
+First desktop integration, before the short-window adjustment
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (22.2s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (15.1s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:833:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (15.2s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (13.5s)
+  ✘  5 [desktop-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (10.7s)
+  ✓  6 [desktop-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (17.4s)
+  ✓  7 [desktop-chromium] › tests/browser_ui.spec.mjs:4641:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (25.8s)
+    Expected: <= 645
+    Received:    707.640625
+  1 failed
+  6 passed (2.1m)
+
+Short-window adjustment and scenario preview
+loading_cover PASS
+preview_factions PASS
+capacity_ui PASS
+original_ui PASS
+portraits PASS
+civil_portraits PASS
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.178s
+
+OK
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+{"output": "build/web", "files": 5723, "bytes": 810530785, "commit": "c8cb815c55dbfa7dbaa62d0d2bd119789ec5e98a", "content_sha256": "0aaa666826ffb027c49dc7f0a87f4e4064edab9e3fd36ea9d67dbc7749dd61f4"}
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (30.2s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1142:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (32.6s)
+  2 passed (1.1m)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.0s)
+  1 passed (15.0s)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (13.1s)
+  ✓  2 [touch-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (14.3s)
+  2 passed (28.9s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (22.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (15.1s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:833:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (16.2s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (14.5s)
+  ✘  5 [desktop-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (43.7s)
+  ✘  6 [desktop-chromium] › tests/browser_ui.spec.mjs:2650:1 › city size labels and the report adapt to available space while retaining map controls (12.2s)
+  ✓  7 [desktop-chromium] › tests/browser_ui.spec.mjs:4641:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (25.1s)
+    Locator: locator('#world-map').locator('[data-city-label="hanzhong"]')
+    Expected: < 2
+    Received:   99
+  2 failed
+  5 passed (2.6m)
+
+After restoring faction labels at local zoom and testing the three-column layout
+loading_cover PASS
+preview_factions PASS
+capacity_ui PASS
+original_ui PASS
+portraits PASS
+civil_portraits PASS
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.035s
+
+OK
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+{"output": "build/web", "files": 5723, "bytes": 810530833, "commit": "c8cb815c55dbfa7dbaa62d0d2bd119789ec5e98a", "content_sha256": "ada8e21af9697df7fa82d97b1c6b329517e3aae0b7a720a5a470ee1cce266219"}
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (17.0s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:2650:1 › city size labels and the report adapt to available space while retaining map controls (13.9s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1300:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (19.2s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:2650:1 › city size labels and the report adapt to available space while retaining map controls (17.3s)
+  4 passed (1.2m)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.4s)
+  1 passed (15.3s)

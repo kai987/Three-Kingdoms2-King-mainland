@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城牆近景　3.6.1 實機對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b1b;color:#f6e6c2;font:17px/1.6 "Kaiti TC",serif}
+main{max-width:1170px;margin:auto;padding:20px}header,nav,figure,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #8d6d3e}h1{color:#f9dc99;font-size:26px;letter-spacing:.08em;flex:1;margin:0 0 12px}
+nav{margin:16px 0}button,a{cursor:pointer;font:inherit;text-decoration:none;padding:5px 14px;border:1px solid #856a42;background:#102c28;color:inherit}
+button:hover,a:hover{border-color:#edc979}button[aria-pressed=true]{color:#221d12;background:#e8c98c}
+figure{margin:0;position:relative;outline:1px solid #a68b53;--p:0%}
+img{display:block;width:100%;user-select:none}#prior{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+figure:focus-within{outline:2px solid #f6ca82}i{position:absolute;left:var(--p);top:0;bottom:0;border-left:2px solid #fadd93;pointer-events:none}
+footer{justify-content:center;margin:16px 0}p{margin:6px 0}small{color:#d8bc8e}nav a{margin-left:auto}
+@media(max-width:660px){body{font-size:15px}main{padding:16px 9px}h1{font-size:20px}button,a{padding:4px 7px}nav,footer{gap:6px}}
+</style>
+<main>
+<header><h1>城牆近景　3.6.1</h1><a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">進入遊戲 ↗</a></header>
+<nav><button data-view="xin">右北平・新河</button><button data-view="west">柳城西側</button><a id="full" target="_blank" rel="noopener">新版原圖 ↗</a></nav>
+<figure><img id="current" alt="3.6.1 城池"><img id="prior" alt="3.6 城池"><i hidden></i><input aria-label="舊版顯示比例" type="range" min="0" max="100" value="0"></figure>
+<footer><button data-split="100">3.6 舊版</button><button data-split="50">左右對照</button><button data-split="0">3.6.1 新版</button></footer>
+<p></p><small>左右拖動圖片可比較同一視框。左側為舊版，右側為新版。兩版均關閉勢力色。</small>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function split(n){
+ $('input').value=n;
+ $('figure').style.setProperty('--p',n+'%');
+ $('i').hidden=n===0||n===100;
+ for(const b of document.querySelectorAll('[data-split]'))b.setAttribute('aria-pressed',+b.dataset.split===n);
+}
+function loadView(){
+ const key=location.hash==='#west'?'west':'xin';
+ $('#full').href=$('#current').src=key+'-new.png';
+ $('#prior').src=key+'-old.png';
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===key);
+ $('p').textContent=key==='xin'?'右北平城南是遊戲中的「新河」。已移除城腳外加的植被和接地陰影，原城圖與運河位置保持不變。':'柳城西側斜向山脊來自獨立的山體筆觸。兩版地形圖相同，可查看城門下方去除陰影後的效果。';
+ split(0);
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>location.hash=b.dataset.view;
+for(const b of document.querySelectorAll('[data-split]'))b.onclick=()=>split(+b.dataset.split);
+$('input').oninput=e=>split(+e.target.value);
+window.onhashchange=loadView;
+loadView();
+</script>
+</html>

@@ -1,0 +1,24 @@
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -163,14 +163,7 @@
+-        # Do not spend food on a partial payment that leaves arrears. Limit
+-        # extraordinary draws to one clerk's monthly pay. Current output is
+-        # a solvency check only, never a credit against future harvests.
+-        if gap > payroll.CLERK_GOLD or spare * rate < (covered + gap) * batch:
+-            continue
+-        total = covered + gap
+-        grain = (total * batch + rate - 1) // rate
+-        extra = grain - old.get("grain", 0)
+-        if city_economy.monthly_income(game, key, state)["grain"] < monthly + extra:
+-            continue
+-        row["stipend"] = dict(gold=total, grain=grain, batch=batch, rate=rate)
+-        counts["in_kind_cities"] += 1
+-        counts["in_kind_credit"] += gap
+-        counts["in_kind_grain"] += extra
++        total = min(covered + gap, spare * rate // batch)
++        if total > covered:
++            grain = (total * batch + rate - 1) // rate
++            row["stipend"] = dict(gold=total, grain=grain, batch=batch, rate=rate)
++            counts["in_kind_cities"] += 1
++            counts["in_kind_credit"] += total - covered
++            counts["in_kind_grain"] += grain - old.get("grain", 0)

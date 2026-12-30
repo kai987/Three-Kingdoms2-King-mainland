@@ -1,0 +1,16 @@
+zh-Hant game-loading-start true 2px rgb(255, 247, 192) none main-selected solid
+zh-Hant divider 382.078px 16px true
+zh-Hant title-resume true 3px rgb(33, 22, 4) none main-selected none
+zh-Hant title-load true 3px rgb(33, 22, 4) none main-selected none
+zh-Hant title-gallery true 3px rgb(33, 22, 4) none main-selected none
+zh-Hant title-settings true 3px rgb(33, 22, 4) none main-selected none
+zh-Hant title-credits true 3px rgb(33, 22, 4) none main-selected none
+zh-Hant begin true 3px rgb(33, 22, 4) none start-selected none
+ja game-loading-start true 2px rgb(255, 247, 192) none main-selected solid
+ja divider 313.438px 13.125px true
+ja title-resume true 3px rgb(33, 22, 4) none main-selected none
+ja title-load true 3px rgb(33, 22, 4) none main-selected none
+ja title-gallery true 3px rgb(33, 22, 4) none main-selected none
+ja title-settings true 3px rgb(33, 22, 4) none main-selected none
+ja title-credits true 3px rgb(33, 22, 4) none main-selected none
+ja begin true 3px rgb(33, 22, 4) none start-selected none

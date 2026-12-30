@@ -1,0 +1,6 @@
+v17 shipped defaults, turn 13, 8 cities, compact save OK
+v17 shipped defaults, turn 16, 20 cities, compact save OK
+v17 shipped defaults, turn 19, 34 cities, compact save OK
+Wei peak 3.30733 40 30 20
+v17 shipped defaults, turn 22, 34 cities, compact save OK
+v17 shipped defaults, turn 25, 34 cities, compact save OK

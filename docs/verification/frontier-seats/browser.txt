@@ -1,0 +1,6 @@
+desktop jinniu 436 434
+desktop chencang 498 259
+desktop both corridors passed
+touch jinniu 312 310
+touch chencang 575 298
+touch both corridors passed

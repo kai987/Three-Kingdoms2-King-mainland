@@ -1,0 +1,7 @@
+source parity: 2 raster prefixes + fine grid, 35 records / 99 geometries, 56 roads, 22 prior surveys
+yan land samples 3163 pier 287 misclassified 0
+yuyang-north land samples 5734 pier 310 misclassified 0
+zhangwu:yan:river water samples 27381 dry 0
+yan:yuyang:river water samples 24955 dry 0
+historical_canal_xin water samples 18376 dry 0
+journeys 267 berths 105 legs 297 joins 789 max gap EQC 0.0

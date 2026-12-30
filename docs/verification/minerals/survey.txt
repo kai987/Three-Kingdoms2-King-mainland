@@ -1,0 +1,72 @@
+offset bonan 0.804
+offset lvgao 0.27
+offset tie 1.65
+offset guxing 2.15
+offset wuyang 1.89
+offset nanan 1.05
+offset dianchi 1.235
+offset nantou 2.057
+offset guangdu 0.43
+offset qi 0.65
+offset mianchi 0.75
+bonan [ [ 18402, 'yongchang' ] ]
+jinxiang [ [ 18402, 'shanyang' ] ]
+zhaoyuan [ [ 18402, 'donglai' ] ]
+zeravshan [ [ 18402, 'sogd' ] ]
+hutti [ [ 18402, 'vijayapuri' ] ]
+zhuti [ [ 18402, 'zhuti' ] ]
+shuangbai [ [ 18402, 'yunnan' ] ]
+yangshan [ [ 18402, 'xinggu' ] ]
+guiyang [ [ 18402, 'guiyang' ] ]
+tonglushan [ [ 18402, 'wuchang' ] ]
+tongling [ [ 18402, 'danyang' ] ]
+qiongdu [ [ 18402, 'yuexi' ] ]
+tanglang [ [ 18402, 'zhuti' ] ]
+yuyuan [ [ 18402, 'jianning' ] ]
+gumo [ [ 18402, 'qiuci' ] ]
+aynak [ [ 18402, 'kabul' ] ]
+sepon [ [ 18402, 'rinan' ] ]
+bengu [ [ 18402, 'xinggu' ] ]
+lvgao [ [ 18402, 'xinggu' ] ]
+tie [ [ 18402, 'henan' ] ]
+guxing [ [ 18402, 'henei' ] ]
+wan [ [ 18402, 'nanyang' ] ]
+pingyang [ [ 18402, 'hedong' ], [ 24901, 'pingyang' ] ]
+jiang [ [ 18402, 'hedong' ] ]
+dongpingling [ [ 18402, 'jinan' ] ]
+ying [ [ 18402, 'taishan' ] ]
+linzi [ [ 18402, 'qi' ] ]
+dongmou [ [ 18402, 'donglai' ] ]
+linqiong [ [ 18402, 'shujun' ] ]
+wuyang [ [ 18402, 'qianwei' ] ]
+nanan [ [ 18402, 'qianwei' ] ]
+dianchi [ [ 18402, 'jianning' ] ]
+buwei [ [ 18402, 'yongchang' ] ]
+huiwu [ [ 18402, 'yuexi' ] ]
+shache [ [ 18402, 'shule' ] ]
+byeonhan [ [ 18402, 'gaya' ] ]
+shouguang [ [ 18402, 'beihai' ] ]
+haiqu [ [ 18402, 'donghai' ] ]
+haiyan [ [ 18402, 'wujun' ] ]
+nantou [ [ 18402, 'nanhai' ] ]
+seto [ [ 18402, 'toma' ] ]
+huojing [ [ 18402, 'shujun' ] ]
+guangdu [ [ 18402, 'shujun' ] ]
+shifang [ [ 18402, 'guanghan' ] ]
+qi [ [ 18402, 'zitong' ] ]
+anyi [ [ 18402, 'hedong' ] ]
+khewra [ [ 18402, 'taxila' ] ]
+kuqa [ [ 18402, 'qiuci' ] ]
+panjshir [ [ 18402, 'kapisa' ] ]
+angren [ [ 18402, 'kangju' ] ]
+zheng [ [ 18402, 'fengyi' ] ]
+qiwest [ [ 18402, 'anding' ], [ 19606, 'xinping' ] ]
+mianchi [ [ 18402, 'henan' ] ]
+daling [ [ 18402, 'taiyuan' ] ]
+zhuo [ [ 18402, 'fanyang' ] ]
+pei [ [ 18402, 'pengcheng' ] ]
+lujiang [ [ 18402, 'lujiang' ] ]
+zhangwu [ [ 18402, 'bohai' ] ]
+{ sites: 58, count: 1740, missing: 0 }
+270 new regional bindings, 335 unchanged boards, baseline b4d0184e83858a8e0e4cbf7205f42e7b781c9727c95a58c2738167b1074b4957
+249 terrain samples, 344 road variants, 30 epochs

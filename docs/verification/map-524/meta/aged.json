@@ -1,0 +1,93 @@
+{
+ "key": "aged",
+ "sha": "39351a407489c1e89ab266be90eacf8a255415865f51d2543d805aa602d36122",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   59,
+   58
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   63,
+   70
+  ]
+ },
+ "tiles": [
+  {
+   "num": 995,
+   "id": "san14-candidate-0847",
+   "side": 410,
+   "path": "build/m524/tiles/aged-995.webp",
+   "hash": "30f8e0a8d3aa2d1b4a4a484707fc76cec8fce25cfef3c8f64088e8a710af3e90"
+  },
+  {
+   "num": 864,
+   "id": "san14-candidate-0888",
+   "side": 410,
+   "path": "build/m524/tiles/aged-864.webp",
+   "hash": "183c332891ade309d09ed1eef7dc338216fc95c49b2a2ae89971f3a89c3853ed"
+  },
+  {
+   "num": 874,
+   "id": "san14-candidate-0532",
+   "side": 410,
+   "path": "build/m524/tiles/aged-874.webp",
+   "hash": "e2e6459ee07e9b172e50104992b2ae2b530f79eb59493b9ab8e9482f7ca3c25c"
+  },
+  {
+   "num": 587,
+   "id": "san14-candidate-0923",
+   "side": 410,
+   "path": "build/m524/tiles/aged-587.webp",
+   "hash": "978182d0ebfe338446fb97d8fc14eead0be9d67d87d9f5922d7d6fc8f5dcb25e"
+  },
+  {
+   "num": 1109,
+   "id": "san14-candidate-0341",
+   "side": 410,
+   "path": "build/m524/tiles/aged-1109.webp",
+   "hash": "4ed512a4328e50c8aed83767be66950a7bb087c4284534508e077d494435bb2e"
+  },
+  {
+   "num": 76,
+   "id": "san14-candidate-0457",
+   "side": 410,
+   "path": "build/m524/tiles/aged-76.webp",
+   "hash": "c3dd7e938f22b9d034752036e62a5b9192da2cf548cd1a59df04e510230b47b2"
+  },
+  {
+   "num": 621,
+   "id": "san14-candidate-0662",
+   "side": 410,
+   "path": "build/m524/tiles/aged-621.webp",
+   "hash": "df8a856c778e90707fc02797bb18694b8b3bc03ce8ecae54bb52d79a278d49b9"
+  },
+  {
+   "num": 489,
+   "id": "san14-candidate-0579",
+   "side": 410,
+   "path": "build/m524/tiles/aged-489.webp",
+   "hash": "9c84814f2563d0bdc1701a8efaacf24b67add095c75e06c8b29298d4fc48031f"
+  },
+  {
+   "num": 804,
+   "id": "san14-candidate-0600",
+   "side": 410,
+   "path": "build/m524/tiles/aged-804.webp",
+   "hash": "7c72d69ae4c4bd72350d9fbeb3c38ef6679025e13548f6d26bc37d094145ad66"
+  }
+ ]
+}

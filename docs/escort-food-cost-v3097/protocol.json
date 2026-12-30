@@ -1,0 +1,49 @@
+{
+  "version": "3.0.9.7",
+  "base": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+  "archive": "b0865f7def652de6ecd19f3a276b07215009c877",
+  "fixed": [
+    "227-02",
+    936101
+  ],
+  "orders": [
+    {
+      "turn": 152,
+      "id": 287,
+      "source": "hanzhong",
+      "target": "baxi"
+    },
+    {
+      "turn": 157,
+      "id": 308,
+      "source": "bajun",
+      "target": "fuling"
+    }
+  ],
+  "holdouts": [
+    [
+      "227-02",
+      937101
+    ],
+    [
+      "200-01",
+      937102
+    ]
+  ],
+  "turns": 180,
+  "design": "Recover every archived prefix hash. Compare leaving each additional order unissued, dispatching the archived order, and using a strictly lighter legal escort from the same origin for the same load. Hold the other order fixed. If unavailable, record roster constraints. Replay local invoices and receipts through the last settlement; inspect Liucheng separately. On fresh openings compare official and the frozen V3096 neighbour diagnostic, checking actual deficits, escort payments, delivered grain, return credits, soldier losses and personnel-days. Adopt an opt-in only if feasible and matched city meals improve on independent seeds without shifting deficits or disproportionate cost.",
+  "supplement": {
+    "trigger": "Both preregistered seeds finished without any additional eligible dispatch. This extension is fixed before opening either additional seed, all four outcomes retained.",
+    "holdouts": [
+      [
+        "227-02",
+        937103
+      ],
+      [
+        "208-10",
+        937104
+      ]
+    ],
+    "turns": 180
+  }
+}

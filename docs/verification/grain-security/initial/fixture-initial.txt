@@ -1,0 +1,31 @@
+test_automatic_sales_consume_real_stock_and_demand (test_remake_grain_security.GrainSecurity.test_automatic_sales_consume_real_stock_and_demand) ... ok
+test_blocked_market_route_and_local_cash (test_remake_grain_security.GrainSecurity.test_blocked_market_route_and_local_cash) ... ok
+test_earmark_pause_resume_and_capture_conserve (test_remake_grain_security.GrainSecurity.test_earmark_pause_resume_and_capture_conserve) ... ok
+test_forecast_and_funded_domestic_freight (test_remake_grain_security.GrainSecurity.test_forecast_and_funded_domestic_freight) ... ok
+test_monthly_preparation_uses_live_orders_and_season (test_remake_grain_security.GrainSecurity.test_monthly_preparation_uses_live_orders_and_season) ... ok
+test_only_staffed_shifts_draw_even_when_treasury_is_empty (test_remake_grain_security.GrainSecurity.test_only_staffed_shifts_draw_even_when_treasury_is_empty) ... ok
+test_player_and_observer_same_single_guard (test_remake_grain_security.GrainSecurity.test_player_and_observer_same_single_guard) ... ERROR
+test_salary_then_credit_then_balance_once (test_remake_grain_security.GrainSecurity.test_salary_then_credit_then_balance_once) ... ok
+test_saved_rations_and_foreign_amounts (test_remake_grain_security.GrainSecurity.test_saved_rations_and_foreign_amounts) ... ok
+
+======================================================================
+ERROR: test_player_and_observer_same_single_guard (test_remake_grain_security.GrainSecurity.test_player_and_observer_same_single_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_grain_security.py", line 209, in test_player_and_observer_same_single_guard
+    self.session.command('end_turn',{},self.session.revision)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/session.py", line 440, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 924, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 1141, in _end_turn
+    raise GameError('请先完成当前操作或战果结算。')
+remake.errors.GameError: 请先完成当前操作或战果结算。
+
+----------------------------------------------------------------------
+Ran 9 tests in 26.608s
+
+FAILED (errors=1)

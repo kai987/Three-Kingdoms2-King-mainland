@@ -1,0 +1,1241 @@
+{
+  "style": "game/assets/loading/history/record-183.webp",
+  "styleSHA256": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33",
+  "size": [
+    2172,
+    724
+  ],
+  "encoder": "cwebp 1.6.0",
+  "options": [
+    "-quiet",
+    "-q",
+    "94",
+    "-m",
+    "5",
+    "-sharp_yuv"
+  ],
+  "scenes": {
+    "ai-campaign": {
+      "source": "b6804e488651306627b4e3e999e325cb250ba11d0c188dc4c714458b03a2758f",
+      "output": "78e787c28b52d63b1544e39531f971387f613083e135c0c8e9349941dfac891c"
+    },
+    "battle-result": {
+      "source": "c21dd9598651d3a6ad48b9cb8192c0ef52b5e15180d51dc8763f6d8080dafa1d",
+      "output": "c1688a6d79bdf3c7acebfadcf06fb0be21f7021fb9c0a597603c43495c3b5f29"
+    },
+    "battle-started": {
+      "source": "e070a9d0ad031548ef7c3aaaf94f846bd266739668131b46467bc0c7e0293eea",
+      "output": "e5e937b37a2a99def9c3bcf6e0729108234ef01dbf0b6188d249a41cadcc7612"
+    },
+    "battle-supply-exhausted": {
+      "source": "cb67b3580ae61a8b5caf1ee84c6d2c12b1966d069b09834130b7026e4f0c61a2",
+      "output": "82bbdf871dcfe393446d5a8768314a87793109fe80294a14777dd4f9c576595d"
+    },
+    "campaign-defeat": {
+      "source": "ebefb847a003c56329eedfe09422361eee7c4847d553ed5695d4a8388fa8f4cf",
+      "output": "0979c1e85b0ca43c6abc7845bdf05efbaf6b0b26607e3fa9b19e6694028bc9d1"
+    },
+    "campaign-start": {
+      "source": "49818b6d62a0351417700c3d02a88e4394a4a2e5b26b3b09ed2e83ef179647cf",
+      "output": "10b64a28bdf0de6b32c1357208ce6c1d47b76359cfd672c630a799884fc38a08"
+    },
+    "campaign-victory": {
+      "source": "6e8a8c9088f0e71d616750e98cd2e951b4699d887ced549b975bc1b3cbc75a63",
+      "output": "2d4ef20e8ff24f1843659958178019d8027f4d21597611f6e2b1448e2d1a879c"
+    },
+    "canal-baichi": {
+      "source": "e7400a5a92930b28b25b0c48f0cb0f91219bc7745844b08808ca249f67f16c09",
+      "output": "c7fb204f6a8c669883d7efbd8aa10ed6cb7749b2be63d95525887f95eb483fb2"
+    },
+    "canal-baima": {
+      "source": "0ac730c204a431bfd7229580daf630bf82831ab78e04dcd8a74c588a43fec800",
+      "output": "f83c5ad35c98510e79cbcf39b216601e880fa98ddeeb9a889ad7e430d2ce99f0"
+    },
+    "canal-grain": {
+      "source": "bcde80ccece6d275badf9f4d4900c57ba3f9ffa40ec558b25798a775a17c1811",
+      "output": "55c1d324e76c94bb2d21f032852dd5d077d97620fab2d9592a53cdebaedcefb6"
+    },
+    "canal-huaiyang": {
+      "source": "1ebd384309644509dabcc324cec7f068390e454a05188b8e1675e71379f16efa",
+      "output": "d672223d1ce20c8fa484a4dfc1e80bbda53b71b4cf95582e94be830c23bcc527"
+    },
+    "canal-jia": {
+      "source": "30a9eddb3a5f910f325f2f7ff2ffffc23789b36fca15617893584259a37ab075",
+      "output": "ac0b3f7f08721c36ea234556bd117b7859cdadae6b94ddcbb8da768e8fe1c7ce"
+    },
+    "canal-li": {
+      "source": "c58611db22ed6eb1757c9c34ded8138516034d84a2a00b9ab04d58a6b735b0f6",
+      "output": "039af5110c85d40701ae215e4d144c01b2a5cef46eb5f1d7215093a702c156a7"
+    },
+    "canal-lukou": {
+      "source": "7d467c2302af18d4eff653ab445d1560b1bc3272bc57965f2528aa3812612080",
+      "output": "c0566fc6359e27fbe2f4d047731b67501c195f1d6b62fa5a7276ec6a1c001b50"
+    },
+    "canal-north": {
+      "source": "49cdf2be1d497404230260fcee1abbbd210a1cb55e69a09855afbaf481cd938d",
+      "output": "1a74aea1ed5a5598f445b2bbd41981ee9f621987c9724b1c429fafbae4de0175"
+    },
+    "canal-pinglu": {
+      "source": "3557a36e3a34f67b64c75d5dbe9ee32daf65950151712bec067133e68807f8ad",
+      "output": "3fc002508ccf6ffbb7ba07362793db9655efad15537a91e9cccaa485c5803a89"
+    },
+    "canal-quan": {
+      "source": "65afcce439cfd52253342f8cd5a7847c689cc20dd46182a539fefc4c8226a0b9",
+      "output": "0c572a69a14fc68dfbba92888ef54aa3bfd66b4c7e05b615cc827a0947fb8a67"
+    },
+    "canal-south": {
+      "source": "e481e0f51b9bb4958ba5a8fc591282068fe4171f42ea04d18fc28a49e01b3584",
+      "output": "2b72b0e12aa1a8c10497b3bd708e74a6cdeea89f18edb153cd04ca97386b7ead"
+    },
+    "canal-sui": {
+      "source": "079d668451ece8df0efdc3ae19d28a5fe6fa70f48ca45a88bd451805d0c5ce26",
+      "output": "994cfba6002a8365cd43c75480874fc6eb50f8a27258136738453922c877fcfd"
+    },
+    "canal-taolu": {
+      "source": "f5c7b116129af118f009b4be7fe9f611a83a8f0f8ce98c4a4150868ff5512c40",
+      "output": "675b5755294fbcba7c8dcfbe0eea5c7e3ac75449e93095cccf2056f26a267510"
+    },
+    "canal-xin": {
+      "source": "af59e0875ff80cf51df578c0b72a9c944e350a5be18a54cb2e835b561ce338b3",
+      "output": "d744e91c6cb9281b0bcb99dcefc010e033cd69059c5b0479560f2d5268946e52"
+    },
+    "chronicle-chibi": {
+      "source": "30faaea6f62842b225e0ce55a5c161fd7fffaa16999c3bbc1beb626df6ce5c78",
+      "output": "34e80c7c7f294096a17ea2043c1427003959be257bed78104b7ac8f7eadc5615",
+      "cover": "game/assets/loading/history/record-040.webp",
+      "coverSHA256": "8193ac1d2d02db05679c1074076b9f0d05ad1fcda767b8b77e3123e3116033ff"
+    },
+    "chronicle-famine": {
+      "source": "c03174afed756a29335b2aafd99750488927ad73ada35d5a5b13e1ffc51ec5fd",
+      "output": "b8399ee5d308058e803cf36337be12f1cad3e9930718ac57c1e34572407e3d71",
+      "cover": "game/assets/loading/history/record-114.webp",
+      "coverSHA256": "28afd2ccdd80ea76d30406455764a73fe789f7d7cdc9d2a5eeb430e78efb8438"
+    },
+    "chronicle-jianan": {
+      "source": "e4a9799021c8c8a4606d443fc09fe99b87758dee31084f90d4beba22dc39611c",
+      "output": "a89b79c3432ef9f23f5168fd589fe9f558c60cc3caee8200fd41a6c1124bbcad",
+      "cover": "game/assets/loading/history/record-147.webp",
+      "coverSHA256": "65e3d6a798f3bd6c73437e0664939b5abbc63b00eed253648b4a06d81de77fee"
+    },
+    "chronicle-luoyang": {
+      "source": "2df2849ec87363a09a050d57a7efef43d484440e3cde42acfda970dc47e69de6",
+      "output": "8f91b78b485c206129411d6a3312ae2bfdead61e2bfb896968686af139d4ee2b"
+    },
+    "chronicle-sanfu": {
+      "source": "f506ffd690aceff0c88f24deaed545379ce90bf30a540b91aa7f39fe11ea312b",
+      "output": "5296c6ad6b0f50eaf334fddc1e895341dc1ca6e30d5d9b7bbe8aa408949897ea"
+    },
+    "chronicle-swarm": {
+      "source": "4d421881f6621ed65801cef3e3f31605cb6f765c63406ef1f52d477162774e92",
+      "output": "b3e575a661f14456cca3fdc43a58f3826a7d7a9c934058b33280c93b84e41fb2",
+      "cover": "game/assets/loading/history/record-015.webp",
+      "coverSHA256": "1a6a04c5c327218745102d6c1dac98c6e0eef49f74a514c396560a9684c9b537"
+    },
+    "city-captured": {
+      "source": "82a974906807d207fba008623c973cd1b6666202321901c5ccbfce28f8d303d1",
+      "output": "c0d1aff6bf7052094644c3ef71630a6f9061c80a8437b3da39d77e6d71308e72"
+    },
+    "city-developed": {
+      "source": "e0210795417a7bec1db8cec76194b3761c93fe3e7e37f596a85cde0e10291aa4",
+      "output": "48dade3b007fb9adae3a9af0e931825c5513a2db403e71d4799f5965601f816f"
+    },
+    "city-founded": {
+      "source": "02d69ff5fbcb79620256983e1bfa88662743e9d3a1c68b647092bff8351a1e57",
+      "output": "b065de7ee708554e4f77b9758a9a9c6cbda188a907402faeb0fc7a5dc3853821"
+    },
+    "city-harvest": {
+      "source": "53cab8f5024cc7e594e29f0c518a1a08a8ecea984a4ac75b5a598729c3954cf2",
+      "output": "d1faba5f51f13fe2acf7fc757f93c1167a9455aac4c822923570a9be978b3697"
+    },
+    "city-renamed": {
+      "source": "2358abaf262986eb2b236ea3f10f16a61bec0b29ecf43e79a94c765f90bad990",
+      "output": "13c6f3b21900938f0504a85f1fa3226fd7fcefa944f15ed932c2d4c13cfeacc9"
+    },
+    "city-upgraded": {
+      "source": "aa3f0a1a837cffd58eef1dc5a85cc9252f1f0d8aedb6dd9d800c76d111cc26d5",
+      "output": "ed925e2d931a2aec2d18fe73e558325c698f1703ff0ddb5ba35aadf19423a5a6"
+    },
+    "civil-unrest": {
+      "source": "1556e1d38436ff67f346a3899d17956ecbb46a61d9a88c1b453fb30dd561ecf0",
+      "output": "1305e974a019880550c4575fda49d28edfe11f2c6c96613df75922b6e77114d0"
+    },
+    "court-decision": {
+      "source": "531df859328fdde2170c5d727875840b791623ca6162f453a013018636589d9a",
+      "output": "0e20b1ec1e3ec609c24526814d315fd44875b196a39d77b5c3ef06060cc5b4a4"
+    },
+    "debris-flow": {
+      "source": "02c479de71840316b28473baa12860cc546db0d6a2f2327a9359bec518214aa8",
+      "output": "f91d0201297f5c1c91c79d9b83d3fd4c8ace230a04c94fee791e41d603343304"
+    },
+    "defection": {
+      "source": "9ef46839669efd13e03e30c2e0da5765827e28e97a85097e345c7a8c1514b374",
+      "output": "ad1c74475c2df356986e04548d36f504bb57144c5a07b2de44e34d9e87e81370"
+    },
+    "diplomacy-result": {
+      "source": "848efc8f898b1d58e5a35538f4f32a0ec7907232ded949c035efe7f29db110cd",
+      "output": "6bf0068e05361d2eb3c337ca0f16b97a0af6aa0dc88091fd999c099f3edbe602"
+    },
+    "domestic-report": {
+      "source": "0aabeed12d1a00f5eb8c169d12a4dc3fef4f64a103a3f518f32cb6491d49af90",
+      "output": "87f87c647cea277cc9aa88ed15203d11efe0449fb85ba23cbb2e5b1f818b96e1"
+    },
+    "drought": {
+      "source": "9cd01016b649520b65dba530ea7bb9dc444be64c28348ff46f9f71237771003e",
+      "output": "5ecce3d4b297885ac137f90dc02fc7a253d2f9a342748a765bb5ec601e2963cd"
+    },
+    "duel-result": {
+      "source": "c51b4f48daa3b75e30a0ed4d2beb10ac02c0b2cad22bf26c3852eeedcd24e039",
+      "output": "bb1bbac19a2d2b8af0384127d1ab5617b41df69381de2ced23f13fe88ce737b4"
+    },
+    "duel-started": {
+      "source": "891cae282abd4b62590c367ccf470e1b5ddf4ee953190fa1ace6ec37ee959afe",
+      "output": "2a9c7a7893bc7f93c3d92b165c214e2fa80c89c7604fb2f4162866eef448df8f"
+    },
+    "earthquake": {
+      "source": "346482f27fc3dd47e7e2c94ee9d7321686ec7184b49269b0ea934ae1e7ad5db1",
+      "output": "fb24842eee1ad939065b6edb5cc2954919c2c2826952f61b1f268b2df7b817f6"
+    },
+    "epidemic": {
+      "source": "64fdd12bdeca091a6b89ab2c86a9d5e6ec9548e8dfd410c2ecb9de734fc9f0f9",
+      "output": "3c92d17582fbddd35652dc22f0acbcb13a366dabd41f1dd2cf420624cbe846ac"
+    },
+    "equipment-acquired": {
+      "source": "e5655ef17faa53d90135cd72eea3845fb3be80816a5ffcde5131a7913de62b0e",
+      "output": "3ebd30145e8ddb8d22f117402a67ea714fab9e730db5984aa882439a89e59326"
+    },
+    "equipment-bought": {
+      "source": "0824e9973be957b43301c97925f9cc1c8a4487b592180938091dfd35250d5d30",
+      "output": "36298666611b089deda49a94b58cbdde5971e3c6c59b3ce7579e938d6509c034"
+    },
+    "faction-coup": {
+      "source": "e339d813cff4196f3902a94e52c795aaa734ad4d5852bb7b9e13159a6eda792b",
+      "output": "b48b5b63e28202f04dfb8cea3076945a6caab8aeefd093ea9542b79d3314d211"
+    },
+    "faction-coup-skipped": {
+      "source": "abf3bcac8e1aac9f91e029a8ee18b229ebe173bd29a4cc29ff7339ad034fe772",
+      "output": "5695a2694af928e5dd1c49ddb1321396e6f66b96ea95c50b9ec10916bda4d611"
+    },
+    "faction-ended": {
+      "source": "2047beef384f3d245d1b8de9e782d784478473721c2729dafb4791cf32ced07e",
+      "output": "b558d9d9a5234e8047d22b7b42360dd28b8d3e1ca134e341c55dec3631b16ccd"
+    },
+    "faction-founded": {
+      "source": "62026565a70aaa39d270bc1b5cdcf4a02d1d543a4efbbf212e4b79ce51de3679",
+      "output": "2182f69057126f9de04c9b230e499f08d7da11942bb5f6a0b280fab95ee4120e"
+    },
+    "faction-founding-skipped": {
+      "source": "13007cf1ca0f51eac1608ea7e7855d7ca1bd51add5644459acbbc232e9a13a4b",
+      "output": "64d4bf985bd728930d5e7ffd3ba475aff692c6129a7e55ec35413d40cee92405"
+    },
+    "fire": {
+      "source": "9860692b3f250da1a38e7c80b18d267cd4f5029e837c7eeb7d86445d90cbab14",
+      "output": "ace4de49514d01232111d4b5f60f6746faedb709fda1cbd1bbcc9a5bc4d11368"
+    },
+    "flood": {
+      "source": "76bffd91f263b357d489d164316f1cf7b1b186ec0cc556e13d8bb2efe6802a6d",
+      "output": "6404dac6405f179cb28da0ce19e5cd13d5a407d957e1d35c7c1afec7fbc8abc7"
+    },
+    "governor-assigned": {
+      "source": "fb2bc052c17217da0f9d041d4888b0ee66dbc9a61c93d0655ac75f92d6be5b52",
+      "output": "6a77761d87f149d1942f760e7e29f8836053867272e26637ff8dd6a55acb3c5c"
+    },
+    "grain-traded": {
+      "source": "ba22db15f671966b8a671dab6dfdc57ae04eb405405ff402b03c2e2c7362a2d7",
+      "output": "6f2bde5231525dc143e617e9cbe1dcc87829806112636bb1b58c98038be0ec14"
+    },
+    "guandu": {
+      "source": "4042ac1b00828bfc3639935ccd07d0cf5c526a92f2c3e71a31bf62ccc2ca1218",
+      "output": "dc5787b14707337817ac62b00ec8c3aecf5518c68a66c5f72cb70a324dac336e",
+      "cover": "game/assets/loading/history/record-122.webp",
+      "coverSHA256": "55abd17c8a4d2eac4bbce96f285fbb18a857a159c716b3377298e7edf8acb252"
+    },
+    "historical-arc-baidi": {
+      "source": "432e8e856febcb208c43cc713c2d40dd773934bc34021f57d7e4130dbb2c3b95",
+      "output": "5abea7175a6cde3a82f93e6f73f91f031650e8c53afc1202b01c891aa1dca3e6",
+      "cover": "game/assets/loading/history/record-064.webp",
+      "coverSHA256": "4fab4ab24d06b79b1aaba7af3b3726661da89a4c08cb8624e040ce1cb89fe878"
+    },
+    "historical-arc-capital": {
+      "source": "3dffb55ed4863fe8024e8b0ab0fc5c6c93f77c390298ff1699e158bc5a66d652",
+      "output": "c1a6b86ade8c97fba30a145dd2035f8992dc413fd0c221b4b2412b04cc2f76d6",
+      "cover": "game/assets/loading/history/record-105.webp",
+      "coverSHA256": "e22b1124c91566482d0a8963c6e33bd106052d3d5e90b348e55684e1599ed977"
+    },
+    "historical-arc-changan": {
+      "source": "fa25493db5a590aaa5c0460d5d57164ed609f4410d7528aeaa281c5fe9388793",
+      "output": "fdbae17f0fb8b0cb249e5ce1c1f803e7a86873b813ae3cb117ae2bf7f1ed7351",
+      "cover": "game/assets/loading/history/record-111.webp",
+      "coverSHA256": "680250f5ecccc20cda319dc77d10a5c8a1fd0a81c96591264906f746cb518236"
+    },
+    "historical-arc-chencang": {
+      "source": "45ff97b308f98bfe353b89c07d2cc3de01ba4b095b07917756e48e6415ff9c6c",
+      "output": "96dc050e15e21a5ad1882b05301b755629a786121edd77b3667aa6be6530ebb2",
+      "cover": "game/assets/loading/history/record-070.webp",
+      "coverSHA256": "d1f70a1974bb2954b363eb4b9a65dd68ac1ea9705559d47072ee44716777778f"
+    },
+    "historical-arc-chengdu": {
+      "source": "3868aea6fbd4663d14d2c5fc92aaf9b3370fbcc9734c66275498201b8f88d131",
+      "output": "cd2fe05359301a66a94f72b6219eb3a5d00bdc3b154cf9677ab4f785d62d6126",
+      "cover": "game/assets/loading/history/record-186.webp",
+      "coverSHA256": "9cb7936db71d2704dbf01d939acc9d62b4860364f5420dd7010814809dbcb993"
+    },
+    "historical-arc-dan": {
+      "source": "9d0b8b55a134a63358ef168e9aecf865f96b3f4bdf4a4de4f5c8e04a19ee656c",
+      "output": "fc58e11e3964e4c621f88f1843d0753600d3646542df62ab11cf6889ebdaa9e7",
+      "cover": "game/assets/loading/history/record-175.webp",
+      "coverSHA256": "e6814acfdd6e85b8a58d5b05264ce36cc3776bd2e7d0a6fc2493b629a386cf6c"
+    },
+    "historical-arc-eunuchs": {
+      "source": "8b3306bf37f18ce35d7b44f66f275c36bf5199edd3835fb1dcc379c04e6ac7c6",
+      "output": "ebdc6f6b6a47b56ec74c34c471279f45489d3157a63007bd4282ebfc19d868f6",
+      "cover": "game/assets/loading/history/record-104.webp",
+      "coverSHA256": "518aaa164b6e5a52cde617024ebe199ad07a77b18fb8d615f987fcccb397b79e"
+    },
+    "historical-arc-fire": {
+      "source": "f9659762e3f06770dcd46a0edb68a11c3e03f8ad6e1dc28995b8bbd7a3a3e888",
+      "output": "96776334de600ab91998ab9bdfd937a1c877260b9f767c0fc8597fa2a8cf781d",
+      "cover": "game/assets/loading/history/208-10.webp",
+      "coverSHA256": "00274a0c42214613ea2e15657a578bb02fc62daa463918f8bf5ca1c150969a6c"
+    },
+    "historical-arc-fleet": {
+      "source": "e6011666085f211fe0dffb1870f8467e7bbfac2ba672857eb987df726b3527eb",
+      "output": "ed5d1bbd9d05bc0d4d3eaf6fdb5ad1f15bac38bb2be9801bb3266ddce728b8bc",
+      "cover": "game/assets/loading/history/record-089.webp",
+      "coverSHA256": "9e47a223d44d29e8be908e466e57784366b74ac8e4a2309cbaa6865676909736"
+    },
+    "historical-arc-floodfan": {
+      "source": "8311d0db8bc50a8cc75e2362f1df001bfb3805d35d3226c7427cece56f7c2fe3",
+      "output": "19b3661bb16487e53e3e2c263d040bf6e93a0c6254f85b60e711f3065398a9c7",
+      "cover": "game/assets/loading/history/record-199.webp",
+      "coverSHA256": "2c2de5ded6571b43876995c1be1099a1e43df7d7f9f671c9eb903f68c2d0b030"
+    },
+    "historical-arc-ganlu": {
+      "source": "95e0e250c07e77546311f6582377ad9bef9e5df96ec87ae1d6b0c874089b929f",
+      "output": "105b458eccb16aa2c8be50423e64af2b88ee189264d2bf9754c0887d9d15da1d",
+      "cover": "game/assets/loading/history/ganlu.webp",
+      "coverSHA256": "edc275744b6df1ebfaa3f22514678fe82ee7364328a3400b847df4a1a7c4e206"
+    },
+    "historical-arc-guangyang": {
+      "source": "8cef95c51ef1af6edd0b56617a53b1505c25c2d084c507c467a34aa3cc1d2a38",
+      "output": "642d0d63ca5634c733a609cb57d5e2e65647cfdd95970ef6424ed30f9c3d103c"
+    },
+    "historical-arc-guangzong": {
+      "source": "7d8f89e09c5871d108f9b16f3f7c61e8cf0dcd941fc75b84f026a578c9039562",
+      "output": "b222aa2f2ba74d03c8e2352159607dd4361e6d96958e731eaab74fae8bdffe54",
+      "cover": "game/assets/loading/history/guangzong.webp",
+      "coverSHA256": "44043ab0544e30f38145ab9e00e71f1b1b3ea601b0fad72d0a923f6d74fbac63"
+    },
+    "historical-arc-guanqiu": {
+      "source": "83ea7f3b40928bcad3f6e458e693ee438d948e22d773c219ac24f8624e0f3d01",
+      "output": "dc8f614fb0c3e6aecc5ba8b4e0591ec8b76030e652fb7c9a6a59c6cd80bde49e",
+      "cover": "game/assets/loading/history/record-174.webp",
+      "coverSHA256": "fe1ee80acd971073837e38a878cea4a0a619ddd4a2a234bb6e04a3824d44d00b"
+    },
+    "historical-arc-han": {
+      "source": "8fe5324d842e676194372b44cd38c966a7b140aad7d90a2cd318444eff41ae99",
+      "output": "6a74a10d227c1f144c1c7a8ec6bfb0bb478b8712ab074f14c4ee6c0f9e113114",
+      "cover": "game/assets/loading/history/record-154.webp",
+      "coverSHA256": "db176e662715af12fc2354cc595d347c5c4cf1b14c0f2285b7b2b1e591f69a75"
+    },
+    "historical-arc-hejin": {
+      "source": "3f9dbc4b6629b7c3d418b86411c3b0b74c2afd5cd041d7b78e41b0b30337f113",
+      "output": "252d13336400e9e2561e2535c224f98c568b015bf88b7d4b84d423713d1a7f36",
+      "cover": "game/assets/loading/history/record-006.webp",
+      "coverSHA256": "617d7ee2bda31850c18ea92ded958be25504ea46310f23aea69568aaefb87ddf"
+    },
+    "historical-arc-himiko": {
+      "source": "b87ea84bd9d79ed072dc7073ff46e6c304fc99a7baac4b218bbabaa58304992d",
+      "output": "b2ce71d57ca62ae341e62efc3bc7d3b2729781e231fa3e39ce6564d7e7d9d6a0",
+      "cover": "game/assets/loading/history/record-168.webp",
+      "coverSHA256": "ebd4691a3c155295ac0ac5745139f86abbef14a5bc121c9b72c34ff53cf11adf"
+    },
+    "historical-arc-huang": {
+      "source": "c867f67fd540389d21f728dd51dbb602090655331f789785613fef6892423ae8",
+      "output": "fa18ab85b16b7cc6318be3dba3f168055e905187186fe2527ef2a63fb434223f",
+      "cover": "game/assets/loading/history/record-138.webp",
+      "coverSHA256": "336260374d39cb99969584e18bdc865594de951195379e6884aac3a3d967876a"
+    },
+    "historical-arc-jdidao": {
+      "source": "63d2ecc53208e32414c026e76c32fafe3163925c6b01b8c91897012c3831390d",
+      "output": "d0fd273517eac940932fc0616f082f2a25fcaa95581946bf7a2bbc27a17a1b60",
+      "cover": "game/assets/loading/history/record-179.webp",
+      "coverSHA256": "3f1040531954daf6e893a9aa29ff954318db2bdff177b82b65b0e598bc679fc9"
+    },
+    "historical-arc-jduan": {
+      "source": "d51c3b0128d1b28304d827ae15eba0fd4e85c4d4ef15d00564bbf3c5a4871ba8",
+      "output": "35e1624875ea6e774fbb68189811a666a394d92e40ace004370473eb68eea9bb",
+      "cover": "game/assets/loading/history/record-181.webp",
+      "coverSHA256": "71e3a2df40f0ac0370eb7077653ef5762e1809a75481b75f37fc384fbd2d65d8"
+    },
+    "historical-arc-jescort": {
+      "source": "90e98dc47ca66a7cb50d4a3a6b7d790b75b1e8bc0b1395973623b082cb0cb94e",
+      "output": "f0fce42f2d4c89059f845299aca111eb7f70d8d73457349c8260f414f1a87667",
+      "cover": "game/assets/loading/history/record-078.webp",
+      "coverSHA256": "b88fd655490b1ecad27c10b0292b0fd0d5ff4684b0ffca40bcfc0f59e33d8724"
+    },
+    "historical-arc-jhouhe": {
+      "source": "e93e8eb683cda6b63ffa588daaa9413eaaae0ab67375509a4218c785f4a9c4d0",
+      "output": "84d05a6d5f09c774c5b6fed9215c280538642cca7957722d1482173730263942",
+      "cover": "game/assets/loading/history/record-081.webp",
+      "coverSHA256": "c318acf493f34e7fd0051c7a1f31eb27bc02408af12ca27cc8b90f70ed7f718f"
+    },
+    "historical-arc-jiahq": {
+      "source": "d54a09151c686bea68dc7f8dfdbf7119420c2a5f255934d23d8e77c6d05428d0",
+      "output": "46a8d9ca3ee3e38466d32ef5ddac926374c33049cfe54794f216f9a99db97e96",
+      "cover": "game/assets/loading/history/record-191.webp",
+      "coverSHA256": "98e6a4aecc86bbe71784d6a817595e5a733814526515ce72a5f8fdf8728477e6"
+    },
+    "historical-arc-jianye": {
+      "source": "8dd019838b0b45cb8929a2d27620e9f5a9ab2c074856523ffff0794814ecaf27",
+      "output": "cb9fec75e8d4818cbf57ddaed74f864df6eaa08eccb50aa722719273198d9cd7",
+      "cover": "game/assets/loading/history/record-193.webp",
+      "coverSHA256": "7634ead5b661c973a8f6c7f6a7603cec44ea878e024b5375d8ef91dc4f8b21f1"
+    },
+    "historical-arc-jieting": {
+      "source": "d98d04800dd4dfd16bd607c4260993a57a63bad78fb4a5986a6f0eedbaf9a544",
+      "output": "ef0f92c73a61590bc64496aeddaa307b3a098202a8d0ea7dff75349c4b51cf94",
+      "cover": "game/assets/loading/history/record-159.webp",
+      "coverSHA256": "447a514c46a0d1227b6eaad9dfc992b508c7df6932b4b40096b983a9c750738d"
+    },
+    "historical-arc-jin": {
+      "source": "a31c3c11b44130ec9aeb06d617d39a9f66769a4ff4355a567a8cf32fdacb7c64",
+      "output": "b049c82591b7447eb8bd31fb1d1173cf97723c52c431f8cedf8e5f0badf8001b",
+      "cover": "game/assets/loading/history/record-188.webp",
+      "coverSHA256": "b98e885633454e434e6be338745fb7c19223fad3782a3213fb41a04f95759117"
+    },
+    "historical-arc-jlongxi": {
+      "source": "d85b3d256158111ef633c754b68561c42d8b216545e65fb55e1a8a532bec0783",
+      "output": "e6980e835c4be8789237b9e9caa80a55445e9f82c862846a24471ea3a6c0130a",
+      "cover": "game/assets/loading/history/record-169.webp",
+      "coverSHA256": "3b3026f9f1abf8f68546be5f4f5453d669d14b60db8b97dc50180c4a46cc9f0b"
+    },
+    "historical-arc-jluo": {
+      "source": "16aea06731fe04642c35e85f93825ee72c3463163dc5fc8f0fff26dd3be5749b",
+      "output": "794ed7c058264c91e99bbff9c2e0a7fb898116e35a4782da17928b9cbf232f1d",
+      "cover": "game/assets/loading/history/record-182.webp",
+      "coverSHA256": "ce184b49f010a86f5c2e98cc96b1e738e21525dfa7cc1d5c039813c1d0900e80"
+    },
+    "historical-arc-jnanan": {
+      "source": "34f4894af804803c3ec361120b7ed5251a119e781a779937b7b792bf5219acef",
+      "output": "ed51568b6375ddb4757c0279e387573f4dae524a2328bb24ca2b806b858655af",
+      "cover": "game/assets/loading/history/record-178.webp",
+      "coverSHA256": "8c31b4379d87dc147054075a33c31278bc732c37a6bcac5ea065426200fa5ddb"
+    },
+    "historical-arc-jniutou": {
+      "source": "fa32c4d644f583a321f480bf3f1bf0b870a8d0446dca709282751e242734c236",
+      "output": "9a198e9b63f34942b849e47c9c9418f8bce7a994a3a62375d84e60c3fe58208d",
+      "cover": "game/assets/loading/history/record-176.webp",
+      "coverSHA256": "e87ef9325197d67aff055080cb9c1bd817c09547edcafafa089e6fa359e26ac3"
+    },
+    "historical-arc-jtao": {
+      "source": "7a71347c8d488a27605ce992c7751a01d5fd33c3cabe29511ff84dda45369d81",
+      "output": "d5cfac586d29acc63002d583cfbf1c81c1ca6d1820d737ce59520c43ff5ed8a0",
+      "cover": "game/assets/loading/history/record-170.webp",
+      "coverSHA256": "548caed0936574c2e41bd3aad8a340ee16662307bd17dfafb907aba233c0a800"
+    },
+    "historical-arc-jtaoxi": {
+      "source": "e479228889be1ef43f7d95b9097668a4e6daf8052ab38c554578b252e918ae97",
+      "output": "39318c857ba98f245ed963ae7bf753ce38ddd03de798a103df25120e1f13e2e8",
+      "cover": "game/assets/loading/history/record-180.webp",
+      "coverSHA256": "ea1a3618cb005728a06b013c90d9c393a56cb1cc2c6b2751ab36d53acca55246"
+    },
+    "historical-arc-jxiping": {
+      "source": "7ab8a19e746284e54049de676e16038cf2c5d9066f9940a631c221d467b3168c",
+      "output": "359a973e5857a1921b88b2ce6acc65d925f01b59e16b4fdc2ab2ed379563161a",
+      "cover": "game/assets/loading/history/record-177.webp",
+      "coverSHA256": "43997fccf584d030e9bbd1559b34f8ae81674a68bc4cfe41da7109107c4dfa2c"
+    },
+    "historical-arc-kebineng": {
+      "source": "e481da0ff417027ab31aa0333325ec4ddc7854a49fa27ed95c72aa149eedb212",
+      "output": "4a0e4c3487cda0a70dcb118aeb57335f1f309dc9ae6b4834826f4645d29c37aa",
+      "cover": "game/assets/loading/history/record-166.webp",
+      "coverSHA256": "18e9d66ba21586a783e2d6a46dd76c3a18431ee81423061052d45b31487243ae"
+    },
+    "historical-arc-khan": {
+      "source": "64380d965a184fa91cb23a32c812b9a267c5b310569140c0c945aa7d7fe19a9a",
+      "output": "5c34e4263f2e11a6bc217f938d803bfaf3e6107de8b5943400cb55322c409aa9"
+    },
+    "historical-arc-longzhong": {
+      "source": "46a24774c8c0642ab0c8ef56a21e93e7af962c0f4f03a291f5078cc09050ef1f",
+      "output": "2e8f3a769b288d94a13df47619043d590c164ef5f7eed57aac6c82733c132984",
+      "cover": "game/assets/loading/history/longzhong.webp",
+      "coverSHA256": "b9f6d49f521baa7a0246e1debd51b50507517d1de430856cfb0e0241cd144744"
+    },
+    "historical-arc-lubu": {
+      "source": "2e43ef80665643190eac5f16f2f4a9df3108b2390cce504e05bae893ed6b988f",
+      "output": "cb74e5622bd2e02b14e95b96f5ee8632bec757f6f56202b25aa0b25dda8866ce",
+      "cover": "game/assets/loading/history/record-012.webp",
+      "coverSHA256": "985446e284f98ac301cedbef21ba11f23ab630dc240a75e7ed8cb05f576ce523"
+    },
+    "historical-arc-maicheng": {
+      "source": "3b98b4c8137a36a79977ddb5f95ac54976c990a2bdbd559cafb08a0ee9a09130",
+      "output": "c2924e981b50ab8d145d0320f4899ebc9b3bbb84892469feade84f141a6f6f5f",
+      "cover": "game/assets/loading/history/record-152.webp",
+      "coverSHA256": "88e031314c74ccce816b1e94c992f62f03196e30dcaf2c7748cab25cbef50e2a"
+    },
+    "historical-arc-masu": {
+      "source": "79bfafc175348e97b475e1f96a30f5ca50651b9ddfe614bf6589eb2d0f6cc579",
+      "output": "91c566e3909775dad37c8e7836b3a94894336cf30fcf66bdd9ef47d492b60da6",
+      "cover": "game/assets/loading/history/record-160.webp",
+      "coverSHA256": "5ddb386d5089896bcece21378c225713af4a411b08ad87921b1685fc418a8357"
+    },
+    "historical-arc-pallava": {
+      "source": "def6353b11313b5625845f6aa3cb9ee72995b33ebd30114c363ed95beb7fda53",
+      "output": "bea32b614cffaf0d4bf8dbad3aab78e0e3bf82fae20711d82f5d2c878008da44"
+    },
+    "historical-arc-qishan": {
+      "source": "b115821061a84112e385802679179b1bf53f3a8322602ef15cf6a805b52e511b",
+      "output": "bc292d2ae61ccb7023f7f02c6a34623d90b390211af3468a909f4c743bdc2ac9",
+      "cover": "game/assets/loading/history/record-162.webp",
+      "coverSHA256": "6d590cab8eb3aead5236dee0008c1cae50ae475ebec14b76ad36f230f9b61840"
+    },
+    "historical-arc-regent": {
+      "source": "f7a76b575f793124899cd2366cf07fcd0d6a1e33240c0732823f06d11f9d4707",
+      "output": "980702f5070632e534ae6582e76571ffee214907791c8e6cea4aa08174ac91bf",
+      "cover": "game/assets/loading/history/record-155.webp",
+      "coverSHA256": "00c36ce9770f6967cd438cfcaccf504824f92e6d2cdeca2cc8dbed4d3e829dc6"
+    },
+    "historical-arc-scarves": {
+      "source": "1a6782aa5a3eb570d3e2bd489c0167f1dd424c96390b596f0e4338757dfddb76",
+      "output": "ce9e5fc3400999464a53ae142041d09ff90bcb73fb66addda98a56436858e75e",
+      "cover": "game/assets/loading/history/184-02.webp",
+      "coverSHA256": "2a2f0b99b06be0429f02de4d67963e9cc810d8962bef01f4c20febf1d642ac09"
+    },
+    "historical-arc-seal": {
+      "source": "018adde3d37192a86a5fca568e85cbae324c212bc8620e5f4df35cab15d29e16",
+      "output": "563bf7ad753e3773068860d1e59065d6c868962f0b1881e6ca7b8d04186ddcff"
+    },
+    "historical-arc-sima": {
+      "source": "92a3fe3af5ee6ca9fdec11a268b491b2b2b0052be00eee21c9c47397c318805c",
+      "output": "24173e1f905f9ccda50d55a5f183b42964e3a9680bc0bac217772ba0425192b9",
+      "cover": "game/assets/loading/history/record-172.webp",
+      "coverSHA256": "c62d4f579a7fb414c20944f7cd85bde521528812b2eb2f2d205cdcff5b2cb9a9"
+    },
+    "historical-arc-southcourt": {
+      "source": "7ad3963fb7d81a7ad0dc7b4046fb552b502c6bf7ae477d3098a4c86503cd4b66",
+      "output": "076a4978da890f10c65b677e2ad5b1c030bbd26dd085f594dadfe141c65ae95c"
+    },
+    "historical-arc-southescort": {
+      "source": "2e7a58cd932a6f903d33b5f0e333d11293b1d7406730ceb9d8b449e16d0792f6",
+      "output": "2be1e833d25d340c671371cd4bfb86b6137baba1a3b94a09a7c0dd5eee13d67f"
+    },
+    "historical-arc-southrevolt": {
+      "source": "7f6cb1db0a2f23d5da2eb635bedee9754785b745a4a32fcbef13b0765a961390",
+      "output": "09a9c0a176d178d46e8f87bd266cc67274f711f60923084217c62d77edd6e053"
+    },
+    "historical-arc-steppe": {
+      "source": "9c9ce3d5a49d6e7d08d151262e626aebdf9f4b6dec12ca69756caf31c886a0d0",
+      "output": "496796c97efb8306f4bdcd8a5bd827d4f1ceab4ceabbe6b9ff5eba1900d7ce36"
+    },
+    "historical-arc-sunce": {
+      "source": "ea263ee8aaab1ebc5cee2648c142e6f7c0311f1302d1326539d124dc9cc3e2da",
+      "output": "d2c66e3cd46c3a0e220c2432095ab10f0b439c09978f160fdaada23c1469936d",
+      "cover": "game/assets/loading/history/record-123.webp",
+      "coverSHA256": "0a915b81b647ecf89b9dd6173dd493edc34c6cadf4b739fba5383b40f256f5a8"
+    },
+    "historical-arc-sunquan": {
+      "source": "1a16774aac77ad846e1e1944138de23443db772f792b66e7fecad0ac819f5cf4",
+      "output": "e5328363a78885e428e90588985a30461c4225a879dcba45fa0dfcb5b4266210",
+      "cover": "game/assets/loading/history/record-026.webp",
+      "coverSHA256": "732375d81902fa3898f19c04f63265de6a616363ec2f19a33793a61478a5d305"
+    },
+    "historical-arc-wangling": {
+      "source": "142daea7bebd9bd4c86c10af72a3159977864c0d3ea79f1fb02baa50a31451ea",
+      "output": "c70aaae03a91d1fa2389f25f4d3197378512d3024a5bb15c56d4ecaf3bde6599",
+      "cover": "game/assets/loading/history/record-173.webp",
+      "coverSHA256": "feb8b9c40ab329f92991cda77d9670fdc9e48ffd71626b682f01e21733f7a025"
+    },
+    "historical-arc-wei": {
+      "source": "94a027de1a0a3953abc541b39678761eeeeb838fb103ac2516eb101cd3d3f15d",
+      "output": "9d0c42e7f9bdc15993c40eec253927705c7454c28722bc0e0581e36c2954a2d1",
+      "cover": "game/assets/loading/history/record-062.webp",
+      "coverSHA256": "837b117eb6cff80344455a9cc2c1997105a57397034dee57dccfca7311278144"
+    },
+    "historical-arc-weiyan": {
+      "source": "f927c37440916cf82dd07bf36b8b749172a59dabcfb6f947d9c96bbebf9059b1",
+      "output": "56048db1cbfcafec97a497fbe5c4bc6efbc991ebdd50e3579978046c0e918b51",
+      "cover": "game/assets/loading/history/record-165.webp",
+      "coverSHA256": "8575aa9128a4e7e855188ba1ff9a1f1826a6e65616f19ce2c4c85a5159a467ed"
+    },
+    "historical-arc-white": {
+      "source": "4b0d1ecbe6f97378137e18c72da63968834d90d6f57e4cfa9e015060f7040b9a",
+      "output": "f145760a04cf6bc5053e62442e041fd1e39ae86ca19f55cf1e1c30bfc72dc455",
+      "cover": "game/assets/loading/history/white-robes.webp",
+      "coverSHA256": "5c84d5b1a399e135d621d1d4303e31a775f8b631834ccc19d7c691c036459110"
+    },
+    "historical-arc-wu": {
+      "source": "59daa1e83a161d5fe163cb8bcbe792e50762a15491884a551648dd383c98b763",
+      "output": "2c07b86a30e7f521d7643d6bb08bbd7203a845c28255f710bc6efd4e1446664a",
+      "cover": "game/assets/loading/history/record-163.webp",
+      "coverSHA256": "28da4f71cf42b18fe794da924e5ba851562eae560d4858648163e62b0bc25b09"
+    },
+    "historical-arc-wuchao": {
+      "source": "7265b0388ff4238859bcc442823685800ae8256bc893eccc42154a3c87a8322d",
+      "output": "6b364f59b3569ad2e0845a8860388d7fc5497158914b657c84f6f12a1f640eb6",
+      "cover": "game/assets/loading/history/200-01.webp",
+      "coverSHA256": "a51ef37a2695914cf572c8fa89f0486e05e359fb3b445be7804ec12585213961"
+    },
+    "historical-arc-wuyin": {
+      "source": "4f873a59971b1e3f8babfc265c0fe1814e859cdf6d9ec0a4191cd8efdfa6ab48",
+      "output": "a758930a3a8ef30a31107f9ad98c07ecc7c4470b652216c657a4f155d4ce4aa9",
+      "cover": "game/assets/loading/history/record-161.webp",
+      "coverSHA256": "dfd78ebe1f2745dbf566c619a0a7a2ad65f8af52fff5a98dc7252ab7f7ca5caa"
+    },
+    "historical-arc-wuzhang": {
+      "source": "ed2f140271926da3de80486a9578a86f2a331f9147a5567b2f03c5fc458646ce",
+      "output": "fe15c1cde4d4d881ffd52851d6eea8d31f5a86f032602ae023af417176242285",
+      "cover": "game/assets/loading/history/record-164.webp",
+      "coverSHA256": "a74af929c436aadf8e49b2b6643acc3878f1129b0ae0ec62ca493d1d192c7012"
+    },
+    "historical-arc-xiyu": {
+      "source": "214a001fa395843e43a7d2c858598532c4b607f825118d49621d5ba7aebb3e43",
+      "output": "65292cf55901df32087d3b1bb6185d961ad1735bb5de116fc39bd39724c6e99e",
+      "cover": "game/assets/loading/history/record-201.webp",
+      "coverSHA256": "d11e8d42387516f0c579563b262c2c85504ded210ac96aac16422d039592a582"
+    },
+    "historical-arc-xuyou": {
+      "source": "c8cc684306574c491cb02bc2e4efd00a1eff45753c4e25e010ed2c9937e2cf23",
+      "output": "8e2dcbd3920b7a280c46c0ba6a2f9c7621bbb0022e650632c64200d7c18e2fb5",
+      "cover": "game/assets/loading/history/record-121.webp",
+      "coverSHA256": "bbdc5b31d218af1314097cd48f87c2e941fb29d9bd7289f14eb1c3b3d0a28036"
+    },
+    "historical-arc-yinping": {
+      "source": "735f416c04deb740fc75cc64ba300d57fbd7863b18c0bab9ab745c58d9f16b4b",
+      "output": "a1b763774b95a44e7e1a0de9325db47a4b91b0e7e889c2474c1066150abc5b69",
+      "cover": "game/assets/loading/history/263-05.webp",
+      "coverSHA256": "2c2884e4ba86e7ff680f1fc83e7e6246a6fe7d5970371e6cddebc8613ea3f5df"
+    },
+    "historical-arc-zhangjue": {
+      "source": "3c070216eeea27e7e74a04d54043767a20f70b267f55c85f4f406c159a27b7c4",
+      "output": "b7bdca58030b9288cb5172e17d2ec2bac64faf4af14724fe4e36cac409013a3f",
+      "cover": "game/assets/loading/history/record-101.webp",
+      "coverSHA256": "f80d4bed089656f04e7e865d77c30ebe318c4a39a4f301fb800c832122856d78"
+    },
+    "historical-arc-zhonghui": {
+      "source": "81b3aab50f7c1881da221e96069f1620dca205d47f6422c16897fe24846dc064",
+      "output": "452ce91d05131c20a5dfb1ae40a038c3fe7c477ae1347a5ac82f0cb03eacf3ed",
+      "cover": "game/assets/loading/history/record-086.webp",
+      "coverSHA256": "4a6f3cdb1d53ef81cb71caa21f8eabb20da57a9f43bb408f8cf9328f8ac7e097"
+    },
+    "historical-arc-zhoumu": {
+      "source": "a790deab60eda68f18d348add039cfa368dae8c79738cb89ac799a4dc9f521a9",
+      "output": "3890ef3e5aefecb04ee31914ccfd6b35abf0124f3cd949b70d6ffa585dce4b42",
+      "cover": "game/assets/loading/history/record-004.webp",
+      "coverSHA256": "b0ea42fc146e969c69264c3b08f52ee39ac94e90220aa7eed24db1ac80a46c0d"
+    },
+    "historical-arc-zhuo": {
+      "source": "c62fca8a20d888d8b3a85b9e9abfed87a33044a0bbed3f6d9dd07059eb113228",
+      "output": "fe484609cfca614717dcfb95c4f6ad1864a07ccb14da786a2d482731ed17287a"
+    },
+    "historical-arc-zoujing": {
+      "source": "ae639cd0d180725ea1f0244a508e89d418deccb1d86922d7c66d2c53c5de15e0",
+      "output": "6728df43005904522b8182dc159bbabd82eecbec4e115e4e5762877c2cf4dd9e"
+    },
+    "historical-dingjun": {
+      "source": "2ced560f021dbef9160741817fb5528cb1c8e4a9d684bdfa8c59ef9105f5f7e8",
+      "output": "d75f66c64e878bdcf6b5138aa017524a0bbd333c548063fcfd05a88f5a4eb1e2",
+      "cover": "game/assets/loading/history/217-07.webp",
+      "coverSHA256": "f0abef6554b68f5723d03e210fefcb371932214ef20cd728631a8d0904a64dff"
+    },
+    "historical-dong-zhuo-coalition": {
+      "source": "4e2589f9257a73422ad6216dbaf5636e903579c7043520f749576d78aca961e4",
+      "output": "eaaec5e82e16b78d6adaa73c7e878fee6d142f61a7d286b5c41d3da189e1a112",
+      "cover": "game/assets/loading/history/190-01.webp",
+      "coverSHA256": "21de078e2f436cb59400a0674d3f89340ce38f50352a6af7831a6a94ac2e36b8"
+    },
+    "historical-dong-zhuo-relocation": {
+      "source": "2eada1004536989422dbee71c5e6459286932863ab5ecdb2a218c9513263f787",
+      "output": "c0474a64e318734fcdc21d536566525eb9da59a496c5d037fb622079d4f705a9",
+      "cover": "game/assets/loading/history/record-107.webp",
+      "coverSHA256": "0055b125515fe635e07c805035c360bc25310650315a3faf1db2c73fb6056300"
+    },
+    "historical-gaopingling": {
+      "source": "d0a00098413e7756eecd6ee80ecb358cad794832d490062491cf02798089476a",
+      "output": "558df9cd417ad1096455a07d92c5f4d8a56e3d99044ab008f84900c8691c761e",
+      "cover": "game/assets/loading/history/249-01.webp",
+      "coverSHA256": "0d7e6f80777b3a796d060088b12d119ff2382587b549fd0a80da30006cf2071b"
+    },
+    "historical-goguryeo-expedition": {
+      "source": "d0e95572981b6c49b57990043a288f691eabaeadbb7985410e471524b60c4856",
+      "output": "217abdc5d492c934fd878b36e66b5035392527704dc02987ea4076a7a1e91a41"
+    },
+    "historical-hanzhong": {
+      "source": "32e6e6ff195fab65184a5b6e8eed44949fdb5c245a1e01eecac0cd3bc224cab1",
+      "output": "ec0a5efd7a9d7a564830ff8c433642f044276036c0179756f2bdcd06cbed7900",
+      "cover": "game/assets/loading/history/record-148.webp",
+      "coverSHA256": "78370396d7592fcfd3c99a69270504671d45df83ae0fe50af3cd485811a19c8f"
+    },
+    "historical-hanzhong-preparation": {
+      "source": "059d88539621cff10929caeca89a38a70d0138831dd5f94540c7b2a603d9e34a",
+      "output": "71b455e77b01691161fdd7c60182ae7b84877824bf196c9d11132ed6180d9749",
+      "cover": "game/assets/loading/history/record-056.webp",
+      "coverSHA256": "d8299a60e77a85e61618f2f2d9b61e12a98268dfce1af70f557c8de66935fa55"
+    },
+    "historical-hefei": {
+      "source": "4f814b0bea4ba9af3fea9aa0cd4fdf8cecaab7bae081d7c988a36296bab463b4",
+      "output": "2f619f187af034dd85c2dadadeee7d3e5d44b09b3da5deac038a503434f43c9b"
+    },
+    "historical-hefei-defense": {
+      "source": "1207c0c8eb7b90e068b9beba58ffb29b651db4bcadbca318a1c35b6bb9b8be98",
+      "output": "7a119e68d1628afcb7d5eff82e2d18d5e8f700d98f3e65d41cbc10fe6f502b85",
+      "cover": "game/assets/loading/history/xiaoyao.webp",
+      "coverSHA256": "c6ee90d2920f41c8dc2ac6fe71c297a20a099d207659b4d206abf5d07e450bc2"
+    },
+    "historical-jiuzhen-revolt": {
+      "source": "51da245ebcfcc44405fc37388ce5cb51f8f2572fe8d8ff070bfde59cb77f5c25",
+      "output": "6cafaa288074a683145030f52f6b8cefc3c37a05207feb5332deb615f0d694dc"
+    },
+    "historical-liaodong": {
+      "source": "0fb58befa1c90e5da6fdc0c275b1535ad173fd447de292c3d38fcd98875a9bc0",
+      "output": "472ed78a9517e5a6db62a2ad5f1cb94da9c1b93334d3a27b85c1a08e69ba7fe1",
+      "cover": "game/assets/loading/history/record-167.webp",
+      "coverSHA256": "2a70add90920af6866c6118a039f7ad113a05c4eda7d6186c6040c55f74d8714"
+    },
+    "historical-liyang-campaign": {
+      "source": "d8dd6e3fd7c3b60f49ef067d1907391b535917a54d1a7e90ef1db8dbbccc6de1",
+      "output": "557cd59c3195808538a40432eabbfdcf7410ac277eae2051fc1febf54b033cf1",
+      "cover": "game/assets/loading/history/record-127.webp",
+      "coverSHA256": "765de56d586b4e3dbd607396a00ed2c300daa10b25a2c2cc503d8058e9f82cab"
+    },
+    "historical-longyou-response": {
+      "source": "8769fed9e9a08863493d8b2769bbb16bc5636b4567aab6af0256d3e9a379092b",
+      "output": "c3148bb06f344b72d5e37add80fe66a2038bc5c53fecacfbc814fa850c0ddbe5",
+      "cover": "game/assets/loading/history/record-158.webp",
+      "coverSHA256": "102b42f907d0054fc81a697ecd7fc164d3a3eb214d8100186ed537138fed6bb4"
+    },
+    "historical-memorial": {
+      "source": "d7f36ad0e10df971cfde6433fda71847f0e0718edf6e9248f5bc1e8ceeece71f",
+      "output": "5b46e08ae105f5f511067ed34c78077419e7a09bf18ebb1640c3af5f757f2930",
+      "cover": "game/assets/loading/history/227-02.webp",
+      "coverSHA256": "639d2d767756ce6b7f5bed007283278ec18c2bf94d85a9e74a4930974aa57f25"
+    },
+    "historical-nanzhong": {
+      "source": "462d1ce6a615a56b2bed809a0ad09a51282871901855c7539ae2832d1aaa7df5",
+      "output": "f5caf973478f7e64ae62f4dce78c7aab6589fa302d7a0a8832e598ccc607150f",
+      "cover": "game/assets/loading/history/225-07.webp",
+      "coverSHA256": "608f58ed05fbf1765a46dc061f50ff3a3aa9309e9d3785cbf69b278499b7e578"
+    },
+    "historical-runan-cai-yang-defeated": {
+      "source": "c2db40144c7c0bf4e59d1c1d73964364591953a3956360cbe5bbdf4cc9aeec74",
+      "output": "0eb31d57261230ec06c9e2e0ba5f21e9f99735cd8469ae8acc0f5b97923fb2bf"
+    },
+    "historical-runan-cao-expedition": {
+      "source": "136a491883470c5102064e2048d4c3b70f3d0475100d3ac2310efdc0cf41f407",
+      "output": "597ed87b3ef9472d2e3b5ce2cddc4c550ca4bbc86be97745a16893baffedb372"
+    },
+    "historical-runan-cao-ren": {
+      "source": "e4d282735ec2dad4ab661833a7db20fd3b480440bb3078068a899edd533bb608",
+      "output": "063aa07022d1ee4e92e41fba18c7fd511e29e7710ac84ea7ebf3267e456ae60d"
+    },
+    "historical-runan-first-mission": {
+      "source": "45fc984608d62184d65e51871983e022490f25c8cec293aae25818eb018ece3e",
+      "output": "2ebad019cb390a45b33aa860535f126353d1881e3fbd4300dc742365bf5d612d",
+      "cover": "game/assets/loading/history/record-124.webp",
+      "coverSHA256": "a630826e4a8fb27de83aaa754060552aeefdd94d4c1736302b20d67c03d6cc91"
+    },
+    "historical-runan-gong-du-joins": {
+      "source": "4fdc17a2c32f70b069684626aecce142e50a080b7c1f150b1d2348ee6c9038d3",
+      "output": "6cf35959832385c5b380c795499c48d5f892cd0ce961c4a8be38c64ad343c1c8"
+    },
+    "historical-runan-liu-biao-refuge": {
+      "source": "b33d14ff723468dedf0d98e75c0ab073341e71bedfcee0eeb1b4939577a760ec",
+      "output": "d9ffa9b791d6b17d112f8c9ddae3afd151fc13c690b5162acd2b43e9b8cac7fa",
+      "cover": "game/assets/loading/history/record-027.webp",
+      "coverSHA256": "0dc018877bb56306f3eec5fe7f4f09978eb13eb06cca2785035929614f43e498"
+    },
+    "historical-runan-liu-pi-joins": {
+      "source": "0f803236bc9390c3e8f4ffbea3adf6eb241823366669dd2227de21ead0de0982",
+      "output": "46e61ccb02a2359c9bb469a1be93963f9b73ff8ad54b64a2461fe376399550dd"
+    },
+    "historical-runan-second-mission": {
+      "source": "bed20e34a4c20fc4aae7b644e571b6de389608a4913ca8c01f61ebe281cccf0d",
+      "output": "1b0cd3f070e3fda03524882846819c220c9ff0331322306159dcf1901ef5e584",
+      "cover": "game/assets/loading/history/record-125.webp",
+      "coverSHA256": "310cebf20a28629621a60a7afdfc1ba2a7bf1328cf4442e9ff65d00e6540141e"
+    },
+    "historical-runan-uprising": {
+      "source": "80013715b56ecf6e410d6b5889a491f6ddc5db0e8c0cfe1dcf136118c1ebaac4",
+      "output": "c67a778d3db8083d4c7955817fccf70667740274a5692495151400a03c5803bd"
+    },
+    "historical-sun-jian-jingzhou": {
+      "source": "65976e7ad207cff5e5b3ada9bf74fd801ce758b8ac186b02dcc63bc18883750e",
+      "output": "4f1639c3b78b5af83f5bec72e424cb73436c1d3b4969e13405d85f514c5413b7",
+      "cover": "game/assets/loading/history/record-011.webp",
+      "coverSHA256": "5c6d0a1c2aec113edcea476d9d4469eaf37ee19a5f558461410b768a093ecd41"
+    },
+    "historical-sun-liu-alliance": {
+      "source": "0219abc986e6c75592aedc7adeab1a3d776f630f8d8afa1133dc0851878ef99f",
+      "output": "85fd06b211fc7001c19474f979c9a97db9ccffa796cbb73277ca8d8e04db92f7",
+      "cover": "game/assets/loading/history/record-137.webp",
+      "coverSHA256": "58cfeffdd281632944ddd6bff1ba79425d2857788076173608d0313189459e35"
+    },
+    "historical-sun-liu-alliance-ended": {
+      "source": "fd45a030d20b464c6e65c6ad684dd3eb36ecdb062b3b7068425be4ea98b39750",
+      "output": "42165f23aa932bddb08d053cdd11a22e1801ece412d48313b1d9fbc10ca53d08"
+    },
+    "historical-tongguan": {
+      "source": "0fa6a95fcda7ded608561e7c4c63b7d1523ba3e760fe7a123701c66eba37de9f",
+      "output": "c5529de8e3abb54aa5e489e8c43eeae023f204317695a32314ef38abc1ff70dd",
+      "cover": "game/assets/loading/history/211-07-tongguan.webp",
+      "coverSHA256": "d7e89503e8d8ffafc44df7d9ea53271e0bd632d8591d7270b64e4dcd21e500a6"
+    },
+    "historical-wei-invades-shu": {
+      "source": "11601475d693263afb72d025e8e55b6da4f096246801f7e22733f2a62b741ef4",
+      "output": "fc75db99b1f8174088e96f672a2328cfb1367770640cb1c83b40cba58bd93b03",
+      "cover": "game/assets/loading/history/record-185.webp",
+      "coverSHA256": "e3e5353fb2def848fd69eb94287f28f51e635057dd1e48c07c854d13a9011f5a"
+    },
+    "historical-welcome-han-emperor": {
+      "source": "2a6cc77c989688115dced185fa4fb8dd68b924e3fba1f43660658af02f2e8f26",
+      "output": "87588f90da4c12ba5e2ddb9c4745bdc2574b008909008e4aeb7263945f8d6b88",
+      "cover": "game/assets/loading/refined/spring-town.webp",
+      "coverSHA256": "dce146ae6bdd95bafa14d16b6157e5c8bc2a97c9680f243fdf940b57aacec980"
+    },
+    "historical-wu-funan": {
+      "source": "553534913197131122f5cb74398a8f2facfd0d2ff28ec20a9c7c78a07041434d",
+      "output": "655d2bf3d894d20fdbe93e40cdadc304209bf7060f9dd38be652f04a8c06b5c5"
+    },
+    "historical-wuhuan-expedition": {
+      "source": "dfa13c8e8a84a28793e2b33897f7b96dbe3f9951c355c1402f38ef8347138517",
+      "output": "c1f718479a0b8ee026d716f0beaf1dbe66be7ea3a906db19333d0506f031ce6b",
+      "cover": "game/assets/loading/history/record-129.webp",
+      "coverSHA256": "27da5127ceee5fabd8552cce2e2e86d58dd94cc6d179163514618efcdb80267f"
+    },
+    "historical-wuzhang": {
+      "source": "62d282f7b99bda7a2e51ff50f4b414a5992436de7f517fb7a2a7c37562f610f6",
+      "output": "1db04407ad93a98d3e90ed9fbaf5f6425caf3b26e17e7aa3b6593850c3e3806f",
+      "cover": "game/assets/loading/history/234-02.webp",
+      "coverSHA256": "63de289f080dcc4eef50e6a5b968bc8f2503de6fc34e5b6fa5acfd51f01c6775"
+    },
+    "historical-xiang-river-boundary": {
+      "source": "a95ba92ae76747cdbf17cbb57d713bacd1e613eabc9914c7a0bed55254cae386",
+      "output": "69768332880336a8e53514c29417cc50e6a4e98cb206e6e5220697bfb4c950ce",
+      "cover": "game/assets/loading/history/record-053.webp",
+      "coverSHA256": "48f27c03b6cb991d94bd46892e60e8e3d0ee45f3caa8e22b3cf5265f43c496e2"
+    },
+    "historical-xiangfan": {
+      "source": "446d3a9aefd167fd7ae19cdf041197ef72c951077fa38e8d55df1d4c78109f0e",
+      "output": "1ae87a84bff016d13a23e85c3ce5fc41d5291051d6c70b9fcab57b80b03ded99",
+      "cover": "game/assets/loading/history/record-151.webp",
+      "coverSHA256": "3f552321746bec143834d56f2a16c80e09f477ff3843adf44d39c2f56fb0a620"
+    },
+    "historical-xiapi-expedition": {
+      "source": "432d06aa03034f1729d8b59bcc502b3dbac0a239080158bd7043d0bce2013e37",
+      "output": "cabe0ed699f6ad7298585a675ffa7b80e057f6692e126481f360e4c019925c80",
+      "cover": "game/assets/loading/history/record-118.webp",
+      "coverSHA256": "f4393c1e1b3d745508fa4e5398ffdd0f0f7001e950897b3565b34fde087fee2a"
+    },
+    "historical-xiping-revolt": {
+      "source": "907b208918068dfdef124d6e56b796b69550d4b7b816eba2b7de483faa33f5c3",
+      "output": "54f5e4ffee88ef214a021721ecd0331a889bee6f0de3796e39b65aebef75bba0"
+    },
+    "historical-yanzhou-counteroffensive": {
+      "source": "356298684b3e4e23676877e8e2e9c5a487b394f5ba872d5b6e771a29b97ec7fb",
+      "output": "f14935ba84ed7a3fbb3e48b89da4c68010d0d328ef2939c89cb4283ba9010172",
+      "cover": "game/assets/loading/history/record-113.webp",
+      "coverSHA256": "ef3a8c07dd0fcbcc035676d3ac8979e37e87d3c57f550f5bb8ddba35d4315f84"
+    },
+    "historical-yiling": {
+      "source": "885f4b3fd36b80e4bcf482f2d38c7eee98b499936fb0169e4aa40dfd4ca080b0",
+      "output": "13862d60d5466224a55b2260401bdce01aa67891eea9bd6f47253a14ae63573d",
+      "cover": "game/assets/loading/history/221-07.webp",
+      "coverSHA256": "eaac9fb08564b703eeb0b388f81dd4536d9b8dbf3adfcfc2f5ec5699066e2272"
+    },
+    "historical-yizhou-campaign": {
+      "source": "2726ebbc7fd6f499f2a9bbe9af1b37f880a7a3e4d8f2e5e38ce1835f651d7630",
+      "output": "0785af11cf75ad5174d7dd558c11ca2b92a721aa4df0a00f1f89739990a44737",
+      "cover": "game/assets/loading/history/record-140.webp",
+      "coverSHA256": "2a115a25d1f6d618b324cdfc280e2a8ad484f191dcd74721d644ccfd535f361b"
+    },
+    "historical-youzhou-pacification": {
+      "source": "dd89f4270c8b75ad572e074fe89fb0c78d8fc215a52e88b3a9d20d09c7ed23b4",
+      "output": "1ae9c5a2a25fdb909e68b720db34392d0427c100d77259d778c52bb5c69652ee",
+      "cover": "game/assets/loading/history/record-103.webp",
+      "coverSHA256": "45260f1737571b4a59c4026e6b9bb1916ab29839a7ab2e8e6716a1aecbddf204"
+    },
+    "landslide": {
+      "source": "8747bcf57e56043672d774642a83d30cd69a4e09317af9f34d5dfdda2cc5c505",
+      "output": "4ed94615165e73a0edff7765a84880fa51c6e45fd6ea03b51d34426e6a8ddffb"
+    },
+    "liquefaction": {
+      "source": "c019cd5ba4a6b1a840fb1b04721275056d41c99bd884be740bd53826f62b9352",
+      "output": "3d64cfd57c8b8b8a319bf67c35ef01b2e0a8a30752defe578189328bc9efefcd"
+    },
+    "longzhong-first": {
+      "source": "8fff629aa5c182f0cb0fe39f46fdecd9f8e64abb3bd799e3d6e6fb407188c0d3",
+      "output": "445239456c92cf6c32d7038a3eefa32def34bfb808f1e0abe64755a9f7f1a6b3"
+    },
+    "longzhong-road": {
+      "source": "45f66e0210882f47c5ac55c744c161ba8a7609838106222406e6c7d66270b4e2",
+      "output": "f95d38bcc2b99a362f74db4c00ccd08fe85787bbf1ad533a98967d606609dae1"
+    },
+    "longzhong-second": {
+      "source": "b4afb2d71d6944ab02ad67c981867c18e1345a0cc5972fdce79c8019100f0f86",
+      "output": "b598513ba54b56fc722d8cbee327c138f77694ebf59cb4b64626f4f41078280b"
+    },
+    "longzhong-study": {
+      "source": "bae2698339fcfc5ef5ca53e5317ebc59a4474274d062098cccbc1131d6119200",
+      "output": "019bd0f22cdd8279c8207444fe8a83ff89bb1538a11a8cfb6a903f86f9d702c5",
+      "cover": "game/assets/loading/history/207-09.webp",
+      "coverSHA256": "b611668605c751fe563db4a299a354036ae42be138a017ef483f96c8c87fdb81"
+    },
+    "luzon-construction": {
+      "source": "04e8ea11cb420207fd8e9a6d4778e293c2363dcf2d1ef79e6045553fe8c5f3d5",
+      "output": "c664b18eb01b56b42038523b6e38d802bbd1990d9d3a2ebee2fa77c18432af2e"
+    },
+    "luzon-survey": {
+      "source": "cd5b382b1a5c65509b6c35197ddc0f4eec62aefe99c11829c3edcafbfe15fa2c",
+      "output": "6494202347032c0c3101b5ed397ab8056fe1106c54fcdb1280b938b4d60108a6"
+    },
+    "march-arrived": {
+      "source": "8b969af9bde3e75069c4a938bd1160e771424540f294447ad1c39a6ebcceefa0",
+      "output": "90859ba9c296c00af66758756677a006d7a354da5dbca77e1c4829a2257024af"
+    },
+    "march-resupplied": {
+      "source": "173a418df6c9bf180d18d969ed04a511c55cc9dd0cf71bf97d2963d293ee1a3f",
+      "output": "86c08b3683d75704f8b7f3a617557bcbd59a8337c0d46fe521b199a28a35bb90"
+    },
+    "march-retreat": {
+      "source": "6095e72ba8932b72191c6396e50eb9bcf09d2f7b443c9fd0b42edd206707367e",
+      "output": "96cdb7a6f8bf5f98815998880b2e9bf7dcabfedd06dee02e5f8d3b61b19c8541"
+    },
+    "march-returned": {
+      "source": "a10ccd8a7f4d2f0f9e93b60e5426d984957cf6753592c07b2e2dfef4186cf709",
+      "output": "4ce9aab116f409b00b51be8a0853601119323cf8aa2d6c575f68cff8ac3a7c3d"
+    },
+    "march-starvation": {
+      "source": "b381051625f1eea244b92a477bb0cd2d97ecd2e45eca9bfedc98470eccbdc5dc",
+      "output": "c759ee617dd0851cdb0be19c210103aa7d304aab885e9793c0a99192588c80dc"
+    },
+    "march-weather": {
+      "source": "8e5a7395f017f2368039a241eb8e1b2731700ec1691b176dcf0c34353507d700",
+      "output": "8c060a2086fb2bdd57d4c101d187de1ec5e0908eeac09343c05e52e0fd26413f"
+    },
+    "memorial": {
+      "source": "8e8081b686f6e9bf357acc10fce0df237bea84a2e5673d5aa76b1916619c95f7",
+      "output": "f72fd8eafe99a4df251c1abcbfab85bcae92ffc69a6007f537f1b5f129f9cd3e"
+    },
+    "new-year": {
+      "source": "fa9cb4f24f492dcddb3f70b926f557cfeb2c3ff8ab92c6818217b6fb5e84e5e9",
+      "output": "b66258de5a4268c7b927b82351c98fb7ba3ba67c633ce5946c6ea9565fbfc693"
+    },
+    "officer-appeared": {
+      "source": "0409f8e43356f734d9d879f5a00091d93197b6a9df6b0169e6123057805e722f",
+      "output": "887a96be27967d1456ab570cb9796044f5a5a2c2c632cbaf1cc9341839ba031a"
+    },
+    "officer-rewarded": {
+      "source": "91ef21b6a5c6c5c6ae0d836e0c9cedd028814d0c5cc7d5fefde710d446d26434",
+      "output": "0d8b4545e1521ad32eebc091419e7ea749fd559593b4dd093073b34db5fc71ca"
+    },
+    "officer-studied": {
+      "source": "9ba68ece43ef7a77fb8ef3288d3adbf3d6292e28f702169c51438166cad2f8f6",
+      "output": "0c1f75eac63500d16efc43fe0ce3fd4a2ac922cbe42a5134aa3cc7cd68ad6e72"
+    },
+    "officer-treated": {
+      "source": "45611f36b6e5271c5ee438467b573831e08b765a7ef2272d0c651c1114c0c1cc",
+      "output": "78614de766ca41b840ea44b8ef164f46445d57c46e4c918142d36970f2517238"
+    },
+    "officer-unrest": {
+      "source": "9dfbde0671e157d779eb2652f1460fb2decb693cff79b53471acba00cb16c783",
+      "output": "4dbcd29971aec39a217cc7deeb5a5393a6cdc4b5c63aced181f281faf9a10336"
+    },
+    "prevention-improved": {
+      "source": "3f20aae8de07da90a0b1f4e6803865ca01c070494971f06c2740826c4d9d0ae4",
+      "output": "d1f63ad0398d87b4f34f74d9219d49d51dd58e152ede353645cae4a831b2764b"
+    },
+    "quake-lake": {
+      "source": "42b5249d2743c3e310bb92b3004ff1998d7d0e14537b114d77f540cba3fcf2c3",
+      "output": "c36cc28bc9a92371da07fce3d8bad04fe13079c68ea8e7a0d4ce0ebdee0e173e"
+    },
+    "recruit-failure": {
+      "source": "4d1e2ddd1c813c92d8a6841b03c4262013400fc516984458d47d428b80860647",
+      "output": "3ac0a4dce47d2303454c0687700a5c6e3378b46a92dfef0d3c0625d37c2a8b7b"
+    },
+    "recruit-success": {
+      "source": "1f7fe2b04d8ce37ac2b79f2ba30c5b64abdd282492bbe2ee50c9f5c8300796d3",
+      "output": "b9d94f6b003bfe40f84aa57daa950a8cae26c25ccc28490c7727700cee90c349"
+    },
+    "red-cliffs": {
+      "source": "c7434c7779598bb2ba624b20b186b9f9d4b4d149101e87bc21e87b05b249c884",
+      "output": "d15fa8d998570350fe400301a84c8798e90e9d37c9ffa1243dc4d3356300e7d6",
+      "cover": "game/assets/loading/refined/river-dusk.webp",
+      "coverSHA256": "6ce1733848a3c55801354361ee6ab8f9a363f8cb3c01d60c32598885afe52925"
+    },
+    "road-interrupted": {
+      "source": "f4f29b99c5126919e3a0736a318d913a639f3fa996da85dc2d9d6d9c6e1323b8",
+      "output": "e832e214db14556d36810f557e4b79c824c7386c3f4f49e5970391f8874c2df7"
+    },
+    "road-restored": {
+      "source": "8da207fe418a6a2f048408758f7956b86c64c623ece580a4f8c3061e5b0fc584",
+      "output": "060dbd78020349417b91e370accb1fa52982e54b0cbe3b78865a7d10f51a342a"
+    },
+    "route-discovered": {
+      "source": "2553640d494d39961849b056f840adf480c88458b82fd89737743f9d14fdf5b3",
+      "output": "e974dd4260ddbc4c2369a380c1559ece561eeeab811568f1e2896d5a51e8b79e"
+    },
+    "staff-allegiance": {
+      "source": "98310725694af785731d1125a43abb0cde8f30dc0253cd8fdc67cb4166109272",
+      "output": "f86739777e0bb4ef497e096704c4b63876ecfd50eada186681c7a4c89d6a96ad"
+    },
+    "staff-candidate": {
+      "source": "ff007169dbe12be88aebd6d898296b25c99094617ef237558b4217e459d10a34",
+      "output": "a8c49489344002822e40cf7df44a3b2e395129668198e82bfe95a3072f8d9fbe"
+    },
+    "staff-declined": {
+      "source": "e61d7b8aec1eaa1ac4b9d7b72ad4972a66a1aa6364b7ce50d9e84e421d1c0ea2",
+      "output": "9a9612ed64c79c2ec8ac86eeb24340f81bfa8b6daf611f9fe1e971224364719d"
+    },
+    "staff-expired": {
+      "source": "40735468bb77d4fa6d7fccb358a502a9107cd551692d6bf74551bd0b0240ff41",
+      "output": "c76a4709ccdee3398e50d82e2572e96c35a32caf6cba6135664787283415a42d"
+    },
+    "staff-hired": {
+      "source": "7986fd79ab229405cca92012f4a47cddf6d56f3098ac8a07aa8aefae970032bb",
+      "output": "faa071557a6a6284a47c4d35303e439872067b6bf9c087400553094cea3c1dd0"
+    },
+    "staff-salary": {
+      "source": "9f0a9ef26cae3c223f363de2ce20e9ca252cd3db90dfd2659fcb5c0a5789f968",
+      "output": "8d3697a0ba1d8d517fad6a98d2f59e3b85504215a071636675ccc2155b5064c6"
+    },
+    "succession": {
+      "source": "57f665f11a9fe65c8e74e6a23652a66d1d51f546e3c859bb3b241bdea05221a9",
+      "output": "3abd458272900748a1cd51a1dc37a7ff77379f42a22ca7465cb1859f15e27dac"
+    },
+    "tactic": {
+      "source": "df7b32f2370e965ffdcb7f0b28fb2564b4954783db9d183eeec86a8573b5c09d",
+      "output": "7e1cccd1c26c0e803b8ec64d5ba1c0ff135761c5d0bcf3da7d512e4c082a4b8a"
+    },
+    "town-developed": {
+      "source": "6cc80241eefe6c61becfc7dffaba19881d59dd880e288fc67a4413c9ebf04da4",
+      "output": "8bfb19447fd2c650d27c3fd91de772d5a9015c54d38ecc42e803466e4eac050d"
+    },
+    "transport-arrived": {
+      "source": "a45d330312d6cb10a09748e70243f899cfae39b54a1f825cca8f4b0503573c5a",
+      "output": "ad120ec4e57c549aaa13fab87f08a72e969b40e1a0075dacff314d710cf6b732"
+    },
+    "transport-departed": {
+      "source": "7ea4c2289c26976b93382fc6384b2dc696a2cdb75943cb852cc4cc74e308b1c6",
+      "output": "3a188a56113ce10b1de9bae41a531cac59f97da9cac03641d5ef9827433b8cde"
+    },
+    "transport-returned": {
+      "source": "74394c21b32bab1dc63beb33622262bfb1f60f3379a0a86bca8a9f108ead19e6",
+      "output": "ee084da3b1f3552363752fdbfbb171bf3542d0b731907266a4799a7278755782"
+    },
+    "transport-weather": {
+      "source": "3c1348c85ec782b69ef86821c3319a82657053c233d29605ec1dadfb7449744f",
+      "output": "8026992e1e7a490c0fd5d03e76f439ed28ebf8eeda5b1272189e092f10f5013c"
+    },
+    "treasure-found": {
+      "source": "cd0fa7bb14c1df66b08fdf9663b0337c6c5eb98080a7f0a3e4f1bb4ca00e17fe",
+      "output": "f186761cecd7d171d21b84e06f5e742894aae1aa7f85f58a449d716d16798adc"
+    },
+    "treasure-search-failed": {
+      "source": "64450a7854615705c61735755d9056a11ea829740c359e0ed2e463b2714597bb",
+      "output": "873d39d4e37121c45c03a114181d0b847b1e6adfcb081650564fa05426f18282"
+    },
+    "treasure-sold": {
+      "source": "a12de29cb44ef4d9f0c2ee3153cd35993590534cb2be7c1a30596a6dfad4a2e6",
+      "output": "138ad51285f167190df297f768c4644af57d68c9b23869802901dee994946cc7"
+    },
+    "tsunami": {
+      "source": "53fe79944b23c90166be7b5c0b0062e96969473ff436d424e2ced661bee5a874",
+      "output": "c73c5163d5438929c943701608d02b512bc29bf45de057852629e4a21b6a70b8"
+    },
+    "weather-cold": {
+      "source": "ddb89fe9e8ee6f57822435446bc9b2f2dd5fe61d8e2d10170332661a83992bb5",
+      "output": "96ae71dd0a9fb3b6d84c468c68549a008bb7b7614576ed7f5f7f7f3333f2d669"
+    },
+    "weather-dust": {
+      "source": "30281577166e683cbc27088c248d5dee217154ca2427d26bd76c90b7c21841de",
+      "output": "c8de9d22673613b00c5decdfa49f5839696ab2ea804e3bc0d0651edbd6c733d3"
+    },
+    "weather-frost": {
+      "source": "d4f307062488623f4c58b82fedd6e0df14fa81176179ed8e086fabc97d863f36",
+      "output": "4dafd4825dc6fa9f20c897aacb9887f22758ba1ba6b1bae076f31ff2a35a5561"
+    },
+    "weather-hail": {
+      "source": "4f42451cf56dbf5c7aed005c5b9b58b3414fc21107013c136965c90f441fa8dd",
+      "output": "64c3f42f1f197ef51325f2194468b4774d7c2cc4d981110d642ff6282f24b4d1"
+    },
+    "weather-locust": {
+      "source": "64b0674dc43e267249419711296e2956d11f9286103a1f0c898d8d0cfe96dc2b",
+      "output": "eff278cd8fbcbfb2ff36bfec1165ca1ad883763eddc227715649f94740ce4e59"
+    },
+    "weather-snow": {
+      "source": "29a97eaeceb590489be674d40a056fb577326ad4669e310415559e879c3cb1db",
+      "output": "92320fe6de1092a6b769781ba52c5abf4f7d603ded14c4b52415425a9e925201"
+    },
+    "weather-typhoon": {
+      "source": "6cffa307526497b4170c7420c089f5beb63bbce47f04ef6e5afd04a7ef083e57",
+      "output": "abdb62adcec8ce20afaaf2b04cb5054362cdec7dd8d8845ada76233b45c45ae0"
+    },
+    "wedding": {
+      "source": "edc3e8999fe8a48f94d1966a1a07d9792af42e96e2c574e87cab8acb4941346f",
+      "output": "db9bf9f6fd63bdf65f3739da50aca8033b36a8ee2d289dfe887c4f3fd6a8bf39"
+    },
+    "works-baidi": {
+      "source": "4a3545aa3905059c994bcc9e8051d95a5155c7b753a1ff55c21819fa1a7d990f",
+      "output": "b914110cca09b6bf8ce56a2e571371aff9cdd9983ca3a753e2e1a5f7e23ea387"
+    },
+    "works-baoxie": {
+      "source": "150c6e1f8a638eff27641f5b0758c290b37b4ac6eceb90e50141ee1ba6e12384",
+      "output": "7e40a2c810ea7bfd6d9f489607339bb56f9d6ef95d2bd784e93f4836cf11356b"
+    },
+    "works-bingjing": {
+      "source": "73bd8d64b8dd7607d9fb677dd4681280afeb6558d411828bbb581cb58b8837c8",
+      "output": "3f7285ac29e6fbd69eda77881a2ffd7d67251a4889e3f2413a1a465208b35336"
+    },
+    "works-chencang": {
+      "source": "2d95eadae73ec4a33364c0df08a8db75c1508cf8cf5e65e586f9a4a8c63ce0a7",
+      "output": "322225ffaae08cb8af557e9924e0c872d342e8a14925308408a3847adf68d735"
+    },
+    "works-chencangroad": {
+      "source": "e1f9484cd6d93b5fa2676ce248d4f12699a877821d7084ceb32ce62a75a8e370",
+      "output": "c18aa4312bb823f920a8e82a1b4e7fbf7ae3e24d8456dc8945a1fceed3018544"
+    },
+    "works-chengguo": {
+      "source": "35c16e50f8def6419f8c9870ed7356fed62473a484568b4f11890711f4b8e009",
+      "output": "1905d2095bf5931fe884ea288e4466d2195e2d7af593b373f73f027da2fe23f7"
+    },
+    "works-chian": {
+      "source": "f86596bbc0079e393da58bf8c0e7577a5906118c25de1bfb9efcddd27de2a805",
+      "output": "72c8c1951ed8f5831ea24e1496cd6996bcaab09f578dd6094aa069463a87f608"
+    },
+    "works-chishan": {
+      "source": "70ebd85cecf520f38aa0c4e9a261e5d5b1633fdc9695af5b3efe98c02512414c",
+      "output": "61545c9e24fe199430b483b1cb33f60ad7381937d5b1357ac5d58b597f1bb82c"
+    },
+    "works-dujiang": {
+      "source": "b2bb3beda5f61a89b054006624cd46de748014cde578ad731a2722a7dcf33431",
+      "output": "895c54177dac07edb74fb4a063637da2b36eae2f4f4423308ad7997992bf776a"
+    },
+    "works-hanle": {
+      "source": "25d10f6edab73543a09130ffe3a06bc6021b33cea74baa3a4aebdc6a6f48be34",
+      "output": "c41dfe745b26041367f89c02fc81e0d55d4d8fcd4f6205d3a8064416b19b27d0"
+    },
+    "works-hefei": {
+      "source": "0b2d55ff3794516201da5c86130bbd4300bb57daecffb095a6ed18ec269ffcef",
+      "output": "78355aefc516f0f7ef69680accc10c3ea2756ad738453c185a97a07cdddd2d76"
+    },
+    "works-huainan": {
+      "source": "2e24a89fb4df5e0e84e41deba48d40106ce5de3c4e3d3c01c4c543b83a2ed886",
+      "output": "1e1d3abe10e8e4a86a6a0cc374ae31fd243a432e709a2d12e70a7659ab0ac3bf"
+    },
+    "works-jiangroute": {
+      "source": "6e607dba8d8542c3d0dbe83f1e8e734b93fb54445e19fe501d12a6278d5af8bb",
+      "output": "38319216c4263a8c278546968f9d1046b23da8f9acca891658513b0c93b13fb8"
+    },
+    "works-jiangzhou": {
+      "source": "fe122d68846f46f2e16318d250441353e36a6548f86ef293adc4fd8008c8e87d",
+      "output": "58fe9516e2cd8410ec41eafce27be683662e6173f73cbb951e9607c9065f3679"
+    },
+    "works-jianmen": {
+      "source": "6a8755fcba7b62c6336b630cfb6e03993f7a4306ab77ec19fa9dccb16c970731",
+      "output": "601fb84c05d90d9c5bd69b9a78cb72189a5dc90b9ddf4c91d2e21f6c652cfa00"
+    },
+    "works-jieting": {
+      "source": "79ba7042b4cf7688622dca19b34fda780299c57f0396765b2a598a4e475e3af2",
+      "output": "095051caed209f85da3915ed57a09a64c127f27e60e1c18536e94abcc91c3d80"
+    },
+    "works-jinhu": {
+      "source": "ec9d8be03120e067466044f9e15ef95f6bc86d32bb707fe9348e25651b3ee996",
+      "output": "d48b190246a29f48f0c085e08809ef5799bcadf288063cf2c719325b4463cd15"
+    },
+    "works-jinniu": {
+      "source": "88c9f35ce5dea00f50ffd175fc28d3fdb902e10dcc9fdb0dcd06f94c0432af58",
+      "output": "6c8c55fdf4012dc609d32ad7f24cddc96ddb8fb15738539b806e9592ff3bd385"
+    },
+    "works-jiuli": {
+      "source": "5ab8882110d8c5eba93145658770d846982b74b895ea3088e036cfee6cd9ae6f",
+      "output": "409082cf63be161b9187caae4e194b49308d062fbc44c570a4bdac413922650d"
+    },
+    "works-lexiang": {
+      "source": "bd07d34a82a490fca2a98406db002c891f5785147d1b5c0e1fca9635d32ca52d",
+      "output": "3a4eb330a846d2e5ea8ac35d55faa019d4238402e17fdd537768a5d9ce43c922"
+    },
+    "works-lianhu": {
+      "source": "de02465e53fba35a71e132dea23882c153de0e39a7760a153236b98ab3061883",
+      "output": "14d3bfa8fe4979c388018514f78e87fad340ed667047176369371dbd5cdb6636"
+    },
+    "works-lingyun": {
+      "source": "fc13818bc6c9b907c3b8ad006807a3e3a007174eae3513aa9339b49db92951d4",
+      "output": "fdfffde040a4173bd3eee6de05a1b3fdb264b90cd9ae91cd4f81c53ac7c74b4d"
+    },
+    "works-longyou": {
+      "source": "4d408ef47a687e88f33ce505b0a9103a884151100c55932f8cdc3108510b10ee",
+      "output": "bc568e4b671e652309b0dfe3e11f15fa649abb8459a1662e36ae88ddb5bda629"
+    },
+    "works-luoyang": {
+      "source": "51c5deadd5060eb57a4839d25cc9711ca7c645a13e106fbbe177830c02c3d1b1",
+      "output": "edbee9b019786fda7cc8a4ee401c62a595ba59faba96f308b136935c3c46e8c0"
+    },
+    "works-qishan": {
+      "source": "47ac3ddae1c7bee225ebca190f20287bf4ac2877d497309c469b8c5a624d4f76",
+      "output": "57f2cc483987c5f6db65ae4d78b99c576af514b981f1c0938090f9006893f649"
+    },
+    "works-repair": {
+      "source": "7a377c8ed3981922501dbb6cb60dcf9758c2b12a4f50902655b469b84e69b390",
+      "output": "8fe05e9af2786dd6283d3bf9a29f20f3011d8e34302ac16aa875e37678c20fd6"
+    },
+    "works-ruxu": {
+      "source": "9e663853aa53bf17cb9ac9727f2aab1c3476f46b1e7ba0574fda2dac88103190",
+      "output": "cc84ec540f6cb316162af60572b7a5e7db959b402cf579193ddc4e071d41f4d2"
+    },
+    "works-shanhe": {
+      "source": "d890bf677b00a6b9c3634a5be87a7ce489856cdc1bad8c9995f26cf2b4c301b4",
+      "output": "b72929b73682662b2253a4dc444323f71c4b747fd06d0414257ad1d2ecd9b04c"
+    },
+    "works-shaopi": {
+      "source": "6bc2724db2cbf098eac7711abfeb8fe4f6aed2feef789996b346e55a31e88702",
+      "output": "9c9c726cf9d70fc55027dc34765fac7de24486c603dd64317d321461eeaee369"
+    },
+    "works-shitou": {
+      "source": "0d967caee83dc01a3c592e739526a151ba403a829b9393a3df17edd9e34d694e",
+      "output": "6d56bc221b572ee44bbe6e13a69c91cc49986f7ca213dc96555cfa2f1a40b0d9"
+    },
+    "works-taichu": {
+      "source": "d9f27a0dfba4bf770d5d499067a0e9d39fb910870179a52209d18842de78f888",
+      "output": "d5f6c82d9fe879525e91a0b57c35968b9cf94ae2f579006b7ce80dc6065e94b1"
+    },
+    "works-tangluo": {
+      "source": "d02e8078aa523d4e0496a642bceb1e0f62179d74f1a1bd451441b700541735c3",
+      "output": "b957281469cf430f729b8576a312e2d09e03e6818c86d22fb770694a32c1daa3"
+    },
+    "works-tongque": {
+      "source": "33c75cad4f65c20128ee69f044b9bfb7caffdfc51b5c396686833d4d7e1ee4e9",
+      "output": "4d100108ce9ea666136caaee22cebde7b91381e7ec2c89ef789449e66f814782"
+    },
+    "works-xiling": {
+      "source": "88dac133ad22cffb050a0099d0767a86fb8733dcb2caf51f7ab5e0bcab5557bc",
+      "output": "c1db70c1aae765d07a97528d138c260dada26431bf6c4804eb5e59ec7850b3ea"
+    },
+    "works-xuxia": {
+      "source": "77808de3a232cedfecc8b7ce32a6abcc0be1b6d3c0ea075af95c996fb809e242",
+      "output": "8c8d4819b4bb61006b6b10ab02c965aca6490be8382397fc8a56f5a6c09a41d2"
+    },
+    "works-yangan": {
+      "source": "8f8f124abe50cadc30a658256c18d28db08effd53b225ad4f8d74877b32a15f6",
+      "output": "9d23cadea3035281241079433c92b825b3553982d9c18bada62c7cfb0d17116d"
+    },
+    "works-yinping": {
+      "source": "ff1231a6a3c98f92ad85e650c1310cdaff73c7139772c69ae172b11400044351",
+      "output": "15b28b94ba31fc82dfe773bac0cea272ce72463c1847ca38af39b46d0c7c97f3"
+    },
+    "works-zhaoming": {
+      "source": "4e229d5ca4d6da590031b8e776fda1cc821b4c212b8cf9cdff703ced19c33f4c",
+      "output": "522eaeeca2dfcc4a34be7a408a897ed38bc48344c7c765994abf6ad04148726a"
+    },
+    "works-zhuge": {
+      "source": "d7b42a19ab2ad8207fd9fdb1a85d8dd4ab25f3c0a2da12bc53874c909b75d309",
+      "output": "88eaae4cc10c99888dd3cf8f28a601a8e42cf9bbde376aa6fc15eeb2ace82225"
+    },
+    "works-ziwu": {
+      "source": "e272a5d6e25aaa5f43d2569abdc284ebb93e38b5c3269cf43f92e34a1d8b5928",
+      "output": "dbb61cfbe75abbdba2e8602c8dcb16896e0badcc663f6e9f809e67c340205b5b"
+    },
+    "wu-southern-mission": {
+      "source": "903c76e2c1cfb345461a6276a71f84fb2b12b4ae5a6d7a369a24720a0d9587e7",
+      "output": "2d63af7db16ae2a2e4dae478ace86e08fd07213e3d94784537f64c9f6aac4d83"
+    }
+  }
+}

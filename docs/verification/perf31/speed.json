@@ -1,0 +1,982 @@
+{
+  "data": {
+    "base": [
+      [
+        {
+          "turn": 2,
+          "cpuNs": 706553000,
+          "commandNs": 637085000,
+          "wallNs": 711283500,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 682997000,
+          "commandNs": 612336000,
+          "wallNs": 685541334,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 844781000,
+          "commandNs": 768327000,
+          "wallNs": 848514000,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 679311000,
+          "commandNs": 600458000,
+          "wallNs": 681178375,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 813496000,
+          "commandNs": 732755000,
+          "wallNs": 901076333,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 788049000,
+          "commandNs": 704923000,
+          "wallNs": 789997292,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 715715000,
+          "commandNs": 634766000,
+          "wallNs": 717087333,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 651036000,
+          "commandNs": 570725000,
+          "wallNs": 661524625,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 799782000,
+          "commandNs": 717024000,
+          "wallNs": 817623166,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 627229000,
+          "commandNs": 545437000,
+          "wallNs": 628268500,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 653705000,
+          "commandNs": 571927000,
+          "wallNs": 654498000,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 667849000,
+          "commandNs": 581878000,
+          "wallNs": 669970541,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 664250000,
+          "commandNs": 581880000,
+          "wallNs": 667487791,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 702942000,
+          "commandNs": 631260000,
+          "wallNs": 705746792,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 701500000,
+          "commandNs": 628295000,
+          "wallNs": 703999916,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 902532000,
+          "commandNs": 820303000,
+          "wallNs": 978605500,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 708417000,
+          "commandNs": 629571000,
+          "wallNs": 725949250,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 788416000,
+          "commandNs": 708240000,
+          "wallNs": 840505958,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 793135000,
+          "commandNs": 712008000,
+          "wallNs": 796737041,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 716016000,
+          "commandNs": 635223000,
+          "wallNs": 717905625,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 618302000,
+          "commandNs": 535055000,
+          "wallNs": 619566166,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 791202000,
+          "commandNs": 702881000,
+          "wallNs": 813131583,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 705172000,
+          "commandNs": 620871000,
+          "wallNs": 742437750,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 729010000,
+          "commandNs": 644885000,
+          "wallNs": 746985125,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 673791000,
+          "commandNs": 589571000,
+          "wallNs": 678458083,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 651983000,
+          "commandNs": 569887000,
+          "wallNs": 654663292,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 740712000,
+          "commandNs": 669721000,
+          "wallNs": 856850084,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 703124000,
+          "commandNs": 630812000,
+          "wallNs": 712849792,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 872457000,
+          "commandNs": 792720000,
+          "wallNs": 901497500,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 719056000,
+          "commandNs": 640906000,
+          "wallNs": 742457541,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 773537000,
+          "commandNs": 694960000,
+          "wallNs": 877342125,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 796140000,
+          "commandNs": 716954000,
+          "wallNs": 802429500,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 734580000,
+          "commandNs": 653472000,
+          "wallNs": 739272875,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 664156000,
+          "commandNs": 582557000,
+          "wallNs": 681315917,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 783486000,
+          "commandNs": 700203000,
+          "wallNs": 789594750,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 646161000,
+          "commandNs": 563079000,
+          "wallNs": 650542500,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 690954000,
+          "commandNs": 605579000,
+          "wallNs": 695497417,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 677660000,
+          "commandNs": 592951000,
+          "wallNs": 682487959,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 655273000,
+          "commandNs": 571150000,
+          "wallNs": 659175917,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ]
+    ],
+    "optimized": [
+      [
+        {
+          "turn": 2,
+          "cpuNs": 652844000,
+          "commandNs": 582377000,
+          "wallNs": 660601291,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 688442000,
+          "commandNs": 615223000,
+          "wallNs": 691689292,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 848520000,
+          "commandNs": 771965000,
+          "wallNs": 852605333,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 650002000,
+          "commandNs": 572695000,
+          "wallNs": 652984958,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 768335000,
+          "commandNs": 688459000,
+          "wallNs": 770427541,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 732621000,
+          "commandNs": 654591000,
+          "wallNs": 733640875,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 650050000,
+          "commandNs": 570926000,
+          "wallNs": 651029084,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 620870000,
+          "commandNs": 538837000,
+          "wallNs": 622275375,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 728886000,
+          "commandNs": 644484000,
+          "wallNs": 730776208,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 597124000,
+          "commandNs": 514702000,
+          "wallNs": 598665750,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 656892000,
+          "commandNs": 570329000,
+          "wallNs": 660149625,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 641451000,
+          "commandNs": 556789000,
+          "wallNs": 645968458,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 624048000,
+          "commandNs": 536709000,
+          "wallNs": 718054209,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 656668000,
+          "commandNs": 585932000,
+          "wallNs": 658494417,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 684412000,
+          "commandNs": 613136000,
+          "wallNs": 686244875,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 831407000,
+          "commandNs": 754264000,
+          "wallNs": 833957167,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 642461000,
+          "commandNs": 563785000,
+          "wallNs": 644957375,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 835609000,
+          "commandNs": 750088000,
+          "wallNs": 895650250,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 893225000,
+          "commandNs": 811231000,
+          "wallNs": 1013108750,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 684934000,
+          "commandNs": 602949000,
+          "wallNs": 692197042,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 644550000,
+          "commandNs": 560927000,
+          "wallNs": 707588291,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 753432000,
+          "commandNs": 669942000,
+          "wallNs": 761312625,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 608413000,
+          "commandNs": 525343000,
+          "wallNs": 611230834,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 682345000,
+          "commandNs": 595582000,
+          "wallNs": 690686584,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 661494000,
+          "commandNs": 577041000,
+          "wallNs": 699363250,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 545748000,
+          "commandNs": 462389000,
+          "wallNs": 546782084,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 692620000,
+          "commandNs": 621620000,
+          "wallNs": 720961125,
+          "view": "02abd88e420d6291f35f0c056c85f146bcefb59f245220f06ef368d2c4e9ad61",
+          "save": "bb050555f9c2ad2c078a8b25826c1aaff1e8211eed649e3b2073108a431d3b08"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 698128000,
+          "commandNs": 625189000,
+          "wallNs": 701707292,
+          "view": "03908bf4a8392c731be904566f08d66611ce53edb0fbd2bb0fd4da08ed1a8020",
+          "save": "cb044f4502664235cfec9bf7f63a28727c30241492cd26f6341a0d1f74eb6a07"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 856965000,
+          "commandNs": 780663000,
+          "wallNs": 865294792,
+          "view": "a257b43a5b6748803b44b352ff27d47c8ba264041f9e12ef30238729f61d97bf",
+          "save": "993295255723f96916ae7a1085777f762ca4128729f6efc103e09085266af427"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 645496000,
+          "commandNs": 567520000,
+          "wallNs": 664961000,
+          "view": "f29469eb8cd67ac7148780b103eddd4190805f89d9118baead369e6313ac4cd0",
+          "save": "6d74d7e56f87bbff867a8eb0efd4fd2f51ef502245179c28bb5872f71b601d8c"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 791641000,
+          "commandNs": 710065000,
+          "wallNs": 802830417,
+          "view": "0c2e900946b7d40a09d0569a58ba7181c1680245c09d79eb956631b3fe0996db",
+          "save": "e4f2b09f7b1fdf47eaa4339cca06f881303ba0d33f69afa9a51b76c45a6e65b4"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 745241000,
+          "commandNs": 663662000,
+          "wallNs": 747956583,
+          "view": "584c1313760482c19c3df8c9ca45c6f6888522a9b696fa5dfc5a5c4bac5a6dfb",
+          "save": "ef0c9d00c9432de0a3d4ae68889067996185cac445becc6229fafc0c17339815"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 682555000,
+          "commandNs": 598154000,
+          "wallNs": 705641125,
+          "view": "527b1092e88bb84c9635702d3e1d027e9767a7fa97709e9b6345f0a45534c320",
+          "save": "90323c6b0c68634efe10bbbca7072e47bb43a627ebac44b8b1d773a770e6a590"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 637880000,
+          "commandNs": 557074000,
+          "wallNs": 646768792,
+          "view": "ec4cd2a1177e1468d6c987087412f4c3711f810d70f0132996d46ab9bf79a655",
+          "save": "345479ba513a3980a4330c64379517ff49e61dd731f4e6a6a51513442cf5ba9b"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 738705000,
+          "commandNs": 656137000,
+          "wallNs": 743495166,
+          "view": "c1bb1ad97751d09e3be747c1cc8fd291e8ec9216db7768efb301934a118003a3",
+          "save": "d2a9e503df9465ca8efc685db1e706166ccca122fe53eeefbac9b21665fb3eed"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 606960000,
+          "commandNs": 524143000,
+          "wallNs": 614672542,
+          "view": "ba57fea2d4e12856e8c1476c3418b34a94617cbf0184e4b2211b7d7902ec1402",
+          "save": "c09424d032c6a09a6f63d24dcabf7c31145ba4c57ca2138afd918f45cf1f05d6"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 668118000,
+          "commandNs": 584031000,
+          "wallNs": 672523708,
+          "view": "5aeaecb05b863f179a4056074727ab6e55be0fb3ba23beb002b3c011fd04b4ad",
+          "save": "3f98b81b8cae596fe0e8989a8de1efd311b485d83a775ecacd6ad16aaed5d62c"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 628656000,
+          "commandNs": 545104000,
+          "wallNs": 631060000,
+          "view": "088d17c150801eee13da8a935c91520553840ffafbba6e1a0d0810a31a84e627",
+          "save": "2d69336e216c097241d831428d07e8f0709c826bc7ede9a4014834e5a8f311e2"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 558530000,
+          "commandNs": 475715000,
+          "wallNs": 559676458,
+          "view": "cb65543145f944774f56f6fe3ce3a0ff3fbf295df910ff57dc39c75904e12170",
+          "save": "ba5008d41fba7a1c6d4bbf7667cb2b644aeef422ca3d3172f9f3c6b9d006da04"
+        }
+      ]
+    ],
+    "enabled": [
+      [
+        {
+          "turn": 2,
+          "cpuNs": 673225000,
+          "commandNs": 596249000,
+          "wallNs": 718822542,
+          "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+          "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 701812000,
+          "commandNs": 629586000,
+          "wallNs": 707087333,
+          "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+          "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 852336000,
+          "commandNs": 775292000,
+          "wallNs": 857767750,
+          "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+          "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 650498000,
+          "commandNs": 572984000,
+          "wallNs": 654460625,
+          "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+          "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 769728000,
+          "commandNs": 688760000,
+          "wallNs": 775665250,
+          "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+          "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 743926000,
+          "commandNs": 664305000,
+          "wallNs": 748426792,
+          "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+          "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 670447000,
+          "commandNs": 590664000,
+          "wallNs": 674219125,
+          "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+          "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 633905000,
+          "commandNs": 551997000,
+          "wallNs": 638581667,
+          "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+          "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 739824000,
+          "commandNs": 657140000,
+          "wallNs": 745932625,
+          "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+          "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 604176000,
+          "commandNs": 516145000,
+          "wallNs": 702878500,
+          "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+          "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 669922000,
+          "commandNs": 584640000,
+          "wallNs": 679070208,
+          "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+          "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 651414000,
+          "commandNs": 568168000,
+          "wallNs": 655897375,
+          "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+          "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 568517000,
+          "commandNs": 486770000,
+          "wallNs": 572552584,
+          "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+          "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 670985000,
+          "commandNs": 599757000,
+          "wallNs": 675068333,
+          "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+          "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 693936000,
+          "commandNs": 621456000,
+          "wallNs": 698898250,
+          "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+          "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 857224000,
+          "commandNs": 780452000,
+          "wallNs": 863097417,
+          "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+          "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 652840000,
+          "commandNs": 575491000,
+          "wallNs": 656725959,
+          "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+          "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 776705000,
+          "commandNs": 696844000,
+          "wallNs": 782147167,
+          "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+          "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 749613000,
+          "commandNs": 668878000,
+          "wallNs": 754159250,
+          "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+          "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 674831000,
+          "commandNs": 594287000,
+          "wallNs": 679359833,
+          "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+          "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 638724000,
+          "commandNs": 555711000,
+          "wallNs": 644016833,
+          "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+          "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 740756000,
+          "commandNs": 656699000,
+          "wallNs": 745496667,
+          "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+          "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 598770000,
+          "commandNs": 516914000,
+          "wallNs": 602022542,
+          "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+          "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 662470000,
+          "commandNs": 577771000,
+          "wallNs": 666721166,
+          "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+          "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 634651000,
+          "commandNs": 550978000,
+          "wallNs": 638717459,
+          "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+          "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 583428000,
+          "commandNs": 499870000,
+          "wallNs": 668798083,
+          "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+          "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085"
+        }
+      ],
+      [
+        {
+          "turn": 2,
+          "cpuNs": 658189000,
+          "commandNs": 589282000,
+          "wallNs": 660309333,
+          "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+          "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0"
+        },
+        {
+          "turn": 3,
+          "cpuNs": 737351000,
+          "commandNs": 660674000,
+          "wallNs": 762838000,
+          "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+          "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668"
+        },
+        {
+          "turn": 4,
+          "cpuNs": 916757000,
+          "commandNs": 838899000,
+          "wallNs": 961169625,
+          "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+          "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780"
+        },
+        {
+          "turn": 5,
+          "cpuNs": 646218000,
+          "commandNs": 567859000,
+          "wallNs": 649370500,
+          "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+          "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d"
+        },
+        {
+          "turn": 6,
+          "cpuNs": 750706000,
+          "commandNs": 672323000,
+          "wallNs": 753012625,
+          "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+          "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78"
+        },
+        {
+          "turn": 7,
+          "cpuNs": 741488000,
+          "commandNs": 659568000,
+          "wallNs": 742902416,
+          "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+          "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461"
+        },
+        {
+          "turn": 8,
+          "cpuNs": 649917000,
+          "commandNs": 570326000,
+          "wallNs": 650842625,
+          "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+          "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0"
+        },
+        {
+          "turn": 9,
+          "cpuNs": 609591000,
+          "commandNs": 527454000,
+          "wallNs": 612045833,
+          "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+          "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e"
+        },
+        {
+          "turn": 10,
+          "cpuNs": 724353000,
+          "commandNs": 644192000,
+          "wallNs": 730686583,
+          "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+          "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f"
+        },
+        {
+          "turn": 11,
+          "cpuNs": 580779000,
+          "commandNs": 496953000,
+          "wallNs": 581597500,
+          "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+          "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b"
+        },
+        {
+          "turn": 12,
+          "cpuNs": 650046000,
+          "commandNs": 564463000,
+          "wallNs": 650961500,
+          "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+          "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd"
+        },
+        {
+          "turn": 13,
+          "cpuNs": 616352000,
+          "commandNs": 534681000,
+          "wallNs": 617589417,
+          "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+          "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3"
+        },
+        {
+          "turn": 14,
+          "cpuNs": 529946000,
+          "commandNs": 449224000,
+          "wallNs": 530439000,
+          "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+          "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085"
+        }
+      ]
+    ]
+  },
+  "summary": {
+    "base": {
+      "cpuMs": 726.3820000000001,
+      "wallMs": 744.5386494166668,
+      "commandMs": 645.44525
+    },
+    "optimized": {
+      "cpuMs": 688.2395833333334,
+      "wallMs": 696.3823229166666,
+      "commandMs": 607.2880833333334
+    },
+    "enabled": {
+      "cpuMs": 688.0420833333333,
+      "wallMs": 700.0133855,
+      "commandMs": 607.20425
+    },
+    "cpuReductionPct": 5.251013470414556
+  }
+}

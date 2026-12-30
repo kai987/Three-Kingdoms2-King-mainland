@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四時山河 · 天下圖志</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091f20;color:#efdcb0;font:16px "Songti TC","Noto Serif CJK TC",serif}
+body,main{height:100dvh}main{display:flex;flex-direction:column}header,footer,nav,.controls,.actions{display:flex;align-items:center;gap:12px}
+header,footer{padding:12px 20px;justify-content:space-between;flex-wrap:wrap}h1{font-size:24px;letter-spacing:.13em;margin:0}small{font:11px Georgia;color:#bdab87;letter-spacing:.16em}
+button,select,a{font:inherit;background:none;color:inherit;cursor:pointer;border:1px solid #726747;border-radius:3px;padding:6px 12px;text-decoration:none}
+button:hover,select:hover,a:hover{border-color:#eed292;color:#fff2c8}select{background:#0f2c2c}
+button[aria-pressed=true]{background:#e7c886;color:#1f271d;border-color:#ffeab0;font-weight:bold}
+nav{gap:4px}nav button{font-size:18px;padding:5px 16px}
+#view{position:relative;flex:1;min-height:180px;background:#1b4543;border-block:1px solid #a38652;overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#tags{pointer-events:none}#tags b{position:absolute;display:block;letter-spacing:.12em;margin:14px;padding:5px 12px;background:#0a2826e6;border:1px solid #dabc7c}
+#status{position:absolute;right:12px;bottom:12px;padding:5px 10px;background:#0b2021d6;font-size:13px;pointer-events:none;color:#fff0c0}
+footer,.hint{font-size:14px}footer a{padding:0;border:none;text-decoration:underline;text-underline-offset:4px}#zoom{min-width:64px;text-align:center;font:14px Georgia}
+dialog{padding:18px 24px;color:#ebd6a5;background:#102d2a;width:min(960px,96vw);border:1px solid #d3b469}dialog::backdrop{background:#031716c9}
+h2{margin:0;letter-spacing:.1em}figure{margin:0;text-align:center}figure img{max-width:100%;display:block;margin:0 auto 8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:12px;margin:18px 0}
+#shots{grid-template-columns:1fr 1fr}#shots a{padding:0}
+@media(max-width:950px){header,footer{padding:8px;gap:8px}h1{font-size:19px}nav button,button,select,a{padding:5px 8px;font-size:15px}.hint,small{display:none}.actions,.controls{gap:5px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){nav{order:3;width:100%}nav button{flex:1}h1{font-size:18px}footer{font-size:12px}#shots{grid-template-columns:1fr}#status{font-size:11px}dialog{padding:14px}}
+</style>
+<main>
+<header>
+ <h1>四時山河 <small>MAP 5.06</small></h1>
+ <nav aria-label="季節"><button>春</button><button>夏</button><button>秋</button><button>冬</button><button>對照</button></nav>
+ <div class="actions"><select aria-label="地區" id="area"></select><button id="cities">城池與據點</button></div>
+</header>
+<div id="view">
+ <canvas aria-label="四季地形底圖，拖曳平移或滾輪縮放" tabindex="0"></canvas><div id="tags"></div><output id="status"></output>
+</div>
+<footer>
+ <div class="controls"><button id="minus" aria-label="縮小">−</button><span id="zoom"></span><button id="plus" aria-label="放大">＋</button><button id="fit">全圖</button><button id="one">原寸</button></div>
+ <div class="hint">拖曳移動 · 滾輪或雙指縮放　生態區參考 <a href="https://ecoregions.appspot.com/" target="_blank" rel="noopener">RESOLVE 2017</a></div>
+ <div class="actions"><a id="play" href="/"><span>進入實機</span> ↗</a>　<button id="save">下載底圖</button></div>
+</footer>
+</main>
+<dialog id="gallery">
+ <header><h2>城池與據點</h2><button onclick="this.closest('dialog').close()">關閉</button></header>
+ <div class="grid" id="icons"></div><div class="grid" id="shots"></div>
+</dialog>
+<dialog id="download">
+ <header><h2>四季原圖</h2><button onclick="this.closest('dialog').close()">關閉</button></header>
+ <p>每張 29,952 × 28,800 像素，約 330 MB。手機建議先看縮圖，或在預覽中放大局部。道路、城池與旗幟由遊戲依劇本繪製。</p>
+ <div class="grid" id="files"></div>
+ <p>植被參考 Dinerstein 等人 <a href="https://ecoregions.appspot.com/">RESOLVE 2017</a>，依遊戲海岸、海拔與地形調整。現代生態區代表潛在植被，無法精確還原漢末林地。</p>
+ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+</dialog>
+<script src="viewer.js"></script>
+</html>

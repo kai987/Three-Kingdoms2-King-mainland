@@ -1,0 +1,19 @@
+# Generated compiler outputs, dependencies and Python caches.
+/build/
+/crates/march-core/target/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv*/
+.DS_Store
+*.zip
+
+# Local game inputs, native binaries and credentials.
+*.nes
+*.state
+*.dylib
+*.so
+*.dll
+.env
+.env.*
+!.env.example

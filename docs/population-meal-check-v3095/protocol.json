@@ -1,0 +1,57 @@
+{
+  "version": "3.0.9.5",
+  "base": "33c37ad73a88bdc8fa2ec45fe35c0fce9a23b93c",
+  "parent": "4c511e706dfdf74cc6425bab4bc8163455629a18",
+  "prior": "918e530ea025bcd43530fd0b29984990436b6b71",
+  "archive_anchors": {
+    "cangwu": "raw/final/fixed/shi-346/two/turn-92.json.gz",
+    "formal": "raw/final/fixed/shi-346/normal/turn-92.json.gz"
+  },
+  "screen": [
+    [
+      "208-10",
+      933101
+    ],
+    [
+      "227-02",
+      933102
+    ],
+    [
+      "208-10",
+      934101
+    ],
+    [
+      "227-02",
+      934102
+    ],
+    [
+      "184-02",
+      935103
+    ],
+    [
+      "200-01",
+      935104
+    ]
+  ],
+  "holdout": [
+    [
+      "208-10",
+      935201
+    ],
+    [
+      "227-02",
+      935202
+    ]
+  ],
+  "turns": 180,
+  "fixed_window": [
+    92,
+    104
+  ],
+  "groups": [
+    "normal",
+    "defer",
+    "buy"
+  ],
+  "policy": "Only AI population orders (including zero-gold organization) are examined. On known near-term crossover before the next scheduled meal, compare one-turn postponement with a lawful ordinary grain purchase before development. Use quoted gain bounds and unchanged current facts, no future development draw. Pay the smallest legal full batch covering the upper bound; reserve the development cost and both real orders. If unfunded, report why and postpone. Retry from next turn when actually eligible, recheck the new terms. Frozen independent evaluations; no tuning on them. Screen true settled meals for same-town on-time physical stock that would have covered the population before a paid or unpaid development. Reproduce each qualifying discovery case on the real turn-start input; keep one-order and whole-turn causality distinct. Preserve simulation-only findings unless formal replication and independent gains justify an opt-in."
+}

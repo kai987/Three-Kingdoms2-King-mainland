@@ -1,0 +1,5 @@
+Exact match: 28 registered and display pairs, 15 ports, roads and bridges with margins
+1440 900 OK 43 lookups, mouse wheel drag layers and reset
+390 844 OK tap pinch layers and reset
+844 390 OK tap pinch layers and reset
+320 688 OK tap pinch layers and reset

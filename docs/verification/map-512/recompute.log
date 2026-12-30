@@ -1,0 +1,5 @@
+build/m512/corridors.raw: OK
+build/m512/clearings.raw: OK
+build/m503/public/map510/network.json: OK
+build/m503/public/map510/core.json: OK
+build/m512/world.gpkg: OK

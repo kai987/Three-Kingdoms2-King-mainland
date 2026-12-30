@@ -1,0 +1,13 @@
+{
+ "baseline":"707122c04e20e4f63554eacaa994799c1466f7cc",
+ "scenarioList":"docs/verification/tax-long/scenarios.txt",
+ "optionsFrom":"docs/verification/population-balance/plan.json",
+ "override":{"operational_rules":24,"realm_support":true,"winter_supply":true,"officer_bonds":true},
+ "seeds":[18402,20810],"turns":180,"months":360,
+ "arms":["base","civic"],"unit":"Same full-world opening, seed and elapsed turn. Use the full observer and independently exercise 30 years of household and payroll settlement at fixed borders.",
+ "technical":{"failed":0,"unpaired":0,"negative":0,"duplicate":0,"badSave":0,"overCapacity":0,"minorInOffice":0},
+ "economic":{"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2},
+ "family":{"saturationPct":90,"waitingAdults":0,"extraUnpaidPoints":2,"extraPayrollIncomePoints":10},
+ "goal":"Reduce pooled unpaid persons per person-month due. Keep every stopped row and unpaired case. Isolate each change in controlled tests. Keep trial off by default if economic gates fail.",
+ "speed":{"case":"210-11","seed":20810,"stage":24,"warmup":1,"turns":12,"repeat":3,"goal":"Lower median CPU time with identical view, compact save and RNG in unmodified rules, including serialization. Alternate baseline and optimized."}
+}

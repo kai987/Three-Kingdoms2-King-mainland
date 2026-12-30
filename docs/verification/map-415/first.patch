@@ -1,0 +1,25 @@
+--- build.py
++++ build.py
+@@ -32,4 +32 @@
+-        # Cover the whole centreline within the column, including steep
+-        # diagonal steps where sampling only at the centre misses a corner.
+-        a,b=sorted([float(f(x)),float(f(x+1))])
+-        wet[min(int(a),round(lo*(1-mix)+(y-1)*mix)):max(int(b)+1,round(hi*(1-mix)+(y+1)*mix)),x]=1
++        wet[round(lo*(1-mix)+(y-1)*mix):round(hi*(1-mix)+(y+1)*mix),x]=1
+@@ -92,11 +88,0 @@
+-        # Ease the divergence beyond the shared road. Keep pier, trunk,
+-        # bridge and city anchors fixed. Reject even a single wet sliver.
+-        if len(leg)>7:
+-            bend=nd.gaussian_filter1d(leg,min(5,len(leg)/7),axis=0,mode='nearest')
+-            bend[[0,-1]]=leg[[0,-1]]
+-            for weight in [1,.5,.25]:
+-                trial=leg+(bend-leg)*weight
+-                if (np.linalg.norm(trial-leg,axis=1).max()<=1.6 and
+-                    not list(spans(trial,wet)) and (bank[tuple(trial[1:-1].astype(int)[:,::-1].T)]>=1).all()):
+-                    land=np.vstack([prefix[:-1],trial,pier[-1]])
+-                    break
+@@ -110,3 +96 @@
+-            controls=np.array(channels[city])
+-            xs=np.unique(np.r_[np.linspace(controls[0,0],controls[-1,0],150),controls[:,0]])
+-            row['channel']=eq(np.column_stack([xs,PchipInterpolator(*controls.T)(xs)]))
++            row['channel']=eq(channels[city])

@@ -1,0 +1,494 @@
+{
+  "replays": [
+    {
+      "path": "base/20810/24/208-10.json.gz",
+      "status": "error",
+      "turns": 112,
+      "firstDifference": null,
+      "saveMatch": null
+    },
+    {
+      "path": "base/20810/24/212-12.json.gz",
+      "status": "error",
+      "turns": 54,
+      "firstDifference": null,
+      "saveMatch": null
+    },
+    {
+      "path": "rotation/18402/24/184-02.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/188-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/190-01.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/191-10.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/194-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/196-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/197-07.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/198-03.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/200-01.json.gz",
+      "status": "error",
+      "turns": 65,
+      "firstDifference": null,
+      "saveMatch": null
+    },
+    {
+      "path": "rotation/18402/24/201-05.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/202-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/207-09.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/18402/24/208-10.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/184-02.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/188-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/190-01.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/191-10.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/194-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/196-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/197-07.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/198-03.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/200-01.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/201-05.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/202-06.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/207-09.json.gz",
+      "status": "complete",
+      "turns": 180,
+      "firstDifference": null,
+      "saveMatch": true
+    },
+    {
+      "path": "rotation/20810/24/235-01.json.gz",
+      "status": "error",
+      "turns": 103,
+      "firstDifference": null,
+      "saveMatch": null
+    }
+  ],
+  "annual": [
+    {
+      "0": 465001606,
+      "36": 0,
+      "60": 0
+    },
+    {
+      "0": 420562227,
+      "36": 0,
+      "60": 0
+    },
+    {
+      "0": 388988659,
+      "36": 17620778,
+      "60": 0
+    },
+    {
+      "0": 392211826,
+      "36": 18156747,
+      "60": 0
+    },
+    {
+      "0": 404975585,
+      "36": 15937613,
+      "60": 3577733
+    }
+  ],
+  "directions": {
+    "winterPct": {
+      "increased": 25,
+      "decreased": 30,
+      "equal": 5
+    },
+    "arrearsPct": {
+      "increased": 25,
+      "decreased": 22,
+      "equal": 13
+    },
+    "cpuMs": {
+      "increased": 34,
+      "decreased": 26,
+      "equal": 0
+    }
+  },
+  "largestArrearsIncreases": [
+    {
+      "case": "210-11",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.23709,
+          "arrearsPct": 2.82547,
+          "meanBuy": 9.77315,
+          "cpuMs": 1126.41509
+        },
+        "rotation": {
+          "winterPct": 0.20655,
+          "arrearsPct": 11.27764,
+          "meanBuy": 9.77082,
+          "cpuMs": 1161.97742,
+          "annualLossPct": 0.57917,
+          "end36Pct": 1.54501,
+          "end60Pct": 0.86474
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 37622,
+          "unpaid": 1063,
+          "goldGap": 1865,
+          "grainGap": 356,
+          "cashOnlyUnpaid": 694,
+          "grainOnlyUnpaid": 10,
+          "mixedUnpaid": 359
+        },
+        "rotation": {
+          "persons": 37765,
+          "unpaid": 4259,
+          "goldGap": 8648,
+          "grainGap": 449,
+          "cashOnlyUnpaid": 3374,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 885
+        }
+      }
+    },
+    {
+      "case": "212-06",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.22119,
+          "meanBuy": 9.72958,
+          "cpuMs": 1004.31378
+        },
+        "rotation": {
+          "winterPct": 0.05228,
+          "arrearsPct": 4.99169,
+          "meanBuy": 9.72166,
+          "cpuMs": 1112.98701,
+          "annualLossPct": 0.566,
+          "end36Pct": 2.13034,
+          "end60Pct": 2.13034
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 35264,
+          "unpaid": 78,
+          "goldGap": 237,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 78,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34297,
+          "unpaid": 1712,
+          "goldGap": 6403,
+          "grainGap": 41,
+          "cashOnlyUnpaid": 1634,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 78
+        }
+      }
+    },
+    {
+      "case": "212-12",
+      "seed": 18402,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.72022,
+          "cpuMs": 1096.90114
+        },
+        "rotation": {
+          "winterPct": 0.0,
+          "arrearsPct": 2.21922,
+          "meanBuy": 9.70767,
+          "cpuMs": 1006.97007,
+          "annualLossPct": 0.53523,
+          "end36Pct": 2.19995,
+          "end60Pct": 0.69648
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34354,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 34832,
+          "unpaid": 773,
+          "goldGap": 1819,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 773,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      }
+    }
+  ],
+  "largestWinterIncreases": [
+    {
+      "case": "227-02",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.69238,
+          "cpuMs": 1148.88938
+        },
+        "rotation": {
+          "winterPct": 0.14914,
+          "arrearsPct": 0.04437,
+          "meanBuy": 9.68902,
+          "cpuMs": 1195.92149,
+          "annualLossPct": 0.49089,
+          "end36Pct": 1.02512,
+          "end60Pct": 0.08967
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 34631,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 33806,
+          "unpaid": 15,
+          "goldGap": 0,
+          "grainGap": 168,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 15,
+          "mixedUnpaid": 0
+        }
+      }
+    },
+    {
+      "case": "191-10",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.0,
+          "arrearsPct": 1.15841,
+          "meanBuy": 9.77773,
+          "cpuMs": 847.44369
+        },
+        "rotation": {
+          "winterPct": 0.0895,
+          "arrearsPct": 2.95685,
+          "meanBuy": 9.76205,
+          "cpuMs": 924.12405,
+          "annualLossPct": 0.56956,
+          "end36Pct": 0.21453,
+          "end60Pct": 0.08739
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 32113,
+          "unpaid": 372,
+          "goldGap": 816,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 372,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 32467,
+          "unpaid": 960,
+          "goldGap": 2055,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 960,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      }
+    },
+    {
+      "case": "263-05",
+      "seed": 20810,
+      "metrics": {
+        "base": {
+          "winterPct": 0.02888,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.62739,
+          "cpuMs": 1041.54469
+        },
+        "rotation": {
+          "winterPct": 0.09676,
+          "arrearsPct": 0.0,
+          "meanBuy": 9.62454,
+          "cpuMs": 1125.72839,
+          "annualLossPct": 0.68417,
+          "end36Pct": 7.349,
+          "end60Pct": 0.61035
+        }
+      },
+      "bills": {
+        "base": {
+          "persons": 21008,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        },
+        "rotation": {
+          "persons": 19970,
+          "unpaid": 0,
+          "goldGap": 0,
+          "grainGap": 0,
+          "cashOnlyUnpaid": 0,
+          "grainOnlyUnpaid": 0,
+          "mixedUnpaid": 0
+        }
+      }
+    }
+  ]
+}

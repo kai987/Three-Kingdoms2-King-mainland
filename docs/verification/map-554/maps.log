@@ -1,0 +1,220 @@
+tests/test_remake_map_actions.cjs
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+tests/test_remake_map_bank_bends.cjs
+Bank bends remove the overshoot in either stroke order, preserve gates and one-way roads
+tests/test_remake_map_boundaries.cjs
+{
+  "visits": 4111,
+  "land": 3097432,
+  "guided": 2430572,
+  "before": 1785739,
+  "after": 2242912,
+  "changed": 3995
+}
+tests/test_remake_map_bridge_fit.cjs
+Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed
+tests/test_remake_map_bridges.cjs
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+tests/test_remake_map_canal_art.cjs
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+tests/test_remake_map_chibi.cjs
+Map 3.17 · 11 period checks, 360 wharf registrations and both directions of three network junctions passed
+tests/test_remake_map_chronology.cjs
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+tests/test_remake_map_corridors.cjs
+Shared corridors merge once in either direction, keep active gates and respect independent roads
+tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+tests/test_remake_map_extent.cjs
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4715531
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4715531
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4715532
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4715530
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4715531
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4715530
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4715531
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4715531
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4715531
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4715532
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4715532
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4715534
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4715534
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4715535
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4715534
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+tests/test_remake_map_fork_banks.cjs
+Short bank forks move once, preserve gates and directed paths and recheck new water.
+tests/test_remake_map_fort_sites.cjs
+Map 3.16 · 228 dated fort sites, 214 nodes, 30 openings × 2 projections, one lookup per node per chart
+tests/test_remake_map_geography.cjs
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
+tests/test_remake_map_grain.cjs
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+tests/test_remake_map_harbours.cjs
+Harbour overlays, dates, projections, relay and cache reuse verified
+30 epochs 145 registered ports 3917 appearances at 2.8 units
+tests/test_remake_map_history.cjs
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+tests/test_remake_map_junctions.cjs
+Junctions, dry approaches, protected terminals, water transfers and castle roads passed
+City paths retain shared trunks, drop port tails and blind loops, and follow moved gates
+tests/test_remake_map_military.cjs
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+tests/test_remake_map_ramps.cjs
+Map 3.19: both travel directions, G1 ramps, crossings, barriers, paired bridge and three detail areas passed
+tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+tests/test_remake_map_river_curves.cjs
+River art: 68 lanes, two projections, fixed and dated endpoints, reverse travel, one registration
+tests/test_remake_map_road_fit.cjs
+Terrain fitting: two projections, shoulder clearance, bridge anchors, shared departure, scene invalidation and one pass per scene passed
+tests/test_remake_map_road_merges.cjs
+Roads: partial and reverse overlaps, shared exits, crossings, bridges, alternate routes, zoom reuse and march projections passed
+tests/test_remake_map_road_sharing.cjs
+Road sharing: reversed curves, duplicate heads, barriers, forks, arrows, bridge stops and one pass per scene passed
+tests/test_remake_map_round_bends.cjs
+Through bends round once in both stroke directions and respect gates, branches and one-way roads
+tests/test_remake_map_shore.cjs
+Water checks 48 seasonal views, 40 files
+tests/test_remake_map_surface.cjs
+Verified district terrain and dry area for 64 grids, including four legacy rosters
+tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+tests/test_remake_map_trails.cjs
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, registered anchor reuse and upright forts passed
+tests/test_remake_rim.cjs
+5890 legacy comparisons, 4270 shared mainland districts
+30 openings, 420 territory pins, 960 directional march lines
+tests/test_remake_world_chart.cjs
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts

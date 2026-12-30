@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "tools/map-550/run.py", line 15, in run
+    observe.run(label, path, full, seed, 6)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/map-547/observe.py", line 80, in run
+    session.command('observe_turn',{},session.revision)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/session.py", line 382, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/campaign.py", line 837, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/campaign.py", line 1067, in _observe_turn
+    self._arrivals(state, {})
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "build/m550/base/source/remake/travel.py", line 1101, in _arrivals
+    self._resolve_ai_battle(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "build/m550/base/source/remake/travel.py", line 1133, in _resolve_ai_battle
+    if settle:self._expanded_settle(state,{'battle_id':battle['id']})
+              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/campaign_expansion.py", line 1144, in _expanded_settle
+    experience_report, awards = self._experience_result(b,'settled')
+                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/campaign_expansion.py", line 1099, in _experience_result
+    cached = (key, battle_experience.result(battle, 'pending'))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/battle_experience.py", line 241, in result
+    report, awards = v1.settle(battle['extended'][V1_FIELD])
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "build/m550/base/source/remake/battle_experience_v1.py", line 388, in settle
+    replay = Replay(journal)
+  File "build/m550/base/source/remake/battle_experience_v1.py", line 203, in __init__
+    raise ValueError('Battle experience event does not match the previous position')
+ValueError: Battle experience event does not match the previous position

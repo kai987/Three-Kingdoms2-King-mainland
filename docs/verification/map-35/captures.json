@@ -1,0 +1,737 @@
+{
+  "before": {
+    "grand": {
+      "box": "629.7870528109029 134.99999999999994 820.4258943781942 720.0000000000001",
+      "tiles": [],
+      "shipping": 0,
+      "geometry": {
+        "cities": [
+          142,
+          "fd17551902e5f30ecbd85940d9c0f14954cd5efebfc4b2969d79e7706657d9b8"
+        ],
+        "roads": [
+          215,
+          "8a48074fe5141131ccc62f894fb907fa7bfe4ffc29b01f1021cd9a0b5f9a8700"
+        ],
+        "water": [
+          123,
+          "5c27184043a4b75462bd342faad1ced2001fc48af9a44f9ca8b534f2685f5c96"
+        ],
+        "bridges": [
+          331,
+          "a1827ad16986648470222346881abc3a9709a98c2f4b38b9cf95a61dc53bee88"
+        ]
+      }
+    },
+    "cangwu": {
+      "box": "899.5582270017036 748.663 128.19154599659285 112.50000000000001",
+      "tiles": [
+        "eqc-2-2",
+        "eqc-3-2"
+      ],
+      "shipping": 61,
+      "geometry": {
+        "cities": [
+          142,
+          "fd17551902e5f30ecbd85940d9c0f14954cd5efebfc4b2969d79e7706657d9b8"
+        ],
+        "roads": [
+          215,
+          "8a48074fe5141131ccc62f894fb907fa7bfe4ffc29b01f1021cd9a0b5f9a8700"
+        ],
+        "water": [
+          123,
+          "5c27184043a4b75462bd342faad1ced2001fc48af9a44f9ca8b534f2685f5c96"
+        ],
+        "bridges": [
+          331,
+          "a1827ad16986648470222346881abc3a9709a98c2f4b38b9cf95a61dc53bee88"
+        ]
+      }
+    },
+    "ye": {
+      "box": "1055.5116221343594 373.5 110.97675573128136 75",
+      "tiles": [
+        "eqc-3-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "yang": {
+      "box": "1025.409417432875 557.6315789473684 140.18116513425014 94.73684210526316",
+      "tiles": [
+        "eqc-3-1",
+        "eqc-3-2"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "badong": {
+      "box": "924.3659472646393 507.14285714285717 123.2681054707213 85.71428571428571",
+      "tiles": [
+        "eqc-2-1",
+        "eqc-3-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "coast": {
+      "box": "1188.5599177865095 292.7692307692308 204.88016442698097 138.46153846153845",
+      "tiles": [
+        "eqc-3-1",
+        "eqc-4-1",
+        "eqc-3-0",
+        "eqc-4-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "steppe": {
+      "box": "570.3133884286406 0 631.3732231427189 439.0243902439025",
+      "tiles": [],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "altai": {
+      "box": "385.2106115696783 0 323.5787768606434 225",
+      "tiles": [
+        "eqc-1-0",
+        "eqc-2-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "khangai": {
+      "box": "581.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-1-0",
+        "eqc-2-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "khentii": {
+      "box": "816.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "gobi": {
+      "box": "699.1872102841585 82 287.62557943168304 200",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "east": {
+      "box": "1006.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-3-0",
+        "eqc-4-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "far": {
+      "box": "923.4336522851582 284.2394366197183 375.1326954296835 253.5211267605634",
+      "tiles": [],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "near": {
+      "box": "926.0387404478644 286 369.9225191042712 250",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0",
+        "eqc-4-0",
+        "eqc-2-1",
+        "eqc-3-1",
+        "eqc-4-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    }
+  },
+  "after": {
+    "grand": {
+      "box": "629.7870528109029 134.99999999999994 820.4258943781942 720.0000000000001",
+      "tiles": [],
+      "shipping": 0,
+      "geometry": {
+        "cities": [
+          142,
+          "fd17551902e5f30ecbd85940d9c0f14954cd5efebfc4b2969d79e7706657d9b8"
+        ],
+        "roads": [
+          215,
+          "8a48074fe5141131ccc62f894fb907fa7bfe4ffc29b01f1021cd9a0b5f9a8700"
+        ],
+        "water": [
+          123,
+          "5c27184043a4b75462bd342faad1ced2001fc48af9a44f9ca8b534f2685f5c96"
+        ],
+        "bridges": [
+          331,
+          "a1827ad16986648470222346881abc3a9709a98c2f4b38b9cf95a61dc53bee88"
+        ]
+      }
+    },
+    "cangwu": {
+      "box": "899.5582270017036 748.663 128.19154599659285 112.50000000000001",
+      "tiles": [
+        "eqc-2-2",
+        "eqc-3-2"
+      ],
+      "shipping": 61,
+      "geometry": {
+        "cities": [
+          142,
+          "fd17551902e5f30ecbd85940d9c0f14954cd5efebfc4b2969d79e7706657d9b8"
+        ],
+        "roads": [
+          215,
+          "8a48074fe5141131ccc62f894fb907fa7bfe4ffc29b01f1021cd9a0b5f9a8700"
+        ],
+        "water": [
+          123,
+          "5c27184043a4b75462bd342faad1ced2001fc48af9a44f9ca8b534f2685f5c96"
+        ],
+        "bridges": [
+          331,
+          "a1827ad16986648470222346881abc3a9709a98c2f4b38b9cf95a61dc53bee88"
+        ]
+      }
+    },
+    "ye": {
+      "box": "1055.5116221343594 373.5 110.97675573128136 75",
+      "tiles": [
+        "eqc-3-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "yang": {
+      "box": "1025.409417432875 557.6315789473684 140.18116513425014 94.73684210526316",
+      "tiles": [
+        "eqc-3-1",
+        "eqc-3-2"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "badong": {
+      "box": "924.3659472646393 507.14285714285717 123.2681054707213 85.71428571428571",
+      "tiles": [
+        "eqc-2-1",
+        "eqc-3-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "coast": {
+      "box": "1188.5599177865095 292.7692307692308 204.88016442698097 138.46153846153845",
+      "tiles": [
+        "eqc-3-1",
+        "eqc-4-1",
+        "eqc-3-0",
+        "eqc-4-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "steppe": {
+      "box": "570.3133884286406 0 631.3732231427189 439.0243902439025",
+      "tiles": [],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "altai": {
+      "box": "385.2106115696783 0 323.5787768606434 225",
+      "tiles": [
+        "eqc-1-0",
+        "eqc-2-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "khangai": {
+      "box": "581.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-1-0",
+        "eqc-2-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "khentii": {
+      "box": "816.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "gobi": {
+      "box": "699.1872102841585 82 287.62557943168304 200",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "east": {
+      "box": "1006.1872102841585 0 287.62557943168304 200",
+      "tiles": [
+        "eqc-3-0",
+        "eqc-4-0"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "far": {
+      "box": "923.4336522851582 284.2394366197183 375.1326954296835 253.5211267605634",
+      "tiles": [],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "near": {
+      "box": "926.0387404478644 286 369.9225191042712 250",
+      "tiles": [
+        "eqc-2-0",
+        "eqc-3-0",
+        "eqc-4-0",
+        "eqc-2-1",
+        "eqc-3-1",
+        "eqc-4-1"
+      ],
+      "shipping": 74,
+      "geometry": {
+        "cities": [
+          196,
+          "30a331d540adf069c7d0a5d07c1b0b5a7d68ea807490129999de10b1a6cfdcce"
+        ],
+        "roads": [
+          300,
+          "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+        ],
+        "water": [
+          138,
+          "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+        ],
+        "bridges": [
+          410,
+          "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+        ]
+      }
+    },
+    "pan": [
+      [
+        "eqc-2-1",
+        "eqc-2-2",
+        "eqc-3-1",
+        "eqc-3-2"
+      ],
+      true,
+      0,
+      true
+    ]
+  }
+}

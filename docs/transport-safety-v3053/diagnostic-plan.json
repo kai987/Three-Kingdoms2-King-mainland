@@ -1,0 +1,152 @@
+{
+  "schema": "tk2-v3053-diagnostic-plan-v1",
+  "engine_start": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "initial_receipt_repair": "106ede9a",
+  "references": {
+    "v3052_archive": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "v3051_archive": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+    "v305_archive": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+    "historical_B0_actual": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "stable_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "main_at_start": "d3791638b08995bfe420a8dbfe6f9dc490834f98"
+  },
+  "case": {
+    "scenario": "208-10",
+    "seed": 2026,
+    "strategy": 211,
+    "backend": "rust",
+    "arm": "B1",
+    "rules": 3052
+  },
+  "archive_protocol_sha256": "e198cb80f11f9d3dd0e846b6579e6dbcfd5316153574e1df798425308b164a80",
+  "input": {
+    "stable_B0": {
+      "directory": "references/v305/raw/matrix/B0-208-10-2026-211",
+      "files": {
+        "opening.save.json.gz": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01",
+        "terminal.save.json.gz": "de809688a0abccc183de3be8fa25733d41f0a6e436b8ab7509b9429100a7814c",
+        "events.jsonl.gz": "90854b11ba64561ed2e0dafdcfafd208f3590b79690f859ef7e9e648f40da7e6",
+        "identity.json": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2",
+        "command-hashes.json": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd"
+      }
+    },
+    "v305_B1": {
+      "directory": "references/v305/raw/matrix/B1-208-10-2026-211",
+      "files": {
+        "opening.save.json.gz": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+        "terminal.save.json.gz": "56a186dea17172f8fa78fd1ac816227acf8cf7f859511129ad5664b8721e1242",
+        "events.jsonl.gz": "af5f2b508b9226e9b962bb06232b93e576aa3233d96da9b9b69c97003cb082b7",
+        "identity.json": "488bc09ed37ca914394107dd2f9fc211296390065f9e5b80663b65ed17e98bd8",
+        "command-hashes.json": "5b9e6adc9197772592bfb5a7dc538cbbd4387641258c541886ca9eb92010875e"
+      }
+    },
+    "v3051_B1": {
+      "directory": "references/v3051/raw/matrix/B1-208-10-2026-211",
+      "files": {
+        "opening.save.json.gz": "a815da26b3b76c27450c2ff8da44168acb8b883b0051f87989234e0655e1d3d4",
+        "terminal.save.json.gz": "a401d3b89710e0cdaa81dfcc592581e83e676f019507986d0f7f8a45bc102bd6",
+        "events.jsonl.gz": "e64cb390c596d60484a86308cb8a56c5cdc802948f723e31fb8477f1b7c093b5",
+        "identity.json": "7be8cadfbc1363aa95720cb0b2160ac5c7c3706b04fa1085742187dfe653fe02",
+        "command-hashes.json": "50fb749e116a4fed19180e415b2a019d6bd3dd4670c8d0b34731b267634ffa28"
+      }
+    },
+    "v3052_B1": {
+      "directory": "matrix/B1-208-10-2026-211",
+      "files": {
+        "opening.save.json.gz": "e877fc9413cae0f460b6d8e03c7f1d1ed437c4b0e8346fce8dd1d26798ab0685",
+        "terminal.save.json.gz": "7c37de4a24b647486cb56179ab66df80fa0a933780bbe9e83c8cad21261cd008",
+        "events.jsonl.gz": "f39b87aec4dd26810efe4639fa1f93c9d449d7ce8787235d9c25929cc4c0b3ce",
+        "identity.json": "62b9a836a8a6a4ca91e986c080a6d940c3d82e8acd23e1cb8b279bced2bc670f",
+        "command-hashes.json": "4b317a2b8d10881918463ff8da65ddaf14da9a46f851b1d92acc84727dd8bcb1"
+      }
+    },
+    "v3052_B2": {
+      "directory": "matrix/B2-208-10-2026-211",
+      "files": {
+        "opening.save.json.gz": "c41da24fe01d5302b8b838588582b8873313d6cd7087dbf1661084b61e363c3b",
+        "terminal.save.json.gz": "a5b8c5d921bd9b0a1b7bd18c83750170f213b1958f6434807108420210b4c1c9",
+        "events.jsonl.gz": "142a90de98d6f1fb44c09988f71ddb5ca8eaab269c8c14e35bf8a9be643424fd",
+        "identity.json": "4baf766425ea52a8eccc37beb71b4bf132a238daacf8b82a6d454f707980d4fd",
+        "command-hashes.json": "bf627a1e8d5df258ba0e879f7029d3efe23251b3b68a93466846a64c694c8b39"
+      }
+    },
+    "boundary": {
+      "directory": "boundaries/guangling-211",
+      "files": {
+        "opening.save.json.gz": "44df0e1b21686771622d7de72a1a49abee15a413be8ddae51479ddce0be3faca",
+        "terminal.save.json.gz": "e4cc644d7126cbd9bd33a57cf831fabc73d7a81fe5521e4ef16c16eb291f09df",
+        "events.jsonl.gz": "197d1378a7668717404c3edbce827bbfae6c3ebca11b1bdfaf6513bcb13410a6",
+        "result.json": "5ca1ac78e1c1e724b168b186d7ada5a5b4c2187a1a7275ab899cc26d724f5ae5"
+      }
+    }
+  },
+  "native_library_sha256": "a471fcf903611e37ae17b0873004b90063e9b64f0f8143c793b9810daf662192",
+  "hypotheses": [
+    "The earliest physical divergence is lawful convoy 2 safety exit at tick 120 and subsequent receipt. Distinguish redirect, officer assignment, cooldown, available stock and later dispatch choices.",
+    "The first different sortie precedes escort eligibility, so direct early reuse of officer 769 cannot explain it. Alternate true funded receipts in the same exit corridor can test whether custody location/timing changes the field cascade."
+  ],
+  "entry_budget": {
+    "maximum_entries": 3,
+    "used_entries": 1,
+    "actions_per_entry": 3,
+    "general_policy_budget": 2,
+    "tested_general_policies": 1,
+    "entry_identity": {
+      "tick": 120,
+      "owner": "wei",
+      "id": 2,
+      "source": "henan",
+      "position": "guangling",
+      "officers": [
+        769
+      ]
+    },
+    "selection": "Earliest distinct committed physical action found in the immutable accounts. It is the prior Guangling boundary and is reported as a protection entry with two new legal arms, not as a newly discovered independent scenario.",
+    "actions": {
+      "ordinary": "existing automatically selected Xiapi refuge",
+      "pengcheng": "next observed fully funded safe refuge on the same physical exit",
+      "donghai": "third observed fully funded safe refuge on the same physical exit"
+    },
+    "rejected_historical_arm": "Original full Henan return in stable B0 incurred 27 escort hunger losses; keep as historical comparison, not a repeated new forced arm."
+  },
+  "intervention": "Only select an actual existing option at the live automatic _escape() entry inside one real observe_turn. Capture original Review.options once and select from its output. Verify owned lawful reception, capacity/rations, actual route prefix and quote. The native movement, receipt and every subsequent rule are unchanged.",
+  "eligible_policy": {
+    "name": "safe_rear_refuge",
+    "reason": "Evaluate whether a feasible interior refuge can reduce the standing burden of treating a contested exit waypoint as the convoy endpoint.",
+    "condition": "Cargo-funded automatic fallback, still undelivered with grain, closest route risk zero, safe alternate shares the leading escape route; strictly fewer currently adjacent hostile land destinations, no extra risk, no more than one existing 10-day review interval extra, payable from the existing bag+cargo. Rank by visible hostile neighbor count then original option rank. No preferred city, army or scenario in this rule.",
+    "candidate_admission": "A branch must equal the generic rule selection at the real entry, physically receive with no incremental escort hunger or other illegal spend, reduce march missing grain and hunger days versus the ordinary branch at the prespecified window, and not increase march hunger losses or city food shortage. If no branch qualifies, no new production behavior. If it qualifies, freeze exactly one candidate before formal verification."
+  },
+  "window": {
+    "decision_command": 12,
+    "then_committed_turns": 12,
+    "post_command_number": 24,
+    "terminal_unfinished": "retain real open tasks without a tail"
+  },
+  "metrics": [
+    "required",
+    "paid",
+    "missing",
+    "hunger days",
+    "hunger losses",
+    "city shortage",
+    "phase exposure",
+    "sorties",
+    "battles",
+    "escort duty and balances",
+    "command book and city-account postings",
+    "actual destination and cooldown"
+  ],
+  "supplement": {
+    "purpose": "Bounded faithful B0 supplement only if needed for per-unit births and battle/return linkage unavailable in the old original log.",
+    "source": "historical stable B0 starting envelope, same known 72 commands and original RNG; replay using unchanged current off runtime observation, independently compare every command and all common ledger facts before using new lifecycle columns.",
+    "window": 72,
+    "identity": "supplement, not new natural arm"
+  },
+  "stop": "Three actions and 13 total committed commands per action. No tail, parameter sweep, extra seed or later entry after results.",
+  "out_of_scope": [
+    "five-year",
+    "twenty-year",
+    "holdout seeds 2047 and 2048",
+    "deployment"
+  ]
+}

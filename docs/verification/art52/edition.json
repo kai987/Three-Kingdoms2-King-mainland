@@ -1,0 +1,645 @@
+{
+  "prev": "000c1ad285cafcbcc3a1f463e4de874e31abe2ae",
+  "items": [
+    {
+      "id": "royal-7",
+      "title": "刘辩 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 33,
+      "headroom": 83,
+      "source": "515ae45960a47b765229ed17b1d34df3ab1d70587b771fb95ee1003254a7840e",
+      "front": true,
+      "oldRatio": 1.479,
+      "strands": 12,
+      "ratio": 0.918
+    },
+    {
+      "id": "royal-1170",
+      "title": "曹操 · 大典冕服",
+      "mirror": true,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 28,
+      "headroom": 83,
+      "source": "c23d0a040d6744fc45b200c2eb2f86bde4a55138156fca7f5bc8c7234578a5f7",
+      "front": true,
+      "oldRatio": 1.552,
+      "strands": 12,
+      "ratio": 1.035
+    },
+    {
+      "id": "royal-11",
+      "title": "刘协 · 幼年大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 40,
+      "headroom": 83,
+      "source": "5bfd77972ec600d7b3da6e0e82363f4b84109f34dc8b72ead2b5777e295fb103",
+      "front": true,
+      "oldRatio": 1.281,
+      "strands": 12,
+      "ratio": 0.881
+    },
+    {
+      "id": "royal-645",
+      "title": "孙亮 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 24,
+      "headroom": 83,
+      "source": "f67ae5ae325bc632b1aa9ccd584eeb92aa34447fe1ecaf3cc594cc07b1f7e4e6",
+      "front": true,
+      "oldRatio": 1.533,
+      "strands": 12,
+      "ratio": 1.1
+    },
+    {
+      "id": "royal-1247",
+      "title": "刘禅 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 24,
+      "headroom": 83,
+      "source": "5b9552901dca0482ff589fc83d7831f5829f9b395c3bab02aeb7d9c0959b92a3",
+      "front": true,
+      "oldRatio": 1.429,
+      "strands": 12,
+      "ratio": 1.129
+    },
+    {
+      "id": "royal-1258",
+      "title": "曹奂 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 24,
+      "headroom": 83,
+      "source": "67f22bd31f1bb4fa4b760dfc28ec22bbefee7ca64d4ec2156dba97e0c4bde007",
+      "front": true,
+      "oldRatio": 1.415,
+      "strands": 12,
+      "ratio": 1.135
+    },
+    {
+      "id": "royal-1200",
+      "title": "袁术 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 24,
+      "headroom": 83,
+      "source": "8889882705049a5ab726cdec241ca3c4d083e60faa532972a5a8ce8e36f33cbf",
+      "front": false,
+      "oldRatio": 0.799,
+      "strands": 12
+    },
+    {
+      "id": "royal-1173",
+      "title": "刘备 · 大典冕服",
+      "mirror": true,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 23,
+      "headroom": 83,
+      "source": "9e851b4237b5913c392352109052cfaa30294e6809111fbc6884fc2d85dcb4ec",
+      "front": false,
+      "oldRatio": 0.896,
+      "strands": 12
+    },
+    {
+      "id": "royal-1177",
+      "title": "孙权 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 36,
+      "headroom": 83,
+      "source": "c3e53010775edba0f32ad0e28c909fe1529f938ebdec5ac1736e62c6ba0bfbb2",
+      "front": false,
+      "oldRatio": 0.903,
+      "strands": 12
+    },
+    {
+      "id": "royal-1178",
+      "title": "孙权 · 晚年冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 22,
+      "headroom": 83,
+      "source": "1971ef03d704f3ffddb285abab5565ddf5d8673282644d9afece3448b469836d",
+      "front": false,
+      "oldRatio": 0.903,
+      "strands": 12
+    },
+    {
+      "id": "royal-4",
+      "title": "刘宏 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 20,
+      "headroom": 83,
+      "source": "97de3b2280a413cf43b4c324ffb6d8d7531a5eb87f508eaaa9cd9ba3675dfa1b",
+      "front": false,
+      "oldRatio": 0.88,
+      "strands": 12
+    },
+    {
+      "id": "royal-12",
+      "title": "刘协 · 成年大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 26,
+      "headroom": 83,
+      "source": "040a56f93a4217cb518e9a4be99fd8b333bf17b417a007334d0740ea794ff654",
+      "front": false,
+      "oldRatio": 0.94,
+      "strands": 12
+    },
+    {
+      "id": "royal-1243",
+      "title": "曹丕 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 14,
+      "headroom": 83,
+      "source": "b2080a3591dc736927e82c5a17dc31ac0a492a505bcc8c4407262d766bfbd94d",
+      "front": false,
+      "oldRatio": 0.965,
+      "strands": 12
+    },
+    {
+      "id": "royal-599",
+      "title": "曹髦 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 25,
+      "headroom": 83,
+      "source": "1c1e62fc391211ebbfe56f1e78c19773c9879182ba80f3a765df82c3759516da",
+      "front": false,
+      "oldRatio": 0.965,
+      "strands": 12
+    },
+    {
+      "id": "royal-1250",
+      "title": "曹叡 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 15,
+      "headroom": 83,
+      "source": "4478f34b3bacd902e8a1750ad0bfba354786b2552ab8ca9be99a4d8049f61659",
+      "front": false,
+      "oldRatio": 0.952,
+      "strands": 12
+    },
+    {
+      "id": "royal-1254",
+      "title": "曹芳 · 大典冕服",
+      "mirror": true,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 25,
+      "headroom": 83,
+      "source": "77a10a30c912e2077290fa791884c49e26fca4195013c407966cf1598f5e406c",
+      "front": false,
+      "oldRatio": 0.935,
+      "strands": 12
+    },
+    {
+      "id": "royal-1261",
+      "title": "孙休 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 19,
+      "headroom": 83,
+      "source": "ccc0415254186e44fa42cf56f81ac69d3de686c3b6faa9f1570f6bc6aa6f1b19",
+      "front": false,
+      "oldRatio": 0.875,
+      "strands": 12
+    },
+    {
+      "id": "royal-1264",
+      "title": "司马炎 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 23,
+      "headroom": 83,
+      "source": "bc10bfb908df90f862f12971f0d44a37508fee28ed476dc603bb6c66c440f199",
+      "front": false,
+      "oldRatio": 0.86,
+      "strands": 12
+    },
+    {
+      "id": "royal-1266",
+      "title": "孙皓 · 大典冕服",
+      "mirror": false,
+      "width": 1254,
+      "height": 1254,
+      "left": 87,
+      "top": 21,
+      "headroom": 83,
+      "source": "f5bcf66b5c4cddbb6c7fd578e6b867a575e1d876e2383825b28d83b90a0939ad",
+      "front": false,
+      "oldRatio": 0.919,
+      "strands": 12
+    },
+    {
+      "id": "record-020",
+      "title": "197年・袁术称帝",
+      "width": 1672,
+      "height": 941,
+      "source": "e19346693e7baace3a704a0c270c2e0748cd9bacbfa21f6b6e59f6f9eda60a49",
+      "cover": true
+    },
+    {
+      "id": "record-154",
+      "title": "221年・刘备成都称帝",
+      "width": 1672,
+      "height": 940,
+      "source": "a785f0d29af198cd7e43a4b8a4d71bd9cad82eefc77d3c46bace75f10bef0ce5",
+      "cover": true
+    },
+    {
+      "id": "record-062",
+      "title": "220年・曹丕受禅，魏代汉",
+      "width": 1672,
+      "height": 941,
+      "source": "257932af4f595a3cefedb58c0d9892b951ce86a3d01d307632b78df261e1ad84",
+      "cover": true
+    },
+    {
+      "id": "record-163",
+      "title": "229年・孙权武昌称帝",
+      "width": 1672,
+      "height": 941,
+      "source": "7d1b7d2d9e2d4604810b35e07cb3e1a930c3375a212b253aeea8c2cd7a37e369",
+      "cover": true
+    },
+    {
+      "id": "record-143",
+      "title": "213年・曹操受封魏公",
+      "width": 1672,
+      "height": 940,
+      "source": "1f833a1f0d73388916644fc05b45db147fdd0702ea3f3874a9635f0d6964eba1",
+      "cover": true
+    },
+    {
+      "id": "record-004",
+      "title": "188年・刘焉奏请设州牧",
+      "width": 1672,
+      "height": 941,
+      "source": "61c25c5c742f37edc0e22c1e49094ce68ce94b6664cf4216bfd8b444d287a7fe",
+      "cover": true
+    },
+    {
+      "id": "record-007",
+      "title": "189年・董卓废少帝",
+      "width": 1672,
+      "height": 941,
+      "source": "12f29e1a5df6592ceb25beecdb32886447c3ad23a717a6a365bb496550385577",
+      "cover": true
+    },
+    {
+      "id": "record-106",
+      "title": "189年・汉献帝即位",
+      "width": 1672,
+      "height": 941,
+      "source": "9971e5ebb102d0b50f10bfe5e4ca2bc70ea95db4ea05804d758386af51afcc2d",
+      "cover": true
+    },
+    {
+      "id": "spring-town",
+      "title": "196年・曹操奉迎汉献帝",
+      "width": 1672,
+      "height": 941,
+      "source": "915f47eb5b6978c6e19a1f547a6fe0010df43ff58f9941f1203866da6918a201",
+      "cover": true
+    },
+    {
+      "id": "record-068",
+      "title": "226年・曹叡继位",
+      "width": 1672,
+      "height": 941,
+      "source": "96f645d313bbf2815fac62f5b838f41282bb35cc187ccfc4620fd096982c809c",
+      "cover": true
+    },
+    {
+      "id": "record-188",
+      "title": "265年・司马炎受禅建晋",
+      "width": 1672,
+      "height": 941,
+      "source": "12236dc93a33297f3c76e37ba7153d8ed95dda0d8d62ef32af0f464b27291dab",
+      "cover": true
+    },
+    {
+      "id": "ganlu",
+      "title": "260年・甘露之变",
+      "width": 1672,
+      "height": 941,
+      "source": "7c4eb5314a509b171f18a72506d2e53c541965ee27b13137d6b247840ea0b429",
+      "cover": true
+    }
+  ],
+  "assets": {
+    "game/assets/court/rulers/ceremony/historical-han-shao.webp": {
+      "file": "after/royal-7.webp",
+      "base": "f1e54828a03d8d6a7149b5583f84386a709d2e39e5a3d9f7dbc34260dffa19be",
+      "sha": "7b9474bf7ff8008b7282096f8e4c6c731d4ef8c4d8e253bd130c29bd394bdbfb"
+    },
+    "game/assets/court/rulers/imperial/san14-candidate-0521.webp": {
+      "file": "after/royal-1170.webp",
+      "base": "288965f3b97283ce36584e79f64420b8940e11c49abbf4bd164a2aaa2efb7c72",
+      "sha": "ec15657af7858ed3502cd77b05845c9c613a4d405d67755eaf3c28d31418b55e"
+    },
+    "game/assets/court/rulers/imperial/thumb/san14-candidate-0521.webp": {
+      "file": "thumb/royal-1170.webp",
+      "base": "c58a69c0f2ee723979a703b047fe99136c589af171fb4eb9e58b268332f16ebc",
+      "sha": "6c7104acc620200a53d17eb1b8b3ebace9fba7891117831565136c116a7e3908"
+    },
+    "game/assets/court/rulers/ceremony/historical-han-xian.webp": {
+      "file": "after/royal-11.webp",
+      "base": "d5910e9801561b5c92f057cea5db9b05f333f7f4d8790cafcbaf410defd3548f",
+      "sha": "c643b957be1310e61087e75ba3fc378f1690876a830bf95b22735ba11a52e1f0"
+    },
+    "game/assets/officers/san14-candidate-0578.webp": {
+      "file": "after/royal-645.webp",
+      "base": "f4104cbc5115fef202e5b1b5fc23484e229954123fb4809922021e0cbcf9c219",
+      "sha": "c52b422bb008d227f170b8ff7a9144f78caa77cca9f5378c63557fecaaef1a89"
+    },
+    "game/assets/court/rulers/san14-candidate-0945.webp": {
+      "file": "after/royal-1247.webp",
+      "base": "43f58d91a1ae088759cd16bca3f046197e0d8584e782bf8dc907c14b747cef4c",
+      "sha": "5fed740bc26477a791111872e6547cec96faaf6dc5625a246262b25319e88788"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0945.webp": {
+      "file": "thumb/royal-1247.webp",
+      "base": "41fafdbd1af4524ccdcf465757750e6a0a30cb5ffaf0b71a616391879b38f5ff",
+      "sha": "98bc67553ca36601a7852f56bffa83d6c6f9ca2d9721775f06ee4f6ba8cf7bd8"
+    },
+    "game/assets/court/rulers/ceremony/san14-candidate-0503.webp": {
+      "file": "after/royal-1258.webp",
+      "base": "59769b7861ddf11aef511ebc745f38743aceb7b84f1f9356fb4cfdb662ec1f9a",
+      "sha": "d388214a985bb3b9b7b8b117960ce28e5f29f801cf0133c9f0a366575b2b9f5c"
+    },
+    "game/assets/court/rulers/imperial/san14-candidate-0032.webp": {
+      "file": "after/royal-1200.webp",
+      "base": "e9bd54ff5f73d893a9960bc2945a2370cfab2437e265ec2ccab4adf350093f7b",
+      "sha": "6129baae7ceba06e97467bf12fb22fa68e78d6f7067a3e2bb4558220359cde30"
+    },
+    "game/assets/court/rulers/imperial/thumb/san14-candidate-0032.webp": {
+      "file": "thumb/royal-1200.webp",
+      "base": "131e8e89ad7ef75bfa83e8534ea89847883a980d1f76f0f31de626e8619dcd85",
+      "sha": "e827f04701b9561966e94d226a36c15fc0fc09157b6e7cdd7c2641faa375e77f"
+    },
+    "game/assets/court/rulers/imperial/san14-candidate-0952.webp": {
+      "file": "after/royal-1173.webp",
+      "base": "4d6b5ea4e111313d737feb9e8deb1c0fb06a723b9fe95954bfa08d7ce55ac809",
+      "sha": "8bc318e106591d3b27c766f5a39951a350460e22076df88cb42268947939c333"
+    },
+    "game/assets/court/rulers/imperial/thumb/san14-candidate-0952.webp": {
+      "file": "thumb/royal-1173.webp",
+      "base": "adf944e29a57a0889465959751094171f5cbefdfdf12aff07585737b476e9ada",
+      "sha": "2cd40253f12b160025131936187ad04a71c2b160c621fe52c66f862ca9f3236a"
+    },
+    "game/assets/court/rulers/imperial/san14-candidate-0553.webp": {
+      "file": "after/royal-1177.webp",
+      "base": "2cf100a6d511c37b7c283ddb9f9059796032ca980926b87fcf601dcdb529b7ca",
+      "sha": "a4de627e806e11e05124f11690d8e0841630488ca41cecb993d714179301da11"
+    },
+    "game/assets/court/rulers/imperial/thumb/san14-candidate-0553.webp": {
+      "file": "thumb/royal-1177.webp",
+      "base": "6979f9bf5960371747a0468e29251f60fad4c733c930d244476c8e751244fbc3",
+      "sha": "2d60fcd94dd60f01458e4e0511db939b33a1513f1391a81be2c20b2ceaf561a2"
+    },
+    "game/assets/court/rulers/imperial/later/san14-candidate-0553.webp": {
+      "file": "after/royal-1178.webp",
+      "base": "21a4d5dcf872995996c510a852703d979549921eab197e3e024b0ec718bd4335",
+      "sha": "892426ef972a909379bf7fe08bdd842a136d40b0f6651eef10e0f926041fdee1"
+    },
+    "game/assets/court/rulers/ceremony/historical-han-ling.webp": {
+      "file": "after/royal-4.webp",
+      "base": "a542c5cba8257ed08cdb4963b7ebc5e7f9d1a4fd2c6ca42ba2d4281fff5e7357",
+      "sha": "1f77e4be4b2b7bcdfc82b5887dd459664fc246f13a2046b6cd8c4ab19503a0a3"
+    },
+    "game/assets/court/rulers/ceremony/later/historical-han-xian.webp": {
+      "file": "after/royal-12.webp",
+      "base": "5d4a16913b71f60ce208067b72ed2342cb4d11cc397111e23acf3f2be9e5faab",
+      "sha": "dd3d7f9c715209e577a90eeb200e8dd51619955131cf3f10c83f60f3a20b13dc"
+    },
+    "game/assets/court/rulers/san14-candidate-0526.webp": {
+      "file": "after/royal-1243.webp",
+      "base": "60374ef314519530ae828f8534054f077236f07db4ec2710fbb5270567facc7c",
+      "sha": "4683883f1dcf78229460927d8f4cf9d260bc51e616d8a402e98774597e00720f"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0526.webp": {
+      "file": "thumb/royal-1243.webp",
+      "base": "db63df48142f5e08c63f8977659243d9b0f47b3df2d599bd61198890c510cebe",
+      "sha": "509ce1e25ce577787729073594196f3cb26628b1d894ca43bdc18c2e47f7fa30"
+    },
+    "game/assets/officers/san14-candidate-0530.webp": {
+      "file": "after/royal-599.webp",
+      "base": "19d7a7641b1d74bcd2f84a2764d6460cb8389b1e785df1b7ac8451a9aac611c8",
+      "sha": "b7c8b1b6c509d23484bd4a2958e4e58e8bb9cdb0de02e1d934c81ce36ab84df3"
+    },
+    "game/assets/court/rulers/san14-candidate-0501.webp": {
+      "file": "after/royal-1250.webp",
+      "base": "9c0ab5bba9659be56ce392e3fdcecaf999ed9c499aaf2529ea051f278489df2f",
+      "sha": "983f3f45403b70c3e32dddfd9d78d322ca7937c0be23381e8dad6354c8fcc4ed"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0501.webp": {
+      "file": "thumb/royal-1250.webp",
+      "base": "bf810e9424abeb8a6c6665d6b0f4a745c961656edaf731bc68e2b4d151dd3f5c",
+      "sha": "d79020028714839521efc666ef713c7da78a4ab91024df9327692a2e78d769d9"
+    },
+    "game/assets/court/rulers/san14-candidate-0529.webp": {
+      "file": "after/royal-1254.webp",
+      "base": "81c0a2864801039ec07f3edfa3a829cd391ead4160554adeb036443bb4535eee",
+      "sha": "82c4f67435b3e3fbf1ecd3f08d8bd151cedffd8f246ce09f97c5ae5326773784"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0529.webp": {
+      "file": "thumb/royal-1254.webp",
+      "base": "04e69200685270c541ecfbc6cb1dfda90962f8c802ec156da486087c2c6861ab",
+      "sha": "03ceafff14c3340eb95e07381395f783b3ff45a1d14335b07435bbfd77244723"
+    },
+    "game/assets/court/rulers/ceremony/san14-candidate-0548.webp": {
+      "file": "after/royal-1261.webp",
+      "base": "c28b171425d0ffecbcc1542d8394e55f3c1ece690c7c46e8fcdaa32619e6939e",
+      "sha": "fda7bb16d342d44a79582f8a2dc59c103e5e211cfb30cf418c6f11840e0f427a"
+    },
+    "game/assets/court/rulers/san14-candidate-0345.webp": {
+      "file": "after/royal-1264.webp",
+      "base": "1e45158d9481d88da7d1a3440314c75775e5d6867492097a0f5a141113d93ed1",
+      "sha": "0c6e891b7a998e8fabb719ec0569704372967f1cc29ce16f5476a3ff72077fb5"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0345.webp": {
+      "file": "thumb/royal-1264.webp",
+      "base": "7837a2040047c0385b3a6f328fec736a7790b1cbe55ec8f4e07fcea43b070bd1",
+      "sha": "f9e07c9c2507281ceb4a64e85434aea4a60a71560b0ef86747740589f4f9faa9"
+    },
+    "game/assets/court/rulers/san14-candidate-0554.webp": {
+      "file": "after/royal-1266.webp",
+      "base": "ab358524805eaee494dec33a6b590aa98cd7e40c871079a84a2dd6faef4de873",
+      "sha": "4881c4f5184683669445768aa248f356e9d7069fbbb227fece48a7bbd8a73081"
+    },
+    "game/assets/court/rulers/thumb/san14-candidate-0554.webp": {
+      "file": "thumb/royal-1266.webp",
+      "base": "3cad06e587b4827277c8403af404125859dbea109d6c17ffebbe83740c602194",
+      "sha": "4cfe7fece0a38c5dc6f3ed9ee1e5a7c616cc393f0603c458c2ecc919b2dcfc09"
+    },
+    "game/assets/loading/history/record-020.webp": {
+      "file": "after/record-020.webp",
+      "base": "f63f36406ba43c57aaa6296fa29b2a4bbc564c8c158a8201cc45709ae9b548aa",
+      "sha": "e0f13c494d7c9aeaacb51adf52ad2b3bdfddefc26cbcf9c2c9b7d683ac3ebd95"
+    },
+    "game/assets/loading/history/4k/record-020.webp": {
+      "file": "large/record-020.webp",
+      "base": "7b1aa730b078b1126ee7083c9188c8208c66725c88021bb5e5f3148eb9acf44f",
+      "sha": "e2c4b6cabf79a0caf37766142c2f32280727c9ce2a0676d3c7da7da336c26b93"
+    },
+    "game/assets/loading/history/record-154.webp": {
+      "file": "after/record-154.webp",
+      "base": "49237012ac786a6e999a39881d8bb2265b047cefc766fa8c9b4816eda7e55ffe",
+      "sha": "982ff8bbec59f2f70a93255a724643d1f9294ed64f9ec5ab41246d5d15d0e067"
+    },
+    "game/assets/loading/history/4k/record-154.webp": {
+      "file": "large/record-154.webp",
+      "base": "57857b00fba4d80d7a48893144609df6bc257e875240a41e5debd7da44393b3b",
+      "sha": "110c0f9888fd062039409fcced3e83be1f95459a7229bb419e11e7b592244706"
+    },
+    "game/assets/loading/history/record-062.webp": {
+      "file": "after/record-062.webp",
+      "base": "d73a88848022cb38032f7028679c5b9968a3023809399f084feb7caf1193db44",
+      "sha": "4665faa1e1e80b2e73ec473735ea443060a3df2c48b2b79decd42479c8bbedc4"
+    },
+    "game/assets/loading/history/4k/record-062.webp": {
+      "file": "large/record-062.webp",
+      "base": "66beeb0db8937301026d48b6859196ff1fa2050425ea8c62b0eba491aacbfbcd",
+      "sha": "573310c72c73a74d540d6afc05221d72b423ccb6c64e31357caa0f87afad1b37"
+    },
+    "game/assets/loading/history/record-163.webp": {
+      "file": "after/record-163.webp",
+      "base": "2ff61debd7b7dbcf7543444f00548289fc078264d4cde2c84162af716f1d4c90",
+      "sha": "b36a8ddfbbd08e0b09d7abfb17d7dc69d5e8b45e534b77bc01ac8d56181defcd"
+    },
+    "game/assets/loading/history/4k/record-163.webp": {
+      "file": "large/record-163.webp",
+      "base": "e823ae2303b58399fd3332a17ad745534fbd2886423ede0f9b3a32dc57be272c",
+      "sha": "9d35de6caeb71aacda5e4e0b3d281d869ce26002fd0dc4385b6e1f7f245306e7"
+    },
+    "game/assets/loading/history/record-143.webp": {
+      "file": "after/record-143.webp",
+      "base": "e8b9e360407bcf0ed1644852a7753ec40c99d8f7e318315e5b24a197a4799f7c",
+      "sha": "615d1d45cf160417a1d749a901d87794f84acce25e02ae97f3cf8011b6e984cc"
+    },
+    "game/assets/loading/history/4k/record-143.webp": {
+      "file": "large/record-143.webp",
+      "base": "daa85a2521b6563b1091f73f2e39713198c9585d3f7eedbf6156d4ed41412f97",
+      "sha": "67fc9a78bb594529c6cc27f768f7fa8bd2f1e051bd65e7ea6cd28540c3e3cf5e"
+    },
+    "game/assets/loading/history/record-004.webp": {
+      "file": "after/record-004.webp",
+      "base": "945dce28b824fcb758dfe258540322cc0d7869c7c991d4262f48a5f110c25ebf",
+      "sha": "8ed0006d070ff8662e8a06305fd55f3a432c984f4d5cc9843bcc81e70c3a987d"
+    },
+    "game/assets/loading/history/4k/record-004.webp": {
+      "file": "large/record-004.webp",
+      "base": "fafaf12abbc98d2596877880cbd1042e599d4663572cb4c5f05645eaa0f4d439",
+      "sha": "22aba6f02007321c7c966a26d0540d65bacad527766f54c36fb9b89effb91b5b"
+    },
+    "game/assets/loading/history/record-007.webp": {
+      "file": "after/record-007.webp",
+      "base": "e7e124d486b3c5606007f23e6e0a19f55ea0ba13d90ceaaffd9023d06ebd2a17",
+      "sha": "bf10c4882eca91ceee06da76d93a21f02fced0d3992a91c4eaa4de349196e08b"
+    },
+    "game/assets/loading/history/4k/record-007.webp": {
+      "file": "large/record-007.webp",
+      "base": "c76ff124c1289ec33fba9a97a25f7abcab267a7a01230c2d81cf2eb318537c4b",
+      "sha": "2e14d7e3b6818cda046f63bb8a84466eb09f71a95560ff4bb2a4497f6d1a3d1d"
+    },
+    "game/assets/loading/history/record-106.webp": {
+      "file": "after/record-106.webp",
+      "base": "4f1382b17f53edce45cf1fa78827e7551456320c5c91fc101c5ce3c1c337568c",
+      "sha": "80d40589843902a3211512127962753e6d2cbdf81aa48e14787202b6322f5d7e"
+    },
+    "game/assets/loading/history/4k/record-106.webp": {
+      "file": "large/record-106.webp",
+      "base": "74fe94354cb6d806c7d611f770951d36bf519498bb483b37f60fb8af8f90b76d",
+      "sha": "1179628f3819bdf1a3e26378420f5c35dd57ef7ef5c8d980b2a23f13ede826e3"
+    },
+    "game/assets/loading/refined/spring-town.webp": {
+      "file": "after/spring-town.webp",
+      "base": "6e685f3451474415a5f5918ef6888fe43ad22c1d959fe224fe5eb4d02a6f94b7",
+      "sha": "3eecf247f6ee2672612c3306dd23ea023c610197b89f53ec0c70dbf14f327396"
+    },
+    "game/assets/loading/spring-town.webp": {
+      "file": "after/spring-town.webp",
+      "base": "6e685f3451474415a5f5918ef6888fe43ad22c1d959fe224fe5eb4d02a6f94b7",
+      "sha": "3eecf247f6ee2672612c3306dd23ea023c610197b89f53ec0c70dbf14f327396"
+    },
+    "game/assets/loading/4k/spring-town.webp": {
+      "file": "large/spring-town.webp",
+      "base": "0b92b9a29f3a8b24a2b7449f928d9891b331844fa966d71d8780b72b544361d6",
+      "sha": "fc2ef8efd7d9f6f7116b29789205ccae7c7ff5068d5c01b8ac42b020daa7f424"
+    },
+    "game/assets/loading/history/record-068.webp": {
+      "file": "after/record-068.webp",
+      "base": "1e1e80f01e6487acc710f935f61686de766dd3942bec343d80fea4c28a3032ae",
+      "sha": "fcf3deeeeb1467761044798c3ccb3c2cd6f677e5f3a54188ae2e49cea3e95d63"
+    },
+    "game/assets/loading/history/4k/record-068.webp": {
+      "file": "large/record-068.webp",
+      "base": "9039f032928929539deb4d8bea55bdf30ba442cd7936507e451858530e51e5cf",
+      "sha": "810a0ba5be4d4ff91684a8c738602e052ab16d5aa6caacee9beacc493282f160"
+    },
+    "game/assets/loading/history/record-188.webp": {
+      "file": "after/record-188.webp",
+      "base": "1c5b8cc19197b5791c395bd460790a116ba445f464d9427f8a60b9675437d610",
+      "sha": "48cede7ae0015e5a86242cfd0ab80b06979bf53195e8fbbc59d30dc5b00d10bc"
+    },
+    "game/assets/loading/history/4k/record-188.webp": {
+      "file": "large/record-188.webp",
+      "base": "1e391d95a7403a690619c3c84ffe808f415e400e73196b3c1c65c67aa07dddfe",
+      "sha": "fd54a64708dd409e623af68a55482a87a9567c93ddd28857a5b1e8980a0e01bd"
+    },
+    "game/assets/loading/history/ganlu.webp": {
+      "file": "after/ganlu.webp",
+      "base": "2abe952b72455cb96ca03f75d076269a733e47e61cd8e7108e89ca5896834944",
+      "sha": "4506ae0cea744d64800436359d5a843a51971442f7e69351455ff1a1d1f8e2f5"
+    },
+    "game/assets/loading/history/4k/ganlu.webp": {
+      "file": "large/ganlu.webp",
+      "base": "b822d29e3e03ed352f1d577399e2f25a3133af7f1ade695233651d016b47ee68",
+      "sha": "5dd32f02a8876f2e1b80b88ee9fa9ae1e5a24d6139ecc451ba38547ad1abdfd4"
+    }
+  }
+}

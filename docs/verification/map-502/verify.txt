@@ -1,0 +1,5 @@
+48 sheets, 215654400 cells, both overviews, event canal, added water and national GeoTIFF: exact
+32 original axes, 64 bank polygons, 1952 tapered widths, modern reference values and 1.5x scale checked
+national 30 epochs 484 roads 448 wet spans 41 event crossings, 3 ferries, 6 approaches, 96 GPKG widths
+world 30 epochs 569 roads 524 wet spans 41 event crossings, 3 ferries, 6 approaches, 96 GPKG widths
+145 ports, 324 voyages, 328 paths verified against game coordinates

@@ -1,0 +1,144 @@
+events
+events: 139 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+map_history
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 214 sites per theory, all 214 polygon tests passed
+map_geography
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 369 bridges
+map_extent
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4717916
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4717918
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4717918
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4717918
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4717917
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4717919
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4717920
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4717919
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4717919
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4717920
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4717919
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4717919
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4717920
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4717922
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4717922
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4717922
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4717921
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4717922
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4717922
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4717922
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4717922
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4717922
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4717923
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4717919
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 369
+}
+map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+road_paths
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed

@@ -1,0 +1,1203 @@
+{
+  "schema": "tk2-route-corridors-v1",
+  "access_policy": "Preserve the approved painted approaches where they still meet the shore. Rebuild relocated approaches against the revised coastline.",
+  "coastal_revision": {
+    "region": [940, 0, 1352, 420],
+    "ports": {
+      "liaodong": [1188, 140],
+      "liaoxi": [1056, 140],
+      "bohai": [992, 184],
+      "beihai": [1048, 220],
+      "lelang": [1248, 156],
+      "daifang": [1284, 212],
+      "donglai": [1112, 200],
+      "luzon": [1136, 916]
+    }
+  },
+  "limited_port_connections": {
+    "donglai": ["liaodong"],
+    "luzon": ["yizhou"]
+  },
+  "shore_access_overrides": {
+    "beihai": [[1046, 250], [1048, 233]],
+    "donglai": [[1111, 220], [1112, 208]],
+    "daifang": [[1296, 190], [1287, 196], [1283, 199], [1283, 201]],
+    "luzon": [[1145, 949], [1139, 937], [1134, 930], [1134, 925]]
+  },
+  "access_overrides": {
+    "liaodong": [
+      [
+        1194,
+        78
+      ],
+      [
+        1180,
+        126
+      ],
+      [
+        1186,
+        134
+      ]
+    ],
+    "kuaiji": [
+      [
+        1142,
+        512
+      ],
+      [
+        1180,
+        516
+      ],
+      [
+        1186,
+        522
+      ],
+      [
+        1186,
+        534
+      ]
+    ],
+    "jiaozhi": [
+      [
+        387,
+        853
+      ],
+      [
+        402,
+        850.1379310344828
+      ],
+      [
+        435.2512601228404,
+        842.111764797935
+      ],
+      [
+        444,
+        850
+      ],
+      [
+        448,
+        860
+      ],
+      [
+        452,
+        864
+      ]
+    ]
+  },
+  "land_connections": [
+    {"from": "anding", "to": "xinping", "mode": "land", "terrain": "plain", "shared_junction": [402, 300.72], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "漆縣在涇水流域，以短支路接入安定至扶風的既有道路。"}, "availability": {"from": [194, 12]}},
+    {"from": "fufeng", "to": "xinping", "mode": "land", "terrain": "plain", "shared_junction": [402, 300.72], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "漆縣在涇水流域，以短支路接入安定至扶風的既有道路。"}, "availability": {"from": [194, 12]}},
+    {"from": "jingzhao", "to": "beidi", "mode": "land", "terrain": "plain", "shared_junction": [526, 326], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "魏北地治域在關中北側，以短支路接入長安至馮翊的既有道路。"}, "availability": {"from": [220, 11]}},
+    {"from": "fengyi", "to": "beidi", "mode": "land", "terrain": "plain", "shared_junction": [526, 326], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "魏北地治域在關中北側，以短支路接入長安至馮翊的既有道路。"}, "availability": {"from": [220, 11]}},
+    {"from": "tianshui", "to": "guangwei", "mode": "land", "terrain": "mountain", "shared_junction": [397, 334], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "臨渭位於天水以東，以短支路接入天水至扶風的既有道路。"}},
+    {"from": "fufeng", "to": "guangwei", "mode": "land", "terrain": "mountain", "shared_junction": [397, 334], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "臨渭位於天水以東，以短支路接入天水至扶風的既有道路。"}},
+    {
+      "from": "zangke",
+      "to": "bajun",
+      "mode": "land",
+      "terrain": "mountain",
+      "junction": [
+        448,
+        612
+      ],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《華陽國志·巴志》記江州為巴郡治、巴郡南接涪陵；涪陵西接牂柯、北接巴郡。據區域毗鄰及山谷交通，在本作補充牂牁至江州的山道連邊；並非考古復原的直達官道。",
+        "source": "https://zh.wikisource.org/zh-hant/華陽國志/卷一"
+      }
+    },
+    {
+      "from": "zangke",
+      "to": "fuling",
+      "mode": "land",
+      "terrain": "mountain",
+      "junction": [
+        448,
+        612
+      ],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《華陽國志·巴志》明記涪陵西接牂柯，且土地山險、水灘。將相鄰區域交通抽象為山地城際通道，不把河谷稱作已證實可全程通航的航道，亦不聲稱確證兩郡治間直達古道。",
+        "source": "https://zh.wikisource.org/zh-hant/華陽國志/卷一"
+      }
+    },
+    {
+      "from": "jiangxia",
+      "to": "changsha",
+      "mode": "land",
+      "terrain": "plain",
+      "junction": [
+        820,
+        550
+      ],
+      "history": {
+        "classification": "authorial_regional_land_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "依長江南岸與洞庭東岸區域交通概化江夏—長沙陸路，跨河處繪製橋梁表示渡越；不是已考證的連續漢代官道或古橋復原。",
+        "source": "https://zh.wikisource.org/zh-hant/三國志/卷54"
+      }
+    },
+    {
+      "from": "hefei",
+      "to": "jiujiang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          990,
+          416
+        ],
+        [
+          978,
+          409
+        ],
+        [
+          965,
+          402
+        ],
+        [
+          954,
+          403
+        ],
+        [
+          945,
+          406
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉馥傳》與《吳主傳》載合肥經營及江淮軍行。連接壽春、合肥、廬江與江東方向的道路是本作區域走廊。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷15#劉馥"
+      }
+    },
+    {
+      "from": "hefei",
+      "to": "lujiang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          990,
+          416
+        ],
+        [
+          982,
+          430
+        ],
+        [
+          977,
+          443
+        ],
+        [
+          951,
+          448
+        ],
+        [
+          936,
+          451
+        ],
+        [
+          925,
+          454
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉馥傳》與《吳主傳》載合肥經營及江淮軍行。連接壽春、合肥、廬江與江東方向的道路是本作區域走廊。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷15#劉馥"
+      }
+    },
+    {
+      "from": "hefei",
+      "to": "danyang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          990,
+          416
+        ],
+        [
+          1002,
+          410
+        ],
+        [
+          1013,
+          415
+        ],
+        [
+          1024,
+          418
+        ],
+        [
+          1037,
+          422
+        ],
+        [
+          1050,
+          427
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉馥傳》與《吳主傳》載合肥經營及江淮軍行。連接壽春、合肥、廬江與江東方向的道路是本作區域走廊。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷15#劉馥"
+      }
+    },
+    {
+      "from": "guangling",
+      "to": "xiapi",
+      "mode": "land",
+      "terrain": "plain",
+      "sections": [
+        [[1097, 387], [1076, 380], [1059, 374], [1040, 368], [1029, 364]],
+        [[1029, 364], [1019, 361], [1007, 357], [996, 351]]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·文帝紀》記曹丕至廣陵臨江。由下邳至廣陵以及建業方向的路徑代表江淮陸行與過江轉運。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷02"
+      }
+    },
+    {
+      "from": "guangling",
+      "to": "danyang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          1097,
+          387
+        ],
+        [
+          1084,
+          390
+        ],
+        [
+          1076,
+          398
+        ],
+        [
+          1071,
+          410
+        ],
+        [
+          1061,
+          421
+        ],
+        [
+          1050,
+          427
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·文帝紀》記曹丕至廣陵臨江。由下邳至廣陵以及建業方向的路徑代表江淮陸行與過江轉運。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷02"
+      }
+    },
+    {
+      "from": "chaisang",
+      "to": "qichun",
+      "mode": "land",
+      "terrain": "plain",
+      "sections": [
+        [[892, 552], [896, 552]],
+        [[896, 552], [887, 542]],
+        [[887, 542], [888, 532]],
+        [[888, 532], [874, 512]]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·諸葛亮傳》記柴桑為孫權接使與屯駐地。此線概括柴桑沿江地帶往蘄春及豫章的道路與渡口。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷35"
+      }
+    },
+    {
+      "from": "chaisang",
+      "to": "yuzhang",
+      "mode": "land",
+      "terrain": "plain",
+      "sections": [
+        [[892, 552], [896, 552]],
+        [[896, 552], [897, 560]],
+        [[897, 560], [904, 570]],
+        [[904, 570], [904, 579]]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·諸葛亮傳》記柴桑為孫權接使與屯駐地。此線概括柴桑沿江地帶往蘄春及豫章的道路與渡口。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷35"
+      }
+    },
+    {
+      "from": "xicheng",
+      "to": "hanzhong",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          475,
+          427
+        ],
+        [
+          461,
+          422
+        ],
+        [
+          443,
+          419
+        ],
+        [
+          430,
+          417
+        ],
+        [
+          421,
+          411
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉封傳》載西城、上庸、房陵的分合及漢水軍行。山地陸線連接漢中、西城、上庸與房陵的城址。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷40"
+      }
+    },
+    {
+      "from": "xicheng",
+      "to": "shangyong",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          475,
+          427
+        ],
+        [
+          487,
+          420
+        ],
+        [
+          503,
+          416
+        ],
+        [
+          522,
+          419
+        ],
+        [
+          539,
+          415
+        ],
+        [
+          557,
+          416
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉封傳》載西城、上庸、房陵的分合及漢水軍行。山地陸線連接漢中、西城、上庸與房陵的城址。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷40"
+      }
+    },
+    {
+      "from": "shangyong",
+      "to": "xincheng",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          557,
+          416
+        ],
+        [
+          575,
+          419
+        ],
+        [
+          586,
+          414
+        ],
+        [
+          598,
+          416
+        ],
+        [
+          610,
+          427
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·劉封傳》載西城、上庸、房陵的分合及漢水軍行。山地陸線連接漢中、西城、上庸與房陵的城址。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷40"
+      }
+    },
+    {
+      "from": "yiling",
+      "to": "yidu",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          614,
+          487
+        ],
+        [
+          626,
+          484
+        ],
+        [
+          637,
+          480
+        ],
+        [
+          647,
+          472
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·陸遜傳》記夷陵沿山佈營的軍行。道路以長江北岸與峽口兩側的區域通行為依據。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷58"
+      }
+    },
+    {
+      "from": "yiling",
+      "to": "nanjun",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          614,
+          487
+        ],
+        [
+          633,
+          491
+        ],
+        [
+          646,
+          495
+        ],
+        [
+          667,
+          511
+        ],
+        [
+          681,
+          507
+        ],
+        [
+          691,
+          503
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·陸遜傳》記夷陵沿山佈營的軍行。道路以長江北岸與峽口兩側的區域通行為依據。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷58"
+      }
+    },
+    {
+      "from": "yiling",
+      "to": "jianping",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          614,
+          487
+        ],
+        [
+          608,
+          498
+        ],
+        [
+          602,
+          510
+        ],
+        [
+          596,
+          519
+        ],
+        [
+          593,
+          528
+        ],
+        [
+          592,
+          536
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《宋書·州郡志》記吳建平與巴東、宜都周邊的縣域沿革。峽江岸路以既有峽谷通道為概化。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/宋書/卷37"
+      }
+    },
+    {
+      "from": "jianping",
+      "to": "badong",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          592,
+          536
+        ],
+        [
+          587,
+          518
+        ],
+        [
+          580,
+          503
+        ],
+        [
+          569,
+          492
+        ],
+        [
+          555,
+          476
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《宋書·州郡志》記吳建平與巴東、宜都周邊的縣域沿革。峽江岸路以既有峽谷通道為概化。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/宋書/卷37"
+      }
+    },
+    {
+      "from": "pingyang",
+      "to": "hedong",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          690,
+          273
+        ],
+        [
+          679,
+          284
+        ],
+        [
+          655,
+          287
+        ],
+        [
+          638,
+          301
+        ],
+        [
+          629,
+          322
+        ],
+        [
+          634,
+          340
+        ],
+        [
+          647,
+          360
+        ],
+        [
+          657,
+          385
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·齊王芳紀》記從河東汾北分置平陽郡。遊戲用汾水谷地及通上黨的山道概括區域聯繫。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷04#齊王"
+      }
+    },
+    {
+      "from": "pingyang",
+      "to": "shangdang",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          690,
+          273
+        ],
+        [
+          702,
+          273
+        ],
+        [
+          714,
+          268
+        ],
+        [
+          725,
+          267
+        ],
+        [
+          733,
+          266
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·齊王芳紀》記從河東汾北分置平陽郡。遊戲用汾水谷地及通上黨的山道概括區域聯繫。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷04#齊王"
+      }
+    },
+    {
+      "from": "hengyang",
+      "to": "changsha",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          716,
+          623
+        ],
+        [
+          709,
+          611
+        ],
+        [
+          712,
+          595
+        ],
+        [
+          721,
+          587
+        ],
+        [
+          727,
+          577
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·孫亮傳》記長沙分出衡陽及湘東，《水經注》描述湘水與沿岸縣城。此線概括湘水河谷及通桂陽的山間陸路。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/水經注/38"
+      }
+    },
+    {
+      "from": "hengyang",
+      "to": "xiangdong",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          716,
+          623
+        ],
+        [
+          731,
+          628
+        ],
+        [
+          747,
+          631
+        ],
+        [
+          757,
+          640
+        ],
+        [
+          767,
+          646
+        ],
+        [
+          772,
+          656
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·孫亮傳》記長沙分出衡陽及湘東，《水經注》描述湘水與沿岸縣城。此線概括湘水河谷及通桂陽的山間陸路。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/水經注/38"
+      }
+    },
+    {
+      "from": "xiangdong",
+      "to": "guiyang",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [
+        [
+          772,
+          656
+        ],
+        [
+          762,
+          663
+        ],
+        [
+          748,
+          668
+        ],
+        [
+          738,
+          669
+        ],
+        [
+          730,
+          671
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·孫亮傳》記長沙分出衡陽及湘東，《水經注》描述湘水與沿岸縣城。此線概括湘水河谷及通桂陽的山間陸路。具體折點與渡河位置為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/wiki/水經注/38"
+      }
+    },
+    {
+      "from": "yingchuan",
+      "to": "xiangyang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          776,
+          351
+        ],
+        [
+          775,
+          363
+        ],
+        [
+          773,
+          374
+        ],
+        [
+          768,
+          386
+        ],
+        [
+          766,
+          394
+        ],
+        [
+          764,
+          403
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《晉書·庾亮傳》記襄陽北接宛、許。遊戲以直達陸路概括許地向南通襄陽的區域聯繫，折點為地圖校準。",
+        "source": "https://www.shidianguji.com/book/SK0712/chapter/1kfjj4yfy4efu"
+      }
+    },
+    {
+      "from": "taiyuan",
+      "to": "pingyang",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [
+        [
+          731,
+          181
+        ],
+        [
+          720,
+          189
+        ],
+        [
+          710,
+          194
+        ],
+        [
+          705,
+          200
+        ],
+        [
+          709,
+          210
+        ],
+        [
+          713,
+          218
+        ],
+        [
+          710,
+          229
+        ],
+        [
+          702,
+          240
+        ],
+        [
+          696,
+          248
+        ],
+        [
+          695,
+          257
+        ],
+        [
+          692,
+          265
+        ],
+        [
+          690,
+          273
+        ]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《水經注》汾水條記太原晉陽與平陽一帶同在汾水流域。遊戲以谷地通道連接兩城，折點為地圖校準。",
+        "source": "https://zh.wikisource.org/zh-hant/水經注/06"
+      }
+    },
+    {
+      "from": "poyang",
+      "to": "jianan",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[969, 568], [982, 576], [993, 583], [1005, 581], [1017, 582], [1024, 588], [1022, 599], [1032, 607], [1045, 611], [1061, 612], [1072, 615], [1080, 618]],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·賀齊傳》記討漢興經餘汗。鄱陽與餘汗同屬豫章，本作以鄱陽節點表示豫章東部通往建安的山路。",
+        "source": "https://ctext.org/text.pl?if=gb&node=604484"
+      }
+    },
+    {
+      "from": "anding",
+      "to": "shuofang",
+      "mode": "land",
+      "terrain": "desert",
+      "points": [[434, 270], [418, 252], [400, 237], [379, 225], [368, 207], [382, 180], [390, 154], [391, 129], [398, 112], [410, 97]],
+      "history": {
+        "classification": "authorial_regional_frontier_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《水經注》由富平沿河追述渾懷障和朔方臨戎故城。本作為河套西端補給配置安定至臨戎的區域通路，陸路位置參照本作黃河地形。",
+        "source": "https://zh.wikisource.org/wiki/水經注/03"
+      }
+    },
+    {
+      "from": "shuofang",
+      "to": "wuyuan",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [[410, 97], [426, 89], [451, 79], [475, 65], [495, 54], [517, 51], [538, 54], [551, 57], [569, 56]],
+      "history": {
+        "classification": "authorial_regional_frontier_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《水經注》敘黃河北屈東流先過朔方郡諸故城，再東行至五原郡九原附近，本作按黃河北彎兩地位置加設陸路。",
+        "source": "https://zh.wikisource.org/wiki/水經注/03"
+      }
+    },
+    {
+      "from": "wuyuan",
+      "to": "yunzhong",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [[569, 56], [586, 65], [607, 76], [627, 86], [646, 96], [660, 99], [674, 108], [688, 123]],
+      "history": {
+        "classification": "authorial_regional_frontier_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《水經注》敘河水經五原郡的河陰、九原後至雲中郡諸縣，本作以此區域毗鄰配置陸路。",
+        "source": "https://zh.wikisource.org/wiki/水經注/03"
+      }
+    },
+    {
+      "from": "yunzhong",
+      "to": "yanmen",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[688, 123], [700, 120], [716, 121], [726, 112], [738, 101]],
+      "history": {
+        "classification": "authorial_regional_frontier_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》將雲中、雁門列於并州，兩地之間為河套東緣通往晉北的區域，本作配置跨山地的連線。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷113#并州"
+      }
+    },
+    {
+      "from": "qiao",
+      "to": "xiapi",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [[892, 356], [906, 351], [920, 350], [935, 352], [950, 355], [965, 355], [981, 353], [996, 351]],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "以本作小沛／譙郡的區域代理節點經徐州平原至下邳。路線與折點為遊戲地圖校準。",
+        "source": "https://zh.wikisource.org/zh-hant/三國志/卷01"
+      }
+    },
+    {
+      "from": "beihai",
+      "to": "donglai",
+      "mode": "land",
+      "terrain": "plain",
+      "points": [[1046, 250], [1057, 251], [1070, 246], [1084, 237], [1097, 227], [1111, 220]],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》分列青州的北海國與東萊郡。遊戲沿膠東北部的陸地連接北海與東萊黃縣。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷112#東萊郡"
+      }
+    },
+    {
+      "from": "beihai",
+      "to": "langya",
+      "mode": "land",
+      "terrain": "plain",
+      "sections": [
+        [[1046, 250], [1038, 247]],
+        [[1038, 247], [1028, 243]],
+        [[1028, 243], [1020, 249]],
+        [[1020, 249], [1017, 265]],
+        [[1017, 265], [1024, 287]],
+        [[1024, 287], [1015, 289], [1005, 291]]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》記北海的平昌、朱虛原屬琅邪。遊戲沿北海通往東海的既有幹道南下，再由岔口通往開陽。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷112#北海國"
+      }
+    },
+    {
+      "from": "langya",
+      "to": "donghai",
+      "mode": "land",
+      "terrain": "plain",
+      "sections": [
+        [[1005, 291], [1015, 289], [1024, 287]],
+        [[1024, 287], [1036, 326]]
+      ],
+      "history": {
+        "classification": "authorial_regional_historical_city_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》載開陽原屬東海，建初五年改屬琅邪。遊戲以共用的東海幹道及開陽支路呈現相鄰兩地。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷111#琅邪國"
+      }
+    },
+    {
+      "from": "jinan",
+      "to": "taishan",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[973, 227], [966, 238], [962, 249], [965, 257], [972, 263]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》分列濟南與泰山地區的縣治。遊戲以山麓道路連接東平陵和奉高。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷111#泰山郡"
+      }
+    },
+    {
+      "from": "taishan",
+      "to": "shanyang",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[972, 263], [960, 269], [947, 274], [934, 281], [925, 296], [917, 306]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》分列兗州的泰山與山陽。遊戲以奉高西南的丘陵道路連接昌邑。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷111#泰山郡"
+      }
+    },
+    {
+      "from": "taishan",
+      "to": "langya",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[972, 263], [976, 274], [985, 280], [995, 285], [1005, 291]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《後漢書·郡國志》記泰山的蓋縣有沂水源頭，開陽屬琅邪。遊戲以山間道路抽象奉高通往開陽的區域交通。",
+        "source": "https://zh.wikisource.org/wiki/後漢書/卷111#泰山郡"
+      }
+    },
+    {
+      "from": "liaoxi",
+      "to": "liucheng",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[1037, 127], [1036, 113], [1040, 101], [1046, 89], [1056, 82], [1062, 70], [1069, 60], [1074, 50]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "柳城為漢遼西郡屬縣，遺址位於朝陽袁台子的大凌河谷。本作以山麓通道連接遼西與柳城，代表區域往來。",
+        "source": "https://www.ln.gov.cn/web/zwgkx/zfxxgk1/zc/xzgfxwj/szf/szfwj/2023010509303592434/index.shtml"
+      }
+    },
+    {
+      "id": "yuyang:liucheng:land",
+      "from": "yuyang",
+      "to": "liucheng",
+      "mode": "land",
+      "terrain": "mountain",
+      "sections": [
+        [[965, 66], [981, 49], [1001, 47], [1023, 59]],
+        [[1023, 59], [1037, 65], [1051, 65], [1062, 59], [1074, 50]]
+      ],
+      "history": {
+        "classification": "restored_lulong_branch_to_liucheng",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·田疇傳》記田疇引曹軍出盧龍、歷平岡、登白狼堆，後追至柳城。本作由漁陽共用盧龍山道西段，再分支至柳城。路形為遊戲配置。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷11#田疇"
+      }
+    },
+    {
+      "from": "liaodong",
+      "to": "xuantu",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[1194, 78], [1207, 76], [1220, 73], [1230, 67], [1239, 57], [1237, 43], [1232, 29]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·吳主傳》裴注引《吳書》記玄菟在遼東東北；本作沿遼水以東的山麓配置襄平至玄菟的陸路。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷47#吳主"
+      }
+    },
+    {
+      "from": "xuantu",
+      "to": "guonei",
+      "mode": "land",
+      "terrain": "mountain",
+      "points": [[1232, 29], [1240, 47], [1251, 61], [1264, 67]],
+      "history": {
+        "classification": "authorial_regional_mountain_corridor",
+        "is_proven_direct_Han_road": false,
+        "basis": "《三國志·毌丘儉傳》記魏軍出玄菟攻高句麗丸都。本作以鴨綠江北岸的山間道路代表玄菟通往集安的區域交通。",
+        "source": "https://zh.wikisource.org/wiki/三國志/卷28#毌丘儉"
+      }
+    },
+    {"from": "chenliu", "to": "liang", "mode": "land", "terrain": "plain", "shared_junction": [880, 330], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "睢陽在陳留以東，以支路接入陳留與濟陰的平原道路。"}},
+    {"from": "jiyin", "to": "liang", "mode": "land", "terrain": "plain", "shared_junction": [880, 330], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "睢陽在陳留以東，以支路接入陳留與濟陰的平原道路。"}},
+    {"from": "shanyang", "to": "pengcheng", "mode": "land", "terrain": "plain", "points": [[917, 306], [925, 320], [940, 326], [949, 335]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "彭城自昌邑往東南，通往泗水中游。"}},
+    {"from": "pengcheng", "to": "xiapi", "mode": "land", "terrain": "plain", "points": [[949, 335], [964, 339], [982, 342], [996, 351]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "自彭城沿泗水流域向東南接下邳。"}},
+    {"from": "runan", "to": "ruyin", "mode": "land", "terrain": "plain", "shared_junction": [859, 401], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "汝陰在汝南郡治以東，以支路接入汝南至譙。"}},
+    {"from": "qiao", "to": "ruyin", "mode": "land", "terrain": "plain", "shared_junction": [859, 401], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "汝陰在汝南郡治以東，以支路接入汝南至譙。"}},
+    {"from": "zhangye", "to": "xihai", "mode": "land", "terrain": "plain", "points": [[208, 104], [217, 82], [231, 70], [236, 55], [244, 40]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "從張掖出河西走廊向北至居延，轉接黑河流域。"}},
+    {"from": "nanyang", "to": "nanxiang", "mode": "land", "terrain": "plain", "points": [[709, 400], [687, 409], [672, 417], [655, 424]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "從南陽盆地西行進入丹江下游、淅川一帶。"}},
+    {"from": "xincheng", "to": "nanxiang", "mode": "land", "terrain": "mountain", "points": [[610, 427], [628, 422], [643, 421], [655, 424]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "丹江谷地向西接上庸一帶的山間廊道。"}},
+    {"from": "runan", "to": "yiyang_runan", "mode": "land", "terrain": "plain", "points": [[835, 410], [829, 429], [827, 441], [827, 448]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "從汝南平原向東南接弋陽郡治一帶。"}},
+    {"from": "jiangxia", "to": "yiyang_runan", "mode": "land", "terrain": "mountain", "points": [[817, 496], [818, 480], [827, 464], [827, 448]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "在大別山一帶設江夏和弋陽之間的區域山路。"}},
+    {"from": "shanyang", "to": "lu", "mode": "land", "terrain": "plain", "points": [[917, 306], [932, 308], [944, 307], [957, 310]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "昌邑以東沿魯南平原至曲阜。"}},
+    {"from": "taishan", "to": "lu", "mode": "land", "terrain": "mountain", "points": [[972, 263], [965, 277], [963, 293], [957, 310]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "魯縣往北接泰山南麓。"}},
+    {"from": "pingyuan", "to": "leling", "mode": "land", "terrain": "plain", "points": [[918, 202], [930, 215], [933, 224], [940, 227]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "厭次由平原郡東側的平原道路接入。"}},
+    {"from": "jinan", "to": "leling", "mode": "land", "terrain": "plain", "points": [[973, 227], [962, 229], [940, 227]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "厭次向東接濟南的平原道路。"}},
+    {"from": "hejian", "to": "zhangwu", "mode": "land", "terrain": "plain", "shared_junction": [912, 165], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "東平舒在河間至南皮幹道北側，以單一支路接入。"}},
+    {"from": "bohai", "to": "zhangwu", "mode": "land", "terrain": "plain", "shared_junction": [912, 165], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "東平舒在河間至南皮幹道北側，以單一支路接入。"}},
+    {"from": "yuyang", "to": "youbeiping", "mode": "land", "terrain": "mountain", "points": [[965, 66], [986, 75], [1001, 87], [1014, 99]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "右北平郡治土垠通往漁陽，沿燕山南麓向西。"}},
+    {"from": "youbeiping", "to": "liaoxi", "mode": "land", "terrain": "plain", "points": [[1014, 99], [1022, 106], [1027, 118], [1037, 127]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "土垠向東接遼西的沿山走廊。"}},
+    {"from": "julu", "to": "guangping", "mode": "land", "terrain": "plain", "points": [[826, 210], [822, 223], [824, 230], [829, 243]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "曲梁向北接鉅鹿平原。"}},
+    {"from": "wei", "to": "guangping", "mode": "land", "terrain": "plain", "points": [[796, 254], [805, 251], [815, 247], [829, 243]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "曲梁由鄴向東北沿平原道路接入。"}},
+    {"from": "qi", "to": "lean", "mode": "land", "terrain": "plain", "points": [[1010, 233], [1007, 247], [1004, 252], [1005, 259]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "樂安取高苑一帶，與臨淄間設平原道路。"}},
+    {"from": "taishan", "to": "lean", "mode": "land", "terrain": "plain", "points": [[972, 263], [984, 259], [992, 260], [1005, 259]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "高苑向西南接泰山方向。"}},
+    {"from": "shangdang", "to": "leping", "mode": "land", "terrain": "mountain", "shared_junction": [736, 232.047715405016], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "樂平治沾，從并州南北幹道以支路接入。"}},
+    {"from": "taiyuan", "to": "leping", "mode": "land", "terrain": "mountain", "shared_junction": [736, 232.047715405016], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "樂平治沾，從并州南北幹道以支路接入。"}},
+    {"from": "wuwei", "to": "xijun", "mode": "land", "terrain": "plain", "shared_junction": [222, 164], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "西郡以日勒一帶為節點，兩端共用河西走廊既有幹道。"}},
+    {"from": "zhangye", "to": "xijun", "mode": "land", "terrain": "plain", "shared_junction": [222, 164], "history": {"classification": "branch_from_existing_late_han_corridor", "is_proven_direct_Han_road": false, "basis": "西郡以日勒一帶為節點，兩端共用河西走廊既有幹道。"}},
+    {"from": "beihai", "to": "dongguan", "mode": "land", "terrain": "plain", "points": [[1046, 250], [1043, 260], [1038, 275]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "自北海以南接入東莞沂水河谷，再經東莞通城陽。"}},
+    {"from": "langya", "to": "chengyang", "mode": "land", "terrain": "plain", "points": [[1005, 291], [1027, 291], [1042, 296], [1052, 300]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "自琅邪向東接東武一帶。"}},
+    {"from": "guiyang", "to": "shixing", "mode": "land", "terrain": "mountain", "points": [[730, 671], [735, 692], [742, 709], [749, 723]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "桂陽南行越嶺，通往曲江一帶。"}},
+    {"from": "nanhai", "to": "shixing", "mode": "land", "terrain": "mountain", "points": [[741, 775], [742, 756], [749, 739], [749, 723]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "沿北江谷地向北到曲江一帶。"}},
+    {"from": "lingling", "to": "shian", "mode": "land", "terrain": "mountain", "points": [[656, 655], [637, 666], [613, 686], [602, 704]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "由零陵向西南越湘桂走廊抵始安。"}},
+    {"from": "linhe", "to": "shian", "mode": "land", "terrain": "mountain", "points": [[658, 728], [638, 719], [620, 714], [602, 704]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "始安由桂江上游向東南接臨賀。"}}
+,
+    {"from": "langya", "to": "dongguan", "mode": "land", "terrain": "plain", "points": [[1005, 291], [1013, 283], [1020, 278], [1038, 275]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "開陽向北通沂水河谷，接東莞原郡治一帶。"}},
+    {"from": "dongguan", "to": "chengyang", "mode": "land", "terrain": "plain", "points": [[1038, 275], [1044, 284], [1048, 290], [1052, 300]], "history": {"classification": "authorial_commandery_road_corridor", "is_proven_direct_Han_road": false, "basis": "沂水谷地向東連接城陽東武。"}},
+    {"from": "fengyi", "to": "shangjun", "mode": "land", "terrain": "mountain", "points": [[576, 299], [561, 272], [563, 239], [556, 213], [560, 192], [567, 171]], "history": {"classification": "authorial_regional_frontier_corridor", "is_proven_direct_Han_road": false, "basis": "沿關中北上，經洛水上游及陝北丘陵至膚施。依漢郡治與地形推演，非實證直道。", "source": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja"}},
+    {"from": "shangjun", "to": "shuofang", "mode": "land", "terrain": "mountain", "points": [[567, 171], [532, 153], [501, 136], [470, 129], [438, 117], [410, 97]], "history": {"classification": "authorial_regional_frontier_corridor", "is_proven_direct_Han_road": false, "basis": "由膚施穿鄂爾多斯高原西北行至河套。依漢郡治與地形推演，非實證直道。", "source": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja"}},
+    {"from": "shangjun", "to": "xihe", "mode": "land", "terrain": "mountain", "points": [[567, 171], [591, 180], [611, 197], [634, 214], [649, 227], [670, 234]], "history": {"classification": "authorial_regional_frontier_corridor", "is_proven_direct_Han_road": false, "basis": "由膚施東渡河水，沿山谷接西河。依漢郡治與地形推演，非實證直道。", "source": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja"}},
+    {"from": "yunzhong", "to": "dingxiang", "mode": "land", "terrain": "mountain", "points": [[688, 123], [692, 102], [705, 84], [727, 76], [746, 68]], "history": {"classification": "authorial_regional_frontier_corridor", "is_proven_direct_Han_road": false, "basis": "沿塞北南緣由雲中抵善無。依漢郡治與地形推演，非實證直道。", "source": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja"}},
+    {"from": "dingxiang", "to": "yanmen", "mode": "land", "terrain": "mountain", "points": [[746, 68], [750, 80], [747, 91], [738, 101]], "history": {"classification": "authorial_regional_frontier_corridor", "is_proven_direct_Han_road": false, "basis": "由善無穿山口南接雁門。依漢郡治與地形推演，非實證直道。", "source": "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja"}}
+  ],
+  "river_rules": {
+    "river_speeds": {
+      "yangtze": {
+        "upstream": 20,
+        "downstream": 50
+      },
+      "xiang": {
+        "upstream": 22.5,
+        "downstream": 35
+      }
+    },
+    "river_embark_days": 1
+  },
+  "river_routes": [],
+  "river_network_source": "game/config/river-network.json",
+  "land_path_constraints": {
+    "fengyi:hedong:land": {
+      "waypoints": [[620, 346]],
+      "basis": "保留原有經弘農的分段與存檔識別，蒲阪渡口另成一路。"
+    },
+    "nanjun:xiangyang:land": {
+      "waypoints": [[736, 449]],
+      "basis": "保留原有經義陽的分段與存檔識別，當陽方向另成一路。"
+    },
+    "hedong:shangdang:land": {
+      "waypoints": [
+        [
+          638,
+          363
+        ],
+        [
+          642,
+          321
+        ],
+        [
+          682,
+          322
+        ]
+      ],
+      "basis": "選擇河東向北的濝關方向及既有上黨通道，避免借洛陽城中心代表河東北行古道。折點為既有共用路網，不另畫重複道路。",
+      "source": "https://zh.wikisource.org/wiki/水經注/04"
+    },
+    "hedong:xihe:land": {
+      "waypoints": [
+        [
+          638,
+          363
+        ],
+        [
+          642,
+          321
+        ],
+        [
+          682,
+          322
+        ],
+        [
+          733,
+          266
+        ]
+      ],
+      "basis": "選擇河東向北的濝關方向及既有上黨通道，避免借洛陽城中心代表河東北行古道。折點為既有共用路網，不另畫重複道路。",
+      "source": "https://zh.wikisource.org/wiki/水經注/04"
+    }
+  }
+}

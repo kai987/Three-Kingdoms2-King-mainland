@@ -1,0 +1,558 @@
+{
+  "checkpoints": {
+    "736": {
+      "turns": 5,
+      "actions": 523,
+      "pages": 271,
+      "offers": 3984,
+      "groups": 315,
+      "fresh": 1125
+    },
+    "721": {
+      "turns": 5,
+      "actions": 534,
+      "pages": 257,
+      "offers": 2564,
+      "groups": 302,
+      "fresh": 991
+    },
+    "181": {
+      "turns": 5,
+      "actions": 533,
+      "pages": 112,
+      "offers": 383,
+      "groups": 118,
+      "fresh": 241
+    },
+    "1": {
+      "turns": 5,
+      "actions": 510,
+      "pages": 29,
+      "offers": 15,
+      "groups": 0,
+      "fresh": 0
+    }
+  },
+  "first_turn_work": {
+    "736": {
+      "A": {
+        "browser": {
+          "logistics._eligible": 746,
+          "Pass._search_routes": 38,
+          "logistics._safe_options": 2324,
+          "logistics.escort_rations": 293,
+          "winter_forecast.estimate": 3335,
+          "winter_travel._planning_forecasts": 10345,
+          "winter_forecast._estimate_uncached": 1404,
+          "seasonal_legs": 7826,
+          "winter_forecast._legs": 919,
+          "winter_travel._parts_for_leg": 4968,
+          "logistics_rules.leg_parts": 7227,
+          "winter_forecast._project": 1404,
+          "transport_capacity.loading": 1030,
+          "transport_capacity.physical": 1030,
+          "logistics.projected_grain": 4542,
+          "logistics_rules._apply_weights": 1832,
+          "Network._eligible": 1076,
+          "Planner._source_offer": 1172,
+          "Planner.options": 330,
+          "Pass._ordinary": 272,
+          "Pass.trip": 1442,
+          "Network.shipment": 309,
+          "regional_procurement._meal": 1492,
+          "logistics_rules.minimum_shipment": 528,
+          "winter_travel.estimate_cargo": 4114,
+          "unique_directed": 1296,
+          "unique_capacity": 350,
+          "unique_trips": 783,
+          "unique_legs": 1217
+        },
+        "native": {
+          "granary_planning._eligible": 1076,
+          "granary_planning.profile": 409,
+          "transport_capacity.ai_policy": 3785,
+          "market_pricing.snapshot": 1448,
+          "transport_capacity.effective_cargo": 1030,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 970,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1193
+        }
+      },
+      "R": {
+        "browser": {
+          "logistics._eligible": 746,
+          "Pass._search_routes": 38,
+          "logistics._safe_options": 1344,
+          "logistics.escort_rations": 293,
+          "winter_forecast.estimate": 3335,
+          "winter_travel._planning_forecasts": 5023,
+          "winter_forecast._estimate_uncached": 1404,
+          "seasonal_legs": 7826,
+          "winter_forecast._legs": 919,
+          "winter_travel._parts_for_leg": 4968,
+          "logistics_rules.leg_parts": 2814,
+          "winter_forecast._project": 1404,
+          "transport_capacity.physical": 378,
+          "transport_capacity.loading": 1030,
+          "logistics.projected_grain": 402,
+          "logistics_rules._apply_weights": 1832,
+          "Network._eligible": 1076,
+          "Planner._source_offer": 1172,
+          "Planner.options": 330,
+          "Pass._ordinary": 272,
+          "Pass.trip": 809,
+          "Network.shipment": 309,
+          "regional_procurement._meal": 1492,
+          "logistics_rules.minimum_shipment": 528,
+          "unique_directed": 1296,
+          "unique_capacity": 350,
+          "unique_trips": 783,
+          "unique_legs": 1217,
+          "winter_travel.estimate_cargo": 118
+        },
+        "native": {
+          "granary_planning._eligible": 1076,
+          "granary_planning.profile": 409,
+          "transport_capacity.ai_policy": 3785,
+          "market_pricing.snapshot": 1448,
+          "transport_capacity.effective_cargo": 1030,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 410,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1193
+        }
+      },
+      "C": {
+        "browser": {
+          "logistics._eligible": 527,
+          "Pass._search_routes": 38,
+          "logistics._safe_options": 1344,
+          "logistics.escort_rations": 293,
+          "winter_forecast.estimate": 2176,
+          "winter_travel._planning_forecasts": 3864,
+          "winter_forecast._estimate_uncached": 1404,
+          "seasonal_legs": 7826,
+          "winter_forecast._legs": 919,
+          "winter_travel._parts_for_leg": 4968,
+          "logistics_rules.leg_parts": 2401,
+          "winter_forecast._project": 1404,
+          "transport_capacity.physical": 378,
+          "logistics_rules._apply_weights": 1832,
+          "Network._eligible": 622,
+          "transport_capacity.loading": 493,
+          "Planner._source_offer": 1172,
+          "Planner.options": 330,
+          "Pass._ordinary": 272,
+          "Pass.trip": 809,
+          "Network.shipment": 309,
+          "regional_procurement._meal": 1492,
+          "logistics_rules.minimum_shipment": 528,
+          "unique_directed": 1296,
+          "unique_capacity": 350,
+          "unique_trips": 783,
+          "unique_legs": 1217,
+          "logistics.projected_grain": 143,
+          "winter_travel.estimate_cargo": 118
+        },
+        "native": {
+          "granary_planning._eligible": 622,
+          "granary_planning.profile": 66,
+          "transport_capacity.ai_policy": 1545,
+          "market_pricing.snapshot": 1307,
+          "transport_capacity.effective_cargo": 1030,
+          "supply_batch.cargo_limit": 537,
+          "logistics_rules._build_plan": 159,
+          "supply_batch.nominal": 259,
+          "staging_supply.active": 342
+        }
+      }
+    },
+    "721": {
+      "A": {
+        "browser": {
+          "logistics._eligible": 707,
+          "Pass._search_routes": 20,
+          "logistics._safe_options": 2096,
+          "winter_travel._planning_forecasts": 10913,
+          "winter_travel._parts_for_leg": 18270,
+          "logistics.escort_rations": 281,
+          "winter_forecast.estimate": 2701,
+          "winter_forecast._estimate_uncached": 1060,
+          "seasonal_legs": 6118,
+          "winter_forecast._legs": 672,
+          "winter_forecast._project": 1060,
+          "transport_capacity.loading": 921,
+          "transport_capacity.physical": 921,
+          "logistics_rules.leg_parts": 5750,
+          "logistics.projected_grain": 3081,
+          "logistics_rules._apply_weights": 1417,
+          "Network._eligible": 1140,
+          "Planner._source_offer": 1228,
+          "Pass._ordinary": 249,
+          "Pass.trip": 1261,
+          "logistics_rules.minimum_shipment": 329,
+          "winter_travel.estimate_cargo": 2661,
+          "Network.shipment": 256,
+          "Planner.options": 251,
+          "regional_procurement._meal": 1368,
+          "unique_directed": 1100,
+          "unique_capacity": 321,
+          "unique_trips": 698,
+          "unique_legs": 553
+        },
+        "native": {
+          "granary_planning._eligible": 1140,
+          "granary_planning.profile": 440,
+          "transport_capacity.ai_policy": 3651,
+          "market_pricing.snapshot": 1365,
+          "transport_capacity.effective_cargo": 921,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 249,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1205
+        }
+      },
+      "R": {
+        "browser": {
+          "logistics._eligible": 707,
+          "Pass._search_routes": 20,
+          "logistics._safe_options": 1108,
+          "winter_travel._planning_forecasts": 8524,
+          "winter_travel._parts_for_leg": 18270,
+          "logistics.escort_rations": 281,
+          "winter_forecast.estimate": 2701,
+          "winter_forecast._estimate_uncached": 1060,
+          "seasonal_legs": 6118,
+          "winter_forecast._legs": 672,
+          "winter_forecast._project": 1060,
+          "transport_capacity.physical": 325,
+          "logistics_rules.leg_parts": 1505,
+          "transport_capacity.loading": 921,
+          "logistics.projected_grain": 341,
+          "logistics_rules._apply_weights": 1417,
+          "Network._eligible": 1140,
+          "Planner._source_offer": 1228,
+          "Pass._ordinary": 249,
+          "Pass.trip": 702,
+          "logistics_rules.minimum_shipment": 329,
+          "Network.shipment": 256,
+          "Planner.options": 251,
+          "regional_procurement._meal": 1368,
+          "unique_directed": 1100,
+          "unique_capacity": 321,
+          "unique_trips": 698,
+          "unique_legs": 553,
+          "winter_travel.estimate_cargo": 92
+        },
+        "native": {
+          "granary_planning._eligible": 1140,
+          "granary_planning.profile": 440,
+          "transport_capacity.ai_policy": 3651,
+          "market_pricing.snapshot": 1365,
+          "transport_capacity.effective_cargo": 921,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 249,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1205
+        }
+      },
+      "C": {
+        "browser": {
+          "logistics._eligible": 544,
+          "Pass._search_routes": 20,
+          "logistics._safe_options": 1108,
+          "winter_travel._planning_forecasts": 7425,
+          "winter_travel._parts_for_leg": 18270,
+          "logistics.escort_rations": 281,
+          "winter_forecast.estimate": 1602,
+          "winter_forecast._estimate_uncached": 1060,
+          "seasonal_legs": 6118,
+          "winter_forecast._legs": 672,
+          "winter_forecast._project": 1060,
+          "transport_capacity.physical": 325,
+          "logistics_rules.leg_parts": 1104,
+          "logistics_rules._apply_weights": 1417,
+          "Network._eligible": 655,
+          "transport_capacity.loading": 396,
+          "Planner._source_offer": 1228,
+          "Pass._ordinary": 249,
+          "Pass.trip": 702,
+          "logistics_rules.minimum_shipment": 329,
+          "Network.shipment": 256,
+          "Planner.options": 251,
+          "regional_procurement._meal": 1368,
+          "unique_directed": 1100,
+          "unique_capacity": 321,
+          "unique_trips": 698,
+          "unique_legs": 553,
+          "logistics.projected_grain": 94,
+          "winter_travel.estimate_cargo": 92
+        },
+        "native": {
+          "granary_planning._eligible": 655,
+          "granary_planning.profile": 80,
+          "transport_capacity.ai_policy": 1291,
+          "market_pricing.snapshot": 1236,
+          "transport_capacity.effective_cargo": 921,
+          "supply_batch.cargo_limit": 525,
+          "logistics_rules._build_plan": 6,
+          "supply_batch.nominal": 247,
+          "staging_supply.active": 300
+        }
+      }
+    },
+    "181": {
+      "A": {
+        "browser": {
+          "logistics._eligible": 400,
+          "Pass._search_routes": 16,
+          "logistics._safe_options": 480,
+          "winter_travel._planning_forecasts": 2512,
+          "winter_travel._parts_for_leg": 4880,
+          "logistics.escort_rations": 93,
+          "winter_forecast.estimate": 838,
+          "winter_forecast._estimate_uncached": 272,
+          "seasonal_legs": 1734,
+          "winter_forecast._legs": 155,
+          "winter_forecast._project": 272,
+          "transport_capacity.loading": 294,
+          "transport_capacity.physical": 294,
+          "logistics_rules.leg_parts": 2268,
+          "logistics.projected_grain": 655,
+          "logistics_rules._apply_weights": 278,
+          "Network._eligible": 556,
+          "Planner._source_offer": 605,
+          "Pass._ordinary": 54,
+          "Pass.trip": 276,
+          "Network.shipment": 95,
+          "Planner.options": 52,
+          "regional_procurement._meal": 226,
+          "logistics_rules.minimum_shipment": 78,
+          "winter_travel.estimate_cargo": 562,
+          "unique_directed": 254,
+          "unique_capacity": 133,
+          "unique_trips": 170,
+          "unique_legs": 291
+        },
+        "native": {
+          "granary_planning._eligible": 556,
+          "granary_planning.profile": 124,
+          "transport_capacity.ai_policy": 1815,
+          "market_pricing.snapshot": 682,
+          "transport_capacity.effective_cargo": 294,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 54,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1270
+        }
+      },
+      "R": {
+        "browser": {
+          "logistics._eligible": 400,
+          "Pass._search_routes": 16,
+          "logistics._safe_options": 262,
+          "winter_travel._planning_forecasts": 2117,
+          "winter_travel._parts_for_leg": 4880,
+          "logistics.escort_rations": 93,
+          "winter_forecast.estimate": 838,
+          "winter_forecast._estimate_uncached": 272,
+          "seasonal_legs": 1734,
+          "winter_forecast._legs": 155,
+          "winter_forecast._project": 272,
+          "transport_capacity.physical": 142,
+          "logistics_rules.leg_parts": 953,
+          "transport_capacity.loading": 294,
+          "logistics.projected_grain": 175,
+          "logistics_rules._apply_weights": 278,
+          "Network._eligible": 556,
+          "Planner._source_offer": 605,
+          "Pass._ordinary": 54,
+          "Pass.trip": 179,
+          "Network.shipment": 95,
+          "Planner.options": 52,
+          "regional_procurement._meal": 226,
+          "logistics_rules.minimum_shipment": 78,
+          "unique_directed": 254,
+          "unique_capacity": 133,
+          "unique_trips": 170,
+          "unique_legs": 291,
+          "winter_travel.estimate_cargo": 121
+        },
+        "native": {
+          "granary_planning._eligible": 556,
+          "granary_planning.profile": 124,
+          "transport_capacity.ai_policy": 1815,
+          "market_pricing.snapshot": 682,
+          "transport_capacity.effective_cargo": 294,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 54,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 1270
+        }
+      },
+      "C": {
+        "browser": {
+          "logistics._eligible": 135,
+          "Pass._search_routes": 16,
+          "logistics._safe_options": 262,
+          "winter_travel._planning_forecasts": 1733,
+          "winter_travel._parts_for_leg": 4880,
+          "logistics.escort_rations": 93,
+          "winter_forecast.estimate": 454,
+          "winter_forecast._estimate_uncached": 272,
+          "seasonal_legs": 1734,
+          "winter_forecast._legs": 155,
+          "winter_forecast._project": 272,
+          "transport_capacity.physical": 142,
+          "logistics_rules.leg_parts": 804,
+          "logistics_rules._apply_weights": 278,
+          "Network._eligible": 420,
+          "transport_capacity.loading": 153,
+          "Planner._source_offer": 605,
+          "Pass._ordinary": 54,
+          "Pass.trip": 179,
+          "Network.shipment": 95,
+          "Planner.options": 52,
+          "regional_procurement._meal": 226,
+          "logistics_rules.minimum_shipment": 78,
+          "unique_directed": 254,
+          "unique_capacity": 133,
+          "unique_trips": 170,
+          "unique_legs": 291,
+          "logistics.projected_grain": 124,
+          "winter_travel.estimate_cargo": 121
+        },
+        "native": {
+          "granary_planning._eligible": 420,
+          "granary_planning.profile": 44,
+          "transport_capacity.ai_policy": 650,
+          "market_pricing.snapshot": 560,
+          "transport_capacity.effective_cargo": 294,
+          "supply_batch.cargo_limit": 141,
+          "logistics_rules._build_plan": 7,
+          "supply_batch.nominal": 51,
+          "staging_supply.active": 325
+        }
+      }
+    },
+    "1": {
+      "A": {
+        "browser": {},
+        "native": {
+          "granary_planning._eligible": 0,
+          "granary_planning.profile": 0,
+          "transport_capacity.ai_policy": 0,
+          "market_pricing.snapshot": 0,
+          "transport_capacity.effective_cargo": 0,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 0,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 0
+        }
+      },
+      "R": {
+        "browser": {},
+        "native": {
+          "granary_planning._eligible": 0,
+          "granary_planning.profile": 0,
+          "transport_capacity.ai_policy": 0,
+          "market_pricing.snapshot": 0,
+          "transport_capacity.effective_cargo": 0,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 0,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 0
+        }
+      },
+      "C": {
+        "browser": {},
+        "native": {
+          "granary_planning._eligible": 0,
+          "granary_planning.profile": 0,
+          "transport_capacity.ai_policy": 0,
+          "market_pricing.snapshot": 0,
+          "transport_capacity.effective_cargo": 0,
+          "supply_batch.cargo_limit": 0,
+          "logistics_rules._build_plan": 0,
+          "supply_batch.nominal": 0,
+          "staging_supply.active": 0
+        }
+      }
+    }
+  },
+  "scalar_checks": {
+    "batches": 274,
+    "policy": 39715,
+    "outlook": 19963,
+    "unstaged": 7767,
+    "physical": 6263,
+    "scalar_limit": 3375,
+    "nominal": 1517,
+    "donor": 13222,
+    "ordered_exclusions": 7638,
+    "price": 10505,
+    "strict_trip": 5068,
+    "shipment": 3390,
+    "regional_meal": 12136,
+    "trip": 4865
+  },
+  "route_cache_181": {
+    "A": {
+      "fresh": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      },
+      "warm": {
+        "projections": 246,
+        "hits": 69,
+        "misses": 270
+      },
+      "clear": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      }
+    },
+    "R": {
+      "fresh": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      },
+      "warm": {
+        "projections": 246,
+        "hits": 69,
+        "misses": 270
+      },
+      "clear": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      }
+    },
+    "C": {
+      "fresh": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      },
+      "warm": {
+        "projections": 246,
+        "hits": 69,
+        "misses": 270
+      },
+      "clear": {
+        "projections": 272,
+        "hits": 43,
+        "misses": 296
+      }
+    }
+  },
+  "recovery": [
+    "desktop",
+    "touch"
+  ],
+  "july_first_offers": 1910
+}

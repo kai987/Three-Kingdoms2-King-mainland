@@ -1,0 +1,2 @@
+1250 90 closing balances verified, opening reset, no page overflow
+390 90 closing balances verified, opening reset, no page overflow

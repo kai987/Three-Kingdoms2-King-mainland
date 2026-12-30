@@ -1,0 +1,9 @@
+docs/verification/map-562/envoys-draft.png: OK
+docs/verification/map-510/timeline.tsv: OK
+docs/verification/map-561/expected.json: OK
+docs/verification/map-561/openings.tsv: OK
+docs/verification/map-562/envoys.png: OK
+game/assets/loading/history/221-07.webp: OK
+game/assets/loading/history/record-200.webp: OK
+game/assets/loading/history/record-155.webp: OK
+game/data/campaigns/221-07.json: OK

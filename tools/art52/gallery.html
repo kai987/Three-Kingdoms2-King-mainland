@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冕冠与人物 · 整幅重绘</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1480px;background:#191815;color:#f5ecd9;font:16px/1.6 system-ui,sans-serif;padding:0 clamp(12px,4vw,60px) 3em}
+header{padding:36px 0 20px}h1,h2{margin:0;font-family:"Songti SC","Noto Serif SC",serif;font-weight:600;line-height:1.4;letter-spacing:.06em}
+h1{font-size:clamp(28px,4vw,46px)}h2{font-size:clamp(20px,3vw,30px)}
+p{margin:8px 0;color:#cec6b4;max-width:56em}
+nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+a,button,select{font:inherit;cursor:pointer;color:#ebc387;padding:9px 0;min-height:44px;background:none;border:0;text-decoration:none}
+select{max-width:100%;background:#25221e;padding-inline:10px}a:hover,button:hover{color:white;text-decoration:underline}
+article{border-top:1px solid #665233;padding-top:20px;margin-bottom:20px;scroll-margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+figure{margin:0;min-width:0}figcaption{font-size:14px;padding:4px 0;color:#c9c1b1;letter-spacing:.07em}
+figure:last-child figcaption{color:#efc385}figure a{display:block;padding:0;cursor:zoom-in}img{width:100%;height:auto;display:block}
+.flip{transform:scaleX(-1)}.detail{max-width:860px;margin:14px auto}
+footer{font-size:15px}footer a:first-child{margin-right:auto}
+dialog{padding:0;border:0;background:#13120f;color:inherit;width:100%;max-width:100%;max-height:100dvh}
+dialog::backdrop{background:#090807f5}dialog img{height:calc(100dvh - 100px);object-fit:contain;cursor:pointer}
+dialog nav{padding:8px 12px;justify-content:center}strong{font-weight:500}
+@media(max-width:680px){.scenes{grid-template-columns:1fr}.pair{gap:6px}header{padding-top:20px}strong{width:100%;font-size:14px;text-align:center}dialog img{height:calc(100dvh - 145px)}nav,footer{gap:0 14px}}
+</style>
+<header id="top">
+<h1>冕冠与人物 · 整幅重绘</h1>
+<p>先看额前短边。宽度按前缘两角的水平距离除以两鬓连发的宽度估算。斜侧面还会露出纵向的板身，单独列在后面。</p>
+<p>每组先看游戏现版，再看整幅试绘。点图放大，再点切换。六张近正面像各有十二串前旒。斜侧像按可见前旒逐张标注，远景旒数、逐串珠数及前四后三的长度仍需复核。</p>
+<nav><select aria-label="选择人物或事件"></select><a href="#royal-7">正面像</a><a href="#royal-1200">斜侧像</a><a href="#record-020">封面</a><a href="style.webp">画风参照</a><a href="game/">进入试玩版</a><a href="images.zip" download>下载试绘图包</a></nav>
+</header>
+<main></main>
+<dialog><nav><strong></strong><button id="swap">切换版本</button><a id="full">打开原图</a><button id="done">关闭</button></nav><img alt="点击切换版本"></dialog>
+<script>
+const items=/*ITEMS*/;
+const main=document.querySelector('main'),select=document.querySelector('select');
+const modal=document.querySelector('dialog'),picture=modal.querySelector('img'),queue=[];
+let current,side,images;
+function show(){
+  picture.src=images[side];
+  picture.classList.toggle('flip',!!current.mirror);
+  modal.querySelector('strong').textContent=current.title+(side?' · 整幅试绘':' · 现版');
+  document.querySelector('#full').href=images[side];
+}
+function swap(){side=1-side;show()}
+picture.onclick=document.querySelector('#swap').onclick=swap;
+document.querySelector('#done').onclick=()=>modal.close();
+document.addEventListener('keydown',e=>{
+  if(modal.open && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();swap()}
+});
+for(const row of items){
+  const {id,title,mirror,cover,front,oldRatio,ratio}=row;
+  const el=document.createElement('article');
+  el.id=id;
+  select.add(new Option(title,id));
+  el.innerHTML='<h2>'+title+'</h2>';
+  if(front)el.innerHTML+='<p>额前短边约为头宽的 '+oldRatio.toFixed(2)+' 倍 → '+ratio.toFixed(2)+' 倍</p>';
+  if(!front&&!cover)el.innerHTML+='<p>试绘可见前旒 '+row.strands+' 串'+(row.strands===12?'':' · 应为 12 串，待修')+'</p>';
+  function pair(detail){
+    const box=document.createElement('div');
+    box.className='pair'+(detail?' detail':cover?' scenes':'');
+    const files=['before','after'].map(k=>k+(detail?'-detail':'')+'/'+id+'.webp');
+    for(const i of [0,1]){
+      const f=document.createElement('figure'),label=(i?'整幅试绘':'游戏现版')+(detail?' · 局部':'');
+      f.innerHTML='<figcaption>'+label+'</figcaption><a href="'+files[i]+'"><img width="1672" height="'+(cover&&!detail?941:1672)+'"></a>';
+      const img=f.querySelector('img');
+      img.alt=title+' · '+label;
+      if(mirror)img.className='flip';
+      queue.push(img);
+      f.querySelector('a').onclick=e=>{
+        if(e.metaKey||e.ctrlKey)return;
+        e.preventDefault();current=row;images=files;side=i;show();modal.showModal();
+      };
+      box.appendChild(f);
+    }
+    el.appendChild(box);
+  }
+  pair(false);
+  if(cover)pair(true);
+  const bar=document.createElement('footer');
+  bar.innerHTML='<a href="#top">返回目录</a><a href="after/'+id+'.webp">'+(cover?'标准图':'1080 × 1080 原向')+'</a>'+
+    (cover?'<a href="large/'+id+'.webp">4K 放大版</a>':'');
+  el.appendChild(bar);main.appendChild(el);
+}
+function locate(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target){target.scrollIntoView();if(target.id!=='top')select.value=target.id}
+}
+select.onchange=()=>{location.hash=select.value;locate()};
+window.onhashchange=locate;locate();
+queue.sort((a,b)=>Math.abs(a.getBoundingClientRect().top)-Math.abs(b.getBoundingClientRect().top));
+async function load(){
+  while(queue.length){
+    const img=queue.shift();
+    for(let k=0;k<3;k++){
+      img.src=img.parentNode.href;
+      try{await img.decode();break}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,180))}
+    }
+  }
+}
+window.ready=Promise.all([load(),load(),load()]);
+</script>
+</html>

@@ -1,0 +1,2 @@
+paired {"towns":196,"hit":"66c85095fb28ea81c5c5e86cc2072e72a69ce7d2c6715a41490e71ae11971eca","ports":"3439887d9a60227ae0149e20c5576acbd449731112ab03d6441e5f718110b40c","graph":"ab11233d53146674e302b2d52266beb690c9ac8be6c40d4a5a106101661d1d0a"}
+desktop and touch 196 towns, 15 ports, 6 dry ferry spurs, 0 dry water samples, camera replans 0

@@ -1,0 +1,14 @@
+events OK
+map_extent OK
+map_geography OK
+map_history OK
+map_navigation OK
+map_people OK
+map_realms OK
+map_topics OK
+map_render_cache OK
+map_terrain OK
+map_bridges OK
+route_geometry OK
+road_paths OK
+preview_factions OK

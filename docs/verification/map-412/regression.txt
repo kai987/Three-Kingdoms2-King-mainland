@@ -1,0 +1,21 @@
+Harbour overlays, dates, projections, relay and cache reuse verified
+pass harbours
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+pass trails
+Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed
+pass bridge_fit
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+pass canal_art
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+pass chronology
+Terrain fitting: two projections, shoulder clearance, bridge anchors, shared departure, scene invalidation and one pass per scene passed
+pass road_fit
+Roads: partial and reverse overlaps, shared exits, crossings, bridges, alternate routes, zoom reuse and march projections passed
+pass road_merges
+Road sharing: reversed curves, duplicate heads, barriers, forks, arrows, bridge stops and one pass per scene passed
+pass road_sharing
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 48.324s
+
+OK

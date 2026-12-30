@@ -1,0 +1,9 @@
+{
+  "base": "d940324b44739d06e7f8b92e570141f2ff396253",
+  "branch": "codex/interactive-border-preview",
+  "scope": "Local read-only preview of dated opening maps. No production game, ownership or terrain changes.",
+  "openings": 30, "projections": ["core","full"], "slider": [0,100,1],
+  "requirements": {"unmatched":0,"endpointChanges":0,"hitChanges":0,"unpairedSharedArcs":0,"riverInkChanges":0,"consoleErrors":0,"layoutOverflow":0},
+  "views": ["Luoyang","Yongchang","Liaodong","Donglai","overview"],
+  "screenWidths": [1440,390]
+}

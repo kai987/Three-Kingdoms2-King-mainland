@@ -1,0 +1,50 @@
+{
+ "18402/215-08": {
+  "cities": {
+   "badong": 2,
+   "hanzhong": 7,
+   "liaoxi": 4,
+   "wudu": 9,
+   "xincheng": 4
+  },
+  "gaps": 26,
+  "sufficientMarket": 26,
+  "zeroCash": 21
+ },
+ "20810/219-07": {
+  "cities": {
+   "bohai": 2,
+   "hanzhong": 1,
+   "jiangxia": 3,
+   "shuofang": 17,
+   "wudu": 10,
+   "wuyuan": 9,
+   "xincheng": 5,
+   "yunzhong": 5,
+   "zhangwu": 2,
+   "zhouhu": 6
+  },
+  "gaps": 60,
+  "sufficientMarket": 56,
+  "zeroCash": 21
+ },
+ "26305/194-06": {
+  "cities": {
+   "yongchang": 5
+  },
+  "gaps": 5,
+  "sufficientMarket": 5,
+  "zeroCash": 3
+ },
+ "26305/202-06": {
+  "cities": {
+   "pataliputra": 11,
+   "xicheng": 1,
+   "xincheng": 1,
+   "zitong": 1
+  },
+  "gaps": 14,
+  "sufficientMarket": 14,
+  "zeroCash": 7
+ }
+}

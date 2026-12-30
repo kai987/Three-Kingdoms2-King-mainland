@@ -1,0 +1,54 @@
+{
+  "version": "3.0.9.3",
+  "base": "dc30539f25ae46382f3c492937199ac68caee469",
+  "input_archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+  "return_archive": "90eafb2bd01e1dcbf9abe86a285f616b89f86554",
+  "fixed": [
+    {
+      "name": "shu-221",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "observed",
+      "checkpoint": 58,
+      "id": 221,
+      "end": 77
+    },
+    {
+      "name": "shu-221-advance",
+      "scenario": "227-02",
+      "seed": 931102,
+      "lane": "advance",
+      "checkpoint": 58,
+      "id": 221,
+      "end": 77
+    },
+    {
+      "name": "shi-346",
+      "scenario": "208-10",
+      "seed": 931101,
+      "lane": "advance",
+      "checkpoint": 91,
+      "id": 346,
+      "end": 118
+    }
+  ],
+  "seeds": [
+    {
+      "scenario": "208-10",
+      "seed": 933101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 933102,
+      "turns": 180
+    }
+  ],
+  "modes": [
+    "normal",
+    "last",
+    "early",
+    "protected-early"
+  ],
+  "rules": "Quote after real outward provisions and before leaving the physical node. Last/early refer to own nodes preceding the first unowned node or final destination in the published remaining route. Use known directional roads, current weather, troops, credits and stores; no eventual ownership, future weather roll or witnessed hunger in the decision. Pay no more than the contingency needs, legal bag capacity and physically free city stock. Protect next city meal and actual outstanding commitments, keep pre-existing normal military issues traceable. Last and early retain ordinary pickup semantics. Protected-early additionally tests honoring paid reserve through an intervening depot only from actually releasable resources and existing entitlement. Do not double-count that receipt as a second initial reserve. Report full, partial, unfunded and unused attempts and genuine receipt, battle, still-open or untraced disposition. Whole campaigns and matched original units. Any runtime opt-in needs replicated net hunger improvement without displaced city meals or failed existing army claims; include non-returning units, extra cost and inventory days. Otherwise publish evidence and retain the game rules. Freeze before seeing holdout results; no tuning on holdouts."
+}

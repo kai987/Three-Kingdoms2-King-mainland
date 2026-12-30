@@ -1,0 +1,27 @@
+event	117.2,39.87:118.72,39.7	historical_canal_xin
+future entrance	943,109:117.2,39.87	xin
+future entrance	118.72,39.7:xin-sea	xin
+event	114.53,36.31:114.64,36.69	historical_canal_li
+event	113.96,34.12:114.45,33.01	historical_canal_jia
+event	113.95,34.02:114.94,32.21	historical_canal_taolu
+event	115.72,37.08:115.02,37.74	historical_canal_baima
+event	115.55,37.98:116.1,38.27	historical_canal_lukou
+event	112.61,34.73:114.51,34.71	historical_canal_bian
+event	115.78,33.85:115.82,32.87	historical_canal_huaiyang
+event	114.45,33.01:114.94,32.21	historical_canal_baichi
+event	118.86,32.01:120.62,31.3	historical_canal_pogang
+event port	yuyang@117.2,39.87	canal
+event port	youbeiping@118.72,39.7	canal
+event port	yingchuan@113.96,34.12	canal
+event port	runan@114.45,33.01	canal
+event port	yingchuan@113.95,34.02	canal
+event port	julu@115.02,37.74	canal
+event port	anping@115.55,37.98	canal
+event port	henan@112.61,34.73	canal
+event port	chenliu@114.51,34.71	canal
+event port	ruyin@115.82,32.87	canal
+event port	danyang@118.86,32.01	canal
+event port	wujun@120.62,31.3	canal
+existing protected bank	hutuo	1.8984
+existing protected bank	han	1.0859
+existing protected bank	xi	3.3984

@@ -1,0 +1,47 @@
+200-01 18402 24 36 running 77.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 990, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1244, in _observe_turn
+    self._ai(state, {'turn': state.turn})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1234, in _ai
+    return self._expanded_ai(state, payload)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/campaign_expansion.py", line 1445, in _expanded_ai
+    return run(self,state,payload)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/strategic_ai.py", line 1394, in run
+    finish_faction_turn(campaign, state, owner,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                        outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        priority_fronts=fronts,
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+                        settlement_owners=None if previous is None else (previous, owner))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/domestic.py", line 1140, in finish_faction_turn
+    city_development.auto_turn(game, state, owner, shortages=shortages, checked_unrest=True,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               budgets=economy_plan.budgets if economy_plan else None)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/agriculture.py", line 269, in scoped
+    return func(game, state, *args, **kwargs)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/city_development.py", line 876, in auto_turn
+    receipt = execute(game, state, order, owner, batch_absent=absent)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/grain33/diagnose.py", line 7, in audit
+    return execute(game,state,order,owner,**kw)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/source/remake/city_development.py", line 589, in execute
+    raise GameError({'disabled': '本戰役未啟用都市開發。', 'at_capacity': '開發與統治度已達上限。',
+    ...<2 lines>...
+                    .get(offer['reason'], '請選擇本城健康、在場且可任職的執行武將。'))
+remake.errors.GameError: 須預留三個月官俸、欠薪與在建工程款。
+ERROR 66 {'city': 'henan', 'kind': 'develop_land', 'actor': 88, 'farm': 'military'} yuan_shao gold 170 floors (171, 348) due {'gold': 57, 'grain': 116} committed (0, 0) offer {'kind': 'develop_land', 'development': 'land', 'actor': 88, 'area_min': 10, 'area_max': 20, 'intellect': 84, 'skill': 85, 'politics': 85, 'governor_bonus_percent': 5, 'gold_min': 18, 'gold_max': 26, 'gain_min': 2, 'gain_max': 4, 'governance_gain_min': 1, 'governance_gain_max': 2, 'eligible': False, 'reason': 'payroll'}
+PLAN 121 {'budget': 49, 'fee': 26, 'modern': True, 'gold_floor': 100, 'project': 'military'} 7
+200-01 18402 24 65 error 145.8

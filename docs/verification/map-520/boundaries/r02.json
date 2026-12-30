@@ -1,0 +1,93 @@
+{
+ "key": "r02",
+ "sha": "b029c68fe8b5638d3a8871efb85710bb90fdf195a6d7bffd42798f8bfd837d6b",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   38,
+   38
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   59,
+   56
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1146,
+   "id": "historical-goguryeo-sansang",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1146.webp",
+   "hash": "8723812f69ae9445ef529e4a3b842f6c183c59b9e0342d823db6b3c7496e82f9"
+  },
+  {
+   "num": 1188,
+   "id": "world-matsura-chief",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1188.webp",
+   "hash": "5e2177905bc65b20e4e1f2eee5cd2605268cf7cdc2d0c896159ebeed57278bc0"
+  },
+  {
+   "num": 1199,
+   "id": "world-jinlin-chief",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1199.webp",
+   "hash": "e9a4730d4c0bd72bb5c0ced9384adf6e71a00c3561c851bdaca8e0e3182ba90f"
+  },
+  {
+   "num": 1212,
+   "id": "world-okjeo-chief",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1212.webp",
+   "hash": "72e6c9590b1fd13502a563759510123a57eb334c1d33781c67cb2f477ff31b94"
+  },
+  {
+   "num": 1217,
+   "id": "world-huangzhong-chief",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1217.webp",
+   "hash": "ab6ba00aecb1ffd9b260c6423e387be9c8a916c4bf1fbb233add5c4929839027"
+  },
+  {
+   "num": 1219,
+   "id": "world-zhangzhung-chief",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1219.webp",
+   "hash": "d882a920e1403efbe117d726bc520a183e5721f0eea06a011fec418613ac3a0d"
+  },
+  {
+   "num": 1140,
+   "id": "san14-candidate-0638",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1140.webp",
+   "hash": "ea4b6bfd15fb11325bc326bc0bece3e5688657f210defb9c2c17b0768faf7d85"
+  },
+  {
+   "num": 1153,
+   "id": "san14-candidate-0285",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1153.webp",
+   "hash": "1fe5bc8d312168bd4f6bcf67d994c4c87c1a7e198664beacace7f1fd5b1f7d27"
+  },
+  {
+   "num": 1136,
+   "id": "san14-candidate-0963",
+   "side": 410,
+   "path": "build/m520/tiles/r02-1136.webp",
+   "hash": "908cd5321514fa74c4643c1c6464d56fb96a73a44d3af129c1277e07797903ee"
+  }
+ ]
+}

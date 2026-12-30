@@ -1,0 +1,5 @@
+# Pinned reference snapshots, conversion tables and SDK bytes are verified.
+game/config/references/** -text -whitespace
+game/locales/opencc/** -text -whitespace
+game/vendor/** -text -whitespace
+*.csv -text whitespace=cr-at-eol

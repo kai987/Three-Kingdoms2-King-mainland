@@ -1,0 +1,16 @@
+Input comparison: 634350f1 / 4.26. No change to game assets or state.
+First survey covered 6 seats, 4 ports, 23 road records and 9 navigation records.
+See first.json, first-browser.txt and first-jiangling.png. All centres dry but
+some walls extended over the bank. A fixed reserve did not account for wall size.
+Expanding reserves: first transform stopped at mixed uint16/uint8.
+After casting the mask to uint8 the jiang centreline check caught an overlap.
+Reserve now yields to navigation and a protected centreline corridor.
+Probe of the second layout found opaque wet samples at Yidu and Yiling;
+width is now automatically limited against the footprint (fit.txt).
+Initial painted guide retained continuous bright rims. Repainted the banks per
+region, registered the new material, replaced stroked roads with a shared verge.
+Original hydro union coverage checked before reprojection. First independent
+GeoJSON read failed on collapsed rings in zhang and r64 and self-intersection
+in r196. Snap at 1e-7 map units before reprojection. Re-read all exported faces.
+No unmatched in-scope links or seats. No independent width profiles for Mobei
+or Ganges. Their 4.26 water cells were never expanded by the 4.25 multiplier.

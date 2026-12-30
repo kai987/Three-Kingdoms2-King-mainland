@@ -1,0 +1,2 @@
+projected centres 1767 valid layouts 335
+{"samples":[{"rebuildMs":10.075000000011642,"reuseMs":1.8499999999912689},{"reuseMs":1.8500000000058208,"rebuildMs":8.099999999991269},{"rebuildMs":8.80000000000291,"reuseMs":1.9499999999970896}],"backend":"webgl2","builds":1,"pixel":[125,118,18,255],"fallback":"canvas2d"}
