@@ -1,0 +1,10 @@
+{
+  "base": "8187af0cdaccbec4a175d5cc8c2696da8c79cd49",
+  "branch": "codex/kin44",
+  "save": {"scenario":"mainland200-01","sha256":"177aba4f98b16f3c9656dae192acb4fd7e62fa13e2bfa5a78db55b50e5319ac0","turn":237,"stored":false},
+  "targets": [
+    "Same private input, no change of ruler, date, age or marriage status to obtain the quote. One family index per view. No mutation on read.",
+    "Use the reviewed Sun Jian parentage in the marriage index. Sun Shangxiang must be close kin under both Sun Ce and Sun Quan. No new succession or service eligibility.",
+    "Under Sun Ce, Liu Bei can conclude the secondary treaty on an in-memory copy with a positive offer. The existing wife remains primary, any further Wu match is blocked and reloading preserves the uncommissioned status."
+  ]
+}

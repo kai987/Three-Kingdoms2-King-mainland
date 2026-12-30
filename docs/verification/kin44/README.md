@@ -36,3 +36,24 @@ for phase in before after; do
   cmp "build/kin44/$phase/report.json" "docs/verification/kin44/$phase.json"
 done
 ```
+
+## 孫策在位的官渡後續存檔
+
+[第二輪條件](sun-plan.json)固定第 237 旬（206 年 7 月 21 日），玩家為劉備，吳方君主為孫策。兩次讀取相同輸入，無未配對樣本。[對照](sun-before.json)缺少孫尚香。[調整後](sun-after.json)引用已審定家譜 `tools/kin37/relations.txt` 的孫堅父女關係，僅補在本次聯姻查詢的親屬索引。兩輪均只建一次索引，未變更原檔、入仕年齡、君主繼承或外交限制。
+
+[日文實機結果](sun-ui.json)顯示「沛」的家族面板與外交交易面板均能選到孫尚香。以家族面板的接受聯姻試算，無額外聘禮時總分 +35，成功率 100%，固定費用 100 金。在獨立記憶體副本下令並重新讀檔後，糜氏仍為正妻，孫尚香仍未入仕，兩勢力不可同時再結第二段婚盟。
+
+重現時沿用前述環境，`SAVE2` 指向第二份原檔。對照組使用 `8187af0cdaccbec4a175d5cc8c2696da8c79cd49` 的 Python 模組。請在另一個終端以本輪程式啟動 `python3 -I -S -B game/serve.py --port 18945`。
+
+```sh
+mkdir -p build/kin44/parent/build
+git archive 8187af0cdaccbec4a175d5cc8c2696da8c79cd49 source | tar -x -C build/kin44/parent
+test -e build/kin44/parent/game || ln -s "$PWD/game" build/kin44/parent/game
+test -e build/kin44/parent/build/march-core || ln -s "$PWD/build/march-core" build/kin44/parent/build/march-core
+PYTHONPATH=build/kin44/parent/source:$PYTHONPATH python3 tools/kin44/sun.py "$SAVE2" before
+python3 tools/kin44/sun.py "$SAVE2" after
+node tools/kin44/sun-ui.cjs "$SAVE2"
+python3 -m unittest -v test_remake_officer_bonds test_remake_family_ages test_remake_family_ai test_remake_family_changes test_remake_lineage
+```
+
+[本輪 Python 回歸](sun-python.txt)共 85 項通過，涵蓋兩兄弟在位時的資格、年齡、家族異動與家譜。前一份官渡存檔也從第 159 旬重新跑至第 164 旬，逐旬輸出與 [replay.json](replay.json) 完全相同。復算對照時，曾因隔離目錄缺少遊戲配置與行軍動態庫而在載入前停止。按上面指令連結相同的資料與動態庫後，對照結果與原先輸出逐位元組相同。

@@ -20,6 +20,7 @@ from remake import (
     succession,
     tactic_effects as tactics,
     treasures,
+    women_debut,
 )
 from remake.errors import GameError
 
@@ -306,6 +307,23 @@ class Bonds(TestCase):
         self.assertEqual(people[765]['role'], 'kin')
         self.assertNotIn('dynasty', people[758])  # Ma Wan
         self.assertEqual(self.g.export_save(compact=True), before)
+
+    def test_sun_shangxiang_is_family_under_either_brother_before_service(self):
+        self.g = campaign.Campaign(campaign.Catalog(ROOT / 'game/data/campaigns/200-01.json'))
+        self.g.command('new', dict(seed=2026, faction='shu', households=True, officer_bonds=True), 0)
+        state = self.state
+        state.year = 206
+        women_debut.advance(self.g, state, self.g._ruler_child_appearance_cities(state))
+        self.assertIsNone(state.officers[564].faction_id)
+        for leader in (556, 552):
+            state.extension['leaders']['wu'] = leader
+            before = self.g.export_save(compact=True)
+            with patch.object(succession, 'family_index', wraps=succession.family_index) as scan:
+                person = next(p for p in h._candidates(self.g, state) if p['key'] == 564)
+                self.assertEqual(scan.call_count, 1)
+            self.assertEqual((person['owner'], person['role'], person['age']), ('wu', 'close', 13))
+            self.assertTrue(person['uncommissioned'])
+            self.assertEqual(self.g.export_save(compact=True), before)
 
     def test_treaty_live_balance_and_single_scan(self):
         self.start()

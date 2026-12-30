@@ -46,6 +46,14 @@ def dynasties(game, state, owners, locations):
         if row['kind'] == 'adopted' and row.get('start_year', 1) <= state.year <= row.get('end_year', 400):
             adopted[row['ruler_id']].add(row['person_id'])
     index = succession.family_index(state)
+    # The reviewed genealogy (tools/kin37/relations.txt, W p 551) lists
+    # Sun Jian as Sun Shangxiang's father. The succession records only link
+    # her to Sun Quan. Supply the missing link in this quote's private index
+    # so that Sun Ce also recognizes his sister, even before she takes office.
+    parents, descendants, _ = index
+    father, daughter = 'san14-candidate-0551', 'san14-candidate-0565'
+    parents[daughter].add(father)
+    descendants[father].add(daughter)
     social = officer_bonds.graph(state)
     result = {}
     for owner, ids in rosters.items():
