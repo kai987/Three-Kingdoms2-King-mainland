@@ -26,6 +26,55 @@ def _buffer(game, state, key, row, monthly):
     return 2 * monthly + peak
 
 
+def _raise_aid(state, keys, accounts, payrolls, needs, danger):
+    """Sell unreserved local goods for a linked household after ordinary clearing."""
+    from . import city_revenue
+    left = sum(needs.values())
+    raised = 0
+    for key in keys:
+        city, row = state.cities[key], accounts[key]
+        if (key in needs or key in danger or row['settlement']['covered'] or row['unpaid']
+                or row['hungry'] or row['debt'] or row['flow']['due']
+                or state.extension['civic_affairs']['loans'].get(key)
+                or state.extension['food']['cities'][key]['meal'].get('missing')
+                or city.gold < payrolls[key]['gold'] or city.grain < 3 * payrolls[key]['grain']):
+            continue
+        income = city_revenue.fund_shortfall(state, city, left)
+        row['flow']['raised'] += income
+        aid = min(income, left)
+        row['settlement']['paid'] += aid
+        city.gold -= aid
+        raised += aid
+        left -= aid
+        if not left:
+            break
+    if raised:
+        for key, amount in fiscal._shares(keys, needs, raised):
+            accounts[key]['settlement']['covered'] += amount
+
+
+def _claims(state, accounts, payrolls, keys):
+    needs = {}
+    for key in keys:
+        row, city = accounts[key], state.cities[key]
+        gap = payrolls[key]['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
+        if gap > 0 and not row['settlement']['paid'] and operations.allowed(state, city, 'payroll'):
+            needs[key] = gap
+    return needs
+
+
+def district_sales(state, accounts, payrolls, groups):
+    """Close cash claims before quoting grain. Never sell player stock."""
+    danger = None
+    for keys in groups:
+        if len(keys) > 1 and state.cities[keys[0]].owner not in ('neutral', state.player):
+            needs = _claims(state, accounts, payrolls, keys)
+            if needs:
+                if danger is None:
+                    danger = winter_supply.threatened(state)
+                _raise_aid(state, keys, accounts, payrolls, needs, danger)
+
+
 def settle(game, state, accounts, payrolls, groups, garrison):
     """Try local grain first. Families may collect surplus in kind in their district."""
     counts = state.extension['civic_affairs']['counts']
@@ -36,12 +85,7 @@ def settle(game, state, accounts, payrolls, groups, garrison):
     for keys in groups:
         if state.cities[keys[0]].owner in ('neutral', state.player):
             continue
-        needs = {}
-        for key in keys:
-            row, city = accounts[key], state.cities[key]
-            gap = payrolls[key]['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
-            if gap > 0 and not row['settlement']['paid'] and operations.allowed(state, city, 'payroll'):
-                needs[key] = gap
+        needs = _claims(state, accounts, payrolls, keys)
         if not needs:
             continue
         if danger is None:
@@ -103,12 +147,13 @@ def settle(game, state, accounts, payrolls, groups, garrison):
                 if spare > 0 and spare * rate >= batch:
                     offers[key] = spare * rate // batch, rate
 
-        # Cover whole gaps, smallest first. Each donor still has a 1/48 cap.
+        # Close small gaps first. V4 can pay part of the final claim from
+        # the same donor limits rather than abandoning the remaining budget.
         budget = sum(n for n, _ in offers.values())
         remaining = 0
         for key in sorted(needs, key=lambda k: (needs[k], k)):
-            amount = needs[key]
-            if amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
+            amount = min(needs[key], budget) if budgeted else needs[key]
+            if not amount or amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
                 break
             accounts[key]['settlement']['covered'] += amount
             budget -= amount
@@ -157,3 +202,176 @@ def crowded_arrears(state, city):
     unpaid = state.extension.get('payroll', {}).get('shortfalls', {})
     return len(unpaid) >= 30 and sum(
         unpaid.get(str(i), {}).get('owner') == city.owner for i in city.roster.officer_ids) >= 30
+
+
+def family_rations(game, state, accounts, payrolls, groups, garrison):
+    """One final, in-district household draw after local purchases and stipends.
+
+    Only the recipient's pay receipt changes. No field supply, portable cargo,
+    sales revenue, credit line or younger lot appears in the short city.
+    """
+    danger = None
+    for keys in groups:
+        if not keys or state.cities[keys[0]].owner in ('neutral', state.player):
+            continue
+        needs = {}
+        for key in keys:
+            due = payrolls[key]['grain']
+            if not due:
+                continue
+            short = due + accounts[key]['stipend'].get('grain', 0) - grain_rotation.payable(state, state.cities[key])
+            if short > 0:
+                needs[key] = min(short, due)
+        if not needs:
+            continue
+        if danger is None:
+            danger = winter_supply.threatened(state)
+        if len(keys) == 1:
+            key = keys[0]
+            if key not in danger:
+                _island_rations(game, state, state.cities[key], accounts[key], payrolls[key], needs[key])
+            continue
+        # Exclude besieged nodes, including as intermediate collection points.
+        safe = set(keys) - danger
+        if not safe.intersection(needs):
+            continue
+        if garrison is None:
+            garrison = city_economy.garrison_grain(game, state)
+        districts = (keys,) if len(safe) == len(keys) else fiscal.districts(game, state, safe)
+        for district in districts:
+            left = sum(needs.get(k, 0) for k in district)
+            if not left:
+                continue
+            drawn = 0
+            for key in district:
+                row, city = accounts[key], state.cities[key]
+                if (key in needs or row['hungry'] or row['debt'] or row['unpaid']
+                        or row['flow']['due'] or row['flow']['payGrain']
+                        or state.extension['food']['cities'][key]['meal'].get('missing')
+                        or row['history'] and row['history'][-1]['hungry']):
+                    continue
+                town = city_economy.town_level(game, state, key)
+                people = state.extension['city_development']['cities'][key]['population']
+                own = payrolls[key]['grain'] + row['stipend'].get('grain', 0)
+                monthly = (city_economy.civilian_grain(people, town, state=state)
+                           + garrison.get(key, 0) + payrolls[key]['grain'])
+                # Strategic reserves can already include future meals.
+                # Protect both floors without earmarking the same grain twice.
+                free = (min(strategic_granary.available(state, city), city.grain - 6 * monthly)
+                        - fiscal.commitments(state, city)[1] - own)
+                amount = min(left, free, grain_rotation.payable(state, city) - own)
+                if amount <= 0:
+                    continue
+                grain_rotation.take(state, city, amount, 'pay')
+                city.grain -= amount
+                row['settlement']['grain_drawn'] = amount
+                drawn += amount
+                left -= amount
+                if not left:
+                    break
+            if drawn:
+                for key, qty in fiscal._shares(district, needs, drawn):
+                    if qty:
+                        accounts[key]['settlement']['grain_covered'] = qty
+            if left and len(district) > 1:
+                _market_rations(game, state, district, accounts, payrolls, needs)
+
+def _island_rations(game, state, city, row, due, gap):
+    """A disconnected treasury can only procure from its own remaining market."""
+    from . import city_revenue, grain_market, public_granary
+    if (gap <= 0 or row['hungry'] or not operations.allowed(state, city, 'payroll')
+            or state.extension['food']['cities'][city.id]['meal'].get('missing')):
+        return
+    key = city.id
+    market = grain_market.row(state, key)
+    if not market or market['stock'] <= market['monthly_supply']:
+        return
+    qty = min(gap, market['stock'] - market['monthly_supply'], public_granary.room(game, state, city))
+    ledger = grain_rotation.ledger(state)
+    if ledger:
+        now = grain_rotation.month(state)
+        qty = min(qty, sum(n for date, _, n in ledger['cities'][key]['market'] if now-date < 24))
+    if qty <= 0:
+        return
+    town = city_economy.town_level(game, state, key)
+    rate = facilities.market_rate(game, town, 'buy', state.month, state=state, city=key)
+    batch = facilities._rule(game, 'trade_batch_grain')
+    cost = (qty * rate + batch - 1) // batch
+    credit = row['stipend'].get('gold', 0) + row['settlement']['covered']
+    cash = max(0, city.gold - fiscal.commitments(state, city)[0])
+    budget = max(0, cash - due['gold'])
+    if budget < cost:
+        offers = city_revenue.choices(state, city)
+        for good in sorted(offers, key=offers.get, reverse=True):
+            if good not in ('tea', 'spice', 'silk', 'brocade'):
+                continue
+            if credit and city.gold + offers[good] > due['gold'] - credit:
+                continue
+            income = city_revenue._post_sale(state, city, good, offers[good])
+            row['flow']['raised'] += income
+            operations.record_sale(state, city, 'payroll', good)
+            budget += income
+            break
+    if (city.gold + credit) * 2 < due['gold']:
+        budget += min(cash // 2, due['gold'] // 20)
+    qty = min(qty, budget * batch // rate)
+    if qty:
+        cost = (qty * rate + batch - 1) // batch
+        grain_market.transfer(state, key, 'buy', qty, gold=cost, rate=rate, channel='payroll')
+        city.gold -= cost
+        city.grain += qty
+        row['flow']['payGrain'] += qty
+        row['flow']['payCost'] += cost
+
+
+def _market_rations(game, state, district, accounts, payrolls, needs):
+    """Pay a local merchant directly from safe district treasuries.
+
+    Only the residual grain claim can be purchased. Do not spend the last
+    two payrolls or open a second loan. Keep one market restock for meals.
+    """
+    from . import grain_market, public_granary
+    offers = {}
+    for key in district:
+        city, row = state.cities[key], accounts[key]
+        if (key in needs or row['unpaid'] or row['hungry'] or row['flow']['due'] or row['debt']
+                or row['settlement']['covered'] or state.extension['civic_affairs']['loans'].get(key)
+                or state.extension['food']['cities'][key]['meal'].get('missing')):
+            continue
+        keep = fiscal.commitments(state, city)[0] + 2 * payrolls[key]['gold'] + 10
+        if city.gold > keep:
+            offers[key] = city.gold - keep
+    budget = sum(offers.values())
+    spent = 0
+    for key in district:
+        if spent == budget:
+            break
+        if key not in needs:
+            continue
+        row, city = accounts[key], state.cities[key]
+        gap = needs[key] - row['settlement'].get('grain_covered', 0)
+        market = grain_market.row(state, key)
+        if gap <= 0 or not market or market['stock'] <= market['monthly_supply']:
+            continue
+        qty = min(gap, market['stock'] - market['monthly_supply'], public_granary.room(game, state, city))
+        if grain_rotation.ledger(state):
+            lots = grain_rotation.ledger(state)['cities'][key]['market']
+            now = grain_rotation.month(state)
+            qty = min(qty, sum(n for date, _, n in lots if now-date < 24))
+        town = city_economy.town_level(game, state, key)
+        rate = facilities.market_rate(game, town, 'buy', state.month, state=state, city=key)
+        batch = facilities._rule(game, 'trade_batch_grain')
+        qty = min(qty, (budget - spent) * batch // rate)
+        if qty <= 0:
+            continue
+        cost = (qty * rate + batch - 1) // batch
+        grain_market.transfer(state, key, 'buy', qty, gold=cost, rate=rate, channel='payroll')
+        city.grain += qty
+        row['flow']['payGrain'] += qty
+        row['flow']['payCost'] += cost
+        row['flow']['payAid'] += cost
+        spent += cost
+    if spent:
+        for key, value in fiscal._shares(district, offers, spent):
+            state.cities[key].gold -= value
+            accounts[key]['flow']['paySent'] += value

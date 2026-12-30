@@ -66,10 +66,11 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False, 
         spare = [k for k in ranked[:-6] if k not in held and k != governor
                  and not state.officers[k].troops][:4]
         if state.extension.get('civic_affairs', {}).get('version') == 4:
+            crisis = crisis or len(source.roster.officer_ids) >= 20
             # Move unarmed staff before arrears. Always retain the last six,
             # governor, council officers and all troops at their current post.
             spare = [k for k in ranked[:-6] if k not in held and k != governor
-                     and not state.officers[k].troops][:6]
+                     and not state.officers[k].troops][:(10 if crisis else 6)]
     if not spare:
         return False
     policy = logistics._pool(state)['cities'][source.id]['policy']
@@ -105,7 +106,10 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False, 
             cash, rations = winter_supply.posting_room(state, city, gold, grain)
             left, food = min(left, cash), min(food, rations)
         chosen = []
-        for k in spare[:limit // 2 - count]:
+        room = limit // 2 - count
+        if crisis:
+            room = min(room, (len(source.roster.officer_ids) - count) // 2)
+        for k in spare[:room]:
             pay, ration = payroll.wage_pair(state.officers[k])
             if pay <= left and ration <= food:
                 chosen.append(k)

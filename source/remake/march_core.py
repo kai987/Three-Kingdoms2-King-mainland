@@ -26,6 +26,7 @@ _load_error = None
 _contexts = OrderedDict()
 _calls = 0
 _last_batch = None
+_leg_replies = OrderedDict()
 
 
 class CoreUnavailable(RuntimeError):
@@ -129,6 +130,26 @@ def _decode_reply(raw):
     return reply['value']
 
 
+def _leg_value(cache, raw, call, *args):
+    """Only deterministic physical legs. Reparse each reply for private mutable data.
+
+    Keys are the actual ABI requests, including direction, departure month and
+    rules (or the worker's immutable context). No live game state is reused.
+    Bound both entry count and individual size, excluding large multi-leg jobs.
+    """
+    response = cache.get(raw)
+    if response is not None:
+        cache.move_to_end(raw)
+        return _decode_reply(response)
+    response = call(*args, raw)
+    value = _decode_reply(response)
+    if len(raw) + len(response) <= 8192:
+        cache[raw] = response
+        if len(cache) > 2048:
+            cache.popitem(last=False)
+    return value
+
+
 def _call(lib, request):
     return _decode_reply(_call_bytes(lib, _encode_request(request)))
 
@@ -173,6 +194,9 @@ def invoke(operation, *, data=None, **payload):
                              else payload['checks'][0][1:3])
                 coords = rules['city_coordinates']
                 rules['city_coordinates'] = {c: coords[c] for c in endpoints if isinstance(c, str) and c in coords}
+            if operation != 'restore_route_legs' or len(payload.get('checks', ())) == 1:
+                raw = _encode_request(dict(payload, op=operation))
+                return _leg_value(_leg_replies, raw, _call_bytes, lib)
         elif data is not None:
             identity = id(data)
             entry = _contexts.get(identity)

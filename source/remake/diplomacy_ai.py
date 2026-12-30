@@ -81,12 +81,14 @@ def _gift(state, cities, target_cities, current, desired, *, game=None, multipli
 def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_targets):
     """Ask for an attack the ally can supply against one of our border rivals."""
     state = ai.state
-    if (target['id'] == state.player or ai.grain_outlook(target['id'])[0] is not None or not ai.budget
+    if (target['id'] == state.player or not ai.budget
             or not command_books.can_spend(state, target['id'], 'depart')):
         return None
     eligible = [state.cities[key] for key in target['attack_cities']
                 if state.cities[key].owner in enemy_owners and (target['id'], key) not in marches
                 and (not historical_targets or key in historical_targets)]
+    if not eligible or ai.grain_outlook(target['id'])[0] is not None:
+        return None
     ranked = sorted(((ai.attack_requirement(city), city.id, city) for city in eligible),
                     key=lambda row: row[:2])
     # Inspect the three easiest fronts. Route quotes are expensive in large campaigns.
@@ -166,6 +168,29 @@ def orders(ai, owner, *, council=None):
     powers = council.powers
     own_borders = border_owners.get(owner, set())
     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
+    # Reject rows that cannot yield an order in either food state before
+    # projecting a whole realm. Keep the original ordering and pricing pool.
+    recent = _recent_orders(state, owner)
+    candidates = []
+    for option in options['targets']:
+        target, actions = option['id'], option['actions']
+        neighbor = target in own_borders
+        protected = (target in historical_opponents.get(owner, set())
+                     or owner in historical_opponents.get(target, set()))
+        gift = (actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
+                and (owner, target) not in council.pending_gifts)
+        request = discretionary and actions['request_attack'] and (target, 'request_attack') not in recent
+        surrender = (actions['surrender'] and state.turn > SURRENDER_GRACE_TURNS
+                     and len(holdings[target]) <= SURRENDER_MAX_CITIES)
+        peaceful = (owner, target) not in hostile_pairs and (target, owner) not in hostile_pairs
+        treaty = discretionary and ((target != state.player and
+                  (actions.get('commerce') or actions.get('truce') and powers[target] > powers[owner]))
+                  or peaceful and (actions['alliance'] or gift))
+        if actions['return_captives'] or request or (neighbor and not protected and (surrender or treaty)):
+            candidates.append((option, protected, gift, request, surrender, peaceful))
+    if not candidates:
+        return []
+
     proposals = []
     runway, shortages = ai.grain_outlook(owner)
     recovering = runway is not None
@@ -181,16 +206,11 @@ def orders(ai, owner, *, council=None):
     friendly = diplomacy.friendly(state)
     strengths = (diplomacy.military_strengths(state)
                  if diplomacy.modern(state) and any(row['score'] == 0 for row in options['targets']) else {})
-    recent = _recent_orders(state, owner)
-    for option in options['targets']:
+    for option, protected_front, can_gift, request, surrender, peaceful in candidates:
         target, actions, score = option['id'], option['actions'], option['score']
-        if target not in own_borders and (recovering or not (actions['return_captives'] or actions['request_attack'])):
+        if target not in own_borders and recovering:
             continue
         multiplier = diplomacy.gift_factor(state, owner, target, score, strengths=strengths)
-        protected_front = (target in historical_opponents.get(owner, set())
-                           or owner in historical_opponents.get(target, set()))
-        can_gift = (actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
-                    and (owner, target) not in council.pending_gifts)
         if (discretionary and not recovering and actions.get('commerce') and target != state.player
                 and not protected_front and target in own_borders):
             add(3, target, 'commerce')
@@ -201,8 +221,7 @@ def orders(ai, owner, *, council=None):
                 add(1, target, 'truce', **payer)
                 continue
             if (discretionary and target in own_borders and not option['alliance']
-                    and not protected_front and (owner, target) not in hostile_pairs
-                    and (target, owner) not in hostile_pairs):
+                    and not protected_front and peaceful):
                 if actions['alliance']:
                     add(0, target, 'alliance', duration=TREATY_TURNS)
                 elif can_gift and score < diplomacy.NORMAL:
@@ -226,22 +245,20 @@ def orders(ai, owner, *, council=None):
                     add(3, target, 'goodwill', **gift)
                 # Do not propose a second gift for the same pair.
                 can_gift = False
-        if (actions['surrender'] and target in own_borders and not protected_front
-                and not succession.refuses_diplomatic_surrender(state, target)
-                and state.turn > SURRENDER_GRACE_TURNS and len(holdings[target]) <= SURRENDER_MAX_CITIES):
+        if (surrender and target in own_borders and not protected_front
+                and not succession.refuses_diplomatic_surrender(state, target)):
             lost_city = any(key in state.cities and initial == target and state.cities[key].owner != target
                             for key, initial in game.catalog.data['initial_owners'].items())
             if lost_city or score < diplomacy.NORMAL:
                 add(1, target, 'surrender')
         if not discretionary:
             continue
-        if actions['request_attack'] and (target, 'request_attack') not in recent:
+        if request:
             attack_city = _request_target(ai, option, own_borders, active, holdings[target],
                                           historical_fronts.get(target, set()))
             if attack_city:
                 add(2, target, 'request_attack', attack_city=attack_city)
-        if (protected_front or target not in own_borders
-                or (owner, target) in hostile_pairs or (target, owner) in hostile_pairs):
+        if protected_front or target not in own_borders or not peaceful:
             continue
         common_rivals = {rival for rival in own_borders & border_owners.get(target, set())
                          if powers[rival] >= max(powers[owner], powers[target])

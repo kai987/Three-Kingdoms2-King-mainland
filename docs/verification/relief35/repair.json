@@ -1,0 +1,5 @@
+{
+  "reason": "Emergency-stock pilots at 191-10 and 210-11 stopped at payroll. Selling a whole lot worth more than the residual claim after issuing an in-kind credit made the original quote stale. Preserve the payroll assertion.",
+  "fix": "When existing credit is positive, skip lots whose posted price exceeds the residual cash claim. When no credit was issued, the normal treasury retains the excess. For positive claims issued is zero. Any first difference under this fix necessarily made the original sample fail before a receipt could be issued.",
+  "scope": "Preserve all aborted observations. Rerun every stale quote from opening with the same seed. Retain all successful emergency runs because none could have used a newly excluded sale. Keep the predeclared pilot and extension limits."
+}

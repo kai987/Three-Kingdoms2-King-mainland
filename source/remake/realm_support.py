@@ -67,6 +67,8 @@ def retreat(game, state, target, attacker):
             if room:
                 exposed, money, stores = room[c.id]
                 gap = max(0, 3*(cost['gold']+gold)-money) + max(0, 3*(cost['grain']+grain)-stores)
+                if state.extension['civic_affairs']['version'] == 4 and c.owner != state.player:
+                    return (count >= limit, exposed, count >= limit // 2, gap, count, c.id)
                 return (count >= limit, exposed, gap, count, c.id)
             # Keep the incoming seats free if another legal refuge exists.
             return (count >= limit, count >= limit // 2, c.grain < cost['grain'] + grain,

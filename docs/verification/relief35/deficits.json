@@ -1,0 +1,1675 @@
+[
+  {
+    "case": "184-02",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "han/shangdang": 117,
+        "dong_zhuo/shuofang": 12
+      },
+      "gold": {
+        "han/shangdang": 197,
+        "dong_zhuo/shuofang": 34
+      },
+      "grain": {},
+      "winter": {
+        "yellow_turban": 1,
+        "realm_fumi": 3,
+        "realm_ito": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_liangshao": 4
+      }
+    }
+  },
+  {
+    "case": "184-02",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "han/henei": 39
+      },
+      "gold": {
+        "han/henei": 160
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "ma_teng": 1,
+        "realm_ito": 5,
+        "realm_tsushima": 1,
+        "han": 1
+      }
+    }
+  },
+  {
+    "case": "188-06",
+    "seed": 18402,
+    "source": "rear",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "dong_zhuo/tianshui": 363
+      },
+      "gold": {
+        "dong_zhuo/tianshui": 843
+      },
+      "grain": {
+        "dong_zhuo/tianshui": 158
+      },
+      "winter": {}
+    }
+  },
+  {
+    "case": "188-06",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "dong_zhuo/tianshui": 127,
+        "sun_jian/yiling": 32
+      },
+      "gold": {
+        "dong_zhuo/tianshui": 154,
+        "sun_jian/yiling": 79
+      },
+      "grain": {},
+      "winter": {
+        "realm_ito": 3,
+        "realm_liangshao": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "han": 2
+      }
+    }
+  },
+  {
+    "case": "190-01",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "yuan_shao/liaodong": 46,
+        "wuhuan/liucheng": 14,
+        "wei/runan": 410
+      },
+      "gold": {
+        "yuan_shao/liaodong": 64,
+        "wuhuan/liucheng": 30,
+        "wei/runan": 1078
+      },
+      "grain": {},
+      "winter": {
+        "realm_ito": 2,
+        "liu_yan": 4
+      }
+    },
+    "budget": {
+      "people": {
+        "liu_yan/yinping": 46
+      },
+      "gold": {
+        "liu_yan/yinping": 109
+      },
+      "grain": {},
+      "winter": {
+        "liu_yan": 1
+      }
+    }
+  },
+  {
+    "case": "190-01",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "han_fu/henan": 6,
+        "tao_qian/yuyang": 46
+      },
+      "gold": {
+        "han_fu/henan": 26,
+        "tao_qian/yuyang": 49
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 5
+      }
+    },
+    "budget": {
+      "people": {
+        "yuan_shao/bohai": 85
+      },
+      "gold": {
+        "yuan_shao/bohai": 106
+      },
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "191-10",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/dongjun": 175
+      },
+      "gold": {
+        "wei/dongjun": 344
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "liu_yan": 2,
+        "realm_fumi": 2
+      }
+    }
+  },
+  {
+    "case": "191-10",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/dongjun": 413,
+        "kong_rong/henan": 246
+      },
+      "gold": {
+        "wei/dongjun": 859,
+        "kong_rong/henan": 734
+      },
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 5
+      }
+    },
+    "budget": {
+      "people": {
+        "wei/dongjun": 939
+      },
+      "gold": {
+        "wei/dongjun": 1747
+      },
+      "grain": {},
+      "winter": {
+        "liu_yan": 6,
+        "realm_ito": 3
+      }
+    }
+  },
+  {
+    "case": "194-06",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "lubu/dongping": 4
+      },
+      "gold": {
+        "lubu/dongping": 4
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wei/jiyin": 1
+      },
+      "gold": {
+        "wei/jiyin": 1
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 2
+      }
+    }
+  },
+  {
+    "case": "194-06",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "yuan_shao/hefei": 46
+      },
+      "gold": {
+        "yuan_shao/hefei": 112
+      },
+      "grain": {},
+      "winter": {
+        "liu_biao": 2,
+        "realm_fumi": 4
+      }
+    },
+    "budget": {
+      "people": {
+        "wei/jiyin": 59
+      },
+      "gold": {
+        "wei/jiyin": 99
+      },
+      "grain": {},
+      "winter": {
+        "liu_zhang": 5,
+        "yuan_shao": 5
+      }
+    }
+  },
+  {
+    "case": "196-06",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "gongsun_zan": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "li_jue/hedong": 34
+      },
+      "gold": {
+        "li_jue/hedong": 35
+      },
+      "grain": {},
+      "winter": {
+        "realm_taxila": 6,
+        "realm_tsushima": 3
+      }
+    }
+  },
+  {
+    "case": "196-06",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "yuan_shao/xihe": 61
+      },
+      "gold": {
+        "yuan_shao/xihe": 68
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_ito": 1,
+        "realm_liangshao": 1
+      }
+    }
+  },
+  {
+    "case": "197-07",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "yuan_shao/xihe": 259,
+        "yuan_shao/pingyuan": 17
+      },
+      "gold": {
+        "yuan_shao/xihe": 970,
+        "yuan_shao/pingyuan": 28
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "shu/qiao": 77
+      },
+      "gold": {
+        "shu/qiao": 77
+      },
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "197-07",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 3
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/qiao": 87
+      },
+      "gold": {
+        "shu/qiao": 98
+      },
+      "grain": {},
+      "winter": {
+        "liu_zhang": 22
+      }
+    }
+  },
+  {
+    "case": "198-03",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "liu_biao": 1
+      }
+    }
+  },
+  {
+    "case": "198-03",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "yuan_shao/xihe": 295
+      },
+      "gold": {
+        "yuan_shao/xihe": 925
+      },
+      "grain": {},
+      "winter": {
+        "realm_ito": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/qiao": 152
+      },
+      "gold": {
+        "shu/qiao": 286
+      },
+      "grain": {},
+      "winter": {
+        "realm_taxila": 5
+      }
+    }
+  },
+  {
+    "case": "200-01",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "liu_biao/jianan": 26
+      },
+      "gold": {
+        "liu_biao/jianan": 47
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "liu_zhang/yiling": 379
+      },
+      "gold": {
+        "liu_zhang/yiling": 830
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 2,
+        "yuan_shao": 1
+      }
+    }
+  },
+  {
+    "case": "200-01",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_taxila": 2
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "201-05",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/runan": 71
+      },
+      "gold": {
+        "wei/runan": 127
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wei/runan": 414
+      },
+      "gold": {
+        "wei/runan": 953
+      },
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "201-05",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_iki": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "wei/runan": 533
+      },
+      "gold": {
+        "wei/runan": 1245
+      },
+      "grain": {},
+      "winter": {
+        "yuan_shao": 3
+      }
+    }
+  },
+  {
+    "case": "202-06",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_fumi": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/yiyang": 80
+      },
+      "gold": {
+        "shu/yiyang": 97
+      },
+      "grain": {},
+      "winter": {
+        "realm_taxila": 5,
+        "realm_tsushima": 1
+      }
+    }
+  },
+  {
+    "case": "202-06",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "liu_zhang/yuzhang": 16,
+        "ma_teng/tianshui": 8
+      },
+      "gold": {
+        "liu_zhang/yuzhang": 30
+      },
+      "grain": {
+        "ma_teng/tianshui": 80
+      },
+      "winter": {
+        "realm_matsura": 3
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/yiyang": 38
+      },
+      "gold": {
+        "shu/yiyang": 38
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 4
+      }
+    }
+  },
+  {
+    "case": "207-09",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "wu/chaisang": 112
+      },
+      "gold": {
+        "wu/chaisang": 375
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "ma_teng/tianshui": 47,
+        "wu/jianan": 463,
+        "wu/xindu": 45,
+        "wu/luling": 147
+      },
+      "gold": {
+        "ma_teng/tianshui": 133,
+        "wu/jianan": 1554,
+        "wu/xindu": 78,
+        "wu/luling": 391
+      },
+      "grain": {},
+      "winter": {
+        "ma_teng": 4,
+        "wei": 1,
+        "liu_zhang": 1
+      }
+    }
+  },
+  {
+    "case": "207-09",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/yiyang": 130,
+        "wu/jianan": 85,
+        "wu/yizhou": 434,
+        "wu/luzon": 265
+      },
+      "gold": {
+        "shu/yiyang": 174,
+        "wu/jianan": 194,
+        "wu/yizhou": 1602,
+        "wu/luzon": 1137
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "ma_teng/tianshui": 111
+      },
+      "gold": {
+        "ma_teng/tianshui": 253
+      },
+      "grain": {},
+      "winter": {
+        "wei": 10
+      }
+    }
+  },
+  {
+    "case": "208-10",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wu/poyang": 54,
+        "wu/luzon": 70
+      },
+      "gold": {
+        "wu/poyang": 139,
+        "wu/luzon": 218
+      },
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 4,
+        "realm_fumi": 3
+      }
+    }
+  },
+  {
+    "case": "208-10",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/gaoliang": 25,
+        "liu_zhang/shangjun": 6,
+        "wu/yizhou": 16
+      },
+      "gold": {
+        "wei/gaoliang": 91,
+        "liu_zhang/shangjun": 7,
+        "wu/yizhou": 18
+      },
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wu/jianan": 169,
+        "wu/xindu": 24
+      },
+      "gold": {
+        "wu/jianan": 541,
+        "wu/xindu": 24
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 3
+      }
+    }
+  },
+  {
+    "case": "209-06",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/lingling": 46,
+        "shu/guiyang": 1598
+      },
+      "gold": {
+        "shu/lingling": 120,
+        "shu/guiyang": 5594
+      },
+      "grain": {},
+      "winter": {
+        "wei": 6
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/lingling": 1227,
+        "shu/guiyang": 1001
+      },
+      "gold": {
+        "shu/lingling": 3563,
+        "shu/guiyang": 2171
+      },
+      "grain": {},
+      "winter": {
+        "wei": 14,
+        "realm_ito": 5
+      }
+    }
+  },
+  {
+    "case": "209-06",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/guiyang": 1012
+      },
+      "gold": {
+        "shu/guiyang": 2846
+      },
+      "grain": {},
+      "winter": {
+        "wei": 6,
+        "realm_tsushima": 3
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/guiyang": 713,
+        "shu/lingling": 808,
+        "wu/luling": 296
+      },
+      "gold": {
+        "shu/guiyang": 1531,
+        "shu/lingling": 2410,
+        "wu/luling": 438
+      },
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 4,
+        "wei": 6
+      }
+    }
+  },
+  {
+    "case": "210-11",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/lingling": 985,
+        "ma_teng/tianshui": 6,
+        "shu/linhe": 2,
+        "shu/nanhai": 835,
+        "shu/cangwu": 601,
+        "wei/east_xianbei": 5
+      },
+      "gold": {
+        "shu/lingling": 1666,
+        "shu/linhe": 2,
+        "shu/nanhai": 1435,
+        "shu/cangwu": 718
+      },
+      "grain": {
+        "ma_teng/tianshui": 60,
+        "wei/east_xianbei": 53
+      },
+      "winter": {
+        "realm_ito": 1,
+        "wei": 4
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/changsha": 339,
+        "ma_teng/tianshui": 70,
+        "shu/lingling": 622
+      },
+      "gold": {
+        "shu/changsha": 684,
+        "ma_teng/tianshui": 233,
+        "shu/lingling": 819
+      },
+      "grain": {},
+      "winter": {
+        "wei": 1
+      }
+    }
+  },
+  {
+    "case": "210-11",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "shu/lingling": 1356,
+        "shu/wuling": 121,
+        "shu/linhe": 2270,
+        "realm_ito/ito": 2,
+        "wu/poyang": 125,
+        "wu/guiyang": 34
+      },
+      "gold": {
+        "shu/lingling": 2695,
+        "shu/wuling": 233,
+        "shu/linhe": 3378,
+        "wu/poyang": 216,
+        "wu/guiyang": 49
+      },
+      "grain": {
+        "realm_ito/ito": 20
+      },
+      "winter": {
+        "wei": 1,
+        "realm_ito": 5
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/lingling": 874,
+        "shu/changsha": 130,
+        "ma_teng/tianshui": 57,
+        "wu/guiyang": 116,
+        "shu/linhe": 99
+      },
+      "gold": {
+        "shu/lingling": 1280,
+        "shu/changsha": 173,
+        "ma_teng/tianshui": 154,
+        "wu/guiyang": 243,
+        "shu/linhe": 99
+      },
+      "grain": {},
+      "winter": {
+        "wei": 5
+      }
+    }
+  },
+  {
+    "case": "211-07-tongguan",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_taxila": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 3
+      }
+    }
+  },
+  {
+    "case": "211-07-tongguan",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "ma_teng/guangwei": 129,
+        "ma_teng/tianshui": 120,
+        "wei/liucheng": 73,
+        "realm_taxila/zhangzhung": 24
+      },
+      "gold": {
+        "ma_teng/guangwei": 545,
+        "ma_teng/tianshui": 421,
+        "wei/liucheng": 318
+      },
+      "grain": {
+        "ma_teng/guangwei": 1138,
+        "ma_teng/tianshui": 421,
+        "wei/liucheng": 102,
+        "realm_taxila/zhangzhung": 240
+      },
+      "winter": {
+        "ma_teng": 6,
+        "han_sui": 1,
+        "realm_zhangzhung": 1,
+        "realm_taxila": 7,
+        "realm_tsushima": 3
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 12
+      }
+    }
+  },
+  {
+    "case": "212-06",
+    "seed": 18402,
+    "source": "rear",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wei/shangyong": 492
+      },
+      "gold": {
+        "wei/shangyong": 2163
+      },
+      "grain": {
+        "wei/shangyong": 1830
+      },
+      "winter": {
+        "wei": 3,
+        "realm_fumi": 2,
+        "realm_taxila": 4
+      }
+    }
+  },
+  {
+    "case": "212-06",
+    "seed": 20810,
+    "source": "rear",
+    "base": {
+      "people": {
+        "wei/wudu": 121,
+        "wei/xicheng": 1,
+        "wei/lean": 63
+      },
+      "gold": {
+        "wei/wudu": 311,
+        "wei/xicheng": 1,
+        "wei/lean": 103
+      },
+      "grain": {},
+      "winter": {
+        "realm_fumi": 2
+      }
+    },
+    "budget": {
+      "people": {
+        "wei/yinping": 33,
+        "wei/shangyong": 608
+      },
+      "gold": {
+        "wei/yinping": 97,
+        "wei/shangyong": 2663
+      },
+      "grain": {
+        "wei/yinping": 336,
+        "wei/shangyong": 104
+      },
+      "winter": {
+        "wei": 10
+      }
+    }
+  },
+  {
+    "case": "212-12",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/liangshao": 4,
+        "wei/wuyuan": 5
+      },
+      "gold": {},
+      "grain": {
+        "wei/liangshao": 28,
+        "wei/wuyuan": 56
+      },
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "shu/lingling": 74,
+        "shu/changsha": 230
+      },
+      "gold": {
+        "shu/lingling": 102,
+        "shu/changsha": 549
+      },
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 2,
+        "realm_ito": 1
+      }
+    }
+  },
+  {
+    "case": "212-12",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_fumi": 3,
+        "realm_tsushima": 3
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 9,
+        "realm_fumi": 1
+      }
+    }
+  },
+  {
+    "case": "215-08",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_fumi": 3
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "215-08",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 13,
+        "realm_tsushima": 1,
+        "realm_ito": 1
+      }
+    }
+  },
+  {
+    "case": "217-07",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/zhangwu": 6
+      },
+      "gold": {},
+      "grain": {
+        "wei/zhangwu": 62
+      },
+      "winter": {
+        "realm_taxila": 5,
+        "wei": 4
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/yiling": 3
+      },
+      "gold": {
+        "shu/yiling": 3
+      },
+      "grain": {},
+      "winter": {}
+    }
+  },
+  {
+    "case": "217-07",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/east_xianbei": 104,
+        "wei/yiling": 46
+      },
+      "gold": {
+        "wei/east_xianbei": 466,
+        "wei/yiling": 51
+      },
+      "grain": {
+        "wei/east_xianbei": 64
+      },
+      "winter": {
+        "wei": 10,
+        "wu": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/yiling": 763
+      },
+      "gold": {
+        "shu/yiling": 1769
+      },
+      "grain": {},
+      "winter": {
+        "wei": 10,
+        "realm_yutian": 3
+      }
+    }
+  },
+  {
+    "case": "219-07",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/xicheng": 355
+      },
+      "gold": {
+        "shu/xicheng": 700
+      },
+      "grain": {},
+      "winter": {
+        "wei": 3,
+        "realm_tsushima": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 13
+      }
+    }
+  },
+  {
+    "case": "219-07",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/zangke": 768,
+        "wei/yunzhong": 3
+      },
+      "gold": {
+        "shu/zangke": 2276
+      },
+      "grain": {
+        "wei/yunzhong": 32
+      },
+      "winter": {
+        "wei": 6,
+        "realm_matsura": 3
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/xicheng": 245
+      },
+      "gold": {
+        "shu/xicheng": 491
+      },
+      "grain": {},
+      "winter": {
+        "wei": 9,
+        "realm_fumi": 4,
+        "realm_tsushima": 3
+      }
+    }
+  },
+  {
+    "case": "221-07",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "wei/east_xianbei": 3
+      },
+      "gold": {},
+      "grain": {
+        "wei/east_xianbei": 30
+      },
+      "winter": {
+        "wei": 10,
+        "realm_ito": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 13
+      }
+    }
+  },
+  {
+    "case": "221-07",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "wei/liangshao": 4,
+        "wei/yunzhong": 5
+      },
+      "gold": {},
+      "grain": {
+        "wei/liangshao": 42,
+        "wei/yunzhong": 54
+      },
+      "winter": {
+        "shu": 1,
+        "wei": 4,
+        "realm_tsushima": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_fumi": 3,
+        "realm_tsushima": 3,
+        "wei": 8
+      }
+    }
+  },
+  {
+    "case": "225-07",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 1,
+        "realm_taxila": 4,
+        "realm_tsushima": 2
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 14
+      }
+    }
+  },
+  {
+    "case": "225-07",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 4
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 3,
+        "wei": 1
+      }
+    }
+  },
+  {
+    "case": "227-02",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "realm_zhangbei/kerulen": 2
+      },
+      "gold": {},
+      "grain": {
+        "realm_zhangbei/kerulen": 6
+      },
+      "winter": {}
+    },
+    "budget": {
+      "people": {
+        "wu/yidu": 364,
+        "wu/yiling": 37
+      },
+      "gold": {
+        "wu/yidu": 834,
+        "wu/yiling": 37
+      },
+      "grain": {},
+      "winter": {
+        "wei": 5,
+        "realm_fumi": 3
+      }
+    }
+  },
+  {
+    "case": "227-02",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {
+        "shu/guangwei": 202
+      },
+      "gold": {
+        "shu/guangwei": 751
+      },
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 2,
+        "wei": 1
+      }
+    },
+    "budget": {
+      "people": {
+        "shu/shangyong": 63
+      },
+      "gold": {
+        "shu/shangyong": 166
+      },
+      "grain": {},
+      "winter": {
+        "wei": 22,
+        "realm_tsushima": 1
+      }
+    }
+  },
+  {
+    "case": "234-02",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wu/yiling": 450,
+        "wei/xiyu": 5
+      },
+      "gold": {
+        "wu/yiling": 1072
+      },
+      "grain": {
+        "wei/xiyu": 48
+      },
+      "winter": {
+        "wei": 9
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_tsushima": 1
+      }
+    }
+  },
+  {
+    "case": "234-02",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_fumi": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 1
+      }
+    }
+  },
+  {
+    "case": "235-01",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 2,
+        "realm_yilou": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 4
+      }
+    }
+  },
+  {
+    "case": "235-01",
+    "seed": 20810,
+    "source": "rear",
+    "base": {
+      "people": {
+        "wei/shuofang": 130,
+        "wei/yunzhong": 3
+      },
+      "gold": {
+        "wei/shuofang": 308
+      },
+      "grain": {
+        "wei/shuofang": 429,
+        "wei/yunzhong": 38
+      },
+      "winter": {
+        "wei": 14
+      }
+    },
+    "budget": {
+      "people": {
+        "wei/shangyong": 23
+      },
+      "gold": {
+        "wei/shangyong": 71
+      },
+      "grain": {
+        "wei/shangyong": 106
+      },
+      "winter": {
+        "wei": 21,
+        "realm_tsushima": 3,
+        "realm_matsura": 3
+      }
+    }
+  },
+  {
+    "case": "238-01",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_ito": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 8,
+        "realm_ito": 1
+      }
+    }
+  },
+  {
+    "case": "238-01",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 6
+      }
+    }
+  },
+  {
+    "case": "249-01",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/tsushima": 21
+      },
+      "gold": {},
+      "grain": {
+        "wei/tsushima": 225
+      },
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 13
+      }
+    }
+  },
+  {
+    "case": "249-01",
+    "seed": 20810,
+    "source": "raw",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 3
+      }
+    }
+  },
+  {
+    "case": "263-05",
+    "seed": 18402,
+    "source": "raw",
+    "base": {
+      "people": {
+        "wei/east_xianbei": 1
+      },
+      "gold": {},
+      "grain": {
+        "wei/east_xianbei": 1
+      },
+      "winter": {
+        "wei": 3,
+        "realm_zhangzhung": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_liangshao": 1
+      }
+    }
+  },
+  {
+    "case": "263-05",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 14,
+        "realm_balkh": 1,
+        "realm_ito": 1
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 15
+      }
+    }
+  },
+  {
+    "case": "279-11",
+    "seed": 18402,
+    "source": "settled",
+    "base": {
+      "people": {
+        "wei/yiyang_runan": 33
+      },
+      "gold": {},
+      "grain": {
+        "wei/yiyang_runan": 429
+      },
+      "winter": {
+        "wei": 2
+      }
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "realm_pyu": 5
+      }
+    }
+  },
+  {
+    "case": "279-11",
+    "seed": 20810,
+    "source": "settled",
+    "base": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {}
+    },
+    "budget": {
+      "people": {},
+      "gold": {},
+      "grain": {},
+      "winter": {
+        "wei": 4
+      }
+    }
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "inputs": "Cash pilot membership and decision fixed in cash.json. Schedule all other eligible runs independently while the pilots finish. These observations may veto, never rescue a failed pilot.",
+  "criterion": "Positive cash gap and at least 100 gold due in a single city on any monthly receipt in settled. Both observed before any emergency sale. Use first if no grain shortage, settled otherwise.",
+  "decision": "Apply the pilot checks again to the additional panel in aggregate. Require strictly lower pooled unpaid and cash gap, no higher pooled grain gap, winter shortage city ticks or small realm losses at years 1 and 5. Keep both experiments even on rejection. Do not replace any individual result according to whether it improved."
+}

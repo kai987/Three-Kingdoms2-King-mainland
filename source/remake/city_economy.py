@@ -6,7 +6,7 @@ and rear-city frontier maintenance settles at the month rollover.
 from copy import deepcopy
 from heapq import heappop, heappush
 
-from . import agriculture, economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
+from . import agriculture, economy_rules, farmland, grain_units, winter_agriculture, winter_climate, regional_hazards
 from .route_hazards import route_allowed
 from .route_network import effective
 
@@ -154,7 +154,13 @@ def _normal_income(game, city_id, state, date, town):
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
-        key = ('income', city_id, workers, date[1] if 'cropland' in row else None, tier_at(game.catalog.data, city_id, *date),
+        # Only pasture has a seasonal physical yield here. Calendar weather,
+        # damage, posted taxes and the current recruitment cap are applied
+        # to a private copy after this lookup. The two host cities also lose
+        # their subordinate seat's base income at a dated administrative split.
+        season = farmland.season(date[1]) if city_id in farmland.GRAZING and 'cropland' in row else None
+        year = date[0] if city_id in ('yingchuan', 'wujun') else None
+        key = ('income', city_id, workers, season, year, tier_at(game.catalog.data, city_id, *date),
                production_basis(game, state, city_id, row, town, farming=farming))
         if key in cache:
             return cache[key].copy()

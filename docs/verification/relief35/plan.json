@@ -1,0 +1,15 @@
+{
+  "base": "c24a09fb1fc460cc55f4aa5d79f01931403fbb9e",
+  "archive": "bda07d3e01c10bbbee3da078ae99a6a014ded6c1",
+  "reference": "docs/verification/trade34/plan.json",
+  "control": "trade34 budget group, correction supersedes first pass for all replayed cases, verified from archived SHA256",
+  "rules": "Same opt-in district budget, grain rotation, operational rules 24. Full-world observer through five years and round-trip compact saves.",
+  "seeds": [18402,20810],
+  "turns": 180,
+  "cases": 30,
+  "priority": ["210-11","207-09","211-07-tongguan","209-06","219-07","234-02"],
+  "technical": "All 60 cases complete. No unmatched samples, negative stocks, occupancy overflow, duplicate or mismatched bills. Apply previous economic limits per pair. No promotion with any failed limit.",
+  "goals": "Reduce pooled unpaid rate, gold and grain gaps, high occupancy (80+) city-peak ticks, single-city unpaid, first-year and five-year losses of initial realms with at most two cities. Lower combined arrears rate in each of 210-11 and 207-09. Track winter hunger, grain loss and price using reference measures. Compare previous legacy baselines separately.",
+  "speed": "Reuse tools/trade34/speed.py with identical rules and three 12-turn measured windows after warmup. Require equal view and save digests on every tick and lower median CPU.",
+  "retry": "Retain pilots, interruptions, and reruns separately. Reuse results only if a rule cannot possibly apply, with proof from complete rows. No seed substitution."
+}

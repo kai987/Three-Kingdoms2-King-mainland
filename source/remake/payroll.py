@@ -94,10 +94,12 @@ def pay_city(state, city, previous, shortfalls):
     # counts toward the receipt, never toward treasury cash.
     stipend = (state.extension['taxation']['cities'][city.id]['stipend']
                if 'fiscal_balance' in state.extension else {})
+    family = 0
     credit = stipend.get('gold', 0)
     if state.extension.get('fiscal_balance') in (2, 3, 4):
         bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
         credit += bill.get('covered', 0)
+        family = bill.get('grain_covered', 0)
         available['gold'] -= bill.get('issued', 0)
     extra = stipend.get('grain', 0)
     if grain_rotation.ledger(state):
@@ -105,6 +107,10 @@ def pay_city(state, city, previous, shortfalls):
     if (available['gold'] < 0 or credit > totals['gold']-available['gold']
             or extra > city.grain-available['grain']):
         raise ValueError('Stale payroll quote')
+    if family:
+        if family > totals['grain'] - available['grain']:
+            raise ValueError('Stale district ration quote')
+        available['grain'] += family
     available['gold'] += credit
     prefix = dict(gold=0, grain=0)
     receipts = {}
@@ -124,8 +130,9 @@ def pay_city(state, city, previous, shortfalls):
             shortfalls[key] = row
         receipts[officer.runtime_id] = row
     city.gold -= available['gold'] - credit
-    grain_rotation.take(state, city, available['grain'] + extra, 'pay')
-    city.grain -= available['grain'] + extra
+    local = available['grain'] - family + extra
+    grain_rotation.take(state, city, local, 'pay')
+    city.grain -= local
     return receipts
 
 

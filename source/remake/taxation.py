@@ -390,7 +390,11 @@ def validate(game,state):
                     check(grain_flow.valid(state,r['flow']))
                 if fiscal.revised(state, 2):
                     bill = r['settlement']
-                    check(type(bill) is dict and set(bill)=={'paid','covered','issued'}
+                    check(type(bill) is dict)
+                    extra = bill.keys() - {'paid', 'covered', 'issued'}
+                    check(not extra or (state.extension.get('civic_affairs', {}).get('version') == 4
+                          and extra in ({'grain_drawn'}, {'grain_covered'}) and all(bill[k] for k in extra)))
+                    check({'paid', 'covered', 'issued'} <= bill.keys()
                           and all(nat(value) for value in bill.values())
                           and bill['issued'] <= r['stipend'].get('gold', 0)
                           and not (bill['covered'] and (bill['paid'] or bill['issued'])))

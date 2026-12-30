@@ -1,0 +1,6 @@
+{
+  "diagnosis": "In 212-06 the armies isolate Shangyong and Yinping. The current district cannot collect grain abroad. Both towns have local market stock, but insufficient uncommitted funds.",
+  "scope": "AI only after district settlement for single-town districts. Buy actual outstanding grain from qualified local lots after one month's market reserve. Respect danger, current needs and market demand. If necessary sell at most one unreserved luxury. Only when cash arrears already exceed half the bill may up to 5% of that bill and at most half the free cash be diverted.",
+  "replay": "Start all affected pairs under both policy variants. Resolve the last-lot intervention using its existing gates before selecting the corresponding island arm. Rerun any residual grain gap, never swap a single scenario according to outcome.",
+  "gates": "Require strictly lower aggregate grain gap than both the chosen pre-island panel and the original control. No increase in unpaid headcount, winter hungry city ticks or first/fifth year losses compared with the chosen pre-island panel. Cash gap must remain below the original control. Retain every rejected arm."
+}

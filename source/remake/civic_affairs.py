@@ -215,7 +215,8 @@ def mobilize(game, state):
             debt = data["loans"].get(key, 0)
             gold = 3 * due["gold"] + debt
             grain = 3 * due["grain"]
-            if city.gold < due["gold"] + debt or city.grain < due["grain"]:
+            lead = 2 if data["version"] == 4 else 1
+            if city.gold < lead * due["gold"] + debt or city.grain < lead * due["grain"]:
                 needs.append((-debt, city.gold - due["gold"], key, gold, grain))
             elif not debt and not accounts[key]["flow"]["due"] and not accounts[key]["hungry"]:
                 keep, food = fiscal.floors(state, city, gold=100, grain=500, due=due)

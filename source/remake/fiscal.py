@@ -311,7 +311,11 @@ def in_kind(game, state):
                     civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
                 if civic_version >= 3:
                     from . import local_finance
+                    if civic_version == 4:
+                        local_finance.district_sales(state, accounts, payrolls, groups)
                     local_finance.settle(game, state, accounts, payrolls, groups, garrison)
+                    if civic_version == 4:
+                        local_finance.family_rations(game, state, accounts, payrolls, groups, garrison)
 
 
 def check_stipend(row, check):

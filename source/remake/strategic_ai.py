@@ -55,6 +55,7 @@ class StrategicAI:
         self.settings = get_settings(state)
         self.budget = attack_budget(campaign.catalog, state)
         self.quotes = {}
+        self.rally_trees = {}
         self.neighbor_ids = {}
         self.support_checked = set()
         self.front_supply_checked = set()
@@ -76,6 +77,8 @@ class StrategicAI:
         self.coordinated_transport = transport_coordination.enabled(state)
         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
         from . import fiscal
+        self.reserve_policy = state.extension.get('civic_affairs', {}).get('version') == 4
+        self.holdings = holdings
         self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
         # Let both sides concentrate on the remaining fronts once the map
         # has consolidated. Earlier campaigns retain their wider priorities.
@@ -207,6 +210,13 @@ class StrategicAI:
                 need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
             elif len(present) > 1:
                 need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
+        if self.reserve_policy and present and not self.endgame and not transfer:
+            rival = self.state.cities.get(target)
+            if rival and rival.owner != 'neutral':
+                # Do not strip a provincial seat for a sortie even when the
+                # objective is its only enemy neighbour. Count actual soldiers.
+                fraction = 2 if city.owner in self.small_realms else 4
+                need = max(need, (sum(self.state.officers[i].troops for i in present) + fraction - 1) // fraction)
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
             posts=appointments(self.state,city.owner)
@@ -244,6 +254,38 @@ class StrategicAI:
             self.quotes[key] = self.game._travel_path(snapshot, source.id, target.id,
                                                       source.owner, mode, adjacent=adjacent, officers=officers, stores=stores)
         return self.quotes[key]
+
+    def rally_quotes(self, source, target, batch):
+        """Read-only comparison, before any officer selection or transfer.
+
+        These are standard army quotes. Rebuild permission and graph inputs
+        at the first query of each rally. A shared search survives only for
+        the same dated graph, access set, profile, origin and route mode.
+        """
+        from . import route_network, terrain_march
+        game, state = self.game, self.state
+        phase = getattr(game, '_ai_routes', None)
+        if not (state.extension.get('terrain_march') and phase and phase[0] is game.catalog.data):
+            self.reinforcement_quotes(source, [target])
+            return
+        if (source.id == target.id or source.id not in state.cities or target.id not in state.cities
+                or state.cities[target.id].owner != source.owner):
+            for mode in ('land', 'fastest'):
+                self.quotes[source.id, target.id, source.owner, mode, False, state.year, state.month] = None
+            return
+        if not batch:
+            permitted = historical_campaigns.transit_owners(state, source.owner)
+            access = frozenset(key for key, c in state.cities.items() if c.owner in permitted)
+            denied = route_network.denied(game, state, source.owner, permitted=permitted)
+            graph = game._python_route_graph(state, denied=denied, profile=terrain_march.STANDARD)
+            namespace = graph[1].setdefault('rally_tree_key', object())
+            trees = self.rally_trees.setdefault((namespace, access), {})
+            batch.update(graph=graph, trees=trees, access=access)
+        for mode in ('land', 'fastest'):
+            key = source.id, target.id, source.owner, mode, False, state.year, state.month
+            routes = game._supply_tree_quotes(batch['trees'], batch['graph'], batch['access'],
+                                               source.id, {target.id}, mode)
+            self.quotes[key] = routes.get(target.id)
 
     def reinforcement_quotes(self, source, targets):
         from . import ai_core
@@ -613,6 +655,12 @@ class StrategicAI:
             # three legal armies. This keeps a large campaign's plan bounded.
             required = max(self.settings['min_attack_troops'],
                            (defend*self.settings['attack_ratio_percent']+99)//100)
+            if self.reserve_policy and not self.endgame and not priority and not joint and defend:
+                # Avoid costly consolidation wars against defended final seats.
+                # No immunity, extra troops or changes to battle resolution.
+                seats = self.holdings[target.owner]
+                if 0 < seats <= 2 and self.holdings[owner] > seats:
+                    required = max(required, (defend * (225 if seats == 1 else 175) + 99) // 100)
             for size in range(1, limit+1):
                 feasible = []
                 for members in combinations(options[:6], size):

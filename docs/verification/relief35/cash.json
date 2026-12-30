@@ -1,0 +1,6 @@
+{
+  "reason": "209-06 retains large rosters with depleted workshops and no solvent neighbour. The 48-turn probe shows one unsold tea lot at Lingling even when it has zero export reserve. Check the value of using this last unit. 207-09 also shows a new late cash shortfall at Jianan.",
+  "scope": "Isolate an emergency last-lot sale after every other settlement, only for an AI treasury owing at least 100 gold and with a positive residual cash gap. Permit tea, silk, brocade or spice only. Keep normal demand, export floors and prices.",
+  "pilots": [["207-09",18402], ["209-06",18402], ["209-06",20810], ["210-11",18402], ["210-11",20810]],
+  "gates": "Compare the five complete matched pairs only against settled. Require lower pooled cash deficit AND unpaid count, no increase in any single pilot unpaid count, winter hungry city ticks, lost minors at years one and five, or grain deficit. Reject the whole patch on failure. If accepted, rerun every final case with a positive cash shortfall in a city with gross pay >= 100. Keep original adjudication and records."
+}
