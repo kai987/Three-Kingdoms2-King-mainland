@@ -255,6 +255,10 @@ def _jingzhou_front(game, state):
 
 
 def _marriage_transfer(game, state):
+    # Versioned campaigns take a single opening snapshot. No scripted wedding
+    # or transfer can override a subsequent player or AI decision.
+    if 'opening_version' in state.extension.get('households', {}):
+        return ()
     if (state.phase != 'city' or not _alliance_active(state)
             or any(side in state.extension['pending_succession'] for side in SUN_LIU)):
         return ()

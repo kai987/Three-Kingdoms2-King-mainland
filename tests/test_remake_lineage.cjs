@@ -27,6 +27,21 @@ for(const parentBranch of [true,false]){
  assert.equal(wife({secondary:true}),'側室');
  globalThis.GameI18n.locale='zh-Hant';
 }
+for(const [kind,a,b,source,rank] of data.edges){
+ if(kind!=='w'||source==='L')continue;
+ const [husband,wife]=[a,b].map(i=>index.people.get(data.people[i][0])).sort((a,b)=>a.gender==='male'?-1:1);
+ assert.equal(husband.gender,'male');
+ assert.equal(wife.gender,'female');
+ assert(['side','wife','promoted'].includes(rank));
+ const card=(a,b)=>role({group:'mates',ties:a.mates.get(b.key)},b,a);
+ assert.equal(card(husband,wife),rank==='side'?'側室':'正妻');
+ assert.equal(card(wife,husband),'丈夫');
+}
+assert.equal(get(819).mates.get('@龐子夏')[0].rank,'wife');
+assert.equal(get(521).mates.get(pid(164))[0].rank,'side');
+assert.equal(get(521).mates.get(pid(816))[0].rank,'promoted');
+assert.equal(get(952).mates.get(pid(163))[0].rank,'side');
+assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
 delete globalThis.GameI18n;
 assert(get(521).up.has('@曹嵩'));
 assert(get(673).up.has('@陳紀（潁川）'));

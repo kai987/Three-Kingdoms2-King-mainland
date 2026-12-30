@@ -784,7 +784,7 @@ function newCampaignRules(fullWorld=false){
  return {
   ...(fullWorld?{full_world:true}:{}),
   battle_rules_version:536,terrain_march:true,historic_roads:true,
-  han_autonomy:true,historical_women:true,households:true,officer_bonds:true,
+  han_autonomy:true,historical_women:true,households:true,opening_marriages:1,officer_bonds:true,
   farmland:true,agriculture:5,cattle_freight:true,industry:8,food:3,city_revenue:1,
   taxation:5,fiscal_balance:4,grain_delivery:2,operational_rules:24,
   realm_support:true,winter_supply:true,civic_affairs:true,adaptive_payroll:true,

@@ -18,7 +18,7 @@ INTERVAL = 8
 MULTIPLE_DENOMINATOR = 89
 STATS = ('leadership', 'martial_strength', 'intellect', 'politics', 'virtue')
 # Stable portrait IDs including the three additional women in the 5.20 review.
-from . import historical_women
+from . import historical_women, marriage_register
 WOMEN = historical_women.IDS | frozenset(f'san14-candidate-{n:04d}' for n in (
     41,50,101,120,128,129,143,157,163,164,234,249,252,292,318,321,322,383,411,444,457,
     459,471,502,509,520,558,565,580,582,584,622,624,630,636,640,741,750,757,778,779,
@@ -50,6 +50,31 @@ def female_rate(state):
 def configure(game, state):
     check(FIELD not in state.extension)
     state.extension[FIELD] = dict(version=2, month=staff.month_index(state), couples=[], children={})
+
+
+def seed_opening(game, state):
+    """Once after configure, before importing bonds. No wedding effects, moves or RNG."""
+    pool = state.extension[FIELD]
+    check(not pool['couples'] and 'opening_version' not in pool and 'social' not in pool)
+    pool['opening_version'] = marriage_register.VERSION
+    date = state.year * 100 + state.month
+    slots = {o.person_id: k for k, o in state.officers.items() if o.alive}
+    homes, postings, _ = _household_index(state)
+    locations = _locations(game)
+    free = state.extension['free_locations']
+    for union in marriage_register.DATED:
+        if not union.active(date) or union.husband not in slots or union.wife not in slots:
+            continue
+        parents = [slots[union.husband], slots[union.wife]]
+        # A documented family may include unaffiliated officers. Do not assign
+        # those officers (or their children) to whoever owns their hometown.
+        city = next((postings[k] for k in parents if postings.get(k)), None)
+        if not city:
+            city = next((homes[o] for k in parents if (o := state.officers[k].faction_id) in homes), None)
+        home = city.id if city else next(free[str(k)] for k in parents if str(k) in free)
+        origin = art.merge(*(_origin(game, state, k, home, locations) for k in parents))
+        pool['couples'].append(dict(parents=parents, start=pool['month'], kind='internal', opening=True,
+            owner=city.owner if city else 'neutral', home=home, secondary=union.secondary(date), origin=origin))
 
 
 def recruit(game, state, number, origin, rate):
@@ -1028,11 +1053,14 @@ def validate(game, state):
         valid(isinstance(key,str) and staff._ID.fullmatch(key) and
               key == f"clerk-{int(key[6:]):06d}" and 1 <= int(key[6:]) < staff_pool['next_id'])
 
-    valid(isinstance(pool,dict) and set(pool)-{'matches','social'}=={'version','month','couples','children'}
+    valid(isinstance(pool,dict) and set(pool)-{'matches','social','opening_version'}=={'version','month','couples','children'}
           and type(pool['version']) is int and pool['version'] in (1,2)
           and type(pool['month']) is int and pool['month']==now
           and isinstance(pool['couples'],list) and isinstance(pool['children'],dict)
           and isinstance(pool.get('matches', {}), dict))
+    if 'opening_version' in pool:
+        valid(pool['version'] == 2 and type(pool['opening_version']) is int
+              and pool['opening_version'] == marriage_register.VERSION)
     if 'social' in pool:
         officer_bonds.validate(state)
     matches = pool.get('matches', {})
@@ -1041,16 +1069,29 @@ def validate(game, state):
     valid(not any(t['candidate'] and t['candidate']['id'] in dependents for t in staff_pool['cities'].values()))
     valid(not any(e['person']['id'] in dependents for shelf in staff_pool.get(clerk_pool.FIELD,{}).values()
                   for entries in shelf.values() for e in entries))
+    initial = set()
     for row in pool['couples']:
-        valid(isinstance(row,dict) and set(row)-{'secondary','due','partner','ended','promoted','agreement'}=={'parents','owner','home','kind','start','origin'}
+        valid(isinstance(row,dict) and set(row)-{'opening','secondary','due','partner','ended','promoted','agreement'}=={'parents','owner','home','kind','start','origin'}
               and type(row.get('secondary', False)) is bool and ('secondary' in row or pool['version']==1)
-              and row['home'] in state.cities and row['owner'] in game.catalog.factions
+              and row['home'] in state.cities
+              and (row['owner'] in game.catalog.factions or row.get('opening') and row['owner'] == 'neutral')
               and row['kind'] in ('internal','seek','treaty','history')
               and staff._int(row['start'],0,now) and isinstance(row['parents'],list)
               and len(row['parents'])==2 and isinstance(row['origin'],dict)
               and all(type(k) in (int,str) and (k in state.officers or k in dependents) for k in row['parents'])
               and all(k in art.REGIONS and staff._int(v,1,1024) for k,v in row['origin'].items())
               and sum(row['origin'].values())==1024)
+        if 'opening' in row:
+            valid('opening_version' in pool and row['opening'] is True and row['kind'] == 'internal'
+                  and 'agreement' not in row and 'secondary' in row
+                  and all(type(k) is int and k in state.officers for k in row['parents']))
+            ids = tuple(state.officers[k].person_id for k in row['parents'])
+            entry = marriage_register.BY_PAIR.get(ids)
+            year, month = game.catalog.data['start_year'], game.catalog.data['start_month']
+            date = year * 100 + month
+            valid(entry and entry.active(date) and ids not in initial and row['start'] == year * 12 + month - 1
+                  and entry.secondary(date) == (row['secondary'] or 'promoted' in row))
+            initial.add(ids)
         if 'agreement' in row:
             valid('secondary' in row and (
                 (row['kind'] == 'internal' and row['agreement'] == 'recruit') or
@@ -1135,7 +1176,7 @@ def validate(game, state):
     for i,row in enumerate(pool['couples']):
         a,b = row['parents']
         if row.get('secondary') or 'promoted' in row:
-            valid(a in prior_wives and row['kind'] != 'history')
+            valid((a in prior_wives or row.get('opening')) and row['kind'] != 'history')
         else:
             prior_wives.add(a)
         for sex, k in enumerate((a,b)):
@@ -1143,7 +1184,12 @@ def validate(game, state):
                 valid(pool['children'][k]['pair'] < i)
             if k in matches:
                 valid(matches[k]['pair'] <= i)
-            valid(_age_at(game,state,k,row['start']) >= MIN_AGE[sex])
+            # S34 records the crown prince's marriage in 221. Only this
+            # authenticated opening can predate the normal proposal threshold.
+            prince = (not sex and row.get('opening') and row['start'] // 12 == 221
+                      and state.officers[a].person_id == 'san14-candidate-0945'
+                      and state.officers[b].person_id == 'san14-candidate-0622')
+            valid(_age_at(game,state,k,row['start']) >= (14 if prince else MIN_AGE[sex]))
         valid(not _female(game,state,a) and _female(game,state,b))
         if 'due' in row:
             valid(b not in expecting and staff._int(row['due'], now + 1, now + INTERVAL)

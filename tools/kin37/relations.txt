@@ -2,7 +2,8 @@
 # never runtime slots. @ marks a documented person outside the officer catalogue.
 # p parent, a adoptive parent, f foster care, s siblings, w spouse/consort,
 # g grandparent, u uncle/aunt, c collateral. L = literary game tradition.
-H w 刘宏 129 @王美人
+H w 刘宏 129
+H side 刘宏 @王美人
 H p 129 刘辩
 H p @王美人 刘协
 H s 129 132
@@ -12,15 +13,16 @@ H w 刘协 520 509 502 伏壽
 H p @伏完 伏壽
 H f 董太后 刘协
 H p @劉萇 刘宏
-H w @劉萇 董太后
+H wife @劉萇 董太后
 W p @曹嵩 521
 W a @曹騰 @曹嵩
 W p 521 523 528 @曹鑠 @曹據 @曹林 @曹袞
-W w 521 816 164 750 @劉夫人
+W w 521 816 164 750
+W side 521 @劉夫人
 W p 816 531
 W p 164 523 @曹據 500
 W p 750 @曹林 @曹袞
-W p @劉夫人 510 @曹鑠
+W p @劉夫人 510 @曹鑠 清河公主
 W p 526 533
 W p 533 530
 W w 521 丁夫人
@@ -50,7 +52,7 @@ W p 80 59
 W p 59 50
 W s 393 399
 W p 393 394 398 396
-W w 394 @安陽公主
+W wife 394 @安陽公主
 W p 521 @安陽公主
 W p @荀緄 393 399
 W s 401 @荀緄
@@ -110,7 +112,7 @@ W s 32 35
 W w 953 321
 W s 321 325
 W p 260 244
-W w @董卓之女 199
+W wife 199 @董卓之女
 W p 736 @董卓之女
 W u 42 77
 W s 627 632
@@ -129,7 +131,7 @@ W w 440 249
 W p @黃承彥 249
 W p 440 437
 W p 437 435 @諸葛京
-W w 437 @劉禪之女
+W wife 437 @劉禪之女
 W p 945 @劉禪之女
 W p 147 183 161
 W p 161 175 145
@@ -173,22 +175,24 @@ W w 542 何姬
 W w 554 滕皇后
 W p @滕牧 滕皇后
 W w 576 444
-W w 580 382 @劉纂
-W w 582 @周循 496
+W w 580 382
+W wife @劉纂 580
+W w 582 496
+W wife @周循 582
 W w 557 584
 W w 379 411
 W p @橋公 584 411
 W p 379 363 @周循 @周氏
-W w 570 @周氏
+W wife 570 @周氏
 W p 557 558
 W w 902 558
 W p 902 900
 W s 902 903
 W p 901 898
-W w 898 @張白
+W wife @張白 898
 W p 631 634 610
 W p 634 @張妃
-W w 542 @張妃
+W wife 542 @張妃
 W p 314 300
 W p 300 299 304
 W p 225 224 虞忠 虞昺
@@ -229,8 +233,8 @@ J p @羊衜（泰山） 858 860
 J p @蔡氏（羊衜妻） 858 860
 J s 318 @蔡氏（羊衜妻）
 J p 327 @蔡氏（羊衜妻）
-J w @羊衜（泰山） @蔡氏（羊衜妻）
-J w 457 @羊耽
+J wife @羊衜（泰山） @蔡氏（羊衜妻）
+J wife @羊耽 457
 J p 89 130
 L p 147 157 162
 L w 162 825 143
@@ -251,6 +255,9 @@ L w 772 906
 L w 638 471
 L s 983 984
 W p 120 622
+# S18 龐淯傳注引皇甫謐列女傳。
+W wife @龐子夏 819
+W p @龐子夏 817
 W p 819 817
 W p 236 232
 W p 431 @諸葛攀
@@ -273,11 +280,11 @@ W p @袁京 @袁湯
 W p @袁安 @袁京
 W p 769 @馬秋
 W p @荀淑 401 @荀緄
-H w 荀采 @陰瑜
-H w 皇甫規夫人 @皇甫規
+H wife @陰瑜 荀采
+H wife @皇甫規 皇甫規夫人
 J p @張汪 630
 J a 353 351
-J w @曹文叔 128
+J wife @曹文叔 128
 BIO s 男武 延优 罽须
 BIO p 延优 忧位居
 BIO p 忧位居 然弗
@@ -287,7 +294,7 @@ BIO p @于素 于氏
 J p 344 @南陽公主
 W a 501 @曹詢
 W p 626 @張皇后（魏）
-W w 529 @張皇后（魏）
+W wife 529 @張皇后（魏）
 W p @姜冏 203
 W p 830 820
 W p 271 @黃敘
@@ -329,19 +336,46 @@ W p @曹熾 518 514
 W p 286 310
 W c 241 310
 W s 654 @趙範之兄
-W w 778 @趙範之兄
+W wife @趙範之兄 778
 W u 424 94
 W p 734 @董貴人
-W w 刘协 @董貴人
+W side 刘协 @董貴人
 R w 266 252
 W w 32 800
 W p @馮方 800
 R w 769 864
 W p 521 @金鄉公主
-W w 83 @金鄉公主
+W wife 83 @金鄉公主
 W g 132 83
-W w 521 @尹夫人
+W side 521 @尹夫人
 W p @尹夫人 83
 W p 724 @陶商 @陶應
 W p 179 @甘瓌
 J p 436 @諸葛恢
+
+# Reference-only unions use husband first. No extra officers or campaign slots.
+# H84 蔡琰傳. The left wise king's identity is uncertain. Do not conflate him with 劉豹.
+H wife @衛仲道 318
+H wife @董祀 318
+# S20 武文世王公傳. Keep 劉姬 distinct from 劉夫人.
+W side 521 @秦夫人 @王昭儀 @孫姬 @李姬 @周姬 @劉姬 @宋姬 @趙姬
+W p @孫姬 528
+W side 526 @李貴人 @潘淑媛 @朱淑媛 @仇昭儀 @徐姬 @蘇姬 @張姬 @宋姬（文帝）
+W p @仇昭儀 533
+# S5 魏書后妃傳, S4 三少帝紀, S28 鍾會傳注.
+W wife 501 @虞氏
+W wife 529 @甄皇后（曹芳） @王皇后（曹芳）
+W wife 530 @卞皇后（曹髦）
+W wife 424 @賈氏（鍾繇妻）
+W side 424 @孫氏（鍾繇妾）
+# S34、S50 二主妃子傳及妃嬪傳.
+W side 945 @王貴人
+W p @王貴人 943
+W wife @陸尚 徐夫人
+W side 553 @袁夫人
+W p 32 @袁夫人
+# J31、J34 晉書后妃傳、羊祜傳.
+J wife 346 @吳質之女
+J wife 345 @楊艷 @楊芷
+J wife 860 @夏侯霸之女
+J p 125 @夏侯霸之女

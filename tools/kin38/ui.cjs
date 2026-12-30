@@ -119,7 +119,7 @@ assert.equal(new URL(addr).hostname,'127.0.0.1');
     const wife='san14-candidate-0459',grandson='san14-candidate-0501';
     await kin(son).click();await name(son);
     await checkCards();
-    await checkSpouseRoles(['配偶','配偶']);
+    await checkSpouseRoles(['正妻','正妻',...Array(8).fill('側室')]);
     assert.equal(await kin(father).getAttribute('data-kin-group'),'up');
     assert.equal(await kin(mother).getAttribute('data-kin-group'),'up');
     assert.equal(await kin(wife).getAttribute('data-kin-group'),'mates');

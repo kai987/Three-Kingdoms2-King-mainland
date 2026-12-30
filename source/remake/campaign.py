@@ -763,6 +763,13 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['households'] is not True:
                             raise GameError('操作参数无效。')
                         households.configure(self,candidate)
+                    if 'opening_marriages' in payload:
+                        from . import marriage_register
+                        version = payload['opening_marriages']
+                        if (type(version) is not int or version != marriage_register.VERSION
+                                or 'households' not in payload):
+                            raise GameError('操作参数无效。')
+                        households.seed_opening(self, candidate)
                     if 'officer_bonds' in payload:
                         from . import officer_bonds
                         if payload['officer_bonds'] is not True:

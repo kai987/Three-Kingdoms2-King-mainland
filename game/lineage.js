@@ -11,12 +11,12 @@
    if(!people.has(key))people.set(key,{key,up:new Map(),down:new Map(),mates:new Map(),kin:new Map()});
    return Object.assign(people.get(key),fields);
   };
-  const link=(a,b,kind,source,row=null)=>{
+  const link=(a,b,kind,source,row=null,rank=null)=>{
    if(!a||!b||a===b)return;
    const both=(left,right)=>{
     for(const [group,p] of [[left,b],[right,a]]){
      if(!group.has(p.key))group.set(p.key,[]);
-     group.get(p.key).push({kind,source,row});
+     group.get(p.key).push({kind,source,row,rank});
     }
    };
    // Adoption and foster care are independent of biological parentage.
@@ -56,14 +56,22 @@
    return node;
   });
   const absentParents=new Map();
-  for(const [kind,a,b,source] of data.edges){
+  for(const [kind,a,b,source,rank] of data.edges){
    if(!game&&source==='L')continue; // Literary additions do not belong to the historical register.
    if(game&&kind==='w')continue; // Marriages must have a campaign record.
    if(game&&kind==='p'&&!fixed[a]&&fixed[b]){
     if(!absentParents.has(a))absentParents.set(a,[]);
     absentParents.get(a).push(fixed[b]);
    }
-   link(fixed[a],fixed[b],kind,source);
+   link(fixed[a],fixed[b],kind,source,null,rank);
+  }
+  // Show named officers before reference-only consorts of the same rank.
+  if(!game){
+   for(const p of people.values()){
+    if(p.mates.size<2||p.gender!=='male')continue;
+    const order=([key,ties])=>2*spouseOrder(ties)+Number(!!people.get(key).external);
+    p.mates=new Map([...p.mates].sort((a,b)=>order(a)-order(b)));
+   }
   }
   // Preserve siblings without inserting a placeholder for their absent parent.
   for(const children of absentParents.values()){
@@ -131,6 +139,11 @@
  }
 
  // Keep each sibling set in its own interval, including descendants' space.
+ function spouseOrder(ties){
+  const tie=ties.at(-1);
+  if(tie.row?.ended)return 2;
+  return tie.row?.secondary||tie.rank==='side'?1:0;
+ }
  // A common child alone never establishes a marriage between the adults.
  function childBranches(index,center,children,width){
   const groups=new Map(),other=center.gender==='female'?'father':'mother';
@@ -140,8 +153,7 @@
    const parent=kind==='p'?index.people.get(child[other]):null;
    const id=parent?.key??kind;
    const marriage=parent&&center.mates.get(id);
-   const row=marriage?.at(-1)?.row;
-   const order=marriage?(row?.ended?2:row?.secondary?1:0):parent?3:kind==='p'?4:5;
+   const order=marriage?spouseOrder(marriage):parent?3:kind==='p'?4:5;
    if(!groups.has(id))groups.set(id,{kind,parent,marriage,order,children:[],width:0});
    const group=groups.get(id);
    group.children.push(n);
@@ -249,11 +261,18 @@
   if(a.alive===false||b.alive===false)return t('喪偶','死別');
   if(row.promoted)return t('扶正','正室昇格');
   if(row.secondary)return t('側室','側室');
+  if(row.opening)return t('正妻','正室');
   if(row.kind==='treaty')return t('聯姻','政略婚');
   return t('正婚','婚姻');
  }
  function source(code){
   return code==='game'?t('本局','戦役'):code==='L'?t('文學','物語'):code==='R'?t('家錄','登録'):t('史載','史伝');
+ }
+ function historicalRank(tie,person,detail=false){
+  if(!tie.rank)return t('配偶','配偶者');
+  if(!detail&&person.gender==='male')return t('丈夫','夫');
+  if(detail&&tie.rank==='promoted')return t('側室轉正妻','側室から正室へ');
+  return tie.rank==='side'?t('側室','側室'):t('正妻','正室');
  }
  function role(n,p,center){
   if(n.group==='center')return t('本人','本人');
@@ -261,10 +280,13 @@
   if(n.parentBranch||n.group==='mates'){
    if(!tie)return '';
    const row=tie.row;
-   if(!row)return t('配偶','配偶者');
+   if(!row)return historicalRank(tie,p);
    // A campaign couple stores the husband first. Keep events such as
    // promotion and treaty formation in the marriage record, off the card.
-   if(String(row.parents[0])!==String(center.slot??center.key))return marriage(row,p,center);
+   if(String(row.parents[0])!==String(center.slot??center.key)){
+    if(row.ended)return t('前夫','元夫');
+    return p.alive===false?t('已故丈夫','亡き夫'):t('丈夫','夫');
+   }
    if(row.ended)return row.secondary?t('前側室','元側室'):t('前妻','元妻');
    if(p.alive===false)return row.secondary?t('已故側室','亡き側室'):t('已故正妻','亡き正室');
    return row.secondary?t('側室','側室'):t('正妻','正室');
@@ -329,8 +351,8 @@
    const other=people.get(key);
    for(const tie of [...ties].reverse()){
     const r=tie.row;
-    const desc=r?[marriage(r,p,other),when(r.start),r.promoted?when(r.promoted)+' '+t('扶正','正室昇格'):'',
-     r.ended?when(r.ended.month)+' '+t('解除','解消'):''].filter(Boolean).join(' · '):t('配偶','配偶者');
+    const desc=r?[marriage(r,p,other),r.opening?t('開局已有','開始時から'):when(r.start),r.promoted?when(r.promoted)+' '+t('扶正','正室昇格'):'',
+     r.ended?when(r.ended.month)+' '+t('解除','解消'):''].filter(Boolean).join(' · '):historicalRank(tie,other,true);
     pairs.push('<li><button data-person-key="'+escape(key)+'">'+label(other)+'</button><small>'+source(tie.source)+' · '+desc+'</small></li>');
    }
   }
@@ -359,7 +381,7 @@
    (pairs.length?'<h4>'+t('婚姻紀錄','婚姻記録')+'</h4><ul>'+pairs.join('')+'</ul>':'')+
    (side.length?'<h4>'+t('旁系親屬','傍系親族')+'</h4><ul>'+side.join('')+'</ul>':'')+
    '<p class="kin-note">'+(opt.mode==='history'?
-    t('史實家譜收錄史籍與固定家錄中的親屬，含本局未登場人物。','史実の家系図には史料・登録資料にある未登場の親族も含みます。'):
+    t('史實家譜含未登場人物，妻妾按生前最終名分顯示，部分名分為推定。','史実では未登場の人物を含み、生前の最終的な続柄を表示します。一部は推定です。'):
     t('只列本局已有的人物，保留已故親屬。婚姻與新生子女依本局紀錄。','今戦役に登場した人物のみを表示します。故人を含み、婚姻・出生は戦役の記録に従います。'))+
     t('紅線表示婚配，虛線表示收養或撫養。','赤線は婚姻、破線は養子・養育です。')+'</p>';
  }

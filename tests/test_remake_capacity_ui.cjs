@@ -239,6 +239,7 @@ async function weightedTransferChecks(){
  assert.equal(lastCommand.payload.faction,'observer');
  assert.doesNotMatch(element('#inspector').innerHTML,/setup-experiments|實驗規則|実験ルール/);
  assert.doesNotMatch(menu,/id="(?:rule-fields|campaign-rules|survey-battles|family-mode|farm-mode|grain-rotation|realm-support)"/);
+ assert.equal(lastCommand.payload.opening_marriages,1);
  for(const flag of ['households','officer_bonds','historical_women','han_autonomy','historic_roads','terrain_march','farmland',
   'cattle_freight','realm_support','winter_supply','civic_affairs','adaptive_payroll','local_finance','district_budget','grain_rotation']){
   assert.equal(lastCommand.payload[flag],true,flag);

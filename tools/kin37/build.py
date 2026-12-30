@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 import json
-from remake import historical_women, households, officer_relations, succession
+from remake import historical_women, households, marriage_register, officer_relations, succession
 from remake.session import CampaignSession
 
 
@@ -53,6 +53,9 @@ def build():
         for parent in relatives:
             if ('a',parent,child) not in edges:
                 add('p',parent,child,'R')
+    # The campaign register alone determines ranks for pairs of actual officers.
+    ranks = {}
+    dated = set()
     for line in Path('tools/kin37/relations.txt').read_text().splitlines():
         if not line or line.startswith('#'):
             continue
@@ -60,7 +63,21 @@ def build():
         refs = list(map(resolve,refs))
         pairs = combinations(refs,2) if kind=='s' else ((refs[0],k) for k in refs[1:])
         for a,b in pairs:
-            add(kind,a,b,source)
+            if kind in ('wife', 'side'):
+                assert a.startswith('@') or b.startswith('@')
+                ranks[tuple(sorted((a,b)))] = (a,b,kind)
+                add('w',a,b,source)
+            else:
+                if kind == 'w' and source != 'L':
+                    dated.add(tuple(sorted((a,b))))
+                add(kind,a,b,source)
+    for union in marriage_register.DATED:
+        a,b = union.husband,union.wife
+        key = tuple(sorted((a,b)))
+        dated.remove(key)
+        assert a not in households.WOMEN and b in households.WOMEN
+        ranks[key] = (a,b,'side' if union.primary is None else 'promoted' if union.primary else 'wife')
+    assert not dated, dated
     upward = defaultdict(set)
     for kind, a, b in edges:
         if kind in 'pafg':
@@ -87,17 +104,18 @@ def build():
                 raise ValueError((people[key]['name'],people[a]['name']))
     index = {key:i for i,key in enumerate(nodes)}
     # The minor catalogue is for kin outside a specific scenario only.
-    women = {'劉夫人', '劉禪之女', '南陽公主', '周氏', '安陽公主', '張妃', '張皇后（魏）',
-             '王美人', '董卓之女', '蔡氏（羊衜妻）', '董貴人', '金鄉公主', '尹夫人'}
+    women = {b for a,b,_ in ranks.values()} | {'@南陽公主'}
+    assert not women.intersection(a for a,b,_ in ranks.values())
     def card(key):
         if key not in people:
-            return [key, key[1:], 'female' if key[1:] in women else 'male']
+            return [key, key[1:], 'female' if key in women else 'male']
         p = people[key]
         return [key, p['name'], 'female' if key in households.WOMEN else 'male',
                 [p[attr] for attr in ('leadership', 'martial', 'base_intellect', 'politics', 'virtue')], p['birth']]
 
     data = dict(people=[card(k) for k in nodes],
-                edges=[[kind,index[a],index[b],src] for (kind,a,b),src in sorted(edges.items())])
+                edges=[[kind,index[a],index[b],src,*([ranks[a,b][2]] if kind=='w' and src!='L' else [])]
+                       for (kind,a,b),src in sorted(edges.items())])
     print(len(nodes), 'persons,',len(set(nodes)&people.keys()), 'officers,',len(edges),'ties',Counter(k for k,a,b in edges))
     return data
 
