@@ -1,0 +1,115 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/campaign.py", line 1015, in command
+    civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 642, in synchronize
+    settle_payroll(campaign, state)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 478, in settle_payroll
+    receipts = payroll.pay_city(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 67, in observed
+    receipts = original(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/trade34/run.py", line 33, in observe
+    receipts = pay(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/payroll.py", line 109, in pay_city
+    raise ValueError('Stale payroll quote')
+ValueError: Stale payroll quote
+191-10 20810 24 23 error 39.5
+201-05 18402 24 36 running 59.7
+190-01 20810 24 36 running 61.3
+201-05 20810 24 36 running 60.1
+190-01 20810 24 72 running 130.5
+201-05 18402 24 72 running 131.5
+201-05 20810 24 72 running 136.7
+190-01 20810 24 108 running 214.8
+201-05 18402 24 108 running 231.2
+201-05 20810 24 108 running 226.5
+190-01 20810 24 144 running 302.3
+201-05 18402 24 144 running 336.3
+201-05 20810 24 144 running 325.4
+190-01 20810 24 180 running 404.8
+190-01 20810 24 180 complete 406.9
+201-05 18402 24 180 running 452.9
+201-05 18402 24 180 complete 455.0
+202-06 18402 24 36 running 54.9
+201-05 20810 24 180 running 428.1
+201-05 20810 24 180 complete 430.1
+202-06 20810 24 36 running 54.6
+202-06 18402 24 72 running 116.2
+208-10 18402 24 36 running 53.0
+202-06 20810 24 72 running 112.7
+208-10 18402 24 72 running 114.7
+202-06 18402 24 108 running 198.8
+202-06 20810 24 108 running 190.4
+208-10 18402 24 108 running 195.5
+202-06 18402 24 144 running 283.1
+202-06 20810 24 144 running 260.4
+208-10 18402 24 144 running 273.1
+202-06 18402 24 180 running 354.2
+202-06 18402 24 180 complete 355.2
+202-06 20810 24 180 running 324.3
+202-06 20810 24 180 complete 325.6
+208-10 20810 24 36 running 29.7
+212-12 18402 24 36 running 28.9
+208-10 18402 24 180 running 343.3
+208-10 18402 24 180 complete 344.5
+208-10 20810 24 72 running 58.1
+212-12 18402 24 72 running 57.5
+217-07 20810 24 36 running 25.1
+208-10 20810 24 108 running 93.1
+217-07 20810 24 72 running 52.8
+212-12 18402 24 108 running 93.3
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/campaign.py", line 1015, in command
+    civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 642, in synchronize
+    settle_payroll(campaign, state)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 478, in settle_payroll
+    receipts = payroll.pay_city(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 67, in observed
+    receipts = original(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/trade34/run.py", line 33, in observe
+    receipts = pay(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/payroll.py", line 109, in pay_city
+    raise ValueError('Stale payroll quote')
+ValueError: Stale payroll quote
+208-10 20810 24 143 error 128.6
+217-07 20810 24 108 running 91.5
+197-07 20810 24 36 running 23.1
+212-12 18402 24 144 running 137.5
+197-07 20810 24 72 running 54.7
+217-07 20810 24 144 running 151.8
+212-12 18402 24 180 running 201.3
+212-12 18402 24 180 complete 202.3
+197-07 20810 24 108 running 100.2
+212-06 18402 24 36 running 26.1
+217-07 20810 24 180 running 213.7
+217-07 20810 24 180 complete 214.8
+212-06 18402 24 72 running 53.8
+197-07 20810 24 144 running 149.4
+212-06 20810 24 36 running 24.2
+212-06 18402 24 108 running 89.6
+212-06 20810 24 72 running 51.9
+197-07 20810 24 180 running 193.1
+197-07 20810 24 180 complete 193.8
+212-06 18402 24 144 running 126.9
+212-06 20810 24 108 running 85.4
+212-06 18402 24 180 running 167.8
+212-06 18402 24 180 complete 168.6
+212-06 20810 24 144 running 126.3
+212-06 20810 24 180 running 170.6
+212-06 20810 24 180 complete 171.3

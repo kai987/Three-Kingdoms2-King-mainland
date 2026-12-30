@@ -1,0 +1,38 @@
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -323,3 +323,25 @@
+         for key, value in fiscal._shares(district, offers, spent):
+             state.cities[key].gold -= value
+             accounts[key]['flow']['paySent'] += value
++
++
++def emergency_stock(state, accounts, payrolls):
++    from . import city_revenue
++    for key, due in payrolls.items():
++        if due['gold'] < 100:
++            continue
++        city, row = state.cities[key], accounts[key]
++        claim = due['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
++        if (claim <= 0 or city.owner in ('neutral', state.player)
++                or not operations.allowed(state, city, 'payroll')):
++            continue
++        # The ordinary market keeps a working lot even when the export
++        # policy has no reserve. Only finish surplus civilian luxuries.
++        offers = city_revenue.choices(state, city)
++        for good in sorted(offers, key=offers.get, reverse=True):
++            if good not in ('tea', 'spice', 'silk', 'brocade'):
++                continue
++            income = city_revenue._post_sale(state, city, good, offers[good])
++            row['flow']['raised'] += income
++            operations.record_sale(state, city, 'payroll', good)
++            break
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -316,6 +316,7 @@
+                     local_finance.settle(game, state, accounts, payrolls, groups, garrison)
+                     if civic_version == 4:
+                         local_finance.family_rations(game, state, accounts, payrolls, groups, garrison)
++                        local_finance.emergency_stock(state, accounts, payrolls)
+ 
+ 
+ def check_stipend(row, check):

@@ -1,0 +1,7 @@
+0 base
+0 candidate
+1 candidate
+1 base
+2 base
+2 candidate
+{'base': {'aiMs': 362.92808333333335, 'commandMs': 625.7449166666667, 'cpuMs': 711.767, 'wallMs': 714.3553470833333, 'plans': 3893, 'forecasts': 6211}, 'candidate': {'aiMs': 351.2085, 'commandMs': 606.1980833333333, 'cpuMs': 692.5921666666667, 'wallMs': 697.90445825, 'plans': 3882, 'forecasts': 6211}, 'lowerCPU': True}

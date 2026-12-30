@@ -1,0 +1,16 @@
+test_native_physical_leg_prices_are_private_and_content_addressed (test_remake_relief35.PhysicalLegTests.test_native_physical_leg_prices_are_private_and_content_addressed) ... ok
+test_worker_context_replacement_invalidates_even_same_numeric_handle (test_remake_relief35.PhysicalLegTests.test_worker_context_replacement_invalidates_even_same_numeric_handle) ... ok
+test_district_sales_pay_households_only_once (test_remake_relief35.ReliefTests.test_district_sales_pay_households_only_once) ... ok
+test_empty_allied_front_does_not_project_a_factions_food (test_remake_relief35.ReliefTests.test_empty_allied_front_does_not_project_a_factions_food) ... ok
+test_garrison_keeps_real_troops_and_rechecks_rival (test_remake_relief35.ReliefTests.test_garrison_keeps_real_troops_and_rechecks_rival) ... ok
+test_household_collection_requires_safe_uncommitted_young_grain (test_remake_relief35.ReliefTests.test_household_collection_requires_safe_uncommitted_young_grain) ... ok
+test_merchant_grain_is_paid_once_with_real_stock_and_age (test_remake_relief35.ReliefTests.test_merchant_grain_is_paid_once_with_real_stock_and_age) ... ok
+test_payroll_guard_and_legacy_opt_out (test_remake_relief35.ReliefTests.test_payroll_guard_and_legacy_opt_out) ... ok
+test_reinforcement_paths_are_dated_and_independent (test_remake_relief35.ReliefTests.test_reinforcement_paths_are_dated_and_independent) ... ok
+test_staffing_pressure_is_monthly_and_uses_current_roster (test_remake_relief35.ReliefTests.test_staffing_pressure_is_monthly_and_uses_current_roster) ... ok
+test_yield_reuse_does_not_hide_seasons_or_changes_in_population (test_remake_relief35.ReliefTests.test_yield_reuse_does_not_hide_seasons_or_changes_in_population) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.876s
+
+OK

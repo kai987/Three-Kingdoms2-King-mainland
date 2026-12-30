@@ -1,0 +1,4 @@
+212-06 18402 24 36 running 53.5
+212-06 18402 24 72 running 110.7
+{"city": "shangyong", "owner": "wei", "turn": 85, "due": 214, "district": ["shangyong"], "market": {"stock": 3086, "capacity": 3120, "monthly_supply": 1040, "last_restock_month": 2577, "opening_stock": 2828, "restocked": 292, "purchased": 34, "sold": 0, "overflow": 0}, "threats": [], "neighbors": {"xicheng": "ma_teng", "xincheng": "ma_teng"}, "unpaid": 0, "hungry": 0, "flow": {"private": 34, "procured": 0, "cost": 0, "borrowed": 0, "processed": 0, "sold": 0, "earned": 0, "repaid": 0, "sent": 0, "ordered": 0, "freight": 0, "due": 9, "fraction": 464, "month": 2577, "debtAid": 0, "debtSent": 0, "payGrain": 0, "payCost": 0, "payAid": 0, "paySent": 0, "raised": 0, "freightAid": 0, "freightSent": 0}, "military": []}
+212-06 18402 24 87 complete 136.2

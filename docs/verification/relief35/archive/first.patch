@@ -1,0 +1,180 @@
+diff --git a/source/remake/ai_garrison.py b/source/remake/ai_garrison.py
+index 9055444bc..949ebccc5 100644
+--- a/source/remake/ai_garrison.py
++++ b/source/remake/ai_garrison.py
+@@ -66,10 +66,11 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False,
+         spare = [k for k in ranked[:-6] if k not in held and k != governor
+                  and not state.officers[k].troops][:4]
+         if state.extension.get('civic_affairs', {}).get('version') == 4:
++            crisis = crisis or len(source.roster.officer_ids) >= 20
+             # Move unarmed staff before arrears. Always retain the last six,
+             # governor, council officers and all troops at their current post.
+             spare = [k for k in ranked[:-6] if k not in held and k != governor
+-                     and not state.officers[k].troops][:6]
++                     and not state.officers[k].troops][:(10 if crisis else 6)]
+     if not spare:
+         return False
+     policy = logistics._pool(state)['cities'][source.id]['policy']
+@@ -105,7 +106,10 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False,
+             cash, rations = winter_supply.posting_room(state, city, gold, grain)
+             left, food = min(left, cash), min(food, rations)
+         chosen = []
+-        for k in spare[:limit // 2 - count]:
++        room = limit // 2 - count
++        if crisis:
++            room = min(room, (len(source.roster.officer_ids) - count) // 2)
++        for k in spare[:room]:
+             pay, ration = payroll.wage_pair(state.officers[k])
+             if pay <= left and ration <= food:
+                 chosen.append(k)
+diff --git a/source/remake/civic_affairs.py b/source/remake/civic_affairs.py
+index 0b7f46072..73d52a2d8 100644
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -215,7 +215,8 @@ def mobilize(game, state):
+             debt = data["loans"].get(key, 0)
+             gold = 3 * due["gold"] + debt
+             grain = 3 * due["grain"]
+-            if city.gold < due["gold"] + debt or city.grain < due["grain"]:
++            lead = 2 if data["version"] == 4 else 1
++            if city.gold < lead * due["gold"] + debt or city.grain < lead * due["grain"]:
+                 needs.append((-debt, city.gold - due["gold"], key, gold, grain))
+             elif not debt and not accounts[key]["flow"]["due"] and not accounts[key]["hungry"]:
+                 keep, food = fiscal.floors(state, city, gold=100, grain=500, due=due)
+diff --git a/source/remake/local_finance.py b/source/remake/local_finance.py
+index ad0fe625a..59a91ec1e 100644
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -26,6 +26,37 @@ def _buffer(game, state, key, row, monthly):
+     return 2 * monthly + peak
+ 
+ 
++def _raise_aid(state, keys, accounts, payrolls, needs, danger):
++    """Sell unreserved local goods for a linked household after ordinary clearing."""
++    from . import city_revenue
++    left = sum(needs.values())
++    raised = 0
++    for key in keys:
++        city, row = state.cities[key], accounts[key]
++        if (key in needs or key in danger or row['settlement']['covered'] or row['unpaid']
++                or row['hungry'] or row['debt'] or row['flow']['due']
++                or state.extension['civic_affairs']['loans'].get(key)
++                or state.extension['food']['cities'][key]['meal'].get('missing')
++                or city.gold < payrolls[key]['gold'] or city.grain < 3 * payrolls[key]['grain']):
++            continue
++        income = city_revenue.fund_shortfall(state, city, left)
++        row['flow']['raised'] += income
++        aid = min(income, left)
++        row['settlement']['paid'] += aid
++        city.gold -= aid
++        raised += aid
++        left -= aid
++        if not left:
++            break
++    if raised:
++        for key, amount in fiscal._shares(keys, needs, raised):
++            accounts[key]['settlement']['covered'] += amount
++            needs[key] -= amount
++        for key in list(needs):
++            if not needs[key]:
++                del needs[key]
++
++
+ def settle(game, state, accounts, payrolls, groups, garrison):
+     """Try local grain first. Families may collect surplus in kind in their district."""
+     counts = state.extension['civic_affairs']['counts']
+@@ -46,6 +77,10 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+             continue
+         if danger is None:
+             danger = winter_supply.threatened(state)
++        if budgeted and len(keys) > 1:
++            _raise_aid(state, keys, accounts, payrolls, needs, danger)
++            if not needs:
++                continue
+         if garrison is None:
+             garrison = city_economy.garrison_grain(game, state)
+         batch = facilities._rule(game, 'trade_batch_grain')
+@@ -103,12 +138,13 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+                 if spare > 0 and spare * rate >= batch:
+                     offers[key] = spare * rate // batch, rate
+ 
+-        # Cover whole gaps, smallest first. Each donor still has a 1/48 cap.
++        # Close small gaps first. V4 can pay part of the final claim from
++        # the same donor limits rather than abandoning the remaining budget.
+         budget = sum(n for n, _ in offers.values())
+         remaining = 0
+         for key in sorted(needs, key=lambda k: (needs[k], k)):
+-            amount = needs[key]
+-            if amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
++            amount = min(needs[key], budget) if budgeted else needs[key]
++            if not amount or amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
+                 break
+             accounts[key]['settlement']['covered'] += amount
+             budget -= amount
+diff --git a/source/remake/realm_support.py b/source/remake/realm_support.py
+index 606560864..26f26d852 100644
+--- a/source/remake/realm_support.py
++++ b/source/remake/realm_support.py
+@@ -67,6 +67,8 @@ def retreat(game, state, target, attacker):
+             if room:
+                 exposed, money, stores = room[c.id]
+                 gap = max(0, 3*(cost['gold']+gold)-money) + max(0, 3*(cost['grain']+grain)-stores)
++                if state.extension['civic_affairs']['version'] == 4 and c.owner != state.player:
++                    return (count >= limit, exposed, count >= limit // 2, gap, count, c.id)
+                 return (count >= limit, exposed, gap, count, c.id)
+             # Keep the incoming seats free if another legal refuge exists.
+             return (count >= limit, count >= limit // 2, c.grain < cost['grain'] + grain,
+diff --git a/source/remake/strategic_ai.py b/source/remake/strategic_ai.py
+index 1cc2e602d..b188cda7a 100644
+--- a/source/remake/strategic_ai.py
++++ b/source/remake/strategic_ai.py
+@@ -76,6 +76,8 @@ class StrategicAI:
+         self.coordinated_transport = transport_coordination.enabled(state)
+         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
+         from . import fiscal
++        self.reserve_policy = state.extension.get('civic_affairs', {}).get('version') == 4
++        self.holdings = holdings
+         self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
+         # Let both sides concentrate on the remaining fronts once the map
+         # has consolidated. Earlier campaigns retain their wider priorities.
+@@ -207,6 +209,13 @@ class StrategicAI:
+                 need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
+             elif len(present) > 1:
+                 need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
++        if self.reserve_policy and present and not self.endgame and not transfer:
++            rival = self.state.cities.get(target)
++            if rival and rival.owner != 'neutral':
++                # Do not strip a provincial seat for a sortie even when the
++                # objective is its only enemy neighbour. Count actual soldiers.
++                fraction = 2 if city.owner in self.small_realms else 4
++                need = max(need, (sum(self.state.officers[i].troops for i in present) + fraction - 1) // fraction)
+         if transfer and 'domestic' in self.state.extension:
+             from .domestic import appointments
+             posts=appointments(self.state,city.owner)
+@@ -613,6 +622,12 @@ class StrategicAI:
+             # three legal armies. This keeps a large campaign's plan bounded.
+             required = max(self.settings['min_attack_troops'],
+                            (defend*self.settings['attack_ratio_percent']+99)//100)
++            if self.reserve_policy and not self.endgame and not priority and not joint and defend:
++                # Avoid costly consolidation wars against defended final seats.
++                # No immunity, extra troops or changes to battle resolution.
++                seats = self.holdings[target.owner]
++                if 0 < seats <= 2 and self.holdings[owner] > seats:
++                    required = max(required, (defend * (225 if seats == 1 else 175) + 99) // 100)
+             for size in range(1, limit+1):
+                 feasible = []
+                 for members in combinations(options[:6], size):
+diff --git a/source/remake/winter_supply.py b/source/remake/winter_supply.py
+index 4394864c6..9e398fe8d 100644
+--- a/source/remake/winter_supply.py
++++ b/source/remake/winter_supply.py
+@@ -29,7 +29,8 @@ def threatened(state):
+ def pressure(state, city, short):
+     """Review once at month opening. Small rosters are not a source of reinforcements."""
+     if state.day == 1 and state.extension.get('civic_affairs', {}).get('version') == 4:
+-        if len(city.roster.officer_ids) >= 9 and city.gold < 3 * payroll.monthly_due(state, city)['gold']:
++        months = 6 if len(city.roster.officer_ids) >= 20 else 3
++        if len(city.roster.officer_ids) >= 9 and city.gold < months * payroll.monthly_due(state, city)['gold']:
+             return True
+     if state.day != 1 or len(city.roster.officer_ids) < 12:
+         return False

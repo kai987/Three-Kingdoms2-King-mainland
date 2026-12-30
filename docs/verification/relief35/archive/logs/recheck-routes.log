@@ -1,0 +1,17 @@
+test_single_call_per_dated_leg_and_correct_reverse_denial (test_remake_seasonal_pay.SeasonalPay.test_single_call_per_dated_leg_and_correct_reverse_denial) ... ok
+test_batch_input_order_multiplicity_and_iterators_preserve_quotes (test_remake_supply_route_batch.SupplyRouteBatchTests.test_batch_input_order_multiplicity_and_iterators_preserve_quotes) ... ok
+test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes (test_remake_supply_route_batch.SupplyRouteBatchTests.test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes) ... ok
+test_direct_queries_share_adjacency_and_keep_parallel_link_order (test_remake_supply_route_batch.SupplyRouteBatchTests.test_direct_queries_share_adjacency_and_keep_parallel_link_order) ... ok
+test_filtered_graphs_share_only_physical_dated_legs (test_remake_supply_route_batch.SupplyRouteBatchTests.test_filtered_graphs_share_only_physical_dated_legs) ... ok
+test_ice_free_routes_expire_between_reads_even_on_the_same_tick (test_remake_supply_route_batch.SupplyRouteBatchTests.test_ice_free_routes_expire_between_reads_even_on_the_same_tick) ... ok
+test_multiple_targets_share_the_same_search_and_owner_access (test_remake_supply_route_batch.SupplyRouteBatchTests.test_multiple_targets_share_the_same_search_and_owner_access) ... ok
+test_native_winter_legs_are_batched_across_filtered_graphs (test_remake_supply_route_batch.SupplyRouteBatchTests.test_native_winter_legs_are_batched_across_filtered_graphs) ... ok
+test_phase_reuses_physical_legs_but_rechecks_access_and_weather (test_remake_supply_route_batch.SupplyRouteBatchTests.test_phase_reuses_physical_legs_but_rechecks_access_and_weather) ... ok
+test_phase_shares_weather_costs_across_scoped_calls (test_remake_supply_route_batch.SupplyRouteBatchTests.test_phase_shares_weather_costs_across_scoped_calls) ... ok
+test_qualified_route_batches_match_independent_queries_after_input_changes (test_remake_supply_route_batch.SupplyRouteBatchTests.test_qualified_route_batches_match_independent_queries_after_input_changes) ... ok
+test_strategic_queries_resume_search_and_recheck_transit (test_remake_supply_route_batch.SupplyRouteBatchTests.test_strategic_queries_resume_search_and_recheck_transit) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 19.068s
+
+OK

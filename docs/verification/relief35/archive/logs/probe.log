@@ -1,0 +1,22 @@
+207-09 18402 24 36 running 31.1
+55 tianshui {'gold': 40, 'grain': 80} {'stock': 2131, 'capacity': 3729, 'monthly_supply': 1243, 'last_restock_month': 2510, 'opening_stock': 1088, 'restocked': 1243, 'purchased': 200, 'sold': 0, 'overflow': 0}
+guangwei danger False gr 5206 free 2599 eligible 5206 need 749 excl False False 0 0
+nanan danger False gr 5127 free 2738 eligible 5127 need 706 excl False False 0 0
+tianshui danger False gr 0 free 0 eligible 0 need 3410 excl False False 0 23
+58 tianshui {'gold': 40, 'grain': 80} {'stock': 2742, 'capacity': 3657, 'monthly_supply': 1219, 'last_restock_month': 2511, 'opening_stock': 1693, 'restocked': 1219, 'purchased': 170, 'sold': 0, 'overflow': 0}
+guangwei danger False gr 4762 free 2522 eligible 4762 need 748 excl False False 0 0
+nanan danger False gr 4542 free 2566 eligible 4542 need 708 excl False False 0 0
+tianshui danger False gr 0 free 0 eligible 0 need 2912 excl False False 0 23
+61 tianshui {'gold': 40, 'grain': 80} {'stock': 3480, 'capacity': 3666, 'monthly_supply': 1222, 'last_restock_month': 2512, 'opening_stock': 2385, 'restocked': 1222, 'purchased': 127, 'sold': 0, 'overflow': 0}
+guangwei danger False gr 4251 free 2369 eligible 4251 need 759 excl False False 0 0
+nanan danger False gr 4399 free 2624 eligible 4399 need 713 excl False False 0 0
+tianshui danger False gr 0 free 0 eligible 0 need 2481 excl False False 0 23
+64 tianshui {'gold': 40, 'grain': 80} {'stock': 3312, 'capacity': 3432, 'monthly_supply': 1144, 'last_restock_month': 2513, 'opening_stock': 3211, 'restocked': 221, 'purchased': 120, 'sold': 0, 'overflow': 0}
+guangwei danger False gr 3916 free 2026 eligible 3916 need 759 excl False False 0 0
+nanan danger False gr 4559 free 3087 eligible 4559 need 740 excl False False 0 0
+tianshui danger False gr 0 free 0 eligible 0 need 2088 excl False False 0 23
+67 tianshui {'gold': 40, 'grain': 80} {'stock': 3564, 'capacity': 3564, 'monthly_supply': 1188, 'last_restock_month': 2514, 'opening_stock': 3222, 'restocked': 342, 'purchased': 0, 'sold': 0, 'overflow': 0}
+guangwei danger False gr 3957 free 2052 eligible 3957 need 767 excl False False 0 0
+nanan danger False gr 4490 free 2635 eligible 4490 need 745 excl False False 0 0
+tianshui danger False gr 6 free 6 eligible 6 need 1786 excl False False 0 23
+207-09 18402 24 66 complete 64.8

@@ -1,0 +1,601 @@
+diff --git a/source/remake/ai_garrison.py b/source/remake/ai_garrison.py
+index 9055444bc..949ebccc5 100644
+--- a/source/remake/ai_garrison.py
++++ b/source/remake/ai_garrison.py
+@@ -66,10 +66,11 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False,
+         spare = [k for k in ranked[:-6] if k not in held and k != governor
+                  and not state.officers[k].troops][:4]
+         if state.extension.get('civic_affairs', {}).get('version') == 4:
++            crisis = crisis or len(source.roster.officer_ids) >= 20
+             # Move unarmed staff before arrears. Always retain the last six,
+             # governor, council officers and all troops at their current post.
+             spare = [k for k in ranked[:-6] if k not in held and k != governor
+-                     and not state.officers[k].troops][:6]
++                     and not state.officers[k].troops][:(10 if crisis else 6)]
+     if not spare:
+         return False
+     policy = logistics._pool(state)['cities'][source.id]['policy']
+@@ -105,7 +106,10 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False,
+             cash, rations = winter_supply.posting_room(state, city, gold, grain)
+             left, food = min(left, cash), min(food, rations)
+         chosen = []
+-        for k in spare[:limit // 2 - count]:
++        room = limit // 2 - count
++        if crisis:
++            room = min(room, (len(source.roster.officer_ids) - count) // 2)
++        for k in spare[:room]:
+             pay, ration = payroll.wage_pair(state.officers[k])
+             if pay <= left and ration <= food:
+                 chosen.append(k)
+diff --git a/source/remake/ai_rally.py b/source/remake/ai_rally.py
+index a4e92f707..b8faf3dca 100644
+--- a/source/remake/ai_rally.py
++++ b/source/remake/ai_rally.py
+@@ -34,6 +34,7 @@ def stage(ai, front, opponent, gap, holdings, marching):
+         return False
+     ruler = state.extension['leaders'].get(owner)
+     choices = []
++    batch = {}
+     from . import staging_supply
+     with staging_supply.comparing_columns(game, state):
+         for donor in holdings:
+@@ -43,7 +44,7 @@ def stage(ai, front, opponent, gap, holdings, marching):
+             if not ids:
+                 continue
+             exposed = bool(ai.threat(donor, marching=marching))
+-            ai.reinforcement_quotes(donor, [front])
++            ai.rally_quotes(donor, front, batch)
+             for mode in ('land', 'fastest'):
+                 quote = ai.quote(donor, front, mode, adjacent=False)
+                 if not quote or any(leg.get('hazard') for leg in quote['routes']):
+diff --git a/source/remake/city_economy.py b/source/remake/city_economy.py
+index bbf0aa218..1d646387b 100644
+--- a/source/remake/city_economy.py
++++ b/source/remake/city_economy.py
+@@ -6,7 +6,7 @@ and rear-city frontier maintenance settles at the month rollover.
+ from copy import deepcopy
+ from heapq import heappop, heappush
+ 
+-from . import agriculture, economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
++from . import agriculture, economy_rules, farmland, grain_units, winter_agriculture, winter_climate, regional_hazards
+ from .route_hazards import route_allowed
+ from .route_network import effective
+ 
+@@ -154,7 +154,13 @@ def _normal_income(game, city_id, state, date, town):
+     if cache is not None:
+         from . import canals, seismic_belts
+         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
+-        key = ('income', city_id, workers, date[1] if 'cropland' in row else None, tier_at(game.catalog.data, city_id, *date),
++        # Only pasture has a seasonal physical yield here. Calendar weather,
++        # damage, posted taxes and the current recruitment cap are applied
++        # to a private copy after this lookup. The two host cities also lose
++        # their subordinate seat's base income at a dated administrative split.
++        season = farmland.season(date[1]) if city_id in farmland.GRAZING and 'cropland' in row else None
++        year = date[0] if city_id in ('yingchuan', 'wujun') else None
++        key = ('income', city_id, workers, season, year, tier_at(game.catalog.data, city_id, *date),
+                production_basis(game, state, city_id, row, town, farming=farming))
+         if key in cache:
+             return cache[key].copy()
+diff --git a/source/remake/civic_affairs.py b/source/remake/civic_affairs.py
+index 0b7f46072..73d52a2d8 100644
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -215,7 +215,8 @@ def mobilize(game, state):
+             debt = data["loans"].get(key, 0)
+             gold = 3 * due["gold"] + debt
+             grain = 3 * due["grain"]
+-            if city.gold < due["gold"] + debt or city.grain < due["grain"]:
++            lead = 2 if data["version"] == 4 else 1
++            if city.gold < lead * due["gold"] + debt or city.grain < lead * due["grain"]:
+                 needs.append((-debt, city.gold - due["gold"], key, gold, grain))
+             elif not debt and not accounts[key]["flow"]["due"] and not accounts[key]["hungry"]:
+                 keep, food = fiscal.floors(state, city, gold=100, grain=500, due=due)
+diff --git a/source/remake/diplomacy_ai.py b/source/remake/diplomacy_ai.py
+index e92b7466c..2ec807d35 100644
+--- a/source/remake/diplomacy_ai.py
++++ b/source/remake/diplomacy_ai.py
+@@ -81,12 +81,14 @@ def _gift(state, cities, target_cities, current, desired, *, game=None, multipli
+ def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_targets):
+     """Ask for an attack the ally can supply against one of our border rivals."""
+     state = ai.state
+-    if (target['id'] == state.player or ai.grain_outlook(target['id'])[0] is not None or not ai.budget
++    if (target['id'] == state.player or not ai.budget
+             or not command_books.can_spend(state, target['id'], 'depart')):
+         return None
+     eligible = [state.cities[key] for key in target['attack_cities']
+                 if state.cities[key].owner in enemy_owners and (target['id'], key) not in marches
+                 and (not historical_targets or key in historical_targets)]
++    if not eligible or ai.grain_outlook(target['id'])[0] is not None:
++        return None
+     ranked = sorted(((ai.attack_requirement(city), city.id, city) for city in eligible),
+                     key=lambda row: row[:2])
+     # Inspect the three easiest fronts. Route quotes are expensive in large campaigns.
+@@ -166,6 +168,29 @@ def orders(ai, owner, *, council=None):
+     powers = council.powers
+     own_borders = border_owners.get(owner, set())
+     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
++    # Reject rows that cannot yield an order in either food state before
++    # projecting a whole realm. Keep the original ordering and pricing pool.
++    recent = _recent_orders(state, owner)
++    candidates = []
++    for option in options['targets']:
++        target, actions = option['id'], option['actions']
++        neighbor = target in own_borders
++        protected = (target in historical_opponents.get(owner, set())
++                     or owner in historical_opponents.get(target, set()))
++        gift = (actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
++                and (owner, target) not in council.pending_gifts)
++        request = discretionary and actions['request_attack'] and (target, 'request_attack') not in recent
++        surrender = (actions['surrender'] and state.turn > SURRENDER_GRACE_TURNS
++                     and len(holdings[target]) <= SURRENDER_MAX_CITIES)
++        peaceful = (owner, target) not in hostile_pairs and (target, owner) not in hostile_pairs
++        treaty = discretionary and ((target != state.player and
++                  (actions.get('commerce') or actions.get('truce') and powers[target] > powers[owner]))
++                  or peaceful and (actions['alliance'] or gift))
++        if actions['return_captives'] or request or (neighbor and not protected and (surrender or treaty)):
++            candidates.append((option, protected, gift, request, surrender, peaceful))
++    if not candidates:
++        return []
++
+     proposals = []
+     runway, shortages = ai.grain_outlook(owner)
+     recovering = runway is not None
+@@ -181,16 +206,11 @@ def orders(ai, owner, *, council=None):
+     friendly = diplomacy.friendly(state)
+     strengths = (diplomacy.military_strengths(state)
+                  if diplomacy.modern(state) and any(row['score'] == 0 for row in options['targets']) else {})
+-    recent = _recent_orders(state, owner)
+-    for option in options['targets']:
++    for option, protected_front, can_gift, request, surrender, peaceful in candidates:
+         target, actions, score = option['id'], option['actions'], option['score']
+-        if target not in own_borders and (recovering or not (actions['return_captives'] or actions['request_attack'])):
++        if target not in own_borders and recovering:
+             continue
+         multiplier = diplomacy.gift_factor(state, owner, target, score, strengths=strengths)
+-        protected_front = (target in historical_opponents.get(owner, set())
+-                           or owner in historical_opponents.get(target, set()))
+-        can_gift = (actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
+-                    and (owner, target) not in council.pending_gifts)
+         if (discretionary and not recovering and actions.get('commerce') and target != state.player
+                 and not protected_front and target in own_borders):
+             add(3, target, 'commerce')
+@@ -201,8 +221,7 @@ def orders(ai, owner, *, council=None):
+                 add(1, target, 'truce', **payer)
+                 continue
+             if (discretionary and target in own_borders and not option['alliance']
+-                    and not protected_front and (owner, target) not in hostile_pairs
+-                    and (target, owner) not in hostile_pairs):
++                    and not protected_front and peaceful):
+                 if actions['alliance']:
+                     add(0, target, 'alliance', duration=TREATY_TURNS)
+                 elif can_gift and score < diplomacy.NORMAL:
+@@ -226,22 +245,20 @@ def orders(ai, owner, *, council=None):
+                     add(3, target, 'goodwill', **gift)
+                 # Do not propose a second gift for the same pair.
+                 can_gift = False
+-        if (actions['surrender'] and target in own_borders and not protected_front
+-                and not succession.refuses_diplomatic_surrender(state, target)
+-                and state.turn > SURRENDER_GRACE_TURNS and len(holdings[target]) <= SURRENDER_MAX_CITIES):
++        if (surrender and target in own_borders and not protected_front
++                and not succession.refuses_diplomatic_surrender(state, target)):
+             lost_city = any(key in state.cities and initial == target and state.cities[key].owner != target
+                             for key, initial in game.catalog.data['initial_owners'].items())
+             if lost_city or score < diplomacy.NORMAL:
+                 add(1, target, 'surrender')
+         if not discretionary:
+             continue
+-        if actions['request_attack'] and (target, 'request_attack') not in recent:
++        if request:
+             attack_city = _request_target(ai, option, own_borders, active, holdings[target],
+                                           historical_fronts.get(target, set()))
+             if attack_city:
+                 add(2, target, 'request_attack', attack_city=attack_city)
+-        if (protected_front or target not in own_borders
+-                or (owner, target) in hostile_pairs or (target, owner) in hostile_pairs):
++        if protected_front or target not in own_borders or not peaceful:
+             continue
+         common_rivals = {rival for rival in own_borders & border_owners.get(target, set())
+                          if powers[rival] >= max(powers[owner], powers[target])
+diff --git a/source/remake/fiscal.py b/source/remake/fiscal.py
+index cddafa5bd..3393a38a1 100644
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -311,7 +311,11 @@ def in_kind(game, state):
+                     civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
+                 if civic_version >= 3:
+                     from . import local_finance
++                    if civic_version == 4:
++                        local_finance.district_sales(state, accounts, payrolls, groups)
+                     local_finance.settle(game, state, accounts, payrolls, groups, garrison)
++                    if civic_version == 4:
++                        local_finance.family_rations(game, state, accounts, payrolls, groups, garrison)
+ 
+ 
+ def check_stipend(row, check):
+diff --git a/source/remake/local_finance.py b/source/remake/local_finance.py
+index ad0fe625a..68cfdb1a6 100644
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -26,6 +26,55 @@ def _buffer(game, state, key, row, monthly):
+     return 2 * monthly + peak
+ 
+ 
++def _raise_aid(state, keys, accounts, payrolls, needs, danger):
++    """Sell unreserved local goods for a linked household after ordinary clearing."""
++    from . import city_revenue
++    left = sum(needs.values())
++    raised = 0
++    for key in keys:
++        city, row = state.cities[key], accounts[key]
++        if (key in needs or key in danger or row['settlement']['covered'] or row['unpaid']
++                or row['hungry'] or row['debt'] or row['flow']['due']
++                or state.extension['civic_affairs']['loans'].get(key)
++                or state.extension['food']['cities'][key]['meal'].get('missing')
++                or city.gold < payrolls[key]['gold'] or city.grain < 3 * payrolls[key]['grain']):
++            continue
++        income = city_revenue.fund_shortfall(state, city, left)
++        row['flow']['raised'] += income
++        aid = min(income, left)
++        row['settlement']['paid'] += aid
++        city.gold -= aid
++        raised += aid
++        left -= aid
++        if not left:
++            break
++    if raised:
++        for key, amount in fiscal._shares(keys, needs, raised):
++            accounts[key]['settlement']['covered'] += amount
++
++
++def _claims(state, accounts, payrolls, keys):
++    needs = {}
++    for key in keys:
++        row, city = accounts[key], state.cities[key]
++        gap = payrolls[key]['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
++        if gap > 0 and not row['settlement']['paid'] and operations.allowed(state, city, 'payroll'):
++            needs[key] = gap
++    return needs
++
++
++def district_sales(state, accounts, payrolls, groups):
++    """Close cash claims before quoting grain. Never sell player stock."""
++    danger = None
++    for keys in groups:
++        if len(keys) > 1 and state.cities[keys[0]].owner not in ('neutral', state.player):
++            needs = _claims(state, accounts, payrolls, keys)
++            if needs:
++                if danger is None:
++                    danger = winter_supply.threatened(state)
++                _raise_aid(state, keys, accounts, payrolls, needs, danger)
++
++
+ def settle(game, state, accounts, payrolls, groups, garrison):
+     """Try local grain first. Families may collect surplus in kind in their district."""
+     counts = state.extension['civic_affairs']['counts']
+@@ -36,12 +85,7 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+     for keys in groups:
+         if state.cities[keys[0]].owner in ('neutral', state.player):
+             continue
+-        needs = {}
+-        for key in keys:
+-            row, city = accounts[key], state.cities[key]
+-            gap = payrolls[key]['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
+-            if gap > 0 and not row['settlement']['paid'] and operations.allowed(state, city, 'payroll'):
+-                needs[key] = gap
++        needs = _claims(state, accounts, payrolls, keys)
+         if not needs:
+             continue
+         if danger is None:
+@@ -103,12 +147,13 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+                 if spare > 0 and spare * rate >= batch:
+                     offers[key] = spare * rate // batch, rate
+ 
+-        # Cover whole gaps, smallest first. Each donor still has a 1/48 cap.
++        # Close small gaps first. V4 can pay part of the final claim from
++        # the same donor limits rather than abandoning the remaining budget.
+         budget = sum(n for n, _ in offers.values())
+         remaining = 0
+         for key in sorted(needs, key=lambda k: (needs[k], k)):
+-            amount = needs[key]
+-            if amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
++            amount = min(needs[key], budget) if budgeted else needs[key]
++            if not amount or amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
+                 break
+             accounts[key]['settlement']['covered'] += amount
+             budget -= amount
+@@ -157,3 +202,124 @@ def crowded_arrears(state, city):
+     unpaid = state.extension.get('payroll', {}).get('shortfalls', {})
+     return len(unpaid) >= 30 and sum(
+         unpaid.get(str(i), {}).get('owner') == city.owner for i in city.roster.officer_ids) >= 30
++
++
++def family_rations(game, state, accounts, payrolls, groups, garrison):
++    """One final, in-district household draw after local purchases and stipends.
++
++    Only the recipient's pay receipt changes. No field supply, portable cargo,
++    sales revenue, credit line or younger lot appears in the short city.
++    """
++    danger = None
++    for keys in groups:
++        if len(keys) < 2 or state.cities[keys[0]].owner in ('neutral', state.player):
++            continue
++        needs = {}
++        for key in keys:
++            due = payrolls[key]['grain']
++            if not due:
++                continue
++            short = due + accounts[key]['stipend'].get('grain', 0) - grain_rotation.payable(state, state.cities[key])
++            if short > 0:
++                needs[key] = min(short, due)
++        if not needs:
++            continue
++        if danger is None:
++            danger = winter_supply.threatened(state)
++        # Exclude besieged nodes, including as intermediate collection points.
++        safe = set(keys) - danger
++        if not safe.intersection(needs):
++            continue
++        if garrison is None:
++            garrison = city_economy.garrison_grain(game, state)
++        districts = (keys,) if len(safe) == len(keys) else fiscal.districts(game, state, safe)
++        for district in districts:
++            left = sum(needs.get(k, 0) for k in district)
++            if not left:
++                continue
++            drawn = 0
++            for key in district:
++                row, city = accounts[key], state.cities[key]
++                if (key in needs or row['hungry'] or row['debt'] or row['unpaid']
++                        or row['flow']['due'] or row['flow']['payGrain']
++                        or state.extension['food']['cities'][key]['meal'].get('missing')
++                        or row['history'] and row['history'][-1]['hungry']):
++                    continue
++                town = city_economy.town_level(game, state, key)
++                people = state.extension['city_development']['cities'][key]['population']
++                own = payrolls[key]['grain'] + row['stipend'].get('grain', 0)
++                monthly = (city_economy.civilian_grain(people, town, state=state)
++                           + garrison.get(key, 0) + payrolls[key]['grain'])
++                # Strategic reserves can already include future meals.
++                # Protect both floors without earmarking the same grain twice.
++                free = (min(strategic_granary.available(state, city), city.grain - 6 * monthly)
++                        - fiscal.commitments(state, city)[1] - own)
++                amount = min(left, free, grain_rotation.payable(state, city) - own)
++                if amount <= 0:
++                    continue
++                grain_rotation.take(state, city, amount, 'pay')
++                city.grain -= amount
++                row['settlement']['grain_drawn'] = amount
++                drawn += amount
++                left -= amount
++                if not left:
++                    break
++            if drawn:
++                for key, qty in fiscal._shares(district, needs, drawn):
++                    if qty:
++                        accounts[key]['settlement']['grain_covered'] = qty
++            if left and len(district) > 1:
++                _market_rations(game, state, district, accounts, payrolls, needs)
++
++
++def _market_rations(game, state, district, accounts, payrolls, needs):
++    """Pay a local merchant directly from safe district treasuries.
++
++    Only the residual grain claim can be purchased. Do not spend the last
++    two payrolls or open a second loan. Keep one market restock for meals.
++    """
++    from . import grain_market, public_granary
++    offers = {}
++    for key in district:
++        city, row = state.cities[key], accounts[key]
++        if (key in needs or row['unpaid'] or row['hungry'] or row['flow']['due'] or row['debt']
++                or row['settlement']['covered'] or state.extension['civic_affairs']['loans'].get(key)
++                or state.extension['food']['cities'][key]['meal'].get('missing')):
++            continue
++        keep = fiscal.commitments(state, city)[0] + 2 * payrolls[key]['gold'] + 10
++        if city.gold > keep:
++            offers[key] = city.gold - keep
++    budget = sum(offers.values())
++    spent = 0
++    for key in district:
++        if spent == budget:
++            break
++        if key not in needs:
++            continue
++        row, city = accounts[key], state.cities[key]
++        gap = needs[key] - row['settlement'].get('grain_covered', 0)
++        market = grain_market.row(state, key)
++        if gap <= 0 or not market or market['stock'] <= market['monthly_supply']:
++            continue
++        qty = min(gap, market['stock'] - market['monthly_supply'], public_granary.room(game, state, city))
++        if grain_rotation.ledger(state):
++            lots = grain_rotation.ledger(state)['cities'][key]['market']
++            now = grain_rotation.month(state)
++            qty = min(qty, sum(n for date, _, n in lots if now-date < 24))
++        town = city_economy.town_level(game, state, key)
++        rate = facilities.market_rate(game, town, 'buy', state.month, state=state, city=key)
++        batch = facilities._rule(game, 'trade_batch_grain')
++        qty = min(qty, (budget - spent) * batch // rate)
++        if qty <= 0:
++            continue
++        cost = (qty * rate + batch - 1) // batch
++        grain_market.transfer(state, key, 'buy', qty, gold=cost, rate=rate, channel='payroll')
++        city.grain += qty
++        row['flow']['payGrain'] += qty
++        row['flow']['payCost'] += cost
++        row['flow']['payAid'] += cost
++        spent += cost
++    if spent:
++        for key, value in fiscal._shares(district, offers, spent):
++            state.cities[key].gold -= value
++            accounts[key]['flow']['paySent'] += value
+diff --git a/source/remake/payroll.py b/source/remake/payroll.py
+index 2fe059c31..0e3c30fba 100644
+--- a/source/remake/payroll.py
++++ b/source/remake/payroll.py
+@@ -94,10 +94,12 @@ def pay_city(state, city, previous, shortfalls):
+     # counts toward the receipt, never toward treasury cash.
+     stipend = (state.extension['taxation']['cities'][city.id]['stipend']
+                if 'fiscal_balance' in state.extension else {})
++    family = 0
+     credit = stipend.get('gold', 0)
+     if state.extension.get('fiscal_balance') in (2, 3, 4):
+         bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
+         credit += bill.get('covered', 0)
++        family = bill.get('grain_covered', 0)
+         available['gold'] -= bill.get('issued', 0)
+     extra = stipend.get('grain', 0)
+     if grain_rotation.ledger(state):
+@@ -105,6 +107,10 @@ def pay_city(state, city, previous, shortfalls):
+     if (available['gold'] < 0 or credit > totals['gold']-available['gold']
+             or extra > city.grain-available['grain']):
+         raise ValueError('Stale payroll quote')
++    if family:
++        if family > totals['grain'] - available['grain']:
++            raise ValueError('Stale district ration quote')
++        available['grain'] += family
+     available['gold'] += credit
+     prefix = dict(gold=0, grain=0)
+     receipts = {}
+@@ -124,8 +130,9 @@ def pay_city(state, city, previous, shortfalls):
+             shortfalls[key] = row
+         receipts[officer.runtime_id] = row
+     city.gold -= available['gold'] - credit
+-    grain_rotation.take(state, city, available['grain'] + extra, 'pay')
+-    city.grain -= available['grain'] + extra
++    local = available['grain'] - family + extra
++    grain_rotation.take(state, city, local, 'pay')
++    city.grain -= local
+     return receipts
+ 
+ 
+diff --git a/source/remake/realm_support.py b/source/remake/realm_support.py
+index 606560864..26f26d852 100644
+--- a/source/remake/realm_support.py
++++ b/source/remake/realm_support.py
+@@ -67,6 +67,8 @@ def retreat(game, state, target, attacker):
+             if room:
+                 exposed, money, stores = room[c.id]
+                 gap = max(0, 3*(cost['gold']+gold)-money) + max(0, 3*(cost['grain']+grain)-stores)
++                if state.extension['civic_affairs']['version'] == 4 and c.owner != state.player:
++                    return (count >= limit, exposed, count >= limit // 2, gap, count, c.id)
+                 return (count >= limit, exposed, gap, count, c.id)
+             # Keep the incoming seats free if another legal refuge exists.
+             return (count >= limit, count >= limit // 2, c.grain < cost['grain'] + grain,
+diff --git a/source/remake/strategic_ai.py b/source/remake/strategic_ai.py
+index 1cc2e602d..706b08200 100644
+--- a/source/remake/strategic_ai.py
++++ b/source/remake/strategic_ai.py
+@@ -55,6 +55,7 @@ class StrategicAI:
+         self.settings = get_settings(state)
+         self.budget = attack_budget(campaign.catalog, state)
+         self.quotes = {}
++        self.rally_trees = {}
+         self.neighbor_ids = {}
+         self.support_checked = set()
+         self.front_supply_checked = set()
+@@ -76,6 +77,8 @@ class StrategicAI:
+         self.coordinated_transport = transport_coordination.enabled(state)
+         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
+         from . import fiscal
++        self.reserve_policy = state.extension.get('civic_affairs', {}).get('version') == 4
++        self.holdings = holdings
+         self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
+         # Let both sides concentrate on the remaining fronts once the map
+         # has consolidated. Earlier campaigns retain their wider priorities.
+@@ -207,6 +210,13 @@ class StrategicAI:
+                 need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
+             elif len(present) > 1:
+                 need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
++        if self.reserve_policy and present and not self.endgame and not transfer:
++            rival = self.state.cities.get(target)
++            if rival and rival.owner != 'neutral':
++                # Do not strip a provincial seat for a sortie even when the
++                # objective is its only enemy neighbour. Count actual soldiers.
++                fraction = 2 if city.owner in self.small_realms else 4
++                need = max(need, (sum(self.state.officers[i].troops for i in present) + fraction - 1) // fraction)
+         if transfer and 'domestic' in self.state.extension:
+             from .domestic import appointments
+             posts=appointments(self.state,city.owner)
+@@ -245,6 +255,38 @@ class StrategicAI:
+                                                       source.owner, mode, adjacent=adjacent, officers=officers, stores=stores)
+         return self.quotes[key]
+ 
++    def rally_quotes(self, source, target, batch):
++        """Read-only comparison, before any officer selection or transfer.
++
++        These are standard army quotes. Rebuild permission and graph inputs
++        at the first query of each rally. A shared search survives only for
++        the same dated graph, access set, profile, origin and route mode.
++        """
++        from . import route_network, terrain_march
++        game, state = self.game, self.state
++        phase = getattr(game, '_ai_routes', None)
++        if not (state.extension.get('terrain_march') and phase and phase[0] is game.catalog.data):
++            self.reinforcement_quotes(source, [target])
++            return
++        if (source.id == target.id or source.id not in state.cities or target.id not in state.cities
++                or state.cities[target.id].owner != source.owner):
++            for mode in ('land', 'fastest'):
++                self.quotes[source.id, target.id, source.owner, mode, False, state.year, state.month] = None
++            return
++        if not batch:
++            permitted = historical_campaigns.transit_owners(state, source.owner)
++            access = frozenset(key for key, c in state.cities.items() if c.owner in permitted)
++            denied = route_network.denied(game, state, source.owner, permitted=permitted)
++            graph = game._python_route_graph(state, denied=denied, profile=terrain_march.STANDARD)
++            namespace = graph[1].setdefault('rally_tree_key', object())
++            trees = self.rally_trees.setdefault((namespace, access), {})
++            batch.update(graph=graph, trees=trees, access=access)
++        for mode in ('land', 'fastest'):
++            key = source.id, target.id, source.owner, mode, False, state.year, state.month
++            routes = game._supply_tree_quotes(batch['trees'], batch['graph'], batch['access'],
++                                               source.id, {target.id}, mode)
++            self.quotes[key] = routes.get(target.id)
++
+     def reinforcement_quotes(self, source, targets):
+         from . import ai_core
+         if not targets or self.state.extension.get('terrain_march') or not ai_core.enabled():
+@@ -613,6 +655,12 @@ class StrategicAI:
+             # three legal armies. This keeps a large campaign's plan bounded.
+             required = max(self.settings['min_attack_troops'],
+                            (defend*self.settings['attack_ratio_percent']+99)//100)
++            if self.reserve_policy and not self.endgame and not priority and not joint and defend:
++                # Avoid costly consolidation wars against defended final seats.
++                # No immunity, extra troops or changes to battle resolution.
++                seats = self.holdings[target.owner]
++                if 0 < seats <= 2 and self.holdings[owner] > seats:
++                    required = max(required, (defend * (225 if seats == 1 else 175) + 99) // 100)
+             for size in range(1, limit+1):
+                 feasible = []
+                 for members in combinations(options[:6], size):
+diff --git a/source/remake/taxation.py b/source/remake/taxation.py
+index 957901893..2af1bf4c4 100644
+--- a/source/remake/taxation.py
++++ b/source/remake/taxation.py
+@@ -390,7 +390,11 @@ def validate(game,state):
+                     check(grain_flow.valid(state,r['flow']))
+                 if fiscal.revised(state, 2):
+                     bill = r['settlement']
+-                    check(type(bill) is dict and set(bill)=={'paid','covered','issued'}
++                    check(type(bill) is dict)
++                    extra = bill.keys() - {'paid', 'covered', 'issued'}
++                    check(not extra or (state.extension.get('civic_affairs', {}).get('version') == 4
++                          and extra in ({'grain_drawn'}, {'grain_covered'}) and all(bill[k] for k in extra)))
++                    check({'paid', 'covered', 'issued'} <= bill.keys()
+                           and all(nat(value) for value in bill.values())
+                           and bill['issued'] <= r['stipend'].get('gold', 0)
+                           and not (bill['covered'] and (bill['paid'] or bill['issued'])))
+diff --git a/source/remake/winter_supply.py b/source/remake/winter_supply.py
+index 4394864c6..9e398fe8d 100644
+--- a/source/remake/winter_supply.py
++++ b/source/remake/winter_supply.py
+@@ -29,7 +29,8 @@ def threatened(state):
+ def pressure(state, city, short):
+     """Review once at month opening. Small rosters are not a source of reinforcements."""
+     if state.day == 1 and state.extension.get('civic_affairs', {}).get('version') == 4:
+-        if len(city.roster.officer_ids) >= 9 and city.gold < 3 * payroll.monthly_due(state, city)['gold']:
++        months = 6 if len(city.roster.officer_ids) >= 20 else 3
++        if len(city.roster.officer_ids) >= 9 and city.gold < months * payroll.monthly_due(state, city)['gold']:
+             return True
+     if state.day != 1 or len(city.roster.officer_ids) < 12:
+         return False

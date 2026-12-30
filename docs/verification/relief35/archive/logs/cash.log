@@ -1,0 +1,66 @@
+207-09 18402 24 36 running 52.3
+209-06 18402 24 36 running 56.0
+207-09 18402 24 72 running 114.7
+209-06 18402 24 72 running 127.6
+207-09 18402 24 108 running 198.6
+209-06 18402 24 108 running 217.8
+207-09 18402 24 144 running 308.3
+209-06 18402 24 144 running 346.4
+207-09 18402 24 180 running 459.5
+207-09 18402 24 180 complete 461.7
+209-06 18402 24 180 running 491.9
+209-06 18402 24 180 complete 494.5
+209-06 20810 24 36 running 56.8
+210-11 18402 24 36 running 61.5
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/campaign.py", line 1015, in command
+    civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 642, in synchronize
+    settle_payroll(campaign, state)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 478, in settle_payroll
+    receipts = payroll.pay_city(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 67, in observed
+    receipts = original(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/trade34/run.py", line 33, in observe
+    receipts = pay(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/payroll.py", line 109, in pay_city
+    raise ValueError('Stale payroll quote')
+ValueError: Stale payroll quote
+210-11 18402 24 38 error 67.4
+209-06 20810 24 72 running 139.7
+210-11 20810 24 36 running 61.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 135, in run
+    observe(session, doc, billed, checkpoint)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 88, in observe
+    game.command('observe_turn', {}, game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/campaign.py", line 1015, in command
+    civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 642, in synchronize
+    settle_payroll(campaign, state)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/civil_staff.py", line 478, in settle_payroll
+    receipts = payroll.pay_city(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 67, in observed
+    receipts = original(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/trade34/run.py", line 33, in observe
+    receipts = pay(state, city, previous, shortfalls)
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/relief35/cash/source/remake/payroll.py", line 109, in pay_city
+    raise ValueError('Stale payroll quote')
+ValueError: Stale payroll quote
+210-11 20810 24 41 error 73.6
+209-06 20810 24 108 running 257.8
+209-06 20810 24 144 running 396.8
+209-06 20810 24 180 running 546.9
+209-06 20810 24 180 complete 549.2

@@ -1,0 +1,22 @@
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -331,7 +331,8 @@
+         if due['gold'] < 100:
+             continue
+         city, row = state.cities[key], accounts[key]
+-        claim = due['gold'] - city.gold - row['stipend'].get('gold', 0) - row['settlement']['covered']
++        credit = row['stipend'].get('gold', 0) + row['settlement']['covered']
++        claim = due['gold'] - city.gold - credit
+         if (claim <= 0 or city.owner in ('neutral', state.player)
+                 or not operations.allowed(state, city, 'payroll')):
+             continue
+@@ -341,6 +342,9 @@
+         for good in sorted(offers, key=offers.get, reverse=True):
+             if good not in ('tea', 'spice', 'silk', 'brocade'):
+                 continue
++            # An already pledged in-kind allowance cannot be paid twice.
++            if credit and offers[good] > claim:
++                continue
+             income = city_revenue._post_sale(state, city, good, offers[good])
+             row['flow']['raised'] += income
+             operations.record_sale(state, city, 'payroll', good)
