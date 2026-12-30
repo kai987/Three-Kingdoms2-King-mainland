@@ -242,7 +242,7 @@ def _reserved_books(state, owner):
                and state.cities[row['source']].owner == owner)
 
 
-def run(game, state, owner, phase):
+def run(game, state, owner, phase, *, idle_plans=None):
     if (not enabled(state) and not shadowing(state) or state.phase != 'ai'
             or owner in (state.player, 'neutral') or 'logistics' not in state.extension):
         return False
@@ -256,8 +256,8 @@ def run(game, state, owner, phase):
     if state.extension.get(FIELD) in RECOVERY_VERSIONS:
         if phase == 'urgent' and seismic_belts.seasonal(state):
             with transport_capacity.urgent_relief():
-                return _run_recovery(game, state, owner, phase)
-        return _run_recovery(game, state, owner, phase)
+                return _run_recovery(game, state, owner, phase, idle_plans)
+        return _run_recovery(game, state, owner, phase, idle_plans)
     support = {} if shadow else state.extension[POOL]['support'].get(owner, {})
     goals = support['goals'] if support.get('turn') == state.turn else {}
     limit = PHASES[phase]
@@ -393,7 +393,7 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
     return False
 
 
-def _run_recovery(game, state, owner, phase):
+def _run_recovery(game, state, owner, phase, idle_plans=None):
     ledger = state.extension[POOL]
     efficient = ledger['efficiency']
     features = ledger['features']
@@ -501,6 +501,11 @@ def _run_recovery(game, state, owner, phase):
         if not changed:
             work['pruned_demands'] += len(actionable) - len(checked)
             break
+    # Hand the unmodified quote directly to the next reader only if we
+    # never entered candidate selection. Even a refused order can reprice
+    # the market. Instrumented schedulers keep their independent reads.
+    if idle_plans is not None and not actionable and not work['committed'] and recorder is None:
+        idle_plans[owner] = plan
     previous = ledger['summaries'].get(owner, {})
     ledger['summaries'][owner] = dict(
         turn=state.turn, urgent=sum(row.priority <= 2 and row.remaining > 0 for row in demands),

@@ -919,11 +919,12 @@ def prioritize_grain(game, state, owner, outlook=None, *, economy_plan=None):
             if strategic:
                 from . import granary_planning
                 granary_planning.refresh_reserves(game, state, owner, plan)
-            _, shortages = plan.outlook(state)
+            outlook = plan.outlook(state)
+            shortages = outlook[1]
             later = {key: row for key, row in shortages.items() if row.zero_in > grain_relief.WARNING_TURNS}
             if later:
                 grain_relief.invest(game, state, owner, (None, later))
-            return plan.outlook(state)
+            return outlook
         if strategic:
             urgent = plan.shortages(state,within=1)
             if urgent and any(row['bought'] for row in grain_dispatch.recover(game,state,owner,plan,only=urgent)):
@@ -1091,15 +1092,18 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     priority_fronts = priority_fronts or {}
     coordinated = (automatic and state.phase == 'ai' and owner not in (state.player, 'neutral')
                    and transport_coordination.enabled(state))
+    idle = {}
     if coordinated:
-        transport_coordination.run(game, state, owner, 'followup')
+        transport_coordination.run(game, state, owner, 'followup', idle_plans=idle)
     if automatic and owner != state.player:
         from . import city_development
-        city_development.stabilize(game, state, owner)
+        if city_development.stabilize(game, state, owner):
+            idle.clear()
     strategic = strategic_granary.enabled(state)
     planned = (logistics_strategy.enabled(state) or strategic) and owner not in (state.player, 'neutral')
-    economy_plan = (faction_economy.plan(game, state, owner, granary=strategic, coordinated=coordinated)
-                    if planned or coordinated else None)
+    economy_plan = idle.get(owner)
+    if economy_plan is None and (planned or coordinated):
+        economy_plan = faction_economy.plan(game, state, owner, granary=strategic, coordinated=coordinated)
     if economy_plan is not None:
         outlook = economy_plan.outlook(state)
         if logistics_strategy.enabled(state, logistics_strategy.GARRISON):

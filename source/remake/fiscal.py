@@ -226,7 +226,8 @@ def in_kind(game, state):
     from . import city_revenue, grain_security
     clearing = grain_security.enabled(state)
     payrolls = {}
-    adaptive = state.extension.get('civic_affairs', {}).get('version') == 2
+    civic_version = state.extension.get('civic_affairs', {}).get('version', 0)
+    adaptive = civic_version >= 2
     consumption = {}
     garrison = None
     with strategic_granary.quote_commitments(state):
@@ -301,6 +302,9 @@ def in_kind(game, state):
                 civic_affairs.bridge(state, accounts, payrolls)
                 if consumption:
                     civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
+                if civic_version == 3:
+                    from . import local_finance
+                    local_finance.settle(game, state, accounts, payrolls, groups, garrison)
 
 
 def check_stipend(row, check):

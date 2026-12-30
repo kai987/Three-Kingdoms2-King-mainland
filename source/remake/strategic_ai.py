@@ -560,6 +560,12 @@ class StrategicAI:
         return historical_campaigns.priority_targets(self.state, owner, targets)
 
     def objective(self, owner, preferred=None):
+        # Neither evaluating columns nor ranking destinations commits orders.
+        from .travel import reading_marches
+        with reading_marches(self.game, self.state):
+            return self._objective(owner, preferred)
+
+    def _objective(self, owner, preferred):
         from . import dynamic_diplomacy
         approaches = self.attack_approaches(owner)
         targets = sorted(approaches)
@@ -1271,12 +1277,15 @@ def run(campaign, state, payload):
             continue
         if city.owner in offensive_fronts:
             continue
+        idle = {}
         if ai.coordinated_transport or shadow and city.owner not in shadow_done:
-            transport_coordination.run(campaign, state, city.owner, 'urgent')
+            transport_coordination.run(campaign, state, city.owner, 'urgent', idle_plans=idle)
             if shadow:
                 shadow_done.add(city.owner)
         if not command_books.can_spend(state,city.owner):
             continue
+        if city.owner in idle and city.owner not in relief_done:
+            ai.economy_plans[city.owner] = idle[city.owner]
         if not ai.coordinated_transport and logistics_strategy.staging(state) and city.owner not in escort_checked:
             from . import escort_planning
             escort_checked.add(city.owner)
@@ -1286,11 +1295,15 @@ def run(campaign, state, payload):
                     ai.grain_outlooks.pop(city.owner,None)
         outlook = ai.grain_outlook(city.owner)
         if (ai.v21 or ai.granary or ai.coordinated_transport) and has_domestic and city.owner not in relief_done:
+            # Coordinated relief without a shortage only retags the same
+            # physical stock. Requests or investments require a new quote.
+            repriced = not (ai.coordinated_transport and (ai.v21 or ai.granary)) or bool(outlook[1])
             outlook = prioritize_grain(campaign, state, city.owner, outlook,
                                         economy_plan=ai.economy_plan(city.owner))
             relief_done.add(city.owner)
             ai.grain_outlooks[city.owner] = outlook
-            ai.economy_plans.pop(city.owner, None)
+            if repriced:
+                ai.economy_plans.pop(city.owner, None)
             if outlook[1]:
                 from . import friendly_trade
                 if friendly_trade.emergency_purchase(ai, city.owner, outlook[1]):

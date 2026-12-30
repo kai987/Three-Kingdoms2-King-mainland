@@ -1,0 +1,5 @@
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -96 +96 @@
+-            if amount > min(budget, payroll.CLERK_GOLD):
++            if amount > min(budget, 4 * payroll.CLERK_GOLD):

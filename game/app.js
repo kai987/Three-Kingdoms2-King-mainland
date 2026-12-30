@@ -6,7 +6,7 @@ let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDeve
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
 let localHan=globalThis.location?.hash==='#prefectures', historicalWomen=localHan;
-let historicRoads=globalThis.location?.hash==="#roads", farmMode=localHan?30:0, realmSupport=false, winterSupply=false, civicTrial=false, adaptivePayroll=false, familyMode='off', terrainMarch=true, landTrial=false;
+let historicRoads=globalThis.location?.hash==="#roads", farmMode=localHan?30:0, realmSupport=false, winterSupply=false, civicTrial=false, adaptivePayroll=false, localFinance=false, familyMode='off', terrainMarch=true, landTrial=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -1146,7 +1146,8 @@ function selectFaction(){
   <label id="support-settings" hidden>${battleText('協餉與守備（試行）','俸給支援と守備（試行）')}
    <select id="realm-support"><option value="off">${battlePlain('關閉','無効')}</option><option value="on" ${realmSupport&&!winterSupply?'selected':''}>${battlePlain('跨城協餉、分流敗軍、小勢力留守','都市間の俸給支援・退却先の分散・小勢力の守備')}</option><option value="winter" ${winterSupply&&!civicTrial?'selected':''}>${battlePlain('協餉守備＋提前運糧、調防與守城保俸','俸給支援・守備＋早期輸送・転属・籠城支援')}</option>
     <option value="civic" ${civicTrial&&!adaptivePayroll?'selected':''}>${battlePlain('冬運保俸＋跨區押運、孤城借餉與兵變','冬季輸送・広域輸送・孤城の借入・武将の反乱')}</option>
-    <option value="adaptive" ${adaptivePayroll?'selected':''}>${battlePlain('民政試行＋AI 春夏餘糧折俸','民政試行＋AIの春夏の余剰穀物による代給')}</option></select>
+    <option value="adaptive" ${adaptivePayroll&&!localFinance?'selected':''}>${battlePlain('民政試行＋AI 春夏餘糧折俸','民政試行＋AIの春夏の余剰穀物による代給')}</option>
+    <option value="local" ${localFinance?'selected':''}>${battlePlain('彈性折俸＋AI 地方保俸與跨城分糧','柔軟な代給＋AIの地域別俸給確保と都市間の現物支給')}</option></select>
    <span id="civic-note" class="small" hidden>${battleText('一併啟用家族與人際關係。其他勢力可主動往來、調整婚姻。低忠武將可能嘩變，預警後有一個月可安撫。','家族と人間関係も有効になります。他勢力は交流や婚姻の見直しを行います。忠誠が低い武将は反乱を起こす恐れがあり、警告から一か月の猶予があります。')}</span>
   </label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
@@ -1306,7 +1307,8 @@ function selectFaction(){
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
   const setSupport=value=>{
    realmSupport=value!=='off';
-   adaptivePayroll=value==='adaptive';
+   localFinance=value==='local';
+   adaptivePayroll=localFinance||value==='adaptive';
    civicTrial=adaptivePayroll||value==='civic';
    winterSupply=civicTrial||value==='winter';
    selectFood();
@@ -1353,7 +1355,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(farmMode>=30?{public_granary_version:2}:{}),...(localHan?{han_autonomy:true}:{}),...(historicalWomen?{historical_women:true}:{}),...(historicRoads?{historic_roads:true}:{}),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&adaptivePayroll?{adaptive_payroll:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(farmMode>=30?{public_granary_version:2}:{}),...(localHan?{han_autonomy:true}:{}),...(historicalWomen?{historical_women:true}:{}),...(historicRoads?{historic_roads:true}:{}),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&localFinance?{local_finance:true}:{}),...(farmMode>=28&&adaptivePayroll?{adaptive_payroll:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     GameStrategy.clearPreferences();
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();

@@ -38,20 +38,28 @@ COUNTERS = (
 RELIEF_COUNTERS = ("in_kind_cities", "in_kind_grain", "in_kind_credit")
 
 
-def configure(state, *, adaptive=False):
+LOCAL_COUNTERS = ("district_grants", "district_grain", "district_gold")
+
+
+def _counters(version):
+    return COUNTERS + (RELIEF_COUNTERS if version >= 2 else ()) + (LOCAL_COUNTERS if version == 3 else ())
+
+
+def configure(state, *, adaptive=False, local=False):
     from .errors import GameError
 
     if not winter_supply.enabled(state) or not officer_bonds.graph(state):
         raise GameError("民政試行需啟用冬運保俸及家族人際關係。")
+    version = 3 if local else 2 if adaptive else 1
     state.extension[FIELD] = dict(
-        version=2 if adaptive else 1,
+        version=version,
         loans={},
         warnings={},
         cooldown={},
         reviewed=-1,
         mobilized=-1,
         unrest=-1,
-        counts=dict.fromkeys(COUNTERS + (RELIEF_COUNTERS if adaptive else ()), 0),
+        counts=dict.fromkeys(_counters(version), 0),
     )
 
 
@@ -69,12 +77,12 @@ def validate(game, state):
         and set(data)
         == {"version", "loans", "warnings", "cooldown", "reviewed", "mobilized", "unrest", "counts"}
     )
-    valid(type(data["version"]) is int and data["version"] in (1, 2))
+    valid(type(data["version"]) is int and data["version"] in (1, 2, 3))
     for key in ("loans", "warnings", "cooldown", "counts"):
         valid(type(data[key]) is dict)
     for key in ("reviewed", "mobilized", "unrest"):
         valid(type(data[key]) is int and -1 <= data[key] <= now)
-    valid(data["counts"].keys() == set(COUNTERS + (RELIEF_COUNTERS if data["version"] == 2 else ())))
+    valid(data["counts"].keys() == set(_counters(data["version"])))
     valid(all(type(n) is int and 0 <= n <= 10**12 for n in data["counts"].values()))
     valid(data["loans"].keys() <= state.cities.keys())
     valid(all(type(n) is int and 0 < n <= 10**8 for n in data["loans"].values()))
