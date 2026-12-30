@@ -4613,7 +4613,7 @@ function initialStatDescription(p,runtime){
   return `<section class="person-initial-stats" data-initial-stat-source="${escapeHtml(p.person_id)}" data-locale-only="${language}" data-l10n-native="${language}">${armyLine}<p>${ja?'初期体力':'初始體力'} <strong data-initial-health="${health}">${health}</strong> · ${ja?'体力上限':'體力上限'} <strong data-health-maximum="${maximum}">${maximum}</strong> · ${ja?'適性':'適性'} ${affinity[index]}。</p>${runtime?`<p>${ja?'現在の体力':'目前體力'} <span data-current-health>${runtime.health}</span> · ${ja?'現在の忠誠':'目前忠誠'} <span data-current-loyalty>${currentLoyalty}</span>。</p>`:''}<p class="small">${source?(ja?'初期体力は原作の公開能力表を転記した値です。':'初始體力採公開原版能力表的轉寫值。'):(ja?'体力の資料が未対応のため、本作の初期値80を使います。':'體力資料尚未對應，採本作初始值80。')}${ja?'上限は従来の設定と初期体力の大きい方を使う本作の設定で、原作の最大体力を表す値ではありません。':'上限採原有上限與初始體力的較大值，是本作設定，不代表原版最大體力。'}</p>${source?`<p>${ja?'原作資料の忠誠':'原版來源表的忠'} <strong data-source-loyalty>${escapeHtml(sourceLoyalty)}</strong>${sourceFaction?` · ${ja?'資料の所属':'來源勢力'} ${escapeHtml(GameI18n.t(sourceFaction,language))}`:''}。</p>`:''}<p class="small">${ja?'初登場時の忠誠は、原作資料で数値と対応勢力が確認でき、同じ勢力に属する場合だけその値を使います。他勢力や資料の「--」の基準値は80、在野は0、現在の君主は「--」です。確認済みの親族・信頼関係があれば、本作の任用時の忠誠基準を別途適用します。登用・勧誘・捕虜の所属変更は人事ルールで計算し、同勢力内の移動とロードでは体力・忠誠を初期化しません。':'首次登場時，只有來源表的忠為數值且明確對應本局同一勢力時才採該值。其他勢力或來源表「--」的基準值採80，在野為0；目前君主顯示「--」。如有已核實的親緣或信任關係，再依本作任用忠誠基準處理。登用、勸誘與俘虜轉屬依人事規則計算；同勢力移動及讀檔不會重置體力與忠誠。'}</p></section>`;
  }).join('');
 }
-function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
+function showPerson(id,{back=showLibrary,fromCity=false,fromList=false,fromTree=false}={}){
  const p=view.catalog.library?.find(x=>x.id===id),runtime=view.game?.officers?.[id];
  const current=view.game?Object.values(view.game.cities).find(c=>c.roster.officer_ids.includes(id))?.id:null;
  if(!p){
@@ -4624,7 +4624,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
    (typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):'')+
    personRosterStats(runtime,isRuler(id))+
    `<p>${battleText('當前戰局','現在の戦役')} · ${escapeHtml(faction(runtime.faction_id))}${current?' · '+escapeHtml(cityName(current)):''}</p>`,
-   {back,fromCity,fromList});
+   {back,fromCity,fromList,fromTree});
   return;
  }
  const a=p.era_assignment,experience=GameOfficerChoices.experience(runtime?.experience);
@@ -4657,7 +4657,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
  openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.career||p.study_gain?`<p class="small" data-career>${battleText(
   `本年基礎知 ${p.career?.base??p.base_intellect} · 修學 ＋${p.study_gain||0} · 目前知 ${p.intellect}`,
   `本年の基礎知 ${p.career?.base??p.base_intellect}・修学 ＋${p.study_gain||0}・現在の知 ${p.intellect}`)}
-  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${p.debut?sourceEvidence(`<p>${p.debut} 年滿 13 歲登場，可婚配。${p.service} 年滿 15 歲起可入仕。</p>`,`<p>${p.debut}年に13歳で登場し、縁組可能。${p.service}年に15歳で仕官可能。</p>`):''}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a,false):''}${p.alive?`<p>当前战局：${escapeHtml(p.year_state==='uncommissioned'?battleText('未入仕','未仕官'):p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${p.debut?sourceEvidence(`<p>${p.debut} 年滿 13 歲登場，可婚配。${p.service} 年滿 15 歲起可入仕。</p>`,`<p>${p.debut}年に13歳で登場し、縁組可能。${p.service}年に15歳で仕官可能。</p>`):''}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a,false):''}${p.alive?`<p>当前战局：${escapeHtml(p.year_state==='uncommissioned'?battleText('未入仕','未仕官'):p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList,fromTree});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);
@@ -4685,7 +4685,8 @@ function requestOfficerBiographies(){
 }
 function officerBiographySection(personId){
  const generated=/^clerk-(?:\d{6}|1000000)$/.test(personId||'')&&personId!=='clerk-000000';
- const content=generated?`<p data-biography-kind="generated">${battleText('此人物是本作在戰役中生成的文吏。','この文吏は本作の戦役中に生成された人物です。')}</p>`:
+ const child=generated&&view?.game?.extension?.households?.children?.[personId];
+ const content=generated?`<p data-biography-kind="generated">${child?battleText('此人物出生於本局，親屬紀錄見家譜。','この戦役で生まれた人物です。親族は家系図で確認できます。'):battleText('此人物是本作在戰役中生成的文吏。','この文吏は本作の戦役中に生成された人物です。')}</p>`:
   `<p data-biography-kind="loading">${battleText('正在載入人物資料…','人物資料を読み込み中…')}</p>`;
  return `<section class="person-biography" data-officer-biography="${escapeHtml(personId||'')}"${generated?'':' aria-busy="true"'}><h3>${battleText('人物介紹','人物紹介')}</h3><div data-biography-content>${content}</div></section>`;
 }
@@ -4718,6 +4719,7 @@ function ageLabel(age){
 }
 function personProfileHead(id,p,mode,record){
  const age=record?.age??(p.birth&&view.game?view.game.year-p.birth:null);
+ const short=mode==='pending'||mode==='reference';
  const experience=GameOfficerChoices.experience(record?.experience);
  const abilities=[
   ['leadership','統率',p.leadership],['martial','武力',p.martial],
@@ -4727,14 +4729,15 @@ function personProfileHead(id,p,mode,record){
   const estimated=key==='politics'&&p.politics_source==='estimated';
   return `<div data-rating="${key}"><dt>${title}</dt><dd>${escapeHtml(value??'—')}${estimated?'<sup>*</sup>':''}</dd></div>`;
  }).join('');
- const troops=record?`兵力 <strong data-officer-profile-troops>${escapeHtml(record.troops)}</strong> · `:'';
+ const troops=record?.troops!=null?`兵力 <strong data-officer-profile-troops>${escapeHtml(record.troops)}</strong> · `:'';
  const note=p.politics_source==='estimated'?battleText('* 政治為本作估算。','* 政治は本作の推定値です。'):'';
  const ceremony=mode==='live'&&GamePortraits.ceremonyAvailable?.(p.person_id)?
   `<details class="court-dress"><summary>${battleText('大典冕服','大典の冕服')}</summary>${GamePortraits.html(p.person_id,p.name,{size:'detail',enthroned:true})}</details>`:'';
- return `<div class="person-profile-head" tabindex="-1" data-officer-profile="${escapeHtml(id)}" data-officer-profile-mode="${mode}">${portraitHtml(id,'detail',true,p.person_id,p.name)}<div class="person-profile-summary">
+ return `<div class="person-profile-head" tabindex="-1" data-officer-profile="${escapeHtml(id)}" data-officer-profile-mode="${mode}">${mode==='pending'?GamePortraits.civilHtml(record.portrait,p.name):portraitHtml(id,'detail',true,p.person_id,p.name)}<div class="person-profile-summary">
+  <button type="button" data-lineage-open="${escapeHtml(p.person_id)}">${battleText('家譜','家系図')}</button>
   <dl class="person-abilities">${ratings}</dl>
-  <p>${battleText('年齡','年齢')} ${ageLabel(age)} · ${troops}<span>经</span> ${experience} ${note}</p>${mode==='live'?personPayroll(record):''}
-  <p class="small">${battleText('統率 50 時攻軍、攻城與防禦為 100%，每 10 點增減 6%，不影響機動與破城。太守統率強化反擊與城門耐久。武力影響戰法傷害、單挑與募兵。','統率 50 で対部隊攻撃・攻城・防御は 100％、10 ごとに 6％増減します。機動・破城は変わりません。太守の統率は反撃と城門の耐久に、武力は戦法の威力・一騎討ち・募兵に影響します。')}</p>
+  <p>${battleText('年齡','年齢')} ${ageLabel(age)}${short?'':` · ${troops}<span>经</span> ${experience} ${note}`}</p>${mode==='live'?personPayroll(record):''}
+  ${short?'':`<p class="small">${battleText('統率 50 時攻軍、攻城與防禦為 100%，每 10 點增減 6%，不影響機動與破城。太守統率強化反擊與城門耐久。武力影響戰法傷害、單挑與募兵。','統率 50 で対部隊攻撃・攻城・防御は 100％、10 ごとに 6％増減します。機動・破城は変わりません。太守の統率は反撃と城門の耐久に、武力は戦法の威力・一騎討ち・募兵に影響します。')}</p>`}
  </div></div>${ceremony}${officerBiographySection(p.person_id)}`;
 }
 function personRosterStats(record,ruler,opening=false){
@@ -4759,11 +4762,36 @@ function officerDetailName(person){
  const title=person.regnal_title?.['zh-Hans'];
  return title?`${person.name}（${title}）`:person.name;
 }
-function openPersonDialog(title,body,{back,fromCity,fromList,opening=false}){
- const button=fromCity?`<button type="button" id="back-city-roster">${battleText('返回都市情報','都市情報に戻る')}</button>`:fromList?'':'<button type="button" id="back-library">返回武将库</button>';
+function lineageProfile(p,back,preview){
+ if(!preview&&(p.record||p.live))return showPerson(p.slot,{back,fromTree:true});
+ const [leadership,martial,intellect,politics,virtue]=p.stats;
+ const profile={person_id:p.key,name:p.name,leadership,martial,intellect,politics,virtue};
+ const age=p.age??(p.birth&&preview?preview.year-p.birth:null);
+ const state=p.pending?(p.alive?battleText('未入仕','未仕官'):battleText('已故','故人')):preview?battleText('劇本開局預覽','シナリオ開始時'):battleText('家譜人物 · 未列入本局武將名冊','家系図の人物・今戦役の武将名簿外');
+ const child=p.child;
+ const date=child?Math.floor(child.birth/12)+'年'+(child.birth%12+1)+'月':'';
+ const birth=child?' · '+battleText(date+'出生',date+'生まれ'):'';
+ const multiple=child?.multiple?' · '+battleText(child.multiple+'胞胎 · 第'+child.order+'人',child.multiple+'つ子・'+child.order+'人目'):'';
+ openPersonDialog(p.name+' · '+battlePlain('武將情報','武将情報'),
+  personProfileHead(p.key,profile,p.pending?'pending':'reference',{age,portrait:p.portrait})+
+  '<p>'+state+birth+multiple+'</p>',{back,fromTree:true,opening:!!preview});
+}
+function openPersonDialog(title,body,{back,fromCity,fromList,fromTree=false,opening=false,officer}){
+ const button=fromTree?'<button type="button" id="back-lineage">'+battleText('返回家譜','家系図に戻る')+'</button>':fromCity?`<button type="button" id="back-city-roster">${battleText('返回都市情報','都市情報に戻る')}</button>`:fromList?'':'<button type="button" id="back-library">返回武将库</button>';
  openDialog(title,body,button+`<button data-cancel>${opening?'关闭资料':'返回战役'}</button>`);
- const returnButton=!fromList&&$(fromCity?'#back-city-roster':'#back-library');
+ const returnButton=!fromList&&$(fromTree?'#back-lineage':fromCity?'#back-city-roster':'#back-library');
  if(returnButton)returnButton.onclick=back;
+ const entry=$('[data-lineage-open]');
+ if(entry&&typeof GameLineage!=='undefined')entry.onclick=fromTree?back:()=>{
+  const preview=opening?setupPreview:null;
+  const key=entry.dataset.lineageOpen;
+  GameLineage.open({view,preview,key,dialog,openDialog,current:()=>view,faction,
+   request:path=>request(path,undefined,{refreshOnConflict:false}),
+   opening:officer&&{key,name:officer.name,record:officer,age:officer.age,
+    stats:[officer.leadership,officer.martial_strength,officer.intellect,officer.politics,officer.virtue]},
+   restore:()=>loadOfficerBiography($('[data-officer-biography]')),
+   profile:(p,reopen)=>lineageProfile(p,reopen,preview)});
+ };
  $('.person-profile-head[data-officer-profile]')?.focus?.();
  GameI18n.apply?.();
  void loadOfficerBiography($('[data-officer-biography]'));
@@ -4774,7 +4802,7 @@ function showOpeningOfficer(officer,{year,month,city,cityName:place,back}){
   `<p>${battleText('劇本開局預覽','シナリオ開始時')} · ${GameCalendar.text({year,month,day:1})} · ${escapeHtml(city.owner_name)} · ${escapeHtml(place)}</p>`+
   personRosterStats(officer,officer.is_ruler,true)+
   (typeof GameEquipment!=='undefined'?GameEquipment.render(officer.equipment,{id:officer.id,locale:GameI18n.locale,bilingual:true}):''),
-  {back,fromCity:true,opening:true});
+  {back,fromCity:true,opening:true,officer});
 }
 function battleText(tc,ja){return `<span data-locale-only="zh-Hant" data-l10n-native="zh-Hant" ${GameI18n.locale==='ja'?'hidden':''}>${escapeHtml(tc)}</span><span data-locale-only="ja" data-l10n-native="ja" ${GameI18n.locale==='ja'?'':'hidden'}>${escapeHtml(ja)}</span>`;}
 function battlePlain(tc,ja){return GameI18n.locale==='ja'?ja:tc;}

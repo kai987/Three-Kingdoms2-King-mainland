@@ -544,6 +544,14 @@ class CampaignSession:
                 from .food_trade import offers as inquiry
             return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
 
+    def lineage(self, revision):
+        from .households import pending_cards
+        with self.lock:
+            self._check_map_revision(revision)
+            if self.game.state is None:
+                raise GameError('查询参数无效。')
+            return dict(revision=self.revision, people=pending_cards(self.game, self.game.state))
+
     def military_map(self, revision):
         """Read a single committed campaign revision only on the military tab."""
         from .military_map import snapshot

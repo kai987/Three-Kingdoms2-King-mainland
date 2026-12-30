@@ -759,14 +759,41 @@ def _child_seed(state, key, father, mother, birth):
     return f'{state.seed}:{key}:{father}:{mother}:{birth}'
 
 
-def _child_record(game, state, key):
+def pending_cards(game, state):
+    """Only the genealogy query needs relatives without an officer slot."""
+    pool = state.extension.get(FIELD, {})
+    children = pool.get('children', {})
+    matches = pool.get('matches', {})
+    cards = {}
+
+    def lookup(key):
+        if key not in cards:
+            child = key in children
+            entry = (children if child else matches)[key]
+            person = (_child_record(game, state, key, relatives=lookup) if child
+                      else _match_record(game, state, key))
+            cards[key] = dict(name=person['name'], portrait=person['portrait'],
+                              age=_age(game, state, key), gender=person['gender'],
+                              alive=not entry.get('retired'),
+                              stats=[person['profile'].get(k) for k in STATS])
+        return cards[key]
+
+    for records in (matches, children):
+        for key in records:
+            if key not in state.officers:
+                lookup(key)
+    return cards
+
+
+def _child_record(game, state, key, *, relatives=None):
     pool = state.extension[FIELD]
     child = pool['children'][key]
     father,mother = pool['couples'][child['pair']]['parents']
     seed = _child_seed(state,key,father,mother,child['birth'])
     roll = staff._seed(seed)
     gender = 'female' if roll % 2 else 'male'
-    surname = _surname(_name(game, state, father))
+    surname = _surname(relatives(father)['name'] if relatives and father not in state.officers
+                       else _name(game, state, father))
     given = GIVEN[gender]
     if 'multiple' in child:
         # One generation character and distinct given names within the delivery.
@@ -777,7 +804,7 @@ def _child_record(game, state, key):
     else:
         name = surname + staff._FIRST[roll//2 % len(staff._FIRST)] + given[roll//127 % len(given)]
     faces = {(state.extension['civil_staff']['people'].get(p, {}) if p in state.officers
-              else _pending(game, state, p)).get('portrait') for p in (father, mother)}
+              else relatives(p) if relatives else _pending(game, state, p)).get('portrait') for p in (father, mother)}
     edition = child.get('art_version', 1)
     face_roll = roll // 131
     if edition >= 3 or (edition == 2 and len(child['origin']) == 2):

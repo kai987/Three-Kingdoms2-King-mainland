@@ -961,7 +961,7 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                 if self.path == '/api/march-status':
                     from remake.march_core import backend_status
                     return self.send(200, backend_status())
-                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military', '/api/industry'):
+                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military', '/api/lineage', '/api/industry'):
                     try:
                         query = parse_qs(urlsplit(self.path).query, keep_blank_values=True,
                                          strict_parsing=True, max_num_fields=5 if urlsplit(self.path).path=='/api/industry' else 4,
@@ -972,10 +972,11 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                         if set(query)!={'revision','city','good','count','direction'} or any(len(v)!=1 for v in query.values()):
                             raise GameError('查詢參數無效。')
                         return self.send(200,game.industry_quote(**{k:v[0] for k,v in query.items()}))
-                    if urlsplit(self.path).path == '/api/map-military':
+                    if urlsplit(self.path).path in ('/api/map-military','/api/lineage'):
                         if set(query) != {'revision'} or len(query['revision']) != 1:
                             raise GameError('查询参数无效。')
-                        return self.send(200, game.military_map(query['revision'][0]))
+                        read = game.lineage if urlsplit(self.path).path == '/api/lineage' else game.military_map
+                        return self.send(200, read(query['revision'][0]))
                     if set(query) != {'source', 'target', 'revision'} or any(len(v) != 1 for v in query.values()):
                         raise GameError('查询参数无效。')
                     return self.send(200, game.preview_march(**{key: value[0] for key, value in query.items()}))
@@ -1154,6 +1155,9 @@ def main():
               '/cloud-save.css': ('cloud-save.css', 'text/css; charset=utf-8'),
               '/vendor/supabase.min.js': ('vendor/supabase.min.js', 'text/javascript; charset=utf-8'),
               '/vendor/supabase-LICENSES.txt': ('vendor/supabase-LICENSES.txt', 'text/plain; charset=utf-8'),
+              '/lineage-data.js': ('lineage-data.js', 'text/javascript; charset=utf-8'),
+              '/lineage.js': ('lineage.js', 'text/javascript; charset=utf-8'),
+              '/lineage.css': ('lineage.css', 'text/css; charset=utf-8'),
               '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
               '/battle-view.js': ('battle-view.js', 'text/javascript; charset=utf-8'),
               '/tutorial.js': ('tutorial.js', 'text/javascript; charset=utf-8'),

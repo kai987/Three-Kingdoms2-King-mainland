@@ -1,0 +1,93 @@
+/* The tree uses the same paper, lacquer and live portraits as the dossier. */
+#dialog .person-profile-summary [data-lineage-open]{
+ display:block;margin:0 0 10px;padding:5px 24px;min-height:38px;border:1px solid #d3a460;
+ color:#fff2d4;background:#733424;box-shadow:inset 0 0 0 2px #733424,inset 0 0 0 3px #dcae65;
+ font:600 18px var(--court-title,serif);letter-spacing:.12em
+}
+#dialog .person-profile-head>.civil-staff-portrait{width:128px;height:128px;object-fit:cover;border:2px solid #845b2e}
+body #dialog[open]:has(>#kin-tree){
+ display:flex;flex-direction:column;padding:0;width:min(1190px,96vw);height:min(808px,94dvh);
+ max-width:96vw;max-height:94dvh;overflow:hidden;color:#352617;gap:0;border:2px solid #bd9052;
+ background:var(--parchment,#f5e8cc)
+}
+body #dialog:has(>#kin-tree)>.dialog-heading{
+ position:relative;inset:auto;flex:none;width:auto;min-height:54px;margin:0;padding:10px 20px;
+ background:var(--lacquer,#13332e);border-bottom:2px solid #b78d54;color:#ffedbf
+}
+#dialog:has(>#kin-tree) .dialog-heading h2{font:500 clamp(22px,2.4vw,32px) var(--court-title,serif);margin:0;line-height:1.25}
+body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:none;justify-content:space-between;gap:12px;margin:0;padding:7px 16px;border-top:1px solid #b79261}
+#kin-tree{min-height:0;flex:1;display:flex;flex-direction:column;font:16px/1.45 var(--ui,serif);color:#362817}
+#kin-tree>p{margin:auto;padding:20px}
+#kin-tree button{color:#402916;background:transparent;border:1px solid transparent;min-width:0;margin:0;box-shadow:none;border-radius:2px;
+ font:inherit;line-height:1.3;min-height:36px;padding:3px 9px;letter-spacing:0;text-shadow:none;cursor:pointer;white-space:normal}
+#kin-tree button:disabled{opacity:.52;cursor:default}
+#kin-tree button:enabled:hover,#dialog .person-profile-summary [data-lineage-open]:hover{color:#fff2db;background:#6d3022;border-color:#ac7743}
+#kin-tree button:focus-visible,#dialog [data-lineage-open]:focus-visible{outline:3px solid #ad6122;outline-offset:2px}
+#kin-tree .kin-controls,.kin-jumps,.kin-zoom{display:flex;align-items:center;gap:4px}
+#kin-tree .kin-controls{padding:6px 12px;flex:none;justify-content:space-between;border-bottom:1px solid #b88b51;background:#f9e9c979}
+#kin-tree .kin-controls button{font-size:15px;white-space:nowrap}
+#kin-tree .kin-zoom button{border-color:#bd985d;min-width:37px}
+.kin-jumps button+button{border-inline-start:1px solid #b49258}
+#kin-tree .kin-body{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 278px}
+#kin-tree .kin-paper{min-width:0;overflow:auto;position:relative;overscroll-behavior:contain;cursor:grab;
+ background:radial-gradient(ellipse,#fdf5de91,#dcb67a30);scrollbar-width:thin;scrollbar-color:#a9824a #dfc79955;user-select:none}
+.kin-sheet{position:relative;overflow:hidden}
+.kin-canvas{position:absolute;inset:0;transform-origin:0 0}
+.kin-canvas svg{position:absolute;top:0;left:0;max-width:none;fill:none;stroke:#997044;stroke-width:1.6;overflow:visible}
+.kin-canvas .kin-adopt{stroke-dasharray:5 4}
+.kin-canvas .kin-mates{stroke:#983e2f;stroke-width:3}
+.kin-canvas .kin-siblings{stroke:#47665a;stroke-width:2}
+#kin-tree button[data-kin-group]{
+ position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;justify-content:center;
+ width:94px;height:120px;padding:5px 2px;gap:2px;line-height:1.16;border:1px solid #a17a46;
+ background:#ffefd1;color:#362414;box-shadow:0 3px 7px #51331524,inset 0 0 0 2px #f6e3bb;
+}
+#kin-tree button[data-kin-group=mates]{border-color:#a45641}
+#kin-tree button[data-kin-group=siblings]{border-color:#4f7567}
+#kin-tree button[aria-current]{width:114px;height:138px;font-size:19px;color:#fae1ad;background:#173d36;
+ box-shadow:0 3px 9px #4f321c32,inset 0 0 0 2px #173d36,inset 0 0 0 3px #cba567}
+#kin-tree button[data-kin-group]:hover{background:#773820;color:#fff4d9;box-shadow:0 2px 8px #54301544}
+#kin-tree .portrait-frame,#kin-tree .civil-staff-portrait,#kin-tree .kin-monogram{
+ display:grid;place-items:center;width:58px;height:58px;object-fit:cover;border:1px solid #87663a;
+ background:#e7d1a5;color:#6a4525;font:29px var(--court-title,serif)
+}
+#kin-tree :is(.kin-id,[aria-current]) :is(.portrait-frame,.civil-staff-portrait,.kin-monogram){width:76px;height:76px}
+#kin-tree strong{font-family:var(--court-title,serif);font-size:16px;max-width:100%;overflow-wrap:anywhere}
+#kin-tree small{font-size:12px;color:inherit}
+#kin-tree .kin-empty{position:absolute;width:280px;transform:translateX(-50%);text-align:center;color:#634b31;margin:0}
+#kin-tree .kin-record{border-left:1px solid #b48a53;padding:17px 14px;overflow:auto;background-color:#fff5db70;overscroll-behavior:contain}
+.kin-id{display:flex;gap:13px;align-items:center}
+#kin-tree .kin-id h3{margin:0;padding:0;color:#5c2a1d;border:none;font:600 23px var(--court-title,serif)}
+#kin-tree .kin-id p{margin:3px 0 7px;color:#63492e;font-size:14px}
+#kin-tree .kin-id .kin-detail{padding:4px 9px;border:1px solid #947040;background:#174238;color:#fff4d1;min-height:34px;font-size:14px}
+#kin-tree dl{margin:16px 0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0;border-block:1px solid #b08a51}
+#kin-tree dl div{text-align:center}
+#kin-tree dt{color:#72462b;font-size:14px}
+#kin-tree dd{margin:0;font-size:20px;line-height:1.3}
+#kin-tree h4{font:600 17px var(--court-title,serif);margin:18px 0 5px;color:#5f2e1b}
+#kin-tree ul{margin:0;padding:0;list-style:none}
+#kin-tree li{display:flex;align-items:center;justify-content:space-between;gap:7px;border-bottom:1px solid #b394604a}
+#kin-tree li button{padding:3px;flex-shrink:0;color:#15453d;font-weight:bold}
+#kin-tree li small{color:#65452d;text-align:right;font-size:13px}
+#kin-tree .kin-note{margin:18px 0 0;font-size:13px;color:#725534;line-height:1.65}
+@media(max-width:840px){
+ #kin-tree .kin-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) min(25dvh,173px)}
+ #kin-tree .kin-record{border-left:none;border-top:1px solid #a78045;padding:10px 14px}
+ #kin-tree .kin-id>div{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 4px}
+ #kin-tree .kin-id h3{font-size:19px}
+ #kin-tree .kin-id p{margin:0;grid-column:1}
+ #kin-tree .kin-id .kin-detail{grid-column:2;grid-row:1/3;min-height:40px}
+ #kin-tree .kin-id :is(.portrait-frame,.civil-staff-portrait,.kin-monogram){width:54px;height:54px}
+ #kin-tree dl{margin:8px 0 0;padding:3px 0}
+ #kin-tree .kin-controls{flex-wrap:wrap;padding:4px 6px}
+ #kin-tree .kin-jumps{order:3;justify-content:space-evenly;flex-basis:100%}
+ #kin-tree .kin-jumps button{padding:3px 2px;font-size:14px}
+ body #dialog:has(>#kin-tree)>.dialog-heading{padding:6px 10px;min-height:44px}
+ body #dialog:has(>#kin-tree)>.dialog-actions{padding:4px 8px}
+}
+@media(max-height:560px){
+ #kin-tree .kin-body{grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:1fr}
+ #kin-tree .kin-record{padding:6px}
+ #kin-tree .kin-id{gap:5px}
+ #kin-tree .kin-id>div{display:block}
+}

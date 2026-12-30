@@ -1474,6 +1474,39 @@
         "save"
       ]
     },
+    "tests/test_remake_grain_rotation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_rain36.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "save"
+      ]
+    },
+    "tests/test_remake_relief35.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_lineage.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_officer_bonds.py": {
       "tier": "related",
       "groups": [
