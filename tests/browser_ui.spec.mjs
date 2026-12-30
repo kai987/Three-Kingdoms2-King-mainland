@@ -1514,9 +1514,12 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  for(const [width,height] of [[390,844],[844,390],[390,844]]){
   await page.setViewportSize({width,height});
   await expect.poll(()=>map.evaluate(svg=>{
-   const view=svg.viewBox.baseVal,art=svg.querySelector(':scope > image'),rect=svg.getBoundingClientRect();
+   const view=svg.viewBox.baseVal,art=svg.querySelector(':scope > image:not([data-oil])'),rect=svg.getBoundingClientRect();
+   // The projected world leaves the topic and command bars outside the viewport.
+   const reserved=parseFloat(getComputedStyle(svg.closest('.map-viewport')??svg).marginBottom);
    return Math.abs(view.width/view.height-rect.width/rect.height)<.001&&
-    Math.abs(rect.width-innerWidth)<1&&Math.abs(rect.height-innerHeight)<1&&
+    (svg.dataset.projection!=='eqc'||reserved>=128)&&rect.top===0&&
+    Math.abs(rect.width-innerWidth)<1&&Math.abs(rect.height+reserved-innerHeight)<1&&
     view.width<=art.width.baseVal.value+.01&&view.height<=art.height.baseVal.value+.01;
   })).toBe(true);
  }
@@ -1565,7 +1568,10 @@ test('graded city granary expands once and survives a browser save',async({page}
  await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
  await page.locator('#city-jump').selectOption('shujun');
  const before=await tacticalSave(page);
- const open=async()=>{await clickCityCommand(page,'city-civic');await page.locator('#facility-civic-granary').click();};
+ const open=async()=>{
+  await clickCityCommand(page,'city-civic');await page.locator('#facility-civic-granary').click();
+  await page.locator('#facility-warehouse-choice').selectOption('expand');
+ };
  await open();
  const panel=page.locator('#facility-granary-info');
  await expect(panel).toContainText(/9 \/ 9.*本拠.*480000.*560000/s);
@@ -1851,7 +1857,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await page.screenshot({path:testInfo.outputPath('map-topics.png'),scale:'css',animations:'disabled'});
  expect(terrain).toHaveLength(1);
  const url=new URL(terrain[0]);
- await expect(map.locator(':scope > image')).toHaveAttribute('href',url.pathname+url.search);
+ await expect(map.locator(':scope > image:not([data-oil])')).toHaveAttribute('href',url.pathname+url.search);
  await expect(map.locator('[data-terrain-repair]')).toHaveCount(0);
  await panel('exit').click();
  expect(await tacticalSave(page)).toEqual(original);
@@ -3652,10 +3658,23 @@ def reference(scenario):
     catalog = Catalog(path, playable=True)
     if catalog.data['id'] != scenario:
         raise ValueError(scenario)
-    resources, troops=catalog.opening_garrisons
-    return dict(path=path.as_posix(), owners=catalog.data['initial_owners'], initial_officers=catalog.data['initial_officers'],
-                initial_free_officers=catalog.data['initial_free_officers'], troops=troops,
-                resources={city: stocks(values) for city, values in resources.items()})
+    from remake import historical_women
+    sys.path.insert(0, 'tools/officer-placement')
+    from audit_campaign_stats import apply_household_dates, expected_free_people
+    catalog = historical_women.apply(catalog)
+    data = catalog.data
+    resources, troops = catalog.opening_garrisons
+    supplies = {city: stocks(values) for city, values in resources.items()}
+    starts = {r['person_id']:r for r in data['initial_officers']}
+    free = expected_free_people(catalog)
+    waiting = apply_household_dates(catalog, starts, free)
+    for r in data['initial_officers']:
+        if r['person_id'] not in starts:
+            supplies[r['city']]['reserves'] += troops[r['person_id']]
+    additional = {p['person_id']:dict(profile=dict(virtue=p['profile']['virtue']),initialization=dict(health=80))
+                  for p in data['people'] if p['person_id'] in historical_women.IDS}
+    return dict(path=path.as_posix(), owners=data['initial_owners'], initial_officers=list(starts.values()),
+                free=sorted(free), waiting=sorted(waiting), additional=additional, troops=troops, resources=supplies)
 
 print(json.dumps({scenario:reference(scenario) for scenario in sys.argv[1:]}))
 `,...scenarios],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:16*1024*1024});
@@ -3722,10 +3741,14 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    catalog.people.push({person_id:'historical-han-ling',runtime_id:1196});
    catalog.faction_rulers.han=1196;
   }
+  // Administrative seats are split at load time, after the authored city list.
+  if(catalog.start_year>=234&&catalog.main_scenario?.group!=='if')catalog.active_cities.push('piling');
+  if(catalog.start_year>=264&&catalog.main_scenario?.group!=='if')catalog.active_cities.push('xiangcheng');
   const openingReference=references[scenario];
   const byCity=Map.groupBy(openingReference.initial_officers,officer=>officer.city);
   const servingPeople=openingReference.initial_officers.map(row=>row.person_id).sort();
-  const freePeople=openingReference.initial_free_officers.map(row=>row.person_id).sort();
+  Object.assign(people,openingReference.additional);
+  const freePeople=[...openingReference.free,...openingReference.waiting].sort();
   expectedServing+=servingPeople.length;expectedFree+=freePeople.length;
   await page.locator('#scenario').selectOption(scenario);
   // Changing a chapter stages its map across two animation frames. The old
@@ -3845,7 +3868,9 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    assert.equal(live.owner,openingReference.owners[city.id],`${label} owner`);
    assert.equal(city.owner,live.owner,`${label} preview owner`);
    for(const key of ['gold','grain','reserves']){
-    const before=live[key]+(loss?.[key]??0);
+    const warehouse=saved.state.extension.public_granary.safety[city.id]?.last;
+    const lost=key==='grain'&&warehouse?.turn===saved.state.turn?warehouse.loss.grain??0:loss?.[key]??0;
+    const before=live[key]+lost;
     assert.equal(before,city[key],`${label} initial ${key}`);
     assert.equal(before,resources[key],`${label} opening reference ${key}`);
    }
@@ -3864,13 +3889,14 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    const {land,industry,population,governance}=development;
    assert.deepEqual({land,industry,population,governance},{
     land:opening.land-Math.floor(opening.land*rate/100),
-    industry:opening.industry-(loss?.disaster==='flood'?Math.floor(opening.industry*rate/100):0),
+    industry:saved.state.extension.city_revenue?0:opening.industry-(loss?.disaster==='flood'?Math.floor(opening.industry*rate/100):0),
     population:opening.population-(displaced[city.id]?.displaced??0)-(epidemics[city.id]?.last??0),
     governance:opening.governance
    },`${label} first settlement`);
    assert.equal(mapOwners[city.id],live.owner,`${label} visible map ownership`);
   }
   expect(saved.state.soldiers).toEqual({initial:initialSoldiers,recruited:0,lost:0});
+  expect(Object.keys(saved.state.extension.women_debut).map(i=>saved.state.officers[i].person_id).sort()).toEqual(openingReference.waiting);
   const liveOfficers=Object.values(saved.state.officers);
   expect(liveOfficers.filter(officer=>officer.faction_id).map(officer=>officer.person_id).sort()).toEqual(servingPeople);
   expect(liveOfficers.filter(officer=>!officer.faction_id).map(officer=>officer.person_id).sort()).toEqual(freePeople);
@@ -4254,7 +4280,7 @@ test('facility visits, trade, study, equipment, prevention and town development 
  const agDetail=e=>page.locator('#dialog [data-city-agriculture]:visible').locator(e);
  await page.locator('#city-information').click();
  await agDetail('summary').click();
- await expect(agDetail('[data-agriculture-effective-population]')).toHaveText(/^[0-9]+ \/ [0-9]+$/);
+ await expect(agDetail('[data-agriculture-area]')).toHaveText(/^[0-9,.]+ \/ [0-9,.]+ km²$/);
  await expect(agDetail('[data-agriculture-net]')).toHaveText(/^[+−-]?[0-9]+$/);
  await closeDialog(page);
  await page.locator('#city-command-tab-town').scrollIntoViewIfNeeded();
@@ -4364,7 +4390,7 @@ test('facility visits, trade, study, equipment, prevention and town development 
  expect(after.state.extension.command_books.factions.shu.used).toBe(before.save.state.extension.command_books.factions.shu.used+1);await events('prevention-ja','prevention_improved');
  before=await read();const town=chooseCity(before,row=>row.develop.can_develop);expect(town).toBeTruthy();await open(town[0]);await page.locator('#facility-civic-entry').click();
  await expect(page.locator('#facility-total')).toContainText(String(town[1].develop.gold));await expect(page.locator('#facility-total')).toContainText(String(town[1].develop.grain));await expect(page.locator('.facility-footer')).toContainText('命令書');
- await expect(page.locator('[data-town-agriculture]')).toContainText(/産糧|生産/);
+ await expect(page.locator('[data-town-agriculture]')).toContainText(/月間の通常収穫[0-9]+ → [0-9]+糧/);
  await historyScreenshot(page,testInfo,'town-upgrade-quote',{fullPage:false});
  await page.locator('#facility-develop').click();await waitIdle(page);after=await tacticalSave(page);
  expect(after.state.extension.grain_market[town[0]]).toEqual(before.save.state.extension.grain_market[town[0]]);
@@ -5288,8 +5314,8 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  });
  const beforeTreasury=beforeRelocation.state.extension.treasury,treasury=saved.state.extension.treasury;
  const previousTreasure=beforeTreasury.cities.jingzhao.treasure;
- // The pre-art campaign settles this flood before filling the remaining granary space with loot.
- expect(effects.loot).toEqual({gold:50000,grain:97_416,treasure:100-previousTreasure});
+ // The current flood and opening stock leave this much space for captured grain.
+ expect(effects.loot).toEqual({gold:50000,grain:94_148,treasure:100-previousTreasure});
  expect(treasury.cities.jingzhao.treasure).toBe(100);
  expect(treasury.cities.henan.treasure).toBe(beforeTreasury.cities.henan.treasure);
  expect(treasury.ledger.found).toBeGreaterThanOrEqual(beforeTreasury.ledger.found+effects.loot.treasure);
@@ -5713,8 +5739,12 @@ test('original development commands keep pure quotes, real costs and portable sa
  await expect(page.locator('#development-governor-bonus')).toHaveText('太守補正 +21%');
  expect(await tacticalSave(page)).toEqual(initial.save,'Language and quote inspection do not change saved data or RNG');
  await closeDialog(page);expect(await tacticalSave(page)).toEqual(initial.save,'Cancelling a development spends nothing');
- for(const [kind,field] of [['develop_land','land'],['develop_industry','industry'],['develop_population','population']]){
-  await page.locator('#city-development').click();await page.locator('#development-kind').selectOption(kind);
+ // The active city-revenue rules replace direct industry development with production and sales.
+ expect(initial.save.state.extension.city_revenue).toBeTruthy();
+ for(const [kind,field] of [['develop_land','land'],['develop_population','population']]){
+  await page.locator('#city-development').click();
+  await expect(page.locator('#development-kind option[value=develop_industry]')).toHaveCount(0);
+  await page.locator('#development-kind').selectOption(kind);
   const before=await tacticalRead(page,'development'),actor=await page.locator('#development-actor').inputValue(),offer=before.view.catalog.city_development.cities[id].actor_quotes[actor][kind];
   const gainRange=offer.gain_min===offer.gain_max?String(offer.gain_min):`${offer.gain_min}–${offer.gain_max}`;
   await expect(page.locator('#development-gain')).toHaveText(`補正後の上昇量 ${gainRange}${field==='population'?'人':''}`);
