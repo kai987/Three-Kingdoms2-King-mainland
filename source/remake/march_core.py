@@ -167,8 +167,10 @@ def invoke(operation, *, data=None, **payload):
             if operation in ('allowed', 'route_allowed'):
                 rules.pop('travel_rules', None)
                 rules.pop('city_coordinates', None)
-            elif operation == 'evaluate_leg' and isinstance(rules.get('city_coordinates'), dict):
-                endpoints = (payload.get('source'), payload.get('target'))
+            elif (operation == 'evaluate_leg' or operation == 'restore_route_legs' and
+                  len(payload.get('checks', ())) == 1) and isinstance(rules.get('city_coordinates'), dict):
+                endpoints = ((payload.get('source'), payload.get('target')) if operation == 'evaluate_leg'
+                             else payload['checks'][0][1:3])
                 coords = rules['city_coordinates']
                 rules['city_coordinates'] = {c: coords[c] for c in endpoints if isinstance(c, str) and c in coords}
         elif data is not None:

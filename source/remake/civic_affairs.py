@@ -35,20 +35,23 @@ COUNTERS = (
 )
 
 
-def configure(state):
+RELIEF_COUNTERS = ("in_kind_cities", "in_kind_grain", "in_kind_credit")
+
+
+def configure(state, *, adaptive=False):
     from .errors import GameError
 
     if not winter_supply.enabled(state) or not officer_bonds.graph(state):
         raise GameError("民政試行需啟用冬運保俸及家族人際關係。")
     state.extension[FIELD] = dict(
-        version=1,
+        version=2 if adaptive else 1,
         loans={},
         warnings={},
         cooldown={},
         reviewed=-1,
         mobilized=-1,
         unrest=-1,
-        counts=dict.fromkeys(COUNTERS, 0),
+        counts=dict.fromkeys(COUNTERS + (RELIEF_COUNTERS if adaptive else ()), 0),
     )
 
 
@@ -66,12 +69,12 @@ def validate(game, state):
         and set(data)
         == {"version", "loans", "warnings", "cooldown", "reviewed", "mobilized", "unrest", "counts"}
     )
-    valid(type(data["version"]) is int and data["version"] == 1)
+    valid(type(data["version"]) is int and data["version"] in (1, 2))
     for key in ("loans", "warnings", "cooldown", "counts"):
         valid(type(data[key]) is dict)
     for key in ("reviewed", "mobilized", "unrest"):
         valid(type(data[key]) is int and -1 <= data[key] <= now)
-    valid(data["counts"].keys() == set(COUNTERS))
+    valid(data["counts"].keys() == set(COUNTERS + (RELIEF_COUNTERS if data["version"] == 2 else ())))
     valid(all(type(n) is int and 0 <= n <= 10**12 for n in data["counts"].values()))
     valid(data["loans"].keys() <= state.cities.keys())
     valid(all(type(n) is int and 0 < n <= 10**8 for n in data["loans"].values()))
@@ -122,6 +125,60 @@ def bridge(state, accounts, payrolls):
             loans[key] = debt + loan
             counts["borrowed"] += loan
             city.gold += loan  # consumed immediately by pay_city
+
+
+def seasonal_pay(game, state, accounts, payrolls, consumption, groups):
+    """Last resort for AI towns after actual cash, transfers and limited credit.
+
+    Only extend an existing in-kind quote. pay_city is still the sole debit.
+    The monthly caller has priced civilians, garrison and salary together and
+    excluded hardship towns. No hypothetical harvest or inbound cargo counts.
+    """
+    from . import city_economy, facilities, strategic_granary
+
+    if not 3 <= state.month <= 8:
+        return
+    # Isolated towns have no fallback treasury. Preserve their normal reserve.
+    # Reuse this month's clearing districts, including current ownership and closures.
+    linked = {key for group in groups if len(group) > 1 for key in group}
+    danger = winter_supply.threatened(state)
+    counts = state.extension[FIELD]["counts"]
+    for key, monthly in consumption.items():
+        if key not in linked:
+            continue
+        city, row, due = state.cities[key], accounts[key], payrolls[key]
+        old = row["stipend"]
+        covered = old.get("gold", 0)
+        gap = due["gold"] - city.gold - row["settlement"]["covered"] - covered
+        if (gap <= 0 or city.owner in ("neutral", state.player) or key in danger
+                or row["flow"]["due"] or not operations.allowed(state, city, "payroll")):
+            continue
+        # Leave this payroll and at least two months of all mouths untouched.
+        # As winter approaches increase the floor back to three months.
+        keep = max(2 * monthly + due["grain"], (5 * monthly + 1) // 2 if state.month >= 7 else 0)
+        spare = strategic_granary.available(state, city) - fiscal.commitments(state, city)[1] - keep
+        if spare <= old.get("grain", 0):
+            continue
+        if old:
+            batch, rate = old["batch"], old["rate"]
+        else:
+            town = city_economy.town_level(game, state, key)
+            batch = facilities._rule(game, "trade_batch_grain")
+            rate = facilities.market_rate(game, town, "sell", state.month, state=state, city=key)
+        # Do not spend food on a partial payment that leaves arrears. Limit
+        # extraordinary draws to one clerk's monthly pay. Current output is
+        # a solvency check only, never a credit against future harvests.
+        if gap > payroll.CLERK_GOLD or spare * rate < (covered + gap) * batch:
+            continue
+        total = covered + gap
+        grain = (total * batch + rate - 1) // rate
+        extra = grain - old.get("grain", 0)
+        if city_economy.monthly_income(game, key, state)["grain"] < monthly + extra:
+            continue
+        row["stipend"] = dict(gold=total, grain=grain, batch=batch, rate=rate)
+        counts["in_kind_cities"] += 1
+        counts["in_kind_credit"] += gap
+        counts["in_kind_grain"] += extra
 
 
 def mobilize(game, state):

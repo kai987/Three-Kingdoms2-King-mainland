@@ -512,18 +512,43 @@ def _match_age(seed, target, woman):
     return min((sample(i) for i in range(4)), key=lambda age: abs(age - target))
 
 
-def _seek(game, state, home, first):
+@lru_cache(maxsize=512)
+def _local_surnames(schema, culture, woman):
+    """Only immutable roster data is shared. Different save schemas use different slots."""
+    local = art.local_staff
+    if schema == staff.SCHEMA:
+        slots = (3, 4) if woman else (0, 1, 2)
+        names = (local.LEGACY_NAMES[culture][slot] for slot in slots)
+    else:
+        weights = local.WEIGHTS if schema == staff.REGIONAL_SCHEMA else local.PREVIOUS_WEIGHTS
+        slots = local.SLOTS['female' if woman else 'male']
+        names = (local.NAMES[culture][slot - 1]
+                 for slot, (_, weight) in zip(slots, weights[culture][woman]) if weight)
+    return frozenset(_surname(name).translate(_VARIANTS) for name in names)
+
+
+def _seek_offer(game, state, home, first):
+    """Resolve the draw before spending a book. Single-surname towns can have no match."""
+    staff_pool = state.extension['civil_staff']
+    woman = not first['female']
+    schema = staff_pool['schema']
+    culture = staff._culture(game, home.id, original=schema == staff.SCHEMA)
+    if culture and not (_local_surnames(schema, culture, woman) - {first['surname']}):
+        return None
+    for number in range(staff_pool['next_id'], 1000001):
+        person = recruit(game, state, number, home.id, 100 if woman else 0)
+        if _surname(person['name']).translate(_VARIANTS) != first['surname']:
+            return number, person
+    return None
+
+
+def _seek(game, state, home, first, offer=None):
     staff_pool = state.extension['civil_staff']
     pool = state.extension[FIELD]
     woman = not first['female']
-    number = staff_pool['next_id']
-    while number <= 1000000:
-        person = recruit(game, state, number, home.id, 100 if woman else 0)
-        if _surname(person['name']).translate(_VARIANTS) != first['surname']:
-            break
-        number += 1
-    else:
-        check(False)
+    offer = offer or _seek_offer(game, state, home, first)
+    check(offer is not None)
+    number, person = offer
     key = person['id']
     age = _match_age(f'{state.seed}:{key}', first['age'], woman)
     birth = staff.month_index(state) - 12 * age
@@ -701,9 +726,16 @@ def _marry(game, state, home, a, b, secondary, *, locations=None):
     kind = 'seek' if b is None else 'internal'
     cost = COSTS[kind]
     check(home.gold >= cost)
+    if kind == 'seek':
+        offer = _seek_offer(game, state, home, a)
+        if offer is None:
+            if locations is not None:  # The automatic monthly review can skip this order.
+                return
+            from .errors import GameError
+            raise GameError('本地無異姓人選，請改用配婚。')
     command_books.spend(state, home,'strategy')
     if kind == 'seek':
-        b = _seek(game, state, home, a)
+        b = _seek(game, state, home, a, offer)
     elif b.get('pool_only'):
         clerk_pool.spouse(game, state, home, b)
     _couple(game,state,a,b,kind,secondary,locations=locations)

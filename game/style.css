@@ -1919,12 +1919,12 @@ body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
  font:700 var(--landmark-size,31px)/1.2 var(--ui);letter-spacing:.09em}
 body[data-map-screen]:not([data-map-panel=""]) .projection-tools{display:none}
 /* Leave Java above the floating topic and command bars in the full view. */
-body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc]{
+body[data-map-screen]:not(:has(#map-tray.folded)) .map-frame>:is(#world-map[data-projection=eqc],.map-viewport:has(#world-map[data-projection=eqc])){
  margin-bottom:calc(var(--panel-edge) + 62px)
 }
 @container(max-width:540px){
  .projection-tools{right:5px;top:6px}
- #world-map[data-projection=eqc]~.projection-tools{top:44%;flex-direction:column;max-width:78px}
+ :is(#world-map[data-projection=eqc],.map-viewport:has(#world-map[data-projection=eqc]))~.projection-tools{top:44%;flex-direction:column;max-width:78px}
  .projection-tools select{border-left:0;border-top:1px solid #a28b5a}
  .projection-tools :is(button,select){min-height:33px;font-size:13px;padding:4px 6px}
  .projection-tools select{max-width:6.5em}

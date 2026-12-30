@@ -197,8 +197,10 @@ def _forecast_months(game, state, city, row, turns, next_income):
         yield harvest, row['residents'] + garrison, loss
 
 
-def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf_receipts=None, *, seats=None):
-    months = _forecast_months(game, state, city, row, turns, next_income)
+def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf_receipts=None, *,
+              seats=None, schedule=None, regional=None):
+    months = (_forecast_months(game, state, city, row, turns, next_income) if schedule is None else
+              iter(_monthly_schedule(game, state, city, row, turns, next_income, schedule, regional=regional)))
     rations = row['residents'] + row['garrison']
     timeline, receipts, climate_losses = [], {}, {}
     installment_at_open = (state.day - 1) // 10
@@ -286,25 +288,27 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
     """Quote only memo misses, in caller order, with a single native or WASM request."""
     if not jobs:
         return {}
+    phase = getattr(game, '_ai_routes', None)
+    schedule = (phase[1].setdefault('monthly_schedules', {})
+                if phase is not None and phase[0] is game.catalog.data else None)
+    regional = {}
     # The native batch accepts one limit for every city. Mixed capacities
     # and preserved above-limit stocks use the scalar oracle.
     if public_granary.enabled(state) or not ai_core.enabled():
         if seats is None:
             seats = public_granary.headquarters(game, state)
-        return {key: _forecast(game, state, state.cities[key], row, inbound, held, turns, income, docks, seats=seats)
+        return {key: _forecast(game, state, state.cities[key], row, inbound, held, turns, income, docks,
+                               seats=seats, schedule=schedule, regional=regional)
                 for key, (row, inbound, held, income, docks) in jobs.items()}
 
     days = range(1, turns + 1)
     opening = (state.day - 1) // 10
-    phase = getattr(game, '_ai_routes', None)
     # Keep only the latest numeric request per city in this AI phase. Rebuild
     # inputs after every action, including receipt timing and monthly climate.
     cache = {}
     if phase is not None and phase[0] is game.catalog.data:
         cache = phase[1].setdefault(('city_grain_forecasts', opening, logistics.LIMIT), {})
-    schedule = (phase[1].setdefault('monthly_schedules', {})
-                if phase is not None and phase[0] is game.catalog.data else None)
-    misses, forecasts, signatures, regional = {}, {}, {}, {}
+    misses, forecasts, signatures = {}, {}, {}
     for key, (row, inbound, held, income, docks) in jobs.items():
         city = state.cities[key]
         docks = docks or {}

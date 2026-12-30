@@ -1450,7 +1450,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
    painted SVG hit targets when choosing a faction on the bare landscape. */
 #stage #world-map[data-no-realm-colour] #realm-areas .realm-tints{opacity:0!important}
 #stage:not(:has(#district-layer),[data-topic=realm][data-realms=on]) #map-realm-colour,
-#world-map[data-districts]~.projection-tools #map-realm-colour{display:none}
+:is(#world-map[data-districts],.map-viewport:has(#world-map[data-districts]))~.projection-tools #map-realm-colour{display:none}
 .projection-tools #map-realm-colour{
  white-space:nowrap;border-right:1px solid #947645;
  &::before{content:"";width:.62em;height:.62em;transform:rotate(45deg);border:1px solid #ddbb78}

@@ -211,6 +211,9 @@ class TravelCampaign:
         # Share only directed base quotes. Weather-adjusted time, eligibility,
         # adjacency and path search still belong to the selected graph.
         shared = batch.setdefault('base_legs', {}) if batch is not None else None
+        # The terrain search asks for only a few directions on some graphs.
+        # Resolve direction and base cost together, without pricing every road.
+        native_leg = shared is not None and ai_core.enabled()
 
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination, profile
@@ -224,8 +227,12 @@ class TravelCampaign:
                     if cached is not None and cached[0] is raw:
                         leg = cached[1]
                     else:
-                        leg = (evaluate_leg(data, raw, origin, destination, state.month)
-                               if route_allowed(data, raw, origin, destination) else None)
+                        if native_leg:
+                            leg, = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=[raw],
+                                                  checks=[(0, origin, destination, state.month)])
+                        else:
+                            leg = (evaluate_leg(data, raw, origin, destination, state.month)
+                                   if route_allowed(data, raw, origin, destination) else None)
                         if shared is not None:
                             shared[key] = raw, leg
                 if profile is not None:
@@ -441,7 +448,9 @@ class TravelCampaign:
         def outgoing(here):
             for raw in neighbors.get(here, ()):
                 nxt = raw['to'] if here == raw['from'] else raw['from']
-                if accessible(nxt):
+                # An origin-specific search cannot improve a settled vertex.
+                # Shared adjacency, however, must retain it for other origins.
+                if (edges is not None or nxt not in seen) and accessible(nxt):
                     leg, duration = prepared(raw, here, nxt)
                     if leg is not None:
                         yield nxt, leg, duration

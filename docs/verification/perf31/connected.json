@@ -1,0 +1,6 @@
+{
+  "change": "Keep the original three-month grain reserve when an AI treasury cannot reach another active treasury of its own realm over known two-way roads. Only districts with multiple active towns can extend in-kind pay.",
+  "evidence": "Revision, 190-01 seed 20810 at step 81. A last town spent 167 grain, then diverged in food and faction survival. A single treasury has no other source for the next clearing.",
+  "comparison": "Hold the original thresholds and all 60 matched openings fixed. Replay all observer cases in which the prior version intervened. Retain explicitly marked action-free records. Run all 60 panel cases anew.",
+  "selection": "This is a follow-up on the same scenarios and seeds, not an out-of-sample confirmation. Keep the feature optional."
+}

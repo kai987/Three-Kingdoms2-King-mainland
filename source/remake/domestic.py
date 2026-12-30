@@ -1233,7 +1233,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         game._emit_event(state, 'domestic_report', city_ids=[first_city], factions=[state.player], details=summary)
 
 
-def view(game, state):
+def view(game, state, *, development=None):
     result = dict(rules=deepcopy(RULES), scope='faction', factions={}, cities={}, reports=[])
     if state is None or 'domestic' not in state.extension:
         return result
@@ -1272,7 +1272,7 @@ def view(game, state):
                 row['training_preview'] = dict(gain=0,gold=0,grain=0)
             if not operations.allowed(state,city,'recruit'):
                 row['recruit_preview'] = dict(soldiers=0,gold=0,grain=0)
-        base = _income(game, key, state)
+        base = development[key]['income'] if development is not None else _income(game, key, state)
         civil = state.officers.get(specialists.assigned(post,'farm',eligible))
         trader = state.officers.get(specialists.assigned(post,'trade',eligible))
         row['civil_turn'] = _civil_work(game,state,city,civil,trader,base,seats)

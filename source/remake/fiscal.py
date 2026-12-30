@@ -226,6 +226,8 @@ def in_kind(game, state):
     from . import city_revenue, grain_security
     clearing = grain_security.enabled(state)
     payrolls = {}
+    adaptive = state.extension.get('civic_affairs', {}).get('version') == 2
+    consumption = {}
     garrison = None
     with strategic_granary.quote_commitments(state):
         for key, city in state.cities.items():
@@ -261,6 +263,8 @@ def in_kind(game, state):
             population = state.extension['city_development']['cities'][key]['population']
             civilian = city_economy.civilian_grain(population, town, state=state)
             monthly = civilian + garrison.get(key, 0) + due['grain']
+            if adaptive and short > 0:
+                consumption[key] = monthly
             free = strategic_granary.available(state, city) - commitments(state, city)[1]
             spare = free - MONTHS * monthly
             if spare <= 0:
@@ -295,6 +299,8 @@ def in_kind(game, state):
             if 'civic_affairs' in state.extension:
                 from . import civic_affairs
                 civic_affairs.bridge(state, accounts, payrolls)
+                if consumption:
+                    civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
 
 
 def check_stipend(row, check):

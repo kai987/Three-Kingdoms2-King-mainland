@@ -664,6 +664,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     game_view['officers'][str(key)]['age'] = civil_staff.person_age(self, state, key, month)
                     game_view['officers'][str(key)]['profile'].update(
                         leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
+            # One production quote per city for this immutable view only.
+            # Keep the wire key order and never carry estimates across commands.
+            development = city_development.view(self, state, cost_cache=cost_cache)
             return {'revision': self.revision, 'game': game_view,
                     'catalog': {'title': self.catalog.data['title'], 'factions': dated_events.visible_factions(self.catalog,state),
                                 'observer_mode': True,
@@ -697,7 +700,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'history_choices': choices} if (choices := history_arc.view(self,state)) else {}),
                                 'three_visits': three_visits.view(self, state),
                                 'southern_mission': southern_mission.view(self, state),
-                                'domestic':domestic.view(self,state),
+                                'domestic':domestic.view(self, state, development=development['cities']),
                                 'logistics':logistics.view(self,state,travel_quotes=travel.get('travel_quotes',{})),
                                 **({'route_safety':route_safety.view(self,state,state.player)}
                                    if state and route_safety.can_review(state) else {}),
@@ -713,7 +716,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                    if transshipment.enabled(state) and state.player != observer.SEAT else {}),
                                 **({'regional_market':regional_market.view(self,state)}
                                    if state and market_pricing.stage(state) else {}),
-                                'city_development':city_development.view(self, state, cost_cache=cost_cache),
+                                'city_development':development,
                                 'battle_supply':battle_supply.view(state,state.battle) if state and state.battle else None,
                                 'battle_supply_rules':battle_supply.rules(),
                                 'equipment':equipment.view(self,state),
@@ -890,11 +893,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['winter_supply'] is not True or 'realm_support' not in payload:
                             raise GameError('冬運保俸需啟用協餉守備。')
                         candidate.extension[operations.FIELD]['winter_supply'] = True
+                    if 'adaptive_payroll' in payload and (payload['adaptive_payroll'] is not True
+                                                          or payload.get('civic_affairs') is not True):
+                        raise GameError('彈性折俸需啟用民政試行。')
                     if 'civic_affairs' in payload:
                         from . import civic_affairs
                         if payload['civic_affairs'] is not True:
                             raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
-                        civic_affairs.configure(candidate)
+                        civic_affairs.configure(candidate, adaptive=payload.get('adaptive_payroll', False))
                     if 'han_autonomy' in payload:
                         from . import han_autonomy
                         if payload['han_autonomy'] is not True:
