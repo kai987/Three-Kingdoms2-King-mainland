@@ -1,0 +1,14 @@
+oil father 14 12.820556640625 []
+oil child 11 13.67523193359375 []
+oil history 39 0.000244140625 [ '安', '資金' ]
+oil focus 22 0.000244140625 [ '資金', '安' ]
+oil ja 22 0.000244140625 [ '資金', '安' ]
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-lineage-open]')[22m
+
+    at inspect (/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/kin39/portraits.cjs:43:34)
+    at async /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/kin39/portraits.cjs:71:36 {
+  log: [ "  - waiting for locator('[data-lineage-open]')" ],
+  name: 'TimeoutError'
+}

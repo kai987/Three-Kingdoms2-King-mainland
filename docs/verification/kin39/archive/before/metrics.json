@@ -1,0 +1,1793 @@
+{
+  "errors": [],
+  "evidence": [
+    {
+      "skin": "oil",
+      "stage": "father",
+      "rows": [
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0.00006103515625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0517",
+          "name": "曹真",
+          "type": "portrait-frame",
+          "dx": 0.00006103515625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000066",
+          "name": "曹昌嘉",
+          "type": "civil-staff-portrait",
+          "dx": 12.820556640625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000067",
+          "name": "曹尚嶽",
+          "type": "civil-staff-portrait",
+          "dx": 12.82049560546875,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000068",
+          "name": "曹尚蘭",
+          "type": "civil-staff-portrait",
+          "dx": 12.82049560546875,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000069",
+          "name": "曹成顯",
+          "type": "civil-staff-portrait",
+          "dx": 12.82049560546875,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0322",
+          "name": "崔氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0164",
+          "name": "環氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "oil",
+      "stage": "child",
+      "rows": [
+        {
+          "id": "clerk-000066",
+          "name": "曹昌嘉",
+          "type": "civil-staff-portrait",
+          "dx": 13.67523193359375,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000067",
+          "name": "曹尚嶽",
+          "type": "civil-staff-portrait",
+          "dx": 12.820556640625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000068",
+          "name": "曹尚蘭",
+          "type": "civil-staff-portrait",
+          "dx": 12.8204345703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000069",
+          "name": "曹成顯",
+          "type": "civil-staff-portrait",
+          "dx": 12.82049560546875,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "oil",
+      "stage": "history",
+      "rows": [
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0517",
+          "name": "曹真",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0468",
+          "name": "秦朗",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0.00006103515625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "資金",
+          "overflow": true
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0504",
+          "name": "曹羲",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0506",
+          "name": "曹訓",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0522",
+          "name": "曹爽",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0503",
+          "name": "曹奐",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0501",
+          "name": "曹叡",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0533",
+          "name": "曹霖",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹詢",
+          "name": "曹詢",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0529",
+          "name": "曹芳",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0530",
+          "name": "曹髦",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0164",
+          "name": "環氏",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0750",
+          "name": "杜氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@劉夫人",
+          "name": "劉夫人",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "劉",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@尹夫人",
+          "name": "尹夫人",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "尹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-ding",
+          "name": "丁夫人",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "oil",
+      "stage": "focus",
+      "rows": [
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "資金",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "oil",
+      "stage": "ja",
+      "rows": [
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "資金",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0.000244140625,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹沖",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0.0001220703125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0.000244140625,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "court",
+      "stage": "father",
+      "rows": [
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0517",
+          "name": "曹真",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0.0000152587890625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0.0000152587890625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000066",
+          "name": "曹昌嘉",
+          "type": "civil-staff-portrait",
+          "dx": 11.10003662109375,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000067",
+          "name": "曹尚嶽",
+          "type": "civil-staff-portrait",
+          "dx": 11.0999755859375,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000068",
+          "name": "曹尚蘭",
+          "type": "civil-staff-portrait",
+          "dx": 11.0999755859375,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000069",
+          "name": "曹成顯",
+          "type": "civil-staff-portrait",
+          "dx": 11.100006103515625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0322",
+          "name": "崔氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0164",
+          "name": "環氏",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "court",
+      "stage": "child",
+      "rows": [
+        {
+          "id": "clerk-000066",
+          "name": "曹昌嘉",
+          "type": "civil-staff-portrait",
+          "dx": 11.84002685546875,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0.000030517578125,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000067",
+          "name": "曹尚嶽",
+          "type": "civil-staff-portrait",
+          "dx": 11.099990844726562,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000068",
+          "name": "曹尚蘭",
+          "type": "civil-staff-portrait",
+          "dx": 11.100006103515625,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "clerk-000069",
+          "name": "曹成顯",
+          "type": "civil-staff-portrait",
+          "dx": 11.100021362304688,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "court",
+      "stage": "history",
+      "rows": [
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0517",
+          "name": "曹真",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0468",
+          "name": "秦朗",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "資金",
+          "overflow": true
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0504",
+          "name": "曹羲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0506",
+          "name": "曹訓",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0522",
+          "name": "曹爽",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0503",
+          "name": "曹奐",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0501",
+          "name": "曹叡",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0533",
+          "name": "曹霖",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹詢",
+          "name": "曹詢",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0529",
+          "name": "曹芳",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0530",
+          "name": "曹髦",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0164",
+          "name": "環氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0750",
+          "name": "杜氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@劉夫人",
+          "name": "劉夫人",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "劉",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0816",
+          "name": "卞氏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@尹夫人",
+          "name": "尹夫人",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "尹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-ding",
+          "name": "丁夫人",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "court",
+      "stage": "focus",
+      "rows": [
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "資金",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹衝",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "skin": "court",
+      "stage": "ja",
+      "rows": [
+        {
+          "id": "@金鄉公主",
+          "name": "金鄉公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "資金",
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0521",
+          "name": "曹操",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "@曹嵩",
+          "name": "曹嵩",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹騰",
+          "name": "曹騰",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@安陽公主",
+          "name": "安陽公主",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "安",
+          "overflow": false
+        },
+        {
+          "id": "@曹據",
+          "name": "曹據",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹林",
+          "name": "曹林",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹袞",
+          "name": "曹袞",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "@曹鑠",
+          "name": "曹鑠",
+          "type": "kin-monogram",
+          "dx": 0,
+          "text": "曹",
+          "overflow": false
+        },
+        {
+          "id": "historical-lady-qinghe",
+          "name": "清河公主",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0500",
+          "name": "曹宇",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0502",
+          "name": "曹華",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0509",
+          "name": "曹憲",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0510",
+          "name": "曹昂",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0515",
+          "name": "曹彰",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0516",
+          "name": "曹植",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0520",
+          "name": "曹節",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0523",
+          "name": "曹沖",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0526",
+          "name": "曹丕",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0528",
+          "name": "曹彪",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0531",
+          "name": "曹熊",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        },
+        {
+          "id": "san14-candidate-0083",
+          "name": "何晏",
+          "type": "portrait-frame",
+          "dx": 0,
+          "text": null,
+          "overflow": false
+        }
+      ]
+    }
+  ]
+}
