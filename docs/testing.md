@@ -44,6 +44,12 @@
 - 地方保俸在新局自訂的「協餉與守備」單獨試行。月俸沿用 `civil_staff.settle_payroll` 的月份防重，常規清算、借餉和彈性折俸之後才檢查餘額。玩家與觀戰共用入口，僅 AI 城池追加折俸。讀取預測與存檔均不觸發支付。
 - [高欠俸劇本配對驗收](verification/turn32/README.md)分開比較效能、既有規則重播與試行財政。用 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_seasonal_pay` 檢查同旬重算、月結次數及金糧守恆。
 
+### 郡縣財政、常平倉與產地交易
+
+[交易與郡縣財政驗收](verification/trade34/README.md)記錄驗收範圍、對照版、全部種子及重播步驟。郡縣財政試行使用民政版本 4，舊存檔不升版。玩家與觀戰共用月結的薪俸入口。每月第一次結俸依本城實物、已實現服務收入與實際欠額結算。有新收入、新開支、改任、改隸或失守時，重新計算可用額度。AI 調防每勢力一輪最多成功一次，目的地計入已在途官員，不預支未到貨的收入或糧食。常平倉只在原有月度輪換入口扣款。
+
+官倉搶修尋料只在一次詢價中共用通行圖。每次出貨後重讀實存量與可用運力，下一次行動重新建立路網視圖。驗證用 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_granary_resilience test_remake_seasonal_pay test_remake_supply_contracts`。確認一次結算、同旬變更、讀檔後防重、期限及運輸實物守恆。
+
 ### 驗證計算量與結果
 
 [全劇本經濟與效能驗收](verification/perf31/README.md)收錄同種子的五年觀戰、三十年固定城域、換旬視圖與存檔比對，以及桌面和觸控拖圖檢查。使用 `bash tools/perf31/check.sh` 單獨驗證計算次數、資料更新和失敗時不扣費。

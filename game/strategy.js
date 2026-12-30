@@ -1763,6 +1763,13 @@
    const get=k=>host.querySelector('[name="'+k+'"]'),value=k=>get(k).value;
    const list=host.querySelector('[data-bids]'),submit=host.querySelector('[data-order=shipOrder]');
    const inquiry=host.querySelector('[data-inquire]');
+   const pin=ctx.mapMarket?.origin?ctx.mapMarket:null;
+   let requested=pin?.months||'1';
+   if(pin){
+    const origin=escape(city(pin.origin));
+    const summary=pin.peer?t('指定交易城 · ','取引先指定・'):t('本方產地 · ','自都市の産地・');
+    inquiry.insertAdjacentHTML('beforebegin','<p data-market-site>'+summary+origin+'</p>');
+   }
    let requestId=0;
    function balance(){
     if(get('escort'))get('escort').checked=false;
@@ -1814,7 +1821,11 @@
      const url='/api/industry?'+new URLSearchParams({city:id,good:value('good'),count:value('qty'),direction:key,revision:ctx.view().revision});
      const result=await ctx.request(url);
      if(token!==requestId||!list.isConnected||result.revision!==ctx.view().revision)return;
-     const bids=result.offers;
+     const bids=pin?.peer?result.offers.filter(b=>(sell?b.target:b.source)===pin.peer):result.offers;
+     if(pin?.peer&&!bids.length){
+      list.textContent=city(pin.peer)+t(' 暫無相符報價。請核對庫存、出貨限制、運力及通商關係。出售限有需求的鄰城。',' の見積なし。在庫・輸出制限・輸送力・通商関係を確認してください。売却は隣接都市のみ。');
+      return;
+     }
      if(!bids.length&&foodGoods.includes(value('good'))){
       list.textContent=t('沒有能如期交割的貨物。請核對可出欄數、加工品效期、運力及通商關係。','期限内に届く品がありません。出荷数・期限・輸送力・通商関係を確認してください。');
       return;
@@ -1865,8 +1876,14 @@
        (blocked?t(' · 限陸路器具',' · 陸路専用'):'')+(b.payment?t(' · 雙方到齊才交割',' · 双方到着後に決済'):'');
       submit.disabled=!!blocked||(!sell&&bill>game.cities[id].gold);
       const term=get('months'),eligible=!perishable&&!aid&&!b.payment;
-      term.disabled=!eligible;
-      if(!eligible)term.value='1';
+      const incompatible=!eligible&&+requested>1;
+      term.disabled=!eligible&&!incompatible;
+      term.value=requested;
+      if(incompatible){
+       submit.disabled=true;host.chosen=null;
+       list.querySelector('[data-renewal]').textContent=t('本報價不支援合同。請選其他報價、移除器具或改選單次。','この条件では定期契約できません。別の見積を選び、用具を外すか単発に変更してください。');
+       return;
+      }
       const months=+term.value,series=months>1;
       const cap=sell?t('每期貨款不低於 ','毎回の売価下限 ')+b.cash:t('每期到岸費用不高於 ','毎回の総額上限 ')+bill;
       list.querySelector('[data-renewal]').textContent=series?
@@ -1878,10 +1895,15 @@
       }
       host.chosen=perishable?operate('food_trade',{bid:b,direction:key}):operate(key,{bid:b,escort,aid,...(series?{months}:{})});
      };
-     get('months').onchange=update;
-     get('bid').onchange=()=>{get('months').value='1';update()};
+     if(+requested>1){
+      // A map contract must never silently turn into a one-off barter.
+      const cash=bids.findIndex(b=>!b.payment&&!foodGoods.includes(b.good));
+      if(cash>=0)get('bid').value=String(cash);
+     }
+     get('months').onchange=()=>{requested=value('months');update()};
+     get('bid').onchange=update;
      for(const pick of list.querySelectorAll('[data-pick-bid]'))pick.onclick=()=>{
-      get('months').value='1';get('bid').value=pick.dataset.pickBid;
+      get('bid').value=pick.dataset.pickBid;
       update();get('bid').focus();
      };
      if(get('escort'))get('escort').onchange=update;
@@ -2063,9 +2085,11 @@
     });
     panels[tab].bind?.(ctx,host);
     if(tab==='exchange'&&ctx.mapMarket){
-     const {contracts}=ctx.mapMarket;
-     ctx.mapMarket=null;
-     if(contracts)queueMicrotask(()=>host.querySelector('[data-contracts]')?.scrollIntoView({block:'center'}));
+     const {contracts,origin,good}=ctx.mapMarket;
+     ctx.mapMarket=api.mapMarket=null;
+     if(origin&&host.querySelector('[name=good]')?.value!==good){
+      host.querySelector('[data-bids]').textContent=t('本局無此貨物，請另選貨物查價。','この品は取引できません。別の品を選んでください。');
+     }else if(contracts)queueMicrotask(()=>host.querySelector('[data-contracts]')?.scrollIntoView({block:'center'}));
      else host.querySelector('[data-inquire]')?.click();
     }
     const filter=body.querySelector('[name=bond-filter]');

@@ -315,3 +315,32 @@ class GranaryResilience(TestCase):
         self.assertEqual(industry.stock(p['towns']['fengyi'], 'timber'), 2)
         self.assertFalse(safety.service(s, c.id)['available'])
         self.assertEqual(batch.field['fengyi'], workforce.index(s, p).field['fengyi'])
+
+    def test_repair_quotes_share_the_live_route_graph_until_the_next_action(self):
+        from remake import cattle_routes, diplomacy, merchandise
+
+        s = self.s
+        s.phase = 'ai'
+        c = s.cities['henan']
+        p = industry.pool(s)
+        for town in p['towns'].values():
+            for good in ('timber', 'tools'):
+                town['stock'].pop(good, None)
+        stock = p['towns']['fengyi']['stock']
+        stock.update(timber=3, tools=3)
+        with patch.object(merchandise, 'quotes', wraps=merchandise.quotes) as quote, \
+                patch.object(diplomacy, 'active_conflicts', wraps=diplomacy.active_conflicts) as build:
+            def order():
+                response._source_repairs(self.game, s, {c.owner: [(c, 100)]}, workforce.index(s, p))
+
+            order()
+            self.assertGreaterEqual(quote.call_count, 2)
+            self.assertEqual(build.call_count, 1)
+            self.assertEqual(len(p['orders']), 1)
+            order()
+            self.assertEqual(build.call_count, 1)  # incoming cargo blocks another order
+            self.assertEqual(len(p['orders']), 1)
+            self.assertEqual(sum(stock[g] for g in ('timber', 'tools')), 5)
+            # Next inquiry must reevaluate closures and ownership in this same turn.
+            cattle_routes.network(self.game, s, c.owner)
+            self.assertEqual(build.call_count, 2)

@@ -7,7 +7,7 @@
  const deposits={coal:'#546178',fire_well:'#ff893b',gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
   sea_salt:'#68d8db',well_salt:'#ffeabc',lake_salt:'#88c0ef',rock_salt:'#ffbda9'};
  const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
- const resources={fuels:['燃料','燃料'],fire_well:['火井','火井'],all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],
+ const resources={fuels:['燃料','燃料'],fire_well:['火井','火井'],all:['全部產地','全産地'],workshop:['工坊與特產','工房と特産品'],minerals:['礦場與鹽場','鉱山・塩場'],
   ores:['金屬礦產','金属鉱物'],salts:['鹽場','製塩地'],herds:['畜產','畜産'],materials:['地方原料','地域の原料'],crafts:['工藝與造船','工芸・造船']};
  const foods=['cereals','meat','fish','river_fish','sea_fish','chicken','waterfowl','mixed_fowl','hill_chicken'];
  Object.assign(resources,{foods:['糧肉魚','糧・肉・魚'],cereals:['主糧','穀物'],meat:['乳肉','乳・肉'],fish:['魚類','魚類'],river_fish:['淡水魚','淡水魚'],sea_fish:['近海魚','近海魚']});
@@ -209,7 +209,7 @@
    '<path d="M-3 5 3-4 9 5 3 7Z" fill="#fff9df"/><path d="M3-4 9 5 3 7Z" fill="#b4c8cd"/>';
   const status=m.remaining===0?'empty':m.left&&m.running?'building':m.running?'on':'idle';
   return '<g data-mine="'+escape(m.id)+'" data-host="'+escape(m.city)+'" data-status="'+status+'" transform="translate('+x+' '+y+')">'+
-   '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol">'+
+   '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol"><circle class="market-hit" r="13"/>'+
    '<path class="mine-focus" fill="none" stroke="#ffe699" stroke-width="2" d="M-14-7v-6h6m16 0h6v6m0 13v6H8m-16 0h-6V6"/>'+
    '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/><g class="court-icon">'+drawing+'</g>'+
    '<g class="oil-icon"><use href="#oil-'+icon+'" transform="scale(24)"/><circle cx="-8" cy="7" r="3" fill="'+c+'"/></g>'+
@@ -227,52 +227,164 @@
    if(!report.rows.has(next))continue;
    const key=[r.leg?.route,r.from,next].join('/');
    if(!paths.has(key)){
-    const a=point(r.from),b=point(next);
     const route=r.leg?.route;
     const parts=route&&root?.GameMapRegistration?.gis?.journey(route,r.from,next);
-    const d=parts?.map(p=>p.d).join('')||'M'+a.join(' ')+'L'+b.join(' ');
+    // Unregistered legs stay at their last known node. Never draw a
+    // straight shortcut through a river, island or mountain.
+    const d=parts?.map(p=>p.d).join('')||'';
     const path=layer.ownerDocument.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',d);
-    paths.set(key,{path,d,length:path.getTotalLength()});
+    paths.set(key,{path,d,length:d?path.getTotalLength():0});
    }
    const {path,d,length}=paths.get(key);
-   const {x,y}=path.getPointAtLength(length*(r.progress||0));
+   const [sx,sy]=point(r.from);
+   const {x,y}=length?path.getPointAtLength(length*(r.progress||0)):{x:sx,y:sy};
    const kind=r.held?'held':r.back?'back':'out';
-   if(!seen.has(key)){
+   if(length&&!seen.has(key)){
     lines.push('<path class="caravan-leg" d="'+escape(d)+'"/>');
     seen.add(key);
    }
    const art=r.leg?.mode==='river'?'merchant-river':r.leg?.mode==='sea'?'merchant-sea':'wagon';
    const status=r.held?(ja?'待機':'等待'):r.back?(ja?'帰路':'返程'):(ja?'輸送中':'在途');
+   const tag=r.held||r.back||!length?status:Math.floor(100*(r.progress||0))+'%';
    const title=[report.rows.get(r.from).site.name,'→',report.rows.get(r.to).site.name,text(r.good,ja),'×',r.amount,status,r.days?r.elapsed+'/'+r.days+' 日':''].join(' ');
    html.push('<g data-shipment="'+index+'" data-caravan="'+kind+'" transform="translate('+x+' '+y+')"><title>'+escape(title)+'</title>'+
-    '<g class="cargo-pin"><circle r="3"/><use class="oil-icon" href="#oil-'+art+'" transform="translate(0 -12) scale(22)"/>'+
+    '<g class="cargo-pin"><circle class="market-hit" cy="-10" r="13"/><circle r="3"/><use class="oil-icon" href="#oil-'+art+'" transform="translate(0 -12) scale(22)"/>'+
+    '<g class="cargo-status"><rect x="-17" y="-38" width="34" height="15" rx="4"/><text y="-27">'+tag+'</text></g>'+
     '<g class="court-icon"><rect x="-9" y="-19" width="18" height="14" rx="4"/><text y="-8">'+(r.held?'Ⅱ':r.back?'↩':art==='wagon'?'車':'舟')+'</text></g></g></g>');
   }
   layer.innerHTML=lines.join('')+html.join('');
  }
- function paint({stage,position,escape,language,world,locate,market,selected,game,translate},report,{values,routes,pins,detail,matched},topic,filter){
+ // A map marker describes a producing town. Trade is settled against its
+ // physical city stock, never against the unmined ore shown on the pin.
+ function siteOrder(report,game,site,home,good,direction,qty,months){
+  if(!['buy','sell'].includes(direction)||!['1','3','6','12'].includes(String(months))||
+     !['1','2','3'].includes(String(qty)))return;
+  if(!game.player||!report.rows.has(home)||game.cities[home]?.owner!==game.player||game.player==='observer')return;
+  const owner=game.cities[site]?.owner;
+  if(!owner||owner==='neutral'||!report.rows.has(site))return;
+  if(home!==site&&direction==='sell'&&owner===game.player)return;
+  return [home,direction,good,{qty:String(qty),months:String(months),peer:home===site?'':site,origin:site}];
+ }
+ function shop(ctx,report,node,filter,nearby){
+  const {stage,game,market,escape,translate,language,locate}=ctx;
+  const {host:id,mine}=node.dataset,ja=language==='ja',t=(zh,jp)=>ja?jp:zh;
+  const row=report.rows.get(id),local=row.local;
+  const m=mine&&row.mines.find(o=>o.id===mine);
+  const homeChoice=stage.querySelector('[name=trade-city]');
+  if(!market||!homeChoice||game.cities[id]?.owner==='neutral'||
+     report.stage<(m?8:4)){
+   locate(id,mine);
+   return;
+  }
+  const known=new Set(Object.keys(strategy().items));
+  const first=m?shade(m,filter):filter==='workshop'?local.product:filter;
+  const productsHere=m?products(m):[local.product,...local.crafts,...local.raw];
+  const available=[...new Set([first,...productsHere])].filter(g=>known.has(g)&&productsHere.includes(g));
+  const name=escape(translate(row.site.name||id));
+  const own=game.cities[id].owner===game.player;
+  const label=m?escape(m.name[+ja]):name+t('工坊','の工房');
+  const panel=stage.ownerDocument.createElement('dialog');
+  panel.className='site-market';
+  panel.setAttribute('aria-labelledby','site-market-name');
+  panel.dataset.l10nNative=language;
+  const select=(key,title,choices)=>'<label>'+title+'<select name="'+key+'">'+choices+'</select></label>';
+  const opt=(value,title)=>'<option value="'+escape(String(value))+'">'+escape(String(title))+'</option>';
+  // Nearby workings can share a hit target at low zoom. Keep the GIS
+  // coordinates intact and let the player pick the intended origin.
+  const switcher=nearby.length>1?select('location',t('此處產地','近接する産地'),nearby.map((pin,i)=>{
+   const place=report.rows.get(pin.dataset.host);
+   const source=place.mines.find(m=>m.id===pin.dataset.mine);
+   const title=source?source.name[+ja]:translate(place.site.name)+t('工坊','の工房');
+   return opt(i,title);
+  }).join('')):'';
+  const goods=available.map(g=>opt(g,text(g,ja))).join('');
+  const periods=[1,3,6,12].map(n=>opt(n,n===1?t('單次','今回のみ'):n+t(' 個月 · 每月供貨','か月・月次'))).join('');
+  panel.innerHTML='<header><span>'+t('產地交易','産地取引')+'</span><button type="button" data-dismiss aria-label="'+t('關閉','閉じる')+'">×</button></header>'+
+   '<h2 id="site-market-name">'+label+'</h2><p>'+name+' · '+escape(ctx.owner(id))+(m?' · '+escape(caption(m,ja,true)):'')+'</p>'+
+   switcher+(available.length?'<form><div class="site-fields">'+
+    select('home',t('本方城池','自都市'),homeChoice.innerHTML)+select('item',t('貨物','品目'),goods)+
+    select('qty',t('每次數量','毎回の数量'),[1,2,3].map(n=>opt(n,n+t(' 批',' 組'))).join(''))+
+    select('months',t('供貨期數','契約期間'),periods)+'</div>'+
+    '<p data-route aria-live="polite"></p><div class="site-actions">'+
+    '<button name="buy" type="submit" value="buy">'+t('採購詢價','購入見積')+'</button>'+
+    '<button name="sell" type="submit" value="sell">'+t('出售詢價','売却見積')+'</button></div></form>':
+    '<p>'+t('本局尚無可交易的對應貨物。','この戦役では対象商品を取引できません。')+'</p>')+
+   '<footer><button data-show-site>'+t('定位產地','産地を見る')+'</button><button data-contract>'+t('查看合同','契約一覧')+'</button></footer>';
+  stage.append(panel);
+  const get=k=>panel.querySelector('[name="'+k+'"]');
+  const close=()=>{panel.close();panel.remove()};
+  if(switcher)get('location').onchange=e=>{
+   const next=nearby[+e.target.value];
+   close();
+   shop(ctx,report,next,filter,[next,...nearby.filter(pin=>pin!==next)]);
+  };
+  panel.oncancel=e=>{e.preventDefault();close()};
+  panel.querySelector('[data-dismiss]').onclick=close;
+  panel.querySelector('[data-show-site]').onclick=()=>{close();locate(id,mine)};
+  panel.querySelector('[data-contract]').onclick=()=>{
+   const home=get('home')?.value||homeChoice.value;
+   close();market(home,'contracts',available[0]);
+  };
+  if(available.length){
+   const form=panel.querySelector('form');
+   get('home').value=own?id:homeChoice.value;
+   const refresh=()=>{
+    const home=get('home').value;
+    const localTrade=home===id;
+    get('sell').disabled=own&&!localTrade;
+    panel.querySelector('[data-route]').textContent=localTrade?
+     t('本城向各地採購，或向有需求的鄰城出售。','各地から購入、または需要のある隣接都市に売却。'):
+     own?t('從產地調入本方城池，仍需支付運費。','産地から自都市へ移送。運賃が必要です。'):
+     t('僅查此城的報價。出售限有需求的鄰城。','この都市のみ照会。売却先は需要のある隣接都市のみ。');
+   };
+   get('home').onchange=refresh;
+   refresh();
+   form.onsubmit=e=>{
+    e.preventDefault();
+    const order=siteOrder(report,game,id,get('home').value,get('item').value,e.submitter?.value||'buy',get('qty').value,get('months').value);
+    if(!order||ctx.busy())return;
+    homeChoice.value=order[0];close();market(...order);
+   };
+  }
+  panel.showModal();
+ }
+ function paint(ctx,report,{values,routes,pins,detail,matched},topic,filter){
+  const {stage,position,escape,language,world,market,selected,game,translate}=ctx;
   const layer=stage.querySelector('#commerce-areas');
   if(!layer||!position)return;
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
   const fleet=stage.querySelector('#trade-caravans');
-  if(topic==='trade')caravans(fleet,report,position,escape,ja);
+  caravans(fleet,report,position,escape,ja);
   const symbols=stage.querySelector('#mineral-marks');
   if(symbols){
+   symbols.dataset.filter=filter;
    let facilities='';
-   if(topic==='resources'&&(filter==='workshop'||filter==='crafts'||categories.crafts.includes(filter))){
+   if(topic==='resources'&&(filter==='all'||filter==='workshop'||filter==='crafts'||categories.crafts.includes(filter))){
     for(const id of values.keys()){
      const {site,local}=report.rows.get(id),[x,y]=position(site);
-     const product=filter==='workshop'?local.product:filter==='crafts'?matched.get(id)?.[0]:filter;
+     if(!local||filter==='all'&&!local.crafts.length)continue;
+     const product=filter==='workshop'||filter==='all'?local.product:filter==='crafts'?matched.get(id)?.[0]:filter;
      const icon=workshops[product]||'forge';
-     facilities+='<g class="oil-icon" transform="translate('+x+' '+y+')"><g class="mine-symbol">'+
-      '<use href="#oil-'+icon+'" transform="translate(14 -10) scale(21)"/></g></g>';
+     facilities+='<g data-workshop="'+escape(id)+'" data-host="'+escape(id)+'" transform="translate('+x+' '+y+')">'+
+      '<title>'+escape(translate(site.name||id))+(ja?' 工房':' 工坊')+'</title><g class="mine-symbol">'+
+      '<g transform="translate(19 -14)"><use class="oil-icon" href="#oil-'+icon+'" transform="scale(21)"/>'+
+      '<g class="court-icon"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#214441" stroke="#f6dc99"/>'+
+      '<text y="4" text-anchor="middle" fill="#ffedb8" stroke="none" font-size="12">坊</text></g>'+
+      '<circle r="12" class="market-hit"/></g></g></g>';
     }
    }
    symbols.innerHTML=facilities+pins.map(m=>mark(m,world,ja,report.stage>=8,escape,filter)).join('');
    symbols.onclick=e=>{
-    const row=e.target.closest('[data-mine]');
-    if(row)locate(row.dataset.host,row.dataset.mine,e);
+    const row=e.target.closest('[data-mine],[data-workshop]');
+    if(!row||ctx.busy()||ctx.suppress?.(e))return;
+    e.stopPropagation();
+    const nearby=new Set([row]);
+    for(const el of stage.ownerDocument.elementsFromPoint(e.clientX,e.clientY)){
+     const pin=el.closest('[data-mine],[data-workshop]');
+     if(pin&&symbols.contains(pin))nearby.add(pin);
+    }
+    shop(ctx,report,row,filter,[...nearby]);
    };
   }
   const outbound=new Set(routes.map(r=>r.from)),inbound=new Set(routes.map(r=>r.to));
@@ -339,7 +451,7 @@
     const good=r.good==='grain'?t('糧','兵糧'):r.good?escape(label(r.good)):'';
     const detail=r.good?good+' × '+number(r.amount)+(r.back?t(' · 返程','・帰路'):'')+(r.held?t(' · 等待','・待機'):''):r.product?strategy().goods[r.product][+ja]:label(filter);
     const progress=r.months?' · '+t('餘 ','残り ')+r.months+t(' 期，下次距今 ',' 回、次回まで ')+r.due+t(' 旬',' 旬'):
-     r.days?' · '+r.elapsed+'/'+r.days+t(' 日',' 日'):'';
+     r.days?' · '+r.elapsed+'/'+r.days+t(' 日',' 日')+' · '+t('本段 ','区間 ')+Math.floor(r.progress*100)+'%':'';
     lines+=locate(r.to,filter==='border'?'<span class="oil-caravan" aria-hidden="true"></span>'+title:title,detail+progress);
    }
   }else for(const id of values.keys()){
@@ -356,7 +468,7 @@
    <strong>${detail?pins.length+' '+t('處','か所'):values.size+' '+t('城','都市')}</strong></label><p>${notes}</p>
    <div class="topic-rows">${lines||'<p>'+t('目前沒有可顯示的紀錄。','該当する記録はありません。')+'</p>'}</div></div>`;
  }
- const api={prepare,project,paint,list,point};
+ const api={prepare,project,paint,list,point,siteOrder};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapCommerce=api;
 })(typeof window==='object'?window:null);

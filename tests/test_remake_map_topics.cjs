@@ -182,3 +182,19 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  assert.equal(commerce.prepare(ctx).traffic[0].progress,.9);
  console.log('Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified');
 }
+
+{
+ const {siteOrder}=require('../game/map-commerce.js');
+ const report={rows:new Map(['a','b','c','d'].map(k=>[k,{}]))};
+ const game={player:'shu',cities:{a:{owner:'shu'},b:{owner:'shu'},c:{owner:'wu'},d:{owner:'neutral'}}};
+ const order=(site,op='buy',n=3,home='a')=>siteOrder(report,game,site,home,'iron_ore',op,'2',n);
+ assert.deepEqual(order('c'),['a','buy','iron_ore',{qty:'2',months:'3',peer:'c',origin:'c'}]);
+ assert.equal(order('c','sell',12)[3].peer,'c');
+ assert.equal(order('a','sell',1)[3].peer,'');
+ assert.equal(order('b','buy',6)[3].peer,'b');
+ for(const x of [order('b','sell'),order('d'),order('x'),order('c','buy',3,'c'),order('a','buy',9),order('c','move')])
+  assert.equal(x,undefined);
+ game.player='observer';
+ assert.equal(order('c'),undefined);
+ console.log('Trade pins: owned, internal, foreign, neutral, invalid terms and observer verified');
+}

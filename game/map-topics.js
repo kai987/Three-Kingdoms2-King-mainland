@@ -97,9 +97,12 @@
    const layer=context.stage.querySelector('#trade-caravans');
    if(layer)layer.onclick=e=>{
     const mark=e.target.closest('[data-shipment]');
-    if(!mark||context.busy()||context.suppress?.(e)||topic!=='trade')return;
+    if(!mark||context.busy()||context.suppress?.(e)||!['trade','resources'].includes(topic))return;
     const index=+mark.dataset.shipment;
-    if(filters.trade!=='transit'){
+    if(topic==='resources'){
+     filters.trade='transit';
+     topic='trade';refresh(context);
+    }else if(filters.trade!=='transit'){
      filters.trade='transit';
      applyCommerce();
      context.redraw?.();
@@ -143,6 +146,9 @@
     (previous!==active&&(!Array.isArray(active)||previous?.length!==active.length||
      active.some((site,i)=>site.id!==previous[i].id))));
    if(newMap)population=null;
+   if(newSnapshot||newMap||context?.topic!==topic||context?.language!==language){
+    stage.querySelector('dialog.site-market')?.remove?.();
+   }
    if(newSnapshot||newMap) economy=null;
    const changed=mounted||newSnapshot||newMap||context.language!==language||context.topic!==topic;
    const redraw=next.redraw||context?.redraw;

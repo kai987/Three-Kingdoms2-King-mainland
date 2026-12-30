@@ -1132,6 +1132,12 @@ class StrategicAI:
         x, r = self.state.extension, self.game.catalog.data['rules']
         ids = self.available(city)
         free = self.game._free_candidates(self.state,city)
+        if free and x.get('civic_affairs', {}).get('version') == 4 and city.owner != self.state.player:
+            from . import local_finance, payroll
+            new_pay = payroll.wage_pair(self.state.officers[min(free, key=ref_sort_key)])[0]
+            if not local_finance.can_expand(self.state, city, payroll.monthly_due(self.state, city)['gold']
+                                            + new_pay, r['recruit_officer_gold']):
+                free = []
         if ids and free and self.game._city_occupancy(self.state,city)<self.game.catalog.rules.city_officer_capacity and city.gold>=r['recruit_officer_gold']:
             actor = min((self.state.officers[i] for i in ids),key=lambda o:(-o.profile.virtue,-o.profile.intellect,ref_sort_key(o.runtime_id)))
             ident = min(free,key=ref_sort_key)

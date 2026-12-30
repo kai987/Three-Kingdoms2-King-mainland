@@ -403,6 +403,9 @@ def stabilize(game, state):
                 if rate > facilities.market_base(game,town,'buy',state):
                     continue
                 cash = max(0, city.gold - fiscal.commitments(state,city)[0] - 6*due['gold'] - 500)
+                if state.extension.get('civic_affairs', {}).get('version') == 4 and city.owner != state.player:
+                    from . import local_finance
+                    cash = local_finance.purchase_budget(state, city, account, due['gold'], cash)
                 fresh = sum(q for d, _, q in row['market'] if month(state)-d < 12)
                 qty = min(public_granary.room(game,state,city,seats), fresh, cash*batch//rate,
                           market['stock']-market['monthly_supply'], 2*batch)

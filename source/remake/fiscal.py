@@ -245,7 +245,11 @@ def in_kind(game, state):
             if clearing:
                 payrolls[key] = due
                 if grain_security.enabled(state, 4):
-                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, due['gold'] - city.gold)
+                    # Secure next month's pay from real, unreserved civilian stocks.
+                    target = due['gold']
+                    if civic_version >= 4 and city.owner != state.player and target:
+                        target += min(target, 100)
+                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, target - city.gold)
             short = due['gold'] - city.gold
             hardship = row['debt'] or row['hungry'] or (row['history'] and row['history'][-1]['hungry'])
             if shared:
@@ -305,7 +309,7 @@ def in_kind(game, state):
                 civic_affairs.bridge(state, accounts, payrolls)
                 if consumption:
                     civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
-                if civic_version == 3:
+                if civic_version >= 3:
                     from . import local_finance
                     local_finance.settle(game, state, accounts, payrolls, groups, garrison)
 

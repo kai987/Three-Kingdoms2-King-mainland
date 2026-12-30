@@ -1,7 +1,7 @@
 """Emergency cargo and storage works at fresh AI queue entry, before strategic planning."""
 from collections import defaultdict
 
-from . import (city_economy, command_books, disaster_response, facilities, fiscal, granary_safety as safety,
+from . import (agriculture, city_economy, command_books, disaster_response, facilities, fiscal, granary_safety as safety,
                logistics, public_granary, regional_hazards, strategic_granary, workforce, industry)
 
 
@@ -117,6 +117,9 @@ def run_ai(game, state):
         _source_repairs(game, state, unstocked, batch)
 
 
+# Only physical routes, permissions and paths are reused across material bids.
+# Gathering/dispatch change stocks and carriers (updated below), never routes.
+@agriculture.duty_scope
 def _source_repairs(game, state, unstocked, batch):
     """One actual materials order per realm. Never credit cargo before arrival."""
     from . import merchandise

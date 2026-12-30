@@ -28,6 +28,9 @@ def threatened(state):
 
 def pressure(state, city, short):
     """Review once at month opening. Small rosters are not a source of reinforcements."""
+    if state.day == 1 and state.extension.get('civic_affairs', {}).get('version') == 4:
+        if len(city.roster.officer_ids) >= 9 and city.gold < 3 * payroll.monthly_due(state, city)['gold']:
+            return True
     if state.day != 1 or len(city.roster.officer_ids) < 12:
         return False
     arrears = any(r and r['owner'] == city.owner and r['gold_paid'] < r['gold']

@@ -903,12 +903,16 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'local_finance' in payload and (payload['local_finance'] is not True
                                                        or payload.get('adaptive_payroll') is not True):
                         raise GameError('地方保俸需啟用彈性折俸。')
+                    if 'district_budget' in payload and (payload['district_budget'] is not True
+                                                        or payload.get('local_finance') is not True):
+                        raise GameError('郡縣財政需啟用地方保俸。')
                     if 'civic_affairs' in payload:
                         from . import civic_affairs
                         if payload['civic_affairs'] is not True:
                             raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
                         civic_affairs.configure(candidate, adaptive=payload.get('adaptive_payroll', False),
-                                                local=payload.get('local_finance', False))
+                                                local=payload.get('local_finance', False),
+                                                budget=payload.get('district_budget', False))
                     if 'han_autonomy' in payload:
                         from . import han_autonomy
                         if payload['han_autonomy'] is not True:

@@ -67,12 +67,23 @@ def delivered(state, order, cash, freight):
     current['transport'] += (freight+2)//3
 
 
+def tax_ceiling(state, key, base):
+    # In a cash crisis collect a larger share of already realised local
+    # services, never levy the goods' value or tax a hypothetical delivery.
+    if state.extension.get('civic_affairs', {}).get('version') == 4:
+        city = state.cities[key]
+        if city.owner not in ('neutral', state.player) and city.gold < base * 2:
+            from . import local_finance
+            return base if local_finance.crowded_arrears(state, city) else base // 2
+    return base // 4
+
+
 def assessment(state, key, base):
     account = state.extension[FIELD]['cities'].get(key)
     from . import han_autonomy
     if not account or account['owner'] != state.cities[key].owner or not han_autonomy.inhabited(state,key):
         return 0
-    return min(base//4, sum(account['current'][k] for k in SERVICES))
+    return min(tax_ceiling(state, key, base), sum(account['current'][k] for k in SERVICES))
 
 
 def income(state, key, base, date, report):
@@ -179,7 +190,7 @@ def details(state, key, base, tax):
     city = state.cities[key]
     row = state.extension[FIELD]['cities'][key]
     from . import han_autonomy
-    return dict(households=base if han_autonomy.inhabited(state,key) else 0, tax=tax, ceiling=base//4,
+    return dict(households=base if han_autonomy.inhabited(state,key) else 0, tax=tax, ceiling=tax_ceiling(state, key, base),
                 demand=capacity(state,key), used=row['used'],
                 offers=choices(state,city) if city.owner==state.player else {})
 

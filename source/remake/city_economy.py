@@ -189,6 +189,18 @@ def _credit_harvest(income, percent, split):
     return regular
 
 
+def _levy(state, key, income):
+    # Apply after the production cache. Roster, cash crisis and garrison can
+    # change independently between orders. Preserve emergency recruitment.
+    if key not in state.cities or not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4:
+        return
+    from . import local_finance
+    city = state.cities[key]
+    if local_finance.crowded_arrears(state, city):
+        troops = city.reserves + sum(state.officers[k].troops for k in city.roster.officer_ids)
+        income['reserves'] = min(income['reserves'], max(0, 3000 - troops))
+
+
 def monthly_income(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     if winter_climate.enabled(state):
         return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
@@ -197,6 +209,7 @@ def monthly_income(game, city_id, state, *, date=None, town=None, split=None, re
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    _levy(state, city_id, income)
     if 'city_revenue' in state.extension:
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
@@ -216,6 +229,7 @@ def climate_production(game, city_id, state, *, date=None, town=None, split=None
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    _levy(state, city_id, income)
     if 'city_revenue' in state.extension:
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)

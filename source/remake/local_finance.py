@@ -31,6 +31,7 @@ def settle(game, state, accounts, payrolls, groups, garrison):
     counts = state.extension['civic_affairs']['counts']
     from . import granary_safety, public_granary
     vulnerable = granary_safety.enabled(state)
+    budgeted = state.extension['civic_affairs']['version'] == 4
     danger = seats = None
     for keys in groups:
         if state.cities[keys[0]].owner in ('neutral', state.player):
@@ -70,14 +71,14 @@ def settle(game, state, accounts, payrolls, groups, garrison):
                 continue
             rate = facilities.market_rate(game, town, 'sell', state.month, state=state, city=key)
             if key in needs:
-                if not 3 <= state.month <= 8 or (vulnerable and needs[key] > payroll.CLERK_GOLD):
+                if not budgeted and (not 3 <= state.month <= 8 or (vulnerable and needs[key] > payroll.CLERK_GOLD)):
                     continue
                 total = needs[key] + old.get('gold', 0)
                 price = old.get('rate', rate)
                 unit = old.get('batch', batch)
                 grain = (total * unit + price - 1) // price
                 extra = grain - old.get('grain', 0)
-                if free - extra < 2 * monthly or free - extra < _buffer(game, state, key, row, monthly):
+                if free - extra < (3 if budgeted else 2) * monthly or free - extra < _buffer(game, state, key, row, monthly):
                     continue
                 row['stipend'] = dict(gold=total, grain=grain, batch=unit, rate=price)
                 counts['in_kind_cities'] += 1
@@ -91,24 +92,23 @@ def settle(game, state, accounts, payrolls, groups, garrison):
                 # Keep twelve months, and draw at most 1/48 of free stock.
                 spare = min(free - 12 * monthly, free // 48)
                 if vulnerable and spare > 0:
-                    # Physical disaster relief has first claim. Draw only
-                    # from the top tenth of an intact store after local pay.
+                    # Keep an annual food buffer plus a physical disaster reserve.
+                    # The budget trial can draw on the upper half of intact stores.
                     if seats is None:
                         seats = public_granary.headquarters(game, state)
                     cap = public_granary.capacity(game, state, city, seats)
                     local = city.grain - due['grain'] - old.get('grain', 0)
-                    spare = min(spare, local - (9 * cap + 9) // 10)
+                    floor = (cap + 1) // 2 if budgeted else (9 * cap + 9) // 10
+                    spare = min(spare, local - floor)
                 if spare > 0 and spare * rate >= batch:
                     offers[key] = spare * rate // batch, rate
 
-        # Settle whole deficits only. Cap extra district support at a
-        # clerk's allowance per recipient city. Do not drain large stores
-        # to subsidise an indefinitely overstaffed payroll.
+        # Cover whole gaps, smallest first. Each donor still has a 1/48 cap.
         budget = sum(n for n, _ in offers.values())
         remaining = 0
         for key in sorted(needs, key=lambda k: (needs[k], k)):
             amount = needs[key]
-            if amount > min(budget, payroll.CLERK_GOLD):
+            if amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
                 break
             accounts[key]['settlement']['covered'] += amount
             budget -= amount
@@ -127,3 +127,33 @@ def settle(game, state, accounts, payrolls, groups, garrison):
             remaining -= amount
             if not remaining:
                 break
+
+
+def purchase_budget(state, city, account, wages, surplus):
+    """Cap optional purchases, never emergency purchases or payroll, in cash."""
+    if (account.get('unpaid') or account.get('flow', {}).get('due')
+            or state.extension['civic_affairs']['loans'].get(city.id)):
+        return 0
+    revenue = state.extension['city_revenue']['cities'][city.id]['previous'].get('gold', 0)
+    return min(max(0, surplus - 3 * max(0, wages - revenue)) // 4, revenue // 2)
+
+
+def can_expand(state, city, wages, fee=0):
+    """Budget for a new recurring obligation using actual posted taxes only."""
+    row = state.extension['taxation']['cities'][city.id]
+    if (row['unpaid'] or row['hungry'] or row['debt'] or row['flow']['due']
+            or state.extension['civic_affairs']['loans'].get(city.id)):
+        return False
+    receipts = state.extension['city_revenue']['cities'][city.id]['previous']
+    gap = max(0, wages - receipts.get('gold', 0))
+    return city.gold >= fee + fiscal.commitments(state, city)[0] + 3 * wages + 6 * gap
+
+
+def crowded_arrears(state, city):
+    """Previous monthly bills only. A new settlement replaces the entire ledger."""
+    if (state.extension.get('civic_affairs', {}).get('version') != 4
+            or city.owner in ('neutral', state.player) or len(city.roster.officer_ids) < 30):
+        return False
+    unpaid = state.extension.get('payroll', {}).get('shortfalls', {})
+    return len(unpaid) >= 30 and sum(
+        unpaid.get(str(i), {}).get('owner') == city.owner for i in city.roster.officer_ids) >= 30

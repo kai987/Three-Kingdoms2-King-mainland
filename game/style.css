@@ -2142,9 +2142,11 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 #commerce-key .trade-shortcuts :is(select,button){background:#173b37;color:#fff0ca;font:inherit;font-size:15px;border:1px solid #aa925f;border-radius:3px;padding:4px 8px;min-height:36px;cursor:pointer}
 #commerce-key .trade-shortcuts select{max-width:8em;min-width:4em}
 #commerce-key .trade-shortcuts button:hover{background:#395849}
-#stage:not([data-topic=trade]) #trade-caravans{display:none}
+#stage:not([data-topic=trade],[data-topic=resources]) #trade-caravans{display:none}
 .caravan-leg{fill:none;stroke:#ffdb81;stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
-.cargo-pin{cursor:pointer;transform:scale(var(--mine-scale,1));pointer-events:visiblePainted;fill:#23564d;stroke:#ffebae;stroke-width:1.3}
+.cargo-pin{cursor:pointer;transform:scale(var(--mine-scale,1)) scale(1.2);pointer-events:visiblePainted;fill:#23564d;stroke:#ffebae;stroke-width:1.3}
+#world-map[data-range=atlas] .cargo-status{display:none}
+.cargo-status{pointer-events:visiblePainted}
 [data-caravan=held] .cargo-pin{fill:#8e3424}
 [data-caravan=back] .cargo-pin{fill:#485491}
 .cargo-pin text{font:bold 11px serif;stroke:none;fill:#fff4d6;text-anchor:middle}
@@ -2162,3 +2164,27 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 .grain-age li i {width:.55rem;height:.55rem;display:inline-block;border-radius:50%}
 .grain-age strong,.grain-age dd {margin-left:auto}
 .grain-age dl div {border-bottom:1px solid #c6aa6b44;padding:.2rem 0}
+
+/* Site enquiries share the physical exchange. Hit targets follow map zoom. */
+#stage #world-map .market-hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+#world-map[data-range=atlas] #mineral-marks[data-filter=all] [data-workshop]{display:none}
+#mineral-marks [data-workshop]:hover .mine-symbol{filter:brightness(1.35)}
+#stage dialog.site-market{
+ width:min(420px,94vw);max-height:90dvh;box-sizing:border-box;margin:auto;padding:16px 20px;
+ background:linear-gradient(155deg,#153c37,#092420);color:#ffeccb;border:1px solid #be9955;
+ outline:1px solid #9b7c42;outline-offset:-6px;box-shadow:0 18px 54px #0009;
+ font:16px/1.45 system-ui,sans-serif;text-align:left;overflow:auto
+}
+.site-market :is(header,footer,.site-actions){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stage .site-market h2{margin:0;font:bold 24px/1.4 serif;color:#ffdc94;text-align:left}
+#stage .site-market p{color:#e8ddc6;margin:6px 0 14px;font:15px/1.5 system-ui,sans-serif}
+.site-market .site-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-top:1px solid #bc994666;padding:12px 0}
+#stage .site-market label{display:grid;gap:4px;min-width:0;color:#edc887;font-size:14px}
+#stage .site-market :is(select,button){min-width:0;min-height:42px;color:#fff1d3;font-size:16px;background:#183e39;border:1px solid #b89351;padding:5px 8px;border-radius:3px;cursor:pointer}
+#stage .site-market select{width:100%}
+#stage .site-market .site-actions button{flex:1}
+#stage .site-market .site-actions button:first-child{background:#e8c58a;color:#1a302a;font-weight:bold}
+#stage .site-market :is(header,footer) button{border:0;background:none;color:#f5d189}
+#stage .site-market header button{font-size:24px;min-width:42px}
+#stage .site-market footer{margin-top:10px;border-top:1px solid #bc994666}
+#stage .site-market button:not(:disabled):hover{filter:brightness(1.18);text-decoration:underline}

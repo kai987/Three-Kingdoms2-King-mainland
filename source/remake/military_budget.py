@@ -248,6 +248,11 @@ def recruitment(game,state,city,requested,budget):
         if 'next_natural_reserves' in budget:
             requested = faction_economy.recruitment_limit(state, city, budget, requested)
     emergency=budget['threatened']
+    if (not emergency and state.extension.get('civic_affairs', {}).get('version') == 4
+            and city.owner != state.player):
+        from . import local_finance
+        if not local_finance.can_expand(state, city, budget['wage_gold']):
+            return 0
     active=budget['active']
     old_garrison=garrison(game,state,city,active,city.reserves)
     fixed=budget['wage_grain']+budget['residents']+old_garrison

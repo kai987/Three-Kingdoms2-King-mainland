@@ -42,15 +42,15 @@ LOCAL_COUNTERS = ("district_grants", "district_grain", "district_gold")
 
 
 def _counters(version):
-    return COUNTERS + (RELIEF_COUNTERS if version >= 2 else ()) + (LOCAL_COUNTERS if version == 3 else ())
+    return COUNTERS + (RELIEF_COUNTERS if version >= 2 else ()) + (LOCAL_COUNTERS if version >= 3 else ())
 
 
-def configure(state, *, adaptive=False, local=False):
+def configure(state, *, adaptive=False, local=False, budget=False):
     from .errors import GameError
 
     if not winter_supply.enabled(state) or not officer_bonds.graph(state):
         raise GameError("民政試行需啟用冬運保俸及家族人際關係。")
-    version = 3 if local else 2 if adaptive else 1
+    version = 4 if budget else 3 if local else 2 if adaptive else 1
     state.extension[FIELD] = dict(
         version=version,
         loans={},
@@ -77,7 +77,7 @@ def validate(game, state):
         and set(data)
         == {"version", "loans", "warnings", "cooldown", "reviewed", "mobilized", "unrest", "counts"}
     )
-    valid(type(data["version"]) is int and data["version"] in (1, 2, 3))
+    valid(type(data["version"]) is int and data["version"] in (1, 2, 3, 4))
     for key in ("loans", "warnings", "cooldown", "counts"):
         valid(type(data[key]) is dict)
     for key in ("reviewed", "mobilized", "unrest"):

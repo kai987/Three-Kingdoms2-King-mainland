@@ -1,0 +1,178 @@
+'use strict';
+const {chromium}=require('../browser-tests/node_modules/playwright');
+const assert=require('node:assert/strict');
+const base=new URL(process.argv[2]||'http://127.0.0.1:18854/');
+assert.ok(['127.0.0.1','localhost'].includes(base.hostname));
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  page.setDefaultTimeout(90000);
+  const errors=[];
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+  const el=s=>page.locator(s);
+  await page.goto(base.href+'#oil');
+  await el('#game-loading-start:enabled').click({timeout:90000});
+  await el('#scenario').selectOption('mainland234-02');
+  await el('#full-world').setChecked(true);
+  await el('input[name=faction][value=shu]').check();
+  await el('#campaign-rules').click();
+  const preset=k=>el('[data-rules-preset='+k+']').click();
+  await preset('custom');
+  assert.equal(await el('#realm-support').inputValue(),'off');
+  await el('#farm-mode').selectOption('30');
+  await el('#realm-support').selectOption('budget');
+  await el('#grain-rotation').selectOption('on');
+  await preset('stable');
+  assert.equal(await el('#grain-rotation').inputValue(),'off');
+  assert.ok(await el('#grain-rotation').isDisabled());
+  assert.equal(await el('#realm-support').inputValue(),'off');
+  await preset('custom');
+  assert.equal(await el('#realm-support').inputValue(),'budget');
+  assert.equal(await el('#grain-rotation').inputValue(),'on');
+  assert.ok(await el('#family-mode').isDisabled());
+  assert.equal(await el('#family-mode').inputValue(),'social');
+  const overflow=await el('.edition-body').evaluate(e=>e.scrollWidth-e.clientWidth);
+  assert.equal(overflow,0);
+  await el('#rule-picker footer button').click();
+  const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/command'&&r.request().postDataJSON().kind==='new');
+  await el('#begin').click();
+  const reply=await response;
+  assert.ok(reply.ok());
+  const cfg=reply.request().postDataJSON().payload;
+  for(const key of ['district_budget','realm_support','winter_supply','civic_affairs','adaptive_payroll','local_finance','households','officer_bonds'])
+   assert.equal(cfg[key],true,key);
+  await el('#map-topics').waitFor({timeout:90000});
+  const version=await page.evaluate(()=>view.game.extension.civic_affairs.version);
+  assert.equal(version,4);
+  assert.equal(cfg.grain_rotation,true);
+  await page.waitForFunction(()=>!busy && !setupPreview);
+
+  page.setDefaultTimeout(30000);
+  console.log('started',await page.evaluate(()=>[view.game.phase,view.game.player,view.game.extension.strategy_council.industry.stage]));
+  const shot=async name=>page.screenshot({path:process.argv[3]+'/'+name+'.png'});
+  await page.getByRole('button',{name:'略過本批'}).click();await shot('newgame');
+  await el('#map-topics [data-topic=resources]').click();
+  // Position the camera only. All hits and commands use real pointer input.
+  async function focus(selector){
+   const pin=el(selector).first();
+   await pin.evaluate(e=>mapNavigation.focus(e.transform.baseVal.getItem(0).matrix.e,e.transform.baseVal.getItem(0).matrix.f,18));
+   return pin;
+  }
+  await el('#resource-filter').selectOption('iron_ore');
+  const mine=await focus('[data-mine][data-host=shujun]');
+  await shot('map');
+  await mine.locator('.mine-symbol').click();
+  const panel=el('dialog.site-market');
+  await panel.waitFor();
+  await shot('mine');
+  assert.equal(await panel.locator('select[name=home]').inputValue(),'shujun');
+  assert.equal(await panel.locator('select[name=item]').inputValue(),'iron_ore');
+  await panel.locator('select[name=months]').selectOption('6');
+  await panel.locator('[name=buy]').click();
+  const quote=el('.commerce-quote');
+  await el('[data-inquire]:enabled').waitFor();
+  assert.equal(await quote.locator('select[name=good]').inputValue(),'iron_ore');
+  await shot('quote');
+  const close=()=>el('dialog[open] [data-cancel]').last().click();
+  await close();
+  let revision=await page.evaluate(()=>view.revision);
+  await el('#resource-filter').selectOption('workshop');
+  const foreign=await focus('[data-workshop="yidu"]');
+  await foreign.locator('.mine-symbol').click();
+  await panel.locator('select[name=home]').selectOption('badong');
+  await panel.locator('[name=buy]').click();
+  await el('[data-inquire]:enabled').waitFor();
+  assert.match(await quote.locator('[data-market-site]').innerText(),/宜都/);
+  const offers=await quote.locator('[name=bid] option').allTextContents();
+  assert.ok(offers.length?offers.every(t=>t.includes('宜都')):(await quote.locator('[data-bids]').innerText()).includes('宜都'));
+  console.log('pinned quote',offers.length,await quote.locator('[data-bids]').innerText());
+  await close();
+  const visit=async (id,home,good,months,op)=>{
+   const pin=await focus('[data-workshop="'+id+'"]');
+   await pin.locator('.mine-symbol').click();
+   await panel.locator('select[name=home]').selectOption(home);
+   await panel.locator('select[name=item]').selectOption(good);
+   await panel.locator('select[name=months]').selectOption(months);
+   await panel.locator('[name='+op+']').click();
+   await el('[data-inquire]:enabled').waitFor();
+   console.log(id,home,good,op,await quote.locator('[data-bids]').innerText());
+   assert.equal(await quote.locator('select[name=direction]').inputValue(),op);
+   assert.equal(await quote.locator('select[name=months]').inputValue(),months);
+   assert.equal(await page.evaluate(()=>view.revision),revision);
+  };
+  await visit('badong','badong','silk','3','sell');
+  await quote.locator('select[name=bid]').selectOption('1');
+  assert.equal(await quote.locator('select[name=months]').inputValue(),'3');
+  await quote.locator('select[name=months]').selectOption('1');
+  assert.match(await quote.locator('[data-terms]').innerText(),/江陵/);
+  await close();
+  await visit('guanghan','shujun','silk','6','buy');
+  const confirm=el('button[data-order=shipOrder]');
+  assert.equal(await quote.locator('select[name=bid] option').count(),1);
+  await confirm.scrollIntoViewIfNeeded();
+  await shot('contract');
+  await confirm.click();
+  const post=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/command'&&r.request().postDataJSON().kind==='strategy');
+  await el('#order-confirm-accept').click();
+  const res=await post;
+  assert.ok(res.ok());
+  assert.equal(res.request().postDataJSON().payload.months,6);
+  await page.waitForFunction(()=>!busy&&view.game.extension.strategy_council.industry.contracts?.length===1);
+  await el('[data-contracts]').waitFor();
+  await close();
+  await el('#trade-caravans [data-caravan]').first().waitFor();
+  console.log('sent',await page.evaluate(()=>view.game.extension.strategy_council.industry.contracts[0]));
+  const marker=await focus('#trade-caravans [data-caravan]');
+  await shot('caravan');
+  await marker.locator('.cargo-status').click();
+  await el('#map-topic-list[open] .commerce-body').waitFor();
+  await shot('transit');
+  await page.keyboard.press('Escape');
+  await el('#map-topics [data-topic=resources]').click();
+  await el('#resource-filter').selectOption('workshop');
+  revision=await page.evaluate(()=>view.revision);
+  await visit('badong','badong','silk','3','sell');
+  const sale=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/command'&&r.request().postDataJSON().kind==='strategy');
+  await confirm.click();
+  await el('#order-confirm-accept').click();
+  const posted=await sale;
+  assert.ok(posted.ok());
+  assert.equal(posted.request().postDataJSON().payload.months,3);
+  await page.waitForFunction(()=>!busy&&view.game.extension.strategy_council.industry.contracts?.length===2);
+  const sold=await page.evaluate(()=>view.game.extension.strategy_council.industry.contracts.find(c=>c.source==='badong'));
+  assert.equal(sold.seller,'shu');
+  assert.notEqual(sold.buyer,'shu');
+  assert.equal(sold.left,2);
+  await close();
+  assert.ok(await el('#trade-caravans [data-caravan]').count()>=2);
+  console.log('export',sold);
+  const snapshot=()=>page.evaluate(()=>({phase:view.game.phase,turn:view.game.turn,
+    dialog:document.querySelector('dialog[open]')?.id,buttons:[...document.querySelectorAll('dialog[open] button:enabled')].slice(-4).map(x=>x.textContent),
+    pins:[...document.querySelectorAll('#trade-caravans [data-caravan]')].map(x=>[x.getAttribute('transform'),x.querySelector('title').textContent]),
+    orders:view.game.extension.strategy_council.industry.orders.map(o=>[o.source,o.target,o.reason,o.cargo[0].elapsed])}));
+  const before=await snapshot();console.log('before',before);
+  await el('#end-turn').click();
+  await page.waitForFunction(()=>!busy,{},{timeout:90000});
+  if(await el('#run-ai').isVisible()){
+   await el('#run-ai').click();
+   await page.waitForFunction(()=>!busy,{},{timeout:90000});
+  }
+  const after=await snapshot();console.log('after',after);
+  assert.equal(after.turn,before.turn+1);
+  assert.ok(!after.pins.some(([,s])=>s.includes('廣漢 → 成都')));
+  const arrived=after.pins.find(([,s])=>s.includes('巴東 → 宜都'));
+  assert.ok(arrived);
+  assert.notEqual(arrived[0],before.pins.find(([,s])=>s.includes('巴東 → 宜都'))[0]);
+  assert.ok(arrived[1].includes('10/14'));
+  for(let i=0;i<8&&await el('#event-dialog[open]').count();i++){
+   const skip=page.getByRole('button',{name:'略過本批'});
+   if(await skip.isVisible())await skip.click();
+   else await page.keyboard.press('Escape');
+  }
+  const moving=await focus('#trade-caravans [data-caravan]');
+  assert.equal(await moving.locator('.cargo-status').textContent(),'71%');
+  await shot('turn');
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

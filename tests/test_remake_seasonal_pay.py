@@ -382,3 +382,131 @@ class SeasonalPay(unittest.TestCase):
                 quote()
             self.assertEqual(row['stipend'], dict(gold=4,grain=40,batch=100,rate=10))
             self.assertEqual(c.grain,5000)
+
+
+class DistrictBudget(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from test_remake_granary_resilience import open_session
+        cls.ss = open_session(adaptive_payroll=True, local_finance=True, district_budget=True, grain_rotation=True)
+        cls.saved = cls.ss.export_save(compact=True)
+
+    def setUp(self):
+        self.ss.load_save(self.saved, self.ss.revision)
+        self.g = self.ss.game
+        self.s = self.g.state
+        self.c = self.s.cities['hanzhong']
+        self.accounts = self.s.extension['taxation']['cities']
+        self.row = self.accounts[self.c.id]
+        self.book = self.s.extension['civic_affairs']
+        self.receipts = self.s.extension['city_revenue']['cities'][self.c.id]
+
+    def test_opt_in_and_single_clearing_after_reload(self):
+        from test_remake_granary_resilience import OPTIONS
+        self.assertEqual(self.book['version'], 4)
+        self.assertEqual(self.saved, self.ss.export_save(compact=True))
+        for bad in (dict(district_budget=True), dict(adaptive_payroll=True, local_finance=True, district_budget=1)):
+            with self.assertRaises(GameError):
+                self.ss.command('new', OPTIONS | bad, self.ss.revision)
+            self.assertEqual(self.saved, self.ss.export_save(compact=True))
+        self.s.month = 5
+        with patch.object(local_finance, 'settle', wraps=local_finance.settle) as settle:
+            civil_staff.settle_payroll(self.g, self.s)
+            cash = self.c.gold, self.c.grain
+            civil_staff.settle_payroll(self.g, self.s)
+            self.assertEqual((self.c.gold, self.c.grain), cash)
+            settle.assert_called_once()
+
+    def test_cash_reserve_uses_current_debt_and_real_receipts(self):
+        def spend():
+            return local_finance.purchase_budget(self.s, self.c, self.row, 100, 500)
+        self.receipts['previous'] = {}
+        self.assertEqual(spend(), 0)
+        self.receipts['previous']['gold'] = 400
+        self.assertEqual(spend(), 125)
+        self.receipts['previous']['gold'] = 70
+        self.assertEqual(spend(), 35)
+        self.c.gold = 100000
+        self.assertTrue(local_finance.can_expand(self.s, self.c, 100))
+        self.book['loans'][self.c.id] = 1
+        self.assertFalse(local_finance.can_expand(self.s, self.c, 100))
+        self.assertEqual(spend(), 0)
+        del self.book['loans'][self.c.id]
+        self.row['flow']['due'] = 1
+        self.assertEqual(spend(), 0)
+        self.row['flow']['due'] = 0
+        self.c.gold = 480
+        self.assertFalse(local_finance.can_expand(self.s, self.c, 100, 1))
+        self.assertTrue(local_finance.can_expand(self.s, self.c, 100))
+
+    def test_only_realized_services_can_be_taxed(self):
+        from remake import city_revenue
+        self.c.gold = 0
+        self.assertEqual(city_revenue.assessment(self.s, self.c.id, 100), 0)
+        self.receipts['current']['craft'] = 47
+        self.assertEqual(city_revenue.assessment(self.s, self.c.id, 100), 47)
+        self.receipts['current']['mine'] = 33
+        self.assertEqual(city_revenue.assessment(self.s, self.c.id, 100), 50)
+        self.c.gold = 200
+        self.assertEqual(city_revenue.assessment(self.s, self.c.id, 100), 25)
+        self.c.gold = 0
+        with patch.object(self.s, 'player', self.c.owner):
+            self.assertEqual(city_revenue.assessment(self.s, self.c.id, 100), 25)
+
+    def test_larger_grant_stays_in_district_and_debits_physical_lots(self):
+        from remake import public_granary, grain_rotation
+        c, d, s = self.c, self.s.cities['shujun'], self.s
+        bills = {x.id: payroll.monthly_due(s, x) for x in (c, d)}
+        c.grain, c.gold = bills[c.id]['grain']+10, bills[c.id]['gold']-12
+        d.gold = bills[d.id]['gold'] + 30
+        d.grain = 80000
+        grain_rotation.sync(s,d)
+        cash = c.gold, d.gold
+        with patch.object(winter_supply, 'threatened', return_value=set()), \
+                patch.object(public_granary, 'capacity', return_value=120000), \
+                patch.object(strategic_granary, 'available', side_effect=lambda state,x:x.grain), \
+                patch.object(city_economy, 'civilian_grain', return_value=1000), \
+                patch.object(facilities, 'market_rate', return_value=10), \
+                patch.object(facilities, '_rule', return_value=100):
+            local_finance.settle(self.g, s, self.accounts, bills, [[c.id], [d.id]], {})
+            self.assertEqual(self.row['settlement']['covered'], 0)
+            local_finance.settle(self.g, s, self.accounts, bills, [[c.id, d.id]], {})
+            self.assertEqual(self.row['settlement']['covered'], 12)
+        self.assertEqual(cash, (c.gold, d.gold))
+        self.assertEqual(self.accounts[d.id]['settlement']['paid'], 12)
+        self.assertEqual(d.grain, 80000-120)
+        self.assertEqual(grain_rotation.total(grain_rotation.ledger(s)['cities'][d.id]['lots']), d.grain)
+
+    def test_crowded_crisis_follows_owner_receipts_and_uncached_garrison(self):
+        from remake import city_revenue
+        s, city = self.s, self.c
+        # Use real officer references and the live payroll cursor. The
+        # isolated test discards the altered roster on the next setUp.
+        officers = list(s.officers)[:30]
+        city.roster.officer_ids[:] = officers
+        city.gold = 0
+        for key in officers:
+            s.officers[key].troops = 0
+        city.reserves = 2998
+        debt = {str(k):dict(owner=city.owner) for k in officers}
+        s.extension['payroll'] = dict(shortfalls=debt)
+        self.receipts['current']['craft'] = 87
+
+        def levy(key=city.id):
+            income = dict(reserves=35)
+            city_economy._levy(s, key, income)
+            return income['reserves']
+
+        self.assertEqual(levy(), 2)
+        self.assertEqual(levy('absent'), 35)
+        self.assertEqual(city_revenue.assessment(s, city.id, 100), 87)
+        s.officers[officers[0]].troops = 3
+        self.assertEqual(levy(), 0)
+        debt[str(officers[0])]['owner'] = 'neutral'
+        self.assertEqual(levy(), 35)
+        self.assertEqual(city_revenue.assessment(s, city.id, 100), 50)
+        debt[str(officers[0])]['owner'] = city.owner
+        with patch.object(s, 'player', city.owner):
+            self.assertEqual(levy(), 35)
+        self.book['version'] = 3
+        self.assertEqual(levy(), 35)
