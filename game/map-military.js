@@ -96,6 +96,7 @@
    const badge=row.risk==='attack'?'<path class="army-target" d="M10 -11H23V-2L16.5 3L10 -2Z"/><path stroke="white" stroke-width="2.2" d="M16.5 -9v5m0 1.5v1.8"/>':
     row.risk==='pressure'?'<path class="army-pressure" d="M9 1L16 -12L23 1Z"/><path stroke="#3b2004" stroke-width="2" d="M16 -7v3m0 1v1.5"/>':'';
    return `<g data-army-city="${escape(row.id)}" data-risk="${row.risk}" transform="translate(${x} ${y})">
+    ${row.active>0?'<use class="oil-icon" href="#oil-infantry" transform="translate(-14 1) scale(22)"/>':''}
     <rect class="army-track" x="-16" y="12" width="32" height="6" rx="1.5"/>
     <rect class="army-fill" x="-15" y="13" width="${width}" height="4"/>${badge}</g>`;
   }).join('');

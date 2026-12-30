@@ -290,6 +290,99 @@ body #dialog #strategy .supply-summary>div button{min-height:36px;font-size:16px
  #strategy .supply-summary>div{font-size:15px}
 }
 html:not([data-interface=oil]) .council-art{display:none}
+
+/* One device preference for setup, campaign and fullscreen navigation. */
+#stage .projection-tools #map-interface{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ color:#ffe2a3;background:#21423e;border:1px solid #9c824e;white-space:nowrap
+}
+#stage .projection-tools #map-interface[aria-checked=true]{background:#7a3523;border-color:#d29b56;color:#fff1ce}
+#stage .projection-tools #map-interface:hover{box-shadow:inset 0 0 0 1px #f9d48a}
+@container(max-width:430px){
+ #stage .projection-tools #map-interface svg{display:none}
+ #stage .projection-tools #map-interface{padding-inline:4px}
+}
+.oil-icon,.oil-caravan,#oil-relief{display:none}
+html[data-interface=oil]{
+ & .oil-icon,& #oil-relief{display:inline;pointer-events:none}
+ & .oil-icon *,& #mineral-marks .oil-icon .mine-symbol{pointer-events:none}
+ & #world-map .court-icon{opacity:0}
+ & #world-map #rim-camp>g{display:none}
+ & #oil-relief{opacity:.78}
+ & #world-map[data-range=atlas] #oil-relief{opacity:.5}
+ & #world-map:is([data-map-month="12"],[data-map-month="1"],[data-map-month="2"]) #oil-relief{opacity:.52}
+ & #world-map :is([id^="town-"],[id^="port-"]) image{filter:sepia(.18) saturate(.89) contrast(1.08)}
+ & .oil-caravan{display:inline-block;vertical-align:middle;width:2.5em;height:1.4em;margin-inline-end:.4em;
+  background:url("assets/oil/caravan.webp") center/contain no-repeat}
+ & body #stage :is(.projection-tools,#map-topics,.map-dock>#map-road-key,#commerce-key){
+  background:var(--bronze);border-color:#ab8053;color:var(--ivory)
+ }
+ & body #stage .projection-tools :is(select,option){background-color:#2c2016;color:#fbe8bf}
+ & body #stage .projection-tools button:hover{background:#684126}
+ & body #map-dock .map-zoom-controls,& body #map-dock .map-zoom-controls output,
+ & body #stage #map-tray,& body[data-map-screen] #map-menu,
+ & body #stage #map-topic-list,& body #map-menu.topbar #main-menu,
+ & body #inspector .court-city~.command-books,& body #inspector .city-command-panel.actions button:enabled:not(:hover,[aria-pressed=true]){
+  background:var(--bronze);border-color:#a77745;color:var(--ivory)
+ }
+ & #city-command-tab-city{--painting:url("assets/oil/hall.webp")}
+ & #city-command-tab-army{--painting:url("assets/oil/cavalry.webp")}
+ & #city-command-tab-warehouse{--painting:url("assets/oil/depot.webp")}
+ & #city-command-tab-town{--painting:url("assets/oil/large.webp")}
+ & body #inspector .city-command-tabs .command-icon{
+  background:var(--painting) center/contain no-repeat;filter:drop-shadow(0 2px 1px #1b0f0a66)
+ }
+ & body #inspector .city-command-panel.actions button:enabled:not([aria-selected=true],[aria-pressed=true],:has(img,svg,.portrait-frame)),
+ & body #map-menu.topbar #main-menu{
+  border-image:url("assets/controls/shortcut-normal.svg") 21 / 9px
+ }
+ & #world-map[data-range=atlas] :is(#army-marks,#mineral-marks)>.oil-icon,
+ & #world-map[data-range=atlas] #army-marks .oil-icon{display:none}
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog,#event-dialog:not(:has([data-event-kind]))){
+  background:var(--parchment);color:#30231a;border-color:#b08453;outline-color:#88613b;
+  box-shadow:inset 0 0 35px #643a181f,0 18px 62px #0b0705a6
+ }
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog) .dialog-heading{
+  background:var(--lacquer);border-color:#b78b4a;outline-color:#765333;color:var(--ivory)
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-heading select{background:#302219;color:var(--ivory)}
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog) .dialog-actions{
+  background:var(--leaf);border-color:#b18c5d
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-actions button{
+  background:var(--bronze);border-color:#b18c5d;color:var(--ivory)
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-actions button:enabled:is(.primary,[type=submit],:hover){
+  background:linear-gradient(#91472c,#612616);border-color:#e2bd7c;color:#fff3d9
+ }
+ /* Keep the original event key, full image and zoom controls. The painting
+    itself stays unfiltered, with a separate frame and readable caption. */
+ & body #event-dialog:has([data-event-kind]){
+  --scene-ink:#201712;--scene-gold:#ecc183;--scene-rule:#bb884b;--scene-paper:#fff2d0
+ }
+ & body #event-dialog [data-event-kind] :is(.event-heading,.event-footer){background:var(--bronze)}
+ @media(min-height:521px){
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)){
+   flex-direction:column;align-items:stretch;height:auto;max-height:70dvh;background:var(--jade-panel)
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-panorama{
+   flex:1 1 auto;position:static;container-type:normal;mask-image:none;z-index:0
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-scene{
+   height:auto;max-height:51dvh;object-fit:contain;object-position:center
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-overlay{
+   flex:0 1 auto;min-height:0;max-height:30dvh
+  }
+ }
+ & body #event-dialog .event-overlay{
+  background:linear-gradient(103deg,#24180ff2,#241911de 65%,#19130fe8);border-color:#d19c60;
+  box-shadow:0 -5px 20px #1f0f0833
+ }
+ & body #event-dialog .event-person img{outline:1px solid #c99d67;outline-offset:-1px}
+ & body #event-dialog .event-actions button{background:var(--bronze);border-color:#b98f54;color:#ffedc8}
+ & body #event-dialog .event-actions button:enabled:is(.primary,:hover){background:#813421;color:white}
+}
 @media(max-width:480px){
  html[data-interface] body #dialog[open]:has(>#strategy) .council-date{letter-spacing:0;font-size:13px}
  body #dialog[open]:has(>#strategy)>.dialog-heading #dialog-title{padding-left:9px}

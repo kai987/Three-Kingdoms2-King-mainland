@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "name": "preview",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "roads",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "liao",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "luoyang",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "donglai",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "atlas",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    },
+    {
+      "name": "phone",
+      "cities": 207,
+      "split": 38,
+      "mismatches": [],
+      "shared": 11528,
+      "land": true,
+      "river": true,
+      "lanes": true
+    }
+  ],
+  "errors": []
+}

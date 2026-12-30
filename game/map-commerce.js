@@ -161,6 +161,8 @@
  }
  const palette={iron:'#449dd7',salt:'#f8ce69',horses:'#d48256',timber:'#7db156',spice:'#c282cd',
   tea:'#3cad83',silk:'#e37c9a',hide:'#c1976a',rattan:'#a5be5b',tools:'#889fc8'};
+ const workshops={horses:'stable',silk:'weaving',brocade:'weaving',salt:'salt',timber:'timber',tea:'tea',spice:'spice',
+  shipwright:'shipyard',bow:'bow',catapult:'catapult',woodox:'cart',horsecart:'cart',shield:'shield',vine:'shield'};
  // Fixed geographic anchor. The icon changes size on screen, never the catchment.
  function point(m,world){
   const e=globalThis.GameMapExtent;
@@ -178,6 +180,7 @@
  function mark(m,world,ja,enabled,escape,filter){
   const [x,y]=point(m,world),c=deposits[shade(m,filter)];
   const rock=m.kind==='rock_salt',pit=rock||m.kind==='coal'||m.kind.endsWith('_ore');
+  const icon=m.id==='huojing'?'fire':pit?'mine':m.kind==='well_salt'?'well':'salt';
   const drawing=pit?
    '<path fill="#887361" d="M-12 6-9-3-5-6-3-10 4-9 8-3 12 6Z"/>'+
    '<path fill="#c2aa83" d="M-12 6-9-3-4-5-2-9 0-6-5 4Z"/>'+
@@ -195,7 +198,8 @@
   return '<g data-mine="'+escape(m.id)+'" data-host="'+escape(m.city)+'" data-status="'+status+'" transform="translate('+x+' '+y+')">'+
    '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol">'+
    '<path class="mine-focus" fill="none" stroke="#ffe699" stroke-width="2" d="M-14-7v-6h6m16 0h6v6m0 13v6H8m-16 0h-6V6"/>'+
-   '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/>'+drawing+
+   '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/><g class="court-icon">'+drawing+'</g>'+
+   '<g class="oil-icon"><use href="#oil-'+icon+'" transform="scale(24)"/><circle cx="-8" cy="7" r="3" fill="'+c+'"/></g>'+
    (m.id==='huojing'?'<path fill="#f5752c" stroke="#743613" d="M6 2Q1 0 5-5L6-11Q13-4 10 0Z"/><path fill="#ffdf73" d="M6 0L7-6 9-1Z"/>':'')+
    (m.running?'<path fill="'+(m.left?'#ffba53':'#8ff49a')+'" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
  }
@@ -205,7 +209,17 @@
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
   const symbols=stage.querySelector('#mineral-marks');
   if(symbols){
-   symbols.innerHTML=pins.map(m=>mark(m,world,ja,report.stage>=8,escape,filter)).join('');
+   let facilities='';
+   if(topic==='resources'&&(filter==='workshop'||filter==='crafts'||categories.crafts.includes(filter))){
+    for(const id of values.keys()){
+     const {site,local}=report.rows.get(id),[x,y]=position(site);
+     const product=filter==='workshop'?local.product:filter==='crafts'?matched.get(id)?.[0]:filter;
+     const icon=workshops[product]||'forge';
+     facilities+='<g class="oil-icon" transform="translate('+x+' '+y+')"><g class="mine-symbol">'+
+      '<use href="#oil-'+icon+'" transform="translate(14 -10) scale(21)"/></g></g>';
+    }
+   }
+   symbols.innerHTML=facilities+pins.map(m=>mark(m,world,ja,report.stage>=8,escape,filter)).join('');
    symbols.onclick=e=>{
     const row=e.target.closest('[data-mine]');
     if(row)locate(row.dataset.host,row.dataset.mine,e);
@@ -266,7 +280,7 @@
     const title=(r.path?.length?r.path:[r.from,r.to]).map(name).join(filter==='border'?' ⇄ ':' → ');
     const good=r.good==='grain'?t('糧','兵糧'):r.good?escape(label(r.good)):'';
     const detail=r.good?good+' × '+number(r.amount)+(r.back?t(' · 返程','・帰路'):'')+(r.held?t(' · 等待','・待機'):''):r.product?strategy().goods[r.product][+ja]:label(filter);
-    lines+=locate(r.to,title,detail);
+    lines+=locate(r.to,filter==='border'?'<span class="oil-caravan" aria-hidden="true"></span>'+title:title,detail);
    }
   }else for(const id of values.keys()){
    const {local,market}=report.rows.get(id);

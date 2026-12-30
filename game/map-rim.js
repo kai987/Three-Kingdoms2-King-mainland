@@ -47,7 +47,8 @@
  const isCamp=id=>camps.has(id);
  const camp=position=>'<use class="fort-walls" href="#rim-camp"'+position+'/>';
  const tents='<defs><g id="rim-camp"><g transform="translate(-7 -4) scale(2.4)">'+tent+'</g>'+
-  '<g transform="translate(7 -4) scale(2.4)">'+tent+'</g><g transform="translate(0 3) scale(3.4)">'+tent+'</g></g></defs>';
+  '<g transform="translate(7 -4) scale(2.4)">'+tent+'</g><g transform="translate(0 3) scale(3.4)">'+tent+'</g>'+
+  '<use class="oil-icon" href="#oil-tent" transform="scale(32)"/></g></defs>';
  let prepared;
  function prepare(pack){
   if(!pack||!chart||prepared)return;

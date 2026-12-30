@@ -341,6 +341,11 @@ def regional_art_static_assets():
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):
         names.extend(f'regional/{kind}-{k}' for k in keys.split())
+    names.extend('oil/' + key for key in (
+        'normal large giant outpost gate mine forge granary quay-sea quay-river quay-ferry watch '
+        'infantry cavalry wagon caravan merchant-river guard-river merchant-sea guard-sea tent salt weaving shipyard relief '
+        'stable timber tea spice cart bow shield catapult well fire hall depot lambert'
+    ).split())
     for key in names:
         path = f'assets/{key}.webp'
         if (HERE / path).is_file() and not (HERE / path).is_symlink():

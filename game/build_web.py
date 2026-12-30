@@ -239,6 +239,11 @@ def rewrite_html(raw, assets=None):
 
         tag = re.sub(r'\b' + attribute + r'\s*=\s*([\"\'])([^\"\']*)\1',
                      version_url, tag, flags=re.IGNORECASE)
+        if (assets and match[1].lower() == 'script'
+                and re.search(r"""\bsrc\s*=\s*(["'])campaign-ui\.js(?:[?#][^"']*)?\1""", tag, re.I)):
+            oils = {k: sha256(v) for k, v in assets.items() if k.startswith('assets/oil/')}
+            if oils:
+                tag = tag[:-1] + ' data-oil-set="' + sha256(json_bytes(oils)) + '">'
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
             tag = re.sub(r"""\sdata-(?:seasons|forts|detail|marine|gis)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)

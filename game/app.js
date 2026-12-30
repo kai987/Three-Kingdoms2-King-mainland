@@ -35,6 +35,7 @@ document.addEventListener('game-language-change',()=>{
  if(!setupPreview&&view?.game&&$('#world-map')){
   refreshRoadMapLanguage(view.catalog.map_road_status||[]);
   globalThis.GameMapExtent?.language($('#stage'),GameI18n.locale);
+  globalThis.GameCampaignUI?.labelMap?.($('#stage'),GameI18n.locale);
   globalThis.GameMapRim?.language($('#stage'),GameI18n.locale);
  }
  disasterMap?.refresh();
@@ -1727,7 +1728,7 @@ function bindRoadMap(conditions,chapters){
    if(chapter){
     const group=document.createElementNS('http://www.w3.org/2000/svg','g');
     group.id='historic-posts';
-    group.innerHTML=chapter.marks.map(([name,x,y])=>`<g transform="translate(${x} ${y})"><circle r=".56"/><title>${escapeHtml(name)}</title></g>`).join('');
+    group.innerHTML=chapter.marks.map(([name,x,y])=>`<g transform="translate(${x} ${y})"><circle r=".56"/>${globalThis.GameCampaignUI?.post?.(name)??''}<title>${escapeHtml(name)}</title></g>`).join('');
     svg.append(group);
    }
    for(const p of svg.querySelectorAll('[data-water-trace]'))p.classList.toggle('traced',p.dataset.waterTrace===id);
@@ -2443,6 +2444,7 @@ function renderMap(){
  extent?.bind($('#stage'),locationText,()=>renderMap(),
   (x,y)=>mapNavigation.focus(x,y,3),()=>mapNavigation.reset(),()=>busy||!!mapAction,date);
  rim?.bind($('#stage'),locationText,(x,y,zoom)=>mapNavigation.focus(x,y,zoom));
+ globalThis.GameCampaignUI?.bindMap?.($('#stage'));
  // The regional Lambert crop omits most of the frontier. Keep all seats
  // reachable on the complete EQC sheet for the life of a full campaign.
  $('#world-map').toggleAttribute('data-full-world',fullWorld);

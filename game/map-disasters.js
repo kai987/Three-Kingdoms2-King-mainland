@@ -479,7 +479,8 @@
      <path d="M0 0L${a} ${b}" stroke="#ffca72" stroke-width="2" pointer-events="none"/>
      <g data-field-unit="${i}" tabindex="0" role="button" aria-label="${label}" transform="translate(${a} ${b})">
       <title>${label}</title><rect x="-13" y="-13" width="26" height="26" rx="5" stroke="#ffca72"/>
-      ${glyph('field',-8,-8)}</g></g>`);
+      <g class="court-icon">${glyph('field',-8,-8)}</g>
+      <use class="oil-icon" href="#oil-${u.kind==='march'?'cavalry':'wagon'}" transform="scale(24)"/></g></g>`);
    });
    // Reserve the selected report first, even when nearby cities are crowded.
    const focusRow=selected&&list.find(item=>item.row.id===selected);

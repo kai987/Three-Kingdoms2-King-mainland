@@ -219,7 +219,7 @@
   return `<g id="${id}">
    <ellipse cy="-.035" rx=".395" ry=".047" fill="#0d383c" opacity=".58"/>
    <path d="M-.67.025Q-.25.074.32.012M-.54-.006Q-.24.04-.05.016" fill="none" stroke="#d9efdf" stroke-width=".014" opacity=".79"/>
-   <image href="${marine(file+'.webp')}" x="-.5" y="${.032-h}" width="1" height="${h}"/>
+   <image data-oil="${id}" data-court="${marine(file+'.webp')}" href="${marine(file+'.webp')}" x="-.5" y="${.032-h}" width="1" height="${h}" preserveAspectRatio="xMidYMax meet"/>
   </g>`;
  }
  // Scenic escorts and traders use permitted reaches only. They carry no
@@ -244,6 +244,7 @@
    boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}" data-shipping-section="${reach.dataset?.waterSection||reach.dataset?.riverReach||''}"/>`);
   }
   layer.innerHTML='<defs>'+Object.keys(vessels).map(craft).join('')+'</defs>'+boats.join('');
+  root?.GameCampaignUI?.syncArt?.(layer);
  }
  // Resample by arc length, not by vertex count. The symmetric stencil
  // gives the same bend traversed in reverse. Endpoints and forks are fixed.
