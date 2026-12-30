@@ -1,0 +1,90 @@
+--- a/source/remake/ai_garrison.py
++++ b/source/remake/ai_garrison.py
+@@ -58,6 +58,9 @@
+     ranked = sorted(eligible, key=lambda k: (state.officers[k].troops, ref_sort_key(k)))
+     governor = battle_command.governor(state, source.id)
+     spare = [k for k in ranked[:-10] if k not in held and k != governor][:10]
++    from . import local_finance
++    crisis = local_finance.crowded_arrears(state, source)
++    relief = relief or crisis
+     if relief:
+         # Leave at least six eligible officers and every armed detachment.
+         spare = [k for k in ranked[:-6] if k not in held and k != governor
+@@ -76,7 +79,11 @@
+         meal = state.extension['food']['cities'][source.id]['meal']
+         reserve = max(reserve, fiscal.floors(state, source)[1] + 3 * meal.get('need', 0))
+     choices = []
+-    for key in game._neighbors(source.id, state):
++    neighbors = game._neighbors(source.id, state)
++    if crisis:
++        near = [k for k in neighbors if k in state.cities and state.cities[k].owner == owner and k not in danger]
++        neighbors = list(dict.fromkeys(near + [k for via in near for k in game._neighbors(via, state)]))
++    for key in neighbors:
+         city = state.cities.get(key)
+         if not city or city.owner != owner or key == source.id or key in danger:
+             continue
+--- a/source/remake/city_revenue.py
++++ b/source/remake/city_revenue.py
+@@ -73,7 +73,8 @@
+     if state.extension.get('civic_affairs', {}).get('version') == 4:
+         city = state.cities[key]
+         if city.owner not in ('neutral', state.player) and city.gold < base * 2:
+-            return base // 2
++            from . import local_finance
++            return base if local_finance.crowded_arrears(state, city) else base // 2
+     return base // 4
+ 
+ 
+--- a/source/remake/city_economy.py
++++ b/source/remake/city_economy.py
+@@ -187,6 +187,18 @@
+         adjusted -= parts['retained']
+     income['grain'] = adjusted
+     return regular
++
++
++def _levy(state, key, income):
++    # Apply after the production cache. Roster, cash crisis and garrison can
++    # change independently between orders. Preserve emergency recruitment.
++    if key not in state.cities or not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4:
++        return
++    from . import local_finance
++    city = state.cities[key]
++    if local_finance.crowded_arrears(state, city):
++        troops = city.reserves + sum(state.officers[k].troops for k in city.roster.officer_ids)
++        income['reserves'] = min(income['reserves'], max(0, 3000 - troops))
+ 
+ 
+ def monthly_income(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
+@@ -197,6 +209,7 @@
+     loss, commerce = regional_hazards.production_losses(state, city_id, date)
+     if commerce:
+         income['gold'] = income['gold'] * (100-commerce) // 100
++    _levy(state, city_id, income)
+     if 'city_revenue' in state.extension:
+         from . import city_revenue
+         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
+@@ -216,6 +229,7 @@
+     loss, commerce = regional_hazards.production_losses(state, city_id, date)
+     if commerce:
+         income['gold'] = income['gold'] * (100-commerce) // 100
++    _levy(state, city_id, income)
+     if 'city_revenue' in state.extension:
+         from . import city_revenue
+         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -147,3 +147,13 @@
+     receipts = state.extension['city_revenue']['cities'][city.id]['previous']
+     gap = max(0, wages - receipts.get('gold', 0))
+     return city.gold >= fee + fiscal.commitments(state, city)[0] + 3 * wages + 6 * gap
++
++
++def crowded_arrears(state, city):
++    """Previous monthly bills only. A new settlement replaces the entire ledger."""
++    if (state.extension.get('civic_affairs', {}).get('version') != 4
++            or city.owner in ('neutral', state.player) or len(city.roster.officer_ids) < 30):
++        return False
++    unpaid = state.extension.get('payroll', {}).get('shortfalls', {})
++    return len(unpaid) >= 30 and sum(
++        unpaid.get(str(i), {}).get('owner') == city.owner for i in city.roster.officer_ids) >= 30

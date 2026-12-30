@@ -1,0 +1,52 @@
+1 SHU
+lingling 910 34250 tax 0 due 120 n 25 armed 25 soldiers 3803 93 danger False near ['guiyang', 'wuling']
+guiyang 910 34250 tax 0 due 110 n 22 armed 22 soldiers 3599 496 danger False near ['lingling']
+wuling 960 28500 tax 0 due 110 n 22 armed 22 soldiers 3598 499 danger False near ['lingling']
+4 SHU
+lingling 408 23050 tax 26 due 120 n 25 armed 3 soldiers 3385 26 danger False near ['guiyang', 'wuling']
+guiyang 835 32756 tax 27 due 110 n 22 armed 22 soldiers 3924 27 danger False near ['lingling']
+wuling 879 25159 tax 28 due 110 n 22 armed 21 soldiers 3972 27 danger False near ['lingling']
+7 SHU
+lingling 186 25343 tax 26 due 230 n 47 armed 12 soldiers 7806 26 danger False near ['guiyang']
+guiyang 744 22075 tax 27 due 110 n 22 armed 22 soldiers 4347 27 danger False near ['lingling']
+10 SHU
+lingling 66 113169 tax 26 due 230 n 47 armed 1 soldiers 7832 26 danger False near ['guiyang']
+guiyang 283 22331 tax 27 due 120 n 24 armed 1 soldiers 6930 27 danger False near ['lingling']
+13 SHU
+lingling 1 80447 tax 31 due 230 n 47 armed 1 soldiers 7832 52 danger False near ['guiyang']
+guiyang 71 23971 tax 31 due 120 n 24 armed 1 soldiers 6930 54 danger False near ['lingling']
+16 SHU
+lingling 0 12035 tax 31 due 230 n 47 armed 1 soldiers 7884 26 danger False near ['guiyang']
+guiyang 12 25147 tax 31 due 120 n 24 armed 1 soldiers 6984 27 danger False near ['lingling']
+19 SHU
+lingling 0 12074 tax 31 due 230 n 47 armed 1 soldiers 7910 26 danger False near ['guiyang']
+guiyang 0 13243 tax 31 due 120 n 24 armed 1 soldiers 7011 27 danger False near ['lingling']
+22 SHU
+lingling 0 12175 tax 35 due 230 n 47 armed 1 soldiers 7936 26 danger True near ['guiyang']
+guiyang 0 10318 tax 36 due 120 n 24 armed 1 soldiers 7038 27 danger False near ['lingling']
+25 SHU
+guiyang 0 12250 tax 36 due 351 n 71 armed 1 soldiers 7065 27 danger False near []
+28 SHU
+guiyang 0 12326 tax 41 due 351 n 71 armed 1 soldiers 7092 27 danger False near []
+31 SHU
+guiyang 0 12382 tax 46 due 351 n 71 armed 1 soldiers 7119 28 danger False near []
+34 SHU
+guiyang 0 12413 tax 47 due 351 n 71 armed 1 soldiers 7147 28 danger False near []
+209-06 18402 24 36 running 31.1
+37 SHU
+guiyang 0 12514 tax 48 due 351 n 71 armed 1 soldiers 7175 29 danger False near []
+40 SHU
+guiyang 0 12561 tax 49 due 351 n 71 armed 1 soldiers 7204 29 danger False near []
+43 SHU
+guiyang 0 12669 tax 50 due 351 n 71 armed 1 soldiers 7233 30 danger False near []
+46 SHU
+guiyang 0 12764 tax 51 due 351 n 71 armed 1 soldiers 7263 31 danger False near []
+49 SHU
+guiyang 0 12870 tax 52 due 351 n 71 armed 1 soldiers 7294 31 danger False near []
+52 SHU
+guiyang 0 12938 tax 53 due 351 n 71 armed 1 soldiers 7325 32 danger False near []
+209-06 18402 24 72 running 67.3
+209-06 18402 24 108 running 114.0
+209-06 18402 24 144 running 185.7
+209-06 18402 24 180 running 270.2
+209-06 18402 24 180 complete 272.0

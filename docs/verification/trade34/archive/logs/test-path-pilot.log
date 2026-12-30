@@ -1,0 +1,42 @@
+test_cash_reserve_uses_current_debt_and_real_receipts (test_district.DistrictBudget.test_cash_reserve_uses_current_debt_and_real_receipts) ... ok
+test_crowded_crisis_follows_owner_receipts_and_uncached_garrison (test_district.DistrictBudget.test_crowded_crisis_follows_owner_receipts_and_uncached_garrison) ... ERROR
+test_larger_grant_stays_in_district_and_debits_physical_lots (test_district.DistrictBudget.test_larger_grant_stays_in_district_and_debits_physical_lots) ... ok
+test_only_realized_services_can_be_taxed (test_district.DistrictBudget.test_only_realized_services_can_be_taxed) ... ok
+test_opt_in_and_single_clearing_after_reload (test_district.DistrictBudget.test_opt_in_and_single_clearing_after_reload) ... ok
+test_24_bands_and_no_repeat (test_remake_granary_resilience.GranaryResilience.test_24_bands_and_no_repeat) ... ok
+test_actual_emergency_and_dispersal_convoys (test_remake_granary_resilience.GranaryResilience.test_actual_emergency_and_dispersal_convoys) ... ok
+test_ai_repair_priority_and_queue_guard (test_remake_granary_resilience.GranaryResilience.test_ai_repair_priority_and_queue_guard) ... ok
+test_coastal_quake_clock_once_and_load_replay (test_remake_granary_resilience.GranaryResilience.test_coastal_quake_clock_once_and_load_replay) ... ok
+test_drought_changes_purchase_price_and_crop_not_stock (test_remake_granary_resilience.GranaryResilience.test_drought_changes_purchase_price_and_crop_not_stock) ... ok
+test_fire_dryness_siege_arson_and_embers (test_remake_granary_resilience.GranaryResilience.test_fire_dryness_siege_arson_and_embers) ... ok
+test_in_transit_wood_is_not_spendable_or_ordered_twice (test_remake_granary_resilience.GranaryResilience.test_in_transit_wood_is_not_spendable_or_ordered_twice) ... ok
+test_inventory_fifo_and_protected_animals (test_remake_granary_resilience.GranaryResilience.test_inventory_fifo_and_protected_animals) ... ok
+test_repair_quotes_share_the_live_route_graph_until_the_next_action (test_remake_granary_resilience.GranaryResilience.test_repair_quotes_share_the_live_route_graph_until_the_next_action) ... ok
+test_repair_takes_material_cash_workers_book_salvages_only_once (test_remake_granary_resilience.GranaryResilience.test_repair_takes_material_cash_workers_book_salvages_only_once) ... ok
+test_repeated_read_and_fortification_affect_later_weather_not_rng (test_remake_granary_resilience.GranaryResilience.test_repeated_read_and_fortification_affect_later_weather_not_rng) ... ok
+test_save_guard_and_bulk_view (test_remake_granary_resilience.GranaryResilience.test_save_guard_and_bulk_view) ... ok
+test_shock_secondary_and_water_credit (test_remake_granary_resilience.GranaryResilience.test_shock_secondary_and_water_credit) ... ok
+test_sourcing_local_timber_spends_book_and_cash_before_repair (test_remake_granary_resilience.GranaryResilience.test_sourcing_local_timber_spends_book_and_cash_before_repair) ... ok
+test_v1_receipt_and_save_are_unchanged (test_remake_granary_resilience.GranaryResilience.test_v1_receipt_and_save_are_unchanged) ... ok
+test_weather_pass_and_fire_without_hostilities (test_remake_granary_resilience.GranaryResilience.test_weather_pass_and_fire_without_hostilities) ... ok
+test_calendar_and_reload (test_remake_supply_contracts.MonthlySupply.test_calendar_and_reload) ... ok
+test_contract_constraints_and_cancellation (test_remake_supply_contracts.MonthlySupply.test_contract_constraints_and_cancellation) ... ok
+test_export_to_foreign_city (test_remake_supply_contracts.MonthlySupply.test_export_to_foreign_city) ... ok
+test_skips_and_one_receipt (test_remake_supply_contracts.MonthlySupply.test_skips_and_one_receipt) ... ok
+
+======================================================================
+ERROR: test_crowded_crisis_follows_owner_receipts_and_uncached_garrison (test_district.DistrictBudget.test_crowded_crisis_follows_owner_receipts_and_uncached_garrison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/test_district.py", line 500, in test_crowded_crisis_follows_owner_receipts_and_uncached_garrison
+    self.assertEqual(levy(), 2)
+                     ~~~~^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/test_district.py", line 497, in levy
+    city_economy._levy(s, key, income)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'remake.city_economy' has no attribute '_levy'
+
+----------------------------------------------------------------------
+Ran 25 tests in 46.541s
+
+FAILED (errors=1)

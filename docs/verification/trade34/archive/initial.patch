@@ -1,0 +1,301 @@
+diff --git a/source/remake/ai_garrison.py b/source/remake/ai_garrison.py
+index 37b760d69..2ac2626e2 100644
+--- a/source/remake/ai_garrison.py
++++ b/source/remake/ai_garrison.py
+@@ -62,6 +62,11 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False,
+         # Leave at least six eligible officers and every armed detachment.
+         spare = [k for k in ranked[:-6] if k not in held and k != governor
+                  and not state.officers[k].troops][:4]
++        if state.extension.get('civic_affairs', {}).get('version') == 4:
++            # Move unarmed staff before arrears. Always retain the last six,
++            # governor, council officers and all troops at their current post.
++            spare = [k for k in ranked[:-6] if k not in held and k != governor
++                     and not state.officers[k].troops][:6]
+     if not spare:
+         return False
+     policy = logistics._pool(state)['cities'][source.id]['policy']
+diff --git a/source/remake/campaign.py b/source/remake/campaign.py
+index 0c2117d5b..635a3615b 100644
+--- a/source/remake/campaign.py
++++ b/source/remake/campaign.py
+@@ -903,12 +903,16 @@ class Campaign(TravelCampaign, ExpandedCampaign):
+                     if 'local_finance' in payload and (payload['local_finance'] is not True
+                                                        or payload.get('adaptive_payroll') is not True):
+                         raise GameError('地方保俸需啟用彈性折俸。')
++                    if 'district_budget' in payload and (payload['district_budget'] is not True
++                                                        or payload.get('local_finance') is not True):
++                        raise GameError('郡縣財政需啟用地方保俸。')
+                     if 'civic_affairs' in payload:
+                         from . import civic_affairs
+                         if payload['civic_affairs'] is not True:
+                             raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
+                         civic_affairs.configure(candidate, adaptive=payload.get('adaptive_payroll', False),
+-                                                local=payload.get('local_finance', False))
++                                                local=payload.get('local_finance', False),
++                                                budget=payload.get('district_budget', False))
+                     if 'han_autonomy' in payload:
+                         from . import han_autonomy
+                         if payload['han_autonomy'] is not True:
+diff --git a/source/remake/city_revenue.py b/source/remake/city_revenue.py
+index d44287627..45b28a85f 100644
+--- a/source/remake/city_revenue.py
++++ b/source/remake/city_revenue.py
+@@ -67,12 +67,22 @@ def delivered(state, order, cash, freight):
+     current['transport'] += (freight+2)//3
+ 
+ 
++def tax_ceiling(state, key, base):
++    # In a cash crisis collect a larger share of already realised local
++    # services, never levy the goods' value or tax a hypothetical delivery.
++    if state.extension.get('civic_affairs', {}).get('version') == 4:
++        city = state.cities[key]
++        if city.owner not in ('neutral', state.player) and city.gold < base * 2:
++            return base // 2
++    return base // 4
++
++
+ def assessment(state, key, base):
+     account = state.extension[FIELD]['cities'].get(key)
+     from . import han_autonomy
+     if not account or account['owner'] != state.cities[key].owner or not han_autonomy.inhabited(state,key):
+         return 0
+-    return min(base//4, sum(account['current'][k] for k in SERVICES))
++    return min(tax_ceiling(state, key, base), sum(account['current'][k] for k in SERVICES))
+ 
+ 
+ def income(state, key, base, date, report):
+@@ -179,7 +189,7 @@ def details(state, key, base, tax):
+     city = state.cities[key]
+     row = state.extension[FIELD]['cities'][key]
+     from . import han_autonomy
+-    return dict(households=base if han_autonomy.inhabited(state,key) else 0, tax=tax, ceiling=base//4,
++    return dict(households=base if han_autonomy.inhabited(state,key) else 0, tax=tax, ceiling=tax_ceiling(state, key, base),
+                 demand=capacity(state,key), used=row['used'],
+                 offers=choices(state,city) if city.owner==state.player else {})
+ 
+diff --git a/source/remake/civic_affairs.py b/source/remake/civic_affairs.py
+index 8463de65e..0b7f46072 100644
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -42,15 +42,15 @@ LOCAL_COUNTERS = ("district_grants", "district_grain", "district_gold")
+ 
+ 
+ def _counters(version):
+-    return COUNTERS + (RELIEF_COUNTERS if version >= 2 else ()) + (LOCAL_COUNTERS if version == 3 else ())
++    return COUNTERS + (RELIEF_COUNTERS if version >= 2 else ()) + (LOCAL_COUNTERS if version >= 3 else ())
+ 
+ 
+-def configure(state, *, adaptive=False, local=False):
++def configure(state, *, adaptive=False, local=False, budget=False):
+     from .errors import GameError
+ 
+     if not winter_supply.enabled(state) or not officer_bonds.graph(state):
+         raise GameError("民政試行需啟用冬運保俸及家族人際關係。")
+-    version = 3 if local else 2 if adaptive else 1
++    version = 4 if budget else 3 if local else 2 if adaptive else 1
+     state.extension[FIELD] = dict(
+         version=version,
+         loans={},
+@@ -77,7 +77,7 @@ def validate(game, state):
+         and set(data)
+         == {"version", "loans", "warnings", "cooldown", "reviewed", "mobilized", "unrest", "counts"}
+     )
+-    valid(type(data["version"]) is int and data["version"] in (1, 2, 3))
++    valid(type(data["version"]) is int and data["version"] in (1, 2, 3, 4))
+     for key in ("loans", "warnings", "cooldown", "counts"):
+         valid(type(data[key]) is dict)
+     for key in ("reviewed", "mobilized", "unrest"):
+diff --git a/source/remake/fiscal.py b/source/remake/fiscal.py
+index 0f0c78181..cddafa5bd 100644
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -245,7 +245,11 @@ def in_kind(game, state):
+             if clearing:
+                 payrolls[key] = due
+                 if grain_security.enabled(state, 4):
+-                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, due['gold'] - city.gold)
++                    # Secure next month's pay from real, unreserved civilian stocks.
++                    target = due['gold']
++                    if civic_version >= 4 and city.owner != state.player and target:
++                        target += min(target, 100)
++                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, target - city.gold)
+             short = due['gold'] - city.gold
+             hardship = row['debt'] or row['hungry'] or (row['history'] and row['history'][-1]['hungry'])
+             if shared:
+@@ -305,7 +309,7 @@ def in_kind(game, state):
+                 civic_affairs.bridge(state, accounts, payrolls)
+                 if consumption:
+                     civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
+-                if civic_version == 3:
++                if civic_version >= 3:
+                     from . import local_finance
+                     local_finance.settle(game, state, accounts, payrolls, groups, garrison)
+ 
+diff --git a/source/remake/grain_rotation.py b/source/remake/grain_rotation.py
+index 4b9f1ab19..f05f91f03 100644
+--- a/source/remake/grain_rotation.py
++++ b/source/remake/grain_rotation.py
+@@ -403,6 +403,9 @@ def stabilize(game, state):
+                 if rate > facilities.market_base(game,town,'buy',state):
+                     continue
+                 cash = max(0, city.gold - fiscal.commitments(state,city)[0] - 6*due['gold'] - 500)
++                if state.extension.get('civic_affairs', {}).get('version') == 4 and city.owner != state.player:
++                    from . import local_finance
++                    cash = local_finance.purchase_budget(state, city, account, due['gold'], cash)
+                 fresh = sum(q for d, _, q in row['market'] if month(state)-d < 12)
+                 qty = min(public_granary.room(game,state,city,seats), fresh, cash*batch//rate,
+                           market['stock']-market['monthly_supply'], 2*batch)
+diff --git a/source/remake/granary_response.py b/source/remake/granary_response.py
+index 9c2fee1ef..c6d6a634c 100644
+--- a/source/remake/granary_response.py
++++ b/source/remake/granary_response.py
+@@ -1,7 +1,7 @@
+ """Emergency cargo and storage works at fresh AI queue entry, before strategic planning."""
+ from collections import defaultdict
+ 
+-from . import (city_economy, command_books, disaster_response, facilities, fiscal, granary_safety as safety,
++from . import (agriculture, city_economy, command_books, disaster_response, facilities, fiscal, granary_safety as safety,
+                logistics, public_granary, regional_hazards, strategic_granary, workforce, industry)
+ 
+ 
+@@ -117,6 +117,9 @@ def run_ai(game, state):
+         _source_repairs(game, state, unstocked, batch)
+ 
+ 
++# Only physical routes, permissions and paths are reused across material bids.
++# Gathering/dispatch change stocks and carriers (updated below), never routes.
++@agriculture.duty_scope
+ def _source_repairs(game, state, unstocked, batch):
+     """One actual materials order per realm. Never credit cargo before arrival."""
+     from . import merchandise
+diff --git a/source/remake/local_finance.py b/source/remake/local_finance.py
+index 410d88cc0..983f8e78d 100644
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -31,6 +31,7 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+     counts = state.extension['civic_affairs']['counts']
+     from . import granary_safety, public_granary
+     vulnerable = granary_safety.enabled(state)
++    budgeted = state.extension['civic_affairs']['version'] == 4
+     danger = seats = None
+     for keys in groups:
+         if state.cities[keys[0]].owner in ('neutral', state.player):
+@@ -70,14 +71,14 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+                 continue
+             rate = facilities.market_rate(game, town, 'sell', state.month, state=state, city=key)
+             if key in needs:
+-                if not 3 <= state.month <= 8 or (vulnerable and needs[key] > payroll.CLERK_GOLD):
++                if not budgeted and (not 3 <= state.month <= 8 or (vulnerable and needs[key] > payroll.CLERK_GOLD)):
+                     continue
+                 total = needs[key] + old.get('gold', 0)
+                 price = old.get('rate', rate)
+                 unit = old.get('batch', batch)
+                 grain = (total * unit + price - 1) // price
+                 extra = grain - old.get('grain', 0)
+-                if free - extra < 2 * monthly or free - extra < _buffer(game, state, key, row, monthly):
++                if free - extra < (3 if budgeted else 2) * monthly or free - extra < _buffer(game, state, key, row, monthly):
+                     continue
+                 row['stipend'] = dict(gold=total, grain=grain, batch=unit, rate=price)
+                 counts['in_kind_cities'] += 1
+@@ -91,24 +92,23 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+                 # Keep twelve months, and draw at most 1/48 of free stock.
+                 spare = min(free - 12 * monthly, free // 48)
+                 if vulnerable and spare > 0:
+-                    # Physical disaster relief has first claim. Draw only
+-                    # from the top tenth of an intact store after local pay.
++                    # Keep an annual food buffer plus a physical disaster reserve.
++                    # The budget trial can draw on the upper half of intact stores.
+                     if seats is None:
+                         seats = public_granary.headquarters(game, state)
+                     cap = public_granary.capacity(game, state, city, seats)
+                     local = city.grain - due['grain'] - old.get('grain', 0)
+-                    spare = min(spare, local - (9 * cap + 9) // 10)
++                    floor = (cap + 1) // 2 if budgeted else (9 * cap + 9) // 10
++                    spare = min(spare, local - floor)
+                 if spare > 0 and spare * rate >= batch:
+                     offers[key] = spare * rate // batch, rate
+ 
+-        # Settle whole deficits only. Cap extra district support at a
+-        # clerk's allowance per recipient city. Do not drain large stores
+-        # to subsidise an indefinitely overstaffed payroll.
++        # Cover whole gaps, smallest first. Each donor still has a 1/48 cap.
+         budget = sum(n for n, _ in offers.values())
+         remaining = 0
+         for key in sorted(needs, key=lambda k: (needs[k], k)):
+             amount = needs[key]
+-            if amount > min(budget, payroll.CLERK_GOLD):
++            if amount > budget or (not budgeted and amount > payroll.CLERK_GOLD):
+                 break
+             accounts[key]['settlement']['covered'] += amount
+             budget -= amount
+@@ -127,3 +127,23 @@ def settle(game, state, accounts, payrolls, groups, garrison):
+             remaining -= amount
+             if not remaining:
+                 break
++
++
++def purchase_budget(state, city, account, wages, surplus):
++    """Cap optional purchases, never emergency purchases or payroll, in cash."""
++    if (account.get('unpaid') or account.get('flow', {}).get('due')
++            or state.extension['civic_affairs']['loans'].get(city.id)):
++        return 0
++    revenue = state.extension['city_revenue']['cities'][city.id]['previous'].get('gold', 0)
++    return min(max(0, surplus - 3 * max(0, wages - revenue)) // 4, revenue // 2)
++
++
++def can_expand(state, city, wages, fee=0):
++    """Budget for a new recurring obligation using actual posted taxes only."""
++    row = state.extension['taxation']['cities'][city.id]
++    if (row['unpaid'] or row['hungry'] or row['debt'] or row['flow']['due']
++            or state.extension['civic_affairs']['loans'].get(city.id)):
++        return False
++    receipts = state.extension['city_revenue']['cities'][city.id]['previous']
++    gap = max(0, wages - receipts.get('gold', 0))
++    return city.gold >= fee + fiscal.commitments(state, city)[0] + 3 * wages + 6 * gap
+diff --git a/source/remake/military_budget.py b/source/remake/military_budget.py
+index 60bcb3cd2..cb31791bc 100644
+--- a/source/remake/military_budget.py
++++ b/source/remake/military_budget.py
+@@ -248,6 +248,11 @@ def recruitment(game,state,city,requested,budget):
+         if 'next_natural_reserves' in budget:
+             requested = faction_economy.recruitment_limit(state, city, budget, requested)
+     emergency=budget['threatened']
++    if (not emergency and state.extension.get('civic_affairs', {}).get('version') == 4
++            and city.owner != state.player):
++        from . import local_finance
++        if not local_finance.can_expand(state, city, budget['wage_gold']):
++            return 0
+     active=budget['active']
+     old_garrison=garrison(game,state,city,active,city.reserves)
+     fixed=budget['wage_grain']+budget['residents']+old_garrison
+diff --git a/source/remake/strategic_ai.py b/source/remake/strategic_ai.py
+index 9a9f17ccc..1cc2e602d 100644
+--- a/source/remake/strategic_ai.py
++++ b/source/remake/strategic_ai.py
+@@ -1132,6 +1132,12 @@ class StrategicAI:
+         x, r = self.state.extension, self.game.catalog.data['rules']
+         ids = self.available(city)
+         free = self.game._free_candidates(self.state,city)
++        if free and x.get('civic_affairs', {}).get('version') == 4 and city.owner != self.state.player:
++            from . import local_finance, payroll
++            new_pay = payroll.wage_pair(self.state.officers[min(free, key=ref_sort_key)])[0]
++            if not local_finance.can_expand(self.state, city, payroll.monthly_due(self.state, city)['gold']
++                                            + new_pay, r['recruit_officer_gold']):
++                free = []
+         if ids and free and self.game._city_occupancy(self.state,city)<self.game.catalog.rules.city_officer_capacity and city.gold>=r['recruit_officer_gold']:
+             actor = min((self.state.officers[i] for i in ids),key=lambda o:(-o.profile.virtue,-o.profile.intellect,ref_sort_key(o.runtime_id)))
+             ident = min(free,key=ref_sort_key)
+diff --git a/source/remake/winter_supply.py b/source/remake/winter_supply.py
+index 66589e4a8..4394864c6 100644
+--- a/source/remake/winter_supply.py
++++ b/source/remake/winter_supply.py
+@@ -28,6 +28,9 @@ def threatened(state):
+ 
+ def pressure(state, city, short):
+     """Review once at month opening. Small rosters are not a source of reinforcements."""
++    if state.day == 1 and state.extension.get('civic_affairs', {}).get('version') == 4:
++        if len(city.roster.officer_ids) >= 9 and city.gold < 3 * payroll.monthly_due(state, city)['gold']:
++            return True
+     if state.day != 1 or len(city.roster.officer_ids) < 12:
+         return False
+     arrears = any(r and r['owner'] == city.owner and r['gold_paid'] < r['gold']

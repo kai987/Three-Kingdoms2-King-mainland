@@ -1,0 +1,132 @@
+started [ 'city', 'shu', 8 ]
+pinned quote 4 報價 
+宜都 · 資金21 · 22 日
+宜都 · 資金22 · 20 日
+宜都 · 糧 100 × 1 ＋ 資金16 · 22 日
+宜都 · 糧 100 × 1 ＋ 資金17 · 22 日
+
+木材 × 1　宜都 → 巴東 (陸 22日)
+預計交割 · 約 3 旬
+貨款 資金16 · 運費 資金5 · 實付 資金21
+
+供貨期數 
+單次
+3 個月 · 每月一批次
+6 個月 · 每月一批次
+12 個月 · 每月一批次
+badong badong silk sell 報價 
+宜都 · 資金25 · 14 日
+江陵 · 資金25 · 21 日
+宜都 · 資金25 · 11 日
+江陵 · 資金25 · 14 日
+
+絲帛 × 1　巴東 → 宜都 (陸 14日)
+預計交割 · 約 2 旬
+售貨收入 資金25
+
+供貨期數 
+單次
+3 個月 · 每月一批次
+6 個月 · 每月一批次
+12 個月 · 每月一批次
+每期貨款不低於 資金25。含本次，每次發運用一命令書。未達條件跳過當期，易主終止。解約不撤回在途貨物。
+guanghan shujun silk buy 報價 
+廣漢 · 資金2 · 5 日
+
+絲帛 × 1　廣漢 → 成都 (陸 5日)
+預計交割 · 約 1 旬
+貨款 資金0 · 運費 資金2 · 實付 資金2
+
+供貨期數 
+單次
+3 個月 · 每月一批次
+6 個月 · 每月一批次
+12 個月 · 每月一批次
+每期到岸費用不高於 資金2。含本次，每次發運用一命令書。未達條件跳過當期，易主終止。解約不撤回在途貨物。
+sent {
+  buyer: 'shu',
+  seller: 'shu',
+  source: 'guanghan',
+  target: 'shujun',
+  good: 'silk',
+  amount: 1,
+  cash: 0,
+  fee: 2,
+  id: 1,
+  sale: false,
+  escort: false,
+  months: 6,
+  left: 5,
+  missed: 0,
+  start: 1,
+  reason: '',
+  next: 4
+}
+badong badong silk sell 報價 
+宜都 · 資金25 · 14 日
+江陵 · 資金25 · 21 日
+宜都 · 資金25 · 11 日
+江陵 · 資金25 · 14 日
+
+絲帛 × 1　巴東 → 宜都 (陸 14日)
+預計交割 · 約 2 旬
+售貨收入 資金25
+
+供貨期數 
+單次
+3 個月 · 每月一批次
+6 個月 · 每月一批次
+12 個月 · 每月一批次
+每期貨款不低於 資金25。含本次，每次發運用一命令書。未達條件跳過當期，易主終止。解約不撤回在途貨物。
+export {
+  buyer: 'wu',
+  seller: 'shu',
+  source: 'badong',
+  target: 'yidu',
+  good: 'silk',
+  amount: 1,
+  cash: 25,
+  fee: 3,
+  id: 2,
+  sale: true,
+  escort: false,
+  months: 3,
+  left: 2,
+  missed: 0,
+  start: 1,
+  reason: '',
+  next: 4
+}
+before {
+  phase: 'city',
+  turn: 1,
+  dialog: undefined,
+  buttons: [],
+  pins: [
+    [
+      'translate(841.802001953125 569.7860107421875)',
+      '廣漢 → 成都 絲帛 × 1 在途 0/5 日'
+    ],
+    [
+      'translate(975.780029296875 565.7999877929688)',
+      '巴東 → 宜都 絲帛 × 1 在途 0/14 日'
+    ]
+  ],
+  orders: [ [ 'guanghan', 'shujun', '', 0 ], [ 'badong', 'yidu', '', 0 ] ]
+}
+after {
+  phase: 'arrivals',
+  turn: 2,
+  dialog: 'event-dialog',
+  buttons: [ '看全圖', '返回戰役', '原始尺寸', '返回事件' ],
+  pins: [
+    [
+      'translate(1006.5723876953125 583.5121459960938)',
+      '巴東 → 宜都 絲帛 × 1 在途 10/14 日'
+    ]
+  ],
+  orders: [
+    [ 'badong', 'yidu', '', 10 ],
+    [ 'xincheng', 'fufeng', 'guard', 0 ]
+  ]
+}

@@ -1,0 +1,288 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+190-01 18402 24 -1 error 1.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+191-10 18402 24 -1 error 1.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+201-05 18402 24 -1 error 1.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xindu'
+207-09 18402 24 -1 error 1.1
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xinxing'
+210-11 18402 24 -1 error 1.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+184-02 20810 24 -1 error 0.9
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xinxing'
+209-06 18402 24 -1 error 1.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+188-06 20810 24 -1 error 1.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'daifang'
+191-10 20810 24 -1 error 1.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xinxing'
+Traceback (most recent call last):
+210-11 20810 24 -1 error 1.0
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xindu'
+207-09 20810 24 -1 error 1.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/population-balance/run.py", line 129, in run
+    session.command('new', opts, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 461, in command
+    return self._decorate_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 187, in _decorate_view
+    return self._campaign_view(result)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/session.py", line 233, in _campaign_view
+    income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
+                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 206, in monthly_income
+    return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 232, in climate_production
+    _levy(state, city_id, income)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/trade34/correct/remake/city_economy.py", line 198, in _levy
+    city = state.cities[key]
+           ~~~~~~~~~~~~^^^^^
+KeyError: 'xinxing'
+209-06 20810 24 -1 error 0.9

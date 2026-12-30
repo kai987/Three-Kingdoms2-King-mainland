@@ -1,0 +1,9 @@
+Matched all rows and ending save base/20810/24/210-11.json.gz
+Matched all rows and ending save base/18402/24/207-09.json.gz
+Matched all rows and ending save base/18402/24/212-06.json.gz
+Matched all rows and ending save base/18402/24/212-12.json.gz
+Matched all rows and ending save budget/18402/24/209-06.json.gz
+speed.json {'base': {'aiMs': 584.7569166666667, 'commandMs': 924.6674166666667, 'cpuMs': 1026.02125, 'wallMs': 1455.9800034166667, 'plans': 3893, 'forecasts': 6211}, 'candidate': {'aiMs': 471.93008333333336, 'commandMs': 812.2255833333334, 'cpuMs': 915.0010833333333, 'wallMs': 1148.0840835, 'plans': 3893, 'forecasts': 6211}, 'lowerCPU': True}
+speed-final.json {'base': {'aiMs': 527.31325, 'commandMs': 826.1893333333334, 'cpuMs': 918.5485833333333, 'wallMs': 1049.8372536666666, 'plans': 3893, 'forecasts': 6211}, 'candidate': {'aiMs': 405.93508333333335, 'commandMs': 694.339, 'cpuMs': 783.60275, 'wallMs': 814.9707985833334, 'plans': 3893, 'forecasts': 6211}, 'lowerCPU': True}
+initial 60 {'base': {'winterPct': 0.03811, 'arrearsPct': 1.00677, 'meanBuy': 9.7134, 'cpuMs': 1043.37306, 'annualLossPct': 0.61473, 'end36Pct': 3.93545, 'end60Pct': 0.88344}, 'budget': {'winterPct': 0.03999, 'arrearsPct': 0.85705, 'meanBuy': 9.71966, 'cpuMs': 977.80692, 'annualLossPct': 0.61241, 'end36Pct': 3.64825, 'end60Pct': 0.74751}} Counter({'realmPct': 60, 'oneSided': 60, 'worldPct': 59, 'smallLossPoints': 28, 'arrearsPoints': 2}) []
+results 60 {'base': {'winterPct': 0.03811, 'arrearsPct': 1.00677, 'meanBuy': 9.7134, 'cpuMs': 1043.37306, 'annualLossPct': 0.61473, 'end36Pct': 3.93545, 'end60Pct': 0.88344}, 'budget': {'winterPct': 0.03723, 'arrearsPct': 0.81799, 'meanBuy': 9.7197, 'cpuMs': 974.37254, 'annualLossPct': 0.61222, 'end36Pct': 3.58811, 'end60Pct': 0.77283}} Counter({'realmPct': 60, 'oneSided': 60, 'worldPct': 59, 'smallLossPoints': 27, 'arrearsPoints': 1}) []

@@ -1,0 +1,5 @@
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed
+Mineral sites: three separate pins, one district, no hidden hosts or virtual iron
+Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified
+Trade pins: owned, internal, foreign, neutral, invalid terms and observer verified
