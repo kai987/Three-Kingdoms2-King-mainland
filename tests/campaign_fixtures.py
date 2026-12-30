@@ -21,6 +21,15 @@ class CompiledRoadSession(CampaignSession):
         return base
 
 
+def deferred_posts(catalog):
+    """Apply the age rule to authored posts without consulting live service rosters."""
+    from remake.households import WOMEN
+    data = catalog.data
+    return {r['person_id']: data['initial_owners'][r['city']] for r in data['initial_officers']
+            if r['person_id'] in WOMEN and catalog.definitions[r['person_id']].birth_year is not None
+            and data['start_year'] - catalog.definitions[r['person_id']].birth_year < 15}
+
+
 def compiled_abilities(catalog):
     """Pin serialized input profiles for frozen pre-5.46 save digests."""
     changed = set()

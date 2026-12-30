@@ -75,6 +75,9 @@ def campaign_fixture(case):
     # This frozen 115-city corpus predates uncapped SAN14 stats. Use the
     # signed profiles as written, including their original basis strings.
     # The natural campaign and the migration tests use the current loader.
+    # The archived catalog uses the authored appearance dates, prior to
+    # separate registration of women as dependents. Keep today's live index.
+    catalog.women = {}
     changed = compiled_abilities(catalog)
     if changed != {'诸葛亮', '吕布'}:
         raise AssertionError(f'Unexpected historical ability corrections: {changed}')
@@ -137,6 +140,9 @@ def campaign_result(case, alternate_backend=None, *, legacy_catalog_sha256=None)
     def checkpoint(label):
         game.validate(game.state)
         saved = game.export_save()
+        # The signed vectors predate registration of household dependents.
+        if saved['state']['extension'].pop('women_debut') != {}:
+            raise AssertionError('Unexpected household entry in the archived march corpus')
         # These frozen fixtures predate automatic appointments. Actual
         # cross-backend round trips below still compare the complete saves.
         for office in saved['state']['extension']['domestic']['factions'].values():

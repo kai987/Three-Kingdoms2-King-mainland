@@ -346,9 +346,11 @@ class LateRulerReviewTests(unittest.TestCase):
             actual = Counter(officer.faction_id for officer in game.state.officers.values()
                              if officer.faction_id is not None)
             self.assertEqual(faction_officer_counts(game.catalog), actual)
+            from campaign_fixtures import deferred_posts
+            deferred = Counter(deferred_posts(game.catalog).values())
             for faction, metadata in game.catalog.factions.items():
                 with self.subTest(chapter=chapter, faction=faction):
-                    self.assertEqual(metadata['initial_officers'], actual[faction])
+                    self.assertEqual(metadata['initial_officers'], actual[faction] + deferred[faction])
             stationed = []
             for city in game.state.cities.values():
                 self.assertLessEqual(len(city.roster.officer_ids), 99)

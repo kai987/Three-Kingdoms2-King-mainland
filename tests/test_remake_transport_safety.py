@@ -207,6 +207,15 @@ class RoadSafetyTests(unittest.TestCase):
                 # the ordinary retreat/capture service, before realm absorption.
                 stack.enter_context(patch.object(realm_support, 'last_city', return_value=None))
                 stack.enter_context(archived_staff_opening())
+                # The signed 5.55 inputs predate automatic household registration.
+                # Avoid migrating those old inputs while replaying their original hashes.
+                from remake import diplomacy, women_debut
+                # The fixture predates tracking a defeated officer's former employer.
+                # Preserve the actual free location transition in both archived arms.
+                def release(state, key, city, origin):
+                    state.extension['free_locations'][key] = city
+                stack.enter_context(patch.object(diplomacy, 'displace', side_effect=release))
+                stack.enter_context(patch.object(women_debut, 'upgrade', return_value=None))
                 scenario=Catalog(ROOT/'game/data/campaigns'/(case['scenario']+'.json'))
                 self.assertEqual(scenario.rules.city_officer_capacity,100)
                 scenario.rules=replace(scenario.rules,city_officer_capacity=99)

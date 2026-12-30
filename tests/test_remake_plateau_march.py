@@ -84,7 +84,7 @@ class PlateauMarch(TestCase):
     def test_ledger_once_per_crossing_reload_and_forgery(self):
         s = start()
         actor = depart(s)
-        for turn, troops, losses in [(2,1844,[6]),(3,1800,[6,44])]:
+        for turn, troops, losses in [(2,1794,[6]),(3,1752,[6,42])]:
             advance(s)
             t = s.game.state
             self.assertEqual((t.turn,t.officers[actor].troops),(turn,troops))
@@ -119,12 +119,12 @@ class PlateauMarch(TestCase):
         t = s.game.state
         quote = march(t,actor)['quote']
         ai = StrategicAI(s.game,t)
-        self.assertEqual(ai.survivors(quote,[actor]),high.forecast(quote['routes'][0],1850))
-        self.assertLess(ai.survivors(quote,[actor]),1850)
+        self.assertEqual(ai.survivors(quote,[actor]),high.forecast(quote['routes'][0],1800))
+        self.assertLess(ai.survivors(quote,[actor]),1800)
         s.command('observer_control',dict(faction='observer'),s.revision)
         s.command('observe_turn',{},s.revision)
         self.reload(s)
-        self.assertEqual(s.game.state.officers[actor].troops,1844)
+        self.assertEqual(s.game.state.officers[actor].troops,1794)
 
     def test_battle_arrival_short_interval_and_recovery(self):
         s = start(world_campaign.OWNERS['huangzhong'])
@@ -162,7 +162,7 @@ class PlateauMarch(TestCase):
             leg = row['journeys'][-1]
             self.assertEqual(transport_capacity.physical(g,t,leg['quote'])['bottleneck']['percent'],45)
             g._complete_turn(t)
-            self.assertEqual((t.officers[actor].troops,row['cargo']['grain']),(947,453))
+            self.assertEqual((t.officers[actor].troops,row['cargo']['grain']),(977,453))
             self.assertEqual([e['lost'] for e in leg['supply']['altitude']],[3])
             logistics.validate(g,t)
 

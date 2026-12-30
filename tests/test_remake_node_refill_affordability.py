@@ -38,6 +38,14 @@ def historical_opening():
         yield
 
 
+def signed_state(game):
+    """These three historical fixtures predate the household waiting register."""
+    state = game.to_dict()
+    if state['extension'].pop('women_debut') != {}:
+        raise AssertionError('Unexpected change to the historical household roster')
+    return state
+
+
 class NodeRefillAffordability(unittest.TestCase):
     @historical_opening()
     def test_previous_cold_opening_preserves_the_original_digest(self):
@@ -53,21 +61,21 @@ class NodeRefillAffordability(unittest.TestCase):
               patch.object(officers, 'ADJUSTMENTS', {}),
               patch.object(treasures, 'SCHEMA', treasures.PREVIOUS_SCHEMA),
               patch.object(treasures, '_governor', prior_governor)):
-            self.assertEqual(digest(opening().to_dict()), STATE_546)
+            self.assertEqual(digest(signed_state(opening())), STATE_546)
 
     @historical_opening()
     def test_cold_opening_only_changes_facility_schema_since_566(self):
         with patch.object(facilities, 'SCHEMA', scholarship.LEGACY):
-            old = opening().to_dict()
+            old = signed_state(opening())
         self.assertEqual(digest(old), STATE_566)
         old['extension']['facilities']['schema'] = scholarship.CURRENT
-        self.assertEqual(opening().to_dict(), old)
+        self.assertEqual(signed_state(opening()), old)
 
     def test_formal_preview_and_actual_cold_node_four_combinations(self):
         with historical_opening():
             legacy = opening()
             self.assertEqual(legacy.catalog.sha256, fixture.CATALOG_567)
-            self.assertEqual(digest(legacy.to_dict()), fixture.STATE_567)
+            self.assertEqual(digest(signed_state(legacy)), fixture.STATE_567)
         data = primary(expect=(True,False,True,False))
         arm_with_node = data['arms'][1]
         self.assertEqual(arm_with_node['query_counts'],dict(weights=[[0,10],[10,30]],absent=1))

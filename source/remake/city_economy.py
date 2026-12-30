@@ -198,7 +198,7 @@ def _credit_harvest(income, percent, split):
 def _levy(state, key, income):
     # Apply after the production cache. Roster, cash crisis and garrison can
     # change independently between orders. Preserve emergency recruitment.
-    if key not in state.cities or not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4:
+    if not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4 or key not in state.cities:
         return
     from . import local_finance
     city = state.cities[key]

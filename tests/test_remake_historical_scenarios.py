@@ -781,7 +781,8 @@ class EarlyIndependentRulerTests(unittest.TestCase):
                 self.assertEqual(faction_officer_counts(catalog), counts)
                 self.assertEqual(faction_resources(catalog), faction_resources(catalog, game.state))
                 for faction, metadata in catalog.factions.items():
-                    self.assertEqual(metadata['initial_officers'], counts[faction])
+                    from campaign_fixtures import deferred_posts
+                    self.assertEqual(metadata['initial_officers'], counts[faction] + Counter(deferred_posts(catalog).values())[faction])
                     leader = data['faction_rulers'][faction]
                     self.assertEqual(metadata['captain'], catalog.by_id[leader]['name'])
                     self.assertEqual(game.state.extension['leaders'][faction], leader)

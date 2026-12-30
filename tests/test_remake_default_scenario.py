@@ -80,10 +80,11 @@ class StaticDefaultManifestTests(unittest.TestCase):
     def build_manifest(self, folder, identities):
         # Include the verified terrain set, but omit unrelated game assets.
         canals = json.loads(WEB.safe_read(WEB.HERE, 'map-source/canal-render.json'))['outputs']
+        beds = json.loads(WEB.safe_read(WEB.HERE, 'map-source/canal-beds.json'))
         maps = {key: key for key in (
             WEB.REGIONAL_MAP, *WEB.SEASON_MAPS, *WEB.FORT_MAPS, *WEB.EXTENT_MAPS,
             'world-chart.js', 'map-road-field.js', 'map-bridge-banks.js',
-            'map-estuaries.js', 'assets/map-estuaries.webp', *canals,
+            'map-estuaries.js', 'assets/map-estuaries.webp', *canals, *beds['inputs'], *beds['outputs'],
         )}
         rows = [dict(id=identity) for identity in identities]
         with patch.object(WEB, 'static_allowlist', return_value={**maps, 'index.html': 'index.html', 'wasm/march_core.wasm': 'wasm/march_core.wasm'}), \
