@@ -5,6 +5,8 @@ for(const name of ['map-gis-data','map-rim-districts','map-rim-data'])require('.
 // approaches from dae82476 that later strategic reroutes would change.
 const legacy=require('./legacy-approaches.json');
 for(const name of ['map-india','map-silk-road','map-zhouhu'])require('../../game/'+name+'.js');
+require('../../game/map-survey-view.js');
+const {farms}=GameSurveyView;
 const locations={},openings={};
 const extra={zhouhu:GameZhouhu.site,...GameIndia.sites,...GameSilkRoad.sites};
 const approachesToNewRegions=[GameZhouhu.access,...GameIndia.roads,...GameSilkRoad.roads];
@@ -13,14 +15,20 @@ const regionalPaths=new Set(approachesToNewRegions.map(r=>r[2]));
 for(const [epoch,record] of Object.entries(GameGISData.dates)){
  const cities=Object.fromEntries(Object.entries({...record.sites,...extra}).map(([id,[xy]])=>[id,xy]));
  for(const [key,,x,y] of GameRimData.markers)cities[GameRimDistricts.keys[key]]=[x,y];
+ // Keep the two dated settlements separate from the archived road boards.
+ if(+epoch>=23401)cities.piling=farms.sites.piling[0];
+ if(+epoch>=26401)cities.xiangcheng=farms.sites.xiangcheng[0];
  const approaches={},roads={};
  for(const id of Object.keys(cities)){approaches[id]={};roads[id]=new Set();}
  const lines=record.roads.map(i=>legacy[i]||GameGISData.roads[i].slice(0,3));
  lines.push(...approachesToNewRegions);
+ const founded=[farms.roads.wu,farms.roads[+epoch>=22107?'xu':'yangdi']];
+ lines.push(...founded);
  for(const [pair,,ps] of GameRimData.routes)lines.push([...pair.split('-').map(k=>GameRimDistricts.keys[k]),[[0,ps]]]);
  for(const [a,b,parts] of lines){
   const path=parts.flatMap(([,ps])=>ps);
   for(const [id,other] of [[a,b],[b,a]]){
+   if(founded.some(r=>r[2]===parts)&&!Object.hasOwn(farms.sites,id))continue;
    if(!cities[id]||regionalPaths.has(parts)&&!extra[id])continue;
    const [cx,cy]=cities[id];
    let last=null;
@@ -44,4 +52,4 @@ for(const [epoch,record] of Object.entries(GameGISData.dates)){
   openings[epoch][id]=[key,[...roads[id]].sort((a,b)=>a-b),approaches[id]];
  }
 }
-console.log(JSON.stringify({locations,openings,extra:Object.keys(extra)}));
+console.log(JSON.stringify({locations,openings,extra:Object.keys(extra),founded:Object.keys(farms.sites)}));

@@ -38,11 +38,12 @@ for key,row in data['locations'].items():
 # Intern identical road sets and tiles across dates.
 atlas={}; indices={}; boards=[]
 # Append new boards only after all the old IDs have been assigned.
-for extra in (False, True):
+for generation in range(3):
     for epoch,sites in data['openings'].items():
         atlas.setdefault(epoch,{})
         for city,(key,roads,entries) in sites.items():
-            if (city in data['extra']) != extra:
+            tier = 2 if city in data['founded'] else int(city in data['extra'])
+            if tier != generation:
                 continue
             item=[key,roads,entries]
             ident=json.dumps(item,sort_keys=True)
