@@ -6,7 +6,7 @@
 }
 #dialog .person-profile-head>.civil-staff-portrait{width:128px;height:128px;object-fit:cover;border:2px solid #845b2e}
 body #dialog[open]:has(>#kin-tree){
- display:flex;flex-direction:column;padding:0;width:min(1190px,96vw);height:min(808px,94dvh);
+ display:flex;flex-direction:column;padding:0;width:min(1290px,96vw);height:min(808px,94dvh);
  max-width:96vw;max-height:94dvh;overflow:hidden;color:#352617;gap:0;border:2px solid #bd9052;
  background:var(--parchment,#f5e8cc)
 }
@@ -90,4 +90,37 @@ body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:n
  #kin-tree .kin-record{padding:6px}
  #kin-tree .kin-id{gap:5px}
  #kin-tree .kin-id>div{display:block}
+}
+
+#kin-tree .kin-modes{display:flex;border:1px solid #aa824e;border-radius:3px;background:#fff3d9}
+#kin-tree .kin-modes button{padding-inline:12px}
+#kin-tree .kin-modes [aria-pressed=true]{background:#173d36;color:#ffe9ba;font-weight:600}
+@media(max-width:960px){
+ #kin-tree .kin-controls{flex-wrap:wrap}
+ #kin-tree .kin-jumps{order:3;justify-content:space-evenly;flex-basis:100%}
+}
+@media(max-width:480px){
+ #kin-tree .kin-controls{padding:4px;gap:3px}
+ #kin-tree .kin-controls button{font-size:14px;padding-inline:4px}
+ #kin-tree .kin-zoom{gap:2px}
+ #kin-tree .kin-zoom button{min-width:30px}
+}
+@media(max-width:365px){
+ #kin-tree .kin-controls button{font-size:13px;padding-inline:2px}
+ #kin-tree .kin-zoom button{min-width:25px}
+}
+#kin-tree button[data-kin-group=down]:has(.kin-birth){height:142px}
+#kin-tree .kin-birth{color:#753920;font-weight:600;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+
+.kin-canvas .kin-band{fill:#ac7542;stroke:#875523;fill-opacity:.09;stroke-opacity:.48;stroke-width:1.2}
+.kin-canvas .kin-band-1{fill:#297866;stroke:#255c53}
+.kin-caption{position:absolute;transform:translate(-50%,-50%);background:#f9eac9;border:1px dashed #86633e;color:#624931;padding:7px 9px;white-space:nowrap;font-size:15px}
+#kin-tree .kin-branches{display:flex;flex:none;align-items:center;padding:3px 12px;gap:8px;border-bottom:1px solid #b88b51;font-size:14px}
+#kin-tree .kin-branches>span{flex:none;color:#70421f}
+#kin-tree .kin-branches>div{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
+#kin-tree .kin-branches button{white-space:nowrap;flex-shrink:0;font-size:14px;padding:3px 8px;min-height:32px}
+#kin-tree .kin-branches b{font-weight:inherit}
+@media(max-width:480px){
+ #kin-tree .kin-branches{padding-inline:5px;gap:5px}
+ #kin-tree .kin-branches button{padding-inline:5px}
 }

@@ -238,6 +238,14 @@ async function weightedTransferChecks(){
  assert.equal(lastCommand.kind,'new');
  assert.equal(lastCommand.payload.faction,'observer');
  assert.doesNotMatch(element('#inspector').innerHTML,/setup-experiments|實驗規則|実験ルール/);
+ assert.doesNotMatch(menu,/id="(?:rule-fields|campaign-rules|survey-battles|family-mode|farm-mode|grain-rotation|realm-support)"/);
+ for(const flag of ['households','officer_bonds','historical_women','han_autonomy','historic_roads','terrain_march','farmland',
+  'cattle_freight','realm_support','winter_supply','civic_affairs','adaptive_payroll','local_finance','district_budget','grain_rotation']){
+  assert.equal(lastCommand.payload[flag],true,flag);
+ }
+ assert.equal(lastCommand.payload.public_granary_version,2);
+ assert.equal(lastCommand.payload.battle_rules_version,536);
+ assert.equal(lastCommand.payload.operational_rules,24);
  assert.equal(lastCommand.payload.disaster_rules_version,19);
  assert.equal(lastCommand.payload.disaster_cost_version,1);
  assert.equal(lastCommand.payload.field_ambush_rules_version,310);

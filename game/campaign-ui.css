@@ -6,13 +6,6 @@
  --council-selected:#163c34;
  --council-button:#f9e5b9;
 }
-body #inspector.setup-menu>.setup-fields #campaign-rules {
- display:grid; gap:4px; flex-shrink:0; text-align:left; padding:7px 22px 7px 14px;
- color:var(--ivory); position:relative; line-height:1.22;
-}
-#campaign-rules::after{content:'›';position:absolute;right:8px;top:50%;transform:translateY(-54%);font-size:1.5em}
-#campaign-rules small{font-size:13px;color:#e2c08b}
-#campaign-rules strong{font:500 clamp(15px,1.25vw,23px) var(--ui)}
 @media(min-width:1001px){
  html body:not([data-map-screen]) #inspector.setup-menu>.setup-fields {
   display:flex;justify-content:space-evenly;gap:.45vw;padding-inline:.8vw;
@@ -22,59 +15,18 @@ body #inspector.setup-menu>.setup-fields #campaign-rules {
   & label.field select {min-width:6vw;max-width:9vw;font-size:clamp(16px,1.42vw,29px);padding-inline:.6vw 2.6vw}
   & .world-option {font-size:clamp(14px,1.12vw,22px);flex:0 1 auto;gap:.34vw;min-width:0}
   & .world-option strong{font-size:inherit}
-  & #campaign-rules{padding:6px 18px 6px 10px}
  }
 }
 .interface-choice{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .interface-choice strong{font-size:15px;margin-right:6px}
-body :is(#dialog,#rule-picker) .interface-choice button {
+body #dialog .interface-choice button {
  font:600 15px var(--ui);min-height:38px;padding:5px 12px;
  color:inherit;background:transparent;box-shadow:none;outline:0;border:1px solid var(--council-line);
 }
-body :is(#dialog,#rule-picker) .interface-choice button[aria-pressed=true] {
+body #dialog .interface-choice button[aria-pressed=true] {
  background:var(--council-selected);color:var(--council-button);border-color:#e4b774;
 }
-body #rule-picker[open]{
- width:min(940px,95vw);max-width:95vw;max-height:92dvh;display:flex;flex-direction:column;
- padding:0;gap:0;background:var(--parchment);color:#2c2219;border:1px solid #deb674;
- box-shadow:0 24px 90px #130d09ab;font:500 17px/1.55 var(--ui);overflow:hidden;
-}
-#rule-picker :is(header,footer){padding:17px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#rule-picker header{background:var(--lacquer);color:var(--ivory);border-bottom:2px solid var(--brass)}
-#rule-picker h2{color:inherit;font:500 31px var(--court-title);letter-spacing:.11em;margin:0}
-#rule-picker footer{border-top:1px solid #b59b6c88;background:#b782421a}
-#rule-picker footer small{flex:1}
-body #rule-picker footer button{min-width:8em;min-height:44px;background:var(--council-selected);color:var(--council-button);border:1px solid var(--brass)}
-.edition-body{overflow-y:auto;scrollbar-color:#977245 transparent;padding:24px 26px 16px}
-.edition-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-body #rule-picker .edition-choices button{
- --view:url("assets/loading/history/record-183.webp");
- display:flex;flex-direction:column;align-items:stretch;gap:6px;justify-content:flex-start;
- text-align:left;padding:0 0 16px;overflow:hidden;white-space:normal;
- font:500 16px/1.55 var(--prose);background:#f7e7c9aa;border:1px solid #a68960;color:#45331e;
- box-shadow:0 2px 6px #6a48241a;text-shadow:none;outline:0;position:relative;
-}
-body #rule-picker button[data-rules-preset=full]{--view:url("assets/loading/history/record-074.webp")}
-body #rule-picker button[data-rules-preset=custom]{--view:url("assets/loading/history/record-137.webp")}
-#rule-picker .edition-choices button::before{content:"";display:block;aspect-ratio:16/9;background:var(--view) center/cover;border-bottom:1px solid #a68960}
-#rule-picker .edition-choices button strong{font:600 23px/1.35 var(--ui);margin:6px 15px 0}
-#rule-picker .edition-choices button>span{margin-inline:15px}
-body #rule-picker .edition-choices button:hover{border-color:var(--council-selected);box-shadow:0 4px 12px #4b2c1833}
-body #rule-picker .edition-choices button[aria-pressed=true]{background:var(--council-selected);color:var(--ivory);outline:1px solid #dabb80;outline-offset:-5px}
-#rule-picker button[aria-pressed=true][data-rules-preset]::after{
- content:"✓";position:absolute;top:0;right:12px;background:var(--council-selected);color:#ffedb9;
- padding:4px 7px 10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
- font:bold 20px Georgia,sans-serif;
-}
-.edition-effects{padding:18px 0 0}
-.edition-effects strong{font:700 17px/1.7 var(--ui);color:var(--council-accent)}
-.edition-effects p{margin:3px 0 0;font-size:16px}
-#rule-picker #rule-fields:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding-top:16px;border-top:1px solid #99784180;margin-top:14px}
-#rule-picker #rule-fields :is(label:not([hidden]),select){display:grid;gap:5px;min-width:0;width:100%;margin:0;color:inherit;font-size:16px}
-#rule-picker #rule-fields select{display:block;height:44px;padding:4px 6px;border:1px solid #997841;background:#fff5dd}
-#rule-picker #rule-fields :is(.small,#support-settings){grid-column:1/-1;margin:0;color:#4e3b25}
-#rule-picker #rule-fields select:disabled{opacity:.7}
-#rule-picker :is(button,select):focus-visible,#dialog #strategy :is(button,select,input):focus-visible,body #dialog .interface-choice button:focus-visible{outline:3px solid #db9129;outline-offset:-3px}
+#dialog #strategy :is(button,select,input):focus-visible,body #dialog .interface-choice button:focus-visible{outline:3px solid #db9129;outline-offset:-3px}
 
 /* Keep primary destinations in place. Only the active page scrolls. */
 body #dialog[open]:has(>#strategy){
@@ -177,17 +129,16 @@ html[data-interface=oil] body:not([data-map-screen]){
  & #inspector .court-orders button,& #inspector .strategy-entry button,
  & #inspector .city-command-tabs button,& #inspector .setup-search input,
  & #map-menu nav>button,& #map-menu summary,& #court-back,& #map-menu .utility-panel button,
- & #inspector #begin-observation,& #inspector #campaign-rules,& #dialog .dialog-heading select,
+ & #inspector #begin-observation,& #dialog .dialog-heading select,
  & #inspector.setup-menu .setup-scenario select{
   background:var(--bronze);color:var(--ivory);border:1px solid #a37d4e;outline:none;box-shadow:inset 0 0 7px #170f0945
  }
- & #inspector #campaign-rules strong{color:#ffdda7}
  & #inspector :is(.court-orders,.strategy-entry,.city-command-tabs) button:is([aria-selected=true],#strategy-open),
  & #inspector .choice-list .faction-choice:has(input:checked){
   background:linear-gradient(93deg,#542416e3,#8c3925e0),var(--bronze);color:#ffe9bf;border-color:#e0af6b;text-shadow:0 1px #22100c;
  }
  & #inspector :is(.court-orders,.strategy-entry,.city-command-tabs) button:hover,
- & #inspector #court-choose:hover,& #inspector #campaign-rules:hover,& #map-menu nav>button:hover{filter:brightness(1.32)}
+ & #inspector #court-choose:hover,& #map-menu nav>button:hover{filter:brightness(1.32)}
  & #inspector .city-command-tabs button .command-icon{filter:none}
  & #inspector.setup-menu>.actions #begin,& #inspector #city-command-footer #end-turn {
   background:linear-gradient(105deg,#732e18da,#85351ac4,#592111ef),#7c331c url("assets/loading/history/record-183.webp") 42% 10%/cover;
@@ -253,21 +204,6 @@ html[data-interface=oil] body #dialog:has(>#strategy){
  html[data-interface=oil] body #dialog[open]:has(>#strategy)>.dialog-heading::before{background:linear-gradient(90deg,#170f09ee,#23170cad 38%,transparent 75%)}
  html[data-interface=oil] body #dialog[open]:has(>#strategy)>.dialog-heading{min-height:115px}
  html[data-interface=oil] body #dialog[open]:has(>#strategy) .council-art{width:86%;object-position:55% 24%}
- .edition-body{padding:14px}
- #rule-picker :is(header,footer){padding:10px 14px;gap:6px}
- #rule-picker h2{font-size:24px}
- #rule-picker footer small{font-size:13px}
- body #rule-picker footer button{min-width:5em}
- #rule-picker .edition-choices {grid-template-columns:1fr;gap:8px}
- body #rule-picker .edition-choices button{
-  display:grid;grid-template-columns:32% 1fr;grid-template-rows:auto 1fr;
-  gap:2px 8px;align-items:start;padding:0 8px 0 0;font-size:14px;line-height:1.4
- }
- #rule-picker .edition-choices button::before{grid-area:1/1/3/2;align-self:stretch;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--brass);background-position:65% center}
- #rule-picker .edition-choices button strong{font-size:18px;margin:9px 0 0}
- #rule-picker .edition-choices button>span{margin:0 0 10px}
- #rule-picker button[aria-pressed=true][data-rules-preset]::after{left:5px;right:auto;font-size:14px;padding:2px 4px 6px}
- #rule-picker #rule-fields:not([hidden]){grid-template-columns:minmax(0,1fr)}
 }
 @media(max-height:560px){
  html body #dialog[open]:has(>#strategy)>.dialog-heading,
@@ -275,7 +211,6 @@ html[data-interface=oil] body #dialog:has(>#strategy){
  #dialog:has(>#strategy) .council-date{display:none}
  #dialog #strategy .council-groups button::before{display:none}
  body #dialog #strategy .council-groups button{min-height:38px;padding:4px}
- #rule-picker :is(header,footer){padding-block:5px}
 }
 
 #strategy .work-entry>img{display:block;width:100%;height:auto;margin-block:8px}

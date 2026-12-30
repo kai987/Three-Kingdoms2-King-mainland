@@ -1,0 +1,6 @@
+{
+  "scope": "Direct child cards and parent groups in both family trees",
+  "fixture": {"scenario":"208-10","father":520,"mother":815,"second_mother":321,"children":[3,1]},
+  "requirements": {"mother_mismatch":0,"father_mismatch":0,"adoptive_or_foster_as_birth_parent":0,"unregistered_parent_disclosed":0},
+  "unchanged": ["save format","marriage and birth logic","succession"]
+}

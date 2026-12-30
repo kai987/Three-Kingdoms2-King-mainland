@@ -11,12 +11,16 @@ assert(get(673).up.has('@陳紀（潁川）'));
 assert(!get(673).up.has(pid(670))); // Governor serving Yuan Shu, a namesake.
 assert(get(631).down.has(pid(634))&&!get(631).down.has(pid(635)));
 assert.equal(get(431).up.get(pid(440))[0].kind,'a');
+assert.equal(get(431).father,pid(432));
+const ang=[...index.people.values()].find(p=>p.name==='曹昂');
+assert.equal(ang.mother,'@劉夫人'); // Ding raised him.
+assert.notEqual(ang.mother,'historical-lady-ding');
 assert.equal(get(431).up.get(pid(432))[0].kind,'p');
 assert(!index.sides(get(431)).siblings.has(pid(437)));
 assert(index.sides(get(526)).siblings.has(pid(523)));
 assert(layout(index,pid(952)).nodes.some(n=>n.id==='@劉雄'&&n.row===-2));
 assert(layout(index,pid(345)).nodes.some(n=>n.id==='@司馬鈞'&&n.row===-6));
-assert.equal(get(162).mates.get(pid(825))[0].source,'L');
+assert(!get(162).mates.has(pid(825))); // Literary marriage is not historical evidence.
 for(const key of index.people.keys()){
  const {nodes,links}=layout(index,key);
  assert.equal(new Set(nodes.map(n=>n.id)).size,nodes.length,key);
@@ -33,7 +37,7 @@ for(const key of index.people.keys()){
 }
 
 (async()=>{
- const pool={couples:[
+ const pool={matches:{'clerk-000001':{}},couples:[
   {parents:[7,11],start:2100,ended:{month:2130,reason:'separate'}},
   {parents:[7,'clerk-000001'],start:2150,secondary:false},
   {parents:[7,11],start:2190,secondary:true},
@@ -50,19 +54,53 @@ for(const key of index.people.keys()){
  const request=async path=>{
   assert.equal(path,'/api/lineage?revision='+v.revision);
   reads++;
-  return {revision:v.revision,people:{'clerk-000001':{name:'乙'},'clerk-000003':{name:'丙'},'clerk-000004':{name:'丁'}}};
+  return {revision:v.revision,people:{'unregistered':{name:'未登場'},'clerk-000001':{name:'乙'},'clerk-000003':{name:'丙'},'clerk-000004':{name:'丁'}}};
  };
  const [g,repeat]=await Promise.all([load(v,null,request),load(v,null,request)]);
  assert.equal(reads,1);
  assert.equal(repeat,g);
  const father=g.people.get(pid(521)),son=g.people.get('clerk-000002');
- assert.equal(father.mates.get(pid(816)).length,3); // one historical and two in the game
+ assert.equal(father.mates.get(pid(816)).length,2);
+ assert(!father.up.has('@曹嵩'));
+ assert(!g.people.has('unregistered'));
+ assert(!g.people.has(pid(941))); // Library alone does not mean a character exists.
+ assert(!g.people.has(pid(526)));
+ assert.equal(father.mates.size,2);
+ assert([...father.mates.values()].flat().every(e=>e.source==='game'));
+ const history=await load(v,null,request,'history');
+ assert.equal(await load(v,null,request,'history'),history);
+ assert.equal(await load(v,null,request),g);
+ assert.equal(history.people.get(pid(521)).mates.get(pid(816)).length,1);
+ assert(history.people.has('@曹嵩'));
+ assert(!history.people.has('clerk-000001'));
+ assert(!history.people.has('clerk-000002'));
+ assert(!history.people.get(pid(816)).live);
+ assert.equal(reads,1);
  assert.equal(son.name,'曹甲');
  assert.deepEqual([...son.up.keys()],[pid(521),pid(816)]);
  assert(g.sides(son).siblings.has('clerk-000003'));
  const tree=layout(g,father.key);
  assert(tree.nodes.some(n=>n.id==='clerk-000004'&&n.row===2));
  assert.equal(tree.nodes.filter(n=>n.id===pid(816)).length,1);
+ const branches=tree.groups.map(group=>[group.head.id,group.children.map(n=>n.id)]);
+ assert.deepEqual(branches, [['clerk-000001',['clerk-000003']],[pid(816),['clerk-000002']]]);
+ for(const group of tree.groups){
+  assert(tree.links.some(e=>e.from===tree.origin&&e.to===group.head));
+  for(const child of group.children){
+   assert(tree.links.some(e=>e.from===group.head&&e.to===child));
+   assert(!tree.links.some(e=>e.from===tree.origin&&e.to===child));
+   assert.equal(g.people.get(child.id).mother,group.head.id);
+  }
+ }
+ assert.equal(layout(g,pid(816)).groups[0].head.id,father.key);
+ assert.equal(g.people.get('clerk-000004').mother,undefined);
+ const updated=structuredClone(game);
+ const rows=updated.extension.households.couples;
+ rows[1].ended={reason:'separate',month:2200};
+ rows[2].secondary=false;rows[2].promoted=2201;
+ const revised=graph(data,catalog,updated,{'clerk-000001':{name:'乙',gender:'female'},'clerk-000003':{name:'丙'}});
+ assert.equal(revised.people.get('clerk-000003').mother,'clerk-000001');
+ assert.equal(revised.people.get('clerk-000002').mother,pid(816));
  assert.equal(JSON.stringify(v),before);
  const preview=await load(v,{year:184},request);
  assert(!preview.people.has('clerk-000002'));
@@ -77,7 +115,14 @@ for(const key of index.people.keys()){
  await load(res,null,request);
  assert.equal(reads,3);
  const plain=await load({revision:0,game:{},catalog},null,request);
- assert(plain.people.get(pid(521)).down.has(pid(526)));
+ assert.equal(plain.people.size,0);
+ const noBook=graph(data,catalog,{officers:{7:game.officers[7],11:game.officers[11]}});
+ assert.equal(noBook.people.size,2);
+ assert.equal(noBook.people.get(pid(521)).mates.size,0);
+ const family={people:[['a','甲'],['b','乙'],['c','丙']],edges:[['p',0,1,'R'],['p',0,2,'R']]};
+ const pair=graph(family,{}, {officers:{11:{person_id:'b'},12:{person_id:'c'}}});
+ assert(pair.sides(pair.people.get('b')).siblings.has('c'));
+ assert(!pair.people.has('a'));
  assert.equal(reads,3);
- console.log('Passed',index.people.size,'root traversals,',data.edges.length,'links, mixed historical and campaign records, cache and preview isolation.');
+ console.log('Passed',index.people.size,'root traversals,',data.edges.length,'links, separate history and campaign records, cache and preview isolation.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

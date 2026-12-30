@@ -130,7 +130,7 @@
     <p><strong>${escape(label(cityName(id)))}</strong> · ${record.gold} 金 · ${text('在籍','在籍')} ${occupancy(view,id)}/${view.catalog.rules.city_officer_capacity}</p>
     ${bookHint('refresh_staff')}
     <p class="small">${text('由早到晚排列。滿額時新推薦替換最早入池者。雇用或刷新各用一張命令書，刷新後原人選離開。','古い順に表示。満員時は最古の候補から入れ替わります。雇用・入替は各命令書1枚。入替前の候補は戻りません。')}</p>
-    <p class="small">${book?text('候選人只能受配。婚後在配偶城池居住，復聘前不領俸。','候補は縁組の相手にのみ指定できます。婚後は配偶者の都市に住み、再雇用まで無給です。'):text('開啟家族試行後可賜婚。','家族機能を有効にすると縁組できます。')}</p>
+    ${book?'<p class="small">'+text('候選人只能受配。婚後在配偶城池居住，復聘前不領俸。','候補は縁組の相手にのみ指定できます。婚後は配偶者の都市に住み、再雇用まで無給です。')+'</p>':''}
     ${active.error?`<p role="alert">${text('請核對最新名冊與資源。','最新の名簿と資金をご確認ください。')}</p>`:''}
     ${pool.main.map((p,i)=>row(p,i,false)).join('')||text('暫無候選','候補なし')}
     ${pool.waiting.length?`<h3>${text('待補人選','補欠候補')} · ${pool.waiting.length}</h3><p>${text('來自已滅亡勢力。空出名額後可指定補入，也可直接賜婚或清退。','滅亡した勢力からの候補です。空席ができたら追加できます。縁組・除外はすぐにできます。')}</p>${pool.waiting.map((p,i)=>row(p,i,true)).join('')}`:''}

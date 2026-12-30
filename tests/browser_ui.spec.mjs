@@ -257,7 +257,13 @@ async function tacticalOpening(page){
  await useNativeAtlas(page);
  await opening(page);await page.locator('#scenario').selectOption('mainland208-10');await page.locator('input[name=faction][value=wei]').check();
  const seed=page.locator('#seed');await seed.evaluate(node=>{for(let parent=node.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;});await seed.fill('2026');
- await loadLegacyCampaign(page,await page.evaluate(()=>newCampaignRules()),'wei',{compiledRoads:true});
+ // Pin the pre-survey rules for this saved-game fixture, independent of the current new-game UI.
+ await loadLegacyCampaign(page,{
+  public_granary_version:1,disaster_rules_version:19,disaster_cost_version:1,
+  weather_options:{exceptional_cold_wave:true,coastal_ice:true},transport_infrastructure_rules_version:308,
+  grain_timing_rules_version:3083,monsoon_cargo_rules_version:3089,monsoon_followup_rules_version:30810,
+  field_ambush_rules_version:310
+ },'wei',{compiledRoads:true});
  await waitIdle(page);await tacticalDismiss(page);
  await page.locator('#city-jump').selectOption('jiujiang');await clickCityCommand(page,'depart');await page.locator('#city-jump').selectOption('danyang');
  await page.locator('#continue-map-departure').click();
@@ -738,7 +744,11 @@ test('faction resources show current allies and large factions receive 40 comman
 
 function assertCurrentRules(saved){
  expect(saved.state.extension).toMatchObject({
-  public_granary:{version:1},road_disasters:{version:19,epidemics:{}},
+  public_granary:{version:2,rotation:{version:1}},road_disasters:{version:19,epidemics:{}},
+  agriculture:{mode:5,freight:{}},terrain_march:true,farmland:true,battle_rules_version:536,
+  households:{social:{}},han_autonomy:{},strategy_council:{industry:{stage:8}},
+  food:{stage:3},city_revenue:{version:1},taxation:{stage:5},fiscal_balance:4,grain_delivery:2,
+  operational_rules:{stage:24,support:true,winter_supply:true},civic_affairs:{version:4},
   weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
@@ -753,7 +763,7 @@ function assertCurrentRules(saved){
 
 test('new campaigns select the latest experiments and localize the observer transport ledger',async({page})=>{
  await opening(page);
- await expect(page.locator('#setup-experiments,#disaster-options,.setup-winter')).toHaveCount(0);
+ await expect(page.locator('#setup-experiments,#disaster-options,.setup-winter,#campaign-rules,#survey-battles,#rule-fields')).toHaveCount(0);
  await expect(page.locator('#inspector')).not.toContainText(/実験ルール|實驗規則/);
  await expect(page.locator('#lifespan')).toBeVisible();
  await expect(page.locator('#difficulty')).toBeVisible();

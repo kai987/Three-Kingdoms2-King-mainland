@@ -19,30 +19,60 @@
      group.get(p.key).push({kind,source,row});
     }
    };
+   // Adoption and foster care are independent of biological parentage.
+   if(kind==='p'&&a.gender)b[a.gender==='female'?'mother':'father']=a.key;
    if(kind==='w')both(a.mates,b.mates);
    else if('suc'.includes(kind))both(a.kin,b.kin);
    else both(a.down,b.up);
   };
-  const fixed=data.people.map(([key,name,gender,ratings,birth])=>person(key,{name,gender,stats:ratings,birth,external:key.startsWith('@')}));
-  for(const [kind,a,b,source] of data.edges)link(fixed[a],fixed[b],kind,source);
+  const ext=game?.extension,book=ext?.households;
+  // A catalogue slot may be unborn, never deployed or already dead at scenario start.
+  // Index the active roster first. Only histories may create people from the reference book.
+  const roster=new Map();
   for(const p of catalog.library||[]){
-   const node=person(p.person_id,{name:p.name,slot:p.id,record:p,birth:p.birth,stats:stats(p)});
+   if(game){roster.set(String(p.id),p);continue;}
+   const node=person(p.person_id,{name:p.name,slot:p.id,birth:p.birth,stats:stats(p),reference:true});
    slots.set(String(p.id),node);
   }
-  const ext=game?.extension,book=ext?.households;
   if(game){
    for(const [id,o] of Object.entries(game.officers||{})){
-    const key=o.person_id||slots.get(id)?.key||id;
-    const p=person(key);
+    const record=roster.get(id),key=o.person_id||record?.person_id||id;
     const clerk=own(ext?.civil_staff?.people,id);
-    Object.assign(p,{slot:o.runtime_id??p.slot??id,live:o,age:o.age,alive:o.alive,
-     name:clerk?.name||p.name||own(catalog.names,id),portrait:clerk?.portrait,gender:clerk?.gender||p.gender,
-     stats:stats(o.profile)||p.stats});
-    slots.set(id,p);
+    const node=person(key,{slot:o.runtime_id??record?.id??id,record,live:o,age:o.age,alive:o.alive,
+     name:clerk?.name||record?.name||own(catalog.names,id),portrait:clerk?.portrait,gender:clerk?.gender,
+     stats:stats(o.profile)||stats(record)});
+    slots.set(id,node);
    }
+   // Born children and generated spouses can exist before receiving an officer slot.
    for(const [id,p] of Object.entries(pending)){
+    if(!own(book?.children,id)&&!own(book?.matches,id))continue;
     if(!slots.has(id))slots.set(id,person(id,{...p,pending:true}));
    }
+  }
+  const fixed=data.people.map(([key,name,gender,ratings,birth])=>{
+   if(!game)return person(key,{name,gender,stats:ratings,birth,reference:true,external:key.startsWith('@')});
+   const node=people.get(key);
+   if(node){node.name??=name;node.gender??=gender;node.stats??=ratings;node.birth=birth;}
+   return node;
+  });
+  const absentParents=new Map();
+  for(const [kind,a,b,source] of data.edges){
+   if(!game&&source==='L')continue; // Literary additions do not belong to the historical register.
+   if(game&&kind==='w')continue; // Marriages must have a campaign record.
+   if(game&&kind==='p'&&!fixed[a]&&fixed[b]){
+    if(!absentParents.has(a))absentParents.set(a,[]);
+    absentParents.get(a).push(fixed[b]);
+   }
+   link(fixed[a],fixed[b],kind,source);
+  }
+  // Preserve siblings without inserting a placeholder for their absent parent.
+  for(const children of absentParents.values()){
+   for(let i=1;i<children.length;i++)for(let j=0;j<i;j++){
+    const a=children[i],b=children[j];
+    if(!a.kin.get(b.key)?.some(t=>t.kind==='s'))link(a,b,'s','R');
+   }
+  }
+  if(game){
    const ref=k=>slots.get(String(k));
    for(const row of book?.couples||[]){
     const [a,b]=row.parents.map(ref);
@@ -52,7 +82,11 @@
     const node=ref(id);
     if(!node)continue;
     node.child=child;
-    for(const parent of book.couples[child.pair]?.parents||[])link(ref(parent),node,'p','game',child);
+    const [father,mother]=book.couples[child.pair]?.parents.map(ref)||[];
+    link(father,node,'p','game',child);
+    link(mother,node,'p','game',child);
+    node.father=father?.key;
+    node.mother=mother?.key;
    }
   }
   // Compare only neighbours of each known biological parent. Never treat
@@ -74,12 +108,16 @@
   return {people,slots,sides,person};
  }
 
- function load(v,preview,request){
-  const key=preview||v,prior=cache.get(key);
-  if(prior&&prior.revision===v.revision&&prior.view===v)return prior.promise;
-  const game=preview?null:v.game,book=game?.extension?.households;
-  const entry={revision:v.revision,view:v};
-  entry.promise=Promise.resolve().then(async()=>{
+ function load(v,preview,request,mode=preview||!v.game?'history':'campaign'){
+  const key=preview||v;
+  let entry=cache.get(key);
+  if(!entry||entry.revision!==v.revision||entry.view!==v){
+   entry={revision:v.revision,view:v};
+   cache.set(key,entry);
+  }
+  if(entry[mode])return entry[mode];
+  const game=mode==='campaign'&&!preview?v.game:null,book=game?.extension?.households;
+  entry[mode]=Promise.resolve().then(async()=>{
    const missing=rows=>Object.keys(rows||{}).some(id=>!own(game.officers,id));
    let pending={};
    if(book&&(missing(book.children)||missing(book.matches))){
@@ -87,11 +125,42 @@
     if(reply.revision!==entry.revision)throw Error('Stale family records');
     pending=reply.people;
    }
-   // Opening a scenario from a running campaign must not borrow its officers or their training.
    return graph(root.GameLineageData,preview?{}:v.catalog,game,pending);
-  }).catch(error=>{if(cache.get(key)===entry)cache.delete(key);throw error;});
-  cache.set(key,entry);
-  return entry.promise;
+  }).catch(error=>{delete entry[mode];throw error;});
+  return entry[mode];
+ }
+
+ // Keep each sibling set in its own interval, including descendants' space.
+ // A common child alone never establishes a marriage between the adults.
+ function childBranches(index,center,children,width){
+  const groups=new Map(),other=center.gender==='female'?'father':'mother';
+  for(const n of children){
+   const child=index.people.get(n.id);
+   const kind=n.ties[0].kind;
+   const parent=kind==='p'?index.people.get(child[other]):null;
+   const id=parent?.key??kind;
+   const marriage=parent&&center.mates.get(id);
+   const row=marriage?.at(-1)?.row;
+   const order=marriage?(row?.ended?2:row?.secondary?1:0):parent?3:kind==='p'?4:5;
+   if(!groups.has(id))groups.set(id,{kind,parent,marriage,order,children:[],width:0});
+   const group=groups.get(id);
+   group.children.push(n);
+   group.width+=width.get(n);
+  }
+  const sorted=[...groups.values()].sort((a,b)=>a.order-b.order);
+  if(!sorted.some(g=>g.parent))return [];
+  let x=-sorted.reduce((sum,g)=>sum+g.width+26,0)/2;
+  for(const [i,g] of sorted.entries()){
+   g.x=x+(g.width+26)/2;
+   x+=13;
+   for(const n of g.children){
+    n.branch=i;
+    n.x=x+width.get(n)/2;
+    x+=width.get(n);
+   }
+   x+=13;
+  }
+  return sorted;
  }
 
  // A generation grid with a shared vertex for each ancestor reached by
@@ -106,6 +175,7 @@
    return n;
   };
   const origin=add(focus,0,'center');
+  let groups=[];
   for(const direction of ['up','down']){
    const sign=direction==='up'?-1:1;
    const todo=[origin],branches=new Map(),width=new Map();
@@ -129,7 +199,9 @@
     const children=branches.get(todo[i]);
     width.set(todo[i],children?children.reduce((sum,n)=>sum+width.get(n),0):104);
    }
+   if(direction==='down')groups=childBranches(index,center,branches.get(origin)||[],width);
    for(const from of todo){
+    if(groups.length&&from===origin)continue;
     let left=from.x-width.get(from)/2;
     for(const n of branches.get(from)||[]){
      n.x=left+width.get(n)/2;
@@ -137,16 +209,31 @@
     }
    }
   }
+  // Use the actual other parent's card as the fork. Unrecorded parents,
+  // adoption and foster care use a caption, never a synthetic person.
+  for(const g of groups){
+   const id=g.parent?.key;
+   if(id&&!byId.has(id)){
+    g.head=add(id,0,g.marriage?'mates':'coParent',g.marriage);
+    g.head.parentBranch=true;
+    g.head.x=g.x;
+   }else g.head={x:g.x,y:166,caption:true};
+   links.push({from:origin,to:g.head,ties:[]});
+  }
+  for(const edge of links){
+   if(edge.from===origin&&edge.to.branch!=null)edge.from=groups[edge.to.branch].head;
+  }
   for(const [group,entries,sign] of [['siblings',siblings,-1],['mates',center.mates,1]]){
    let i=0;
    for(const [id,ties] of entries){
+    if(byId.has(id))continue;
     const n=add(id,0,group,ties);
     n.x=sign*(118+104*i++);
     links.push({from:origin,to:n,ties});
    }
   }
-  for(const n of nodes)n.y=n.row*154;
-  return {nodes,links,origin,counts,siblings,collateral};
+  for(const n of nodes)n.y=n.parentBranch?166:n.row*154+(groups.length&&n.row>0?166:0);
+  return {nodes,links,origin,counts,siblings,collateral,groups};
  }
 
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,6 +258,12 @@
  function role(n,p,center){
   if(n.group==='center')return t('本人','本人');
   const tie=n.ties.findLast(x=>x.row)||n.ties[0];
+  if(n.parentBranch){
+   if(!tie)return parentTitle(center);
+   const spouse=tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
+   const wife=center.gender!=='female'&&spouse===t('正婚','婚姻');
+   return parentTitle(center)+' · '+(wife?t('正妻','正室'):spouse);
+  }
   if(n.group==='mates')return tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
   if(n.group==='siblings'){
    if(!p.gender)return t('手足','きょうだい');
@@ -194,6 +287,28 @@
   return root.GamePortraits.html(p.key,p.name,{size:large?'detail':'roster',
    year:opt.preview?.year,enthroned:opt.preview?.crowned?.has(p.key)});
  }
+ function parentTitle(center){
+  return center.gender==='female'?t('生父','実父'):t('生母','実母');
+ }
+ function branchLabel(g,center){
+  if(g.parent)return label(g.parent);
+  if(g.kind==='a')return t('收養','養子');
+  if(g.kind==='f')return t('撫養','養育');
+  if(g.kind==='g')return t('孫輩','孫');
+  return parentTitle(center)+t('未載','不詳');
+ }
+ function branchNav(tree,center){
+  if(tree.groups.length<2)return '';
+  const title=center.gender==='female'?t('按生父定位','実父別'):t('按生母定位','実母別');
+  return '<div class="kin-branches"><span>'+title+'</span><div>'+
+   tree.groups.map((g,i)=>'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
+    ' <b>'+g.children.length+'</b></button>').join('')+'</div></div>';
+ }
+ function birthLabel(index,center,n,p){
+  if(n.group!=='down'||n.row!==1)return '';
+  const other=index.people.get(center.gender==='female'?p.father:p.mother);
+  return '<small class="kin-birth">'+parentTitle(center)+(other?' · '+label(other):t('未載','不詳'))+'</small>';
+ }
  function info(p,index,opt,tree){
   const {people}=index;
   const pairs=[];
@@ -208,12 +323,12 @@
   }
   const side=[...tree.collateral].map(([id,ties])=>'<li><button data-person-key="'+escape(id)+'">'+label(people.get(id))+
    '</button><small>'+t(...({c:['旁系','傍系'],u:['叔舅甥姪','叔伯・甥姪']}[ties[0].kind]))+'</small></li>');
-  const year=opt.preview?.year??opt.view.game?.year;
+  const year=opt.preview?.year??(p.reference?null:opt.view.game?.year);
   const age=p.age??(p.birth&&year?year-p.birth:null);
   const phase=p.record?.year_state;
   const unborn=phase==='not_born'||age<0;
   const missing=p.record?.retirement_reason==='whereabouts_unknown';
-  const deceased=!unborn&&(phase==='dead'||(p.alive===false&&phase!=='not_appeared'));
+  const deceased=!unborn&&(p.alive===false||(!p.live&&phase==='dead'));
   const status=[
    missing?t('下落不明','消息不明'):unborn?t('尚未出生','未出生'):deceased?t('已故','故人'):Number.isInteger(age)?age+t(' 歲',' 歳'):'',
    phase==='not_appeared'&&!unborn?t('未登場','未登場'):'',
@@ -221,6 +336,7 @@
    p.record?.year_state==='uncommissioned'&&!opt.preview?t('未入仕','未仕官'):'',
    !opt.preview&&!deceased&&!missing&&p.live?.faction_id?escape(opt.faction(p.live.faction_id)):'',
    p.external?t('史籍人物','史伝の人物'):'',
+   p.reference&&!opt.preview&&p.birth?p.birth+t(' 年生',' 年生まれ'):'',
    p.child?when(p.child.birth)+'生':''
   ].filter(Boolean);
   const canOpen=p.record||p.live||p.pending||p.stats;
@@ -229,17 +345,24 @@
    (p.stats?'<dl>'+[...t('統武智政魅','統武知政魅')].map((a,i)=>'<div><dt>'+a+'</dt><dd>'+escape(p.stats[i]??'—')+'</dd></div>').join('')+'</dl>':'')+
    (pairs.length?'<h4>'+t('婚姻紀錄','婚姻記録')+'</h4><ul>'+pairs.join('')+'</ul>':'')+
    (side.length?'<h4>'+t('旁系親屬','傍系親族')+'</h4><ul>'+side.join('')+'</ul>':'')+
-   '<p class="kin-note">'+t('家錄取自武將親屬資料。當前婚姻以本局紀錄為準。虛線表示收養或撫養。','登録は武将の親族資料です。現在の婚姻は戦役の記録を参照してください。破線は養子・養育です。')+'</p>';
+   '<p class="kin-note">'+(opt.mode==='history'?
+    t('史實家譜收錄史籍與固定家錄中的親屬，含本局未登場人物。','史実の家系図には史料・登録資料にある未登場の親族も含みます。'):
+    t('只列本局已有的人物，保留已故親屬。婚姻與新生子女依本局紀錄。','今戦役に登場した人物のみを表示します。故人を含み、婚姻・出生は戦役の記録に従います。'))+
+    t('紅線表示婚配，虛線表示收養或撫養。','赤線は婚姻、破線は養子・養育です。')+'</p>';
  }
  function draw(host,index,focus,opt,steps,scale){
   const center=index.people.get(focus),tree=layout(index,focus);
   const jumps=[['up',t('先祖','先祖'),tree.counts.up],['siblings',t('兄弟姊妹','兄弟姉妹'),tree.siblings.size],
    ['mates',t('婚配','婚姻'),center.mates.size],['down',t('子孫','子孫'),tree.counts.down]];
   const button=(cmd,text,disabled=false)=>'<button type="button" data-kin="'+cmd+'"'+(disabled?' disabled':'')+'>'+text+'</button>';
+  const tab=(mode,text)=>'<button type="button" data-kin-mode="'+mode+'" aria-pressed="'+(mode===opt.mode)+'"'+
+   (mode!==opt.mode&&!opt.canSwitch(center)?' disabled':'')+'>'+text+'</button>';
   host.dataset.l10nNative=loc();
-  host.innerHTML='<div class="kin-controls">'+button('back','‹ '+t('上一步','戻る'),!steps.length)+
+  host.innerHTML='<div class="kin-controls"><div class="kin-modes" role="group" aria-label="'+t('家譜來源','家系図の種類')+'">'+
+   tab('campaign',t('本局家譜','戦役家系図'))+tab('history',t('史實家譜','史実家系図'))+'</div>'+button('back','‹ '+t('上一步','戻る'),!steps.length)+
    '<div class="kin-jumps">'+jumps.map(([k,title,count])=>button(k,title+' '+count,!count)).join('')+'</div>'+
    '<div class="kin-zoom">'+button('minus','−')+button('home',t('居中','中央'))+button('plus','＋')+'</div></div>'+
+   branchNav(tree,center)+
    '<div class="kin-body"><div class="kin-paper" tabindex="0" role="region" aria-label="'+label(center)+' '+t('家譜','家系図')+'">'+
    '<div class="kin-sheet"><div class="kin-canvas"></div></div></div><aside class="kin-record">'+info(center,index,opt,tree)+'</aside></div>';
   const paper=host.querySelector('.kin-paper'),sheet=paper.firstElementChild,canvas=sheet.firstElementChild;
@@ -251,22 +374,35 @@
   const padX=Math.max(520,Math.ceil(paper.clientWidth/0.8)),padY=Math.max(384,Math.ceil(paper.clientHeight/0.8));
   const w=maxX-minX+2*padX,h=maxY-minY+2*padY;
   for(const n of positions){n.x+=padX-minX;n.y+=padY-minY;}
+  for(const g of tree.groups)if(g.head.caption){g.head.x+=tree.origin.x;g.head.y+=tree.origin.y;}
   const strokes=tree.links.map(({from:a,to:b,ties})=>{
    const mid=(a.y+b.y)/2;
    const along=a.y===b.y;
    const path=along?'M'+a.x+' '+a.y+'H'+b.x:'M'+a.x+' '+a.y+'V'+mid+'H'+b.x+'V'+b.y;
-   const kind=along?b.group:ties.some(e=>e.kind==='a'||e.kind==='f')?'adopt':'line';
+   const kind=along||b.parentBranch&&b.group==='mates'?b.group:ties.some(e=>e.kind==='a'||e.kind==='f')?'adopt':'line';
    return '<path class="kin-'+kind+'" d="'+path+'"/>';
   });
-  canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+strokes.join('')+'</svg>'+
+  const bands=tree.groups.map((g,i)=>{
+   const x=tree.origin.x+g.x;
+   return '<rect class="kin-band kin-band-'+(i%2)+'" x="'+(x-g.width/2-7)+'" y="'+(tree.origin.y+95)+
+    '" width="'+(g.width+14)+'" height="307" rx="10"/>';
+  });
+  const captions=tree.groups.filter(g=>g.head.caption);
+  canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+bands.join('')+strokes.join('')+'</svg>'+
+   captions.map(g=>'<span class="kin-caption">'+branchLabel(g,center)+'</span>').join('')+
    positions.map(n=>{
     const p=index.people.get(n.id);
-    const tags=n.ties.some(e=>e.row)?[source('game')]:[...new Set(n.ties.map(e=>source(e.source)))];
+    const tags=opt.mode==='campaign'||n.parentBranch?[]:[...new Set(n.ties.map(e=>source(e.source)))];
     return '<button type="button" data-person-key="'+escape(n.id)+'" data-kin-group="'+n.group+'"'+
      (n.id===focus?' aria-current="true"':'')+'>'+portrait(p,opt)+'<strong>'+label(p)+'</strong><small>'+
-     (tags.length?tags.join('·')+' ':'')+role(n,p,center)+'</small></button>';
+     (tags.length?tags.join('·')+' ':'')+role(n,p,center)+'</small>'+
+     birthLabel(index,center,n,p)+'</button>';
    }).join('')+
    (positions.length===1?'<p class="kin-empty">'+t('尚無可考的直系、手足或婚姻紀錄。','直系・兄弟姉妹・婚姻の記録はありません。')+'</p>':'');
+  canvas.querySelectorAll('.kin-caption').forEach((el,i)=>{
+   const {x,y}=captions[i].head;
+   el.style.left=x+'px';el.style.top=y+'px';
+  });
   const cards=canvas.querySelectorAll('button');
   for(let i=0;i<cards.length;i++){
    cards[i].style.left=positions[i].x+'px';cards[i].style.top=positions[i].y+'px';
@@ -278,12 +414,20 @@
    paper.scrollLeft=scale.value*p.x-paper.clientWidth/2;
    paper.scrollTop=scale.value*p.y-paper.clientHeight/2+dy;
   };
+  // Fit compact family groups on first display without shrinking large clans to illegibility.
+  if(scale.value==null){
+   const compact=root.innerWidth<640;
+   const span=tree.groups.reduce((sum,g)=>sum+g.width+26,0);
+   const preferred=compact ? .82 : .88;
+   const fit=span?Math.min((paper.clientWidth-8)/span,(paper.clientHeight-6)/464):preferred;
+   scale.value=Math.max(.74,Math.min(preferred,fit));
+  }
   const resize=()=>{
    canvas.style.transform='scale('+scale.value+')';
    sheet.style.width=Math.ceil(w*scale.value)+'px';sheet.style.height=Math.ceil(h*scale.value)+'px';
    host.querySelector('[data-kin=minus]').disabled=scale.value<=.4;
    host.querySelector('[data-kin=plus]').disabled=scale.value>=1.6;
-   jump(tree.origin,!minY&&maxY?64:minY&&!maxY?-64:0);
+   jump(tree.origin,tree.groups.length?Math.round(scale.value*160):!minY&&maxY?64:minY&&!maxY?-64:0);
   };
   resize();
   let drag=null,ignore=false;
@@ -303,7 +447,11 @@
   host.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
    if(ignore&&paper.contains(b)&&e.detail){ignore=false;return;}
-   if(b.dataset.personKey){
+   if(b.dataset.kinBranch!=null){
+    jump(tree.groups[Number(b.dataset.kinBranch)].head,0);
+   }else if(b.dataset.kinMode){
+    if(b.dataset.kinMode!==opt.mode)opt.switchTo(b.dataset.kinMode);
+   }else if(b.dataset.personKey){
     if(b.dataset.personKey===focus){if(center.external)jump(tree.origin);else opt.detail(center);return;}
     steps.push(focus);opt.render(b.dataset.personKey);
    }else if(b.hasAttribute('data-kin-info'))opt.detail(center);
@@ -320,7 +468,7 @@
  function open(opt){
   const {view,preview,dialog,openDialog,key}=opt;
   const previous=[...dialog.childNodes],scroll=dialog.scrollTop;
-  const history=[],scale={value:root.innerWidth<640 ? .82 : .88};
+  const steps=[],scale={value:null};
   let focus=key,index;
   const back=()=>{
    dialog.replaceChildren(...previous);
@@ -345,25 +493,37 @@
     const title=dialog.querySelector('#dialog-title');
     title.textContent=root.GameI18n.t(p.name)+' · '+t('家譜','家系図');
     title.dataset.l10nNative=loc();
-    draw(host,index,id,opt,history,scale);
+    draw(host,index,id,opt,steps,scale);
     dialog.scrollTop=0;
     host.querySelector('[aria-current]')?.focus({preventScroll:true});
    };
    dialog.querySelector('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>{
     if(fresh()&&index){opt.render(focus);root.GameI18n.apply();}
    }));
-   host.textContent=t('查閱家譜中…','家系図を読み込んでいます…');
-   load(view,preview,opt.request).then(g=>{
-    if(!fresh())return;
-    if(preview)g.person(key,opt.opening);
-    if(!g.people.has(key))throw Error('Unknown officer');
-    index=g;opt.render(focus);
-   }).catch(error=>{
-    if(!fresh())return;
-    console.error(error);
-    host.innerHTML='<p>'+t('家譜讀取失敗。','家系図を読み込めません。')+' <button>'+t('重試','再試行')+'</button></p>';
-    host.querySelector('button').onclick=show;
-   });
+   // Switching preserves the current person. A person who exists on one side
+   // only cannot be used to introduce new vertices into the other graph.
+   opt.canSwitch=p=>opt.mode==='history'?
+    !!(!preview&&view.game&&p.slot!=null&&own(view.game.officers,p.slot)?.person_id===p.key):
+    !!p.record;
+   let ticket=0;
+   opt.switchTo=mode=>{
+    const serial=++ticket;
+    host.textContent=t('查閱家譜中…','家系図を読み込んでいます…');
+    index=null;
+    load(view,preview,opt.request,mode).then(g=>{
+     if(!fresh()||serial!==ticket)return;
+     if(preview&&opt.opening)g.person(key,opt.opening);
+     if(!g.people.has(focus))throw Error('Unknown officer');
+     if(mode!==opt.mode)steps.length=0;
+     index=g;opt.mode=mode;opt.render(focus);
+    }).catch(error=>{
+     if(!fresh()||serial!==ticket)return;
+     console.error(error);
+     host.innerHTML='<p>'+t('家譜讀取失敗。','家系図を読み込めません。')+' <button>'+t('重試','再試行')+'</button></p>';
+     host.querySelector('button').onclick=()=>opt.switchTo(mode);
+    });
+   };
+   opt.switchTo(opt.mode);
   }
   show();
  }
