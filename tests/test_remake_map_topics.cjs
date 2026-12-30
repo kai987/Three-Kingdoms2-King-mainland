@@ -161,3 +161,24 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  assert.equal(JSON.stringify(context),input);
  console.log('Mineral sites: three separate pins, one district, no hidden hosts or virtual iron');
 }
+
+{
+ const commerce=require('../game/map-commerce.js');
+ const cargo={node:'b',from:'a',to:'c',good:'grain',amount:2,step:1,elapsed:15,days:20,
+  legs:[{city:'b',until:10},{city:'c',until:20,route:'bc',mode:'river'}]};
+ const series={seller:'wu',buyer:'shu',source:'a',target:'c',amount:1,left:3,next:8,good:'grain'};
+ const ctx={active:['a','b','c'].map(id=>({id})),catalog:{},game:{player:'shu',turn:6,
+  cities:{a:{owner:'wu'},b:{owner:'shu'},c:{owner:'shu'}},extension:{strategy_council:{industry:{
+   contracts:[series,{...series,left:0},{...series,buyer:'wei'}],
+   orders:[{seller:'wu',buyer:'shu',reason:'storm',cargo:[cargo,{...cargo,step:2}]}]}}}}};
+ const before=JSON.stringify(ctx);
+ const report=commerce.prepare(ctx);
+ assert.equal(JSON.stringify(ctx),before);
+ assert.equal(report.traffic.length,1);
+ const [route]=report.traffic;
+ assert.deepEqual([route.progress,route.held,route.leg.mode,route.amount],[.5,true,'river',200]);
+ assert.deepEqual(report.contracts,[{from:'a',to:'c',good:'grain',amount:100,months:3,due:2,held:false}]);
+ cargo.elapsed=19;
+ assert.equal(commerce.prepare(ctx).traffic[0].progress,.9);
+ console.log('Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified');
+}

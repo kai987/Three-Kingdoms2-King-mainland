@@ -12,6 +12,9 @@ def registered():
     for table in ('arcs','shapes'):
         interfaces[table].update(delta[table])
     interfaces['curves'] = delta['curves']
+    coast = json.loads((OUT.parent/'estuary/interfaces.json').read_text())
+    for table, values in coast.items():
+        interfaces.setdefault(table,{}).update(values)
     return interfaces
 
 

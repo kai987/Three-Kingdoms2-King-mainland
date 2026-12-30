@@ -1593,7 +1593,18 @@
    const [,home,g]=k.split('|');
    return '<p>'+escape(city(home))+' · '+label(t,g)+' × '+n+t(' · 待收復或騰出庫位',' · 奪還・倉庫の空き待ち')+'</p>';
   }).join('');
-  return '<h3>'+t('商隊運單','商隊輸送')+'</h3>'+held+
+  const suspended={ownership:['易主終止','陥落により終了'],books:['命令書不足','命令書不足'],
+   market:['路況、供需或配額不符','経路・需給・枠の条件外'],price:['超出約價','価格条件外'],funds:['金錢不足','資金不足']};
+  const series=(p.contracts||[]).filter(mine).map(c=>{
+   const principal=(c.sale?c.seller:c.buyer)===game.player;
+   const reason=c.reason?t(...suspended[c.reason]):'';
+   const cap=c.sale?t('最低貨款 ','最低売価 ')+c.cash:t('到岸上限 ','総額上限 ')+(c.cash+c.fee+5*c.escort);
+   const remaining=c.left?t('距下期 ','次回まで ')+(c.next-game.turn)+t(' 旬',' 旬'):t('已結束','終了');
+   return '<fieldset><legend>#'+c.id+'　'+line(c)+'</legend>'+label(t,c.good)+' × '+c.amount+' · '+cap+' 金'+
+    '<p>'+remaining+' · '+t('餘 ','残り ')+c.left+' / '+c.months+t(' 期 · 跳過 ',' 回 · 見送り ')+c.missed+(reason?' · '+reason:'')+'</p>'+
+    (principal&&c.left?linkedButton('cancel_supply',t('解除後續供貨','以降の契約を解除'),c.id):'')+'</fieldset>';
+  }).join('');
+  return '<h3 data-contracts>'+t('長期供貨合同','定期取引')+'</h3>'+(series||'<p>'+t('尚無合同。查價後可選擇按月供貨。','契約なし。見積後に定期取引を選択できます。')+'</p>')+'<h3>'+t('商隊運單','商隊輸送')+'</h3>'+held+
    (p.orders.filter(mine).map(o=>'<fieldset><legend>#'+o.id+'　'+line(o)+'</legend>'+
     (o.reason?t(...reasons[o.reason])+' · '+o.wait+t(' 旬',' 旬'):o.returning?t('折返','返送'):t('在途','輸送中'))+
     o.cargo.map(a=>'<p>'+label(t,a.good)+' × '+a.amount+'　'+escape(city(a.node))+
@@ -1821,6 +1832,8 @@
      const grainBuy=!sell&&value('good')==='grain';
      list.innerHTML=(grainBuy?compareGrain(ctx,bids,arrival):'')+field(t('報價','見積'),select('bid',bids.map((b,i)=>[i,city(sell?b.target:b.source)+' · '+(b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'')+
       (sell?b.cash:b.cash+b.fee)+' 金 · '+b.days+t(' 日',' 日')])))+'<p data-terms></p>';
+     list.insertAdjacentHTML('beforeend',field(t('供貨期數','契約期間'),select('months',[
+      [1,t('單次','今回のみ')],...[3,6,12].map(n=>[n,n+t(' 個月 · 每月一批次','か月・毎月1回')])]))+'<small data-renewal></small>');
      const update=()=>{
       if(token!==requestId)return;
       const b=bids[+value('bid')];
@@ -1851,11 +1864,24 @@
        t('貨款 ','代金 ')+pay+b.cash+t(' 金 · 運費 ',' 金・運賃 ')+(bill-b.cash)+t(' 金 · 實付 ',' 金・支払 ')+pay+bill+' 金')+
        (blocked?t(' · 限陸路器具',' · 陸路専用'):'')+(b.payment?t(' · 雙方到齊才交割',' · 双方到着後に決済'):'');
       submit.disabled=!!blocked||(!sell&&bill>game.cities[id].gold);
-      host.chosen=perishable?operate('food_trade',{bid:b,direction:key}):operate(key,{bid:b,escort,aid});
+      const term=get('months'),eligible=!perishable&&!aid&&!b.payment;
+      term.disabled=!eligible;
+      if(!eligible)term.value='1';
+      const months=+term.value,series=months>1;
+      const cap=sell?t('每期貨款不低於 ','毎回の売価下限 ')+b.cash:t('每期到岸費用不高於 ','毎回の総額上限 ')+bill;
+      list.querySelector('[data-renewal]').textContent=series?
+       cap+t(' 金。含本次，每次發運用一命令書。未達條件跳過當期，易主終止。解約不撤回在途貨物。',' 金。初回を含め発送ごとに命令書1枚。条件外の月は見送り、陥落時は終了。解約後も輸送中の荷は届きます。'):
+       eligible?'':t('易貨、食品與使用器具的運單限單次。','物々交換・生鮮加工品・輸送用具の使用は単発のみ。');
+      if(series&&(p.contracts||[]).filter(c=>c.left).length>=12){
+       submit.disabled=true;
+       list.querySelector('[data-renewal]').textContent=t('已達十二份合同上限。','契約上限の12件です。');
+      }
+      host.chosen=perishable?operate('food_trade',{bid:b,direction:key}):operate(key,{bid:b,escort,aid,...(series?{months}:{})});
      };
-     get('bid').onchange=update;
+     get('months').onchange=update;
+     get('bid').onchange=()=>{get('months').value='1';update()};
      for(const pick of list.querySelectorAll('[data-pick-bid]'))pick.onclick=()=>{
-      get('bid').value=pick.dataset.pickBid;
+      get('months').value='1';get('bid').value=pick.dataset.pickBid;
       update();get('bid').focus();
      };
      if(get('escort'))get('escort').onchange=update;
@@ -2008,7 +2034,7 @@
     host.chosen=null;
     body.innerHTML=panels[tab].render(ctx)+ledger(ctx);
     for(const el of body.querySelectorAll(choices)){
-     const value=preferences.get(el.name);
+     const value=ctx.mapMarket?.[el.name]??preferences.get(el.name);
      if([...el.options].some(o=>o.value===value))el.value=value;
     }
     host.querySelectorAll('[data-order]').forEach(el=>el.onclick=async()=>{
@@ -2036,6 +2062,12 @@
      }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab,position);
     });
     panels[tab].bind?.(ctx,host);
+    if(tab==='exchange'&&ctx.mapMarket){
+     const {contracts}=ctx.mapMarket;
+     ctx.mapMarket=null;
+     if(contracts)queueMicrotask(()=>host.querySelector('[data-contracts]')?.scrollIntoView({block:'center'}));
+     else host.querySelector('[data-inquire]')?.click();
+    }
     const filter=body.querySelector('[name=bond-filter]');
     if(filter?.value)filter.onchange();
     body.scrollTop=positions.get(tab)??0;

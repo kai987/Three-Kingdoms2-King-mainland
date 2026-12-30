@@ -114,6 +114,8 @@
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
       ((payload.op==='sell'||payload.direction==='sell')?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
       (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+    if(payload.months)action+=' · '+payload.months+choose(locale,
+     ' 個月供貨，含本次。每月成功發貨扣一命令書，條件不符跳過當期。','か月、今回から毎月発送。発送ごとに命令書1枚、条件外の月は見送り。');
     if(q.good==='grain'&&payload.op==='buy'){
      const next=view.game.extension?.strategy_council?.industry?.next;
      const stock=view.catalog.strategic_granary?.cities?.[id]?.available??view.game.cities[id]?.grain;

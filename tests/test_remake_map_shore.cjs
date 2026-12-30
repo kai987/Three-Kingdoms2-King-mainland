@@ -44,7 +44,15 @@ for(const [season,panel,old] of latest){
  if(panel!=='eqc-0-3')assert.equal(changed.find(r=>r[0]===season&&r[1]===panel)[3],old);
 }
 const detail=[...previous,...changed].filter(r=>!['world','expanded'].includes(r[1]));
-for(const [season,panel,,sha,,size] of [...detail,...latest]){
+const baseAssets=[...detail,...latest], current=table('assets',survey.estuary);
+assert.equal(current.length,16);
+for(const [season,panel,old] of current){
+ assert(seasons.includes(season)&&['eqc-6-5','eqc-7-5','world','expanded'].includes(panel));
+ const oldRow=baseAssets.find(r=>r[0]===season&&r[1]===panel);
+ if(oldRow)assert.equal(oldRow[3],old);
+ else assert.equal(panel,'eqc-7-5');
+}
+for(const [season,panel,,sha,,size] of baseAssets.filter(r=>!current.some(c=>c[0]===r[0]&&c[1]===r[1])).concat(current)){
  const group=installed.get(season);
  assert(group&&!group.has(panel),season+'/'+panel);
  const file=path.join(project,'game/assets/map-426',season==='autumn'?'':season,panel+'.webp');
@@ -75,11 +83,12 @@ console.log('Water checks',areas.length*views.length*seasons.length,'seasonal vi
 require('../game/map-gis-data.js');
 const roads=globalThis.GameGISData.roads;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-assert.equal(digest(JSON.stringify(roads)),'ca92ebb2264a26451e0f1f723fc662215843d83f39ab8004ddd3f561db8e60e6',
+assert.equal(digest(JSON.stringify(roads)),'7ec66dd90f46cd7f2c1fff4c0fbdf580e2d4e8f0b76422a4a5ca1c56658226b3',
  'Roads changed. Repeat tools/punjab/check.py before accepting the new road geometry.');
 for(const [file,sha] of [
  [evidence+'/water.tif','b98bfc0d7d1bcc631847fb4c29ecc35588690a6c0b5a4e953d4ec7dd69491913'],
  [survey.guangxin,'1a1055e0f644d7f49951b7c2b30fb7b1f74a781bcd5f55aacbeab898e4b4a454'],
+ [survey.estuary+'/delta.tif','6045c8d6a1a399f63bf4365928f6b87b66e7814bfd4f40f1ee9cf666b92d7863'],
  [survey.punjab+'/punjab.tif','e9a8e5cff639756feec93e8188a993aca26a4d9c19f398d3d8b2490421c62631'],
  [survey.punjab+'/channels.json','ac0d8d6e76fab440e2efeedf83ee6d2a0a5cee484b93c63ddc1b9663eccfb4f2']
 ])assert.equal(digest(fs.readFileSync(path.join(project,file))),sha,file);
@@ -107,3 +116,40 @@ for(const [version,panel,river,joined,dry,samples] of table('probes',survey.punj
 assert.deepEqual(breaks.sort(),['Beas','Ravi']);
 assert.equal(targets.size,0);
 console.log('Punjab: 5 ferries, 60 seasonal river views and 5 restored GIS profiles');
+
+// The registered edges, road breaks and independent water receipts travel together.
+const deltaFile=name=>JSON.parse(fs.readFileSync(path.join(project,survey.estuary,name+'.json'),'utf8'));
+require('../game/map-shores.js');
+for(const [tableName,entries] of Object.entries(deltaFile('interfaces'))){
+ for(const [id,line] of Object.entries(entries))assert.deepEqual(globalThis.GameShores[tableName][id],line);
+}
+const edgesMeasured=deltaFile('arcs');
+assert(edgesMeasured.some(([id])=>id===402));
+for(const [id,,count,prior,now] of edgesMeasured){
+ assert.equal(globalThis.GameShores.arcs[id].length,count*2);
+ assert(now<prior);
+}
+for(const row of deltaFile('crossings')){
+ const [a,b,legs]=roads[row.index];
+ assert.deepEqual([a,b],[row.source,row.target]);
+ assert.deepEqual(legs.filter(([wet])=>wet).map(([,line])=>[line[0],line.at(-1)]),row.crossings);
+}
+const witnesses=new Set(['GIS',...seasons.flatMap(s=>views.map(v=>s+'-'+v))]);
+const branches=new Set([...witnesses].flatMap(p=>['tan-mouth','west-mouth','panyu','east-mouth'].map(k=>p+'/'+k)));
+for(const [view,branch,n,dry,lost] of table('channels',survey.estuary)){
+ assert(branches.delete(view+'/'+branch)&&+n>=300&&+dry===0&&+lost===0);
+}
+const divides=new Set(witnesses);
+for(const [view,link,separate,west,east,main,dry,lost] of table('divide',survey.estuary)){
+ assert(divides.delete(view)&&+link===0&&+separate===1&&+dry===0&&+lost===0);
+ assert(+west>700&&+east>500&&+main>1000);
+}
+assert.equal(divides.size,0);
+for(const [view,n,wet,joined] of table('shipping',survey.estuary)){
+ assert(witnesses.delete(view)&&+n>2500&&n===wet&&wet===joined);
+}
+assert.equal(witnesses.size+branches.size,0);
+const dated=table('epochs',survey.estuary);
+assert.equal(new Set(dated.map(row=>row[0])).size,30);
+for(const [,,,hefei,shouchun,contact] of dated)assert(+hefei<+shouchun&&contact==='True');
+console.log('Pearl delta: 13 source and decoded views, four tidal passages, 30 district epochs');

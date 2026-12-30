@@ -175,6 +175,11 @@ for(const folder of ['campaigns','supplements']){
   }
   const local=read(core,false),mesh=read(full,true),epoch=GameMapRegistration.epoch;
   assert.equal(local.grid,mesh.grid,'reuse one atlas per opening');
+  for(const [layer,cost] of [['wet',3],['dry',1]]){
+   const cells=GameShores.surface[layer];
+   assert(cells.length);
+   for(const key of cells)assert.equal(mesh.grid.costs[key],cost,'estuary '+epoch+' '+key);
+  }
   const outside=base.start_year>=pack.late_year?pack.late:base.start_year>=pack.middle_year?pack.middle:pack;
   const ids=full.map(c=>c.id),owners=ids.map(id=>base.initial_owners[id]??outside.initial_owners[id]??'neutral');
   const era=epoch<22202?'liuzhong':'haitou',site=GameXiyu[era].site;

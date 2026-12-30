@@ -1,0 +1,44 @@
+{"output": "build/estuary/web", "files": 6265, "bytes": 2150230264, "commit": "69b8fba773e2610f9abd68d0c324c416bdf6253f", "content_sha256": "b1236e3739e2dc10519c070883a9cead63bbfe7a46b6a157b2791146e2ba6c17"}
+assets/oil/relief.webp 4368 4200 alpha decode package OK
+assets/oil/lambert.webp 1352 1024 alpha decode package OK
+assets/oil/giant.webp 378 356 alpha decode package OK
+assets/oil/large.webp 354 352 alpha decode package OK
+assets/oil/normal.webp 320 298 alpha decode package OK
+assets/oil/outpost.webp 352 340 alpha decode package OK
+assets/oil/gate.webp 374 332 alpha decode package OK
+assets/oil/mine.webp 354 330 alpha decode package OK
+assets/oil/forge.webp 358 301 alpha decode package OK
+assets/oil/granary.webp 352 305 alpha decode package OK
+assets/oil/quay-sea.webp 370 368 alpha decode package OK
+assets/oil/quay-river.webp 354 318 alpha decode package OK
+assets/oil/quay-ferry.webp 318 296 alpha decode package OK
+assets/oil/watch.webp 348 368 alpha decode package OK
+assets/oil/infantry.webp 348 304 alpha decode package OK
+assets/oil/cavalry.webp 360 316 alpha decode package OK
+assets/oil/wagon.webp 358 224 alpha decode package OK
+assets/oil/caravan.webp 368 228 alpha decode package OK
+assets/oil/merchant-river.webp 354 194 alpha decode package OK
+assets/oil/guard-river.webp 360 238 alpha decode package OK
+assets/oil/merchant-sea.webp 352 286 alpha decode package OK
+assets/oil/guard-sea.webp 372 264 alpha decode package OK
+assets/oil/tent.webp 358 354 alpha decode package OK
+assets/oil/salt.webp 356 232 alpha decode package OK
+assets/oil/weaving.webp 358 342 alpha decode package OK
+assets/oil/shipyard.webp 368 270 alpha decode package OK
+assets/oil/stable.webp 348 307 alpha decode package OK
+assets/oil/timber.webp 349 305 alpha decode package OK
+assets/oil/tea.webp 344 305 alpha decode package OK
+assets/oil/spice.webp 352 305 alpha decode package OK
+assets/oil/cart.webp 352 307 alpha decode package OK
+assets/oil/bow.webp 355 307 alpha decode package OK
+assets/oil/shield.webp 350 307 alpha decode package OK
+assets/oil/catapult.webp 356 307 alpha decode package OK
+assets/oil/well.webp 352 313 alpha decode package OK
+assets/oil/fire.webp 355 313 alpha decode package OK
+assets/oil/hall.webp 352 313 alpha decode package OK
+assets/oil/depot.webp 362 313 alpha decode package OK
+Synthetic convoy land wagon midpoint and campaign state OK
+Synthetic convoy river merchant-river midpoint and campaign state OK
+Synthetic convoy sea merchant-sea midpoint and campaign state OK
+185 registered river matches, 11 former gaps, 30 epochs
+bundle 6265 assets, 39 paired

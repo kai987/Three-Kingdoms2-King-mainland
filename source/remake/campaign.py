@@ -1464,6 +1464,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             state.phase = 'finished'
             self._note(state, '本方已无可用驻军，本次演练结束。')
         else:
+            if state.extension.get(strategy.KEY, {}).get('industry', {}).get('contracts'):
+                from . import supply_contracts
+                supply_contracts.advance(self, state)
             if month_changed:
                 self._note(state,'新月结算：各城按规模获得金钱、粮食与预备兵收入，武将恢复体力。')
             self._note(state,'各势力本旬行动完成，进入下一旬战略阶段；每旬固定10天。')

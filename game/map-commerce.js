@@ -3,7 +3,7 @@
 'use strict';
 (function(root){
  const strategy=()=>root?root.GameStrategy:require('./strategy.js');
- const special={oxen:['耕牛','耕牛'],horses:['馬產','馬産'],shipwright:['造船','造船']};
+ const special={grain:['糧','兵糧'],oxen:['耕牛','耕牛'],horses:['馬產','馬産'],shipwright:['造船','造船']};
  const deposits={coal:'#546178',fire_well:'#ff893b',gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
   sea_salt:'#68d8db',well_salt:'#ffeabc',lake_salt:'#88c0ef',rock_salt:'#ffbda9'};
  const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
@@ -20,7 +20,7 @@
   crafts:['shipwright','brocade','bow','catapult','woodox','horsecart','shield','tools','vine']
  };
  const trade={buy:['糧食買價','兵糧の買値'],sell:['糧食賣價','兵糧の売値'],stock:['市場存糧','市場の在庫'],
-  transit:['在途貨物','輸送中の貨物'],supply:['工坊月供','工房の定期供給'],border:['邊境互市','国境の互市']};
+  transit:['在途貨物','輸送中の貨物'],supply:['長期供貨','定期取引'],border:['邊境互市','国境の互市']};
  // One pin per working. Secondary ore and local gas use the same entrance.
  const products=m=>m.associated?[m.kind,m.associated]:m.id==='huojing'?[m.kind,'fire_well']:[m.kind];
  const shade=(m,filter)=>filter==='fuels'&&m.id==='huojing'?'fire_well':products(m).includes(filter)?filter:m.kind;
@@ -55,9 +55,11 @@
   }
   const mines=catalog.mineral_sites?.filter(m=>rows.has(m.city));
   for(const m of mines||[])rows.get(m.city).mines.push(m);
-  function shipment(from,to,good,amount,path,held=false,back=false){
+  function shipment(from,to,good,amount,path,held=false,back=false,order=null){
    if(!rows.has(from)||!rows.has(to))return;
-   traffic.push({from,to,good,amount,path,held,back});
+   const leg=order?.legs?.[order.step],start=order?.legs?.[order.step-1]?.until||0;
+   const progress=leg?.until>start?Math.max(0,Math.min(1,(order.elapsed-start)/(leg.until-start))):0;
+   traffic.push({from,to,good,amount,path,held,back,leg,progress,elapsed:order?.elapsed,days:order?.days});
   }
   // Regional orders have an associated logistics team. Read its current
   // destination and itinerary without counting it as a second shipment.
@@ -70,24 +72,35 @@
    const team=byTeam.get(o.convoy);
    if(team?.delivery_done)continue;
    const leg=team?.journeys?.at(-1);
-   shipment(leg?.source??o.source,team?.target??o.target,'grain',team?.regional?.cargo??team?.cargo?.grain??o.purchased,
-    leg?.quote?.path,team?.status==='waiting',team?.status==='returning');
+   const supply=leg?.supply??team?.supply,quote=leg?.quote??team?.quote;
+   const days=supply?.winter?supply.winter.work/catalog.weather?.work_per_day:supply?.route_days??supply?.elapsed_days;
+   const pos=quote&&root?.GameMarchSupply?.position(quote,days);
+   const ix=quote?.path?.indexOf(pos?.from??pos?.city)??-1;
+   const route=quote?.routes?.[ix];
+   const held=team?.status==='waiting'||supply?.waiting||supply?.winter?.blocked||catalog.weather?.convoys?.[team?.id]?.safety?.blocked;
+   shipment(pos?.from??pos?.city??leg?.source??o.source,team?.target??o.target,'grain',team?.regional?.cargo??team?.cargo?.grain??o.purchased,
+    ix<0?quote?.path:quote.path.slice(ix),!!held,team?.status==='returning',pos?.leg_days?
+     {step:0,legs:[{until:pos.leg_days,route:route?.id??route?.route_id,mode:route?.mode}],elapsed:pos.progress_days,days:pos.leg_days}:null);
   }
   for(const o of freight?.contracts||[]){
    if(!mine(o.buyer,o.seller))continue;
    shipment(o.node,o.returning?o.source:o.target,'oxen',o.amount,
-    [o.node,...o.legs.slice(o.step).map(l=>l.city)],!!o.reason,o.returning);
+    [o.node,...o.legs.slice(o.step).map(l=>l.city)],!!o.reason,o.returning,o);
   }
   for(const o of industry?.orders||[]){
    if(!mine(o.buyer,o.seller))continue;
    for(const a of o.cargo){
     if(a.step>=a.legs.length)continue;
     shipment(a.node,o.returning?a.from:a.to,a.good,a.good==='grain'?a.amount*100:a.amount,
-     [a.node,...a.legs.slice(a.step).map(l=>l.city)],!!o.reason,o.returning);
+     [a.node,...a.legs.slice(a.step).map(l=>l.city)],!!o.reason,o.returning,a);
    }
   }
   for(const o of ext.food?.orders||[]){
-   if(mine(o.buyer,o.seller))shipment(o.node,o.target,o.good,o.amount,[o.node,...o.legs.slice(o.step).map(l=>l.city)],!!o.wait);
+   if(mine(o.buyer,o.seller))shipment(o.node,o.target,o.good,o.amount,[o.node,...o.legs.slice(o.step).map(l=>l.city)],!!o.wait,false,o);
+  }
+  for(const c of industry?.contracts||[]){
+   if(c.left&&mine(c.seller,c.buyer)&&rows.has(c.source)&&rows.has(c.target))
+    contracts.push({from:c.source,to:c.target,good:c.good,amount:c.good==='grain'?100*c.amount:c.amount,months:c.left,due:c.next-game.turn,held:!!c.reason});
   }
   for(const ends of Object.values(freight?.markets||{})){
    const ids=Object.keys(ends);
@@ -203,10 +216,47 @@
    (m.id==='huojing'?'<path fill="#f5752c" stroke="#743613" d="M6 2Q1 0 5-5L6-11Q13-4 10 0Z"/><path fill="#ffdf73" d="M6 0L7-6 9-1Z"/>':'')+
    (m.running?'<path fill="'+(m.left?'#ffba53':'#8ff49a')+'" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
  }
- function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail,matched},topic,filter){
+ // Only measure one directed leg per distinct itinerary in this paint.
+ function caravans(layer,report,position,escape,ja){
+  if(!layer)return;
+  const paths=new Map(),seen=new Set();
+  const point=id=>position(report.rows.get(id).site);
+  const html=[],lines=[];
+  for(const [index,r] of report.traffic.entries()){
+   const next=r.path?.[1]||r.to;
+   if(!report.rows.has(next))continue;
+   const key=[r.leg?.route,r.from,next].join('/');
+   if(!paths.has(key)){
+    const a=point(r.from),b=point(next);
+    const route=r.leg?.route;
+    const parts=route&&root?.GameMapRegistration?.gis?.journey(route,r.from,next);
+    const d=parts?.map(p=>p.d).join('')||'M'+a.join(' ')+'L'+b.join(' ');
+    const path=layer.ownerDocument.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);
+    paths.set(key,{path,d,length:path.getTotalLength()});
+   }
+   const {path,d,length}=paths.get(key);
+   const {x,y}=path.getPointAtLength(length*(r.progress||0));
+   const kind=r.held?'held':r.back?'back':'out';
+   if(!seen.has(key)){
+    lines.push('<path class="caravan-leg" d="'+escape(d)+'"/>');
+    seen.add(key);
+   }
+   const art=r.leg?.mode==='river'?'merchant-river':r.leg?.mode==='sea'?'merchant-sea':'wagon';
+   const status=r.held?(ja?'待機':'等待'):r.back?(ja?'帰路':'返程'):(ja?'輸送中':'在途');
+   const title=[report.rows.get(r.from).site.name,'→',report.rows.get(r.to).site.name,text(r.good,ja),'×',r.amount,status,r.days?r.elapsed+'/'+r.days+' 日':''].join(' ');
+   html.push('<g data-shipment="'+index+'" data-caravan="'+kind+'" transform="translate('+x+' '+y+')"><title>'+escape(title)+'</title>'+
+    '<g class="cargo-pin"><circle r="3"/><use class="oil-icon" href="#oil-'+art+'" transform="translate(0 -12) scale(22)"/>'+
+    '<g class="court-icon"><rect x="-9" y="-19" width="18" height="14" rx="4"/><text y="-8">'+(r.held?'Ⅱ':r.back?'↩':art==='wagon'?'車':'舟')+'</text></g></g></g>');
+  }
+  layer.innerHTML=lines.join('')+html.join('');
+ }
+ function paint({stage,position,escape,language,world,locate,market,selected,game,translate},report,{values,routes,pins,detail,matched},topic,filter){
   const layer=stage.querySelector('#commerce-areas');
   if(!layer||!position)return;
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
+  const fleet=stage.querySelector('#trade-caravans');
+  if(topic==='trade')caravans(fleet,report,position,escape,ja);
   const symbols=stage.querySelector('#mineral-marks');
   if(symbols){
    let facilities='';
@@ -233,10 +283,18 @@
    detail?pins.length+(ja?'か所':'處')+(report.stage>=8?(ja?'　橙 工事 · 緑 操業':'　橙 施工 · 綠 開工'):''):
    filter==='transit'||filter==='supply'?(ja?'橙 発・緑 着・紫 両方':'橙 發 · 綠 收 · 紫 雙向'):'';
   if(key){
-   const prefix=topic==='resources'?
-    '<select id="resource-filter" aria-label="'+(ja?'産地の絞り込み':'篩選物產')+'">'+options(report,topic,filter,ja)+'</select>':
-    text(filter,ja);
-   key.innerHTML=prefix+'<strong>'+values.size+(ja?'都市':'城')+'</strong>'+(legend?'<span>'+legend+'</span>':'');
+   const label=topic==='resources'?(ja?'産地の絞り込み':'篩選物產'):(ja?'交易の表示':'商路顯示');
+   const prefix='<select id="resource-filter" aria-label="'+label+'">'+options(report,topic,filter,ja)+'</select>';
+   const regional=topic==='trade'&&report.stage<3;
+   const own=market&&(report.stage>=3||regional)?[...report.rows.values()].filter(r=>game.cities[r.site.id]?.owner===game.player&&(!regional||r.market)):[];
+   const previous=key.querySelector('[name=trade-city]')?.value;
+   const home=own.some(r=>r.site.id===previous)?previous:selected?.();
+   const deals=!own.length?'':'<div class="trade-shortcuts"><select name="trade-city" aria-label="'+(ja?'自都市':'本方城池')+'">'+
+    own.map(({site})=>'<option value="'+escape(site.id)+'"'+(site.id===home?' selected':'')+'>'+escape(translate(site.name||site.id))+'</option>').join('')+'</select>'+
+    (regional?'<button type="button" data-deal="regional">'+(ja?'地域市場':'區域市場')+'</button>':
+    '<button type="button" data-deal="buy">'+(ja?'購入':'採購')+'</button><button type="button" data-deal="sell">'+(ja?'売却':'出售')+'</button>'+
+    '<button type="button" data-deal="contracts">'+(ja?'契約':'合同')+'</button>')+'</div>';
+   key.innerHTML=prefix+'<strong>'+values.size+(ja?'都市':'城')+'</strong>'+(legend?'<span>'+legend+'</span>':'')+deals;
   }
   layer.innerHTML=Array.from(values,([id,value])=>{
    const {path,local}=report.rows.get(id);
@@ -280,7 +338,9 @@
     const title=(r.path?.length?r.path:[r.from,r.to]).map(name).join(filter==='border'?' ⇄ ':' → ');
     const good=r.good==='grain'?t('糧','兵糧'):r.good?escape(label(r.good)):'';
     const detail=r.good?good+' × '+number(r.amount)+(r.back?t(' · 返程','・帰路'):'')+(r.held?t(' · 等待','・待機'):''):r.product?strategy().goods[r.product][+ja]:label(filter);
-    lines+=locate(r.to,filter==='border'?'<span class="oil-caravan" aria-hidden="true"></span>'+title:title,detail);
+    const progress=r.months?' · '+t('餘 ','残り ')+r.months+t(' 期，下次距今 ',' 回、次回まで ')+r.due+t(' 旬',' 旬'):
+     r.days?' · '+r.elapsed+'/'+r.days+t(' 日',' 日'):'';
+    lines+=locate(r.to,filter==='border'?'<span class="oil-caravan" aria-hidden="true"></span>'+title:title,detail+progress);
    }
   }else for(const id of values.keys()){
    const {local,market}=report.rows.get(id);

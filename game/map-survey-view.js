@@ -185,6 +185,11 @@
   const zones=new Uint16Array(grid.width*grid.height);
   grid.costs=new Uint8Array(zones.length).fill(1);
   for(const [a,b] of data.wet)grid.costs.fill(3,a,b);
+  const surface=data.shoreEdition?.surface;
+  if(surface){
+   for(const i of surface.dry)grid.costs[i]=1;
+   for(const i of surface.wet)grid.costs[i]=3;
+  }
   ids.forEach((id,i)=>{
    const [rings,area,runs]=data.shapes[edition[id]];
    let path='',hit='';

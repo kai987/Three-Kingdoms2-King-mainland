@@ -46,7 +46,7 @@ def wet(rgb):
     return ((b>r+21)&(g>r+16)).astype('u1')
 
 
-def masks():
+def masks(X=X, Y=Y, W=W, H=H):
     mask = water(X,Y,W,H)
     with rasterio.open('docs/verification/map-554/water.tif') as ds:
         world = ds.read(1)

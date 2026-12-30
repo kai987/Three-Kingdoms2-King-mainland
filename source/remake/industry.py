@@ -406,7 +406,7 @@ def order(game,state,city,council,data):
             operations.set_rights(state,city,'city',local | dict.fromkeys(operations.ECONOMY,data['allow']))
         else:
             r['auto'] = data['allow']
-    elif op in ('buy','recall','extend','sell'):
+    elif op in ('buy','recall','extend','sell','cancel_supply'):
         from . import merchandise
         merchandise.execute(game,state,p,city,data)
     elif op=='ship':
@@ -569,13 +569,16 @@ def validate(game,state,council,valid):
     p=council[FIELD]
     valid(isinstance(p,dict) and set(p)=={'stage','towns','knowledge','orders','next','last','archive',
           'carrier','unclaimed','combat','notes','policy','serial','planned','losses'} |
-          ({'mining'} if p.get('stage')==8 else set()))
+          ({'mining'} if p.get('stage')==8 else set()) | ({'contracts'} if 'contracts' in p else set()))
     valid(natural(p['stage'],3,8) and cattle_freight.book(state) is not None
           and all(natural(p[k],1) for k in ('next','serial')) and natural(p['carrier'])
           and natural(p['last'],state.turn-1,state.turn-1) and natural(p['planned'],0,state.turn)
           and isinstance(p['towns'],dict) and p['towns'].keys()==state.cities.keys())
     if p['stage']>=8:
         mining.validate(state,p,valid)
+    if 'contracts' in p:
+        from . import supply_contracts
+        supply_contracts.validate(game,state,p,valid)
     allowed = PRICE.keys() if p['stage']>=8 else PRICE.keys()-mining.PRICE.keys()
     valid(isinstance(p['policy'],dict) and all(k in game.catalog.factions and v in merchandise.POLICIES
           for k,v in p['policy'].items()) and isinstance(p['knowledge'],dict))

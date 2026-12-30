@@ -1,0 +1,53 @@
+{
+  "errors": [],
+  "commands": [
+    "new",
+    "strategy",
+    "strategy",
+    "strategy"
+  ],
+  "screens": [
+    "sign",
+    "caravan",
+    "phone",
+    "sale"
+  ],
+  "contract": {
+    "buyer": "shu",
+    "seller": "shu",
+    "source": "guanghan",
+    "target": "shujun",
+    "good": "grain",
+    "amount": 1,
+    "cash": 0,
+    "fee": 2,
+    "id": 1,
+    "sale": false,
+    "escort": false,
+    "months": 3,
+    "left": 2,
+    "missed": 0,
+    "start": 1,
+    "reason": "",
+    "next": 4
+  },
+  "sale": {
+    "buyer": "wu",
+    "seller": "shu",
+    "source": "badong",
+    "target": "yidu",
+    "good": "silk",
+    "amount": 1,
+    "cash": 25,
+    "fee": 3,
+    "id": 2,
+    "sale": true,
+    "escort": false,
+    "months": 6,
+    "left": 5,
+    "missed": 0,
+    "start": 1,
+    "reason": "",
+    "next": 4
+  }
+}

@@ -1,7 +1,7 @@
 """Rebuild the dry-neighbour register from the deployed dated GIS."""
 from pathlib import Path
 import sys
-from contacts import REPORT
+REPORT = Path('docs/verification/estuary')
 from terrain import read
 
 
@@ -11,8 +11,12 @@ def cells(runs):
 
 def register():
     atlas = read('survey')
-    fresh = read('shores')['shapes']
+    edition = read('shores')
+    fresh = edition['shapes']
     wet = cells(atlas['wet'])
+    if 'surface' in edition:
+        wet.difference_update(edition['surface']['dry'])
+        wet.update(edition['surface']['wet'])
     memo,shared = {},{}
     rows = ['opening\tcore_pairs\tv13_extra\tbeihai_donglai\tguangling_jiujiang']
     dates = tuple(sorted(map(int,atlas['dates'])))
@@ -34,7 +38,7 @@ def register():
         # Mahan's shore is versioned by world_campaign, never grant it to
         # saves from before that coast was enabled.
         pairs.remove(('gaya','mokji'))
-        assert ('beihai','donglai') in pairs
+        assert {('beihai','donglai'),('cangwu','gaoliang'),('cangwu','nanhai')} <= pairs
         assert (('guangling','jiujiang') in pairs)==(date<22107)
         for pair in pairs:
             shared[pair] = shared.get(pair,0) | (1<<bit)

@@ -2135,3 +2135,16 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
  #map-road-key:has(#historic-select){max-height:145px}
  #map-road-key #historic-itinerary{font-size:13px;line-height:1.4}
 }
+
+/* 商路圖的工作城池和在途貨批 */
+#stage[data-topic=trade] #commerce-key{max-width:calc(100vw - 16px);width:max-content;flex-wrap:wrap;justify-content:center;gap:6px 9px}
+#commerce-key .trade-shortcuts{display:flex;gap:4px;align-items:center;pointer-events:auto;min-width:0}
+#commerce-key .trade-shortcuts :is(select,button){background:#173b37;color:#fff0ca;font:inherit;font-size:15px;border:1px solid #aa925f;border-radius:3px;padding:4px 8px;min-height:36px;cursor:pointer}
+#commerce-key .trade-shortcuts select{max-width:8em;min-width:4em}
+#commerce-key .trade-shortcuts button:hover{background:#395849}
+#stage:not([data-topic=trade]) #trade-caravans{display:none}
+.caravan-leg{fill:none;stroke:#ffdb81;stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.cargo-pin{cursor:pointer;transform:scale(var(--mine-scale,1));pointer-events:visiblePainted;fill:#23564d;stroke:#ffebae;stroke-width:1.3}
+[data-caravan=held] .cargo-pin{fill:#8e3424}
+[data-caravan=back] .cargo-pin{fill:#485491}
+.cargo-pin text{font:bold 11px serif;stroke:none;fill:#fff4d6;text-anchor:middle}

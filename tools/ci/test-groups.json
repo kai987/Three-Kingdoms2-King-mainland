@@ -1306,6 +1306,15 @@
         "save"
       ]
     },
+    "tests/test_remake_supply_contracts.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_world_campaign.py": {
       "tier": "related",
       "groups": [

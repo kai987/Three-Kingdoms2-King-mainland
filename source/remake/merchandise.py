@@ -306,12 +306,12 @@ def suppliers(state,p):
     return rows
 
 
-def buyers(game,state,p,seller,good,n,holds,target=None):
+def buyers(game,state,p,seller,good,n,holds,target=None,*,batch=None):
     """Solicit nearby customers. Re-check treasury, demand and directed route at sale."""
     if available(p,seller,good)<n:
         return
     net = roads.network(game,state,seller.owner)
-    batch = workforce.index(state, p)
+    batch = batch or workforce.index(state, p)
     adjacent = sorted({e.target for e in net.edges.values() if e.source==seller.id})
     for key in adjacent:
         buyer = state.cities[key]
@@ -349,12 +349,12 @@ def remove(p,source,g,n):
 
 
 def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0,
-             diplomatic_batch=None):
+             diplomatic_batch=None,contract_batch=None):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
     if p['stage'] >= 8:
-        batch = diplomatic_batch or routine_batch or workforce.index(state, p)
+        batch = diplomatic_batch or routine_batch or contract_batch or workforce.index(state, p)
         for leg in bid['cargo']:
             workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
@@ -413,7 +413,11 @@ def execute(game,state,p,city,data):
             with ag.reading_duty(game,state):
                 require(turn_back(game,state,entry),'尚無合法返程。')
         return
-    strategy.check_keys(data,'op','bid','escort','aid')
+    from . import supply_contracts
+    if op=='cancel_supply':
+        strategy.check_keys(data,'op','id')
+        return supply_contracts.cancel(p,city.owner,data['id'])
+    strategy.check_keys(data,'op','bid','escort','aid',*(['months'] if 'months' in data else []))
     q = data['bid']
     require(type(q) is dict and isinstance(q.get('source'),str) and q['source'] in state.cities and
             type(q.get('good')) is str and natural(q.get('amount'),1,3) and
@@ -429,7 +433,11 @@ def execute(game,state,p,city,data):
             choices = quotes(game,state,p,city,seller,q['good'],q['amount'],ind.incoming(p))
         chosen = next((v for v in choices if v==q),None)
         require(op in ('buy','sell') and chosen,'報價或庫存已變動，請重新查價。')
+        if 'months' in data:
+            supply_contracts.check(p,data['months'],chosen,data['aid'])
         dispatch(state,p,chosen,data['escort'],data['aid'],sale=sale)
+        if 'months' in data:
+            supply_contracts.register(state,p,chosen,data['months'],sale,data['escort'])
 
 
 def turn_back(game,state,r):

@@ -24,7 +24,7 @@
  function cost(view,kind,options={}){
   if(kind==='strategy'&&options.action==='edict'&&options.adopt===false)return 0;
   if(kind==='strategy'&&options.action==='industry'&&(
-    ['enable','policy','auto','appoint','recall','extend','pause_site','resume_site','food_method'].includes(options.op)||
+    ['enable','policy','auto','appoint','recall','extend','cancel_supply','pause_site','resume_site','food_method'].includes(options.op)||
     options.op==='ship'&&['return','store','scrap','seal','tactics'].includes(options.task)))return 0;
   if(kind==='strategy'&&['specialists','enable_freight','extend_cattle','return_cattle','authority','delegate','family_enable','bond_enable','district','disband','cancel','postpone','stand_down','close_trade'].includes(options.action))return 0;
   if(kind==='regional_market_order'){

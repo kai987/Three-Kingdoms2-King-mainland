@@ -24,7 +24,7 @@ def check_roads():
     g=json.loads(open('game/map-gis-data.js').read().split('GameGISData=')[1].rstrip(';\n'))
     with rasterio.open('docs/verification/map-554/water.tif') as f:
         mask=f.read(1)
-        for path in ('docs/verification/map-564/guangxin.tif',SITE):
+        for path in ('docs/verification/map-564/guangxin.tif',SITE,'docs/verification/estuary/delta.tif'):
             with rasterio.open(path) as src:
                 i,j=f.index(*src.xy(0,0))
                 mask[i:i+src.height,j:j+src.width]=src.read(1)
