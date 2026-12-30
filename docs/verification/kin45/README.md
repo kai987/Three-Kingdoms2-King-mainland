@@ -39,3 +39,7 @@ python3 -m unittest -v test_remake_lineage test_remake_households test_remake_of
 兩份授權存檔的重播方法見[上一輪紀錄](../kin44/README.md)。本輪在同一台機器以 18946 埠另啟測試伺服器，將 `ui.cjs` 的階段參數改成 `kin45`，將該埠作為兩個瀏覽器測試的最後一個參數。兩份存檔的雜湊均在讀取前確認。
 
 本輪 [Python 回歸](python.txt)共 177 項通過。兩份官渡存檔均完成遊戲指令與瀏覽器重播，四份輸出均以 cmp 核對，與上一輪相同。
+
+## 語系重建
+
+第一次遠端檢查在繁中詞表重建後發現未同步的差異。新增的家譜識別碼包含「周氏」，觸發詞表收錄原字保留規則。執行 `python3 game/build_message_locales.py` 與 `python3 game/build_locales.py` 後，只有此詞條新增，再次產生的檔案完全相同。已重跑[八組 JavaScript 檢查](javascript.txt)和兩份官渡存檔的瀏覽器驗收。
