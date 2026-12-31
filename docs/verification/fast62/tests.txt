@@ -291,3 +291,17 @@ tests/test_remake_rim.cjs
 30 openings, 420 territory pins, 960 directional march lines
 tests/test_remake_world_chart.cjs
 World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+
+MARCH_CORE_BACKEND=rust python3 -m unittest test_remake_economic_dependencies test_remake_transport_coordination
+........................................................................
+----------------------------------------------------------------------
+Ran 72 tests in 20.634s
+
+OK
+
+MARCH_CORE_BACKEND=python python3 -m unittest test_remake_economic_dependencies test_remake_transport_coordination
+....................s.......................................s...........
+----------------------------------------------------------------------
+Ran 72 tests in 16.589s
+
+OK (skipped=2)
