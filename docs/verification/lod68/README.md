@@ -64,3 +64,5 @@ node tools/lod68/limits.cjs "$url" "$B/limits.json"
 ## 遠端檢查補正
 
 首次檢查 53042800100 在來源驗證時指出西晉字級修改後的 map-realms.js 仍登記了舊雜湊。執行 `NODE_PATH=$PWD/tools/browser-tests/node_modules node game/build_map_bridges.cjs --passages --output build/lod68/bridges.json`。對照 3965a48f6 的 game/config/route-passages.json，653 條過水統計、283 條通行控制逐項相同。唯一差異為編譯器登記的 map-realms.js 來源雜湊。使用工作流的 PYTHONPATH 重跑來源、翻譯、存檔、糧餉及歷史取證檢查，11 項通過。
+
+第二次檢查 53043090531 通過道路前檢後，發現先前的渤海及糧運回歸尚未登記於封閉測試清冊。補入兩項 related 模組並保留全部原項目。分別設定 MARCH_CORE_BACKEND 為 python、rust 及 PYTHONPATH 為 source:tests，執行 `python3 -B -m unittest test_remake_ci_shards test_remake_bohai test_remake_grain_caravans`，兩端各 26 項通過。

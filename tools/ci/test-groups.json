@@ -2207,6 +2207,24 @@
         "logistics",
         "save"
       ]
+    },
+    "tests/test_remake_bohai.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_caravans.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
     }
   }
 }
