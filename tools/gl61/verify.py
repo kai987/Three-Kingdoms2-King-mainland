@@ -26,6 +26,8 @@ assert [(r['engine'], r['mobile'], r['disable']) for r in scenes['results']] == 
     ('chromium', True, True), ('webkit', True, False)]
 for row in scenes['results']:
     assert row['aligned'] and row['tap'] and row['cities'] and row['overflow'] == 0
+    assert row['originalOverview'] and len(row['overviews']) == len(set(row['overviews']))
+    assert '/assets/map-426/winter/expanded.webp' in row['overviews']
     if row['disable']:
         assert not row['layers']
     else:

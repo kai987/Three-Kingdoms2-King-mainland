@@ -41,7 +41,11 @@ async function setup(browser,width,arm){
  return {page,arm,sample,checks};
 }
 async function ready(page,arm){
- if(arm==='optimized')await page.waitForFunction(()=>document.querySelector('#world-map [data-gpu-layer=terrain]'),null,{timeout:15000});
+ if(arm==='optimized')await page.waitForFunction(()=>{
+  const s=document.querySelector('#world-map');
+  return s?.querySelector('[data-gpu-layer=border]')&&
+   (Number(s.dataset.zoom)<12||s.querySelector('[data-gpu-layer=terrain]'));
+ },null,{timeout:15000});
  await page.waitForTimeout(350);
 }
 async function measure({page,arm,sample,checks},width,round){

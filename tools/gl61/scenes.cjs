@@ -26,6 +26,11 @@ async function test(engine,mobile,disable=false){
    isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:'reduce'});
   page.setDefaultTimeout(90000);
   page.on('pageerror',e=>errors.push(e.message.slice(0,170)));
+  const overviews=[];
+  page.on('response',r=>{
+   const path=new URL(r.url()).pathname;
+   if(/map-426\/(?:[^/]+\/)?(?:expanded|world)\.webp$/.test(path))overviews.push(path);
+  });
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname);});
   const el=q=>page.locator(q),svg=el('#world-map');
   const layers=()=>svg.evaluate(s=>[...s.querySelectorAll('[data-gpu-layer]')].map(n=>n.dataset.gpuLayer));
@@ -60,6 +65,8 @@ async function test(engine,mobile,disable=false){
    await wait('terrain');await wait('border');await wait('ports');
   }
   row.layers=await layers();
+  row.originalOverview=await svg.evaluate(s=>!s.querySelector(':scope > image:first-of-type')?.hasAttribute('data-gpu-source'));
+  assert.ok(row.originalOverview);
   if(disable){
    await page.waitForFunction(()=>!document.querySelector('#world-map [data-off-map]'));
    row.layers=await layers();assert.equal(row.layers.length,0);
@@ -160,6 +167,8 @@ async function test(engine,mobile,disable=false){
    row.switched=await page.evaluate(()=>document.documentElement.dataset.interface);
    assert.equal(row.switched,'court');
   }
+  row.overviews=overviews;
+  assert.equal(new Set(overviews).size,overviews.length);
   row.overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   assert.equal(row.overflow,0);
   console.log(row);

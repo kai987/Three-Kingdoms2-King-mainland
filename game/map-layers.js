@@ -80,13 +80,17 @@
    if(items.every(Boolean))jobs.push({name,items,nodes:live});
   }
   const base=svg.querySelector(':scope > image:first-of-type'),detail=svg.querySelector('#map-detail');
-  if(base&&detail&&base.nextElementSibling===detail){
+  // Keep the single decoded seasonal overview shared by the SVG, loading
+  // screen and filters. Re-fetching that 6K plate from a worker costs a
+  // second full decode (and another network request with no-store).
+  // The worker composes the near-field GIS tiles and oil relief above it.
+  if(base&&detail&&detail.parentElement===svg&&visible(detail)){
    const tiles=[...detail.querySelectorAll('image')];
    if(tiles.every(e=>e.dataset.ready==='1')){
-    const images=[base,...tiles],nodes=[base,detail],oil=detail.nextElementSibling;
+    const images=[...tiles],nodes=[detail],oil=detail.nextElementSibling;
     if(oil?.id==='oil-relief'&&visible(oil)){images.push(oil);nodes.push(oil);}
     const items=images.map(picture);
-    if(items.every(Boolean))jobs.push({name:'terrain',nodes,items});
+    if(items.length&&items.every(Boolean))jobs.push({name:'terrain',nodes,items});
    }
   }
   group('border',svg.querySelectorAll('#realm-areas > use[href="#realm-border"]'),stroke);

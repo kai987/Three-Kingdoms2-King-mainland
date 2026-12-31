@@ -21,9 +21,10 @@
         "water",
         "ports"
       ],
+      "originalOverview": true,
       "aligned": true,
-      "terrain": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
-      "cached": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
+      "terrain": "adf238b9e104e74780f9d6137b283a3985bab00a57d9eb6cb24e745c1c7caabc",
+      "cached": "adf238b9e104e74780f9d6137b283a3985bab00a57d9eb6cb24e745c1c7caabc",
       "channels": true,
       "network": [
         "border"
@@ -40,6 +41,10 @@
       ],
       "pins": 142,
       "switched": "court",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
       "overflow": 0
     },
     {
@@ -62,9 +67,10 @@
         "water",
         "ports"
       ],
+      "originalOverview": true,
       "aligned": true,
-      "terrain": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
-      "cached": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
+      "terrain": "e413c23537c5b00ddb1f6c546373d77563a4b81f6141dfeeaf20ab64f1a3931b",
+      "cached": "e413c23537c5b00ddb1f6c546373d77563a4b81f6141dfeeaf20ab64f1a3931b",
       "channels": true,
       "network": [
         "border"
@@ -80,6 +86,10 @@
       ],
       "pins": 142,
       "switched": "court",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
       "overflow": 0
     },
     {
@@ -96,8 +106,13 @@
       "cities": 142,
       "gl": false,
       "layers": [],
+      "originalOverview": true,
       "aligned": true,
       "tap": "henan",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
       "overflow": 0
     },
     {
@@ -120,8 +135,13 @@
         "water",
         "ports"
       ],
+      "originalOverview": true,
       "aligned": true,
       "tap": "henan",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
       "overflow": 0
     }
   ],
