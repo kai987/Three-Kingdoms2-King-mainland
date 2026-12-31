@@ -1,0 +1,5 @@
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1063:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (25.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1411:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (28.2s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1063:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (26.9s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1411:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (35.0s)
+  4 passed (2.0m)

@@ -430,7 +430,8 @@ class WebBuildBoundaries(unittest.TestCase):
         tag = b'  <script src="/map-landscape.js" defer></script>'
         assets = {key: b'test' for key in (*WEB.SEASON_MAPS, 'map-landscape.js')}
         keys = ['assets/map-426/' + name + '.webp' for name in
-                ('world', 'eqc-0-0', 'normal', 'winter/eqc--2--2', 'spring/expanded', 'summer/world')]
+                ('world', 'eqc-0-0', 'normal', 'winter/eqc--2--2', 'spring/expanded', 'summer/world',
+                 'mid/eqc-0-0', 'mid/winter/eqc--2--2', 'mid/spring/eqc-11-11', 'mid/summer/eqc-3-8')]
         self.assertTrue(set(keys) <= WEB.static_allowlist().keys())
         assets.update(dict.fromkeys(keys, b'v1'))
         first = WEB.rewrite_html(tag, assets)

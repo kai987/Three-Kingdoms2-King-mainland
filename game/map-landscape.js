@@ -592,6 +592,15 @@
  const stamp=root?.document?.currentScript?.getAttribute('data-detail');
  const detailSuffix=/^[a-f0-9]{64}$/.test(stamp||'')?'?v='+stamp:'';
  const tileWindows=new WeakMap();
+ function gisTileDensity(svg,scale){
+  const zoom=Math.round(Number(svg.dataset.zoom)*100);
+  if(zoom>=2000)return 16;
+  if(!(zoom>=1200)&&scale<5)return 0;
+  const dpr=root?.devicePixelRatio||1;
+  const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr)??scale*dpr;
+  // Permit up to 20% enlargement before paying for four times the pixels.
+  return pixels>8*1.2?16:8;
+ }
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
   if(!layer)return;
@@ -604,10 +613,8 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  // Match the displayed percent even on narrow screens. Wide screens may
-  // already need native tiles at a lower zoom to avoid magnifying the overview.
-  const highZoom=svg.dataset.gis&&Math.round(Number(svg.dataset.zoom)*100)>=1200;
-  if(!highZoom&&scale<(svg.dataset.gis?5:3.5)){
+  const density=svg.dataset.gis?gisTileDensity(svg,scale):scale>=3.5?8:0;
+  if(!density){
    networks.get(svg)?.detail?.(scale);
    tileWindows.delete(layer);
    if(layer.firstChild)layer.replaceChildren();
@@ -621,7 +628,7 @@
   const min=svg.dataset.rim?-2:0;
   const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
   const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
-  const directory=svg.dataset.gis?gisDirectory(svg.dataset.mapMonth):'';
+  const directory=svg.dataset.gis?(density===8?'mid/':'')+gisDirectory(svg.dataset.mapMonth):'';
   const previous=tileWindows.get(layer);
   if(previous&&previous.directory!==directory)layer.replaceChildren();
   // Horizon and overlay updates remain live during a pan. A failed image
@@ -644,7 +651,7 @@
   for(const [key,[u,v]] of tiles){
    const image=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
    image.dataset.tile=key;
-   const pad=svg.dataset.gis?1/16:1/8;
+   const pad=1/density;
    for(const [attr,value] of Object.entries({x:u-pad,y:v-pad,width:w+2*pad,height:h+2*pad}))image.setAttribute(attr,value);
    // The overview stays underneath until decoding finishes. Retry a
    // transient miss once, only while this tile belongs to the live view.

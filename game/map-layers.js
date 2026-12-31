@@ -7,6 +7,20 @@
  const overlaps=(a,b)=>a.x<=b.x+b.width&&a.x+a.width>=b.x&&a.y<=b.y+b.height&&a.y+a.height>=b.y;
  const expand=(b,x,y=x)=>({x:b.x-x,y:b.y-y,width:b.width+2*x,height:b.height+2*y});
  const frame=b=>expand(b,b.width*pad,b.height*.32);
+ // Use the same density limit for choosing the GIS mip and allocating the
+ // worker canvas. The viewport alone omits the compositor's pan margins.
+ function density(rect,scale,dpr,limit,terrain){
+  const mobile=Math.min(rect.width,rect.height)*scale<850;
+  // Only the detailed terrain merits a larger surface on a high-DPI desktop.
+  // Avoid multiplying this allocation by every road, border and port layer.
+  const large=terrain&&!mobile;
+  const area=mobile?2300000:large?9000000:4500000;
+  return Math.min(scale*dpr,Math.sqrt(area/(rect.width*rect.height)),
+   Math.min(limit,large?6144:4096)/Math.max(rect.width,rect.height));
+ }
+ function terrainDensity(box,scale,dpr){
+  return density(frame(box),scale,dpr,6144,true);
+ }
  const contains=(a,b)=>a.x<=b.x&&a.y<=b.y&&a.x+a.width>=b.x+b.width&&a.y+a.height>=b.y+b.height;
 
  // Never remove a city or alter its tabindex. Only skip its decorative paint,
@@ -44,7 +58,7 @@
   });
  }
 
- if(typeof module!=='undefined'&&module.exports){module.exports={overlaps,segments,frame,contains,cityIndex};return;}
+ if(typeof module!=='undefined'&&module.exports){module.exports={overlaps,segments,frame,contains,cityIndex,terrainDensity};return;}
 
  function list(svg,terrainOnly){
   const jobs=[],defs=new Map(),styles=new Map();
@@ -327,7 +341,7 @@
   return {change,destroy,covers};
  }
 
- if(source){root.GameMapLayers={mount};return;}
+ if(source){root.GameMapLayers={mount,terrainDensity};return;}
 
  // Worker entry, served by the same content-addressed script as the client.
  // Keep one context for all layers, one in-flight frame, no readPixels.
@@ -361,7 +375,7 @@
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Map shader link');
   const quad=gl.getUniformLocation(program,'quad'),alpha=gl.getUniformLocation(program,'alpha');
-  const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const limit=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
   const ink=new OffscreenCanvas(1,1),ctx=ink.getContext('2d');
   const textures=new Map(),paths=new Map(),sheets=new Map();
   // Creating an ImageBitmap from an SVGImageElement can synchronously
@@ -431,33 +445,38 @@
   return async({rect,scale,dpr,layers,id})=>{
    const mobile=Math.min(rect.width,rect.height)*scale<850;
    budget=(mobile?72:144)*1024*1024;
-   const ratio=Math.min(scale*dpr,Math.sqrt((mobile?2300000:4500000)/(rect.width*rect.height)),
-    Math.min(limit,4096)/Math.max(rect.width,rect.height));
-   const w=Math.max(1,Math.round(rect.width*ratio)),h=Math.max(1,Math.round(rect.height*ratio));
+   const ratio=density(rect,scale,dpr,limit,false);
    // Retain exactly one composition of the static plate between turns.
    // The key includes every tile, seasonal URL, overlay, alpha and crop.
    const terrain=layers.find(l=>l.name==='terrain');
-   const key=terrain&&JSON.stringify([w,h,rect,terrain.items]);
+   const detail=terrain?.items.some(item=>item.url?.includes('/map-426/'));
+   const terrainRatio=detail?density(rect,scale,dpr,limit,true):ratio;
+   const tw=Math.max(1,Math.round(rect.width*terrainRatio)),th=Math.max(1,Math.round(rect.height*terrainRatio));
+   const key=terrain&&JSON.stringify([tw,th,rect,terrain.items]);
    if(plate&&plate.key!==key){gl.deleteTexture(plate.tex);plate=null;}
-   if(terrain)budget-=w*h*4;
+   if(terrain)budget-=tw*th*4;
    while(bytes>budget){
     const [url,old]=textures.entries().next().value;
     gl.deleteTexture(old.tex);textures.delete(url);bytes-=old.size;
    }
-   if(target.width!==w||target.height!==h){
-    target.width=ink.width=w;target.height=ink.height=h;
-   }
-   gl.viewport(0,0,w,h);gl.useProgram(program);
+   gl.useProgram(program);
    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    const activePaths=new Set(layers.flatMap(layer=>layer.items.filter(p=>p.d).map(p=>p.d)));
    if(activePaths.size)for(const key of paths.keys())if(!activePaths.has(key))paths.delete(key);
    const images=[];
-   const sx=w/rect.width,sy=h/rect.height;
-   function beginInk(){
-    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
-    ctx.setTransform(sx,0,0,sy,-rect.x*sx,-rect.y*sy);
-   }
    for(const {items,name} of layers){
+    const w=name==='terrain'?tw:Math.max(1,Math.round(rect.width*ratio));
+    const h=name==='terrain'?th:Math.max(1,Math.round(rect.height*ratio));
+    if(target.width!==w)target.width=w;
+    if(target.height!==h)target.height=h;
+    gl.viewport(0,0,w,h);
+    const sx=w/rect.width,sy=h/rect.height;
+    function beginInk(){
+     if(ink.width!==w)ink.width=w;
+     if(ink.height!==h)ink.height=h;
+     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
+     ctx.setTransform(sx,0,0,sy,-rect.x*sx,-rect.y*sy);
+    }
     gl.clear(gl.COLOR_BUFFER_BIT);
     if(name==='terrain'&&plate){
      // Framebuffer copies use a bottom-left texture origin.
@@ -477,8 +496,10 @@
      for(const p of item.parts||[item]){
       if(p.url){
        flush();
-       const terrain=name==='terrain';
-       const asset=terrain?await sheet(p.url):await texture(p.url);
+       // Medium tiles fit even the WebGL2 minimum texture size. Keep them
+       // in the bounded LRU across pans, avoiding a second full canvas per tile.
+       const crop=name==='terrain'&&!p.url.includes('/map-426/mid/');
+       const asset=crop?await sheet(p.url):await texture(p.url);
        let {x,y,width,height}=p;
        if(!p.stretch){
         const size=Math.min(width/asset.width,height/asset.height);
@@ -487,7 +508,7 @@
        }
        if(p.flipX){x+=width;width=-width;}
        if(p.flipY){y+=height;height=-height;}
-       if(terrain){
+       if(crop){
         // The atlas can exceed MAX_TEXTURE_SIZE. Crop at device resolution
         // before upload; the GPU still composes each tile at its native alpha.
         beginInk();ctx.globalAlpha=1;ctx.drawImage(asset,x,y,width,height);asset.close();

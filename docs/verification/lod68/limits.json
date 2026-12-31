@@ -1,0 +1,584 @@
+{
+  "rows": [
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-323.1203455466191 -300 2206.240691093238 2100",
+      "pixels": null,
+      "paths": []
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "959.0733045377817 382.5 183.85339092443652 175",
+      "pixels": 3.596,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "label": "2000%",
+      "limited": false,
+      "view": "995.843982722669 417.5 110.3120345546619 105",
+      "pixels": 5.993,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "label": "2400%",
+      "limited": false,
+      "view": "1005.0366522688909 426.25 91.92669546221826 87.5",
+      "pixels": 7.192,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 80,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "1016.5274892016681 437.1875 68.9450215966637 65.625",
+      "pixels": 9.589,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": -5000,
+      "y": -5000,
+      "z": 32,
+      "camera": {
+        "x": -277.5274892016682,
+        "y": -267.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "-312 -300 68.9450215966637 65.625",
+      "pixels": 9.589,
+      "paths": [
+        "/assets/map-426/winter/eqc--2--2.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 5000,
+      "y": 5000,
+      "z": 32,
+      "camera": {
+        "x": 1837.5274892016682,
+        "y": 1767.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "1803.0549784033365 1734.375 68.9450215966637 65.625",
+      "pixels": 9.589,
+      "paths": [
+        "/assets/map-426/winter/eqc-11-11.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "959.0733045377817 382.5 183.85339092443652 175",
+      "pixels": 3.596,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 920,
+      "dpr": 1,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-323.1203455466191 -300 2206.240691093238 2100",
+      "pixels": null,
+      "paths": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-606.3988647527563 -300 2772.7977295055125 2100",
+      "pixels": null,
+      "paths": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "935.4667612706037 382.5 231.06647745879272 175",
+      "pixels": 3.272,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-5-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-5-3.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "label": "2000%",
+      "limited": false,
+      "view": "981.6800567623621 417.5 138.63988647527563 105",
+      "pixels": 5.453,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "label": "2400%",
+      "limited": false,
+      "view": "993.2333806353018 426.25 115.53323872939636 87.5",
+      "pixels": 6.544,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 80,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "1007.6750354764764 437.1875 86.64992904704727 65.625",
+      "pixels": 8.725,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": -5000,
+      "y": -5000,
+      "z": 32,
+      "camera": {
+        "x": -268.67503547647635,
+        "y": -267.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "-312 -300 86.64992904704727 65.625",
+      "pixels": 8.725,
+      "paths": [
+        "/assets/map-426/winter/eqc--2--2.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 5000,
+      "y": 5000,
+      "z": 32,
+      "camera": {
+        "x": 1828.6750354764763,
+        "y": 1767.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "1785.3500709529526 1734.375 86.64992904704727 65.625",
+      "pixels": 8.725,
+      "paths": [
+        "/assets/map-426/winter/eqc-11-11.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "935.4667612706037 382.5 231.06647745879272 175",
+      "pixels": 3.272,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-5-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-5-3.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-606.3988647527563 -300 2772.7977295055125 2100",
+      "pixels": null,
+      "paths": []
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+      "pixels": null,
+      "paths": []
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "880.2682926829268 382.5 341.4634146341463 175",
+      "pixels": 6.775,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-5-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-5-3.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "label": "2000%",
+      "limited": false,
+      "view": "948.5609756097562 417.5 204.87804878048777 105",
+      "pixels": 11.292,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "label": "2400%",
+      "limited": false,
+      "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+      "pixels": 13.55,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 80,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "986.9756097560976 437.1875 128.04878048780486 65.625",
+      "pixels": 18.067,
+      "paths": [
+        "/assets/map-426/winter/eqc-6-2.webp",
+        "/assets/map-426/winter/eqc-7-2.webp",
+        "/assets/map-426/winter/eqc-6-3.webp",
+        "/assets/map-426/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": -5000,
+      "y": -5000,
+      "z": 32,
+      "camera": {
+        "x": -247.97560975609758,
+        "y": -267.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "-312 -300 128.04878048780486 65.625",
+      "pixels": 18.067,
+      "paths": [
+        "/assets/map-426/winter/eqc--2--2.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 5000,
+      "y": 5000,
+      "z": 32,
+      "camera": {
+        "x": 1807.9756097560976,
+        "y": 1767.1875,
+        "zoom": 32
+      },
+      "label": "3200%",
+      "limited": true,
+      "view": "1743.9512195121952 1734.375 128.04878048780486 65.625",
+      "pixels": 18.067,
+      "paths": [
+        "/assets/map-426/winter/eqc-11-11.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "label": "1200%",
+      "limited": false,
+      "view": "880.2682926829268 382.5 341.4634146341463 175",
+      "pixels": 6.775,
+      "paths": [
+        "/assets/map-426/mid/winter/eqc-5-2.webp",
+        "/assets/map-426/mid/winter/eqc-6-2.webp",
+        "/assets/map-426/mid/winter/eqc-7-2.webp",
+        "/assets/map-426/mid/winter/eqc-5-3.webp",
+        "/assets/map-426/mid/winter/eqc-6-3.webp",
+        "/assets/map-426/mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "dpr": 1.5,
+      "x": 1051,
+      "y": 470,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "label": "100%",
+      "limited": false,
+      "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+      "pixels": null,
+      "paths": []
+    }
+  ],
+  "errors": []
+}

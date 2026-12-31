@@ -91,19 +91,44 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    }
   }
   const native=layer.firstChild;
-  assert.equal(require('../gis/map-contract.json').nativeTilePercent,1200);
-  for(const zoom of ['12','11.9999']){
+  const contract=require('../gis/map-contract.json');
+  assert.deepEqual([contract.mediumTilePercent,contract.nativeTilePercent,contract.maxZoomPercent],[1200,2000,3200]);
+  for(const zoom of ['32','24','20','19.9999']){
    svg.dataset.zoom=zoom;
    detail(svg,2.35);
-   assert.equal(layer.firstChild,native,'1200% retains the decoded native tile');
+   assert.equal(layer.firstChild,native,'native tier uses the decoded tile');
+  }
+  svg.dataset.zoom='19.99';
+  detail(svg,2.35);
+  const medium=layer.firstChild;
+  assert.equal(medium.href,'/assets/map-426/mid/eqc-0-0.webp');
+  assert.deepEqual([medium.x,medium.y,medium.width,medium.height],[-.125,-.125,156.25,150.25]);
+  for(const zoom of ['16','12','11.9999']){
+   svg.dataset.zoom=zoom;
+   detail(svg,2.35);
+   assert.equal(layer.firstChild,medium);
   }
   svg.dataset.zoom='11.99';
   detail(svg,2.35);
   assert.equal(layer.children.length,0);
-  svg.dataset.zoom='12';
-  detail(svg,2.35);
-  assert.equal(layer.children.length,1);
+  detail(svg,5);
+  assert.equal(layer.firstChild.href,medium.href);
+  detail(svg,10);
   assert.equal(layer.firstChild.href,native.href);
+  svg.dataset.zoom='12';
+  for(const [folder,month] of [['winter/',1],['spring/',4],['summer/',7],['',10]]){
+   svg.dataset.mapMonth=String(month);
+   detail(svg,2.35);
+   assert.equal(layer.children.length,1);
+   assert.equal(layer.firstChild.href,'/assets/map-426/mid/'+folder+'eqc-0-0.webp');
+  }
+  const failedMid=layer.firstChild;
+  failedMid.error();
+  assert.match(failedMid.href,/retry=1/);
+  svg.dataset.zoom='32';
+  detail(svg,2.35);
+  assert.equal(layer.firstChild.href,native.href);
+  assert.equal(layer.children.length,1);
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

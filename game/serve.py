@@ -559,7 +559,10 @@ def map_detail_static_assets():
     seasonal = ('world', 'expanded', *(key for key in charts if key.startswith('eqc-')))
     files = chain(files, (f'assets/map-426/{key}.webp' for key in charts),
                   (f'assets/map-426/{season}/{key}.webp'
-                   for season in ('spring', 'summer', 'winter') for key in seasonal))
+                   for season in ('spring', 'summer', 'winter') for key in seasonal),
+                  (f'assets/map-426/mid/{season}{key}.webp'
+                   for season in ('', 'spring/', 'summer/', 'winter/')
+                   for key in seasonal if key.startswith('eqc-')))
     return {'/' + name: (name, 'image/webp') for name in files}
 
 

@@ -125,9 +125,9 @@ function invalidates(label,change){
 context.GameMapExtent={active:true,world:base=>({...base}),asset:()=>'/map.png',controls:()=>'',marks:()=>'',bind(){}};
 invalidates('full world enabled',()=>context.view.catalog.full_world=true);
 assert.equal(elements.get('world-map').attributes['data-full-world'],'');
-assert.match(env.markup(),/id="map-zoom" aria-label="[^"]*24/);
+assert.match(env.markup(),/id="map-zoom" aria-label="[^"]*32/);
 invalidates('regular world restored',()=>context.view.catalog.full_world=false);
-assert.match(env.markup(),/id="map-zoom" aria-label="[^"]*24/);
+assert.match(env.markup(),/id="map-zoom" aria-label="[^"]*32/);
 assert.equal(context.view.catalog.world.maxZoom,undefined,'The catalog must not store the camera limit');
 assert(!Object.hasOwn(elements.get('world-map').attributes,'data-full-world'));
 delete context.GameMapExtent;

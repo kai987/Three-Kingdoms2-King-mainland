@@ -2,7 +2,10 @@
   "evidence": "docs/verification/map-554",
   "areas": ["patna", "mekong", "irrawaddy", "bengal"],
   "ports": 146,
-  "nativeTilePercent": 1200,
+  "mediumTilePercent": 1200,
+  "nativeTilePercent": 2000,
+  "maxZoomPercent": 3200,
+  "mediumTileEvidence": "docs/verification/lod68",
   "portWidth": 2.8,
   "shoreTolerance": 0.125,
   "survey": {
