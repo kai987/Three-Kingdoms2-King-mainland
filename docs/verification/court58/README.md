@@ -37,6 +37,8 @@
 
 [首次遠端檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52971121667)在測試分組時因新增模組未登記而停止，戰役模擬無執行矩陣。以相同條件重現後，按既有家族 AI 分組登記，未刪減檢查。[分組與婚配回歸](registry.txt)共 20 項通過，含上列已測的 6 項婚配案例。
 
+[第二次遠端檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52971388706)發現君主歸屬報告所記日文語言包雜湊過期。用 `python3 tools/scenario-history/ruler_audit.py --write` 重建，僅 `japanese_sha256` 改變。君主與臣屬報告均已用 `--check` 比對通過。
+
 ## 復算
 
 在倉庫根目錄使用本專案 Python、GIS、Rust、Chrome 及瀏覽器測試環境。檢查資料使用 [SHA256SUMS](SHA256SUMS)。開局前的四個檔案雜湊見 [before.sha256](before.sha256)，在基線提交上核對。
