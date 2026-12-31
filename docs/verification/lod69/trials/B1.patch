@@ -1,0 +1,25 @@
+--- a/game/map-layers.js
++++ b/game/map-layers.js
+@@ -20,9 +20,8 @@
+  }
+  const limits=new WeakMap();
+  function rasterFrame(view,scale,dpr){
+-  // Preserve multiplication order at integer edges, including DPR 3.
+-  return expand(view,Math.ceil(view.width*pad*scale*dpr)/(scale*dpr),
+-   Math.ceil(view.height*.32*scale*dpr)/(scale*dpr));
++  const px=scale*dpr;
++  return expand(view,Math.ceil(view.width*pad*px)/px,Math.ceil(view.height*.32*px)/px);
+  }
+  function terrainDensity(box,scale,dpr,svg){
+   // SVG fallback samples directly at device density. Only a mounted
+--- a/game/style.css
++++ b/game/style.css
+@@ -214,7 +214,7 @@
+ /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
+ #map-detail image,#map-estuaries,#merchant-shipping,#merchant-shipping image,.canal-water image,
+ .fort-pivot,
+-:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/"][href*="/world.webp"],[href*="map-426/"][href*="/expanded.webp"]){image-rendering:auto}
++:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"],[href*="map-426/expanded.webp"]){image-rendering:auto}
+ #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
+ .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
+ .map-zoom-controls button{min-width:32px;min-height:32px;padding:0 6px;border:0;font-size:20px;line-height:1}

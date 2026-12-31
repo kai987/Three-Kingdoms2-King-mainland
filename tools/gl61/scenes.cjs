@@ -29,7 +29,7 @@ async function test(engine,mobile,disable=false){
   const overviews=[];
   page.on('response',r=>{
    const path=new URL(r.url()).pathname;
-   if(/map-426\/(?:[^/]+\/)?(?:expanded|world)\.webp$/.test(path))overviews.push(path);
+   if(/map-426\/(?:atlas[124]\/)?(?:(?:spring|summer|winter)\/)?(?:expanded|world)\.webp$/.test(path))overviews.push(path);
   });
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+new URL(r.url()).pathname);});
   const el=q=>page.locator(q),svg=el('#world-map');
@@ -153,7 +153,7 @@ async function test(engine,mobile,disable=false){
    await el('#observer-status[data-observer-state=playing]').waitFor();
    await el('#observer-toggle:enabled').click();
    await el('#observer-status[data-observer-state=paused]').waitFor();
-   await page.evaluate(()=>mapNavigation.focus(1051,470,12));
+   await page.evaluate(()=>mapNavigation.focus(1051,470,19));
    await el('#map-topics [data-topic=army]').evaluate(b=>b.click());
    await wait('army');
    row.army=await layers();

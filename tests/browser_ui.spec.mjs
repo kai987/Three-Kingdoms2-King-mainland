@@ -484,7 +484,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   const month=Number(await sourceMap.getAttribute('data-map-month'));
   expect(month).toBeGreaterThanOrEqual(1);expect(month).toBeLessThanOrEqual(12);
   const season=month===12||month<=2?'winter/':month<=5?'spring/':month<=8?'summer/':'';
-  const overview=new RegExp('/assets/map-426/'+season+'expanded[.]webp[?]v=[a-f0-9]{64}$');
+  const overview=new RegExp('/assets/map-426/(?:atlas[124]/)?'+season+'expanded[.]webp[?]v=[a-f0-9]{64}$');
   expect(painted.filter(href=>overview.test(href))).toHaveLength(1);
   for(const tier of ['normal','large','giant','outpost']){
    expect(painted.filter(href=>new RegExp('/assets/map-426/'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
@@ -1066,7 +1066,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await expect(page.locator('#world-map #map-landscape')).toHaveAttribute('data-season','autumn');
  await expect(page.locator('#world-map #map-landscape > image')).toHaveCount(0);
  await expect(page.locator('#world-map')).toHaveAttribute('data-rim','510');
- await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-426\/expanded[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-426\/(?:atlas[124]\/)?expanded[.]webp[?]v=[a-f0-9]{64}$/);
  const wash=page.locator('#map-realm-colour');
  await expect(wash).toHaveAttribute('aria-pressed','true');
  const tint=page.locator('#realm-areas .realm-tints');
@@ -1077,7 +1077,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const stamp=await page.locator('script[data-gis]').getAttribute('data-gis');
  expect(stamp).toMatch(/^[a-f0-9]{64}$/);
  for(const href of await page.locator('#map-detail image').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')))){
-  expect(href).toMatch(new RegExp('/assets/map-426/(?:mid/)?eqc-[0-9]+-[0-9]+[.]webp[?]v='+stamp+'$'));
+  expect(href).toMatch(new RegExp('/assets/map-426/(?:(?:d4|d6|mid|d12)/)?eqc-[0-9]+-[0-9]+[.]webp[?]v='+stamp+'$'));
  }
  expect(await pigments()).toEqual(atlas);
  for(const selector of ['#world-map > image','#map-detail image']){
@@ -1796,7 +1796,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
  const terrain=[];
- page.on('response',response=>{if(response.url().includes('/assets/map-426/winter/expanded.webp'))terrain.push(response.url());});
+ page.on('response',response=>{if(/\/assets\/map-426\/(?:atlas[124]\/)?winter\/expanded[.]webp$/.test(new URL(response.url()).pathname))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -1859,8 +1859,11 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await expect(map.locator('[data-city=anding]')).toBeInViewport();
  await expect(tab('people')).toHaveAttribute('aria-pressed','true');
  await page.screenshot({path:testInfo.outputPath('map-topics.png'),scale:'css',animations:'disabled'});
- expect(terrain).toHaveLength(1);
- const url=new URL(terrain[0]);
+ expect(terrain.length).toBeGreaterThan(0);
+ expect(new Set(terrain).size).toBe(terrain.length);
+ const href=await map.locator(':scope > image:not([data-oil])').getAttribute('href');
+ const url=new URL(href,page.url());
+ expect(terrain).toContain(url.href);
  await expect(map.locator(':scope > image:not([data-oil])')).toHaveAttribute('href',url.pathname+url.search);
  await expect(map.locator('[data-terrain-repair]')).toHaveCount(0);
  await panel('exit').click();

@@ -2,12 +2,17 @@
   "evidence": "docs/verification/map-554",
   "areas": ["patna", "mekong", "irrawaddy", "bengal"],
   "ports": 146,
-  "mediumTilePercent": 1200,
-  "nativeTilePercent": 2000,
-  "nativeAbovePixelsPerUnit": 8,
-  "earlyNativeAbovePixelsPerUnit": 9.6,
   "maxZoomPercent": 3200,
-  "mediumTileEvidence": "docs/verification/lod68",
+  "terrain": {
+    "overviewPixelsPerUnit": [0.5, 1, 2, 3],
+    "tilePixelsPerUnit": [4, 6, 8, 12, 16],
+    "upgradeRatio": 1.15,
+    "returnRatio": 1.13,
+    "smallWindowMaxTiles": 16,
+    "maxPixels": 9000000,
+    "maxSide": 6144,
+    "evidence": "docs/verification/lod69"
+  },
   "portWidth": 2.8,
   "shoreTolerance": 0.125,
   "survey": {

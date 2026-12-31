@@ -1,0 +1,9 @@
+{
+ "baseline": "ddcc1543c321f3b4d241e28197220cb702022c65",
+ "branch": "codex/lod69",
+ "scope": "Match supplied pixels to the actual terrain renderer at all zooms. Only derived seasonal resolutions, selection, loading and verification. Keep original images, GIS, hit boxes, campaign rules and 32x cap.",
+ "sources": "inputs.txt and ../lod68/tiles.tsv. Read only. Use 16 px/unit tiles and the corresponding seasonal 3 px/unit overviews, including one exterior texel per tile edge.",
+ "targets": {"tiles":[4,6,8,12,16],"overviews":[0.5,1,2,3],"minRGBPSNR":28,"maxNewBytes":1050000000,"maxMagnification":1.15,"exceptions":"Existing 16px art ceiling and the overview under a limited GPU surface. No upsampled assets."},
+ "scenes": {"viewports":[[1440,920,1],[390,844,2],[2560,1440,1.5]],"fullscreen":[false,false,true],"zoom":[1,2,4,6,8,10,12,14,16,18,20,22,24,28,32,24,16,8,1],"focus":[1051,470],"sites":"Additional bounds, seasons and fixed 4K readings at DPR 1, 1.5, 2."},
+ "checks": "Camera, map bounds, city counts and covered tile coordinates match between arms where both use tiles. No mixed seasonal windows, no failed requests, no overscale beyond target when larger level available. Require fewer total decoded pixels at matched close views (>=12x) and reduced 32x mobile and 24x 4K load, preserve native 4K 32x, all zoom stops, roads-off continuity, SVG fallback and restore. Report added transfers for improved detail. Retain unpaired samples. Three paired desktop and emulated touch gestures, no increase >17 ms in median drag p95."
+}

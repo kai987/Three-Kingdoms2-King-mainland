@@ -1,0 +1,120 @@
+[
+  {
+    "mobile": false,
+    "original": {
+      "x": 1051,
+      "y": 470,
+      "zoom": 19
+    },
+    "layers": [
+      "terrain",
+      "border",
+      "road-trunk",
+      "water",
+      "ports"
+    ],
+    "repeat": {
+      "jobs": [],
+      "writes": 0,
+      "same": true,
+      "box": true,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 19
+      }
+    },
+    "restore": {
+      "jobs": [],
+      "writes": 2,
+      "same": true,
+      "box": true,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 19
+      }
+    },
+    "pan": {
+      "jobs": [
+        [
+          "terrain"
+        ]
+      ],
+      "writes": 1,
+      "same": false,
+      "box": false,
+      "camera": {
+        "x": 1002.2304689337284,
+        "y": 470,
+        "zoom": 19
+      },
+      "retained": [
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "original": {
+      "x": 1051,
+      "y": 470,
+      "zoom": 19
+    },
+    "layers": [
+      "terrain",
+      "border",
+      "road-trunk",
+      "water",
+      "ports"
+    ],
+    "repeat": {
+      "jobs": [],
+      "writes": 0,
+      "same": true,
+      "box": true,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 19
+      }
+    },
+    "restore": {
+      "jobs": [],
+      "writes": 2,
+      "same": true,
+      "box": true,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 19
+      }
+    },
+    "pan": {
+      "jobs": [
+        [
+          "terrain"
+        ]
+      ],
+      "writes": 1,
+      "same": false,
+      "box": false,
+      "camera": {
+        "x": 989.7065765056676,
+        "y": 470,
+        "zoom": 19
+      },
+      "retained": [
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ]
+    },
+    "errors": []
+  }
+]

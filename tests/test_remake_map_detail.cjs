@@ -74,7 +74,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  if(projection==='eqc'){
   Object.assign(box,{x:0,y:0,width:78,height:75});
   Object.assign(svg.dataset,{gis:'426',zoom:'24'});
-  detail(svg,8.1);
+  detail(svg,14);
   assert.equal(layer.children.length,1);
   assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
   for(const [folder,months] of [['winter/',[12,1,2]],['spring/',[3,4,5]],['summer/',[6,7,8]],['',[9,10,11]]]){
@@ -82,7 +82,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    let first;
    for(const month of months){
     svg.dataset.mapMonth=String(month);
-    detail(svg,8.1);
+    detail(svg,14);
     assert.equal(layer.children.length,1);
     assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
     assert.notEqual(layer.firstChild,previous);
@@ -92,51 +92,75 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   }
   const native=layer.firstChild;
   const contract=require('../gis/map-contract.json');
-  assert.deepEqual([contract.mediumTilePercent,contract.nativeTilePercent,contract.maxZoomPercent],[1200,2000,3200]);
-  assert.deepEqual([contract.nativeAbovePixelsPerUnit,contract.earlyNativeAbovePixelsPerUnit],[8,9.6]);
-  for(const zoom of ['32','24','20','19.9999']){
+  assert.equal(contract.maxZoomPercent,3200);
+  const {tilePixelsPerUnit,overviewPixelsPerUnit,upgradeRatio,returnRatio}=contract.terrain;
+  assert.deepEqual(tilePixelsPerUnit,[4,6,8,12,16]);
+  assert.deepEqual(overviewPixelsPerUnit,[.5,1,2,3]);
+  let base={cloneNode(){return {...this,href:undefined,error:undefined}},replaceWith(node){base=node},
+   dataset:{atlas:'/app/assets/map-426/winter/expanded.webp?v=abc'},
+   setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}};
+  const select=svg.querySelector;
+  svg.querySelector=s=>s.includes('[data-atlas]')?base:select(s);
+  for(const zoom of ['32','24','20','12','8']){
    svg.dataset.zoom=zoom;
-   detail(svg,8.1);
-   assert.equal(layer.firstChild,native,'native tier uses the decoded tile');
+   detail(svg,18);
+   assert.equal(layer.firstChild,native,'native detail at the measured density');
   }
-  svg.dataset.zoom='19.99';
-  detail(svg,9.6);
-  const medium=layer.firstChild;
-  assert.equal(medium.href,'/assets/map-426/mid/eqc-0-0.webp');
-  assert.deepEqual([medium.x,medium.y,medium.width,medium.height],[-.125,-.125,156.25,150.25]);
-  for(const zoom of ['20','24','31.99']){
-   svg.dataset.zoom=zoom;
-   for(const density of [5.453,6.544,8]){
-    detail(svg,density);
-    assert.equal(layer.firstChild,medium,'keep 8px tiles on low density canvases');
-   }
+  box.width=700;box.height=600;
+  for(const [density,folder] of [[.25,'atlas1/'],[.9,'atlas2/'],[1.7,'atlas4/'],[2.4,'']]){
+   detail(svg,density);
+   assert.equal(layer.children.length,0);
+   assert.equal(base.href,'/app/assets/map-426/'+folder+'winter/expanded.webp?v=abc');
   }
-  for(const zoom of ['16','12','11.9999']){
-   svg.dataset.zoom=zoom;
-   detail(svg,2.35);
-   assert.equal(layer.firstChild,medium);
+  detail(svg,1);detail(svg,1.7);
+  const held=base;
+  detail(svg,1);detail(svg,1.7);
+  assert.equal(base,held,'reuse the last small SVG image on reversal');
+  box.width=78;box.height=75;
+  detail(svg,2.4);
+  assert.equal(layer.firstChild.href,'/assets/map-426/d4/eqc-0-0.webp');
+  detail(svg,2);
+  const dirs=['d4/','d6/','mid/','d12/',''];
+  for(const [i,level] of tilePixelsPerUnit.entries()){
+   const prior=tilePixelsPerUnit[i-1]||2;
+   const boundary=prior*upgradeRatio;
+   detail(svg,boundary);
+   const lower=layer.firstChild;
+   detail(svg,boundary+.001);
+   const tile=layer.firstChild,pad=1/level;
+   assert.notEqual(tile,lower);
+   assert.equal(tile.href,'/assets/map-426/'+dirs[i]+'eqc-0-0.webp');
+   assert.deepEqual([tile.x,tile.y,tile.width,tile.height],[-pad,-pad,156+2*pad,150+2*pad]);
+   detail(svg,prior*(upgradeRatio+returnRatio)/2);
+   assert.equal(layer.firstChild,tile,'retain the tile in the narrow return band');
+   detail(svg,prior*returnRatio);
+   assert.notEqual(layer.firstChild,tile);
+   detail(svg,level);
   }
-  svg.dataset.zoom='11.99';
-  detail(svg,2.35);
-  assert.equal(layer.children.length,0);
-  detail(svg,5);
-  assert.equal(layer.firstChild.href,medium.href);
-  detail(svg,10);
-  assert.equal(layer.firstChild.href,native.href);
-  svg.dataset.zoom='12';
+  svg.dataset.zoom='32';
+  for(const [pixels,folder] of [[8.725,'mid/'],[13.55,'d12/'],[18.07,'']]){
+   detail(svg,pixels);
+   assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
+  }
   for(const [folder,month] of [['winter/',1],['spring/',4],['summer/',7],['',10]]){
    svg.dataset.mapMonth=String(month);
-   detail(svg,2.35);
-   assert.equal(layer.children.length,1);
-   assert.equal(layer.firstChild.href,'/assets/map-426/mid/'+folder+'eqc-0-0.webp');
+   for(const [i,pixels] of tilePixelsPerUnit.entries()){
+    detail(svg,pixels);
+    assert.equal(layer.children.length,1);
+    assert.equal(layer.firstChild.href,'/assets/map-426/'+dirs[i]+folder+'eqc-0-0.webp');
+   }
   }
+  detail(svg,8);
   const failedMid=layer.firstChild;
   failedMid.error();
   assert.match(failedMid.href,/retry=1/);
   svg.dataset.zoom='32';
-  detail(svg,2.35);
+  detail(svg,18);
   assert.equal(layer.firstChild.href,native.href);
   assert.equal(layer.children.length,1);
+  detail(svg,.4);base.error();
+  assert.equal(base.href,base.dataset.atlas,'a missing preview falls back to the original');
+
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

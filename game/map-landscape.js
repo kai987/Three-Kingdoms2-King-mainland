@@ -592,16 +592,66 @@
  const stamp=root?.document?.currentScript?.getAttribute('data-detail');
  const detailSuffix=/^[a-f0-9]{64}$/.test(stamp||'')?'?v='+stamp:'';
  const tileWindows=new WeakMap();
- function gisTileDensity(svg,scale){
-  const zoom=Math.round(Number(svg.dataset.zoom)*100);
-  if(zoom>=3200)return 16;
-  if(!(zoom>=1200)&&scale<5)return 0;
+ // Each source texel may cover at most 1.15 output pixels, up to the
+ // original 16 px/unit. A small return band prevents repeated swaps at
+ // a boundary without skipping a required upgrade.
+ const detailLevels=[3,4,6,8,12,16],smallWindowLevels=[2,4,6,8,12,16],atlasLevels=[.5,1,2,3];
+ const tileFolder={4:'d4/',6:'d6/',8:'mid/',12:'d12/',16:''};
+ const atlasStates=new WeakMap();
+ function matchLevel(levels,pixels,current){
+  for(let i=0;i<levels.length-1;i++){
+   const level=levels[i];
+   if(pixels<=level*1.15){
+    if(current===levels[i+1]&&pixels>level*1.13)return current;
+    return level;
+   }
+  }
+  return levels.at(-1);
+ }
+ function gisTileDensity(svg,scale,previous){
   const dpr=root?.devicePixelRatio||1;
-  const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr)??scale*dpr;
-  // A narrow panel may still be well below 8 px/unit at 24x. Keep its
-  // decoded tiles until the surface can show more detail. Before 20x
-  // allow 20% enlargement to limit churn during intermediate zooms.
-  return pixels>(zoom>=2000?8:8*1.2)?16:8;
+  const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr,svg)??scale*dpr;
+  // A whole 3 px atlas decodes 30–41 MP. For a small window the
+  // worst-case 4 px tile set decodes at most 6.03 MP. Size the bound
+  // from the viewport alone so panning never changes the chosen level.
+  const {width,height}=svg.viewBox.baseVal;
+  const small=(Math.ceil(width/156)+1)*(Math.ceil(height/150)+1)<=16;
+  const tier=matchLevel(small?smallWindowLevels:detailLevels,pixels,previous);
+  return tier<4?0:tier;
+ }
+ // The overview is displayed by SVG, so use its device-pixel footprint.
+ // Never request a full 6K plate underneath the visible detail tiles.
+ function overview(svg,scale,tiled){
+  let state=atlasStates.get(svg);
+  if(!state){
+   const base=svg.querySelector(':scope > image[data-atlas]');
+   if(!base?.dataset?.atlas)return;
+   state={base,level:0,template:base.cloneNode(false)};
+   atlasStates.set(svg,state);
+  }
+  if((tiled&&state.level)||state.failed)return;
+  const level=tiled?1:matchLevel(atlasLevels,scale*(root?.devicePixelRatio||1),state.level);
+  if(level===state.level)return;
+  // Retain one small SVG image for a quick fullscreen/zoom reversal.
+  // Rewriting href downloads it again under no-store. Never pin a 6K atlas.
+  const cached=state.previous?.level===level;
+  const base=cached?state.previous.base:state.level?state.template.cloneNode(false):state.base;
+  if(state.level){
+   state.previous=state.level<3?{level:state.level,base:state.base}:null;
+   state.base.replaceWith(base);
+  }
+  state.base=base;
+  state.level=level;
+  if(cached)return;
+  const src=base.dataset.atlas;
+  if(level<3)base.addEventListener('error',()=>{
+   if(state.previous?.base===base)state.previous=null;
+   if(state.base!==base)return;
+   state.failed=true;
+   state.level=3;
+   base.setAttribute('href',src);
+  },{once:true});
+  base.setAttribute('href',level===3?src:src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
  }
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
@@ -615,7 +665,9 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  const density=svg.dataset.gis?gisTileDensity(svg,scale):scale>=3.5?8:0;
+  const previous=tileWindows.get(layer);
+  const density=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):scale>=3.5?8:0;
+  if(svg.dataset.gis)overview(svg,scale,density);
   if(!density){
    networks.get(svg)?.detail?.(scale);
    tileWindows.delete(layer);
@@ -630,8 +682,7 @@
   const min=svg.dataset.rim?-2:0;
   const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
   const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
-  const directory=svg.dataset.gis?(density===8?'mid/':'')+gisDirectory(svg.dataset.mapMonth):'';
-  const previous=tileWindows.get(layer);
+  const directory=svg.dataset.gis?tileFolder[density]+gisDirectory(svg.dataset.mapMonth):'';
   if(previous&&previous.directory!==directory)layer.replaceChildren();
   // Horizon and overlay updates remain live during a pan. A failed image
   // removes its node, so the next frame must reconcile the window again.
@@ -667,7 +718,7 @@
    image.setAttribute('href',url);
    layer.append(image);
   }
-  tileWindows.set(layer,{directory,projection,count,left,right,top,bottom,size:layer.children.length});
+  tileWindows.set(layer,{density,directory,projection,count,left,right,top,bottom,size:layer.children.length});
   networks.get(svg)?.detail?.(scale);
  }
  // A display preference shared by the chooser and the campaign. It must

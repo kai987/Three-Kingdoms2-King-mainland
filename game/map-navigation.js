@@ -100,7 +100,9 @@
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
-  const layers=batchZoom?root?.GameMapLayers?.mount(svg):null;
+  const layers=batchZoom?root?.GameMapLayers?.mount(svg,()=>{
+   if(!destroyed&&lastScale)root.GameMapLandscape?.detail(svg,lastScale);
+  }):null;
   let lastBox,lastZoom,lastScale,lastDensity;
   function paint(){
    if(destroyed)return;
@@ -222,7 +224,19 @@
   listen(svg,'pointerdown',down);listen(win,'pointermove',move,{passive:false});listen(win,'pointerup',finish);listen(win,'pointercancel',finish);listen(svg,'lostpointercapture',finish);
   listen(svg,'wheel',wheel,{passive:false});listen(svg,'click',click,true);
   const observer=typeof win.ResizeObserver==='function'?new win.ResizeObserver(resize):null;
-  if(observer)observer.observe(svg);else listen(win,'resize',resize);
+  if(observer)observer.observe(svg);
+  // A DPR change can leave the CSS viewport untouched (e.g. moving
+  // the same window between two monitors).
+  listen(win,'resize',resize);
+  let media;
+  function watchDensity(){
+   media?.removeEventListener?.('change',densityChanged);
+   media=win.matchMedia?.('(resolution: '+win.devicePixelRatio+'dppx)');
+   media?.addEventListener?.('change',densityChanged);
+  }
+  function densityChanged(){if(!destroyed){watchDensity();resize();}}
+  watchDensity();
+  listeners.push(()=>media?.removeEventListener?.('change',densityChanged));
   paint();
   return {
    actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,

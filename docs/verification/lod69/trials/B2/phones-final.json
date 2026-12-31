@@ -1,0 +1,858 @@
+{
+  "browser": "156.0.8078.4",
+  "rows": [
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "view": "-606.3988647527563 -300 2772.7977295055125 2100",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 0.409,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": [],
+      "level": 0.5,
+      "bytes": 344324,
+      "decoded": 1146600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 2,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 2
+      },
+      "view": "357.8005676236219 -55 1386.3988647527563 1050",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 0.8179,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": [],
+      "level": 1,
+      "bytes": 1318008,
+      "decoded": 4586400
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 4,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "view": "704.4002838118109 207.5 693.1994323763781 525",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 1.6359,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [],
+      "level": 2,
+      "bytes": 4405412,
+      "decoded": 18345600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 8,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "view": "877.7001419059054 338.75 346.59971618818906 262.5",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 3.2718,
+      "drawn": null,
+      "overview": "winter/expanded.webp",
+      "paths": [],
+      "level": 3,
+      "bytes": 13335272,
+      "decoded": 41277600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "view": "935.4667612706037 382.5 231.06647745879272 175",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 4.9077,
+      "drawn": 4.9077,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ],
+      "level": 6,
+      "bytes": 1609484,
+      "decoded": 5076456
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 16,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "view": "964.3500709529527 404.375 173.29985809409453 131.25",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 6.5436,
+      "drawn": 6.5436,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ],
+      "level": 6,
+      "bytes": 1068858,
+      "decoded": 3384304
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "view": "981.6800567623621 417.5 138.63988647527563 105",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 8.1795,
+      "drawn": 8.1795,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ],
+      "level": 8,
+      "bytes": 1968334,
+      "decoded": 6010000
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "view": "993.2333806353018 426.25 115.53323872939636 87.5",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 9.8154,
+      "drawn": 9.8154,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ],
+      "level": 12,
+      "bytes": 3541346,
+      "decoded": 13507792
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 28,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "view": "1001.4857548302587 432.5 99.02849033948259 75",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 11.4512,
+      "drawn": 11.4513,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ],
+      "level": 12,
+      "bytes": 3541346,
+      "decoded": 13507792
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "fullscreen": false,
+      "z": 32,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "view": "1007.6750354764764 437.1875 86.64992904704727 65.625",
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 13.0871,
+      "drawn": 13.0871,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ],
+      "level": 12,
+      "bytes": 3541346,
+      "decoded": 13507792
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "view": "-606.3572119318605 -300 2772.714423863721 2100",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 0.6001,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": [],
+      "level": 1,
+      "bytes": 1318008,
+      "decoded": 4586400
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 2,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 2
+      },
+      "view": "357.8213940340697 -55 1386.3572119318605 1050",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 1.2003,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [],
+      "level": 2,
+      "bytes": 4405412,
+      "decoded": 18345600
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 4,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "view": "704.4106970170349 207.5 693.1786059659303 525",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 2.4005,
+      "drawn": null,
+      "overview": "winter/expanded.webp",
+      "paths": [],
+      "level": 3,
+      "bytes": 13335272,
+      "decoded": 41277600
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 8,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "view": "877.7053485085174 338.75 346.58930298296514 262.5",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 4.8011,
+      "drawn": 4.8011,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-5-4.webp",
+        "d6/winter/eqc-6-4.webp",
+        "d6/winter/eqc-7-4.webp"
+      ],
+      "level": 6,
+      "bytes": 2554690,
+      "decoded": 7614684
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "view": "935.4702323390117 382.5 231.05953532197677 175",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 7.2016,
+      "drawn": 7.2016,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ],
+      "level": 8,
+      "bytes": 2974724,
+      "decoded": 9015000
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 16,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "view": "964.3526742542588 404.375 173.29465149148257 131.25",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 9.6021,
+      "drawn": 9.6021,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ],
+      "level": 12,
+      "bytes": 3541346,
+      "decoded": 13507792
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "view": "981.682139403407 417.5 138.63572119318604 105",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 12.0027,
+      "drawn": 12.0027,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ],
+      "level": 12,
+      "bytes": 3541346,
+      "decoded": 13507792
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "view": "993.2351161695058 426.25 115.52976766098838 87.5",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 14.4032,
+      "drawn": 14.4032,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ],
+      "level": 16,
+      "bytes": 7658080,
+      "decoded": 24000784
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 28,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "view": "1001.487242431005 432.5 99.02551513799004 75",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 16.8038,
+      "drawn": 16.8038,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ],
+      "level": 16,
+      "bytes": 7658080,
+      "decoded": 24000784
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "fullscreen": false,
+      "z": 32,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "view": "1007.6763371271294 437.1875 86.64732574574128 65.625",
+      "cities": 130,
+      "viewport": [
+        832,
+        630.140625
+      ],
+      "display": 19.2043,
+      "drawn": 19.2043,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ],
+      "level": 16,
+      "bytes": 7658080,
+      "decoded": 24000784
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 1,
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "view": "-312 -1254.8000000000002 2184 4009.6000000000004",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 0.3571,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": [],
+      "level": 0.5,
+      "bytes": 344324,
+      "decoded": 1146600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 2,
+      "camera": {
+        "x": 1051,
+        "y": 702.4000000000001,
+        "zoom": 2
+      },
+      "view": "505 -300 1092 2004.8000000000002",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 0.7143,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": [],
+      "level": 1,
+      "bytes": 1318008,
+      "decoded": 4586400
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 4,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "view": "778 -31.200000000000045 546 1002.4000000000001",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 1.4286,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [],
+      "level": 2,
+      "bytes": 4405412,
+      "decoded": 18345600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 8,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "view": "914.5 219.39999999999998 273 501.20000000000005",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 2.8571,
+      "drawn": null,
+      "overview": "winter/expanded.webp",
+      "paths": [],
+      "level": 3,
+      "bytes": 13335272,
+      "decoded": 41277600
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 12,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "view": "960 302.9333333333333 182 334.1333333333334",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 4.2857,
+      "drawn": 4.2857,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ],
+      "level": 4,
+      "bytes": 814140,
+      "decoded": 2261112
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 16,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "view": "982.75 344.7 136.5 250.60000000000002",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 5.7143,
+      "drawn": 5.7143,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ],
+      "level": 6,
+      "bytes": 1068858,
+      "decoded": 3384304
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 20,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "view": "996.4 369.76 109.2 200.48000000000002",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 7.1429,
+      "drawn": 7.1429,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ],
+      "level": 8,
+      "bytes": 1968334,
+      "decoded": 6010000
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 24,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "view": "1005.5 386.46666666666664 91 167.0666666666667",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 8.5714,
+      "drawn": 8.5714,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ],
+      "level": 8,
+      "bytes": 1968334,
+      "decoded": 6010000
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 28,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "view": "1012 398.4 78 143.20000000000002",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 10,
+      "drawn": 10,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-6-3.webp"
+      ],
+      "level": 12,
+      "bytes": 1899528,
+      "decoded": 6753896
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "fullscreen": true,
+      "z": 32,
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "view": "1016.875 407.35 68.25 125.30000000000001",
+      "cities": 130,
+      "viewport": [
+        390,
+        716
+      ],
+      "display": 11.4286,
+      "drawn": 11.4286,
+      "overview": "winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-6-3.webp"
+      ],
+      "level": 12,
+      "bytes": 1899528,
+      "decoded": 6753896
+    }
+  ],
+  "errors": []
+}
