@@ -1,0 +1,6 @@
+lean_rule_shards=["python-2", "python-3", "python-4", "python-5", "python-6", "rust-2", "rust-3", "rust-4", "rust-5", "rust-6"]
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 8.531s
+
+OK

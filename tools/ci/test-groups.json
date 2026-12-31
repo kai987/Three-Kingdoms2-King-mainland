@@ -1472,6 +1472,16 @@
         "save"
       ]
     },
+    "tests/test_remake_wedding_priorities.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_family_changes.py": {
       "tier": "related",
       "groups": [

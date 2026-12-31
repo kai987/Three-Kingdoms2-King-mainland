@@ -35,6 +35,8 @@
 
 [四組 Python 測試](tests.txt)共 450 項通過，[Node 回歸](browser-unit.txt)共 124 份腳本通過。稅率測試以相同收成與市稅核對試算及實收。早期測試曾把未發生的市稅 3 金固定寫入結算，後已改用試算的原始稅基。交易路線來源需重建，重建後 29 份基礎劇本均與編譯結果相符。
 
+[首次遠端檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52971121667)在測試分組時因新增模組未登記而停止，戰役模擬無執行矩陣。以相同條件重現後，按既有家族 AI 分組登記，未刪減檢查。[分組與婚配回歸](registry.txt)共 20 項通過，含上列已測的 6 項婚配案例。
+
 ## 復算
 
 在倉庫根目錄使用本專案 Python、GIS、Rust、Chrome 及瀏覽器測試環境。檢查資料使用 [SHA256SUMS](SHA256SUMS)。開局前的四個檔案雜湊見 [before.sha256](before.sha256)，在基線提交上核對。
