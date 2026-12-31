@@ -93,7 +93,12 @@ async function test(engine,mobile,disable=false){
    });
    // Network mode applies a CSS filter to the base, so the unfiltered
    // terrain layer must yield to SVG while the water remains visible.
-   await wait('water');
+   await wait('border');
+   row.channels=await svg.evaluate(s=>['.river-lane','.coastal-lane'].every(q=>{
+    const el=s.querySelector(q);
+    return el&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility==='visible';
+   }));
+   assert.ok(row.channels);
    row.network=await layers();
    row.hiddenRoads=!(await layers()).some(name=>name.startsWith('road-'));
    assert.ok(row.hiddenRoads);

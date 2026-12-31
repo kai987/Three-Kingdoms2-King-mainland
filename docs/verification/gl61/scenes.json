@@ -24,9 +24,9 @@
       "aligned": true,
       "terrain": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
       "cached": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
+      "channels": true,
       "network": [
-        "border",
-        "water"
+        "border"
       ],
       "hiddenRoads": true,
       "hiddenInSvg": true,
@@ -65,9 +65,9 @@
       "aligned": true,
       "terrain": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
       "cached": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
+      "channels": true,
       "network": [
-        "border",
-        "water"
+        "border"
       ],
       "hiddenRoads": true,
       "hiddenInSvg": true,

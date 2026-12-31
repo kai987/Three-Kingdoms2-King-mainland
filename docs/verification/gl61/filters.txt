@@ -1,0 +1,3 @@
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1867:1 › Map 1.2 combines filtered routes and neutral city losses without changing saves (19.0s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1867:1 › Map 1.2 combines filtered routes and neutral city losses without changing saves (20.0s)
+  2 passed (40.8s)

@@ -31,7 +31,7 @@ for row in scenes['results']:
     else:
         assert {'terrain', 'water', 'border', 'road-trunk', 'ports'} <= set(row['layers'])
     if not row['disable'] and row['engine'] == 'chromium':
-        assert row['terrain'] == row['cached'] and row['hiddenRoads'] and row['hiddenInSvg']
+        assert row['terrain'] == row['cached'] and row['hiddenRoads'] and row['hiddenInSvg'] and row['channels']
         assert 'army' in row['army'] and row['switched'] == 'court'
         if not row['mobile']:
             assert row['lossRestored'] == row['cities']

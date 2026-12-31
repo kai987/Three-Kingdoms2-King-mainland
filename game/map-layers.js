@@ -90,6 +90,9 @@
    }
   }
   group('border',svg.querySelectorAll('#realm-areas > use[href="#realm-border"]'),stroke);
+  // The live atlas filters toggle individual reaches, banks and ferry signs
+  // synchronously. Keep those SVG layers live together while inspecting them.
+  if(svg.closest('#stage')?.dataset.network==='true')return jobs;
   for(const layer of svg.querySelectorAll('[data-road-tier]')){
    // The patterned topcoat remains vector, above the cached earth and verge.
    const roads=[...layer.querySelectorAll(':scope > use')].filter(e=>!style(e).stroke.startsWith('url('));
