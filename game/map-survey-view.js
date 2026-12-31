@@ -231,11 +231,63 @@
   }
   return rev?parts.reverse().map(([kind,p])=>[kind,p.slice().reverse()]):parts;
  }
+ // Branch at the surveyed southern gate. Reuse the first two signed arcs
+ // of the exploration chart up to the west buoy. No exploration stop,
+ // destination, or discovery requirement is added to regular services.
+ const southSea='sea425:992,184:west',southRiver='941,165:992,184';
+ const southRefs=coast=>coast.refs['992,184:1048,233'].slice(0,2);
+ function bohai(data){
+  const coast=root.GameCoasts;
+  if(!coast||!data.paths[southRiver])return data;
+  const line=southRefs(coast).flatMap((r,i)=>{
+   const arc=coast.lanes[Math.abs(r)-1];
+   return (r<0?arc.slice().reverse():arc).slice(i?1:0);
+  });
+  const paths={...data.paths,[southSea]:['sea',line,null]};
+  const voyages=data.voyages.map(v=>{
+   if(v.group!=='sea'||(v.from!=='bohai'&&v.to!=='bohai'))return v;
+   const inbound=v.to==='bohai';
+   const outward=inbound?v.parts.slice().reverse():v.parts;
+   if(outward[3]?.[0]!=='sea425:west:delta')return v;
+   const parts=[[southRiver,inbound],[southSea,inbound],...outward.slice(3)];
+   return {...v,parts:inbound?parts.reverse():parts};
+  });
+  // The old landing was an isolated single dry cell. End the existing
+  // approach on the near bank and keep the registered river berth.
+  const port='hejian@879,168',bank=[1144.6875,366.4375];
+  const [,berth,modes]=data.ports[port];
+  const roads=data.roads.map(row=>{
+   if(row[1]!==port)return row;
+   const [a,b,p]=row;
+   return [a,b,[...p.slice(0,4),[0,[...p[4][1].slice(0,-2),bank]]],[bank,berth]];
+  });
+  return {...data,paths,voyages,roads,ports:{...data.ports,[port]:[bank,berth,modes]}};
+ }
+ // The Hai canal and inland service share a tail, which also contains
+ // the reversed Zhangwu approach. Stop drawing at the common vertex.
+ // Compute once from the registered paths, not from screen proximity.
+ const hai='941,165:956,135',inland='879,168:956,135',short='956,135:933,141';
+ function overlap(a,b,backwards){
+  const p=root.GameGISData?.paths[a]?.[1],q=root.GameGISData?.paths[b]?.[1];
+  if(!p||!q)return 0;
+  let n=0;
+  while(n<Math.min(p.length,q.length)&&String(p.at(-1-n))===String(backwards?q[n]:q.at(-1-n)))n++;
+  return Math.max(0,n-1);
+ }
+ const common=overlap(inland,hai,false),approach=overlap(hai,short,true);
+ function northernInk(keys){
+  const canal=keys.has(hai),branch=keys.has(short);
+  return (key,ps)=>{
+   if(key===inland&&canal&&common)return ps.slice(0,-common);
+   if((key===hai||key===inland)&&branch&&approach)return ps.slice(0,-approach);
+   return ps;
+  };
+ }
  // Each view owns its set of visible signed chains. An unopened route can
  // never reserve the trunk. Join consecutive arcs to keep dash phase and ships.
  function visibleReaches(seen,key,mode,points,rev=false){
   const pieces=reaches(root.GameMapSurvey,key,mode,points,rev);
-  const coast=root.GameCoasts,refs=coast?.refs[key];
+  const coast=root.GameCoasts,refs=key===southSea?southRefs(coast):coast?.refs[key];
   if(!refs)return pieces;
   const result=[];
   for(const [medium,path] of pieces){
@@ -255,11 +307,17 @@
  // Share surveyed landings only for verified approaches on BOTH banks.
  // Never cluster by distance alone (adjacent channels and islands are common).
  // This private chart feeds ink, highlights and moving units together.
- function shareLandings(roads,extra){
+ function shareLandings(roads,extra,priorBohai=false){
   const byEdge=new Map(roads.map(r=>[r[0]+':'+r[1],r[2]]));
   const north=byEdge.get('jiameng:hanzhong'),south=byEdge.get('fuxian:zitong');
   const west=byEdge.get('jianning:xinggu'),east=byEdge.get('julu:anping');
   const same=(p,q)=>String(p)===String(q);
+  // A single clear-water crossing just west of the Changshan sandbar.
+  // Use the same approach past the northern bend for both dated seats.
+  const northBank=[1105.3125,352.875],southBank=[1105.3125,357.375];
+  const bend=[northBank,[1105.375,352.5],[1105.75,352.25],[1106.5,352.125],
+   [1108.75,352.125],[1109.5,351.9375],[1110.25,351.5625]];
+  const lu=byEdge.get('shanyang:lu'),dai=byEdge.get('dai:taiyuan');
   function join(row){
    const [a,b,original,pier]=row;
    let parts=original;
@@ -272,7 +330,18 @@
     const replace=(inland,span,outland,end=i+2)=>{
      parts=[...parts.slice(0,i-1),dry(inland),[1,span],dry(outland),...parts.slice(end)];
     };
-    if(a==='yinping'&&b==='zitong'&&same(ps[0],[850.375,543.35156244])&&south){
+    if(!priorBohai&&a==='dai'&&b==='taiyuan'&&same(ps[0],[1110.62738805,353])){
+     const exit=parts[i+3][1];
+     replace([...left.slice(0,-6),...back(bend)],[northBank,southBank],[southBank,...exit.slice(1)],i+4);
+    }else if(!priorBohai&&a==='changshan'&&b==='zhongshan'&&i===1&&dai&&parts.length===5){
+     const later=same(ps[0],[1105.625,357.54500962]);
+     const entry=later?left.slice(0,-1):[...left.slice(0,9),[1106.4375,358.75],dai[4][1][1]];
+     replace([...entry,southBank],[southBank,northBank],[...bend,...parts[4][1].slice(later?6:9)],i+4);
+    }else if(!priorBohai&&a==='donghai'&&b==='shanyang'&&i===3&&lu){
+     // Branch east of the confluence. Both roads use the lower crossing.
+     replace([...left.slice(0,-3),...back(lu[2][1].slice(0,17))],
+      back(lu[1][1]),back(lu[0][1]),parts.length);
+    }else if(a==='yinping'&&b==='zitong'&&same(ps[0],[850.375,543.35156244])&&south){
      // Join the Jinniu road inland, and split only at the common eastern bend.
      replace([...left.slice(0,-3),...south[0][1].slice(-3)],south[1][1],
       [...south[2][1].slice(0,3),...right.slice(5)]);
@@ -302,5 +371,5 @@
   }
   return {roads:roads.map(join),extra:extra&&Object.fromEntries(Object.entries(extra).map(([k,row])=>[k,join(row)]))};
  }
- root.GameSurveyView={shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
+ root.GameSurveyView={bohai,northernInk,shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
 })(globalThis);

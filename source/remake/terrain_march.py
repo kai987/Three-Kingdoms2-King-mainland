@@ -61,7 +61,10 @@ def season(kind, month, elevation):
 @lru_cache(maxsize=8192)
 def physical(key, reverse, month):
     from .terrain_tables import ROADS
-    if key in ROADS:
+    from . import bohai_survey
+    if key in bohai_survey.TERRAIN:
+        parts = bohai_survey.TERRAIN[key]
+    elif key in ROADS:
         parts = ROADS[key]
     else:
         from .diannong import TERRAIN

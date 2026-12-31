@@ -1,6 +1,6 @@
 """Compile the campaign's ice identifiers onto navigable water from Map 5.54."""
 from pathlib import Path
-import argparse, json, math, csv
+import argparse, json, math, csv, subprocess
 from io import StringIO
 import numpy as np
 import cv2, rasterio
@@ -86,9 +86,15 @@ publish(Path('source/remake/ice_routes.py'), code)
 print('physical sections',len(cold),'weather identifiers',len(set(cold.values())),'sea itineraries',len(sea))
 # Bound the ice surface by actual water cells. Open canals are drawn from
 # their current channel stroke, because that water does not exist at start.
+# Legacy itineraries above are still needed for old saves. The branch
+# overlay is priced independently by tools/bohai66/measure.py.
+branch = {'941,165:992,184':'zhang:10:15', 'sea425:992,184:west':'coast:bohai'}
+updated = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs']))
+for section in branch:
+    graph[section] = updated['paths'][section]
 surfaces={}
 with rasterio.open(old/'water.tif') as src:
-    for path,key in sorted(cold.items()):
+    for path,key in sorted((cold | branch).items()):
         kind,line,event=graph[path]
         pts=np.round((np.array(line)+[312,300])*8-.5).astype('i4')
         near=key.startswith('coast:')
@@ -131,5 +137,7 @@ with StringIO() as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     writer.writerow(['gis','weather','zone','sensitivity','surface_bytes'])
     for path,(key,shape) in surfaces.items():
+        if path in branch:
+            continue  # Retain the historical 5.55 inventory.
         writer.writerow([path,key,*(FREEZE|extra)[key],len(shape)])
     publish(out/'reaches.tsv', f.getvalue())

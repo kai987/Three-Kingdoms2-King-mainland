@@ -1868,7 +1868,7 @@ function renderMap(){
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld,!preview&&fullWorld&&view.catalog.xiyu_station==='legacy',
-  !preview&&!!view.catalog.prior_guangxin);
+  !preview&&!!view.catalog.prior_guangxin,!preview&&!!view.catalog.prior_bohai);
  const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
  const baseWorld=extent?.world(campaignWorld)??campaignWorld;
  const world=rim?{...baseWorld,...rim.bounds}:baseWorld;

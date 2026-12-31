@@ -137,7 +137,7 @@ class CampaignSession:
         self._world_catalog=None
         self._surveyed={}
 
-    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False):
+    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False, prior_bohai=False):
         """Retain only the last immutable regional and world route graphs.
 
         A changed opening, lab speed, world revision or survey version changes
@@ -147,10 +147,13 @@ class CampaignSession:
         full=bool(base.data.get('full_world'))
         cached=self._surveyed.get(full)
         if cached is not None and cached.sha256==survey_march.identity(
-                base.sha256, previous, punjab=full and not prior_punjab):
+                base.sha256, previous, punjab=full and not prior_punjab,
+                prior_bohai=prior_punjab or prior_bohai):
             return cached
         if prior_punjab:
             catalog=survey_march.apply(base, prior_punjab=True)
+        elif prior_bohai:
+            catalog=survey_march.apply(base, prior_bohai=True)
         else:
             catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
         if catalog is not base:
@@ -363,6 +366,8 @@ class CampaignSession:
             result['catalog'][field]=self.game.catalog.data.get(field,[] if field in ('added_city_ids','regional_roads','river_routes') else {})
         result['catalog']['world_pack']=self._world_pack if encoding() else copy_json(self._world_pack)
         result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
+        if not self.game.catalog.data.get('bohai_forks'):
+            result['catalog']['prior_bohai']=True
         if self.game.catalog.data.get('prior_guangxin'):
             result['catalog']['prior_guangxin']=True
         if result['catalog']['full_world']:
@@ -693,25 +698,27 @@ class CampaignSession:
         from . import historical_women
         for full in (False,True):
             parent = world_campaign.identity(base.sha256) if full else base.sha256
-            regular = survey_march.identity(parent,punjab=full)
-            for roads in (False,True):
-                if roads and not base.data.get('chencang_road'):
-                    continue
-                key = historic_roads.identity(regular) if roads else regular
-                if digest==historical_women.identity(key):
-                    current=self.surveyed_catalog(self.world_catalog(base) if full else base)
-                    return historical_women.apply(historic_roads.apply(current) if roads else current)
-        if base.data.get('chencang_road'):
-            for full in (False,True):
-                parent = world_campaign.identity(base.sha256) if full else base.sha256
-                if digest == historic_roads.identity(survey_march.identity(parent,punjab=full)):
-                    return historic_roads.apply(self.surveyed_catalog(self.world_catalog(base) if full else base))
+            for old in (False, True):
+                regular = survey_march.identity(parent, punjab=full, prior_bohai=old)
+                for roads in (False, True):
+                    if roads and not base.data.get('chencang_road'):
+                        continue
+                    key = historic_roads.identity(regular) if roads else regular
+                    women = digest == historical_women.identity(key)
+                    if women or (roads and digest == key):
+                        current = self.surveyed_catalog(self.world_catalog(base) if full else base,
+                                                        prior_bohai=old)
+                        if roads:
+                            current = historic_roads.apply(current)
+                        return historical_women.apply(current) if women else current
         def routes(key, full=False):
             if digest == key:
                 return 'plain'
             if digest == survey_march.identity(key, punjab=full):
                 return 'survey'
-            if full and digest == survey_march.identity(key):
+            if digest == survey_march.identity(key, punjab=full, prior_bohai=True):
+                return 'prior_bohai'
+            if full and digest == survey_march.identity(key, prior_bohai=True):
                 return 'prior_punjab'
             if digest == survey_march.identity(key, previous=True):
                 return 'previous'
@@ -774,7 +781,7 @@ class CampaignSession:
         if variant == 'plain':
             return catalog
         return self.surveyed_catalog(catalog, previous=variant == 'previous',
-                                     prior_punjab=variant == 'prior_punjab')
+                                     prior_punjab=variant == 'prior_punjab', prior_bohai=variant == 'prior_bohai')
 
     def load_save(self, save, revision):
         with self.lock:

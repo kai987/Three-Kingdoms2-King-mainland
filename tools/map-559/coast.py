@@ -1,6 +1,8 @@
 """Generalise strokes only. The authoritative area, wet track and access keys stay intact."""
 import csv
 import json
+import subprocess
+import sys
 from collections import defaultdict
 from math import ceil, dist
 from pathlib import Path
@@ -105,13 +107,34 @@ def rings():
     return sorted(small)
 
 def islands():
+    # The original release can still be rebuilt against 5.54. For the live
+    # port audit load the newer bank revisions at their own raster offsets.
+    ports = gis['ports']
+    mask = water
+    if '--installed' in sys.argv:
+        current = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs']))
+        ports = {**ports, **current['ports']}
+        mask = water.copy()
+        with rasterio.open('docs/verification/map-554/water.tif') as src:
+            for name in ('map-564/guangxin','punjab/punjab','estuary/delta','river64/rivers'):
+                with rasterio.open(f'docs/verification/{name}.tif') as tile:
+                    i,j = src.index(*tile.xy(0,0))
+                    mask[i:i+tile.height,j:j+tile.width] = tile.read(1)
     rows, patches = [], {}
-    for key,(bank,berth,types) in gis['ports'].items():
+    for key,(bank,berth,types) in ports.items():
         if 'canal' in types:
             continue
         x,y = np.floor((np.array(bank)+origin)*8).astype(int)
-        land = water[y-64:y+65,x-64:x+65]==0
-        assert land[64,64] and samples([berth])[0],key
+        if mask[y,x] and '--installed' in sys.argv:
+            # A landing on an exact grid line belongs to both adjacent
+            # closed cells. Follow the dry access, never snap the berth.
+            road = next(p for a,b,p,q in current['roads'] if b==key)
+            before,end = road[-1][1][-2:]
+            assert end==bank
+            x,y = np.floor((np.nextafter(np.array(end)+origin,np.array(before)+origin))*8).astype(int)
+        land = mask[y-64:y+65,x-64:x+65]==0
+        u,v = np.floor((np.array(berth)+origin)*8).astype(int)
+        assert land[64,64] and mask[v,u],key
         labels,_ = label(land)
         j,i = np.where(labels==labels[64,64])
         bounded = min(i.min(),j.min())>0 and max(i.max(),j.max())<128

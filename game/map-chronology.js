@@ -261,15 +261,15 @@
  // The per-layer key still checks route order, active sites and discoveries.
  const surveys=new Map();
  let current;
- function select(scenario,expanded=false,legacyStation=false,priorGuangxin=false){
+ function select(scenario,expanded=false,legacyStation=false,priorGuangxin=false,priorBohai=priorGuangxin){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
-  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||(current.chart.gis.expanded===expanded&&!!current.chart.gis.legacyStation===legacyStation&&!!current.chart.gis.priorGuangxin===priorGuangxin)))return;
+  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||(current.chart.gis.expanded===expanded&&!!current.chart.gis.legacyStation===legacyStation&&!!current.chart.gis.priorGuangxin===priorGuangxin&&!!current.chart.gis.priorBohai===priorBohai)))return;
   E.select(E.active);
-  const base=root.GameMapRegistration,key=date+':'+Number(expanded)+':'+Number(legacyStation)+':'+Number(priorGuangxin);
+  const base=root.GameMapRegistration,key=date+':'+Number(expanded)+':'+Number(legacyStation)+':'+Number(priorGuangxin)+':'+Number(priorBohai);
   const saved=surveys.get(key);
   const chart=saved&&saved.base===base&&saved.gis===root.GameGIS&&saved.rim===root.GameRimDistricts
-    ?saved.chart:root.GameGIS?.register(base,date,expanded,legacyStation,priorGuangxin);
+    ?saved.chart:root.GameGIS?.register(base,date,expanded,legacyStation,priorGuangxin,priorBohai);
   if(chart){
    surveys.delete(key);
    if(surveys.size>=3)surveys.delete(surveys.keys().next().value);

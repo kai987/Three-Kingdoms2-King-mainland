@@ -7,7 +7,7 @@ from copy import copy
 from hashlib import sha256
 from math import ceil
 
-from . import plateau_march, zhouhu
+from . import bohai_survey, plateau_march, zhouhu
 from .survey_march_data import BASE, DATED, VERSION
 
 
@@ -30,7 +30,10 @@ PUNJAB = 'taxila:mathura:land'
 PUNJAB_ACCESS = [[*BASE[PUNJAB][0][0][:4], 5, BASE[PUNJAB][0][0][5]]]
 
 
-def identity(original, previous=False, *, punjab=False):
+def identity(original, previous=False, *, punjab=False, prior_bohai=False):
+    if not previous and not prior_bohai:
+        old = identity(original, punjab=punjab, prior_bohai=True)
+        return sha256(f'{old}:bohai-1:{bohai_survey.VERSION}'.encode()).hexdigest()
     if not previous and punjab:
         return sha256(('survey-3:' + VERSION + ':guangxin-1:punjab-1:' + original).encode()).hexdigest()
     if not previous:
@@ -110,23 +113,27 @@ def price(road, access, water, rules):
                        for a in (road['from'], road['to'])})
 
 
-def apply(base, previous=False, *, prior_punjab=False):
+def apply(base, previous=False, *, prior_punjab=False, prior_bohai=False):
     data = base.data
     if not data['id'].startswith('mainland') or len(data.get('travel_routes', ())) < 400:
         return base
     catalog = copy(base)
     # A preview or a previous session may already have resolved route indexes.
     for name in ('disaster_land_routes', 'marked_land_routes', 'infrastructure_routes',
-                 'coastal_survey', 'seismic_waterways'):
+                 'coastal_survey', 'seismic_waterways', 'climate'):
         catalog.__dict__.pop(name, None)
     punjab = bool(data.get('full_world')) and not previous and not prior_punjab
-    catalog.sha256 = identity(base.sha256, previous, punjab=punjab)
+    prior_bohai = previous or prior_punjab or prior_bohai
+    catalog.sha256 = identity(base.sha256, previous, punjab=punjab, prior_bohai=prior_bohai)
     catalog.data = data.copy()
+    if not prior_bohai:
+        catalog.data['bohai_forks'] = True
     if previous:
         catalog.data['prior_guangxin'] = True
     rules = catalog.data['travel_rules'] = dict(data['travel_rules'],
         geometry_sha256=catalog.sha256, distance_policy='Dated GIS polyline lengths. Land speed by elevation.')
-    dated = DATED.get(str(data['start_year']*100 + data['start_month']), {})
+    epoch = str(data['start_year']*100 + data['start_month'])
+    dated = DATED.get(epoch, {})
     updated = {}
 
     def measure(original):
@@ -147,6 +154,17 @@ def apply(base, previous=False, *, prior_punjab=False):
         else:
             return original
         road = original.copy()
+        if not prior_bohai:
+            if key in bohai_survey.ACCESS:
+                profile = bohai_survey.ACCESS.get(epoch+':'+key, bohai_survey.ACCESS[key])
+                access = [*access[:-1], profile]
+            if key in bohai_survey.ICE:
+                # Replace only the Bohai end. Preserve dated access, the
+                # opposite river stages and all offshore legs beyond West.
+                south = bohai_survey.SOUTH
+                water = ([*south, *water[3:]] if original['from'] == 'bohai'
+                         else [*water[:-3], *reversed(south)])
+                road['bohai_south'] = True
         updated[key] = road
         if 'transit_variants' in road:
             road['transit_variants'] = [measure(v) for v in original['transit_variants']]
