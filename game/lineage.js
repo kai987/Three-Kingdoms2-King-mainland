@@ -11,12 +11,12 @@
    if(!people.has(key))people.set(key,{key,up:new Map(),down:new Map(),mates:new Map(),kin:new Map()});
    return Object.assign(people.get(key),fields);
   };
-  const link=(a,b,kind,source,row=null,rank=null)=>{
+  const link=(a,b,kind,source,row=null,rank=null,start=null)=>{
    if(!a||!b||a===b)return;
    const both=(left,right)=>{
     for(const [group,p] of [[left,b],[right,a]]){
      if(!group.has(p.key))group.set(p.key,[]);
-     group.get(p.key).push({kind,source,row,rank});
+     group.get(p.key).push({kind,source,row,rank,start});
     }
    };
    // Adoption and foster care are independent of biological parentage.
@@ -55,23 +55,29 @@
    if(node){node.name??=name;node.gender??=gender;node.stats??=ratings;node.birth=birth;}
    return node;
   });
-  const absentParents=new Map();
-  for(const [kind,a,b,source,rank] of data.edges){
+  const absentParents=new Map(),openingDates=new Map();
+  for(const [kind,a,b,source,rank,start,end] of data.edges){
    if(!game&&source==='L')continue; // Literary additions do not belong to the historical register.
-   if(game&&kind==='w')continue; // Marriages must have a campaign record.
+   if(game&&kind==='w'){
+    // Only a recorded pre-campaign separation can appear here. Never invent a live spouse.
+    const x=fixed[a],y=fixed[b];
+    if(x&&y&&start&&end){
+     const k=[String(x.slot),String(y.slot)].sort().join('|');
+     openingDates.set(k,start);
+     const old=book?.social?.edges?.[k];
+     if(old?.kind==='former'){
+      const month=date=>Math.floor(date/100)*12+date%100-1;
+      link(x,y,'w','game',{parents:[old.a,old.b],start:month(start),secondary:rank==='side',
+       ended:{month:month(end),reason:'former'}},rank,start);
+     }
+    }
+    continue;
+   }
    if(game&&kind==='p'&&!fixed[a]&&fixed[b]){
     if(!absentParents.has(a))absentParents.set(a,[]);
     absentParents.get(a).push(fixed[b]);
    }
-   link(fixed[a],fixed[b],kind,source,null,rank);
-  }
-  // Show named officers before reference-only consorts of the same rank.
-  if(!game){
-   for(const p of people.values()){
-    if(p.mates.size<2||p.gender!=='male')continue;
-    const order=([key,ties])=>2*spouseOrder(ties)+Number(!!people.get(key).external);
-    p.mates=new Map([...p.mates].sort((a,b)=>order(a)-order(b)));
-   }
+   link(fixed[a],fixed[b],kind,source,null,rank,start);
   }
   // Preserve siblings without inserting a placeholder for their absent parent.
   for(const children of absentParents.values()){
@@ -88,7 +94,8 @@
    }
    for(const row of book?.couples||[]){
     const [a,b]=row.parents.map(ref);
-    link(a,b,'w','game',row);
+    const start=row.opening?openingDates.get(row.parents.map(String).sort().join('|')):null;
+    link(a,b,'w','game',row,null,start);
    }
    for(const [id,child] of Object.entries(book?.children||{})){
     const node=ref(id);
@@ -100,6 +107,12 @@
     node.father=father?.key;
     node.mother=mother?.key;
    }
+  }
+  // Preserve live marriages in campaign order. Rank only breaks undated historical ties.
+  for(const p of people.values()){
+   if(p.mates.size<2)continue;
+   const order=([key,ties])=>game?0:2*spouseOrder(ties)+Number(!!people.get(key).external);
+   p.mates=new Map([...p.mates].sort((a,b)=>marriageDate(a[1])-marriageDate(b[1])||order(a)-order(b)));
   }
   // Compare only neighbours of each known biological parent. Never treat
   // surname, co-parenthood, adoption, sworn brotherhood or mentoring as blood.
@@ -143,6 +156,9 @@
  }
 
  // Keep each sibling set in its own interval, including descendants' space.
+ function marriageDate(ties){
+  return ties?.at(-1)?.start??Infinity;
+ }
  function spouseOrder(ties){
   const tie=ties.at(-1);
   if(tie.row?.ended)return 2;
@@ -163,7 +179,7 @@
    group.children.push(n);
    group.width+=width.get(n);
   }
-  const sorted=[...groups.values()].sort((a,b)=>a.order-b.order);
+  const sorted=[...groups.values()].sort((a,b)=>marriageDate(a.marriage)-marriageDate(b.marriage)||a.order-b.order);
   if(!sorted.some(g=>g.parent))return [];
   let x=-sorted.reduce((sum,g)=>sum+g.width+26,0)/2;
   for(const [i,g] of sorted.entries()){

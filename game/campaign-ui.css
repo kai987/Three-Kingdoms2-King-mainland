@@ -122,7 +122,7 @@ html[data-interface=oil] body:not([data-map-screen]){
  & #inspector .court-chapter[aria-pressed=true]{
   background:#6e2c1e;border-color:#f7cb86;box-shadow:inset -4px 0 #e9b367;
  }
- & #inspector .court-chapter[aria-pressed=true] b{font-weight:800;color:#fff2d3}
+ & #inspector .court-chapter[aria-pressed=true] b{color:#fff2d3}
  & #inspector .court-chapter:hover{border-color:#ffd288}
  & #inspector .court-volume,& #inspector .court-chapters{scrollbar-color:#98704c #211915}
  & #inspector #court-choose,& #inspector .choice-list .faction-choice,
@@ -450,12 +450,16 @@ body #dialog #strategy .council-content .match-picker button.match-line[aria-pre
 }
 #dialog #strategy .match-line small{font-size:.82em;color:inherit}
 #dialog #strategy .match-line .match-forecast{display:block;white-space:pre-line;font-variant-numeric:tabular-nums;color:#365b4d}
-#dialog #strategy .match-line .match-forecast[data-historical]{color:#883817;font-weight:700}
+#dialog #strategy .match-line .match-forecast[data-historical]{color:#783513}
 #dialog #strategy .match-line[aria-pressed=true] .match-forecast{color:#ffe2a2}
 #dialog #strategy .child-forecast{flex:1 0 100%;font-variant-numeric:tabular-nums}
 body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=false]:hover{background:#cfab685e}
 body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=true]{
  background:#205047;color:#fff4d7;box-shadow:inset 4px 0 #edbd63
+}
+body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed],
+body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed] :is(b,small,span){
+ font-weight:400;font-synthesis:none;-webkit-text-stroke:0;text-shadow:none
 }
 #dialog #strategy .family-arrange [data-family-seat]{grid-column:1/-1;font-weight:700;color:var(--council-accent)}
 #dialog #strategy .family-arrange :is([data-family-hint],[data-family-seat],[data-family-preview]):empty{display:none}

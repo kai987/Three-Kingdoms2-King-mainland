@@ -164,5 +164,84 @@ class OpeningMarriages(unittest.TestCase):
             self.assertEqual(len(set(primary)),len(primary),date)
 
 
+class OpeningBonds(unittest.TestCase):
+    def campaign(self, stamp):
+        from remake.session import CampaignSession
+        session = CampaignSession([ROOT/'game/data/campaigns'/f'{stamp}.json'], record_journal=False)
+        session.command('new', dict(faction='observer',seed=2026,households=True,opening_marriages=1,
+                                    historical_women=True,officer_bonds=True), 0)
+        return session
+
+    def edge(self, session, x, y):
+        from remake import officer_bonds as b, marriage_register as m
+        state = session.game.state
+        ids = {p.person_id:k for k,p in state.officers.items()}
+        a,bk = ids[m._pid(x)],ids[m._pid(y)]
+        self.assertEqual(b.score(state,a,bk), b.score(state,bk,a))
+        return b.graph(state)['edges'][b.pair(a,bk)]
+
+    def test_political_context_is_applied_at_opening_only(self):
+        from remake import opening_bonds, officer_bonds
+        with patch.object(opening_bonds,'seed',wraps=opening_bonds.seed) as seed:
+            session = self.campaign('202-06')
+            state = session.game.state
+            self.assertEqual([self.edge(session,*pair)['value'] for pair in [(37,34),(37,29),(29,34)]],
+                             [18,45,88])
+            self.assertEqual(self.edge(session,521,526)['value'],95)
+            self.assertEqual(self.edge(session,521,816)['value'],80)
+            former = self.edge(session,521,'ding')
+            self.assertEqual((former['kind'],former['value']),('former',5))
+            self.assertNotIn(officer_bonds.pair(former['a'],former['b']),officer_bonds._married(state))
+            officer_bonds.change(state,former['a'],former['b'],5,'visit')
+            officer_bonds.register_kin(state)
+            self.assertEqual(former['value'],10)
+            saved=session.export_save(compact=True)
+            session.load_save(saved,session.revision)
+            self.assertEqual(self.edge(session,521,'ding')['value'],10)
+            self.assertEqual(seed.call_count,1)
+
+    def test_kin_and_named_disputes_by_scenario(self):
+        for stamp, pairs in [
+            ('190-01',[(987,736,86)]),('191-10',[(987,736,25),(35,32,25)]),
+            ('196-06',[(521,'ding',80),(37,34,88)]),
+            ('207-09',[(526,516,88),(929,946,35)]),
+            ('219-07',[(521,501,90),(526,516,22),(952,959,92)]),
+            ('249-01',[(542,571,10),(582,580,20),(553,542,45)])]:
+            session=self.campaign(stamp)
+            for first,second,value in pairs:
+                with self.subTest(stamp=stamp,pair=(first,second)):
+                    self.assertEqual(self.edge(session,first,second)['value'],value)
+
+    def test_opening_display_keeps_ledger_ids(self):
+        session = self.campaign('208-10')
+        state = session.game.state
+        state.player = state.officers[552].faction_id
+        rows = households.view(session.game, state)['families']
+        wives = [r for r in rows if r['parents'][0] == 552]
+        self.assertEqual([r['opening_date'] for r in wives], [20101, 20401])
+        for row in wives:
+            self.assertEqual(row['parents'], state.extension['households']['couples'][row['pair']]['parents'])
+
+    def test_shared_index_and_newborns(self):
+        from remake import opening_bonds, officer_bonds as b
+        opening_bonds.family_links.cache_clear()
+        session=self.campaign('219-07')
+        state=session.game.state
+        book=state.extension['households']
+        self.assertEqual(opening_bonds.family_links.cache_info().misses,1)
+        index=next(i for i,c in enumerate(book['couples']) if c['parents']==[525,458])
+        book['children'].update({'kid-a':dict(pair=index),'kid-b':dict(pair=index)})
+        with patch.object(b, '_child_links', wraps=b._child_links) as join:
+            b.register_kin(state, newborns=[])
+            join.assert_not_called()
+            b.register_kin(state, newborns=list(book['children']))
+            join.assert_called_once()
+        self.assertEqual(b.score(state,525,'kid-a'),95)
+        self.assertEqual(b.score(state,520,'kid-a'),90)
+        self.assertEqual(b.score(state,'kid-a','kid-b'),88)
+        self.assertEqual(b.score(state,515,'kid-a'),82)
+        self.assertEqual(opening_bonds.family_links.cache_info().misses,1)
+
+
 if __name__ == '__main__':
     unittest.main()

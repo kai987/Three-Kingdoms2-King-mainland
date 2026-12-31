@@ -42,6 +42,22 @@ assert.equal(get(521).mates.get(pid(164))[0].rank,'side');
 assert.equal(get(521).mates.get(pid(816))[0].rank,'promoted');
 assert.equal(get(952).mates.get(pid(163))[0].rank,'side');
 assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
+{
+ const ding='historical-lady-ding';
+ const spouses=[...get(521).mates.values()].map(ties=>ties.at(-1).start??Infinity);
+ assert(spouses.every((date,i)=>!i||spouses[i-1]<=date));
+ const book={social:{edges:{'11|7':{a:7,b:11,kind:'former'}}},couples:[]};
+ const state={officers:{7:{person_id:pid(521),runtime_id:7},11:{person_id:ding,runtime_id:11}},
+              extension:{households:book}};
+ const status=()=>{
+  const g=graph(data,{},state);
+  const husband=g.people.get(pid(521)),wife=g.people.get(ding);
+  return role({group:'mates',ties:husband.mates.get(ding)},wife,husband);
+ };
+ assert.equal(status(),'前妻');
+ book.couples.push({parents:[7,11],start:2500,secondary:false});
+ assert.equal(status(),'正妻');
+}
 delete globalThis.GameI18n;
 assert(get(521).up.has('@曹嵩'));
 assert(get(673).up.has('@陳紀（潁川）'));

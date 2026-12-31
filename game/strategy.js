@@ -447,8 +447,8 @@
   }).join('')+'</div>';
  }
  const bondOps={visit:['拜訪','訪問'],gift:['贈寶','贈り物'],sworn:['結義','義兄弟の契り'],adopt:['過繼','養子縁組']};
- const bondKinds={peer:['交往','交流'],spouse:['夫妻','夫婦'],parent:['親子','親子'],sibling:['兄弟姊妹','きょうだい'],sworn:['結義','義兄弟'],adopt:['過繼','養子縁組'],mentor:['師徒','師弟']};
- const bondReasons={kin:['原有關係','元の関係'],wedding:['成婚','婚姻'],birth:['子女出生','子の誕生'],rival:['納妾','側室を迎えた'],
+ const bondKinds={grandparent:['祖孫','祖父母と孫'],relative:['親戚','親族'],foster:['撫養','養育'],former:['前配偶','元配偶者'],peer:['交往','交流'],spouse:['夫妻','夫婦'],parent:['親子','親子'],sibling:['兄弟姊妹','きょうだい'],sworn:['結義','義兄弟'],adopt:['過繼','養子縁組'],mentor:['師徒','師弟']};
+ const bondReasons={match:['史實婚配','史実の縁組'],rift:['失和','不和'],succession:['爭嗣','後継争い'],oath:['誓為父子','父子の誓い'],former:['婚姻已解除','離縁済み'],kin:['原有關係','元の関係'],wedding:['成婚','婚姻'],birth:['子女出生','子の誕生'],rival:['納妾','側室を迎えた'],
   study:['修學','修学'],care:['照護','看病'],service:['同城','同じ都市'],apart:['久別','長い別居'],contact:['協戰','共闘'],
   enemy:['交鋒','交戦'],recruit:['登用','登用'],betray:['轉投他方','離反'],mentor:bondKinds.mentor,...bondOps,...familyOps};
  function bondLabel(t,n){
@@ -465,7 +465,7 @@
   const {t}=ctx,s=book.social;
   if(!s)return '';
   const locations=Object.entries(s.cities).filter(([key,place])=>place.ids.length>=2&&ctx.game.cities[key]?.owner===ctx.game.player);
-  const name=k=>root.GameI18n.t(s.people[k].name);
+  const name=k=>familyName(s.people[k],k);
   const rows=s.rows.slice().sort((a,b)=>b.month-a.month||b.value-a.value);
   const history=rows.map(r=>{
    const kind=r.kind==='adopt'?(s.people[r.a].female?'養母':'養父')+' → '+(s.people[r.b].female?'養女':'養子'):
@@ -482,7 +482,7 @@
   const select=(key,items)=>'<select name="'+key+'">'+options(items)+'</select>';
   const seats=locations.map(([key,place])=>[key,ctx.city(key)+' · '+place.ids.length+'人 · '+ctx.game.cities[key].gold+' 金']);
   return '<details open data-social><summary>'+t('武將人際關係','武将の人間関係')+' · '+rows.length+'</summary>'+
-   '<p>'+t('親善 0～100，初識 50。親善影響婚育、忠誠、登用、勸降、外交及戰場協同。同城每月增進，久別半年後逐月疏遠。','親密度は0～100、初対面は50。婚姻、出産、忠誠、登用、寝返り、外交、共闘に影響します。同じ都市で毎月上がり、半年離れると毎月下がります。')+'</p>'+
+   '<p>'+t('親善 0～100，初識 50。成婚時雙方親善 +10，上限 100。親善影響婚育、忠誠、登用、勸降、外交及戰場協同。同城每月增進，久別半年後逐月疏遠。','親密度は0～100、初対面は50。縁組で双方の親密度が10上がります（上限100）。婚姻、出産、忠誠、登用、寝返り、外交、共闘に影響します。同じ都市で毎月上がり、半年離れると毎月下がります。')+'</p>'+
    (seats.length?'<fieldset class="bond-arrange"><legend>'+t('同城往來 · 雙方本旬行動 · 命令書 1','同じ都市の交流・双方が行動・命令書1枚')+'</legend>'+
     field(t('所在城池','所在地'),select('bond-city',seats))+
     field(t('發起','発起人'),select('bond-a',[]))+field(t('對象','相手'),select('bond-b',[]))+
@@ -815,19 +815,22 @@
  function historicalPartners(data){
   const index=new Map();
   if(!data)return index;
-  function add(a,b){
-   if(!index.has(a))index.set(a,new Set());
-   index.get(a).add(b);
+  function add(a,b,start){
+   if(!index.has(a))index.set(a,new Map());
+   index.get(a).set(b,start);
   }
-  for(const [kind,i,j,source] of data.edges){
+  for(const [kind,i,j,source,,start] of data.edges){
    if(kind!=='w'||source==='L')continue;
    const a=data.people[i][0],b=data.people[j][0];
-   add(a,b);add(b,a);
+   add(a,b,start);add(b,a,start);
   }
   return index;
  }
  function comparePartners(a,b){
-  return Number(b.spouse)-Number(a.spouse)||b.total-a.total||b.bond-a.bond||a.ageGap-b.ageGap;
+  if(a.spouse!==b.spouse)return a.spouse?-1:1;
+  // Entry into the household, including as a concubine, precedes later promotions.
+  if(a.spouse&&a.start!==b.start)return (a.start??Infinity)-(b.start??Infinity);
+  return b.total-a.total||b.bond-a.bond||a.ageGap-b.ageGap;
  }
  const estimated=n=>(n/talentOutcomes).toFixed(1);
  function matchPicker(t,name,social){
@@ -905,10 +908,13 @@
     const row={p,name,place,values,bond,description,search:[name,p.name,place,p.owner===game.player?ownName:''].join(' ').toLowerCase()};
     if(partner){
      row.spouse=!!spouses?.has(p.identity);
+     row.start=spouses?.get(p.identity);
      row.ageGap=Math.abs(p.age-person.age);
      row.projected=values.map((v,i)=>expectedTalent(parents[i],v));
      row.total=row.projected.reduce((sum,n)=>sum+n,0);
-     row.forecast=(row.spouse?t('史實配偶','史実の配偶者')+'\n':'')+t('子女五維約 ','子の予想合計 ')+estimated(row.total);
+     const year=Math.floor(row.start/100);
+     const date=row.start?t(' 約'+year+'年',' '+year+'年頃'):'';
+     row.forecast=(row.spouse?t('史實配偶','史実の配偶者')+date+'\n':'')+t('子女五維約 ','子の予想合計 ')+estimated(row.total);
      row.description+=' · '+row.forecast.replace('\n',' · ');
      row.search+=' '+row.forecast;
     }

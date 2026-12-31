@@ -122,7 +122,7 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  const {expectedTalent,historicalPartners,comparePartners}=require('../game/strategy.js');
  const matches=historicalPartners({people:[['a'],['b'],['c'],['d']],
   edges:[['w',0,1,'W'],['w',0,2,'L'],['p',0,3,'W'],['w',3,0,'H']]});
- assert.deepEqual([...matches.get('a')],['b','d']);
+ assert.deepEqual([...matches.get('a').keys()],['b','d']);
  assert(matches.get('b').has('a'));
  assert(!matches.has('c'));
  assert.equal(historicalPartners(null).size,0);
@@ -136,4 +136,21 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
   [true,91,50,3],[false,102,51,9],[false,102,50,3]
  ].map(([spouse,total,bond,ageGap],id)=>({id,spouse,total,bond,ageGap}));
  assert.deepEqual(list.sort(comparePartners).map(r=>r.id),[3,1,2,4,0,5]);
+}
+
+{
+ require('../game/lineage-data.js');
+ const {historicalPartners,comparePartners}=require('../game/strategy.js');
+ const data=globalThis.GameLineageData,index=historicalPartners(data);
+ const dated=data.edges.filter(([kind,,,,,start])=>kind==='w'&&start);
+ assert.equal(dated.length,58);
+ for(const [,a,b,source,,date] of dated){
+  assert.notEqual(source,'L');
+  const x=data.people[a][0],y=data.people[b][0];
+  assert.equal(index.get(x).get(y),date);
+  assert.equal(index.get(y).get(x),date);
+ }
+ const rows=[{spouse:true,start:19607,total:450},{spouse:true,start:19410,total:300},
+             {spouse:false,total:490},{spouse:true,total:470}];
+ assert.deepEqual(rows.sort(comparePartners).map(p=>p.total),[300,450,470,490]);
 }

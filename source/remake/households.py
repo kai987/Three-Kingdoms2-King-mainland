@@ -954,7 +954,7 @@ def _deliver(game, state, index, couple, now, siblings):
         return
     children = state.extension[FIELD]['children']
     stats = [_parent_stats(game, state, k) for k in (a,b)]
-    names = []
+    names, newborns = [], []
     for order in range(1, size+1):
         key = f"clerk-{people['next_id']:06d}"
         people['next_id'] += 1
@@ -962,6 +962,7 @@ def _deliver(game, state, index, couple, now, siblings):
         children[key] = dict(pair=index, birth=now, art_version=art.EDITION,
                              sibling=siblings[index,gender], origin=couple['origin'].copy(),
                              stats=[values.copy() for values in stats])
+        newborns.append(key)
         if size > 1:
             children[key].update(multiple=size, order=order)
         siblings[index,gender] += 1
@@ -975,6 +976,7 @@ def _deliver(game, state, index, couple, now, siblings):
     if names:
         label = '誕生' if size == 1 else f'{size}胞胎'
         game._note(state, ' · '.join(_name(game,state,k) for k in (a,b)) + '　' + label + '　' + '、'.join(names))
+    return newborns
 
 
 def settle(game, state):
@@ -1013,6 +1015,7 @@ def settle(game, state):
         else:
             del couple['due']
             deliveries.append((i,couple))
+    newborns = []
     if deliveries:
         siblings = Counter()
         for key, child in children.items():
@@ -1020,10 +1023,10 @@ def settle(game, state):
             a,b = pool['couples'][i]['parents']
             siblings[i,staff._seed(_child_seed(state,key,a,b,child['birth'])) % 2] += 1
         for i, couple in deliveries:
-            _deliver(game, state, i, couple, now, siblings)
+            newborns.extend(_deliver(game, state, i, couple, now, siblings) or ())
 
     if officer_bonds.graph(state):
-        officer_bonds.register_kin(state)
+        officer_bonds.register_kin(state, newborns=newborns)
 
     # Settle births first. Remarriage cannot create overlapping pregnancies.
     for couple in pool['couples']:
@@ -1059,6 +1062,9 @@ def view(game, state):
                     members[key].update(serving=False, discharged=True)
         entry = dict(row, pair=index, children=[], changes=_changes(state,row,registry),
                      widowed='ended' not in row and not _active(state,row))
+        if row.get('opening'):
+            ids = tuple(state.officers[k].person_id for k in row['parents'])
+            entry['opening_date'] = marriage_register.BY_PAIR[ids].start
         if 'due' in row and pool['month'] < row['due'] - INTERVAL + LOSS_MONTH:
             entry['loss_rate'] = _pregnancy_risk(game, state, row)
         if 'ended' in row:
@@ -1085,12 +1091,14 @@ def view(game, state):
     away=game._march_ids(state)
     if officer_bonds.graph(state):
         social['marriage_bond'] = MARRIAGE_BOND
-        social['social']=officer_bonds.view(game,state,locations,away)
+        social['social']=officer_bonds.view(game,state,locations,away,previous=previous)
     hostile = diplomacy.active_conflicts(state)[1]
     candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations, hostile=hostile))
     for p in candidates:
         if p['key'] in previous:
             p.update(previous=previous[p['key']], children=births[p['key']])
+    # Display only. Child and action references always address the original pair index.
+    families.sort(key=lambda row: row.get('opening_date', float('inf')))
     return dict(**social, candidates=candidates, families=families, members=members,
                 negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile),
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, loss_month=LOSS_MONTH,

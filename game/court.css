@@ -18,12 +18,12 @@
 /* The companion file only supplies characters absent from the approved plates. */
 @font-face{
  font-family:"Court Inscription Text";
- src:url("assets/court-inscription-text.woff2?v=763c8faa630f3df14dde68fcd768b312be998dd9a7ad647abe0d4d243a5653f0") format("woff2");
+ src:url("assets/court-inscription-text.woff2?v=a64f5d15a19d7a5deb985d48a6f8e5dc3170ae966ed820328aacaddba04a4666") format("woff2");
  font-display:swap
 }
 @font-face{
  font-family:"Court Reading";
- src:url("assets/court-reading.woff2") format("woff2");
+ src:url("assets/court-reading.woff2?v=57d1aa11370c01343fe6bb89e308d4f9f08fc64e02d9f06789827d35da57633e") format("woff2");
  /* The original TW-Kai outlines leave more space around each character. */
  size-adjust:104%;
  unicode-range:U+3000-9FFF,U+FF01-FF60,U+20000-2FFFF;
@@ -31,7 +31,7 @@
 }
 @font-face{
  font-family:"Court Brush JP";
- src:url("assets/court-brush-jp.woff2") format("woff2");
+ src:url("assets/court-brush-jp.woff2?v=6e6550e2f23c396f1e6170900a0f043f830a2e663b0adc1dacbd4444a2857676") format("woff2");
  unicode-range:U+3000-9FFF,U+FF01-FF60;
  ascent-override:88%;descent-override:12%;line-gap-override:0%;
  font-display:swap
@@ -662,7 +662,7 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
  src:url("assets/notoserifjp-500.woff2") format("woff2")
 }
 html:lang(ja){
- --prose:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ --prose:"Noto Serif JP",var(--inscription),"Hiragino Mincho ProN","Yu Mincho",serif;
  --subtitle:"Shippori Mincho",var(--prose);
  --ui:"Court Brush JP",var(--inscription),"Hiragino Mincho ProN","Yu Mincho",serif;
 }
@@ -1674,7 +1674,16 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 }
 
 /* Title fonts include single-weight faces in both locales. */
-#inspector.setup-menu button.court-chapter>span{font-weight:400}
-#inspector.setup-menu button.court-chapter[aria-pressed=true] :is(span,b){
- font-weight:800;font-synthesis:weight;-webkit-text-stroke:.025em currentColor
+#inspector.setup-menu button.court-chapter :is(span,b){
+ font-weight:400;font-synthesis:none;-webkit-text-stroke:0;text-shadow:none
+}
+body #inspector.setup-menu button.court-chapter[aria-pressed=true]{
+ background:#702e20;border-color:#ffe39d;box-shadow:inset 0 0 0 2px #ffda86
+}
+/* A checked seal stays clear of the date and title at every width. */
+#inspector.setup-menu button.court-chapter[aria-pressed=true]::before{
+ content:"✓";display:grid;place-items:center;color:#fff0bd;font:400 clamp(16px,1.3vw,24px)/1 system-ui,Unifont;
+ position:absolute;z-index:2;top:7px;left:7px;pointer-events:none;
+ width:clamp(20px,1.65vw,30px);aspect-ratio:1;border:1px solid #ffe9ae;
+ background:linear-gradient(135deg,#a94524,#76270f);box-shadow:0 1px 4px #170b03b3
 }

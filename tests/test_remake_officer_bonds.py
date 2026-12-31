@@ -1143,3 +1143,18 @@ class Bonds(TestCase):
         self.assertEqual(draws + 1, s.rng.draws)
         self.assertEqual(self.score(951, 146), 92)
         self.assertEqual(self.score(951, 520), 47)
+
+
+class MarriageGains(TestCase):
+    def test_remarriage_does_not_erode_strong_bonds(self):
+        from types import SimpleNamespace
+        for kind in ('internal','treaty','seek','history'):
+            row=dict(parents=[520,815],kind=kind)
+            for initial in (20,50,80,98,100):
+                social=dict(month=2505,edges={})
+                state=SimpleNamespace(year=208,month=10,extension={'households':{'social':social}})
+                edge=rel._edge(social,520,815,value=initial)
+                rel.wedding(None,state,row)
+                self.assertEqual(rel.score(state,815,520),min(100,initial+10))
+                self.assertEqual(edge['delta'],min(10,100-initial))
+                self.assertEqual(edge['why'],'wedding')

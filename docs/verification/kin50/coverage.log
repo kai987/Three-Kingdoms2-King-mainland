@@ -1,0 +1,5 @@
+Locale samples: [('zh-Hant', {'roster': 995, 'pool': 459, 'names': 1141}), ('ja', {'roster': 1026, 'pool': 459, 'names': 1184})]
+Source symbols: 4145
+court-brush-jp 3185 mismatched original outlines/metrics 0 []
+court-inscription-text 3548 mismatched original outlines/metrics 0 []
+court-reading 3995 mismatched original outlines/metrics 0 []
