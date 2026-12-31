@@ -1459,9 +1459,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             dated_events.process(self,state)
             succession.process_ruler_death(self, state)
             succession_depositions.process(self, state)
-            if 'households' in state.extension:
-                from . import households
-                households.settle(self,state)
+        if 'households' in state.extension:
+            from . import households
+            households.settle(self,state)
         if diplomacy.modern(state):
             from . import diplomacy_envoys
             diplomacy_envoys.settle(self, state, advance=True)

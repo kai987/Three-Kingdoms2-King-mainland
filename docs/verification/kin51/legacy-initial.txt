@@ -1,0 +1,14 @@
+.......................................................F.....................
+======================================================================
+FAIL: test_existing_save_keeps_previous_opening_troops_on_load (test_remake_faction_counts.FactionOfficerCountTests.test_existing_save_keeps_previous_opening_troops_on_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_faction_counts.py", line 106, in test_existing_save_keeps_previous_opening_troops_on_load
+    self.assertEqual(before['catalog']['faction_resources']['wei']['troops'], 49553)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 49990 != 49553
+
+----------------------------------------------------------------------
+Ran 77 tests in 52.630s
+
+FAILED (failures=1)

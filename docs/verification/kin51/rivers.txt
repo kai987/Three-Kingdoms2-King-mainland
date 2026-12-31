@@ -1,0 +1,32 @@
+hutuo-1 滹沱河 · 繁峙至昌亭 2.1 3.15 1.5 ["831,198:879,168"]
+hutuo-2 滹沱河 · 繁峙至昌亭 2.55 3.825 1.5 ["831,198:879,168"]
+hutuo-3 滹沱河 · 繁峙至昌亭 3.0 4.5 1.5 ["831,198:879,168"]
+zhang-1 漳水 · 交漳口至昌亭 2.1 3.15 1.5 ["831,198:879,168"]
+zhang-2 漳水 · 交漳口至昌亭 2.55 3.825 1.5 ["831,198:879,168"]
+zhang-3 漳水 · 交漳口至昌亭 3.0 4.5 1.5 ["831,198:879,168"]
+Towns (pin,projected)
+xinxing (26, 299) (26.0, 299.0)
+changshan (327, 358) (327.9, 360.0)
+zhongshan (419, 264) (420.0, 263.7)
+dai (375, 8) (373.4, 2.7)
+yan (646, 12) (644.8, 12.7)
+bohai (749, 352) (747.0, 354.6)
+henei (149, 911) (142.0, 908.5)
+Screen point / nearest mapped reach / residual px / nearest river route px
+(108, 258) hutuo-1 11.3 354.9
+(184, 275) hutuo-2 6.8 280.9
+(297, 301) hutuo-2 5.5 176.4
+(414, 335) hutuo-3 4.8 92.8
+(483, 330) hutuo-3 9.6 56.0
+(598, 348) hutuo-3 9.1 10.4
+Screen point / nearest mapped reach / residual px / nearest river route px
+(252, 681) zhang-1 1.6 148.7
+(316, 687) zhang-1 0.2 100.7
+(393, 607) zhang-2 4.4 79.5
+(452, 534) zhang-2 8.5 50.8
+(520, 436) zhang-3 5.6 8.5
+(571, 371) zhang-3 0.8 21.4
+Referenced lane and voyages
+831,198:879,168 (420, 399, 595, 458)
+julu:hejian:river
+julu:zhangwu:river

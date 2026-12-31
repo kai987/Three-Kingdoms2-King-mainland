@@ -385,7 +385,10 @@ html[data-interface=oil]{
    box-shadow:inset 0 0 0 4px #14191570,inset 0 0 24px #15110b70
   }
   & #setup-summary .setup-ruler-portrait{border:0;background:#171c19}
-  & .setup-content{background:linear-gradient(180deg,#141612 20%,#191f1bef 72%,#271d14ca),#221911 url("assets/loading/history/record-183.webp") 56% center/cover}
+  & .setup-content{
+   border-block:6px solid #161b17;outline:1px solid #977343;outline-offset:-1px;
+   box-shadow:inset 0 0 0 1px #b68d4d50;
+   background:linear-gradient(180deg,#141612 20%,#191f1bef 72%,#271d14ca),#221911 url("assets/loading/history/record-183.webp") 56% center/cover}
   &>.actions #begin{background:linear-gradient(100deg,#4d170bb8,#a4401a80,#481b0acc),#8b3117 url("assets/loading/history/record-183.webp") 54% 5%/cover}
   &>.setup-fields label.field select{background-color:#e5c597;color:#28170f}
  }

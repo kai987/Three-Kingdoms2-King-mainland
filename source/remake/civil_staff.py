@@ -3,7 +3,8 @@
 Only committed game transactions call synchronization. Views and validation do
 not draw randomness, generate people, collect salaries or emit events.
 """
-from . import grain_rotation
+from . import grain_rotation, name_book
+from .name_book import SURNAMES as _SURNAMES, FIRST as _FIRST, LAST as _LAST
 from copy import deepcopy
 from dataclasses import replace
 from functools import lru_cache
@@ -52,9 +53,6 @@ _RECORD_FIELDS = {'id', 'name', 'portrait', 'specialty', 'profile', 'health',
                   'troops', 'experience', 'offered_month', 'expires_month'}
 _EMPLOYEE_FIELDS = _RECORD_FIELDS | {'city', 'owner', 'hired_month', 'paid_month',
                                     'unpaid_months', 'working', 'action_turn'}
-_SURNAMES = tuple('王李張劉陳楊黃趙吳周徐孫馬朱胡郭何高林羅鄭梁謝宋唐許韓馮鄧曹彭曾蕭田董袁潘于蔣蔡杜葉程魏蘇呂丁任沈姚盧姜崔鍾譚陸汪范金石廖賈夏韋傅方白孟康秦江尹薛閻段雷侯龍史陶黎賀顧毛郝龔邵萬錢嚴洪武莫孔向湯')
-_FIRST = tuple('文子仲公伯元明承景世德思正安永建成士志清廣俊紹興定昌守尚仁')
-_LAST = tuple('安平和明成良遠達信義謙寧恭敬賢章方直裕修勤慎誠敏通順泰寬宏忠')
 
 
 def month_index(state):
@@ -214,7 +212,7 @@ def _identity_template(seed, number, names, legacy, legacy_portrait, previous=Fa
         return random
 
     for _ in range(100):
-        name = _SURNAMES[draw() % len(_SURNAMES)] + _FIRST[draw() % len(_FIRST)] + _LAST[draw() % len(_LAST)]
+        name = name_book.recruit_name(draw(), draw(), draw())
         if name not in names:
             break
     else:

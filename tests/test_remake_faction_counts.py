@@ -13,6 +13,7 @@ from remake.campaign import SeedRng
 from remake import civil_staff
 from remake.officers import OFFICER_TROOP_CAP
 from remake.san14_opening_forces import OPENING_TROOPS
+from remake.san14_opening_posts import OPENING_POSTS, GUANDU_MA_TENG_POSTS
 from remake.session import CampaignSession,faction_officer_counts,faction_resources
 from remake import capital_openings
 from remake.starting_garrisons import mobilize_reserves
@@ -98,9 +99,13 @@ class FactionOfficerCountTests(unittest.TestCase):
 
     def test_existing_save_keeps_previous_opening_troops_on_load(self):
         path=ROOT/'game/data/campaigns/200-01.json'
-        previous=CampaignSession([path])
-        with patch.dict(OPENING_TROOPS, clear=True):
+        # Replay both earlier inputs. Posting Liu Fu at Hefei changes the
+        # pre-normalization reserve allocation even with troop targets off.
+        with patch.dict(OPENING_POSTS, {'mainland200-01': GUANDU_MA_TENG_POSTS}), \
+                patch.dict(OPENING_TROOPS, clear=True):
+            previous=CampaignSession([path])
             before=previous.command('new', dict(faction='wei', seed=2026), 0)
+            self.assertEqual(previous.game.state.cities['hefei'].owner, 'neutral')
         save=previous.export_save()
         self.assertEqual(before['catalog']['faction_resources']['yuan_shao']['troops'], 52892)
         self.assertEqual(before['catalog']['faction_resources']['wei']['troops'], 49553)
@@ -108,8 +113,10 @@ class FactionOfficerCountTests(unittest.TestCase):
         current=CampaignSession([path])
         current.load_save(save, 0)
         self.assertEqual(current.export_save(), save)
+        self.assertEqual(current.game.state.cities['hefei'].owner, 'neutral')
         self.assertEqual(current.view()['catalog']['faction_resources'], before['catalog']['faction_resources'])
         opening=current.command('new', dict(faction='wei', seed=2026), current.revision)['catalog']
+        self.assertEqual(current.game.state.cities['hefei'].owner, 'wei')
         self.assertEqual(opening['faction_resources']['yuan_shao']['troops'], 174000)
         self.assertEqual(opening['faction_resources']['wei']['troops'], 87000)
 

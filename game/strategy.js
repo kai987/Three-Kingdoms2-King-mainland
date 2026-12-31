@@ -564,7 +564,9 @@
     '<p>'+t('未入仕子女隨父家 · ','未仕官の子は父方へ・')+escape(ctx.city(row.custody))+'</p>':'';
    const chance=row.current_rate==null?'':t(' · 當前月受孕率 ',' · 現在の月間懐妊率 ')+row.current_rate/10+'%';
    const risk=row.loss_rate==null?'':' · '+t('本胎流產率 ','今回の流産率 ')+row.loss_rate/100+'%';
-   const due=row.due?' · '+t('預計出生 ','出産予定 ')+yearMonth(row.due)+risk:'';
+   const when=(month,phase=0)=>yearMonth(month)+['上旬','中旬','下旬'][phase];
+   const due=row.due?' · '+t('預計出生 ','出産予定 ')+when(row.due,row.due_phase)+risk:
+    row.recovery_until?' · '+t('可再受孕 ','再び妊娠可能 ')+when(...row.recovery_until):'';
    return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
     (row.secondary||row.promoted?t('側室','側室'):t('正妻','正妻'))+' · '+(row.opening?t('開局已有','開始時から'):yearMonth(row.start))+promotion+ended+chance+
     (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+generated+home+familyOrders(ctx,row)+
@@ -785,8 +787,8 @@
    t('每月基礎受孕率','月ごとの基本懐妊率')+'</th><th>'+t('整次妊娠流產率','妊娠1回あたりの流産率')+
    '</th></tr></thead><tbody>'+rates+'</tbody></table><p>'+
    (book.marriage_bond?t('親善度會調整每月受孕率。','親密度によって毎月の懐妊率が変わります。'):'')+
-   t(`自婚配當月起判定。受孕後第 ${book.loss_month} 個月只判定一次流產。流產後次月可再受孕。孕期 ${book.interval} 個月，無生育年齡上限。`,
-    `婚姻月から判定します。妊娠${book.loss_month}か月目に一度だけ流産の判定を行い、流産の翌月から再び妊娠できます。妊娠期間は${book.interval}か月で、出産年齢に上限はありません。`)+'</p><p>'+
+   t(`自婚配當月起判定。受孕後第 ${book.loss_month} 個月只判定一次流產。流產後次月可再受孕。孕期 280 天（${book.interval} 旬），產後滿兩個月（${book.recovery} 旬）才可再受孕。無生育年齡上限。`,
+    `婚姻月から判定します。妊娠${book.loss_month}か月目に一度だけ流産の判定を行い、流産の翌月から再び妊娠できます。妊娠期間は280日（${book.interval}旬）です。出産から2か月（${book.recovery}旬）後に再び妊娠できます。出産年齢に上限はありません。`)+'</p><p>'+
    (book.marriage_bond?t(`每名子女出生，夫妻親善 +${book.birth_affinity}。`,`子が生まれるごとに夫婦の親密度が${book.birth_affinity}上がります。`):'')+
    t(`君主的正妻或側室每生一名子女，生母忠誠 +${book.consort_loyalty}。多胞胎按人數計算，上限 100。未入仕者於入仕時補計。`,
     `君主の正室・側室は子1人につき忠誠が${book.consort_loyalty}上がります。多胎の場合は人数分を加算し、上限は100です。未仕官の母は仕官時に反映されます。`)+'</p><p>'+

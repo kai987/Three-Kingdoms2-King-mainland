@@ -89,13 +89,16 @@ class Households(unittest.TestCase):
                 return 1
             return seed(key)
         with patch.object(staff,'_seed',side_effect=hit), patch.object(self.game,'_city_occupancy',return_value=999):
-            for m in range(1,70):
-                state.year,month = divmod(family['month']+1,12)
-                state.month = month+1
+            for turn in range(1,208):
+                state.day += 10
+                if state.day > 30:
+                    state.year,month = divmod(family['month']+1,12)
+                    state.month = month+1
+                    state.day = 1
                 h.settle(self.game,state)
                 h.settle(self.game,state)
-                self.assertEqual(len(family['children']),m // 8)
-        self.assertEqual(len(draws),8)
+                self.assertEqual(len(family['children']),(turn + 6) // 34)
+        self.assertEqual(len(draws),6)
         self.assertTrue(all(h._child_record(self.game,state,k)['name'].startswith('诸葛') for k in family['children']))
         self.assertEqual(size,len(state.officers))
         h.validate(self.game,state)
@@ -104,7 +107,7 @@ class Households(unittest.TestCase):
         family['month'] -= 1
         with patch.object(staff,'_seed',side_effect=hit):
             h.settle(self.game,state)
-        self.assertEqual(len(draws),8)
+        self.assertEqual(len(draws),6)
         self.assertNotIn(248,h._busy(state))
 
     def test_adult_keeps_identity_waits_for_seat_and_can_inherit(self):
@@ -113,8 +116,8 @@ class Households(unittest.TestCase):
         pool = state.extension[h.FIELD]
         # Inject a pre-opening birth, then use the real enlistment and save path.
         pool['month'] -= 1
-        pool['couples'][0]['start'] -= 225
-        pool['couples'][0]['due'] = pool['month'] + 1
+        pool['couples'][0]['start'] -= 226
+        pool['couples'][0]['due'] = [pool['month'] + 1, 0]
         with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
             h.settle(self.game,state)
         key = next(iter(pool['children']))
@@ -213,8 +216,8 @@ class Households(unittest.TestCase):
             family=state.extension[h.FIELD]
             family['month']-=1
             couple=family['couples'][0]
-            couple['start']-=225
-            couple['due']=family['month']+1
+            couple['start']-=226
+            couple['due']=[family['month']+1, 0]
             couple['origin']=dict(plain=256,steppe=256,india=256,persia=256)
             with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
                 h.settle(self.game,state)

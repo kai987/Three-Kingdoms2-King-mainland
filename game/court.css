@@ -1680,10 +1680,8 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 body #inspector.setup-menu button.court-chapter[aria-pressed=true]{
  background:#702e20;border-color:#ffe39d;box-shadow:inset 0 0 0 2px #ffda86
 }
-/* A checked seal stays clear of the date and title at every width. */
-#inspector.setup-menu button.court-chapter[aria-pressed=true]::before{
- content:"✓";display:grid;place-items:center;color:#fff0bd;font:400 clamp(16px,1.3vw,24px)/1 system-ui,Unifont;
- position:absolute;z-index:2;top:7px;left:7px;pointer-events:none;
- width:clamp(20px,1.65vw,30px);aspect-ratio:1;border:1px solid #ffe9ae;
- background:linear-gradient(135deg,#a94524,#76270f);box-shadow:0 1px 4px #170b03b3
+/* Keep the scroll viewport inside the nine-slice frame, including its corners. */
+#inspector.setup-menu .setup-content{
+ border-block:18px solid transparent;
+ border-image:var(--court-rim) 34 / 18px
 }

@@ -280,8 +280,8 @@ class Council(unittest.TestCase):
         state=game.state
         family=state.extension[households.FIELD]
         family['month']-=1
-        family['couples'][0]['start']-=225
-        family['couples'][0]['due']=family['month']+1
+        family['couples'][0]['start']-=226
+        family['couples'][0]['due']=[family['month']+1, 0]
         with patch.object(households,'_age',return_value=30),patch.object(civil_staff,'_seed',return_value=1):
             households.settle(game,state)
         child, = family['children']

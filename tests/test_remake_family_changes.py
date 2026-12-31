@@ -168,7 +168,9 @@ class FamilyChanges(unittest.TestCase):
         self.restore()
         self.marry(439, 248)
         self.assertNotIn('due', self.rows[1])
-        self.advance(8)
+        self.advance(9)
+        self.s.day = 11
+        h.settle(self.g, self.s)
         self.assertEqual(
             len(self.pool['children']), h.birth_count(self.s.seed, father, 248, self.pool['month'])
         )
@@ -201,7 +203,7 @@ class FamilyChanges(unittest.TestCase):
         self.rows[0].pop('due', None)
         self.rows[0]['start'] -= 190
         self.pool['month'] -= 1
-        self.rows[0]['due'] = self.pool['month'] + 1
+        self.rows[0]['due'] = [self.pool['month'] + 1, 0]
         h.settle(self.g, self.s)
         key = next(iter(self.pool['children']))
         self.pool['children'][key]['birth'] -= 180
@@ -278,9 +280,9 @@ class FamilyChanges(unittest.TestCase):
         self.pool['version'] = 1
         del self.rows[0]['secondary']
         self.rows[0].pop('due', None)
-        self.rows[0]['start'] -= 9
+        self.rows[0]['start'] -= 10
         self.pool['month'] -= 1
-        self.rows[0]['due'] = self.pool['month'] + 1
+        self.rows[0]['due'] = [self.pool['month'] + 1, 0]
         h.settle(self.g, self.s)
         self.restore()
         key = next(iter(self.pool['children']))

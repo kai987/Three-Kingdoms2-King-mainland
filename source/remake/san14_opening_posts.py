@@ -48,11 +48,14 @@ WUWEI_COMPANIONS = {
 # https://zh.wikisource.org/wiki/後漢書/卷73
 WEI_YOU = 'san14-candidate-0196'
 GAO_ROU = 'san14-candidate-0253'
+LIU_FU = 'san14-candidate-0956'
+LIU_FU_SOURCE = 'https://zh.wikisource.org/zh-hant/三國志/卷15#劉馥'
+HEFEI_NOTE = '官渡劇本將建安五年劉馥入合肥、建立揚州州治的部署併入開局，任命確月待考。'
 OPENING_POSTS = {
     **{scenario: dict.fromkeys(people, 'wuwei') for scenario, people in WUWEI_COMPANIONS.items()},
     'mainland190-01': {**dict.fromkeys(EARLY_WUWEI, 'wuwei'), WEI_YOU: 'yan'},
     'mainland191-10': {**dict.fromkeys(EARLY_WUWEI, 'wuwei'), WEI_YOU: 'yan'},
-    'mainland200-01': GUANDU_MA_TENG_POSTS,
+    'mainland200-01': {**GUANDU_MA_TENG_POSTS, LIU_FU: 'hefei'},
     # The original places Gao Rou under Gao Gan at Jinyang.
     # https://wikiwiki.jp/sangokushi14/高柔
     'mainland202-06': {**dict.fromkeys(LATER_WUWEI, 'wuwei'), GAO_ROU: 'taiyuan'},
@@ -65,6 +68,9 @@ OPENING_POSTS = {
 
 def apply(data):
     """Revise new openings while keeping saved campaigns tied to the same catalog."""
+    hefei = data.get('city_history', {}).get('hefei')
+    if hefei:
+        hefei['detail'] = hefei['detail'].replace('200年正月開局先列空城，任命確月待考。', HEFEI_NOTE)
     posts = OPENING_POSTS.get(data['id'])
     if posts is None or data['officer_count'] < 1083:
         return
@@ -72,6 +78,13 @@ def apply(data):
     officers = {row['person_id']: row for row in data['initial_officers']}
     owners = data['initial_owners']
     governors = data.get('initial_governors', {})
+    if LIU_FU in posts:
+        # Model Liu Fu's wartime posting at scenario start. Transfer his
+        # existing command from Runan without adding a second garrison.
+        owners['hefei'] = 'wei'
+        governors['hefei'] = dict(person_id=LIU_FU, source=LIU_FU_SOURCE)
+        hefei['opening'].update(owner='wei', note=HEFEI_NOTE)
+        hefei['garrisons'] = [dict(person_id=LIU_FU, name='刘馥', basis='attested_expansion_post')]
     for person, city in posts.items():
         officer = officers[person]
         source = officer['city']

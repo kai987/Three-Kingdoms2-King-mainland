@@ -157,6 +157,11 @@ class HistoricalScenarioTests(unittest.TestCase):
         ma_chao = game.catalog.ids['san14-candidate-0769']
         self.assertEqual(game.state.extension['treasury']['cities']['anding']['governor'], ma_chao)
         self.assertEqual(session.preview_city('mainland200-01', 'anding')['city']['governor'], ma_chao)
+        liu_fu = game.catalog.ids['san14-candidate-0956']
+        preview = session.preview_city('mainland200-01', 'hefei')['city']
+        self.assertEqual(preview['governor'], liu_fu)
+        self.assertEqual(game.state.extension['treasury']['cities']['hefei']['governor'], liu_fu)
+        self.assertEqual([person['name'] for person in preview['officers']], ['刘馥'])
 
     def test_reviewed_frontline_rulers_have_support_without_emptying_other_cities(self):
         from remake.san14_opening_posts import WUWEI_COMPANIONS

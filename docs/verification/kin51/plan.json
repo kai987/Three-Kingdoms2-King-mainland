@@ -1,0 +1,11 @@
+{
+  "base":"e3efe45d2c01201a14766e86e1f945cfca610819",
+  "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "seed":2026,
+  "checks":["Delivery exactly 28 ten-day advances after conception at day 1, 11 or 21. No conception in the first six advances after birth even on remarriage. Single loss check per pregnancy. Repeated settlement and save/load do not duplicate births.",
+    "No missing glyphs from both bundled UI font stacks across the full generated name alphabet. Preserve identity order and regional names.",
+    "Only 200-01 changes opening ownership. Both core and world use Wei and Liu Fu at Hefei, once. Keep other campaign positions and starting resources unless derived.",
+    "No checkmark or weight change for selected scenario. Fixed frame does not scroll with faction selection in both skins. Check desktop and mobile.",
+    "Register 279-11 screenshot against city positions and water layers. Distinguish river widths from playable routes. Do not edit the physical GIS for a visibility question."
+  ]
+}

@@ -1,0 +1,5 @@
+Paired 60 unmatched 0 save changes [('200-01', 0), ('200-01', 1)]
+court-1440 height 708 fixed insets 18 18 changed pixels bounded by (7, 18, 365, 690)
+court-1440 height 708 fixed insets 18 18 changed pixels bounded by (7, 18, 365, 690)
+oil-1280 height 569 fixed insets 6 6 changed pixels bounded by (12, 6, 319, 563)
+oil-1280 height 569 fixed insets 6 6 changed pixels bounded by (12, 6, 319, 563)

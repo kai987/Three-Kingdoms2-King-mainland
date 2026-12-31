@@ -69,6 +69,12 @@ class Bonds(TestCase):
             h.settle(self.g, s)
             h.validate(self.g, s)
 
+    def deliver_midmonth(self):
+        self.state.day = 11
+        h.settle(self.g, self.state)
+        h.settle(self.g, self.state)
+        h.validate(self.g, self.state)
+
     def reload(self):
         saved = self.g.export_save(compact=True)
         self.g.load_save(saved, self.g.revision)
@@ -450,8 +456,8 @@ class Bonds(TestCase):
         self.city = 'wujun'
         self.order('marry', first=564, second=901)
         row = self.pool['couples'][0]
-        row['start'] -= 9
-        row['due'] = self.pool['month']
+        row['start'] -= 10
+        row['due'] = [self.pool['month'], 0]
         self.pool['month'] -= 1
         h.settle(self.g, self.state)
         self.assertNotIn(564, {p['key'] for p in h._candidates(self.g, self.state)})
@@ -882,7 +888,8 @@ class Bonds(TestCase):
         self.order('family_change', op='separate', pair=0)
         self.order('family_change', op='promote', pair=1)
         self.reload()
-        self.advance(8)
+        self.advance(9)
+        self.deliver_midmonth()
         a, b = (next(k for k, e in self.pool['children'].items() if e['pair'] == i) for i in (0, 1))
         self.assertEqual(self.edge(a, b)['kind'], 'sibling')
         self.assertEqual(self.edge(a, 520)['kind'], 'parent')
@@ -901,15 +908,15 @@ class Bonds(TestCase):
         self.order('marry', first=520, second=321, secondary=True)
         for union in self.pool['couples']:
             union['due'] = self.pool['month'] + 8
-        self.advance(7)
+        self.advance(9)
         for mother in (317, 321):
             self.state.officers[mother].loyalty = 60
             self.edge(520, mother)['value'] = 50
-        # June is outside the quarterly loyalty adjustment. Both deliveries
+        # Both deliveries occur after the monthly loyalty adjustment and
         # settle on the same pass. Replaying it must not repeat either credit.
         with patch.object(h, 'birth_count', side_effect=lambda seed, a, b, m: 2 if b == 317 else 3), \
                 patch.object(h, '_deliver', wraps=h._deliver) as deliveries:
-            self.advance()
+            self.deliver_midmonth()
             self.assertEqual(deliveries.call_count, 2)
             self.assertEqual(len(self.pool['children']), 5)
             for mother, amount in ((317, 10), (321, 15)):
@@ -925,10 +932,10 @@ class Bonds(TestCase):
                 self.start(owner)
                 self.order('marry', first=father, second=mother)
                 self.pool['couples'][0]['due'] = self.pool['month'] + 8
-                self.advance(7)
+                self.advance(9)
                 self.state.officers[mother].loyalty = 98
                 self.edge(father, mother)['value'] = 98
-                self.advance()
+                self.deliver_midmonth()
                 self.assertEqual(len(self.pool['children']), 1)
                 self.assertEqual(self.score(father, mother), 100)
                 self.assertEqual(self.state.officers[mother].loyalty, expected)
@@ -945,12 +952,12 @@ class Bonds(TestCase):
             mother, = self.pool['matches']
             self.pool['couples'][0]['due'] = self.pool['month'] + 8
             with patch.object(h, 'birth_count', return_value=1):
-                for _ in range(24):
+                for _ in range(28):
                     step(self.g)
                 self.assertNotIn(mother, self.state.officers)
                 self.assertEqual(self.pool['couples'][0]['loyalty_due'], 5)
                 self.reload()
-                for _ in range(48):
+                for _ in range(44):
                     step(self.g)
                 self.assertEqual(self.state.officers[mother].loyalty, 85)
                 self.assertNotIn('loyalty_due', self.pool['couples'][0])
@@ -975,7 +982,7 @@ class Bonds(TestCase):
         row.pop('due', None)
         with patch.object(h, '_age_at', return_value=46), patch.object(staff, '_seed', return_value=0):
             h._conceive(self.g, self.state, row, self.pool['month'])
-        self.assertEqual(row['due'], self.pool['month'] + 8)
+        self.assertEqual(row['due'], [self.pool['month'] + 9, 1])
 
     def test_same_turn_reconciliation_uses_current_affinity(self):
         self.start('wei')
