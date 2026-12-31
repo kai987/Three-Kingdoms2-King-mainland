@@ -49,7 +49,25 @@ for name in ('restore-base','restore'):
     for row in read(name):
         assert not row['errors'] and not row['repeat']['writes']
         assert not row['restore']['jobs'] and row['restore']['box'] and row['pan']['writes'] == 1
-assert not read('limits')['errors'] and len(read('limits')['rows']) == 27
+fixed, current = read('limits-fixed'), read('limits')
+assert not fixed['errors'] and not current['errors'] and len(current['rows']) == 27
+saved = set()
+for prev, now in zip(fixed['rows'], current['rows'], strict=True):
+    for key in ('width','height','dpr','x','y','z','view','label','camera','limited'):
+        assert prev[key] == now[key], (key, prev[key], now[key])
+    def total(row):
+        return sum((assets / name.removeprefix('/assets/map-426/')).stat().st_size for name in row['paths'])
+    if now['z'] in (20,24) and now['width'] in (390,1440):
+        assert now['paths'] and [p.replace('/mid/', '/') for p in now['paths']] == prev['paths']
+        assert all('/mid/' in p for p in now['paths']) and 0 < now['pixels'] <= 8
+        assert total(now) < total(prev) * .5 and 1250*1202 < 2498*2402 * .3
+        saved.add((now['width'], now['z']))
+        print('adaptive', now['width'], now['label'], total(prev), total(now))
+    else:
+        assert prev['paths'] == now['paths']
+    if now['z'] >= 32:
+        assert now['paths'] and all('/mid/' not in p for p in now['paths'])
+assert saved == {(w,z) for w in (390,1440) for z in (20,24)}
 g = read('gestures')
 assert not g['errors'] and len(g['rows']) == 12
 for mobile in (False, True):

@@ -34,7 +34,8 @@ assert.equal(url.hostname,'127.0.0.1');
     const zoom=Math.min(z,32);
     assert.equal(data.camera.zoom,zoom);assert.equal(data.label,zoom*100+'%');assert.equal(data.limited,zoom===32);
     assert.equal(new Set(data.paths).size,data.paths.length);
-    assert(data.paths.every(path=>path.includes('/mid/')===(zoom===12)));
+    const medium=zoom===12||((zoom===20||zoom===24)&&width!==2560);
+    assert(data.paths.every(path=>path.includes('/mid/')===medium));
     rows.push({width,height,dpr,x,y,z,...data});
     if(z===80)console.log(width,data.label,data.pixels,data.paths.length);
    }

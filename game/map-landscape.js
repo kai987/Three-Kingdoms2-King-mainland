@@ -594,12 +594,14 @@
  const tileWindows=new WeakMap();
  function gisTileDensity(svg,scale){
   const zoom=Math.round(Number(svg.dataset.zoom)*100);
-  if(zoom>=2000)return 16;
+  if(zoom>=3200)return 16;
   if(!(zoom>=1200)&&scale<5)return 0;
   const dpr=root?.devicePixelRatio||1;
   const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr)??scale*dpr;
-  // Permit up to 20% enlargement before paying for four times the pixels.
-  return pixels>8*1.2?16:8;
+  // A narrow panel may still be well below 8 px/unit at 24x. Keep its
+  // decoded tiles until the surface can show more detail. Before 20x
+  // allow 20% enlargement to limit churn during intermediate zooms.
+  return pixels>(zoom>=2000?8:8*1.2)?16:8;
  }
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
