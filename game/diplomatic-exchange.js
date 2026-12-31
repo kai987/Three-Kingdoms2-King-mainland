@@ -10,7 +10,7 @@
   gold:['金','金'],grain:['糧','兵糧'],treasure:['寶','宝']
  };
  const signed=x=>x>0?'+'+x:String(x);
- const roles={ruler:['君主','君主'],heir:['儲君','後継者'],close:['近親','近親'],kin:['宗室','一門'],adopted:['養子女','養子']};
+ const roles={ruler:['君主','君主'],heir:['儲君','後継者'],close:['近親','近親'],kin:['宗室','一門'],adopted:['養子女','養子'],sworn:['君主結義','君主の義兄弟']};
  function political(realm,a,b,bond,t,faction){
   const tie=Math.max(-15,Math.min(15,bond-50));
   const rank=a.standing-b.standing,merit=a.merit-b.merit;

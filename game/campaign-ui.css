@@ -176,9 +176,9 @@ html[data-interface=oil] body #dialog:has(>#strategy){
  & .council-groups{background:var(--lacquer)}
  & .council-groups button[aria-pressed=true]{background:linear-gradient(100deg,#652717,#903e27 62%,#692917);color:#ffefcd}
  & .strategy-stats{background:var(--jade-panel)}
- & .council-content button:not([data-tab],[aria-pressed=true],[aria-selected=true]):not(:disabled){background:var(--bronze);color:#f9e6bf;border:1px solid #a98658;box-shadow:none;text-shadow:none}
+ & .council-content button:not(.match-line,[data-tab],[aria-pressed=true],[aria-selected=true]):not(:disabled){background:var(--bronze);color:#f9e6bf;border:1px solid #a98658;box-shadow:none;text-shadow:none}
  & .council-content button[data-order=buy-grain]:not(:disabled){background:var(--council-selected)}
- & .council-content button:enabled:hover{filter:brightness(1.4)}
+ & .council-content button:enabled:hover:where(:not(.match-line)){filter:brightness(1.4)}
  & .council-content fieldset{border-color:#b28b54}
  & .council-content fieldset legend{color:#763a20;font-weight:700}
  & .dialog-actions{background:#ac774027}
@@ -417,11 +417,11 @@ html[data-interface=oil]{
 #dialog #strategy .fertility-rates tbody tr:nth-child(even){background:#90704712}
 #dialog #strategy .family-arrange{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #dialog #strategy .match-columns{
- grid-column:1/-1;display:grid;min-width:0;gap:12px;
+ grid-column:1/-1;display:grid;min-width:0;gap:12px;container:match-columns / inline-size;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,425px),1fr))
 }
 #dialog #strategy .match-picker{
- min-width:0;container-type:inline-size;align-self:start;border:1px solid #907047;
+ min-width:0;align-self:start;border:1px solid #907047;
  background:#fff5dbb8;color:#302616;font:500 16px/1.35 var(--ui)
 }
 #dialog #strategy .match-bar{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:8px;padding:6px}
@@ -449,6 +449,10 @@ body #dialog #strategy .council-content .match-picker button.match-line[aria-pre
  background:transparent;color:#302616;filter:none
 }
 #dialog #strategy .match-line small{font-size:.82em;color:inherit}
+#dialog #strategy .match-line .match-forecast{display:block;white-space:pre-line;font-variant-numeric:tabular-nums;color:#365b4d}
+#dialog #strategy .match-line .match-forecast[data-historical]{color:#883817;font-weight:700}
+#dialog #strategy .match-line[aria-pressed=true] .match-forecast{color:#ffe2a2}
+#dialog #strategy .child-forecast{flex:1 0 100%;font-variant-numeric:tabular-nums}
 body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=false]:hover{background:#cfab685e}
 body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=true]{
  background:#205047;color:#fff4d7;box-shadow:inset 4px 0 #edbd63
@@ -456,7 +460,7 @@ body #dialog #strategy .council-content .match-picker button.match-line[aria-pre
 #dialog #strategy .family-arrange [data-family-seat]{grid-column:1/-1;font-weight:700;color:var(--council-accent)}
 #dialog #strategy .family-arrange :is([data-family-hint],[data-family-seat],[data-family-preview]):empty{display:none}
 #dialog #strategy .family-arrange [data-order=marry]{grid-column:1/-1;justify-self:start}
-@container (max-width:410px){
+@container match-columns (max-width:412px){
  #dialog #strategy .match-picker .match-bar{grid-template-columns:minmax(0,1fr) auto}
  #dialog #strategy .match-bar strong{grid-column:1/-1}
  #dialog #strategy .match-picker .match-scroll{font-size:14px}

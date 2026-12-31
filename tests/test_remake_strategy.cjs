@@ -116,3 +116,24 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  assert.deepEqual(family.order(ctx,'bond_action',host,{dataset:{op:'visit'}}),
   {action:'bond_action',city:'xiapi',first:146,second:324,op:'visit'});
 }
+
+// Recommendations use historical identities in either direction, never current spouse names.
+{
+ const {expectedTalent,historicalPartners,comparePartners}=require('../game/strategy.js');
+ const matches=historicalPartners({people:[['a'],['b'],['c'],['d']],
+  edges:[['w',0,1,'W'],['w',0,2,'L'],['p',0,3,'W'],['w',3,0,'H']]});
+ assert.deepEqual([...matches.get('a')],['b','d']);
+ assert(matches.get('b').has('a'));
+ assert(!matches.has('c'));
+ assert.equal(historicalPartners(null).size,0);
+ assert.equal(expectedTalent(null,85),expectedTalent(85,50));
+ assert.equal(expectedTalent(1,1),5300);
+ assert.equal(expectedTalent(100,100),166400);
+ assert.equal(expectedTalent(30,85),128760);
+ assert.equal(expectedTalent(85,85),145070);
+ const list=[
+  [false,102,50,1],[true,90,50,2],[false,103,50,5],
+  [true,91,50,3],[false,102,51,9],[false,102,50,3]
+ ].map(([spouse,total,bond,ageGap],id)=>({id,spouse,total,bond,ageGap}));
+ assert.deepEqual(list.sort(comparePartners).map(r=>r.id),[3,1,2,4,0,5]);
+}

@@ -730,8 +730,7 @@
   return ctx.catalog.council.families.candidates.filter(p=>(!p.wife||(kind==='treaty'&&p.ruler&&p.used<p.limit))&&p.female!==person.female&&
    (p.owner===ctx.game.player)===(kind==='internal')&&p.surname!==person.surname&&
    (kind==='internal'||(person.dynasty&&(kind==='recruit'?p.recruit:p.dynasty)))&&
-   !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)))
-   .sort((a,b)=>(person.bonds?.[b.key]||0)-(person.bonds?.[a.key]||0)||Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
+   !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)));
  }
  function describePerson(ctx,p){
   return familyName(p)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
@@ -799,10 +798,42 @@
   const profile=game.officers[p.key]?.profile??p.profile;
   return matchStats.map(k=>profile?.[k]??null);
  }
+ // Match households.abilities: 100 aptitude outcomes × 17 independent offsets.
+ // Keep the numerator for sorting. Round only the displayed expectation.
+ const talentOutcomes=1700;
+ function expectedTalent(x,y){
+  const hi=Math.max(x??50,y??50),lo=Math.min(x??50,y??50);
+  const strong=hi<85?0:lo>=85?95:80;
+  const high=Math.floor((4*hi+lo+2)/5),normal=Math.floor((hi+lo+1)/2);
+  let sum=0;
+  for(let d=-8;d<=8;d++){
+   sum+=strong*Math.max(80,Math.min(100,high+d))+
+       (100-strong)*Math.max(1,Math.min(100,normal+d));
+  }
+  return sum;
+ }
+ function historicalPartners(data){
+  const index=new Map();
+  if(!data)return index;
+  function add(a,b){
+   if(!index.has(a))index.set(a,new Set());
+   index.get(a).add(b);
+  }
+  for(const [kind,i,j,source] of data.edges){
+   if(kind!=='w'||source==='L')continue;
+   const a=data.people[i][0],b=data.people[j][0];
+   add(a,b);add(b,a);
+  }
+  return index;
+ }
+ function comparePartners(a,b){
+  return Number(b.spouse)-Number(a.spouse)||b.total-a.total||b.bond-a.bond||a.ageGap-b.ageGap;
+ }
+ const estimated=n=>(n/talentOutcomes).toFixed(1);
  function matchPicker(t,name,social){
   const first=name==='first',title=first?t('我方人選','自勢力の候補'):t('婚配對象','相手の候補');
   const search=t('姓名、城池或勢力','名前・都市・勢力');
-  const sort=[['',first?t('本城優先','現在の都市順'):t('推薦順','おすすめ順')],['age',t('年齡 ↑','年齢 ↑')],
+  const sort=[['',first?t('本城優先','現在の都市順'):t('史實配偶優先','史実の配偶者優先')],['age',t('年齡 ↑','年齢 ↑')],
    ...[t('統率','統率'),t('武力','武力'),t('智力','知力'),t('政治','政治'),t('魅力','魅力')].map((label,i)=>[String(i),label+' ↓'])];
   if(!first&&social)sort.push(['bond',t('親善 ↓','親密度 ↓')]);
   return '<div class="match-picker" data-match-list="'+name+'"'+(first?'':' data-partners')+(!first&&social?' data-affinity':'')+'>'+
@@ -818,8 +849,8 @@
  function bindPicker(ctx,host,select){
   const {game,t}=ctx,box=select.closest('.match-picker'),social=ctx.catalog.council.families.social;
   const search=box.querySelector('input'),sort=box.querySelector('select'),body=box.querySelector('[data-matches]');
-  const showBond=select.name==='second'&&!!social;
-  let rows=[],selected;
+  const partner=select.name==='second',showBond=partner&&!!social;
+  let rows=[],items=[],selected;
   function sync(){
    selected?.setAttribute('aria-pressed','false');
    selected=body.children[select.selectedIndex];
@@ -833,15 +864,16 @@
   }
   function render(){
    const previous=select.value,query=search.value.trim().toLowerCase(),key=sort.value;
-   const items=rows.filter(row=>row.search.includes(query));
+   items=rows.filter(row=>row.search.includes(query));
    if(key)items.sort((a,b)=>key==='age'?a.p.age-b.p.age:key==='bond'?b.bond-a.bond:(b.values[key]??-1)-(a.values[key]??-1));
    box.querySelector('[data-count]').textContent=query?items.length+'/'+rows.length:items.length;
    select.innerHTML=options(items.map(r=>[r.p.key,r.description]));
    select.hidden=!items.length;
    if(items.some(r=>String(r.p.key)===previous))select.value=previous;
-   body.innerHTML=items.map(({p,name,place,values,bond,description})=>
+   body.innerHTML=items.map(({p,name,place,values,bond,description,forecast,spouse})=>
     '<button type="button" class="match-line" data-pick="'+escape(p.key)+'" aria-pressed="false" title="'+escape(description)+'">'+
-    '<span><b>'+escape(name)+'</b> <small>'+(p.female?'女':'男')+' · '+escape(place)+'</small></span>'+
+    '<span><b>'+escape(name)+'</b> <small>'+(p.female?'女':'男')+' · '+escape(place)+'</small>'+
+    (partner?'<small class="match-forecast"'+(spouse?' data-historical':'')+'>'+escape(forecast)+'</small>':'')+'</span>'+
     [p.age,...values,...(showBond?[bond]:[])].map(v=>'<span>'+escape(v??'—')+'</span>').join('')+'</button>').join('')||
      '<p>'+t('沒有符合條件的人選','該当する候補がいません')+'</p>';
    return previous!==select.value;
@@ -856,15 +888,33 @@
    // Show the highest-ranked matches without changing a still valid selection.
    body.parentElement.scrollTop=0;
   };
-  return {sync,set(list,person){
+  return {sync,current:()=>items[select.selectedIndex],set(list,person){
    search.value='';
+   if(partner){
+    // A different initiator must not keep a lower-ranked previous partner.
+    sort.value='';select.selectedIndex=-1;body.parentElement.scrollTop=0;
+   }
    const ownName=ctx.faction(game.player);
+   const parents=person&&matchValues(game,person);
+   const spouses=person&&(ctx.spouseIndex??=historicalPartners(root.GameLineageData)).get(person.identity);
    rows=list.map(p=>{
     const name=familyName(p),place=(p.owner===game.player?'':ctx.faction(p.owner)+' · ')+ctx.city(p.city);
     const bond=50+(person?.bonds?.[p.key]??0);
     const description=describePerson(ctx,p)+(showBond?t(' · 親善 ',' · 親密度 ')+bond:'');
-    return {p,name,place,values:matchValues(game,p),bond,description,search:[name,p.name,place,p.owner===game.player?ownName:''].join(' ').toLowerCase()};
+    const values=matchValues(game,p);
+    const row={p,name,place,values,bond,description,search:[name,p.name,place,p.owner===game.player?ownName:''].join(' ').toLowerCase()};
+    if(partner){
+     row.spouse=!!spouses?.has(p.identity);
+     row.ageGap=Math.abs(p.age-person.age);
+     row.projected=values.map((v,i)=>expectedTalent(parents[i],v));
+     row.total=row.projected.reduce((sum,n)=>sum+n,0);
+     row.forecast=(row.spouse?t('史實配偶','史実の配偶者')+'\n':'')+t('子女五維約 ','子の予想合計 ')+estimated(row.total);
+     row.description+=' · '+row.forecast.replace('\n',' · ');
+     row.search+=' '+row.forecast;
+    }
+    return row;
    });
+   if(partner)rows.sort(comparePartners);
    render();
   }};
  }
@@ -929,6 +979,15 @@
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
      return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+'<br>'+matchTitles.map((k,i)=>k+' '+(values[i]??'—')).join('　')+'</div></div>';
     }).join('');
+    const choice=partners.current();
+    if(b&&choice){
+     const report=document.createElement('div');
+     report.className='child-forecast';
+     report.textContent=t('子女五維預估合計 ','子の能力合計予測 ')+estimated(choice.total)+'　'+
+      matchTitles.map((key,i)=>key+' '+estimated(choice.projected[i])).join('　')+
+      t('　出生時依雙方當時能力另行抽取。','　出生時の両親の能力に基づき抽選します。');
+     host.querySelector('[data-family-preview]').append(report);
+    }
     const submit=host.querySelector('[data-order=marry]'),hint=host.querySelector('[data-family-hint]');
     submit.textContent=union.value==='secondary'?t('確認納妾 · 命令書 1','側室を迎える・命令書 1'):t('確認婚配 · 命令書 1','縁組を決定・命令書 1');
     host.querySelector('[data-negotiation]').hidden=true;
@@ -2312,7 +2371,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,firstShortage,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily,readReport,workStatus,impediments};
+ const api={fronts,firstShortage,expectedTalent,historicalPartners,comparePartners,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily,readReport,workStatus,impediments};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);
