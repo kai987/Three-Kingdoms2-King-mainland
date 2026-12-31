@@ -1,0 +1,5 @@
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1793:1 › Map 2.0 switches live topics without resetting the camera or changing saves (22.6s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1867:1 › Map 1.2 combines filtered routes and neutral city losses without changing saves (21.1s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1793:1 › Map 2.0 switches live topics without resetting the camera or changing saves (21.9s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1867:1 › Map 1.2 combines filtered routes and neutral city losses without changing saves (21.0s)
+  4 passed (1.5m)

@@ -24,7 +24,7 @@ class BrowserRuntimeTests(unittest.TestCase):
             for _ in range(5):
                 configure_game_process()
             self.assertEqual(setter.call_count, 2)
-            setter.assert_called_with(14000, 7, 9)
+            setter.assert_called_with(36000, 7, 9)
 
     def test_view_containers_do_not_alias_live_cargo_and_policies(self):
         from remake.view_transport import copy_json

@@ -1338,6 +1338,7 @@ def main():
               '/wasm/march_core.wasm': ('wasm/march_core.wasm', 'application/wasm'),
               '/wasm/THIRD-PARTY-LICENSES.txt': ('wasm/THIRD-PARTY-LICENSES.txt', 'text/plain; charset=utf-8'),
               '/wasm/manifest.json': ('wasm/manifest.json', 'application/json; charset=utf-8'),
+              '/map-layers.js': ('map-layers.js', 'text/javascript; charset=utf-8'),
               '/map-navigation.js': ('map-navigation.js', 'text/javascript; charset=utf-8'),
               '/layout.js': ('layout.js', 'text/javascript; charset=utf-8'),
               '/march-supply.js': ('march-supply.js', 'text/javascript; charset=utf-8'),

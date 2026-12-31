@@ -1,0 +1,123 @@
+{
+  "url": "local",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": false,
+      "disable": false,
+      "viewport": [
+        661,
+        629,
+        1
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "aligned": true,
+      "terrain": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
+      "cached": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196",
+      "network": [
+        "border",
+        "water"
+      ],
+      "hiddenRoads": true,
+      "hiddenInSvg": true,
+      "lossRestored": 142,
+      "tap": "henan",
+      "army": [
+        "road-trunk",
+        "water",
+        "ports",
+        "army"
+      ],
+      "pins": 142,
+      "switched": "court",
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": true,
+      "disable": false,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "aligned": true,
+      "terrain": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
+      "cached": "4bdd868494cd86bc4ba1b5835c90dd45701562d48a1caa1fb7cdf52c06920084",
+      "network": [
+        "border",
+        "water"
+      ],
+      "hiddenRoads": true,
+      "hiddenInSvg": true,
+      "tap": "henan",
+      "army": [
+        "road-trunk",
+        "water",
+        "ports",
+        "army"
+      ],
+      "pins": 142,
+      "switched": "court",
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": true,
+      "disable": true,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": false,
+      "layers": [],
+      "aligned": true,
+      "tap": "henan",
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": true,
+      "disable": false,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [],
+      "aligned": true,
+      "tap": "henan",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

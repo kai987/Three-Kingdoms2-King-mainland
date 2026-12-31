@@ -1,6 +1,6 @@
 """Granary v2. The disaster clock charges each class up to its peak exposure per turn."""
 from . import grain_rotation
-from copy import deepcopy
+from .view_transport import copy_json
 
 from . import food, industry, irrigation, regional_hazards, workforce
 from .errors import GameError
@@ -207,7 +207,7 @@ def settle(game, state):
 def service(state, key, batch=None):
     row = site(state, key)
     hp, fort = row.get('durability', 100), row.get('fort', 0)
-    result = dict(durability=hp, fort=fort, last=deepcopy(row.get('last', {})), busy=row.get('work') == state.turn)
+    result = dict(durability=hp, fort=fort, last=copy_json(row['last']) if 'last' in row else {}, busy=row.get('work') == state.turn)
     if result['busy'] or (hp == 100 and fort == 3):
         return result
     p = industry.pool(state)

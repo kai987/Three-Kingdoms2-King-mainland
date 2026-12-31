@@ -6,6 +6,8 @@ use serde_json::{json, Value};
 #[derive(Deserialize)]
 struct City {
     grain: u64,
+    // Optional for legacy batches with one common ceiling.
+    limit: Option<u64>,
     booked: u64,
     fixed: u32,
     safety: u64,
@@ -26,7 +28,8 @@ struct Batch {
 }
 
 fn meal(stock: u64, before: u64, harvest: u64, due: u64, limit: u64) -> (u64, u64) {
-    let available = (stock.min(limit) + before + harvest).min(limit);
+    // A damaged store blocks new arrivals but never confiscates existing excess.
+    let available = (stock + before + harvest).min(stock.max(limit));
     (available.saturating_sub(due), due.saturating_sub(available))
 }
 
@@ -34,6 +37,7 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
     if city.months.len() != (opening + city.receipts.len()) / 3 {
         return Err("Forecast month inputs differ from horizon".into());
     }
+    let limit = city.limit.unwrap_or(limit);
     let initial = city.grain.saturating_sub(city.booked);
     let mut stock = initial;
     let mut adverse = initial;
@@ -64,12 +68,12 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
         running += due as i64 - harvest as i64;
         reserve = reserve.max(running);
         let (settled, missing) = meal(stock, before.into(), harvest, due, limit);
-        stock = (settled + u64::from(after)).min(limit);
+        stock = (settled + u64::from(after)).min(settled.max(limit));
         if missing > 0 {
             zero.get_or_insert(index + 1);
         }
         let (low, deficit) = meal(adverse, before.into(), harvest - loss, due, limit);
-        adverse = (low + u64::from(after)).min(limit);
+        adverse = (low + u64::from(after)).min(low.max(limit));
         if deficit > missing && city.fixed > 0 {
             risk_day.get_or_insert(index + 1);
             extra_gap = (extra_gap + deficit - missing).min(u64::from(city.fixed));

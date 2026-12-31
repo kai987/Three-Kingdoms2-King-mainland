@@ -48,6 +48,8 @@ const {createJsonClient}=require('../game/march-worker.js');
  assert.deepEqual(call(forecast),[
   [0,10,8,100,[1,3],[[4,8,1,0],[0,6,0,3]]], [null,0,0,83,null,[]]
  ]);
+ const excess={...forecast.cities[0],limit:4,grain:20};
+ assert.deepEqual(call({...forecast,cities:[excess]}),[[null,10,5,0,null,[[4,8,0,12],[0,6,0,6]]]]);
  assert.throws(()=>call({...forecast,opening:3}),/opening installment/);
  // Equal-cost branches settle by city index. Identical parallel edges retain
  // catalog order. The return direction must have its own directed edge.

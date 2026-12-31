@@ -5,6 +5,7 @@ Opening metrics, monthly relative production and disaster links are explicit
 remake adaptations; see docs/city-development-rules.md. Reads never initialize
 the extension, debit stocks, or advance the campaign random generator.
 """
+from .view_transport import copy_json
 from copy import deepcopy
 from hashlib import sha256
 
@@ -957,9 +958,9 @@ def view(game, state, *, cost_cache=None):
         result['cities'][key] = dict(owner=city.owner, **{field: row[field] for field in result['limits']},
             **(dict(cropland=row['cropland'], land_cap=farmland.limit(game,key), grazing=farmland.GRAZING.get(key,0)) if 'cropland' in row else {}),
             garrison_spirit=max(0, row.get('garrison_spirit', 100)-epidemic_effects.spirit_penalty(state,key,city.owner)),
-            baseline=deepcopy(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),
+            baseline=copy_json(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),
             eligible_actors=actors, actor_quotes=quotes,
-            actions={kind: deepcopy(quotes[str(ident)][kind]) for kind, ident in best.items()},
+            actions={kind: copy_json(quotes[str(ident)][kind]) for kind, ident in best.items()},
             **production)
     return result
 

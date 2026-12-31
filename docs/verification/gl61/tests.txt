@@ -1,0 +1,16 @@
+...........................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 219 tests in 134.802s
+
+OK
+...............................................................
+----------------------------------------------------------------------
+Ran 63 tests in 116.367s
+
+OK
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

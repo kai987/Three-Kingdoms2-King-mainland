@@ -200,16 +200,19 @@ class TravelCampaign:
         # Filtered logistics graphs reference the same immutable catalog roads.
         # Cross the native/WASM boundary once for their directed, dated legs.
         batch = getattr(self, '_supply_search', None)
-        if batch_supply and batch is not None and 'dated_legs' not in adjoining and ai_core.enabled():
+        def warm_graph():
             dated = batch['legs'].setdefault(state.month, {})
             missing = [r for r in routes if id(r) not in dated]
             if missing:
-                checks = [(i, a, b, state.month) for i, r in enumerate(missing)
-                          for a, b in ((r['from'], r['to']), (r['to'], r['from']))]
-                legs = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=missing, checks=checks)
+                legs = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=missing,
+                                      both_directions_month=state.month)
                 for i, raw in enumerate(missing):
                     dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
             adjoining['dated_legs'] = dated
+            return dated
+
+        if batch_supply and batch is not None and 'dated_legs' not in adjoining and ai_core.enabled():
+            warm_graph()
         dated = adjoining.get('dated_legs')
         # Filtered transport graphs retain the catalog's raw leg identities.
         # Share only directed base quotes. Weather-adjusted time, eligibility,
@@ -223,11 +226,19 @@ class TravelCampaign:
         native_leg = shared is not None and ai_core.enabled()
 
         def prepared(raw, origin, destination):
+            nonlocal dated
             edge = raw['id'], origin, destination, profile
             if edge not in directions:
                 data = self.catalog.data
-                if dated is not None:
-                    leg = dated[id(raw)][origin]
+                # Reuse dated physical costs from a supply graph even
+                # across filters. Avoid pricing the whole atlas on sparse reads.
+                prices = dated
+                if prices is None and native_leg and profile is not None:
+                    prices = batch['legs'].get(state.month)
+                    if len(directions) >= 48 and (prices is None or id(raw) not in prices):
+                        prices = dated = warm_graph()
+                if prices is not None and id(raw) in prices:
+                    leg = prices[id(raw)][origin]
                 else:
                     key = id(raw), origin, destination, state.month
                     cached = shared.get(key) if shared is not None else None

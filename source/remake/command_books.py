@@ -97,9 +97,14 @@ def remaining(state, owner):
 
 def can_spend(state, owner, kind=1):
     amount = cost(kind)
-    return bool(owner != 'neutral' and owner in state.extension.get('command_books', {}).get('factions', {})
-                and owner not in state.extension.get('ended_factions', [])
-                and remaining(state, owner) >= amount)
+    if owner == 'neutral':
+        return False
+    # unspent already rejects missing or finished factions. For a zero-cost
+    # action distinguish these from a live faction with an empty ledger.
+    if not amount:
+        return (owner in state.extension.get('command_books', {}).get('factions', {})
+                and owner not in state.extension.get('ended_factions', []))
+    return remaining(state, owner) >= amount
 
 
 def require(state, owner, kind=1):

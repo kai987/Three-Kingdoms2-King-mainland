@@ -143,3 +143,25 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  surface.fire('wheel',{deltaY:50});n.destroy();assert.equal(frames.size,0);
  console.log('map SVG: wheel and pinch batching, tap, release and cancellation passed');
 }
+
+// The WebGL index never removes or reorders selectable city nodes. Endpoints
+// alone cannot decide visibility when a route crosses both sides of a view.
+{
+ const layers=require('../game/map-layers.js');
+ const box={x:20,y:20,width:15,height:10};
+ const parts=layers.segments('M0 25L50 25M41 23L47 25M-1,-1L-3,12');
+ assert.deepEqual(parts.filter(p=>layers.overlaps(p,box)).map(p=>p.d),['M0 25L50 25']);
+ assert.deepEqual(layers.segments('M0 2C1 0 2 0 1 2'),[{d:'M0 2C1 0 2 0 1 2'}]);
+ assert.ok(layers.contains(layers.frame(box),{...box,x:26}));
+ assert.ok(!layers.contains(layers.frame(box),{...box,x:40}));
+ let changes=0,hidden;
+ const node={dataset:{roadTown:'430 225 430 220'},toggleAttribute(name,v){
+  assert.equal(name,'data-off-map');changes++;hidden=v;
+ }};
+ const cull=layers.cityIndex({querySelectorAll:()=>[node]});
+ cull(box,4);cull(box,4);
+ assert.equal(hidden,true);assert.equal(changes,1);
+ cull({...box,x:425,y:215},4);
+ assert.equal(hidden,false);assert.equal(changes,2);
+ cull(null);assert.equal(changes,2);
+}
