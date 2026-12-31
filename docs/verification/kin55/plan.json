@@ -1,0 +1,14 @@
+{
+  "baseline":"2f218b804380c444808060534906847629df9ef1",
+  "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "branch":"codex/kin44",
+  "seed":2026,
+  "paired_openings":60,
+  "gate":[
+    "Caps 120, 8, 6, 4, 3, 2, 1 and 0 exclude the primary wife and do not stack",
+    "Read the current government, appointments, historical grants and alliance conditions once per candidate query",
+    "No more than one title or office scan per query, no stale quota after changes within a turn",
+    "All 30 starts on both maps, identical opening saves, RNG and marriages before and after querying, no missing pair",
+    "Compare UI and AI eligibility, test a full quota, promotion, demotion and diplomatic limits"
+  ]
+}

@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
 
-from . import (battle_command, clerk_pool, civil_staff as staff, command_books, diplomacy,
+from . import (battle_command, clerk_pool, civil_staff as staff, command_books, consort_limits, diplomacy,
                family_portraits as art, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
 from .name_book import GIVEN, child_name, surname as _surname
 from .officers import initialize_officer
@@ -254,14 +254,6 @@ def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=
     return entry
 
 
-def _capacity(state, key, leaders, officials):
-    if key in leaders:
-        return 8
-    if key in officials:
-        return 2
-    return int(type(key) is int or key in state.extension[FIELD]['children'])
-
-
 def _homes(state):
     result = {}
     for city in state.cities.values():
@@ -290,7 +282,8 @@ def _residence(state, union, homes, *, child=True):
     return home if home.owner == owner else homes.get(owner)
 
 
-def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations=None, local=False, hostile=None):
+def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations=None, local=False,
+                hostile=None, members=None):
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
     active = []
@@ -326,9 +319,13 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
     if away is None:
         away = game._march_ids(state)
     leaders = set(state.extension['leaders'].values())
-    officials = {battle_command.governor(state, key) for key in state.cities}
-    for post in state.extension.get('domestic', {}).get('factions', {}).values():
-        officials.update((post['civil'], post['military']))
+    limits = consort_limits.allowances(game, state)
+    if members is not None:
+        # A full household drops out of the picker but still needs its current
+        # quota in the family list, including after demotion or loss of office.
+        for key in wives | used.keys():
+            if key in members and members[key]['serving']:
+                members[key].update(used=used[key], limit=consort_limits.capacity(state, key, limits))
     dynasty = set()
     if local or ai_owners is not None:
         allowed = {state.player} if local else ai_owners
@@ -357,7 +354,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
             age = _age(game, state, key)
             if age < MIN_AGE[woman]:
                 continue
-            limit = 0 if woman else _capacity(state, key, leaders, officials)
+            limit = 0 if woman else consort_limits.capacity(state, key, limits)
             if key in wives and used[key] >= limit:
                 continue
             eligible_house = (ai_owners is None and key in dynasty and age >= AGE
@@ -1125,7 +1122,8 @@ def view(game, state):
         social['marriage_bond'] = MARRIAGE_BOND
         social['social']=officer_bonds.view(game,state,locations,away,previous=previous)
     hostile = diplomacy.active_conflicts(state)[1]
-    candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations, hostile=hostile))
+    candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations,
+                                  hostile=hostile, members=members))
     for p in candidates:
         if p['key'] in previous:
             p.update(previous=previous[p['key']], children=births[p['key']])
@@ -1340,7 +1338,9 @@ def validate(game, state):
             occupied.add(b)
             if row.get('secondary'):
                 used[a] += 1
-                valid(used[a] <= 8)
             else:
                 valid(a not in wives)
                 wives.add(a)
+    for husband, count in used.items():
+        if count > consort_limits.ROYAL:
+            valid(count <= consort_limits.register_ceiling(game, state, husband))

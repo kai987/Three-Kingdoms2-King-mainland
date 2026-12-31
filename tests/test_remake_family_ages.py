@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
-from remake import civil_staff as staff, households as h, operations, domestic
+from remake import civil_staff as staff, consort_limits, households as h, operations, domestic
 from remake.campaign import Campaign, Catalog
 from remake.errors import GameError
 
@@ -215,9 +215,97 @@ class FamilyAges(unittest.TestCase):
         with patch.dict(self.s.extension['leaders'],wei=321), patch.object(h.battle_command,'governor',return_value=None):
             self.assertNotIn(520,self.choices())
             h.validate(self.game,self.s)
-        self.assertEqual(h._capacity(self.s,1,set(),{1}),2)
-        self.assertEqual(h._capacity(self.s,1,set(),set()),1)
-        self.assertEqual(h._capacity(self.s,'clerk-000001',set(),set()),0)
+        self.assertEqual(consort_limits.capacity(self.s, 1, {}), 1)
+        self.assertEqual(consort_limits.capacity(self.s, 'clerk-000001', {}), 0)
+
+    def test_quota_uses_present_office_once_per_query_not_per_person(self):
+        # Cao Pi is a regular serving officer in this opening. Change his posts
+        # without advancing time and ensure none stack, even with a governorship.
+        key = 525
+        post = self.s.extension['domestic']['factions']['wei']
+        with patch.object(h.battle_command, 'governor', return_value=None) as governors, \
+                patch.object(consort_limits, 'allowances', wraps=consort_limits.allowances) as calls:
+            self.assertEqual(self.choices()[key]['limit'], 1)
+            self.assertEqual(calls.call_count, 1)
+            self.assertEqual(governors.call_count, len(self.s.cities))
+            post['specialists'] = {'farm':key, 'train':key}
+            self.assertEqual(self.choices()[key]['limit'], 2)
+            governors.return_value = key
+            self.assertEqual(self.choices()[key]['limit'], 3)
+            post['civil'] = key
+            self.assertEqual(self.choices()[key]['limit'], 4)
+            post['military'] = 520
+            self.assertEqual(self.choices()[520]['limit'], 8)
+            post['civil'] = None
+            self.assertEqual(self.choices()[key]['limit'], 3)
+            self.assertEqual(calls.call_count, 6)
+
+    def test_ceremonial_dress_and_pending_or_refused_accession_do_not_entitle_emperor(self):
+        def limit():
+            return consort_limits.allowances(self.game, self.s)[self.s.extension['leaders']['wei']]
+        self.s.year, self.s.month = 217, 10
+        self.assertEqual(limit(), 8)
+        self.s.year, self.s.month = 220, 10
+        self.assertEqual(limit(), 8)  # Cao Cao is still alive in this branch.
+        self.s.extension['leaders']['wei'] = 525
+        with patch.object(consort_limits.history_arc, 'view', return_value=[dict(kind='historical_arc_wei')]):
+            self.assertEqual(limit(), 8)
+        self.s.extension['historical_campaigns'] = {'historical_arc_wei':self.s.turn}
+        with patch.object(consort_limits.history_arc, 'decisions', return_value={'historical_arc_wei':'diverge'}):
+            self.assertEqual(limit(), 8)
+        with patch.object(consort_limits.history_arc, 'decisions', return_value={'historical_arc_wei':'record'}):
+            self.assertEqual(limit(), 120)
+
+    def test_emperor_primary_is_separate_and_121st_consort_is_rejected(self):
+        self.game = Campaign(Catalog(ROOT/'game/data/campaigns/221-07.json'))
+        self.game.command('new', dict(seed=2026, faction='wei', households=True), 0)
+        self.refresh()
+        home = self.s.cities['henan']
+        ruler = 525
+        def man(**mode):
+            return next((p for p in h._candidates(self.game, self.s, **mode) if p['key']==ruler), None)
+        a = man(local=True)
+        self.assertEqual(a['limit'], 120)
+        def seek(secondary):
+            match = h._seek(self.game, self.s, home, a)
+            h._couple(self.game, self.s, a, match, 'seek', secondary)
+        seek(False)
+        for _ in range(119):
+            seek(True)
+        for row in (man(local=True), man(ai_owners={'wei'}), man()):
+            self.assertEqual((row['wife'],row['used'],row['limit']), (True,119,120))
+        payload = dict(action='marry', city='henan', first=ruler, second=None, secondary=True)
+        self.game.command('strategy', payload, self.game.revision)
+        self.refresh()
+        self.restore()
+        self.assertIsNone(man(local=True))
+        self.assertIsNone(man(ai_owners={'wei'}))
+        self.assertIsNone(man())
+        summary = h.view(self.game,self.s)['members'][ruler]
+        self.assertEqual((summary['used'],summary['limit']), (120,120))
+        with self.assertRaises(GameError):
+            self.game.command('strategy', payload, self.game.revision)
+        self.assertEqual(len(self.pool['couples']), 121)
+        with patch.dict(self.s.extension['leaders'], wei=662):
+            h.validate(self.game, self.s)
+            self.assertIsNone(man(local=True))
+        home = self.s.cities['henan']
+        seek(True)
+        with self.assertRaises(ValueError):
+            h.validate(self.game, self.s)
+
+    def test_marquis_prince_and_accession_order(self):
+        def current():
+            return consort_limits.allowances(self.game, self.s)
+        self.assertEqual(current()[146], 6)  # Guan Yu
+        self.assertEqual(current()[662], 6)  # Zhang Liao
+        self.s.year, self.s.month = 217, 7
+        self.assertEqual(current()[515], 6)  # Cao Zhi, before the grant of a kingdom
+        self.s.year, self.s.month = 222, 4
+        self.s.extension['leaders']['wei'] = 525
+        self.assertEqual(current()[515], 8)
+        self.s.extension['leaders']['wei'] = 520
+        self.assertEqual(current()[515], 6)
 
     def test_same_surname_and_direct_lines_only(self):
         def candidate(i, surname, woman, ancestors, parents):

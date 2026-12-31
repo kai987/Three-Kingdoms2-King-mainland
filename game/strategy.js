@@ -543,6 +543,12 @@
   if(p.portrait||String(key).startsWith('clerk-'))return root.GameI18n.generatedName(p.name);
   return root.GameI18n.t(p.name);
  }
+ function consortCount(t,p){
+  if(p.female||p.limit==null||(!p.limit&&!p.used))return '';
+  const role=({120:t('天子','皇帝'),8:t('君主／諸王','君主・諸王'),6:t('公侯','公・侯'),
+   4:t('民政官／軍備官','民政官・軍備官'),3:'太守',2:'五職',1:t('在仕武將','仕官武将')})[p.limit];
+  return ' · '+(role?role+' ':'')+'側室 '+(p.used||0)+'/'+p.limit;
+ }
  function familyRows(ctx,book){
   const {t}=ctx;
   const parent=key=>{
@@ -567,7 +573,7 @@
    const when=(month,phase=0)=>yearMonth(month)+['上旬','中旬','下旬'][phase];
    const due=row.due?' · '+t('預計出生 ','出産予定 ')+when(row.due,row.due_phase)+risk:
     row.recovery_until?' · '+t('可再受孕 ','再び妊娠可能 ')+when(...row.recovery_until):'';
-   return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
+   return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(!row.ended&&!row.widowed?consortCount(t,book.members[a]):'')+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
     (row.secondary||row.promoted?t('側室','側室'):t('正妻','正妻'))+' · '+(row.opening?t('開局已有','開始時から'):yearMonth(row.start))+promotion+ended+chance+
     (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+generated+home+familyOrders(ctx,row)+
     row.children.map(k=>{
@@ -739,7 +745,7 @@
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
    (p.previous==='widowed'?ctx.t(' · 喪偶',' · 死別'):p.previous==='divorced'?ctx.t(' · 已離異',' · 離縁済み'):'')+
    (p.children?ctx.t(' · 子女 ',' · 子 ')+p.children:'')+
-   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':p.role==='sworn'?ctx.t(' · 君主結義',' · 君主の義兄弟'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':p.role==='sworn'?ctx.t(' · 君主結義',' · 君主の義兄弟'):'')+consortCount(ctx.t,p);
  }
  function civicFamily(ctx){
   const {game,t}=ctx,trial=game.extension?.civic_affairs;
@@ -781,7 +787,9 @@
    (book.marriage_bond?t(`本勢力婚配、再婚與復婚均需親善至少 ${book.marriage_bond}，無須等待。`,`勢力内の結婚・再婚・復縁には親密度 ${book.marriage_bond} 以上が必要です。待機期間はありません。`):'')+
    t('本勢力由你安排。其他勢力每年按財政、空位與命令書安排配婚、招親或納妾，欠俸或缺糧時暫緩。','自勢力の縁組は手動です。他勢力は毎年、財政・空き枠・命令書に応じて縁組、配偶者探し、側室の迎え入れを行います。俸給の滞納中や食糧難の時は見送ります。')+'</p><p>'+
    t('同姓、直系與兄弟姊妹不可婚配。異姓表親等旁系可聯姻。婚後不必同城。','同姓、直系、きょうだいは対象外です。別姓のいとこなど傍系とは縁組でき、同じ都市にいる必要はありません。')+'</p><p>'+
-   t('已有正妻者可按身份納妾。君主 8 人，太守、民政官和軍備官 2 人，其他在仕武將 1 人。普通文吏與未入仕者不可納妾。','正妻がいる君主は8人、太守・民政官・軍備官は2人、他の仕官済み武将は1人まで側室を迎えられます。一般の文吏と未仕官者は対象外です。')+'</p><p>'+
+   t('有正妻後方可納妾，正妻不占名額。天子 120 人，諸王及其他勢力君主 8 人，郡公、封侯者 6 人。','正室を迎えると側室を持てます。正室は定員外です。皇帝は120人、諸王とその他の君主は8人、郡公・侯は6人までです。')+'</p><p>'+
+   t('官品按現職折算。一、二品（民政官、軍備官）4 人，三、四品（太守）3 人，五、六品（五職專官）2 人，七、八品（其他在仕武將）1 人。無官職的普通文吏與未入仕者不可納妾。','役職を官品に換算します。一・二品（民政官・軍備官）は4人、三・四品（太守）は3人、五・六品（五職専任）は2人、七・八品（他の仕官武将）は1人までです。無役の一般文吏と未仕官者は側室を迎えられません。')+'</p><p>'+
+   t('兼任時只取最高名額。降職後保留現有婚姻，達到或超過上限時不可再納妾。','兼任時は最大の定員を適用します。降任後も婚姻は維持され、定員以上の間は新たな側室を迎えられません。')+'</p><p>'+
    t('生育機率（遊戲設定）','妊娠・出産の確率（ゲーム設定）')+'</p>'+
    '<table class="fertility-rates"><thead><tr><th>'+t('受孕年齡','妊娠時の年齢')+'</th><th>'+
    t('每月基礎受孕率','月ごとの基本懐妊率')+'</th><th>'+t('整次妊娠流產率','妊娠1回あたりの流産率')+
@@ -985,7 +993,7 @@
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
      const o=game.officers[p.key],values=matchValues(game,p);
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
-     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+'<br>'+matchTitles.map((k,i)=>k+' '+(values[i]??'—')).join('　')+'</div></div>';
+     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+consortCount(t,p)+'<br>'+matchTitles.map((k,i)=>k+' '+(values[i]??'—')).join('　')+'</div></div>';
     }).join('');
     const choice=partners.current();
     if(b&&choice){
