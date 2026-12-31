@@ -17,12 +17,12 @@ from . import households as h
 from . import officer_bonds as bonds
 
 
-def decision(state, row, offers, status, owner):
+def decision(state, row, offers, owner, *, ruler, senior):
     """Protect pregnancies and stable political connections. No duration limits."""
     if "due" in row:
         return
     bond = bonds.score(state, *row["parents"])
-    if "promote" in offers and bond >= (80 if status == 8 else 72):
+    if "promote" in offers and bond >= (80 if ruler else 72):
         return "promote"
     if "break_treaty" in offers:
         other = offers["break_treaty"]["other"]
@@ -32,9 +32,9 @@ def decision(state, row, offers, status, owner):
             return "break_treaty"
     elif "dismiss" in offers and bond <= 28:
         return "dismiss"
-    elif "repudiate" in offers and status >= 2 and bond <= 12:
+    elif "repudiate" in offers and senior and bond <= 12:
         return "repudiate"
-    elif "separate" in offers and bond <= (20 if status >= 2 else 30):
+    elif "separate" in offers and bond <= (20 if senior else 30):
         return "separate"
 
 
@@ -70,7 +70,8 @@ def _change(game, state, owners, danger):
         if not h._active(state, row):
             continue
         offers = h._changes(state, row, index, owner=owner)
-        op = decision(state, row, offers, h._capacity(state, a, leaders, officers), owner)
+        # Experience, kinship and inherited slots never raise divorce pressure.
+        op = decision(state, row, offers, owner, ruler=a in leaders, senior=a in leaders or a in officers)
         if not op:
             continue
         gold, grain = fiscal.floors(state, city, gold=offers[op]["gold"])
@@ -97,7 +98,7 @@ def _friends(game, state, eligible, danger):
     data = bonds.graph(state)
     absent = game._march_ids(state)
     married = bonds._married(state)
-    students = {e["b"] for e in data["edges"].values() if e["kind"] == "mentor" and h._alive(state, e["a"])}
+    can_adopt = bonds.adoption_rules(state)
     best = {}
     for city in state.cities.values():
         owner = city.owner
@@ -112,7 +113,6 @@ def _friends(game, state, eligible, danger):
         if len(ready) > 16:
             start = (state.year * 13) % len(ready)
             ready = (ready[start:] + ready[:start])[:16]
-        ages = {k: civil_staff.person_age(game, state, k, civil_staff.month_index(state)) for k in ready}
         for a, b in combinations(ready, 2):
             edge = bonds.pair(a, b)
             score = bonds.score(state, a, b)
@@ -126,16 +126,11 @@ def _friends(game, state, eligible, danger):
                 op, rank = "gift", 0
             elif peer and score >= 65:
                 op, rank = "sworn", 1
-            elif (
-                peer
-                and score >= 50
-                and b not in students
-                and first.profile.intellect >= second.profile.intellect + 10
-                and ages[a]
-                and ages[b]
-                and ages[a] >= ages[b] + 5
-            ):
-                op, rank = "mentor", 2
+            elif peer and score >= 50 and can_adopt(a, b):
+                op, rank = "adopt", 2
+            elif peer and score >= 50 and can_adopt(b, a):
+                a, b = b, a
+                op, rank = "adopt", 2
             elif score < 65:
                 op, rank = "visit", 3
             else:
@@ -147,7 +142,8 @@ def _friends(game, state, eligible, danger):
     for owner in sorted(best):
         _, city, a, b, op = best[owner]
         bonds.order(game, state, city, dict(action="bond_action", city=city.id, first=a, second=b, op=op))
-        state.extension["civic_affairs"]["counts"][op] += 1
+        counts = state.extension["civic_affairs"]["counts"]
+        counts[op] = counts.get(op, 0) + 1
 
 
 def review(game, state):

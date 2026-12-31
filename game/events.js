@@ -1658,6 +1658,32 @@
    image.onerror=unavailable;
    if(image.complete&&!image.naturalWidth)unavailable();
   }
+  // Only the visible, automatically presented observer event owns a timer.
+  // Retain its deadline across language changes and disarm before advancing.
+  const clock=options.clock||root;
+  let countdown=null;
+  function stopCountdown(){
+   if(countdown)clock.clearTimeout(countdown.timer);
+   countdown=null;
+  }
+  function startCountdown(rows){
+   const label=modal.querySelector('[data-event-countdown]');
+   const deadline=countdown?.rows===rows?countdown.deadline:clock.performance.now()+10000;
+   stopCountdown();
+   const entry=countdown={rows,deadline};
+   function tick(){
+    if(countdown!==entry)return;
+    if(!modal.open||active!==rows||historyMode||disposed){stopCountdown();return;}
+    const remaining=deadline-clock.performance.now();
+    if(remaining<=0){advance();return;}
+    const seconds=Math.ceil(remaining/1000);
+    label.textContent=queue.length?text(seconds+' 秒後下一則',seconds+'秒後に次へ'):
+     text(seconds+' 秒後自動關閉',seconds+'秒後に閉じる');
+    entry.timer=clock.setTimeout(tick,remaining-(seconds-1)*1000);
+    entry.timer?.unref?.();
+   }
+   tick();
+  }
   function render(rows=active){
    if(!rows||!modal||disposed)return;
    const row=rows[0],count=rows.length>1?text(` · 共${rows.length}項`,` · ${rows.length}件`):'';
@@ -1667,6 +1693,7 @@
     ? `<button class="primary" data-event-visit autofocus>${text('前往隆中拜訪','隆中へ訪ねる')}</button>` : '';
    const settlement=options.onSettlement&&!historyMode&&row.kind==='luzon_landing'&&view?.catalog?.southern_mission?.stage==='offer'
     ? `<button class="primary" data-event-settlement>${text('查看呂宋築城計畫','ルソンの築城計画を確認')}</button>`:'';
+   const timed=!historyMode&&view?.game?.player==='observer';
    const kicker=historyMode?text('事件回顧','出来事の記録'):`${text('戰役事件','戦役の出来事')} · ${shown}/${total}`;
    const voyage=row.kind==='historical_wu_southern_mission'||Object.hasOwn(embassy,row.kind)
     ?`<button type="button" data-embassy-map>${text('使團航線','使節の航路')}</button>`:'';
@@ -1685,7 +1712,7 @@
    const title=escape(eventTitle(row))+escape(count);
    modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}">
     <header class="event-heading">
-     <p class="event-kicker">${escape(kicker)}</p><h2 id="event-title">${title}</h2>
+     <p class="event-kicker">${escape(kicker)}${timed?'<span role="timer" data-event-countdown></span>':''}</p><h2 id="event-title">${title}</h2>
      <p class="event-date">${eventDate(row)}${cities?`<span class="event-location"> · ${escape(cities)}</span>`:''}</p>
     </header>
     <div class="event-art event-art-scene">
@@ -1733,6 +1760,7 @@
    }
    const skip=modal.querySelector('[data-event-skip]');if(skip)skip.onclick=clear;
    show(visit?'[data-event-visit]':settlement?'[data-event-settlement]':'[data-event-next]');
+   if(timed)startCountdown(rows);
   }
   function harvestEffects(row){
    if(row.kind!=='city_harvest')return '';
@@ -1785,8 +1813,8 @@
    active=queue.shift();shown++;render();return true;
   }
   function requestPump(){if(disposed||scheduled)return;scheduled=true;schedule(pump);}
-  function closeModal(){if(modal?.open)modal.close();}
-  function advance(){if(queue.length){active=queue.shift();shown++;render();}else{active=null;closeModal();}}
+  function closeModal(){stopCountdown();if(modal?.open)modal.close();}
+  function advance(){stopCountdown();if(queue.length){active=queue.shift();shown++;render();}else{active=null;closeModal();}}
   function clear(){queue=[];active=null;historyMode=false;historyRow=null;closeModal();}
   function observe(next,{baseline=false,newGame=false}={}){
    const nextKey=campaignKey(next),rows=eventRows(next),latest=rows.at(-1)?.id||0;view=next;refreshHistoryLabel();
@@ -1815,12 +1843,13 @@
   function onCancel(event){
    if(closePanorama()){event.preventDefault();return;}
    if(historyMode){if(historyRow){event.preventDefault();backToHistory();}return;}
-   queue=[];active=null;
+   stopCountdown();queue=[];active=null;
   }
   // Native close events are dispatched later. A previous close must not erase
   // a fresh history/new-game queue created before that event reaches us.
   function onClose(){
    if(modal?.open)return;
+   stopCountdown();
    if(historyMode){historyMode=false;historyRow=null;doc?.querySelector?.('#event-history')?.focus?.();}
    else if(active){active=null;queue=[];}
    requestPump();

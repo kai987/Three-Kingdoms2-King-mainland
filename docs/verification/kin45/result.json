@@ -1,0 +1,55 @@
+{
+  "primary": {
+    "openings": 58,
+    "comparisons": 20654,
+    "blood": 1343,
+    "added": {
+      "close": 358,
+      "kin": 269,
+      "adopted": 4
+    },
+    "missing_after": 0,
+    "unexpected": 0,
+    "previous_roles_lost": 0,
+    "distinct_blood_fixes": 51,
+    "adoption_fixes": [
+      [
+        "丁原",
+        "吕布"
+      ]
+    ]
+  },
+  "supplement": {
+    "openings": 2,
+    "comparisons": 210,
+    "blood": 4,
+    "added": {
+      "kin": 2
+    },
+    "missing_after": 0,
+    "unexpected": 0,
+    "previous_roles_lost": 0,
+    "distinct_blood_fixes": 1,
+    "adoption_fixes": []
+  },
+  "all": {
+    "openings": 60,
+    "comparisons": 20864,
+    "blood": 1347,
+    "added": {
+      "close": 358,
+      "kin": 271,
+      "adopted": 4
+    },
+    "missing_after": 0,
+    "unexpected": 0,
+    "previous_roles_lost": 0,
+    "distinct_blood_fixes": 52,
+    "adoption_fixes": [
+      [
+        "丁原",
+        "吕布"
+      ]
+    ]
+  }
+}

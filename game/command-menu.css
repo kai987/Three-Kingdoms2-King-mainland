@@ -158,7 +158,8 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .bond-arrange output { flex-basis:100%; }
 #strategy .bond-list { list-style:none; padding:0; max-height:16em; overflow:auto; }
 #strategy .bond-list li:not([hidden]) { display:flex; flex-wrap:wrap; gap:.4em 1em; align-items:center; padding:.45em; border-bottom:1px solid #94744880; }
-#strategy .bond-list li strong { color:#f9d28a; }
+#dialog #strategy .bond-list li strong { color:#633419;font-weight:500;text-shadow:none }
+#dialog #strategy .bond-list li small { color:#493621;text-shadow:none }
 #strategy .bond-list small { margin-inline-start:auto; }
 #strategy .family-changes { display:flex; flex-wrap:wrap; gap:.55em; padding:.5em 0; }
 #strategy .family-changes button { white-space:normal; max-width:100%; }

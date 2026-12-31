@@ -98,6 +98,9 @@ for(const [id,runs] of Object.entries(GameShores.riverStrokes)){
 // 735 and 952 remain on the water and are shared by Shouchun and Lujiang.
 assert.equal(spans.size,contract.riverInterfaces);
 assert(!spans.has(409));
+for(const id of [364,936])assert.deepEqual(spans.get(id).land,[]);
+for(const id of [331,332])assert.equal(GameShores.riverStrokes[id].at(-1)[1],GameShores.arcs[id].length/2-1);
+for(const id of [363,935])assert.equal(GameShores.riverStrokes[id][0][0],0);
 assert.equal(Object.values(GameShores.riverStrokes).filter(rows=>rows.some(r=>r[2].includes("980,412:945,381"))).length,2);
 assert(!spans.has(72)); // non-navigable Yalu
 assert.equal(spans.get(400).land.length,0);

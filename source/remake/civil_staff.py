@@ -3,7 +3,8 @@
 Only committed game transactions call synchronization. Views and validation do
 not draw randomness, generate people, collect salaries or emit events.
 """
-from . import grain_rotation
+from . import grain_rotation, name_book
+from .name_book import SURNAMES as _SURNAMES, FIRST as _FIRST, LAST as _LAST
 from copy import deepcopy
 from dataclasses import replace
 from functools import lru_cache
@@ -52,9 +53,6 @@ _RECORD_FIELDS = {'id', 'name', 'portrait', 'specialty', 'profile', 'health',
                   'troops', 'experience', 'offered_month', 'expires_month'}
 _EMPLOYEE_FIELDS = _RECORD_FIELDS | {'city', 'owner', 'hired_month', 'paid_month',
                                     'unpaid_months', 'working', 'action_turn'}
-_SURNAMES = tuple('王李張劉陳楊黃趙吳周徐孫馬朱胡郭何高林羅鄭梁謝宋唐許韓馮鄧曹彭曾蕭田董袁潘于蔣蔡杜葉程魏蘇呂丁任沈姚盧姜崔鍾譚陸汪范金石廖賈夏韋傅方白孟康秦江尹薛閻段雷侯龍史陶黎賀顧毛郝龔邵萬錢嚴洪武莫孔向湯')
-_FIRST = tuple('文子仲公伯元明承景世德思正安永建成士志清廣俊紹興定昌守尚仁')
-_LAST = tuple('安平和明成良遠達信義謙寧恭敬賢章方直裕修勤慎誠敏通順泰寬宏忠')
 
 
 def month_index(state):
@@ -214,7 +212,7 @@ def _identity_template(seed, number, names, legacy, legacy_portrait, previous=Fa
         return random
 
     for _ in range(100):
-        name = _SURNAMES[draw() % len(_SURNAMES)] + _FIRST[draw() % len(_FIRST)] + _LAST[draw() % len(_LAST)]
+        name = name_book.recruit_name(draw(), draw(), draw())
         if name not in names:
             break
     else:
@@ -394,6 +392,13 @@ def _leadership(state, number):
     return NEUTRAL - 10 + _seed(f'local-command:{state.seed}:{number}') % 21
 
 
+def complete_profile(state, number, person):
+    """The same deterministic command rating for clerk offers and generated matches."""
+    if 'politics' in person['profile'] and 'gender' in person:
+        person['profile']['leadership'] = _leadership(state, number)
+    return person
+
+
 def new_candidate(campaign, state, site, rates=None):
     pool = state.extension['civil_staff']
     number = pool['next_id']
@@ -408,8 +413,7 @@ def new_candidate(campaign, state, site, rates=None):
         person = households.recruit(campaign, state, number, site, rates[0])
     else:
         person = _recruit_record(campaign, state, number, site)
-    if 'politics' in person['profile'] and 'gender' in person:
-        person['profile']['leadership'] = _leadership(state, number)
+    complete_profile(state, number, person)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
@@ -954,8 +958,18 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             raise ValueError('Civil staff gender field')
         if any(person.get(k) != v for k, v in expected.items() if k != 'profile'):
             raise ValueError('Civil staff generated identity/profile')
-        if (isinstance(person['profile'], dict) and 'leadership' in person['profile']
-                and 'birth_month' not in person and 'match_birth' not in person and 'gender' in person):
+        if 'match_birth' in person:
+            # Old matches lack exactly the command rating. Accept only that
+            # reproducible profile, then upgrade it in the existing load pass.
+            if allow_legacy_profiles and person['profile'] == expected['profile']:
+                complete_profile(state, number, expected)
+                if 'leadership' in expected['profile']:
+                    migrations.append((person, expected['profile']))
+                    expected['profile'] = person['profile']
+            else:
+                complete_profile(state, number, expected)
+        elif (isinstance(person['profile'], dict) and 'leadership' in person['profile']
+              and 'birth_month' not in person and 'gender' in person):
             expected['profile']['leadership'] = _leadership(state, number)
         if person['profile'] != expected['profile']:
             # Localisation and both portrait generations share the same numeric

@@ -42,6 +42,45 @@ assert.equal(get(521).mates.get(pid(164))[0].rank,'side');
 assert.equal(get(521).mates.get(pid(816))[0].rank,'promoted');
 assert.equal(get(952).mates.get(pid(163))[0].rank,'side');
 assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
+{
+ const ding='historical-lady-ding';
+ const spouses=[...get(521).mates.values()].map(ties=>ties.at(-1).start??Infinity);
+ assert(spouses.every((date,i)=>!i||spouses[i-1]<=date));
+ const book={social:{edges:{'11|7':{a:7,b:11,kind:'former'}}},couples:[]};
+ const state={officers:{7:{person_id:pid(521),runtime_id:7},11:{person_id:ding,runtime_id:11}},
+              extension:{households:book}};
+ const status=()=>{
+  const g=graph(data,{},state);
+  const husband=g.people.get(pid(521)),wife=g.people.get(ding);
+  return role({group:'mates',ties:husband.mates.get(ding)},wife,husband);
+ };
+ assert.equal(status(),'前妻');
+ book.couples.push({parents:[7,11],start:2500,secondary:false});
+ assert.equal(status(),'正妻');
+}
+{
+ // The daughter's given name is traditional. The parentage is attested in Sanguozhi 36.
+ const father=pid(147),daughter=pid(157),guanSuo=pid(162);
+ function checkPair(tree){
+  const girl=tree.people.get(daughter);
+  assert.equal(girl.father,father);
+  assert.equal(girl.mother,undefined);
+  for(const [from,to,group,label] of [[father,daughter,'down','女兒'],[daughter,father,'up','父親']]){
+   const nodes=layout(tree,from).nodes.filter(n=>n.id===to);
+   assert.equal(nodes.length,1);
+   assert.equal(nodes[0].group,group);
+   assert.equal(role(nodes[0],tree.people.get(to),tree.people.get(from)),label);
+  }
+ }
+ checkPair(index);
+ assert(!get(147).down.has(guanSuo));
+ const campaign=(...ids)=>graph(data,{}, {officers:ids.map(person_id=>({person_id}))});
+ const family=campaign(father,daughter,guanSuo);
+ checkPair(family);
+ assert(family.people.get(father).down.has(guanSuo));
+ assert(!campaign(father).people.has(daughter));
+ assert(!campaign(daughter).people.has(father));
+}
 delete globalThis.GameI18n;
 assert(get(521).up.has('@曹嵩'));
 assert(get(673).up.has('@陳紀（潁川）'));
@@ -59,9 +98,21 @@ assert(layout(index,pid(952)).nodes.some(n=>n.id==='@劉雄'&&n.row===-2));
 assert(layout(index,pid(345)).nodes.some(n=>n.id==='@司馬鈞'&&n.row===-6));
 assert(!get(162).mates.has(pid(825))); // Literary marriage is not historical evidence.
 for(const key of index.people.keys()){
- const {nodes,links}=layout(index,key);
+ const {nodes,links,siblingGroups}=layout(index,key);
  assert.equal(new Set(nodes.map(n=>n.id)).size,nodes.length,key);
  assert.equal(new Set(nodes.map(n=>[n.x,n.y].join())).size,nodes.length);
+ const siblings=nodes.filter(n=>n.group==='siblings');
+ const members=siblingGroups.flatMap(g=>g.children);
+ if(siblings.length){
+  assert.deepEqual(members,[...siblings,nodes[0]].sort((a,b)=>a.x-b.x));
+  assert.equal(siblingGroups.filter(g=>g.own).length,1);
+  assert(siblingGroups.find(g=>g.own).children.includes(nodes[0]));
+  for(let i=1;i<members.length;i++)assert(members[i].x-members[i-1].x>=104);
+ }else assert.equal(members.length,0);
+ for(const {mother,children} of siblingGroups){
+  for(const child of children)assert.equal(index.people.get(child.id).mother,mother?.key);
+  if(!mother)assert.equal(children.length,1);
+ }
  for(const n of nodes){
   assert(index.people.has(n.id));
   for(const d of ['up','down'])if(n.group==='center'||n.group===d){
@@ -73,6 +124,29 @@ for(const key of index.people.keys()){
  assert(links.every(e=>e.from!==e.to));
 }
 
+// Switch focus across branches. A younger principal wife's child still
+// precedes an older secondary wife's child. Twins use recorded birth order.
+{
+ const ids=['dad','side','wife','young','older','twin2','twin1','early','baby'];
+ const officers=Object.fromEntries(ids.map(person_id=>[person_id,{person_id}]));
+ const people=ids.map((id,i)=>[id,id,i===1||i===2?'female':'male']);
+ const couples=[{parents:['dad','side'],secondary:true,start:2200},{parents:['dad','wife'],start:2210}];
+ const children={young:{pair:1,birth:2300,birth_phase:2},older:{pair:1,birth:2288},
+  twin2:{pair:1,birth:2300,birth_phase:1,order:2},twin1:{pair:1,birth:2300,birth_phase:1,order:1},
+  early:{pair:0,birth:2260},baby:{pair:0,birth:2305}};
+ const expected=[['older','twin1','twin2','young'],['early','baby']];
+ const index=graph({people,edges:[]},{},{officers,extension:{households:{couples,children}}});
+ for(const id of expected.flat()){
+  const {siblingGroups,origin,nodes}=layout(index,id);
+  assert.equal(origin.x,0);
+  assert.deepEqual(siblingGroups.map(g=>g.children.map(n=>n.id)),expected);
+  const own=siblingGroups.find(g=>g.own);
+  assert.deepEqual(own.parents.map(n=>n.id),['dad',own.mother.key]);
+  assert.deepEqual(siblingGroups.find(g=>!g.own).parents.map(n=>n.id),['dad']);
+  assert.equal(nodes.filter(n=>n.id===id).length,1);
+  assert.equal(own.parents[0].x+own.parents[1].x,own.children[0].x+own.children.at(-1).x);
+ }
+}
 (async()=>{
  const pool={matches:{'clerk-000001':{}},couples:[
   {parents:[7,11],start:2100,ended:{month:2130,reason:'separate'}},
@@ -116,6 +190,11 @@ for(const key of index.people.keys()){
  assert.equal(son.name,'曹甲');
  assert.deepEqual([...son.up.keys()],[pid(521),pid(816)]);
  assert(g.sides(son).siblings.has('clerk-000003'));
+ // Remarriage never retroactively changes maternity. The pending child
+ // and the enlisted son must both link back to the original birth record.
+ const siblingMothers=id=>layout(g,id).siblingGroups.map(group=>[group.mother?.key,group.children.map(n=>n.id)]);
+ for(const id of [son.key,'clerk-000003'])assert.deepEqual(siblingMothers(id),
+  [['clerk-000001',['clerk-000003']],[pid(816),[son.key]]]);
  const tree=layout(g,father.key);
  assert(tree.nodes.some(n=>n.id==='clerk-000004'&&n.row===2));
  assert.equal(tree.nodes.filter(n=>n.id===pid(816)).length,1);
@@ -178,6 +257,7 @@ for(const key of index.people.keys()){
  const family={people:[['a','甲'],['b','乙'],['c','丙']],edges:[['p',0,1,'R'],['p',0,2,'R']]};
  const pair=graph(family,{}, {officers:{11:{person_id:'b'},12:{person_id:'c'}}});
  assert(pair.sides(pair.people.get('b')).siblings.has('c'));
+ assert.equal(layout(pair,'b').siblingGroups[0].mother,undefined);
  assert(!pair.people.has('a'));
  assert.equal(reads,3);
  console.log('Passed',index.people.size,'root traversals,',data.edges.length,'links, separate history and campaign records, cache and preview isolation.');

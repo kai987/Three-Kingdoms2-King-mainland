@@ -1,0 +1,4 @@
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5228:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (30.7s)
+  1 passed (32.6s)
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:5228:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (33.1s)
+  1 passed (34.3s)

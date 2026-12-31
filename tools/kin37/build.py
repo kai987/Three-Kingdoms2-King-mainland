@@ -71,9 +71,11 @@ def build():
                 if kind == 'w' and source != 'L':
                     dated.add(tuple(sorted((a,b))))
                 add(kind,a,b,source)
+    dates = {}
     for union in marriage_register.DATED:
         a,b = union.husband,union.wife
         key = tuple(sorted((a,b)))
+        dates[key] = [union.start, union.end]
         dated.remove(key)
         assert a not in households.WOMEN and b in households.WOMEN
         ranks[key] = (a,b,'side' if union.primary is None else 'promoted' if union.primary else 'wife')
@@ -114,7 +116,7 @@ def build():
                 [p[attr] for attr in ('leadership', 'martial', 'base_intellect', 'politics', 'virtue')], p['birth']]
 
     data = dict(people=[card(k) for k in nodes],
-                edges=[[kind,index[a],index[b],src,*([ranks[a,b][2]] if kind=='w' and src!='L' else [])]
+                edges=[[kind,index[a],index[b],src,*([ranks[a,b][2],*dates.get((a,b),())] if kind=='w' and src!='L' else [])]
                        for (kind,a,b),src in sorted(edges.items())])
     print(len(nodes), 'persons,',len(set(nodes)&people.keys()), 'officers,',len(edges),'ties',Counter(k for k,a,b in edges))
     return data

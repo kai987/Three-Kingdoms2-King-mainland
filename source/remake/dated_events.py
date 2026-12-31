@@ -3,13 +3,71 @@
 The calendar changes existing state only: no new people, resources or RNG.
 Player recruitment and city ownership take precedence over a historical script.
 """
-from .officers import OFFICER_TROOP_CAP, YearState
+from .officers import OFFICER_TROOP_CAP, YearState, transfer_officers
 from . import officer_relations
 
 FOUNDING_FIELDS = {'id','faction','date','city','cities','ruler','members','required_owner',
                    'require_unaligned','scope','basis','source_urls'}
 COUP_FIELDS = {'id','faction','date','ruler','successor','victims','basis','source_urls'}
 FOUNDING_TROOP_TARGET = 1000
+
+# Zizhi Tongjian 63 places the posting under Jian'an 5 after the October
+# entries. The month is a scenario convention, not a dated appointment.
+HEFEI_DATE = (200, 10)
+LIU_FU = 'san14-candidate-0956'
+HEFEI_OUTCOMES = {'established', 'occupied', 'unavailable'}
+
+
+def hefei_vacant(game, state):
+    city = state.cities.get('hefei')
+    return (city is not None and game.catalog.data['id'] == 'mainland200-01'
+            and city.owner == 'neutral' and not city.roster.officer_ids)
+
+
+def release_hefei(game, state):
+    # Called only from the successful historical assassination branch.
+    if game.catalog.data['id'] != 'mainland200-01':
+        return
+    city = state.cities.get('hefei')
+    if (not city or city.owner != 'wu' or city.roster.officer_ids
+            or any(m['target'] == city.id for m in state.extension['travel']['marches'])):
+        return
+    city.owner = 'neutral'
+    game._note(state, '孫策遇刺身亡，合肥守備撤離，城中無主。')
+
+
+def _hefei_posting(game, state):
+    from . import domestic
+    if not hefei_vacant(game, state):
+        return 'occupied'
+    # An older neutral opening has no proof of an assassination. A living
+    # Sun Ce still prevents the historical handover in this case.
+    sun_ce = state.officers.get(game.catalog.ids.get('san14-candidate-0557'))
+    if sun_ce and sun_ce.alive:
+        return 'unavailable'
+    source = state.cities.get('runan')
+    target = state.cities['hefei']
+    key = game.catalog.ids.get(LIU_FU)
+    person = state.officers.get(key)
+    # Do not recall a reassigned, deployed, captured or manually posted officer.
+    if (not source or source.owner != 'wei' or not person or not person.alive or person.health <= 0
+            or person.faction_id != 'wei' or key not in source.roster.officer_ids
+            or state.extension['leaders'].get('wei') != game.catalog.data['faction_rulers']['wei']
+            or key in game._march_ids(state)
+            or any(m['target'] == 'hefei' for m in state.extension['travel']['marches'])):
+        return 'unavailable'
+    governor = state.extension.get('treasury', {}).get('cities', {}).get('runan', {})
+    if ((governor.get('governor_mode') == 'manual' and governor.get('governor') == key)
+            or key in domestic.officers_reserved_for_duty(state, 'wei')):
+        return 'unavailable'
+    # Liu travels alone. Preserve his troops at the previous station. The
+    # common turn-close synchronization selects the sole resident as governor.
+    transfer_officers(source.roster, target.roster, [key])
+    source.reserves += person.troops
+    person.troops = 0
+    target.owner = 'wei'
+    game._note(state, '劉馥單騎入合肥，置揚州州治，合肥歸曹操。')
+    return 'established'
 
 
 def foundings(catalog):
@@ -142,12 +200,16 @@ def _local_free(game, state, pid, city):
             in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW})
 
 
-def retire_resident(game, state, officer, home):
+def retire_resident(game, state, officer, home, *, before_death=None):
     """Return troops once and remove a resident whose location is already known."""
     ident = officer.runtime_id
     released = officer.troops
     if released and home is None:
         raise ValueError('Retiring officer has no soldier destination')
+    if before_death is None:
+        from .consort_limits import death_recorder
+        before_death = death_recorder(game, state)
+    before_death(officer)
     if home is not None:
         from . import domestic
         domestic.add_reserves(game,state,home,released,morale_value=domestic.morale(state,home.id))
@@ -157,13 +219,13 @@ def retire_resident(game, state, officer, home):
     return released
 
 
-def _retire(game,state,pid):
+def _retire(game, state, pid, before_death=None):
     ident = game.catalog.ids[pid]
     officer = state.officers.get(ident)
     if officer is None or not officer.alive:
         return 0
     home = next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
-    return retire_resident(game, state, officer, home)
+    return retire_resident(game, state, officer, home, before_death=before_death)
 
 
 def process(game, state):
@@ -171,10 +233,15 @@ def process(game, state):
         return
     pool = state.extension['dated_events']
     now = (state.year, state.month)
+    if (now == HEFEI_DATE and state.day == 1 and game.catalog.data['id'] == 'mainland200-01'
+            and 'hefei' not in pool):
+        pool['hefei'] = _hefei_posting(game, state)
+    from .consort_limits import death_recorder
+    before_death = death_recorder(game, state)
     for pid, date in exit_dates(game.catalog).items():
         if now < tuple(date) or pid in pool['retirements']:
             continue
-        released=_retire(game,state,pid)
+        released=_retire(game, state, pid, before_death)
         game._note(state, f'{game.catalog.name(game.catalog.ids[pid])}于本月到达史料记载的寿命边界，释放兵员{released}归原城。')
         pool['retirements'][pid] = dict(date=list(now), turn=state.turn, released=released)
     for rule in foundings(game.catalog):
@@ -222,7 +289,8 @@ def process(game, state):
                 state.officers[i].faction_id==rule['faction'] and i not in game._march_ids(state) for i in ids))
         released=0
         if possible:
-            released=sum(_retire(game,state,p) for p in rule['victims'])
+            before_death = death_recorder(game, state)
+            released=sum(_retire(game, state, p, before_death) for p in rule['victims'])
             leader=game.catalog.ids[rule['successor']]
             state.extension['leaders'][rule['faction']]=leader
             state.officers[leader].loyalty=100
@@ -239,9 +307,14 @@ def validate_state(game, state):
     if not enabled(game.catalog):
         return
     pool = state.extension.get('dated_events')
-    if not isinstance(pool, dict) or set(pool) != {'foundings','retirements','coups'}:
+    if not isinstance(pool, dict) or set(pool) - {'hefei'} != {'foundings','retirements','coups'}:
         raise ValueError('Dated event receipt fields')
-    if not all(isinstance(pool[k], dict) for k in pool):
+    # Receipts are optional for saves that already passed October on old rules.
+    if 'hefei' in pool and (game.catalog.data['id'] != 'mainland200-01'
+                            or (state.year, state.month) < HEFEI_DATE
+                            or not isinstance(pool['hefei'], str) or pool['hefei'] not in HEFEI_OUTCOMES):
+        raise ValueError('Invalid Hefei appointment')
+    if not all(isinstance(pool[k], dict) for k in ('foundings','retirements','coups')):
         raise ValueError('Dated event receipt domain')
     rules = {r['id']: r for r in foundings(game.catalog)}
     now = (state.year,state.month)

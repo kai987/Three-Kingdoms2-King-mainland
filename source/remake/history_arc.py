@@ -303,6 +303,8 @@ def _resolve(game,state,s,options):
     elif key in DEATH:
         home,ident = options
         actual['troops'] = dated_events.retire_resident(game,state,state.officers[ident],home)
+        if key == 'sunce':
+            dated_events.release_hefei(game, state)
         if key in HEIRS and x['leaders'][owner] == ident:
             heir = game.catalog.ids[pid(HEIRS[key])]
             x['leaders'][owner] = heir

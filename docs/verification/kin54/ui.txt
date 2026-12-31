@@ -1,0 +1,4 @@
+zh-Hant down 關銀屏 史載 女兒
+zh-Hant up 關羽 史載 父親
+ja down 関銀屏 史伝 娘
+ja up 関羽 史伝 父

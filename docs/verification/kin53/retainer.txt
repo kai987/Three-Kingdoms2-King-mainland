@@ -1,0 +1,1 @@
+{"changes": 686, "chronology": 104, "faction_openings": 111, "fictional": 6, "historical": 23, "new_people": 22, "people": 1083, "scenarios": 29}

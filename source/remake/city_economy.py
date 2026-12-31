@@ -3,7 +3,9 @@
 City sizes and production are gameplay settings. Rations settle every ten days
 and rear-city frontier maintenance settles at the month rollover.
 """
+from contextvars import ContextVar
 from copy import deepcopy
+from functools import wraps
 from heapq import heappop, heappush
 
 from . import agriculture, economy_rules, farmland, grain_units, winter_agriculture, winter_climate, regional_hazards
@@ -118,12 +120,42 @@ def opening_monthly_income(game, city_id, *, development=None, facility=None):
     return _test_income(game, scale_monthly_grain(facilities.income_after_damage(income, facility['damage'])))
 
 
+_QUOTE = ContextVar('production_quote', default=None)
+
+
+def production_quote(func):
+    """One read-only faction plan. Never share a farm snapshot across orders."""
+    @wraps(func)
+    def quoted(game, state, *args, **kwargs):
+        token = _QUOTE.set((game, state, {}, {}))
+        try:
+            return func(game, state, *args, **kwargs)
+        finally:
+            _QUOTE.reset(token)
+    return quoted
+
+
+def _farm_rates(game, state, city_id, date=None):
+    if agriculture.FIELD not in state.extension:
+        return 1000
+    quote = _QUOTE.get()
+    if quote is None or game is not quote[0] or state is not quote[1]:
+        return agriculture.rates(game, state, city_id, date)
+    # The dated abolition of civil farms is the only calendar input to
+    # rates(). Officers, ownership, projects and labour are fixed here.
+    key = city_id, (date or (state.year, state.month)) >= agriculture.REFORM
+    rates = quote[2]
+    if key not in rates:
+        rates[key] = agriculture.rates(game, state, city_id, date)
+    return rates[key]
+
+
 def production_basis(game, state, city_id, row, town=None, *, farming=None):
     base = row['baseline']
     facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
-        farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
+        farming = _farm_rates(game, state, city_id)
     construction = None
     if state.extension.get('strategy_council', {}).get('public_works'):
         from . import public_works, irrigation
@@ -143,8 +175,14 @@ def _normal_income(game, city_id, state, date, town):
     # are applied by the caller for the specific forecast month.
     phase = getattr(game, '_ai_routes', None)
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
-    farming = agriculture.rates(game, state, city_id, date) if agriculture.FIELD in state.extension else 1000
+    farming = _farm_rates(game, state, city_id, date)
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
+    if cache is None and row is not None:
+        # A report outside the strategic phase may also price several
+        # months. Reuse only the same dated physical inputs as the AI.
+        quote = _QUOTE.get()
+        if quote is not None and game is quote[0] and state is quote[1]:
+            cache = quote[3]
     if cache is not None and state.extension.get('strategy_council', {}).get('public_works'):
         from . import public_works
         if public_works.active(state, city_id) or public_works.extra_due(state, city_id):

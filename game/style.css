@@ -315,6 +315,7 @@ font-variant-numeric:tabular-nums
 }
 .roster-scroll{
 overflow:auto;
+isolation:isolate;
 min-height:120px;
 min-width:0;
 max-height:280px;
@@ -338,6 +339,7 @@ font-weight:400;
 border-top:2px solid #000;
 border-bottom:2px solid #000;
 position:sticky;
+z-index:1;
 top:0;
 background:var(--paper)
 }
@@ -1218,15 +1220,15 @@ stroke-dasharray:7 3
 .coastal-lane,.river-lane{stroke:var(--water-lane);stroke-width:var(--lane,1.3)}
 .coastal-lane{stroke-dasharray:6 5}
 .river-lane,.realm-river{stroke-dasharray:1.2 3.4}
-/* A visible lane owns the shared stroke, including the ice palette.
-   With river traffic filtered out, keep only the dotted political edge. */
+/* On a political boundary one gold dash replaces the blue navigation ink.
+   Mask the drawing layer only. Routes, markers and ice state stay intact. */
 .realm-bank{pointer-events:none;fill:none}
 /* A split fill is outlined separately by its river bank. This takes the
    place of the inline declaration blocked by the local server's CSP. */
 .realm-tints [data-territory].realm-split{stroke:none!important}
-.realm-river{stroke:#ffdf92;stroke-width:var(--lane,1.3)}
-.realm-river.covered{display:none}
-#stage[data-network=true] [data-layers-off~="river"] .realm-river.covered{display:inline}
+.realm-river{stroke:#ffdb70;stroke-width:calc(var(--lane,1.3) * 1px + .55px)}
+#stage[data-realms=on]:is([data-topic=realm],:has(#district-layer)) #world-map:not([data-districts],[data-no-realm-colour]) .navigation-ink{mask:url(#realm-channel-cut)}
+#stage #world-map[data-no-realm-colour] #realm-areas .realm-river{display:none}
 .travel-estimate{border:2px solid #000;padding:10px;font-size:16px;line-height:1.55}
 .route-risks{border-left:4px solid #000;padding:0 0 0 10px;margin:12px 0;font-size:15px;line-height:1.55}
 .route-risks p{margin:6px 0}
@@ -2188,3 +2190,19 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 #stage .site-market header button{font-size:24px;min-width:42px}
 #stage .site-market footer{margin-top:10px;border-top:1px solid #bc994666}
 #stage .site-market button:not(:disabled):hover{filter:brightness(1.18);text-decoration:underline}
+
+#strategy [data-levy] .levy-rate{display:inline-grid;vertical-align:middle;gap:.2em;width:min(100%,12em);margin:.35em .8em .35em 0}
+#strategy [data-levy] .levy-rate label{display:flex;align-items:center;gap:.3em;margin:0}
+#strategy .levy-rate input[type=number]{width:5em;min-width:0;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+#strategy .levy-rate input[type=range]{width:100%;min-width:0;height:1.5em;cursor:pointer;margin:0;padding:0;accent-color:#26584c}
+#strategy .levy-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:.15em 1.2em;margin:.35em 0 .55em}
+#strategy .levy-totals span{display:flex;justify-content:space-between;border-bottom:1px solid #9e743e66}
+#strategy .levy-totals b{color:#173d34;font-variant-numeric:tabular-nums}
+.marriage-advice{grid-column:1/-1;min-width:0;line-height:1.5;padding:.5em .7em;border:1px solid #a1773f;background:#fff0ce;color:#302512}
+.marriage-advice summary{cursor:pointer;color:#653607}
+.marriage-advice p{margin:.35em 0;padding:.3em 0;border-top:1px solid #a1773f77}
+@media(max-width:560px){
+ #strategy [data-levy] .levy-rate{width:100%;margin:.2em 0}
+ #strategy .levy-totals{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8em}
+ #strategy .levy-totals span{gap:.25em;flex-wrap:wrap}
+}

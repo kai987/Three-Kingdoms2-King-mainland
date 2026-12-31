@@ -1,0 +1,50 @@
+FFF
+======================================================================
+FAIL: test_recorded_adoption_survives_a_loyalty_exception (test_remake_family_ages.FamilyAges.test_recorded_adoption_survives_a_loyalty_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_family_ages.py", line 300, in test_recorded_adoption_survives_a_loyalty_exception
+    self.assertEqual(consort_limits.allowances(game, state).get(958), 6)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 6
+
+======================================================================
+FAIL: test_named_collateral_lines_supply_generation_but_no_inheritance (test_remake_family_ages.FamilyAges.test_named_collateral_lines_supply_generation_but_no_inheritance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_family_ages.py", line 313, in test_named_collateral_lines_supply_generation_but_no_inheritance
+    self.assertEqual([limits.get(k) for k in (765,594,950)], [6,6,6])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [None, 4, 4] != [6, 6, 6]
+
+First differing element 0:
+None
+6
+
+- [None, 4, 4]
++ [6, 6, 6]
+
+======================================================================
+FAIL: test_collateral_labels_are_relative_to_the_current_ruler (test_remake_family_ages.FamilyAges.test_collateral_labels_are_relative_to_the_current_ruler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_family_ages.py", line 324, in test_collateral_labels_are_relative_to_the_current_ruler
+    self.assertEqual([limits.get(k) for k in (504,510)], [6,8])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [8, 8] != [6, 8]
+
+First differing element 0:
+8
+6
+
+- [8, 8]
+?  ^
+
++ [6, 8]
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.759s
+
+FAILED (failures=3)

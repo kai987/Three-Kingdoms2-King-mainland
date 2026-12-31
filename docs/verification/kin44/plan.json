@@ -1,0 +1,11 @@
+{
+  "base": "7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "branch": "codex/kin44",
+  "save": {"scenario":"mainland200-01","sha256":"931726e0ae300cff3bfb26affe881f487c750acb85ad95efcca2125ec211986e","turn":159,"stored":false},
+  "scope": "Diplomatic family eligibility and on-duty explanations, city roster scrolling, library status and generated family name localization. No economic, map or birth policy changes.",
+  "targets": [
+    "Read-only queries preserve save and RNG. One family index per quote. Re-evaluate duty and sworn ties on subsequent commands, never turn sworn ties into blood relationships.",
+    "Exclude active escort Ma Dai, qualify Ma Dai as Ma Teng's kin on return. Qualify both serving sworn brothers under Liu Bei subject to existing eligibility checks. Preserve war, marriage, capacity and posting checks.",
+    "No roster portrait above a sticky heading when scrolled. Zero literal tags in status text and attribute. Correct traditional and Japanese names for both Liu children in both UI themes."
+  ]
+}

@@ -1,0 +1,3 @@
+Historical source 147 -> 157 L to W, all other data unchanged.
+60 paired campaign roster checks passed. No missing pairs.
+Both present in [ 'campaigns/217-07.json', 'campaigns/219-07.json' ]

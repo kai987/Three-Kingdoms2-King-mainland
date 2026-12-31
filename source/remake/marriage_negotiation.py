@@ -1,5 +1,5 @@
 """One live quote per family view or order. No save-side prices or random rolls."""
-from . import grain_rotation
+from . import grain_rotation, marriage_lineage
 from collections import defaultdict
 
 from . import (battle_command, diplomacy, diplomatic_terms as prices, equipment, grain_units, officer_bonds, officer_relations,
@@ -15,6 +15,10 @@ PACT_COST = 12
 PACT_TURNS = 36
 # Named signature officers get the same premium as other exceptional officers.
 SIGNATURES = frozenset(f'san14-candidate-{n:04}' for n in (987, 565, 769, 557))
+# Ma Teng and Ma Dai belong to the same house. The general relation index
+# records Ma Chao's father and cousin separately. Do not infer a parent for
+# Ma Dai or treat every cousin of a child as a paternal relative.
+MA_HOUSE = frozenset(('san14-candidate-0771', 'san14-candidate-0766'))
 
 
 def value(officer):
@@ -24,8 +28,8 @@ def value(officer):
     return 5 + sum(stats) // 25 + premium
 
 
-def dynasties(game, state, owners, locations):
-    """The ruler's recorded blood family, current adoptive ties and named heir."""
+def dynasties(game, state, owners, locations, live_parents=None):
+    """Political marriage only. Direct sworn ties do not confer succession rights."""
     leaders = state.extension['leaders']
     rosters = defaultdict(set)
     for city in state.cities.values():
@@ -37,11 +41,28 @@ def dynasties(game, state, owners, locations):
         if owner in owners:
             rosters[owner].add(key)
     adopted = defaultdict(set)
+    if live_parents is None:
+        live_parents = officer_bonds.adoptive_parents(state)
+    for child, parent in live_parents.items():
+        adopted[parent].add(child)
+    for parent, child in marriage_lineage.ADOPTIONS:
+        adopted[parent].add(child)
     policy = officer_relations.policy()
     for row in (*policy['records'], *policy['exceptions']):
         if row['kind'] == 'adopted' and row.get('start_year', 1) <= state.year <= row.get('end_year', 400):
             adopted[row['ruler_id']].add(row['person_id'])
     index = succession.family_index(state)
+    # Extend this proposal's index once. Reference-only ancestors may connect
+    # two officers, but only current residents can appear in the candidate list.
+    parents, descendants, ties = index
+    for kind, first, second in marriage_lineage.BLOOD:
+        if kind == 'parent_child':
+            parents[second].add(first)
+            descendants[first].add(second)
+        else:
+            ties[kind][first].add(second)
+            ties[kind][second].add(first)
+    social = officer_bonds.graph(state)
     result = {}
     for owner, ids in rosters.items():
         leader = leaders.get(owner)
@@ -50,10 +71,23 @@ def dynasties(game, state, owners, locations):
         result[leader] = ('ruler', 12)
         for key, degree in succession.family_priorities(state, leader, ids, index=index).items():
             result[key] = ('close', 6) if degree == 0 else ('kin', 2)
-        children = adopted[state.officers[leader].person_id]
+        ruler = state.officers[leader].person_id
+        children = adopted[ruler]
         for key in ids:
-            if state.officers[key].person_id in children:
-                result.setdefault(key, ('adopted', 5))
+            if key in result:
+                continue
+            person = state.officers[key].person_id
+            if person in children:
+                result[key] = ('adopted', 5)
+            elif ruler in MA_HOUSE and person in MA_HOUSE:
+                result[key] = ('kin', 2)
+            elif social:
+                edge = social['edges'].get(officer_bonds.pair(leader, key))
+                if edge and edge['kind'] == 'sworn':
+                    result[key] = ('sworn', 2)
+            elif ruler in officer_bonds.SWORN_TRIO and person in officer_bonds.SWORN_TRIO:
+                # Legacy households without a social ledger still know the preset.
+                result[key] = ('sworn', 2)
         for key, date in succession.historical_order(game, state, owner, leader):
             if key in ids and (date is None or date <= (state.year, state.month)):
                 result[key] = ('heir', 9)
@@ -156,8 +190,11 @@ def quote(game, state, candidates, away, fee, hostile):
         if city.id not in cities:
             record = cities[city.id] = dict(room=cap - game._city_occupancy(state, city))
             if owner == player:
-                record.update(treasure=land[city.id]['treasure'], can_pay=city.gold >= fee,
-                              gold=max(0, city.gold - fee), grain=land[city.id]['grain'],
+                stock = land[city.id]
+                currency, amount = prices.wedding_cost(stock, fee)
+                record.update(treasure=stock['treasure'], can_pay=stock[currency] >= amount,
+                              gold=max(0, city.gold - (fee if currency == 'gold' else 0)),
+                              grain=max(0, stock['grain'] - (amount if currency == 'grain' else 0)),
                               items=list(_inventory(game, state, city, away)))
             else:
                 record.update(treasure=treasures.CITY_CAP-treasures.count(state, city.id),

@@ -10,9 +10,10 @@ from itertools import combinations
 from . import civil_staff as staff, command_books, diplomacy
 from .errors import GameError
 
-KINDS = ('peer', 'parent', 'sibling', 'sworn', 'mentor')
+KINDS = ('peer', 'parent', 'sibling', 'sworn', 'mentor', 'adopt', 'grandparent', 'relative', 'foster', 'former')
+SWORN_TRIO = ('san14-candidate-0952', 'san14-candidate-0147', 'san14-candidate-0656')
 REASONS = (
-    'kin',
+    'kin', 'match', 'rift', 'succession', 'oath', 'former',
     'wedding',
     'separate',
     'dismiss',
@@ -25,6 +26,7 @@ REASONS = (
     'visit',
     'sworn',
     'mentor',
+    'adopt',
     'study',
     'care',
     'service',
@@ -34,7 +36,7 @@ REASONS = (
     'recruit',
     'betray',
 )
-COST = dict(visit=20, gift=0, sworn=50, mentor=30)
+COST = dict(visit=20, gift=0, sworn=50, adopt=30)
 
 
 def graph(state):
@@ -74,7 +76,7 @@ def change(state, a, b, delta, why):
         _adjust(_edge(data, a, b), delta, why, staff.month_index(state))
 
 
-def register_kin(state):
+def register_kin(state, *, newborns=None):
     """Existing blood/adoption registry plus shared parents, including half siblings."""
     from . import households as h
 
@@ -83,6 +85,16 @@ def register_kin(state):
     by_id = {
         o.person_id: i for i, o in state.officers.items() if type(i) is int or not str(i).startswith('clerk-')
     }
+    if data['version'] == 2:
+        from . import historical_women, opening_bonds as opening
+        for x, y, kind in opening.family_links(historical_women.present(state)):
+            if x in by_id and y in by_id:
+                _edge(data, by_id[x], by_id[y], kind, opening.DEFAULTS[kind])
+        arrivals = pool['children'] if newborns is None else newborns
+        if arrivals:
+            _child_links(pool, data, arrivals)
+        _sworn(data, by_id)
+        return by_id
     parents, siblings, _ = h.kin_index(state)
     relatives = defaultdict(set)
     for child, ids in parents.items():
@@ -103,12 +115,49 @@ def register_kin(state):
     for children in relatives.values():
         for a, b in combinations(sorted(children, key=str), 2):
             _edge(data, a, b, 'sibling', 75)
+    _sworn(data, by_id)
+    return by_id
+
+
+def _child_links(pool, data, arrivals):
+    # One shared index for the whole month's births, including multiple births.
+    from .opening_bonds import DEFAULTS
+    parents, children, siblings = defaultdict(set), defaultdict(set), defaultdict(set)
+    for e in data['edges'].values():
+        a, b = e['a'], e['b']
+        if e['kind'] == 'parent':
+            parents[b].add(a)
+            children[a].add(b)
+        elif e['kind'] == 'sibling':
+            siblings[a].add(b)
+            siblings[b].add(a)
+
+    # Establish the closest ties first. A cousin on one side may be a sibling on the other.
+    for child in arrivals:
+        index = pool['children'][child]['pair']
+        for parent in pool['couples'][index]['parents']:
+            _edge(data, parent, child, 'parent', DEFAULTS['parent'])
+            parents[child].add(parent)
+            children[parent].add(child)
+    for child in arrivals:
+        for parent in sorted(parents[child], key=str):
+            for ancestor in sorted(parents[parent], key=str):
+                _edge(data, ancestor, child, 'grandparent', DEFAULTS['grandparent'])
+            for other in sorted(children[parent] - {child}, key=str):
+                _edge(data, other, child, 'sibling', DEFAULTS['sibling'])
+                siblings[other].add(child)
+                siblings[child].add(other)
+    for child in arrivals:
+        for parent in sorted(parents[child], key=str):
+            for relative in sorted(siblings[parent] - {child}, key=str):
+                _edge(data, relative, child, 'relative', DEFAULTS['relative'])
+                for cousin in sorted(children[relative] - {child}, key=str):
+                    _edge(data, cousin, child, 'relative', DEFAULTS['relative'])
+
+
+def _sworn(data, by_id):
     # A narrative game preset, not additional blood relatives.
-    trio = [
-        by_id[k]
-        for k in ('san14-candidate-0952', 'san14-candidate-0147', 'san14-candidate-0656')
-        if k in by_id
-    ]
+    trio = [by_id[k] for k in SWORN_TRIO if k in by_id]
     for a, b in combinations(trio, 2):
         _edge(data, a, b, 'sworn', 90)
 
@@ -119,8 +168,14 @@ def enable(game, state):
     pool = state.extension.get(h.FIELD)
     if not pool or 'social' in pool:
         raise GameError('請先啟用家族，且不可重複開啟人際關係。')
-    pool['social'] = dict(version=1, month=staff.month_index(state), edges={})
-    register_kin(state)
+    # Only the dated new-game register imports the historical snapshot.
+    opening = 'opening_version' in pool and state.turn == 1
+    pool['social'] = dict(version=2 if opening else 1, month=staff.month_index(state), edges={})
+    slots = register_kin(state)
+    if opening:
+        from . import opening_bonds
+        opening_bonds.seed(game, state, slots)
+        return
     # Import existing facts without replaying wedding, treasury, or birth events.
     for row in pool['couples']:
         a, b = row['parents']
@@ -138,26 +193,15 @@ def wedding(game, state, row, *, importing=False):
     from . import households as h
 
     a, b = row['parents']
-    diff = abs(h._age(game, state, a) - h._age(game, state, b))
-
-    def virtue(key):
-        if key in state.officers:
-            return state.officers[key].profile.virtue
-        return h._pending(game, state, key)['profile']['virtue']
-
-    seed = staff._seed('compatibility:' + pair(a, b)) % 11 - 5
-    initial = {'internal': 65, 'seek': 60, 'treaty': 55, 'history': 60}[row['kind']]
-    initial += seed + (virtue(a) + virtue(b) - 120) // 10 - min(10, diff // 3)
     edge = _edge(data, a, b)
-    # Keep an earlier dispute or friendship meaningful on remarriage.
     edge['away'] = 0
-    _adjust(
-        edge,
-        (initial - edge['value']) // 2 if edge['why'] != 'kin' else initial - edge['value'],
-        'wedding',
-        staff.month_index(state),
-    )
-    if row.get('secondary') and not importing:
+    if importing:
+        # Enabling relationships on an existing campaign is not a new wedding.
+        if edge['why'] == 'kin' and edge['kind'] == 'peer':
+            edge.update(value=80)
+        return
+    _adjust(edge, 10, 'wedding', staff.month_index(state))
+    if row.get('secondary'):
         for wife in state.extension[h.FIELD]['couples']:
             if wife['parents'][0] == a and not wife.get('secondary') and h._active(state, wife):
                 change(state, *wife['parents'], -5, 'rival')
@@ -369,13 +413,70 @@ def _residents(game, state, city, absent):
     ]
 
 
-def _eligibility(state, ready):
+def adoptions(state):
+    data = graph(state)
+    if data:
+        for edge in data['edges'].values():
+            if edge['kind'] == 'adopt':
+                yield edge['a'], edge['b']
+
+
+def adoptive_parents(state):
+    return {state.officers[b].person_id: state.officers[a].person_id for a, b in adoptions(state)}
+
+
+def _historical_adoptees():
+    from . import marriage_lineage, officer_relations
+
+    # Court policy dates govern succession, not whether a family-tree link
+    # exists. Yuan Shao's adoptive father Yuan Cheng has no campaign slot.
+    taken = {'san14-candidate-0035'}
+    taken.update(child for _, child in marriage_lineage.ADOPTIONS)
+    policy = officer_relations.policy()
+    for row in (*policy['records'], *policy['exceptions']):
+        if row['kind'] == 'adopted':
+            taken.add(row['person_id'])
+    return taken
+
+
+def adoption_rules(state):
+    """One read-only snapshot per view, AI selection or order. Never retain across actions."""
     from . import households as h
 
-    students = {
-        e['b'] for e in graph(state)['edges'].values() if e['kind'] == 'mentor' and h._alive(state, e['a'])
-    }
-    return {i: dict(intellect=state.officers[i].profile.intellect, student=i in students) for i in ready}
+    edges = graph(state)['edges']
+    adopted = adoptive_parents(state)
+    taken = _historical_adoptees().union(adopted)
+    spouses = defaultdict(set)
+    for row in state.extension[h.FIELD]['couples']:
+        a, b = row['parents']
+        spouses[a].add(b)
+        spouses[b].add(a)
+
+    lines = {}
+
+    def line(key):
+        if key not in lines:
+            lines[key] = h._line(state, key, adopted=adopted)
+        return lines[key]
+
+    def allowed(a, b):
+        if a == b or state.officers[b].person_id in taken:
+            return False
+        edge = edges.get(pair(a, b))
+        if edge and (edge['kind'] != 'peer' or edge['value'] < 50):
+            return False
+        parent, child = line(a), line(b)
+        if (a in spouses.get(b, ()) or parent['identity'] in child['kin']
+                or child['identity'] in parent['kin'] or set(parent['parents']).intersection(child['parents'])):
+            return False
+        # A new parent must not make partners into siblings or direct relatives.
+        for partner in spouses.get(b, ()):
+            other = line(partner)
+            if parent['identity'] in other['parents'] or other['identity'] in parent['kin']:
+                return False
+        return True
+
+    return allowed
 
 
 def order(game, state, city, body):
@@ -391,17 +492,10 @@ def order(game, state, city, body):
     strategy.check(a in ready and b in ready and city.gold >= COST[op])
     old = data['edges'].get(pair(a, b))
     value = score(state, a, b)
-    if op in ('mentor', 'sworn'):
-        strategy.check((not old or old['kind'] == 'peer') and pair(a, b) not in _married(state))
-        if op == 'mentor':
-            facts = _eligibility(state, ready)
-            strategy.check(
-                not facts[b]['student']
-                and facts[a]['intellect'] >= facts[b]['intellect'] + 10
-                and value >= 50
-            )
-        else:
-            strategy.check(value >= 65)
+    if op == 'adopt':
+        strategy.check(adoption_rules(state)(a, b))
+    elif op == 'sworn':
+        strategy.check((not old or old['kind'] == 'peer') and pair(a, b) not in _married(state) and value >= 65)
     if op == 'gift':
         strategy.check(treasures.count(state, city.id) > 0)
         treasures.debit(state, city.id, 1, reason='spent')
@@ -410,12 +504,12 @@ def order(game, state, city, body):
     for i in (a, b):
         state.extension['officer_actions'][str(i)] = state.turn
     edge = _edge(data, a, b)
-    if op in ('mentor', 'sworn'):
+    if op in ('adopt', 'sworn'):
         edge.update(a=a, b=b, kind=op)
-    _adjust(edge, dict(mentor=10, sworn=15, gift=10, visit=5)[op], op, staff.month_index(state))
+    _adjust(edge, dict(adopt=10, sworn=15, gift=10, visit=5)[op], op, staff.month_index(state))
 
 
-def view(game, state, locations, absent):
+def view(game, state, locations, absent, *, previous=None):
     from . import households as h, treasures
 
     data = graph(state)
@@ -427,17 +521,27 @@ def view(game, state, locations, absent):
             ids = _residents(game, state, city, absent)
             cities[city.id] = dict(ids=ids, gifts=treasures.count(state, city.id))
             people.update(dict.fromkeys(ids))
-    details = _eligibility(state, people)
+    allowed = adoption_rules(state)
+    details = {}
+    for city in cities.values():
+        ids = city['ids']
+        for i in ids:
+            details[i] = dict(intellect=state.officers[i].profile.intellect, age=h._age(game, state, i),
+                              adoptable=[other for other in ids if allowed(i, other)])
     rows = []
     for key, e in data['edges'].items():
         a, b = e['a'], e['b']
+        if previous is not None and e['kind'] == 'former':
+            previous.setdefault(b, 'divorced')
         if not any(locations.get(i) and locations[i].owner == state.player for i in (a, b)):
             continue
         for i in (a, b):
             people.setdefault(i, None)
         rows.append(dict(e, married=key in marriages, synergy=synergy(e['value'])))
     for i in people:
-        people[i] = dict(name=h._name(game, state, i), alive=h._alive(state, i), **details.get(i, {}))
+        people[i] = dict(name=h._name(game, state, i), alive=h._alive(state, i),
+                         female=h._female(game, state, i),
+                         **details.get(i, {}))
     return dict(people=people, rows=rows, cities=cities, costs=dict(COST))
 
 
@@ -451,7 +555,7 @@ def validate(state):
         type(data) is dict
         and set(data) == {'version', 'month', 'edges'}
         and type(data['version']) is int
-        and data['version'] == 1
+        and data['version'] in (1, 2)
         and type(data['month']) is int
         and data['month'] == now
         and type(data['edges']) is dict
@@ -481,3 +585,23 @@ def validate(state):
             and ('battle' not in e or type(e['battle']) in (str, int))
         ):
             raise ValueError('Officer relationship')
+
+    children = set()
+    for a, b in adoptions(state):
+        if a not in state.officers or b not in state.officers or b in children:
+            raise ValueError('Invalid adoptive family')
+        children.add(b)
+    if children:
+        taken = _historical_adoptees()
+        adopted = adoptive_parents(state)
+        if taken.intersection(adopted):
+            raise ValueError('Existing adoptive family')
+        for child in children:
+            # A cycle may include biological links, not only social edges.
+            line = h._line(state, child, adopted=adopted)
+            if line['identity'] in line['kin']:
+                raise ValueError('Circular adoption')
+        for union in pool['couples']:
+            edge = data['edges'].get(pair(*union['parents']))
+            if edge and edge['kind'] == 'adopt':
+                raise ValueError('Adoption conflicts with marriage')

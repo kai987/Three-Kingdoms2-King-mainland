@@ -31,6 +31,7 @@ COUNTERS = (
     "repudiate",
     "break_treaty",
     "promote",
+    "mentor",  # Historical counter in older saves.
     *officer_bonds.COST,
 )
 
@@ -83,7 +84,7 @@ def validate(game, state):
         valid(type(data[key]) is dict)
     for key in ("reviewed", "mobilized", "unrest"):
         valid(type(data[key]) is int and -1 <= data[key] <= now)
-    valid(data["counts"].keys() == set(_counters(data["version"])))
+    valid(data["counts"].keys() | {"adopt"} == set(_counters(data["version"])))
     valid(all(type(n) is int and 0 <= n <= 10**12 for n in data["counts"].values()))
     valid(data["loans"].keys() <= state.cities.keys())
     valid(all(type(n) is int and 0 < n <= 10**8 for n in data["loans"].values()))

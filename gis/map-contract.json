@@ -24,7 +24,7 @@
     "seats": 6580,
     "shoreInterfaces": "docs/verification/shore/interfaces.json",
     "valleys": "docs/verification/river-oil/districts.geojson",
-    "riverInterfaces": 158,
+    "riverInterfaces": 160,
     "mahan": "docs/verification/shore/passage.geojson",
     "sections": 330,
     "strokes": 352,

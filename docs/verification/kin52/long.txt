@@ -1,0 +1,24 @@
+0 old neutral roundtrip
+0 early wei roundtrip
+0 0 15 {}
+0 10 15 {'gestations': 9}
+0 20 15 {'gestations': 9}
+0 200 10 1 established wei 955 [955]
+0 30 16 {'gestations': 14, 'reload': 3}
+0 40 16 {'gestations': 17, 'reload': 6, 'births': 9, 'repeat': 3}
+0 50 16 {'gestations': 20, 'reload': 6, 'births': 9, 'repeat': 5}
+0 60 16 {'gestations': 24, 'reload': 6, 'births': 15, 'repeat': 9}
+0 70 16 {'gestations': 29, 'reload': 7, 'births': 19, 'repeat': 13}
+0 76 16 {'gestations': 31, 'reload': 8, 'births': 20, 'repeat': 15}
+1 old neutral roundtrip
+1 early wei roundtrip
+1 0 15 {}
+1 10 15 {'gestations': 9}
+1 20 15 {'gestations': 9}
+1 200 10 1 established wei 955 [955]
+1 30 15 {'gestations': 13, 'reload': 3}
+1 40 15 {'gestations': 16, 'reload': 6, 'births': 9, 'repeat': 3}
+1 50 15 {'gestations': 19, 'reload': 6, 'births': 9, 'repeat': 5}
+1 60 15 {'gestations': 22, 'reload': 6, 'births': 14, 'repeat': 8}
+1 70 15 {'gestations': 26, 'reload': 7, 'births': 18, 'repeat': 12}
+1 76 15 {'gestations': 28, 'reload': 8, 'births': 19, 'repeat': 14}

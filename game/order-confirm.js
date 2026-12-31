@@ -143,7 +143,9 @@
    const seek=payload.second===null;
    const other=seek?choose(locale,'隨機招親','配偶者探し'):person(payload.second);
    const price=seek?120:(match(payload.second)?.owner??view.game.officers[payload.second]?.faction_id)===view.game.player?40:100;
-   action=(payload.secondary?choose(locale,'納妾','側室を迎える'):choose(locale,'婚配','縁組'))+' · '+person(payload.first)+' × '+other+' · '+price+' 金';
+   const terms=root?.GameStrategy?.marriageTermsFor?.(view);
+   const payment=terms?.land?.[payload.city]&&root.GameExchange?.weddingCost(terms.land[payload.city],price,terms);
+   action=(payload.secondary?choose(locale,'納妾','側室を迎える'):choose(locale,'婚配','縁組'))+' · '+person(payload.first)+' × '+other+' · '+(payment?.text||price+' 金');
    if(payload.offer)action+=root.GameStrategy.treatyConfirm(view,payload,locale,options.cityName,options.translate);
   }
   if(kind==='strategy'&&payload.action==='buy_oxen'){

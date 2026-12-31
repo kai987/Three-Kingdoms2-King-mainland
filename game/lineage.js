@@ -11,12 +11,12 @@
    if(!people.has(key))people.set(key,{key,up:new Map(),down:new Map(),mates:new Map(),kin:new Map()});
    return Object.assign(people.get(key),fields);
   };
-  const link=(a,b,kind,source,row=null,rank=null)=>{
+  const link=(a,b,kind,source,row=null,rank=null,start=null)=>{
    if(!a||!b||a===b)return;
    const both=(left,right)=>{
     for(const [group,p] of [[left,b],[right,a]]){
      if(!group.has(p.key))group.set(p.key,[]);
-     group.get(p.key).push({kind,source,row,rank});
+     group.get(p.key).push({kind,source,row,rank,start});
     }
    };
    // Adoption and foster care are independent of biological parentage.
@@ -55,23 +55,29 @@
    if(node){node.name??=name;node.gender??=gender;node.stats??=ratings;node.birth=birth;}
    return node;
   });
-  const absentParents=new Map();
-  for(const [kind,a,b,source,rank] of data.edges){
+  const absentParents=new Map(),openingDates=new Map();
+  for(const [kind,a,b,source,rank,start,end] of data.edges){
    if(!game&&source==='L')continue; // Literary additions do not belong to the historical register.
-   if(game&&kind==='w')continue; // Marriages must have a campaign record.
+   if(game&&kind==='w'){
+    // Only a recorded pre-campaign separation can appear here. Never invent a live spouse.
+    const x=fixed[a],y=fixed[b];
+    if(x&&y&&start&&end){
+     const k=[String(x.slot),String(y.slot)].sort().join('|');
+     openingDates.set(k,start);
+     const old=book?.social?.edges?.[k];
+     if(old?.kind==='former'){
+      const month=date=>Math.floor(date/100)*12+date%100-1;
+      link(x,y,'w','game',{parents:[old.a,old.b],start:month(start),secondary:rank==='side',
+       ended:{month:month(end),reason:'former'}},rank,start);
+     }
+    }
+    continue;
+   }
    if(game&&kind==='p'&&!fixed[a]&&fixed[b]){
     if(!absentParents.has(a))absentParents.set(a,[]);
     absentParents.get(a).push(fixed[b]);
    }
-   link(fixed[a],fixed[b],kind,source,null,rank);
-  }
-  // Show named officers before reference-only consorts of the same rank.
-  if(!game){
-   for(const p of people.values()){
-    if(p.mates.size<2||p.gender!=='male')continue;
-    const order=([key,ties])=>2*spouseOrder(ties)+Number(!!people.get(key).external);
-    p.mates=new Map([...p.mates].sort((a,b)=>order(a)-order(b)));
-   }
+   link(fixed[a],fixed[b],kind,source,null,rank,start);
   }
   // Preserve siblings without inserting a placeholder for their absent parent.
   for(const children of absentParents.values()){
@@ -82,9 +88,14 @@
   }
   if(game){
    const ref=k=>slots.get(String(k));
+   // Live adoptions keep the biological branches and the historical register intact.
+   for(const edge of Object.values(book?.social?.edges||{})){
+    if(edge.kind==='adopt')link(ref(edge.a),ref(edge.b),'a','game',edge);
+   }
    for(const row of book?.couples||[]){
     const [a,b]=row.parents.map(ref);
-    link(a,b,'w','game',row);
+    const start=row.opening?openingDates.get(row.parents.map(String).sort().join('|')):null;
+    link(a,b,'w','game',row,null,start);
    }
    for(const [id,child] of Object.entries(book?.children||{})){
     const node=ref(id);
@@ -96,6 +107,12 @@
     node.father=father?.key;
     node.mother=mother?.key;
    }
+  }
+  // Preserve live marriages in campaign order. Rank only breaks undated historical ties.
+  for(const p of people.values()){
+   if(p.mates.size<2)continue;
+   const order=([key,ties])=>game?0:2*spouseOrder(ties)+Number(!!people.get(key).external);
+   p.mates=new Map([...p.mates].sort((a,b)=>marriageDate(a[1])-marriageDate(b[1])||order(a)-order(b)));
   }
   // Compare only neighbours of each known biological parent. Never treat
   // surname, co-parenthood, adoption, sworn brotherhood or mentoring as blood.
@@ -139,6 +156,9 @@
  }
 
  // Keep each sibling set in its own interval, including descendants' space.
+ function marriageDate(ties){
+  return ties?.at(-1)?.start??Infinity;
+ }
  function spouseOrder(ties){
   const tie=ties.at(-1);
   if(tie.row?.ended)return 2;
@@ -159,7 +179,7 @@
    group.children.push(n);
    group.width+=width.get(n);
   }
-  const sorted=[...groups.values()].sort((a,b)=>a.order-b.order);
+  const sorted=[...groups.values()].sort((a,b)=>marriageDate(a.marriage)-marriageDate(b.marriage)||a.order-b.order);
   if(!sorted.some(g=>g.parent))return [];
   let x=-sorted.reduce((sum,g)=>sum+g.width+26,0)/2;
   for(const [i,g] of sorted.entries()){
@@ -173,6 +193,52 @@
    x+=13;
   }
   return sorted;
+ }
+
+ // At a child's level, order biological branches by the father's recorded
+ // marriage, then by date. Never infer a spouse from a shared child.
+ function siblingRow(people,center,nodes,origin){
+  if(!nodes.length)return [];
+  const father=people.get(center.father),groups=new Map();
+  for(const n of [...nodes,origin]){
+   const p=people.get(n.id),mother=people.get(p.mother);
+   // Separate unknown mothers even when the children have the same surname.
+   const key=mother?.key??n;
+   if(!groups.has(key)){
+    const ties=mother&&father?.mates.get(mother.key);
+    const tie=ties?.at(-1);
+    const rank=!mother?3:!tie?2:(tie.row?.secondary||tie.rank==='side')?1:0;
+    const date=tie?.start??(tie?.row?.start!=null?
+     Math.floor(tie.row.start/12)*100+tie.row.start%12+1:Infinity);
+    groups.set(key,{mother,rank,date,children:[],own:false});
+   }
+   const g=groups.get(key);
+   g.children.push(n);
+   if(n===origin)g.own=true;
+  }
+  const birth=n=>{
+   const p=people.get(n.id);
+   if(p.child?.birth!=null)return 3*p.child.birth+(p.child.birth_phase??0);
+   return p.birth?36*p.birth:Infinity;
+  };
+  const older=(a,b)=>birth(a)-birth(b)||
+   (people.get(a.id).child?.order??0)-(people.get(b.id).child?.order??0)||
+   (a.id<b.id?-1:a.id>b.id?1:0);
+  const row=[...groups.values()];
+  for(const g of row)g.children.sort(older);
+  row.sort((a,b)=>a.rank-b.rank||a.date-b.date||older(a.children[0],b.children[0]));
+  let x=0;
+  for(const g of row){
+   for(const n of g.children){
+    const half=n===origin?59:52;
+    n.x=x+half;
+    x+=2*half;
+   }
+   x+=20;
+  }
+  const offset=origin.x;
+  for(const g of row)for(const n of g.children)n.x-=offset;
+  return row;
  }
 
  // A generation grid with a shared vertex for each ancestor reached by
@@ -235,23 +301,53 @@
   for(const edge of links){
    if(edge.from===origin&&edge.to.branch!=null)edge.from=groups[edge.to.branch].head;
   }
-  for(const [group,entries,sign] of [['siblings',siblings,-1],['mates',center.mates,1]]){
-   let i=0;
-   for(const [id,ties] of entries){
-    if(byId.has(id))continue;
-    const n=add(id,0,group,ties);
-    n.x=sign*(118+104*i++);
-    links.push({from:origin,to:n,ties});
-   }
+  // A sibling can share just one parent with the focus. Use their own
+  // biological record, never the father's current spouse or a foster parent.
+  const peers=[];
+  for(const [id,ties] of siblings){
+   if(!byId.has(id))peers.push(add(id,0,'siblings',ties));
   }
-  for(const n of nodes)n.y=n.parentBranch?166:n.row*154+(groups.length&&n.row>0?166:0);
-  return {nodes,links,origin,counts,siblings,collateral,groups};
+  const siblingGroups=siblingRow(people,center,peers,origin);
+  if(siblingGroups.length){
+   const own=siblingGroups.find(g=>g.own);
+   const parents=[center.father,center.mother].map(k=>byId.get(k)).filter(n=>n?.row===-1);
+   if(parents.length){
+    const mid=(own.children[0].x+own.children.at(-1).x)/2;
+    const shift=mid-parents.reduce((sum,p)=>sum+p.x,0)/parents.length;
+    for(const n of nodes)if(n.row<0)n.x+=shift;
+   }
+   // The maternal fork replaces only the direct birth lines. Keep adoption,
+   // foster care and every older generation connected independently.
+   for(let i=links.length-1;i>=0;i--){
+    const l=links[i];
+    if(l.from===origin&&parents.includes(l.to)&&l.ties.every(t=>t.kind==='p'))links.splice(i,1);
+   }
+   for(const g of siblingGroups){
+    g.parents=parents.filter(n=>g.children.every(child=>{
+     const p=people.get(child.id);
+     return p.father===n.id||p.mother===n.id;
+    }));
+   }
+   // A shared mother can have children with different fathers.
+   for(const parent of parents)if(!own.parents.includes(parent))links.push({from:origin,to:parent,ties:[]});
+  }
+  let right=(siblingGroups.at(-1)?.children.at(-1).x??0)+118;
+  for(const [id,ties] of center.mates){
+   if(byId.has(id))continue;
+   const n=add(id,0,'mates',ties);
+   n.x=right;right+=104;
+   links.push({from:origin,to:n,ties});
+  }
+  const parentGap=siblingGroups.some(g=>!g.own)?116:0;
+  for(const n of nodes)n.y=n.parentBranch?166:n.row*154+(n.row<0?-parentGap:groups.length&&n.row>0?166:0);
+  return {nodes,links,origin,counts,siblings,collateral,groups,siblingGroups,parentGap};
  }
 
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const loc=()=>root.GameI18n.locale;
  const t=(zh,ja)=>loc()==='ja'?ja:zh;
- const label=p=>escape(root.GameI18n.t(p.name));
+ const displayName=p=>p.portrait?root.GameI18n.generatedName(p.name):root.GameI18n.t(p.name);
+ const label=p=>escape(displayName(p));
  const when=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
  const ended={
   separate:['和離','協議離婚'],repudiate:['休妻','離縁'],dismiss:['遣妾','側室離縁'],break_treaty:['解除聯姻','婚姻解消']
@@ -336,10 +432,19 @@
    tree.groups.map((g,i)=>'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
     ' <b>'+g.children.length+'</b></button>').join('')+'</div></div>';
  }
+ function siblingNav(tree){
+  const links=tree.siblingGroups.map((g,i)=>g.mother?
+   '<button type="button" data-kin-siblings="'+i+'">'+label(g.mother)+' <b>'+g.children.length+'</b></button>':'').join('');
+  return links&&tree.siblingGroups.length>1?'<div class="kin-branches"><span>'+t('子女按生母','実母別の子ども')+'</span><div>'+links+'</div></div>':'';
+ }
  // The branch already identifies the other parent visually. Keep that
  // information available when a card is read without the surrounding tree.
  function parentDescription(index,center,n,p){
   if(n.parentBranch)return parentTitle(center);
+  if(n.group==='siblings'){
+   const mother=index.people.get(p.mother);
+   return mother?t('生母','実母')+' · '+label(mother):t('生母未載','実母不詳');
+  }
   if(n.group!=='down'||n.row!==1)return '';
   const other=index.people.get(center.gender==='female'?p.father:p.mother);
   return parentTitle(center)+(other?' · '+label(other):t('未載','不詳'));
@@ -397,7 +502,7 @@
    tab('campaign',t('本局家譜','戦役家系図'))+tab('history',t('史實家譜','史実家系図'))+'</div>'+button('back','‹ '+t('上一步','戻る'),!steps.length)+
    '<div class="kin-jumps">'+jumps.map(([k,title,count])=>button(k,title+' '+count,!count)).join('')+'</div>'+
    '<div class="kin-zoom">'+button('minus','−')+button('home',t('居中','中央'))+button('plus','＋')+'</div></div>'+
-   branchNav(tree,center)+
+   branchNav(tree,center)+siblingNav(tree)+
    '<div class="kin-body"><div class="kin-paper" tabindex="0" role="region" aria-label="'+label(center)+' '+t('家譜','家系図')+'">'+
    '<div class="kin-sheet"><div class="kin-canvas"></div></div></div><aside class="kin-record">'+info(center,index,opt,tree)+'</aside></div>';
   const paper=host.querySelector('.kin-paper'),sheet=paper.firstElementChild,canvas=sheet.firstElementChild;
@@ -411,9 +516,10 @@
   for(const n of positions){n.x+=padX-minX;n.y+=padY-minY;}
   for(const g of tree.groups)if(g.head.caption){g.head.x+=tree.origin.x;g.head.y+=tree.origin.y;}
   const strokes=tree.links.map(({from:a,to:b,ties})=>{
-   const mid=(a.y+b.y)/2;
+   const mid=(a.y+b.y)/2-(a===tree.origin&&b.row<0?tree.parentGap/2:0);
    const along=a.y===b.y;
-   const path=along?'M'+a.x+' '+a.y+'H'+b.x:'M'+a.x+' '+a.y+'V'+mid+'H'+b.x+'V'+b.y;
+   const path=along&&tree.siblingGroups.length&&b.group==='mates'?
+    'M'+a.x+' '+a.y+'v78H'+b.x+'V'+b.y:along?'M'+a.x+' '+a.y+'H'+b.x:'M'+a.x+' '+a.y+'V'+mid+'H'+b.x+'V'+b.y;
    const kind=along||b.parentBranch&&b.group==='mates'?b.group:ties.some(e=>e.kind==='a'||e.kind==='f')?'adopt':'line';
    return '<path class="kin-'+kind+'" d="'+path+'"/>';
   });
@@ -423,7 +529,33 @@
     '" width="'+(g.width+14)+'" height="296" rx="10"/>';
   });
   const captions=tree.groups.filter(g=>g.head.caption);
+  const labels=[];
+  const mothers=tree.siblingGroups.map(g=>{
+   const {mother,children}=g;
+   const first=children[0].x,last=children.at(-1).x,x=(first+last)/2,y=tree.origin.y;
+   const joinY=y-80;
+   // Keep the father's other branches above the parents' joint fork.
+   const bar=tree.parentGap?y-(g.own?165:192):joinY;
+   g.head={x,y:g.own?joinY:y-122};
+   const stems=g.parents.map(p=>'M'+p.x+' '+p.y+'V'+bar+'H'+x).join('');
+   const fork='M'+x+' '+(stems?bar:g.head.y)+'V'+joinY+'M'+first+' '+joinY+'H'+last+
+    children.map(n=>'M'+n.x+' '+joinY+'V'+(y-55)).join('');
+   strokes.push('<path class="kin-siblings" d="'+stems+fork+'"/>');
+   if(g.own)return '';
+   if(!g.parents.length){
+    // A sibling-only record has no parent to attach to. Preserve the
+    // horizontal relationship without inventing a common mother.
+    const edge=last<tree.origin.x?last:first;
+    strokes.push('<path class="kin-siblings" d="M'+tree.origin.x+' '+y+'H'+edge+'"/>');
+   }
+   labels.push(g);
+   const tag=mother?'button':'span';
+   return '<'+tag+' class="kin-sib-mother"'+(mother?' type="button" data-kin-mother="'+escape(mother.key)+'"':'')+'>'+
+    (mother?'<small>'+t('生母','実母')+'</small><strong>'+label(mother)+'</strong>':
+     t('生母未載','実母不詳'))+'</'+tag+'>';
+  });
   canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+bands.join('')+strokes.join('')+'</svg>'+
+   mothers.join('')+
    captions.map(g=>'<span class="kin-caption">'+branchLabel(g,center)+'</span>').join('')+
    positions.map(n=>{
     const p=index.people.get(n.id);
@@ -440,7 +572,11 @@
    const {x,y}=captions[i].head;
    el.style.left=x+'px';el.style.top=y+'px';
   });
-  const cards=canvas.querySelectorAll('button');
+  canvas.querySelectorAll('.kin-sib-mother').forEach((el,i)=>{
+   const {x,y}=labels[i].head;
+   el.style.left=x+'px';el.style.top=y+'px';
+  });
+  const cards=canvas.querySelectorAll('button[data-person-key]');
   for(let i=0;i<cards.length;i++){
    cards[i].style.left=positions[i].x+'px';cards[i].style.top=positions[i].y+'px';
   }
@@ -465,9 +601,16 @@
    host.querySelector('[data-kin=minus]').disabled=scale.value<=.4;
    host.querySelector('[data-kin=plus]').disabled=scale.value>=1.6;
    // Include both direct parents and children when the viewport fits three generations.
-   const fitParents=center.up.size&&paper.clientHeight>=(154+320+132)*scale.value;
-   const offset=fitParents?(320-154)/2:160;
-   jump(tree.origin,tree.groups.length?Math.round(scale.value*offset):!minY&&maxY?64:minY&&!maxY?-64:0);
+   const fitParents=center.up.size&&paper.clientHeight>=(154+tree.parentGap+320+132)*scale.value;
+   const offset=fitParents?(320-154-tree.parentGap)/2:160;
+   if(tree.siblingGroups.length&&!tree.groups.length&&!center.mates.size){
+    const left=tree.siblingGroups[0].children[0].x,right=tree.siblingGroups.at(-1).children.at(-1).x;
+    const limit=Math.max(0,paper.clientWidth/(2*scale.value)-114);
+    const own=tree.siblingGroups.find(g=>g.own);
+    const middle=(right-left+120)*scale.value<=paper.clientWidth?(left+right)/2:own.head.x;
+    const shift=Math.max(-limit,Math.min(limit,middle-tree.origin.x));
+    jump({x:tree.origin.x+shift,y:tree.origin.y},-Math.round((154+tree.parentGap)*scale.value/2));
+   }else jump(tree.origin,tree.groups.length?Math.round(scale.value*offset):!minY&&maxY?64:minY&&!maxY?-64:0);
   };
   resize();
   let drag=null,ignore=false;
@@ -489,8 +632,12 @@
    if(ignore&&paper.contains(b)&&e.detail){ignore=false;return;}
    if(b.dataset.kinBranch!=null){
     jump(tree.groups[Number(b.dataset.kinBranch)].head,0);
+   }else if(b.dataset.kinSiblings!=null){
+    jump(tree.siblingGroups[Number(b.dataset.kinSiblings)].head,Math.round(62*scale.value));
    }else if(b.dataset.kinMode){
     if(b.dataset.kinMode!==opt.mode)opt.switchTo(b.dataset.kinMode);
+   }else if(b.dataset.kinMother){
+    steps.push(focus);opt.render(b.dataset.kinMother);
    }else if(b.dataset.personKey){
     if(b.dataset.personKey===focus){if(center.external)jump(tree.origin);else opt.detail(center);return;}
     steps.push(focus);opt.render(b.dataset.personKey);
@@ -531,7 +678,7 @@
     focus=id;
     const p=index.people.get(id);
     const title=dialog.querySelector('#dialog-title');
-    title.textContent=root.GameI18n.t(p.name)+' · '+t('家譜','家系図');
+    title.textContent=displayName(p)+' · '+t('家譜','家系図');
     title.dataset.l10nNative=loc();
     draw(host,index,id,opt,steps,scale);
     dialog.scrollTop=0;

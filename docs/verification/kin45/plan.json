@@ -1,0 +1,12 @@
+{
+  "base": "5bdce11cff7218ec6daf705fb71e5735434cd9f5",
+  "branch":"codex/kin44",
+  "seed":2026,
+  "index":"game/data/campaigns/index.json",
+  "additional_index":"game/data/supplements/index.json",
+  "additional_targets":"Also run both map modes of the 279-11 supplement against the unchanged baseline. Report these two samples separately.",
+  "source":"game/lineage-data.js",
+  "modes":["core","full"],
+  "scope":"Political family relationship classification BEFORE the existing availability, marriage and diplomatic filters. Compare every ruler with every same-realm serving officer and pre-service woman. Explicit and derived ties through first cousins. Verify actual filtering separately on the two saves.",
+  "targets":["58 matched openings, no changed saves", "No missed genealogy blood ties in scope, no lost existing family roles, direct adopted and sworn ties only. No inference from surname, fostering, marriage or oath chains.", "Do not change succession, service, the social ledger or campaign placement. One index per proposal."]
+}

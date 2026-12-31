@@ -1,0 +1,5 @@
+{
+  "output": "game/assets/map-bridges.json",
+  "legs": 653,
+  "bridges": 287
+}

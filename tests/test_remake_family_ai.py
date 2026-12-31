@@ -49,6 +49,7 @@ class FamilyAI(unittest.TestCase):
         self.assertTrue(set(row['parents']) <= h._busy(s))
         self.assertFalse(self.planned(s.player))
 
+    @patch.object(h, "_match_age", lambda seed, woman: 15)  # Exercise immediate commissioning.
     def test_cash_eligibility_book_and_seat_are_live(self):
         s = self.state
         self.due('liu_zhang')
@@ -80,6 +81,7 @@ class FamilyAI(unittest.TestCase):
         self.assertIn(key,s.cities[row['home']].roster.officer_ids)
         self.assertEqual(payroll.wage_pair(s.officers[key]),(5,10))
 
+    @patch.object(h, "_match_age", lambda seed, woman: 15)  # Exercise immediate commissioning.
     def test_new_match_keeps_same_turn_armor_after_sync(self):
         s = self.state
         self.due('liu_zhang')
@@ -122,6 +124,7 @@ class FamilyAI(unittest.TestCase):
         self.assertTrue(not men() or men()[0]['used']==1)
         self.assertEqual(len(h._busy(s)), 2*len(self.pool['couples'])-1)
 
+    @patch.object(h, "_match_age", lambda seed, woman: 15)  # Exercise immediate commissioning.
     def test_future_wages_still_reserved_after_commission(self):
         s = self.state
         city = s.cities['baxi']
@@ -143,6 +146,7 @@ class FamilyAI(unittest.TestCase):
         self.assertEqual(updated[city.owner]-pending[city.owner],len(self.pool['children']))
         self.assertEqual(after,family_ai._budget(self.game,s,cities)[0])
 
+    @patch.object(h, "_match_age", lambda seed, woman: 15)  # Exercise immediate commissioning.
     def test_sole_commander_not_lost_to_automatic_civil_appointment(self):
         s = self.state
         self.due('liu_zhang')
@@ -165,6 +169,17 @@ class FamilyAI(unittest.TestCase):
         post['manual_offices'] = []
         domestic._appoint(s,'liu_zhang',post,residents,{general})
         self.assertEqual((post['civil'],post['military']),(clerk,None))
+
+    def test_pending_match_has_no_office_or_payroll_slot(self):
+        self.due('liu_zhang')
+        with patch.object(h, '_match_age', return_value=14):
+            family_ai.review(self.game, self.state)
+        pair, = self.planned('liu_zhang')
+        key, = [k for k in pair['parents'] if k in self.pool['matches']]
+        self.assertNotIn(key, self.state.officers)
+        self.assertNotIn(key, self.state.cities[pair['home']].roster.officer_ids)
+        self.assertEqual(h._age(self.game, self.state, key), 14)
+        self.assertIn('leadership', h._pending(self.game, self.state, key)['profile'])
 
     def test_no_calendar_or_disabled_trial_noop(self):
         self.state.day = 11

@@ -1,4 +1,5 @@
 """Optional view response cache; never part of campaign state or save data."""
+from copy import deepcopy
 from collections import OrderedDict
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -36,6 +37,18 @@ def encoding_response():
 
 def encoding():
     return _encoding.get()
+
+
+def copy_json(value):
+    """Detach view JSON containers without copying immutable leaves."""
+    kind = type(value)
+    if kind is dict:
+        return {k: copy_json(v) for k, v in value.items()}
+    if kind is list:
+        return [copy_json(v) for v in value]
+    if kind in (str, int, float, bool, type(None)):
+        return value
+    return deepcopy(value)
 
 
 class ViewTransport:

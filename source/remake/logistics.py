@@ -2384,9 +2384,9 @@ def view(game, state, *, travel_quotes=None):
     from .monsoon_cargo import shipment_view
     result['monsoon_shipments'] = [facts for row in pool['convoys'] if (facts := shipment_view(game, state, row))]
     from . import view_transport
-    result['convoys'] = pool['convoys'] if view_transport.encoding() else deepcopy(pool['convoys'])
+    result['convoys'] = pool['convoys'] if view_transport.encoding() else view_transport.copy_json(pool['convoys'])
     result['marching_officers'] = sorted(marching_ids(state), key=_key)
-    result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])
+    result['reports'] = [view_transport.copy_json(row) for row in pool['reports'] if row['owner'] == state.player]
     result['personnel_decisions'] = {key: dict(report) for key, report in getattr(state, '_transfer_reports', {}).items()
         if report['turn'] >= state.turn - 1 and state.cities[key].owner == report['owner']
         and state.player in (report['owner'], 'observer')}
@@ -2400,7 +2400,7 @@ def view(game, state, *, travel_quotes=None):
         policy = pool['cities'][key]['policy']
         proposed, reason = (preview(game, state, key) if city.owner == state.player and policy['enabled']
                             else (None, 'disabled' if city.owner == state.player else 'not_owned'))
-        result['cities'][key] = dict(owner=city.owner, policy=deepcopy(pool['cities'][key]['policy']),
+        result['cities'][key] = dict(owner=city.owner, policy=view_transport.copy_json(policy),
             inbound=_inbound(state, key), can_dispatch=reason is None and city.owner == state.player,
             blocked_reason='not_owned' if city.owner != state.player else reason, preview=proposed,
             rescue_targets=rescue_targets(game,state,key) if city.owner==state.player else [],

@@ -1,0 +1,7 @@
+{
+ "base":"3b09d50f702b668b212630ae07b66fb1f9bffc5f",
+ "branch":"codex/kin44",
+ "seed":2026,
+ "scope":"All campaign and supplement openings on both maps, standard client rules. No release or merge.",
+ "thresholds":["60 paired openings, no duplicate marital or kin records, no RNG change, no alteration of old saved scores, no history reapplied after play","One wedding raises the pair by 10 up to 100. Historical spouse baseline 80, parent 95, grandparent 90, sibling 88, extended 82, foster 92. Dated exceptions only in historical openings.","58 dated spouses ordered by entry month in both directions, no literary marriages","Audit all nine shipped font cmaps and both UI languages. Zero uncovered name characters after local fallback. Contrast at least 4.5:1 on paper. No font weight change when selecting scenarios or names.","Desktop and mobile Chromium, both skins and languages, check commands and filtering"]
+}

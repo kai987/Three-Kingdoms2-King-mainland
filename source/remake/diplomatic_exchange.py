@@ -220,7 +220,7 @@ def settle(game, state, home, other_cities, envoy, data, option, away, hostile):
         diplomacy._change_relation(state, home.owner, target, 5)
     if alliance:
         diplomacy.reconcile_treaty(state, home.owner, target, duration=marriage.PACT_TURNS)
-    home.gold -= fee
+    terms.wedding_debit(state, home, terms.wedding_cost(parties[home.owner]['cities'][home.id], fee))
     shipments = {other.id: terms.debit(state, own_debits), home.id: terms.debit(state, other_debits)}
     for item, recipient in ((gift, target), (receipt, home.owner)):
         if item:

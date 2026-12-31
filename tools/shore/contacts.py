@@ -6,7 +6,7 @@ from terrain import OUT
 REPORT = OUT.parent/'river-oil'
 
 
-def registered():
+def registered(junctions=True):
     interfaces = json.loads((OUT/'interfaces.json').read_text())
     delta = json.loads((REPORT/'changes.json').read_text())
     for table in ('arcs','shapes'):
@@ -15,6 +15,11 @@ def registered():
     coast = json.loads((OUT.parent/'estuary/interfaces.json').read_text())
     for table, values in coast.items():
         interfaces.setdefault(table,{}).update(values)
+    if junctions:
+        delta = json.loads((OUT.parent/"court58"/"junctions.json").read_text())
+        interfaces["arcs"].update(delta)
+        for key in delta:
+            interfaces["curves"].pop(key, None)
     return interfaces
 
 

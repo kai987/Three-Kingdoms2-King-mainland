@@ -10,7 +10,7 @@ from .errors import GameError
 from . import tax_service as service
 
 FIELD = 'taxation'
-RATES = (0, 75, 100, 125)
+RATES = range(126)
 NORMAL = dict(land=100, household=100, cloth=0, relief=False)
 WEAVERS = 50
 SILK = industry.PRICE['silk']
@@ -81,7 +81,7 @@ def policy_valid(p, stage):
             (stage<3 or (type(p['service']) is int and p['service'] in service.CAPS)) and type(p['relief']) is bool and
             all(type(p[k]) is int and p[k] in RATES for k in ('land','household')) and
             industry.natural(p['cloth'],0,2) and
-            (stage>=2 or not (p['relief'] or p['cloth'] or p['land']==125)))
+            (stage>=2 or not (p['relief'] or p['cloth'] or p['land']>100)))
 
 
 def order(game, state, city, data, *, routine=False):
@@ -115,22 +115,23 @@ def order(game, state, city, data, *, routine=False):
     changed = [k for k in keys if rows[k]['policy']!=p]
     if not changed:
         raise GameError('賦役政令未變。')
-    wartime = max(p['land'],p['household'])==125
-    fighting = fronts(state) if wartime or p.get('service')==8 else set()
+    wartime = max(p['land'],p['household'])>100
+    fighting = fronts(state) if wartime or p.get('service',0)>5 else set()
     increases = set()
     for key in changed:
         row = rows[key]
         if wartime and (row['debt'] or service.strained(row) or not frontline(game,state,state.cities[key],fighting)):
             raise GameError('戰時加徵限無欠糧的前線城池，請按城調整。')
         if p.get('service',0)>row['policy'].get('service',0) and (
-                service.strained(row) or (p['service']==8 and (
+                service.strained(row) or (p['service']>5 and (
                     row['debt'] or not frontline(game,state,state.cities[key],fighting)))):
-            raise GameError('重役後不可增役，百分之八役額限無欠糧的前線。')
+            raise GameError('重役後不可增役，超過百分之五的役額限無欠糧的前線。')
         for field in ('land','household'):
-            steps = RATES.index(p[field])-RATES.index(row['policy'][field])
-            if steps>1 or (steps>0 and period(state)-row['raised']<3):
+            previous = row['policy'][field]
+            ceiling = 75 if previous < 75 else 100 if previous < 100 else 125
+            if p[field]>ceiling or (p[field]>previous and period(state)-row['raised']<3):
                 raise GameError('三個月內只能上調一次，每次一檔。')
-            if steps>0:
+            if p[field]>previous:
                 increases.add(key)
     # Routine relief is an internal month-end reduction, never a payload flag.
     if routine:
@@ -150,7 +151,7 @@ def order(game, state, city, data, *, routine=False):
             row['raised'] = period(state)
         row['war'] = (row['war'] or 3) if wartime else 0
         if pool['stage']>=3:
-            row['mobilized'] = (row['mobilized'] or 3) if p['service']==8 else 0
+            row['mobilized'] = (row['mobilized'] or 3) if p['service']>5 else 0
 
 
 def weave_jobs(state, key, free):
@@ -240,9 +241,10 @@ def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=
         caps = [limits(row,front,level,auto) for auto in (False,True)]
         if exempt:
             caps = [(0,h) for _,h in caps]
-        draft.update(limits=caps,
+        draft.update(limits=caps,scale=scale,safe=safe,
+                     repayment=repayment(row['debt'],index['month'],row['debt'].get('principal',0)),
                      price=SILK,capacity=capacity,land={},household={})
-        for rate in RATES:
+        for rate in (0,75,100,125):
             alt = leg if rate==land else rent(row,index['month'],incoming,area,mouths,estate,rate,room,safe,scale)
             draft['land'][str(rate)] = [alt['accepted']-alt['paid'],alt['rebate'],alt['loan'],alt['paid']]
             draft['household'][str(rate)] = revenue['households']*rate*scale[0]//(100*scale[1])
@@ -381,7 +383,7 @@ def validate(game,state):
         check(type(r) is dict and set(r)==fields and r['owner']==state.cities[key].owner
               and policy_valid(r['policy'],data['stage']) and nat(r['raised'],0,now)
               and nat(r['closed'],now,now) and nat(r['war'],0,3) and nat(r['reserve']) and nat(r['aid'])
-              and bool(r['war'])==(max(r['policy']['land'],r['policy']['household'])==125))
+              and bool(r['war'])==(max(r['policy']['land'],r['policy']['household'])>100))
         if data['stage']>=3:
             service.validate(state,key,r,data['stage'],check,now)
             if fiscal.FIELD in state.extension:

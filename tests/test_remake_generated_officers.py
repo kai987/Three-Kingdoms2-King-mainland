@@ -18,6 +18,20 @@ from campaign_fixtures import arrange_contact,soldier_encounter_step
 
 
 class GeneratedOfficerTests(unittest.TestCase):
+    def test_name_book_uses_only_font_checked_characters(self):
+        # Re-run tools/kin51/names.cjs and glyphs.py before enlarging this set.
+        from hashlib import sha256
+        from remake import name_book
+        alphabet = ''.join(sorted(name_book.alphabet()))
+        self.assertEqual(sha256(alphabet.encode()).hexdigest(),
+                         '2eb4dceef76109edab31e4ce5cf377060540ebf6ca1eb16240474ace3541b373')
+        self.assertEqual(name_book.surname('諸葛明達'), '諸葛')
+        for n in range(100):
+            self.assertEqual(name_book.recruit_name(n, n, n),
+                             name_book.SURNAMES[n % len(name_book.SURNAMES)] +
+                             name_book.FIRST[n % len(name_book.FIRST)] +
+                             name_book.LAST[n % len(name_book.LAST)])
+
     def new(self):
         game = Campaign(staff_catalog())
         game.command('new', dict(faction='shu', seed=2026), 0)

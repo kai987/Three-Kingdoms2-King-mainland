@@ -1,0 +1,3 @@
+Passed 612 root traversals, 608 links, separate history and campaign records, cache and preview isolation.
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed

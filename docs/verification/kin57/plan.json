@@ -1,0 +1,10 @@
+{
+  "baseline":"9dda5f3b5f9486666c601ce89e185084bfde93c4",
+  "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "branch":"codex/kin44",
+  "seed":2026,
+  "gate":["Apply recorded adoptions even for officers with an adverse loyalty exception",
+          "Recognise named collateral generations without creating a father or transferring his allowance",
+          "Do not change marriage eligibility, loyalty, or the shared relation data",
+          "All 60 opening saves, RNG draws and active marriage counts must match"]
+}

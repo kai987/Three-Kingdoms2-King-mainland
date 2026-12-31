@@ -96,3 +96,61 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  assert.equal(firstShortage(cities,'shu',{a:forecast.a}),null);
  assert.equal(firstShortage(cities,'shu',null),null);
 }
+
+// The dialog's original city is navigation context only. Keep the original
+// identity types, especially a pending clerk paired with a numbered officer.
+{
+ const family=require('../game/strategy.js').panels.family;
+ const values={first:'146',second:'clerk-000007',method:'internal','change-city':'anding',
+  'bond-city':'xiapi','bond-a':'146','bond-b':'324'};
+ const host={querySelector:s=>({value:values[s.slice(7,-2)]})};
+ const ctx={id:'qiao',matches:new Map([['146',{key:146,city:'xiapi'}],['clerk-000007',{key:'clerk-000007',city:'qiao'}]]),
+  catalog:{council:{families:{social:{cities:{xiapi:{ids:[146,324]}}}}}}};
+ assert.deepEqual(family.order(ctx,'marry',host),{action:'marry',city:'xiapi',first:146,second:'clerk-000007'});
+ values.method='seek';
+ assert.deepEqual(family.order(ctx,'marry',host),{action:'marry',city:'xiapi',first:146,second:null});
+ values.first='';
+ assert.equal(family.order(ctx,'marry',host),undefined);
+ assert.deepEqual(family.order(ctx,'family_change',host,{dataset:{pair:'3',op:'promote'}}),
+  {action:'family_change',city:'anding',pair:3,op:'promote'});
+ assert.deepEqual(family.order(ctx,'bond_action',host,{dataset:{op:'visit'}}),
+  {action:'bond_action',city:'xiapi',first:146,second:324,op:'visit'});
+}
+
+// Recommendations use historical identities in either direction, never current spouse names.
+{
+ const {expectedTalent,historicalPartners,comparePartners}=require('../game/strategy.js');
+ const matches=historicalPartners({people:[['a'],['b'],['c'],['d']],
+  edges:[['w',0,1,'W'],['w',0,2,'L'],['p',0,3,'W'],['w',3,0,'H']]});
+ assert.deepEqual([...matches.get('a').keys()],['b','d']);
+ assert(matches.get('b').has('a'));
+ assert(!matches.has('c'));
+ assert.equal(historicalPartners(null).size,0);
+ assert.equal(expectedTalent(null,85),expectedTalent(85,50));
+ assert.equal(expectedTalent(1,1),5300);
+ assert.equal(expectedTalent(100,100),166400);
+ assert.equal(expectedTalent(30,85),128760);
+ assert.equal(expectedTalent(85,85),145070);
+ const list=[
+  [false,102,50,1],[true,90,50,2],[false,103,50,5],
+  [true,91,50,3],[false,102,51,9],[false,102,50,3]
+ ].map(([spouse,total,bond,ageGap],id)=>({id,spouse,total,bond,ageGap}));
+ assert.deepEqual(list.sort(comparePartners).map(r=>r.id),[3,1,2,4,0,5]);
+}
+
+{
+ require('../game/lineage-data.js');
+ const {historicalPartners,comparePartners}=require('../game/strategy.js');
+ const data=globalThis.GameLineageData,index=historicalPartners(data);
+ const dated=data.edges.filter(([kind,,,,,start])=>kind==='w'&&start);
+ assert.equal(dated.length,58);
+ for(const [,a,b,source,,date] of dated){
+  assert.notEqual(source,'L');
+  const x=data.people[a][0],y=data.people[b][0];
+  assert.equal(index.get(x).get(y),date);
+  assert.equal(index.get(y).get(x),date);
+ }
+ const rows=[{spouse:true,start:19607,total:450},{spouse:true,start:19410,total:300},
+             {spouse:false,total:490},{spouse:true,total:470}];
+ assert.deepEqual(rows.sort(comparePartners).map(p=>p.total),[300,450,470,490]);
+}

@@ -88,9 +88,27 @@ def remaining(cities, keys, preferred):
     return sorted((k for k in cities if k not in keys), key=lambda k: (k != preferred, k))
 
 
+def wedding_grain(fee):
+    return fee * GRAIN * grain_units.scale() // GOLD
+
+
+def wedding_cost(stock, fee):
+    if stock['gold'] >= fee:
+        return 'gold', fee
+    return 'grain', wedding_grain(fee)
+
+
+def wedding_debit(state, city, charge):
+    kind, amount = charge
+    if amount:
+        # The fee is consumed locally, never included in the partner's shipment.
+        debit(state, [(city.id, kind, amount)])
+
+
 def payment(cities, home, offer, fee):
     """Reserve the fee locally. Only an explicit pooled offer can reach other retained towns."""
-    if cities[home]['gold'] < fee:
+    currency, amount = wedding_cost(cities[home], fee)
+    if cities[home][currency] < amount:
         raise GameError('本城無法支付聯姻費。')
     origins = (remaining(cities, offer['cities'], home) if offer.get('pool') else [home])
     debits = []
@@ -99,7 +117,7 @@ def payment(cities, home, offer, fee):
         for key in origins:
             if not left:
                 break
-            available = cities[key][kind] - (fee if key == home and kind == 'gold' else 0)
+            available = cities[key][kind] - (amount if key == home and kind == currency else 0)
             n = min(left, available)
             if n:
                 debits.append((key, kind, n))

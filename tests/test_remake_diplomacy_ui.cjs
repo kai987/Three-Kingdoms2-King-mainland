@@ -135,3 +135,14 @@ async function test(){
  console.log('diplomacy UI: bilingual stage and alliance, eleven commands including trade and agreements, live eligibility and command-book guards passed');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});
+
+// A sworn sibling may be the automatically selected spouse on either side of a treaty.
+{
+ const front={power:1000,enemies:[]};
+ const realm={diplomacy:0,gap:0,war:0,own_front:front,other_front:front};
+ const sworn={role:'sworn',standing:2,merit:0},heir={role:'heir',standing:9,merit:0};
+ const own=exchange.political(realm,sworn,heir,50,zh=>zh);
+ const other=exchange.political(realm,heir,sworn,50,(_,ja)=>ja);
+ assert.match(own.line,/君主結義/);assert.equal(own.points,-7);
+ assert.match(other.line,/君主の義兄弟/);assert.equal(other.points,7);
+}

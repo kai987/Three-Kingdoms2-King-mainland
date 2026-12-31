@@ -20,6 +20,7 @@ from remake import (
     succession,
     tactic_effects as tactics,
     treasures,
+    women_debut,
 )
 from remake.errors import GameError
 
@@ -67,6 +68,12 @@ class Bonds(TestCase):
             h.settle(self.g, s)
             h.settle(self.g, s)
             h.validate(self.g, s)
+
+    def deliver_midmonth(self):
+        self.state.day = 11
+        h.settle(self.g, self.state)
+        h.settle(self.g, self.state)
+        h.validate(self.g, self.state)
 
     def reload(self):
         saved = self.g.export_save(compact=True)
@@ -260,6 +267,93 @@ class Bonds(TestCase):
             self.assertEqual(getattr(self.state.officers[item['donor']],item['slot']+'_id'),0)
         self.reload()
 
+    def test_sworn_brothers_can_sign_diplomatic_marriages_without_becoming_heirs(self):
+        for first in (146, 655):
+            with self.subTest(first=first):
+                self.start()
+                before = self.g.export_save(compact=True)
+                with patch.object(succession, 'family_index', wraps=succession.family_index) as scan:
+                    people = {p['key']: p for p in h.view(self.g, self.state)['candidates']}
+                    self.assertEqual(scan.call_count, 1)
+                self.assertEqual(self.g.export_save(compact=True), before)
+                self.assertEqual((people[first]['role'], people[first]['standing']), ('sworn', 2))
+                self.assertNotIn('dynasty', people[182])  # Guan Ping does not inherit the oath.
+                self.assertNotIn(first, succession.family_priorities(self.state, 951, [first]))
+                self.order('marry', first=first, second=564, offer=self.proposal(gold=600))
+                self.assertEqual(self.pool['couples'][-1]['parents'], [first, 564])
+                self.assertNotIn('dynasty', next(p for p in h._candidates(self.g, self.state)
+                                                if p['key'] == first))
+                self.assertFalse(any(p['owner'] == 'wu' for p in h._candidates(self.g, self.state)))
+                self.reload()
+
+    def test_only_direct_oaths_to_current_ruler_apply_and_refresh_in_turn(self):
+        self.start()
+        s = self.state
+        def roles():
+            return {p['key']: p.get('role') for p in h._candidates(self.g, self.state)}
+        rel.change(s, 951, 999, 15, 'visit')
+        rel._edge(rel.graph(s), 146, 98, 'sworn', 90)
+        self.assertIsNone(roles()[999])
+        self.assertIsNone(roles()[98])
+        self.order(first=999, second=951, op='sworn')
+        self.assertEqual(roles()[999], 'sworn')
+        self.reload()
+        self.assertEqual(roles()[999], 'sworn')
+        self.state.extension['leaders']['shu'] = 146
+        self.assertIsNone(roles()[999])
+        self.assertEqual(roles()[98], 'sworn')
+        self.assertEqual(roles()[951], 'sworn')
+
+    def test_ma_dai_qualifies_only_when_free_to_act_and_not_by_surname(self):
+        self.g = campaign.Campaign(campaign.Catalog(ROOT / 'game/data/campaigns/200-01.json'))
+        self.g.command('new', dict(seed=2026, faction='ma_teng', households=True, officer_bonds=True), 0)
+        before = self.g.export_save(compact=True)
+        self.assertNotIn(765, {p['key'] for p in h._candidates(self.g, self.state, away={765})})
+        people = {p['key']:p for p in h._candidates(self.g, self.state)}
+        self.assertEqual(people[765]['role'], 'kin')
+        for key in (759, 769):  # Ma Xiu and Ma Tie
+            self.assertEqual(people[key]['role'], 'close')
+        self.assertNotIn('dynasty', people[758])  # Ma Wan
+        self.assertEqual(self.g.export_save(compact=True), before)
+
+    def test_marriage_supplement_distinguishes_half_siblings_kin_and_social_ties(self):
+        self.start()
+        s = self.state
+        homes, places, _ = h._household_index(s)
+        from remake import marriage_negotiation as treaty
+        before = self.g.export_save(compact=True)
+        roles = treaty.dynasties(self.g, s, set(homes), places)
+        self.assertEqual(roles[557], ('kin', 2))  # Sun Quan's niece
+        self.assertEqual(roles[504], ('kin', 2))  # Cao Xiu
+        self.assertEqual(roles[522], ('close', 6))  # Cao Chong
+        self.assertNotIn(182, roles)  # Guan Ping cannot inherit Guan Yu's oath.
+        self.assertEqual(self.g.export_save(compact=True), before)
+        # The fixed register is not injected into succession or the social graph.
+        self.assertNotIn(522, succession.family_priorities(s, 520, [522]))
+        father = s.officers[520].person_id
+        self.assertIn(father, h._line(s, 522)['parents'])
+        self.assertNotIn(father, h._line(s, 522, recorded=True)['parents'])
+        brother = dict(h._line(s, 522), female=False, surname='曹')
+        sister = dict(h._line(s, 'historical-lady-qinghe'), female=True, surname='清河')
+        self.assertFalse(h._compatible(brother, sister))  # Shared parent, even with different surnames.
+
+    def test_sun_shangxiang_is_family_under_either_brother_before_service(self):
+        self.g = campaign.Campaign(campaign.Catalog(ROOT / 'game/data/campaigns/200-01.json'))
+        self.g.command('new', dict(seed=2026, faction='shu', households=True, officer_bonds=True), 0)
+        state = self.state
+        state.year = 206
+        women_debut.advance(self.g, state, self.g._ruler_child_appearance_cities(state))
+        self.assertIsNone(state.officers[564].faction_id)
+        for leader in (556, 552):
+            state.extension['leaders']['wu'] = leader
+            before = self.g.export_save(compact=True)
+            with patch.object(succession, 'family_index', wraps=succession.family_index) as scan:
+                person = next(p for p in h._candidates(self.g, state) if p['key'] == 564)
+                self.assertEqual(scan.call_count, 1)
+            self.assertEqual((person['owner'], person['role'], person['age']), ('wu', 'close', 13))
+            self.assertTrue(person['uncommissioned'])
+            self.assertEqual(self.g.export_save(compact=True), before)
+
     def test_treaty_live_balance_and_single_scan(self):
         self.start()
         before = self.g.export_save(compact=True)
@@ -362,8 +456,8 @@ class Bonds(TestCase):
         self.city = 'wujun'
         self.order('marry', first=564, second=901)
         row = self.pool['couples'][0]
-        row['start'] -= 9
-        row['due'] = self.pool['month']
+        row['start'] -= 10
+        row['due'] = [self.pool['month'], 0]
         self.pool['month'] -= 1
         h.settle(self.g, self.state)
         self.assertNotIn(564, {p['key'] for p in h._candidates(self.g, self.state)})
@@ -679,15 +773,72 @@ class Bonds(TestCase):
         self.reject(first=439, second=439, op='visit')
         self.reject(first=439, second=520, op='visit')
         self.reject(first=439, second=98, op='sworn')
-        self.reject(first=98, second=439, op='mentor')
-        self.order(first=439, second=98, op='mentor')
-        self.assertEqual(self.edge(439, 98)['kind'], 'mentor')
-        self.assertEqual(self.score(439, 98), 60)
+        self.reject(first=439, second=98, op='mentor')
+        self.order(first=999, second=98, op='adopt')
+        self.assertEqual(self.edge(999, 98)['kind'], 'adopt')
+        self.assertEqual(self.score(999, 98), 60)
         self.assertEqual(old - self.state.cities[self.city].gold, 30)
-        self.reject(first=439, second=98, op='gift')
+        self.reject(first=999, second=98, op='gift')
         self.reload()
         self.advance()
-        self.assertEqual(self.score(439, 98), 61)
+        self.assertEqual(self.score(999, 98), 61)
+
+    def test_adoption_snapshot_and_unchanged_bloodlines(self):
+        self.start()
+        original = h._line(self.state, 119)
+        _, locations, _ = h._household_index(self.state)
+        with patch.object(rel, 'adoption_rules', wraps=rel.adoption_rules) as snapshot:
+            before = rel.view(self.g, self.state, locations, set())
+            self.assertEqual(snapshot.call_count, 1)
+        self.assertIn(119, before['people'][951]['adoptable'])
+        self.assertNotIn(958, before['people'][999]['adoptable'])  # Liu Feng
+        self.order(first=951, second=119, op='adopt')
+        self.reject(first=999, second=119, op='adopt')
+        self.assertEqual(h._line(self.state, 119, recorded=True), original)
+        self.assertEqual(set(h._line(self.state, 119)['parents']),
+                         {*original['parents'], self.state.officers[951].person_id})
+        self.assertIn(119, succession.ruler_relatives(self.state, 951, {119}))
+        choices = {r['key']:r for r in h._candidates(self.g, self.state)}
+        self.assertTrue(choices[119]['dynasty'])
+        self.assertFalse(h._compatible(choices[119], choices[951]))
+        self.reject(action='marry', first=951, second=119)
+        self.reload()
+        self.advance()
+        self.assertFalse(rel.adoption_rules(self.state)(999,119))
+
+    def test_adoptive_siblings_age_and_same_turn_rechecks(self):
+        self.start()
+        self.order(first=999, second=119, op='adopt')
+        # Re-read after the action with no time advance; the previous parent
+        # cannot be replaced even if the target could act again.
+        self.state.extension['officer_actions'].clear()
+        self.reject(first=951, second=119, op='adopt')
+        self.order(first=999, second=98, op='adopt')
+        self.reject(action='marry', first=98, second=119)
+        self.reload()
+        rel._edge(rel.graph(self.state), 951, 98, 'adopt')
+        with self.assertRaises(ValueError):
+            rel.validate(self.state)
+
+    def test_younger_and_same_age_adopter_without_cycles(self):
+        self.start()
+        self.order(first=439, second=98, op='adopt')  # 27 → 30
+        self.state.extension['officer_actions'].clear()
+        self.order(first=98, second=744, op='adopt')  # 30 → 30
+        self.reload()
+        self.state.extension['officer_actions'].clear()
+        self.reject(first=744, second=439, op='adopt')
+        rel._edge(rel.graph(self.state), 744, 439, 'adopt')
+        with self.assertRaises(ValueError):
+            rel.validate(self.state)
+
+    def test_mentor_save_stays_a_mentor(self):
+        self.start()
+        edge = rel._edge(rel.graph(self.state), 439, 98, 'mentor', 60)
+        edge.update(why='mentor', delta=10)
+        self.reload()
+        self.assertEqual(self.edge(439, 98)['kind'], 'mentor')
+        self.assertFalse(rel.adoptive_parents(self.state))
 
     def test_gifts_spend_real_treasure_and_sworn_is_not_blood(self):
         self.start()
@@ -727,6 +878,7 @@ class Bonds(TestCase):
         self.assertEqual(self.score(439, 98), 57)
         self.assertEqual(self.state.rng.draws, draws)
 
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
     def test_parent_and_half_siblings_survive_remarriage_and_change(self):
         self.start('wei')
         self.order('marry', first=520, second=317)
@@ -736,7 +888,8 @@ class Bonds(TestCase):
         self.order('family_change', op='separate', pair=0)
         self.order('family_change', op='promote', pair=1)
         self.reload()
-        self.advance(8)
+        self.advance(9)
+        self.deliver_midmonth()
         a, b = (next(k for k, e in self.pool['children'].items() if e['pair'] == i) for i in (0, 1))
         self.assertEqual(self.edge(a, b)['kind'], 'sibling')
         self.assertEqual(self.edge(a, 520)['kind'], 'parent')
@@ -748,7 +901,71 @@ class Bonds(TestCase):
         self.assertEqual(self.score(520, a), 81)
         self.assertEqual(self.pool['children'][a]['pair'], 0)
 
-    def test_fertility_scales_existing_trial_but_respects_cap(self):
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_ruling_wife_and_concubine_receive_per_child_credit_once(self):
+        self.start('wei')
+        self.order('marry', first=520, second=317)
+        self.order('marry', first=520, second=321, secondary=True)
+        for union in self.pool['couples']:
+            union['due'] = self.pool['month'] + 8
+        self.advance(9)
+        for mother in (317, 321):
+            self.state.officers[mother].loyalty = 60
+            self.edge(520, mother)['value'] = 50
+        # Both deliveries occur after the monthly loyalty adjustment and
+        # settle on the same pass. Replaying it must not repeat either credit.
+        with patch.object(h, 'birth_count', side_effect=lambda seed, a, b, m: 2 if b == 317 else 3), \
+                patch.object(h, '_deliver', wraps=h._deliver) as deliveries:
+            self.deliver_midmonth()
+            self.assertEqual(deliveries.call_count, 2)
+            self.assertEqual(len(self.pool['children']), 5)
+            for mother, amount in ((317, 10), (321, 15)):
+                self.assertEqual(self.edge(520, mother)['delta'], amount)
+                self.assertEqual(self.edge(520, mother)['why'], 'birth')
+                self.assertEqual(self.state.officers[mother].loyalty, 60 + amount)
+            self.assertTrue(all('loyalty_due' not in row for row in self.pool['couples']))
+
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_nonruler_and_cap_on_birth(self):
+        for owner, father, mother, expected in [('shu', 439, 248, 98), ('wei', 520, 317, 100)]:
+            with self.subTest(owner=owner), patch.object(h, 'birth_count', return_value=1):
+                self.start(owner)
+                self.order('marry', first=father, second=mother)
+                self.pool['couples'][0]['due'] = self.pool['month'] + 8
+                self.advance(9)
+                self.state.officers[mother].loyalty = 98
+                self.edge(father, mother)['value'] = 98
+                self.deliver_midmonth()
+                self.assertEqual(len(self.pool['children']), 1)
+                self.assertEqual(self.score(father, mother), 100)
+                self.assertEqual(self.state.officers[mother].loyalty, expected)
+
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_consort_loyalty_waits_for_service_and_survives_save(self):
+        from test_remake_civil_staff_campaign import CivilStaffCampaignTests, staff_catalog
+        self.g = campaign.Campaign(staff_catalog())
+        self.g.command('new', dict(faction='shu', households=True, officer_bonds=True, seed=88), 0)
+        self.city = 'xiangyang'
+        step = CivilStaffCampaignTests().step
+        with patch.object(h, '_match_age', return_value=13), patch.object(h, '_conceive'):
+            self.order('marry', first=951, second=None)
+            mother, = self.pool['matches']
+            self.pool['couples'][0]['due'] = self.pool['month'] + 8
+            with patch.object(h, 'birth_count', return_value=1):
+                for _ in range(28):
+                    step(self.g)
+                self.assertNotIn(mother, self.state.officers)
+                self.assertEqual(self.pool['couples'][0]['loyalty_due'], 5)
+                self.reload()
+                for _ in range(44):
+                    step(self.g)
+                self.assertEqual(self.state.officers[mother].loyalty, 85)
+                self.assertNotIn('loyalty_due', self.pool['couples'][0])
+                self.reload()
+                h.settle(self.g, self.state)
+                self.assertEqual(self.state.officers[mother].loyalty, 85)
+
+    def test_fertility_scales_existing_trial_and_has_no_age_ceiling(self):
         self.start()
         self.order('marry', first=439, second=248)
         row = self.pool['couples'][0]
@@ -765,7 +982,7 @@ class Bonds(TestCase):
         row.pop('due', None)
         with patch.object(h, '_age_at', return_value=46), patch.object(staff, '_seed', return_value=0):
             h._conceive(self.g, self.state, row, self.pool['month'])
-        self.assertNotIn('due', row)
+        self.assertEqual(row['due'], [self.pool['month'] + 9, 1])
 
     def test_same_turn_reconciliation_uses_current_affinity(self):
         self.start('wei')
@@ -933,3 +1150,18 @@ class Bonds(TestCase):
         self.assertEqual(draws + 1, s.rng.draws)
         self.assertEqual(self.score(951, 146), 92)
         self.assertEqual(self.score(951, 520), 47)
+
+
+class MarriageGains(TestCase):
+    def test_remarriage_does_not_erode_strong_bonds(self):
+        from types import SimpleNamespace
+        for kind in ('internal','treaty','seek','history'):
+            row=dict(parents=[520,815],kind=kind)
+            for initial in (20,50,80,98,100):
+                social=dict(month=2505,edges={})
+                state=SimpleNamespace(year=208,month=10,extension={'households':{'social':social}})
+                edge=rel._edge(social,520,815,value=initial)
+                rel.wedding(None,state,row)
+                self.assertEqual(rel.score(state,815,520),min(100,initial+10))
+                self.assertEqual(edge['delta'],min(10,100-initial))
+                self.assertEqual(edge['why'],'wedding')

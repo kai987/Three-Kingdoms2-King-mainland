@@ -10,6 +10,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 from contacts import matches, registered
 REPORT = Path("docs/verification/estuary")
+RESULT = REPORT.parent/"court58"
 from ink import river_strokes
 from terrain import read, OUT
 
@@ -40,7 +41,7 @@ def bundle(target):
             src = 'source/remake/'+name+'.py'
             assert archive.read(src)==Path(src).read_bytes()
             records.append(f'{sha256(archive.read(src)).hexdigest()}  {src}')
-    (REPORT/'bundle.sha256').write_text('\n'.join(records)+'\n')
+    (RESULT/'bundle.sha256').write_text('\n'.join(records)+'\n')
     print('bundle',len(manifest['files']),'assets,',len(records),'paired')
 
 
@@ -66,7 +67,7 @@ def audit():
         drift = max(edge.distance(Point(pt)) for pt in reach.coords)
         assert drift<=1/32, (key,drift)
         summary.append(f"{row['arc']}\t{key}\t{drift:.6f}")
-    (REPORT/'bank-offsets.tsv').write_text('\n'.join(summary)+'\n')
+    (RESULT/'bank-offsets.tsv').write_text('\n'.join(summary)+'\n')
     pockets = [set(map(int,v.split(','))) for v in Path('docs/verification/map-559/pockets.tsv').read_text().splitlines()[1:]]
     assert len(pockets)==11
     for date,sites in atlas['dates'].items():

@@ -1244,6 +1244,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         history_arc.finish(self,state)
         if state.phase == 'finished':
             return
+        if 'households' in state.extension:
+            from . import family_ai
+            family_ai.clerk_orders(self, state, execute=True)
         if 'domestic' in state.extension:
             from .domestic import finish_faction_turn
             finish_faction_turn(self,state,state.player)
@@ -1313,9 +1316,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             self._note(state, '潁川設襄城典農中郎將，治襄城縣，統理屯田。')
         domestic.synchronize(self,state)
         if state.year > state.calendar_cursor:
+            from .consort_limits import death_recorder
             events = advance_year(self.all_person_definitions(state), state.officers,
                                   [c.roster for c in state.cities.values()], state.calendar_cursor, state.year,
-                                  natural_deaths=state.extension.get('lifespan') != 'none')
+                                  natural_deaths=state.extension.get('lifespan') != 'none',
+                                  before_death=death_recorder(self, state))
             count = 0
             for event in events:
                 key = f'{event["event"]}:{event["person_id"]}:{event["year"]}'
@@ -1459,9 +1464,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             dated_events.process(self,state)
             succession.process_ruler_death(self, state)
             succession_depositions.process(self, state)
-            if 'households' in state.extension:
-                from . import households
-                households.settle(self,state)
+        if 'households' in state.extension:
+            from . import households
+            households.settle(self,state)
         if diplomacy.modern(state):
             from . import diplomacy_envoys
             diplomacy_envoys.settle(self, state, advance=True)

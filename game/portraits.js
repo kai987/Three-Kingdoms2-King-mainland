@@ -187,7 +187,7 @@
    if(!['civil-staff-portrait','event-staff-face'].includes(className))className='civil-staff-portrait';
    const value=civilAsset(key),title=value?.path.includes('/frontier/')
     ?(language==='ja'?'架空の文吏・地域肖像':'架空文吏・在地繪像')
-    :(language==='ja'?'架空の文吏・共通肖像':'架空文吏・共用肖像'),name=i18n?.t?i18n.t(String(rawName||''),language):String(rawName||'');
+    :(language==='ja'?'架空の文吏・共通肖像':'架空文吏・共用肖像'),name=i18n?.generatedName?.(rawName,language)??i18n?.t?.(String(rawName||''),language)??String(rawName||'');
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}"></span>`;
   }
   function description(row,asset=null){

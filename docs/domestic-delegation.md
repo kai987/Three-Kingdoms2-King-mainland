@@ -1,6 +1,10 @@
 # 內政委任與前線運輸
 
-[軍議集中委任與家族試行](verification/families/README.md)記錄初版。婚配、子女入仕及生育請依[現行家族規則](verification/family-ages/README.md)。再婚、扶正與子女歸屬見[家譜異動](verification/family-changes/README.md)。選用[武將人際關係](verification/officer-bonds/README.md)時，以該版的親善和婚育修正為準。其他勢力的婚事見[自動婚配與長期測試](verification/population-balance/README.md)。集中委任管理兩官、自動人事、募兵、訓練及每旬一項城池開發。家族須另行啟用，婚配仍由玩家決定。
+[軍議集中委任與家族試行](verification/families/README.md)記錄初版。婚配、子女入仕及生育請依[現行家族規則](verification/family-ages/README.md)。再婚、扶正與子女歸屬見[家譜異動](verification/family-changes/README.md)。選用[武將人際關係](verification/officer-bonds/README.md)時，以該版的親善和婚育修正為準。其他勢力的婚事見[自動婚配與長期測試](verification/population-balance/README.md)。集中委任管理兩官、自動人事、募兵、訓練及每旬一項城池開發。本勢力婚配由玩家決定。
+
+[全勢力家族窗口](verification/kin46/README.md)可從任一己方城池的「軍議 → 人事委任 → 家族」開啟。雙方名單均可查姓名、城池、勢力及按年齡或五維排序。選定我方人選後，支出城池跟隨其所在地。婚配確認時依該城重查金錢和人選資格，外交婚的交割也沿用該城報價。候補文吏僅能作為對象，押運者回城後再依資格列入。家族異動可另選己方支出城。拜訪、贈寶、結義和收徒可在此切換辦理城，雙方仍須同城且能行動。
+
+從子女進入家譜時，按手足各自的親生母親分組。上方姓名可定位同母手足，圖中母親姓名可開啟其家譜。本局只引用本局存在的人物，史實頁只引用史實記錄。不以收養、現任正妻或同姓推斷生母。
 
 現行婚姻異動以此處為準。[舊版試驗](verification/civic/method.md)記錄當時的等待期，已不適用於現行規則。啟用人際關係後，本勢力內主動選擇對象的初婚、再婚、復婚和納妾共用親善 50 的門檻。沒有往來記錄時以 50 起算。解除後立即按最新親善、血緣、姓氏、年齡及身份重查，無需跨旬或等待數年。關係變差時須先改善親善。原婚姻、子女、繼承與已記錄的懷孕不會被新婚姻覆寫。未啟用人際關係時，本勢力婚配沿用原資格。史實劇情指定婚姻仍由事件處理。
 

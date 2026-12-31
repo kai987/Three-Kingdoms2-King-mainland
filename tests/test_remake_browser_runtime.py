@@ -17,6 +17,25 @@ from campaign_fixtures import controlled_catalog
 
 
 class BrowserRuntimeTests(unittest.TestCase):
+    def test_process_tuning_keeps_custom_settings_and_collection_modes(self):
+        from remake.session import configure_game_process
+        with patch('gc.get_threshold', side_effect=[(700, 7, 9), (2000, 7, 9), (14000, 7, 9), (0, 7, 9), (800, 7, 9)]), \
+                patch('gc.set_threshold') as setter:
+            for _ in range(5):
+                configure_game_process()
+            self.assertEqual(setter.call_count, 2)
+            setter.assert_called_with(14000, 7, 9)
+
+    def test_view_containers_do_not_alias_live_cargo_and_policies(self):
+        from remake.view_transport import copy_json
+        row = {'journeys': [{'supply': [3, True, None]}], 'policy': {'targets': ['a', 'b']}}
+        result = copy_json(row)
+        self.assertEqual(result, row)
+        result['policy']['targets'].clear()
+        result['journeys'][0]['supply'].append(15)
+        self.assertEqual(row['policy']['targets'], ['a', 'b'])
+        self.assertEqual(row['journeys'][0]['supply'], [3, True, None])
+
     def test_worker_buffer_preserves_exact_json_and_public_save_state(self):
         from remake.campaign import _wire_state
         self.start()

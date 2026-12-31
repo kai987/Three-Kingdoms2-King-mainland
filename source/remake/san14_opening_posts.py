@@ -65,6 +65,20 @@ OPENING_POSTS = {
 
 def apply(data):
     """Revise new openings while keeping saved campaigns tied to the same catalog."""
+    if data['id'] == 'mainland200-01' and 'hefei' in data.get('city_history', {}):
+        # Keep the existing stocks and no field commander. Only Sun Ce's actual
+        # assassination can relinquish the ungarrisoned opening possession.
+        data['initial_owners']['hefei'] = 'wu'
+        history = data['city_history']['hefei']
+        history['neutral_label'] = '無主空城'
+        history['opening'].update(basis='guandu_hefei',
+            note='正月歸孫策為劇本推定。孫策遇刺身亡後，未駐將的合肥才成為空城。孫策生還則維持所屬。'
+                 '依《資治通鑑》記事次序，遊戲取十月為劉馥赴任月。城池已易主或本人不能赴任時，依戰局發展。')
+        history['detail_ja'] = ('正月は孫策領と推定。孫策が暗殺されて駐留武将がいなければ空城となり、生存すれば引き続き孫策領となる。'
+                               '顧雍が合肥長を務めた時期と任命者は不詳。『資治通鑑』の記述順に従い、'
+                               '十月に合肥が空城で劉馥が赴任できれば、曹操の下で揚州の州治を置く。')
+        history['sources'].extend(['https://zh.wikisource.org/zh-hant/三國志/卷52#顧雍',
+                                   'https://zh.wikisource.org/zh-hant/資治通鑑/卷063'])
     posts = OPENING_POSTS.get(data['id'])
     if posts is None or data['officer_count'] < 1083:
         return

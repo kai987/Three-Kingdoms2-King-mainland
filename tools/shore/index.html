@@ -32,7 +32,7 @@ footer{font-size:14px;border-top:1px solid #c29f58}#key{color:#a3eeee}
 'use strict';
 const $=id=>document.getElementById(id);
 const boxes={'馬韓與州胡':[1394,383,104,125],'目支西南':[1396,437,54,43],'國內城':[1335,251,99,71],
- '廣陵與吳':[1212,515,89,46],'山陰北岸':[1244,568,75,49],'洛陽':[978,412,100,75],
+ '睢水與淮水':[1127,466,104,60],'廣陵與吳':[1212,515,89,46],'山陰北岸':[1244,568,75,49],'洛陽':[978,412,100,75],
  '遼東灣':[1290,252,100,73],'東萊':[1250,343,99,58],'利漕渠':[1092,392,38,25],'梓潼共渡':[838,535,29,19],'秦嶺與米倉':[856,448,130,116],'武關道':[952,452,132,74],
  '巢湖與濡須口':[1165,522,64,60],'太行與燕山':[1020,291,175,200],
  '旄牛與安上':[746,566,155,139],'閩越與嶺南':[1039,535,248,301],'敦煌西行':[392,172,226,207],'全圖':[-312,-300,2184,2100]};
@@ -67,16 +67,17 @@ function draw(){
    }
   }
  }
- const {solid,river,cities}=GameMapRealms.realmStrokes(mesh,owners,active);
+ const {solid,river,covered,cities}=GameMapRealms.realmStrokes(mesh,owners,active);
  const palette=new Map([...new Set(owners)].map((id,i)=>[id,colours[i%colours.length]]));
  const contents=mesh.paths.map((d,i)=>{
   const fill=$('realm').checked&&owners[i]!=='neutral'?palette.get(owners[i]):'none';
   const outline=$('districts').checked?'<path fill="none" stroke="#f0d4a088" d="'+(cities.get(i)??d)+'"/>':'';
   return '<path fill="'+fill+'" fill-rule="evenodd" fill-opacity=".30" d="'+d+'"><title>'+ids[i]+' · '+owners[i]+'</title></path>'+outline;
  });
- if($('realm').checked)contents.push('<path fill="none" stroke="#211c18" stroke-width="4" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="2.2" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="1.8" stroke-dasharray="1.2 3.4" d="'+river+'"/>');
+ if($('realm').checked)contents.push('<path fill="none" stroke="#211c18" stroke-width="4" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="2.2" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="1.8" stroke-dasharray="1.2 3.4" d="'+river+covered+'"/>');
  if($('route').checked){
-  contents.push(...lanes);
+  if($('realm').checked)contents.push('<defs><mask id="river-cut" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="8192" height="8192"><rect x="-4096" y="-4096" width="8192" height="8192" fill="white"/><path d="'+covered+'" stroke="black" stroke-width="3" fill="none"/></mask></defs><g mask="url(#river-cut)">',...lanes,'</g>');
+  else contents.push(...lanes);
   for(const port of [GameShores.service,GameZhouhu]){
    const [x,y]=port.pier[0];
    contents.push('<path stroke="#ffdf97" stroke-width="2" fill="none" d="'+path(port.access[2][0][1])+'"/><circle r=".45" cx="'+x+'" cy="'+y+'" fill="#fff1c3"/>');

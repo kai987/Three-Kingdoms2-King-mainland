@@ -1120,7 +1120,8 @@ def main():
     if args.audit_log:
         sys.addaudithook(audit_hook)
     sys.path.insert(0, str(ROOT / 'source'))
-    from remake.session import CampaignSession
+    from remake.session import CampaignSession, configure_game_process
+    configure_game_process()
     from remake.cloud_config import public_config, content_security_policy
     cloud_config = dict(enabled=False, slots=5) if args.test_lab else public_config(HERE / 'config/cloud-save-public.json')
     cloud_csp = content_security_policy(cloud_config)
@@ -1291,6 +1292,8 @@ def main():
               '/civil-staff.js': ('civil-staff.js', 'text/javascript; charset=utf-8'),
               '/domestic.js': ('domestic.js', 'text/javascript; charset=utf-8'),
               '/strategy.js': ('strategy.js', 'text/javascript; charset=utf-8'),
+              '/realm-management.js': ('realm-management.js', 'text/javascript; charset=utf-8'),
+              '/realm-management.css': ('realm-management.css', 'text/css; charset=utf-8'),
               '/diplomatic-exchange.js': ('diplomatic-exchange.js', 'text/javascript; charset=utf-8'),
               '/diplomacy.js': ('diplomacy.js', 'text/javascript; charset=utf-8'),
               '/treasury.js': ('treasury.js', 'text/javascript; charset=utf-8'),

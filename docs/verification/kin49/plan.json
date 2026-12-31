@@ -1,0 +1,6 @@
+{
+ "base":"392caeed5ca56094b126f3cde561f89397abaca9",
+ "comparison":"existing bond and age-gap tie breakers; same eligible set",
+ "acceptance":["historical spouses in both directions, no literary or live-only spouses","expected five-attribute sum high to low within each tier","verify inheritance against Python over all pairs of attribute values 1 to 100 and all 1700 draws","on initiator change both list and dropdown reset to the same top result","manual sort, search, locale switch; no writes to campaign or RNG","one historical index per council and one estimate per pair, no re-ranking on search"],
+ "sample":{"scenario":"mainland208-10","faction":"shu","seed":2026,"opening_marriages":"omit to allow the historical spouse to appear"}
+}

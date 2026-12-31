@@ -114,6 +114,8 @@ os.environ['MARCH_CORE_BACKEND'] = 'python'
 from remake.ai_core import install_web
 install_web(_tk2_ai_call)
 from remake.browser_runtime import BrowserRuntime
+from remake.session import configure_game_process
+configure_game_process()
 BrowserRuntime(json.loads(_tk2_paths), json.loads(_tk2_previews), _tk2_initial)`);
  booting=false;self.postMessage({type:'ready',build_commit:manifest.build_commit||null,shared_scenarios:true});
 })();

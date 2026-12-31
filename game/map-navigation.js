@@ -77,10 +77,12 @@
   };
  }
  function attach(svg,{world,initial,onChange=()=>{},motion}){
-  // Keep click coordinates and the SVG viewBox synchronous outside a drag.
-  // The ordinary map keeps its immediate wheel and pinch feedback.
+  // The main SVG has a composited drag and a frame-batched viewBox for
+  // zoom. Custom layers keep their own active/fallback contract.
+  let batchZoom=false;
   if(!motion&&svg.id==='world-map'&&svg.parentElement?.classList.contains('map-frame')&&
      svg.ownerDocument.defaultView.requestAnimationFrame){
+   batchZoom=true;
    const viewport=svg.ownerDocument.createElement('div');
    viewport.className='map-viewport';
    svg.before(viewport);viewport.append(svg);
@@ -101,17 +103,17 @@
    motion?.reset();
   }
   function requestPaint(){
-   if(!motion?.active()||!win.requestAnimationFrame){paint();return;}
+   if(!win.requestAnimationFrame||(!batchZoom&&!motion?.active())){paint();return;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
    if(frame===null)frame=win.requestAnimationFrame(()=>{
     frame=null;
-    if(!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
+    if(!motion.active()||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
      settle=win.setTimeout(paint,125);
     }
    });
   }
-  function local(point){const r=rect();return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
+  function local(point,r=rect()){return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
   function capture(id){try{svg.setPointerCapture(id);}catch{}}
   function release(id){try{if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}catch{}}
   function startPinch(){
@@ -140,7 +142,10 @@
     camera.zoomAt(pinch.zoom*distance/pinch.distance,center.x,center.y,pinch.anchor);e.preventDefault();requestPaint();return;
    }
    if(!p.dragging&&Math.hypot(p.current.x-p.origin.x,p.current.y-p.origin.y)<DRAG_THRESHOLD)return;
-   p.dragging=true;gestured=true;capture(e.pointerId);svg.classList.add('dragging');e.preventDefault();
+   if(!p.dragging){
+    p.dragging=true;gestured=true;capture(e.pointerId);svg.classList.add('dragging');
+   }
+   e.preventDefault();
    camera.panPixels(p.current.x-p.last.x,p.current.y-p.last.y);p.last=p.current;requestPaint();
   }
   function finish(e){
@@ -166,14 +171,14 @@
     }else actions.tap?.(e);
    }
   }
-  function zoomBy(factor,clientX,clientY,defer=false){
+  function zoomBy(factor,clientX,clientY,defer=false,bounds){
    if(!(factor>0)||!Number.isFinite(factor))return;
-   const p=Number.isFinite(clientX)&&Number.isFinite(clientY)?local({x:clientX,y:clientY}):{x:.5,y:.5};
+   const p=Number.isFinite(clientX)&&Number.isFinite(clientY)?local({x:clientX,y:clientY},bounds):{x:.5,y:.5};
    camera.zoomAt(camera.zoom*factor,p.x,p.y);if(defer)requestPaint();else paint();
   }
   function wheel(e){
    e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
-   zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true);
+   zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true,r);
   }
   function resize(){if(motion?.rect())paint();const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
   function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options));}

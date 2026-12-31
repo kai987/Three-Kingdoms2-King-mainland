@@ -25,6 +25,114 @@ def step(game):
     game.command('ai',dict(turn=prior),game.revision)
 
 
+class HefeiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = Catalog(ROOT/'game/data/campaigns/200-01.json')
+
+    def setUp(self):
+        self.game = Headless(self.catalog)
+        self.game.command('new', dict(faction='wei', seed=2026), 0)
+        self.state = self.game.state
+        self.source = self.state.cities['runan']
+        self.target = self.state.cities['hefei']
+        self.person = self.catalog.ids[dated_events.LIU_FU]
+        self.ledger = self.state.extension['dated_events']
+
+    def test_october_posting_once_without_extra_troops_or_draws(self):
+        from remake import historical_campaigns, treasures
+        state, game = self.state, self.game
+        officer = state.officers[self.person]
+        troops = self.source.reserves + officer.troops
+        target = self.target.reserves
+        draws = state.rng.draws
+        for m in range(1, 10):
+            state.month = m
+            dated_events.process(game, state)
+            self.assertNotIn('hefei', self.ledger)
+            if m == 4:
+                from remake import history_arc
+                scene = next(s for s in history_arc._due(game, state) if s.key=='sunce')
+                history_arc._resolve(game, state, scene, history_arc._options(game, state, scene))
+                self.assertFalse(state.officers[556].alive)
+            self.assertIn('hefei', historical_campaigns.reserved_sortie_targets(game,state,'wu'))
+            self.assertEqual(self.target.owner, 'wu' if m<4 else 'neutral')
+        state.month, state.turn = 10, 28
+        with patch.object(dated_events, '_hefei_posting', wraps=dated_events._hefei_posting) as appoint:
+            dated_events.process(game, state)
+            dated_events.process(game, state)
+            appoint.assert_called_once()
+        self.assertEqual(self.ledger['hefei'], 'established')
+        self.assertEqual(self.target.owner, 'wei')
+        self.assertEqual(self.target.roster.officer_ids, [self.person])
+        self.assertNotIn(self.person, self.source.roster.officer_ids)
+        self.assertEqual(self.source.reserves, troops)
+        self.assertEqual((self.target.reserves, officer.troops, state.rng.draws), (target,0,draws))
+        self.assertNotIn('hefei', historical_campaigns.reserved_sortie_targets(game,state,'wu'))
+        treasures.synchronize(game,state)
+        self.assertEqual(state.extension['treasury']['cities']['hefei']['governor'], self.person)
+        dated_events.validate_state(game,state)
+        with patch.dict(self.ledger,hefei='invalid'), self.assertRaises(ValueError):
+            dated_events.validate_state(game,state)
+
+    def test_survival_and_city_control_take_priority(self):
+        from remake import history_arc
+        for life in ('historical','none'):
+            state = deepcopy(self.state)
+            state.month, state.turn = 4, 10
+            scene = next(s for s in history_arc._due(self.game, state) if s.key=='sunce')
+            if life=='none':
+                state.extension['lifespan']='none'
+                self.assertIsNone(history_arc._options(self.game,state,scene))
+            else:
+                history_arc._resolve(self.game,state,scene,None)
+            state.month, state.turn = 10, 28
+            dated_events.process(self.game,state)
+            self.assertTrue(state.officers[556].alive)
+            self.assertEqual(state.cities['hefei'].owner,'wu')
+            self.assertIn(self.person,state.cities['runan'].roster.officer_ids)
+        for name in ('occupied','garrison'):
+            state = deepcopy(self.state)
+            target = state.cities['hefei']
+            if name == 'occupied':
+                target.owner = 'wei'
+            else:
+                target.roster.officer_ids.append(552)
+            dated_events.release_hefei(self.game,state)
+            self.assertNotEqual(target.owner,'neutral')
+
+    def test_no_forced_conquest_recall_or_second_attempt(self):
+        for reason in ('survived','occupied','deployed','dead','posted','besieged','moved','successor'):
+            with self.subTest(reason=reason):
+                state = deepcopy(self.state)
+                state.month, state.turn = 10, 28
+                target = state.cities['hefei']
+                target.owner = 'neutral'
+                state.officers[556].alive = reason == 'survived'
+                if reason == 'occupied':
+                    target.owner = 'wu'
+                if reason == 'dead':
+                    state.officers[self.person].alive = False
+                if reason == 'moved':
+                    state.cities['runan'].roster.officer_ids.remove(self.person)
+                if reason == 'posted':
+                    state.extension['treasury']['cities']['runan'].update(governor_mode='manual', governor=self.person)
+                if reason == 'deployed':
+                    state.extension['travel']['marches'].append(dict(target='wei', officers=[self.person]))
+                if reason == 'besieged':
+                    state.extension['travel']['marches'].append(dict(target='hefei', officers=[]))
+                if reason == 'successor':
+                    state.extension['leaders']['wei'] = self.person
+                before = deepcopy(state.cities)
+                dated_events.process(self.game,state)
+                self.assertEqual(state.extension['dated_events']['hefei'],
+                                 'occupied' if reason == 'occupied' else 'unavailable')
+                self.assertEqual(state.cities, before)
+                target.owner = 'neutral'
+                dated_events.process(self.game,state)
+                self.assertEqual(target.owner,'neutral')
+
+
 class DatedEventsTests(unittest.TestCase):
     def game(self,kind='founding'):
         game=Headless(dated_catalog(kind))
@@ -176,10 +284,10 @@ class DatedEventsTests(unittest.TestCase):
             city = state.cities['xiangyang']
             return city.reserves + sum(state.officers[i].troops for i in city.roster.officer_ids)
         retire = dated_events._retire
-        def record_retirement(campaign, state, person):
+        def record_retirement(campaign, state, person, before_death=None):
             soldiers = garrison(state)
             reserves = state.cities['xiangyang'].reserves
-            released = retire(campaign, state, person)
+            released = retire(campaign, state, person, before_death)
             self.assertEqual(garrison(state), soldiers)
             self.assertEqual(state.cities['xiangyang'].reserves, reserves + released)
             return released

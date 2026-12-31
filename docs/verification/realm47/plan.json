@@ -1,0 +1,11 @@
+{
+ "base":"046e6713b6951717f7443f976db2ffd4e6ba8cf0",
+ "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+ "base_run":52914915632,
+ "scope":["personnel","finance","works","development","military","trade"],
+ "seed":2026,
+ "catalogs":["campaigns/index.json","supplements/index.json"],
+ "modes":[false,true],
+ "sample":"Faction with most initial officers for each catalog. Exercise real orders in separate test campaigns.",
+ "thresholds":["60/60 openings","No foreign city in selectable management rows","Every eligible owned city reachable, including cities without projects","One council read per game revision across filters and tabs, no writes on preview","Sort numerically and by name, retain identity and payer, stale rows cannot submit","Confirm and cancel on real campaigns, no unintended charges","Both languages and interface themes, desktop and phone, no page errors or page width overflow"]
+}

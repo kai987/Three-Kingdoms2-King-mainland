@@ -1,0 +1,66 @@
+[
+  {
+    "turn": 159,
+    "date": [
+      204,
+      5,
+      21
+    ],
+    "duty": "outbound",
+    "eligible": false
+  },
+  {
+    "turn": 160,
+    "date": [
+      204,
+      6,
+      1
+    ],
+    "duty": "outbound",
+    "eligible": false
+  },
+  {
+    "turn": 161,
+    "date": [
+      204,
+      6,
+      11
+    ],
+    "duty": "returning",
+    "eligible": false
+  },
+  {
+    "turn": 162,
+    "date": [
+      204,
+      6,
+      21
+    ],
+    "duty": "returning",
+    "eligible": false
+  },
+  {
+    "turn": 163,
+    "date": [
+      204,
+      7,
+      1
+    ],
+    "duty": "returning",
+    "eligible": false
+  },
+  {
+    "turn": 164,
+    "date": [
+      204,
+      7,
+      11
+    ],
+    "duty": "home",
+    "eligible": true,
+    "local_matches": 12,
+    "political_matches": 3,
+    "internal": true,
+    "treaty": true
+  }
+]
