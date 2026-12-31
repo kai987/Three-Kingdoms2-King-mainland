@@ -4,6 +4,7 @@ City sizes and production are gameplay settings. Rations settle every ten days
 and rear-city frontier maintenance settles at the month rollover.
 """
 from contextvars import ContextVar
+from .view_transport import copy_json
 from copy import deepcopy
 from functools import wraps
 from heapq import heappop, heappush
@@ -48,7 +49,7 @@ def frontier_outpost_at(data, city_id, year, month):
 
 def profile_at(data, city_id, year, month):
     """Return an independent current-date profile, keeping dated provenance."""
-    profile = deepcopy(data.get('city_profiles', {}).get(city_id, {}))
+    profile = copy_json(data.get('city_profiles', {}).get(city_id, {}))
     tier = tier_at(data, city_id, year, month)
     profile.update(tier=tier, label=TIER_LABELS[tier])
     if frontier_outpost_at(data, city_id, year, month) is not None:

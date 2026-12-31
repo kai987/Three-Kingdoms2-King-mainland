@@ -27,7 +27,7 @@ def enabled():
 def _web_request(**payload):
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     if (payload['op'] == 'restore_route_legs' and 'catalog_routes' in payload
-            and len(payload['checks']) == 1):
+            and len(payload.get('checks', ())) == 1):
         return march_core._leg_value(_web_legs, raw, _web_call)
     reply = json.loads(_web_call(raw))
     if not reply['ok']:

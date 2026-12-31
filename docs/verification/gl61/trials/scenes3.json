@@ -1,0 +1,29 @@
+{
+  "url": "local",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": false,
+      "disable": false,
+      "viewport": [
+        661,
+        629,
+        1
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "aligned": true,
+      "terrain": "bf2112c102147fae25647c48b7b559ca9ba5e229b14cd32cab066c9d362af196"
+    }
+  ],
+  "errors": []
+}

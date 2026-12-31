@@ -153,6 +153,27 @@ fn restore_route_legs(request: &Value) -> Result<Value> {
             .iter()
             .collect()
     };
+    // A dense graph needs both directions of each road. Read endpoints
+    // directly from the catalog to avoid rebuilding thousands of JSON tuples.
+    if let Some(month) = request.get("both_directions_month") {
+        if request.get("checks").is_some() || !(1..=12).contains(&integer(month, "Invalid month")?)
+        {
+            return Err("Invalid bidirectional checks".into());
+        }
+        let mut legs = Vec::with_capacity(routes.len() * 2);
+        for route in routes {
+            let from = route["from"].as_str().ok_or("Missing road source")?;
+            let to = route["to"].as_str().ok_or("Missing road destination")?;
+            for (a, b) in [(from, to), (to, from)] {
+                legs.push(if hazards::allowed(&data, route, a, b)? {
+                    hazards::evaluate(&data, route, a, b, month)?
+                } else {
+                    Value::Null
+                });
+            }
+        }
+        return Ok(Value::Array(legs));
+    }
     let checks = field(request, "checks")?
         .as_array()
         .ok_or("Restore checks must be an array")?;

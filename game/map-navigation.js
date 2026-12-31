@@ -49,7 +49,7 @@
   }
   reset(){return this.focus(this.world.x+this.world.width/2,this.world.y+this.world.height/2,1);}
  }
- function sceneMotion(svg,viewport,active,within=()=>true){
+ function sceneMotion(svg,viewport,active,within=()=>true,surface=svg){
   // Transform the complete rendered scene, including its SVG interaction layer.
   // Rebase when we leave the cached margin, and settle before the next hit test.
   let bounds=null;
@@ -60,19 +60,20 @@
     if(!within(box))return false;
     const anchor=svg.viewBox.baseVal;
     const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
-    const over=.27*s;
-    if(s>1.34||dx>w*over||dy>h*over||dx+w*(s+over)<w||dy+h*(s+over)<h)return false;
+    const over=(svg.dataset.gpu ? .46 : .27)*s;
+    const vertical=.27*s;
+    if(s>1.34||dx>w*over||dy>h*vertical||dx+w*(s+over)<w||dy+h*(s+vertical)<h)return false;
     if(!bounds){
      bounds=svg.getBoundingClientRect();
      viewport.classList.add('moving');
     }
-    svg.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    surface.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
     return true;
    },
    reset(){
     if(!bounds)return;
     bounds=null;
-    svg.style.removeProperty('transform');viewport.classList.remove('moving');
+    surface.style.removeProperty('transform');viewport.classList.remove('moving');
    }
   };
  }
@@ -86,13 +87,21 @@
    const viewport=svg.ownerDocument.createElement('div');
    viewport.className='map-viewport';
    svg.before(viewport);viewport.append(svg);
-   motion=sceneMotion(svg,viewport,()=>pointers.size===1&&gestured&&!pinch);
+   let surface=svg;
+   if(root?.GameMapLayers&&svg.dataset.gis){
+    // Move a single compositor surface. Transforming the SVG root directly
+    // also re-evaluates non-scaling strokes on every pointer movement.
+    surface=svg.ownerDocument.createElement('div');
+    surface.className='map-pan';svg.before(surface);surface.append(svg);
+   }
+   motion=sceneMotion(svg,viewport,()=>pointers.size===1&&gestured&&!pinch,box=>layers?.covers(box)??true,surface);
   }
   const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
-  function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
+  const layers=batchZoom?root?.GameMapLayers?.mount(svg):null;
+  function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);layers?.change(b,camera.viewportWidth/b.width);}
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
@@ -191,7 +200,7 @@
    actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
    fill(x,y){resize();camera.fill(x,y);paint();},
    focus(x,y,zoom=3){camera.focus(x,y,zoom);paint();},reset(){camera.reset();paint();},
-   destroy(){destroyed=true;cancelFrame();for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
+   destroy(){destroyed=true;layers?.destroy();cancelFrame();for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
   };
  }
  // Work in screen pixels. A hit box growing in world units would swallow

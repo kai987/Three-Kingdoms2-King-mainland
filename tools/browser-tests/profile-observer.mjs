@@ -5,6 +5,8 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 const detailed = process.argv[2] === '--decisions';
+const touch = process.env.TK2_PROFILE_TOUCH === '1' ?
+  {viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2} : undefined;
 const decisionNames = ['aiDiplomacy', 'aiOffense', 'aiReinforce', 'aiTransport', 'aiEconomy', 'aiPersonnel', 'aiDomestic', 'aiSettlement', 'aiOther'];
 const [url, turnsArg, ...files] = process.argv.slice(detailed ? 3 : 2);
 if (!url || !['127.0.0.1', 'localhost'].includes(new URL(url).hostname) || !files.length)
@@ -53,7 +55,7 @@ try {
   const controlTimes=[];
   // An independent uninstrumented replay checks every committed save digest.
   for (const measured of [true, false]) {
-   const context = await browser.newContext();
+   const context = await browser.newContext(touch);
    const page = await context.newPage();
    if (measured) await context.route('**/browser-engine-worker.js*', async route => {
     const response = await route.fetch();
@@ -125,7 +127,7 @@ try {
    const values=samples.map(row=>row[key] ?? (decisionNames.includes(key) ? 0 : undefined)).filter(Number.isFinite).sort((a,b)=>a-b);
    if(values.length)summary[key]={count:values.length,p50:values[Math.ceil(.50*values.length)-1],p95:values[Math.ceil(.95*values.length)-1]};
   }
-  console.log(JSON.stringify({browser:browser.version(),save_sha256:createHash('sha256').update(bytes).digest('hex'),
+  console.log(JSON.stringify({browser:browser.version(),touch,save_sha256:createHash('sha256').update(bytes).digest('hex'),
     parity_turns:receipts.length,summary,samples,...(detailed ? {control_ms:controlTimes,save_checksums:receipts,view_checksums:viewHashes} : {})},null,0));
  }
 } finally {await browser.close();}

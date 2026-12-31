@@ -124,15 +124,17 @@ def _cargo_change(row, kind, new_cargo, day, reference=None):
         raise ValueError('Logistics cargo operation')
     if any(not _int(n,0,100 if key=='treasure' else LIMIT) for key,n in new_cargo.items()):
         raise ValueError('Logistics cargo operation bounds')
-    before = deepcopy(row['cargo'])
+    # Cargo only contains four integer counts. Give the ledger and the
+    # live convoy independent mappings without walking each scalar.
+    before = row['cargo'].copy()
     if before == new_cargo and kind != 'route_loss':
         return
     row['cargo_ledger'].append(dict(kind=kind,day=day,before=before,
-                                    after=deepcopy(new_cargo),reference=reference))
+                                    after=new_cargo.copy(),reference=reference))
     if 'regional' in row:
         from . import regional_market
         regional_market.track_cargo(row,kind,before['grain'],new_cargo['grain'])
-    row['cargo'] = deepcopy(new_cargo)
+    row['cargo'] = new_cargo.copy()
     if winter_weather.detailed():
         winter_weather.report('convoy_ledger',convoy_id=row['id'],tick=day,owner=row['owner'],
                               kind_of_change=kind,before=before.copy(),after=new_cargo.copy(),reference=reference)
@@ -150,7 +152,7 @@ def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, p
         if (strategic_granary.enabled(state,'return_safety') and transport_emergency.stage(state)
                 and transport_emergency.review_return_node(game,state,row,absolute_tick)):
             return 0
-    cargo=deepcopy(row['cargo'])
+    cargo=row['cargo'].copy()
     def changed(kind, new_cargo, day):
         _cargo_change(row,kind,new_cargo,day,dict(journey=len(row['journeys'])-1,tick=day))
         cargo.clear();cargo.update(new_cargo)
@@ -1273,8 +1275,8 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     from . import domestic
     domestic.on_departure(game, state, ids, source.id, absent=absent)
     row = dict(id=pool['next_id'], owner=owner, source=source.id, target=target.id,
-        original_target=target.id, officers=list(ids), original_officers=list(ids), cargo=deepcopy(cargo),
-        initial_cargo=deepcopy(cargo), morale=domestic.morale(state, source.id), status='outbound',
+        original_target=target.id, officers=list(ids), original_officers=list(ids), cargo=cargo.copy(),
+        initial_cargo=cargo.copy(), morale=domestic.morale(state, source.id), status='outbound',
         journeys=[_journey(game, state, source.id, target.id, mode, quote, ids, cargo['reserves'],
                            initial_grain=grain)],
         checked_turn=0, reason='outbound',target_march=target_march,
@@ -1781,7 +1783,7 @@ def _apply_risks(game, state, row, *, tick=None):
         risk['after']['cargo'] = after[-1]
         for ident, amount in zip(ids, after[:-1]):
             state.officers[ident].troops = amount
-        cargo=deepcopy(row['cargo'])
+        cargo=row['cargo'].copy()
         cargo['reserves'] = after[-1]
         for field in ('gold', 'grain'):
             cargo[field] = cargo[field] * risk['survival_numerator'] // risk['survival_denominator']
@@ -1912,7 +1914,7 @@ def _unload(game, state, row, target):
             or transport_emergency.stage(state) or 'regional' in row or 'strategic' in row
             or transport_capacity.enforced(state,row))):
         _reserve_before_unload(game,state,row,target)
-    cargo=deepcopy(row['cargo'])
+    cargo=row['cargo'].copy()
     for field in ('gold','grain'):
         if field == 'grain':
             grain_rotation.unload(state, grain_rotation.unit_id(row), target, cargo[field],
@@ -2450,7 +2452,7 @@ def _validate_cargo(row,state,game):
     ledger=row['cargo_ledger']
     if not isinstance(ledger,list) or len(ledger)>100000:
         raise ValueError('Logistics cargo ledger')
-    cargo=deepcopy(row['initial_cargo']);delivered=_empty_cargo()
+    cargo=row['initial_cargo'].copy();delivered=_empty_cargo()
     weighted=LOSS_FIELD in row
     daily=iter(_daily_cargo_rates(game,row)) if weighted else iter(())
     due=next(daily,None)
@@ -2558,7 +2560,7 @@ def _validate_cargo(row,state,game):
                     or after!=dict(cargo,grain=cargo['grain']-amount)):
                 raise ValueError('Logistics field delivery')
             delivered['grain']+=amount
-        cargo=deepcopy(after)
+        cargo=after.copy()
     if quakes:
         raise ValueError('Missing field cargo receipt')
     if weighted and (credit!=row[LOSS_FIELD] or due and cargo['grain']):

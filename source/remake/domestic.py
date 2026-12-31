@@ -7,6 +7,7 @@ This is an authorial adaptation of the agreed rules, not SAN14's formulas.
 Only committed commands and calendar hooks perform work. Views are pure.
 """
 from . import grain_rotation
+from .view_transport import copy_json
 from copy import deepcopy
 
 from . import public_granary
@@ -1240,11 +1241,11 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
 
 
 def view(game, state, *, development=None):
-    result = dict(rules=deepcopy(RULES), scope='faction', factions={}, cities={}, reports=[])
+    result = dict(rules=copy_json(RULES), scope='faction', factions={}, cities={}, reports=[])
     if state is None or 'domestic' not in state.extension:
         return result
     pool = _pool(state)
-    result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])
+    result['reports'] = copy_json([row for row in pool['reports'] if row['owner'] == state.player])
     residents, away = _office_rosters(state), _away_officers(game, state)
     eligible_by_owner = {}
     seats = public_granary.headquarters(game, state)
@@ -1252,7 +1253,7 @@ def view(game, state, *, development=None):
         city_ids = sorted(key for key, city in state.cities.items() if city.owner == owner)
         available = _available(state, owner, residents.get(owner, ()), away)
         eligible_by_owner[owner] = available
-        row = deepcopy(post)
+        row = copy_json(post)
         row.update(civil_active=post['civil'] in available,
             military_active=post['military'] in available, eligible_officers=sorted(available, key=_ref_key),
             city_ids=city_ids, monthly_bonus_preview=dict(gold=0, grain=0),
@@ -1266,7 +1267,7 @@ def view(game, state, *, development=None):
     for key, city in state.cities.items():
         post = result['factions'].get(city.owner, {})
         eligible = eligible_by_owner.get(city.owner, ())
-        row = deepcopy(pool['cities'][key])
+        row = copy_json(pool['cities'][key])
         row.update(civil=post.get('civil'), military=post.get('military'),
             civil_active=post.get('civil_active', False), military_active=post.get('military_active', False),
             recruit_preview=recruitment_preview(game, state, key, eligible=eligible),

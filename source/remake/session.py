@@ -24,7 +24,7 @@ def configure_game_process():
     # Let adjacent batches die by reference count before traversing the heap.
     # Retain automatic cycle collection and respect host overrides.
     if young in (700, 2000):
-        gc.set_threshold(14000, middle, old)
+        gc.set_threshold(36000, middle, old)
 
 
 def _agricultural_balance(factors, balance, bonus, active_bill, wage, facility):

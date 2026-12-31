@@ -306,10 +306,11 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
     schedule = (phase[1].setdefault('monthly_schedules', {})
                 if phase is not None and phase[0] is game.catalog.data else None)
     regional = {}
-    # The native batch accepts one limit for every city. Mixed capacities
-    # and preserved above-limit stocks use the scalar oracle.
-    scalar = public_granary.enabled(state) or not ai_core.enabled()
-    if scalar and seats is None:
+    # Short plans for one city dominate the call count. Keep them local,
+    # send multi-city projections to the same native and browser core.
+    separate = public_granary.enabled(state)
+    scalar = (separate and len(jobs) < 4) or not ai_core.enabled()
+    if (separate or scalar) and seats is None:
         seats = public_granary.headquarters(game, state)
     if scalar and schedule is None:
         return {key: _forecast(game, state, state.cities[key], row, inbound, held, turns, income, docks,
@@ -329,7 +330,7 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
         docks = docks or {}
         months = _monthly_schedule(game, state, city, row, turns, income, schedule, regional=regional)
         rations = row['residents'] + row['garrison']
-        limit = public_granary.capacity(game, state, city, seats) if scalar else logistics.LIMIT
+        limit = public_granary.capacity(game, state, city, seats) if separate or scalar else logistics.LIMIT
         signature = (turns, limit, city.grain, held, row['fixed'], row['safety_reserve'], rations,
                      row['wage_grain'], months, tuple(inbound.items()), tuple(docks.items()))
         cached = cache.get(key)
@@ -343,7 +344,7 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
             forecasts[key] = built
         else:
             signatures[key] = signature
-            misses[key] = dict(grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
+            misses[key] = dict(limit=limit, grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
                                rations=rations, wages=row['wage_grain'], months=months,
                                late=sum(amount for eta, amount in inbound.items() if eta > turns),
                                receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
@@ -363,7 +364,8 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
             timeline.append((harvest, due, receipts[day]))
         forecasts[key] = Forecast(row['fixed'], zero, gaps, reserve, tail, balances, receipts,
                                   tuple(timeline), room, gaps[0][1] if gaps else 0,
-                                  agricultural_risk=tuple(risk) if risk else None, wharf_receipts=docks or {})
+                                  agricultural_risk=tuple(risk) if risk else None, wharf_receipts=docks or {},
+                                  storage_limit=inputs['limit'])
         if phase is not None:
             built = forecasts[key]
             cache[key] = signatures[key], built.for_batch(built.wharf_receipts)

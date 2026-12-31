@@ -281,6 +281,23 @@ class StrategicAI:
             namespace = graph[1].setdefault('rally_tree_key', object())
             trees = self.rally_trees.setdefault((namespace, access), {})
             batch.update(graph=graph, trees=trees, access=access)
+        # A large rally compares many different donors for the same
+        # approach. Share both shortest-path trees, never troop availability,
+        # orders or the eventual winner. Small rallies keep lazy Python walks.
+        trees, access = batch['trees'], batch['access']
+        if ('forest' not in trees and len(access) >= 12 and len(access) <= 512
+                and len(batch['graph'][0]) <= 4096):
+            origins = trees.setdefault('rally_origins', set())
+            origins.add(source.id)
+        if ('forest' in trees or len(trees.get('rally_origins', ())) >= 3) and source.id in access:
+            from . import ai_core
+            if ai_core.enabled():
+                results = game._native_supply_quotes(trees, batch['graph'], access,
+                                                     {source.id: (target.id,)}, state, source.owner)
+                for mode in ('land', 'fastest'):
+                    key = source.id, target.id, source.owner, mode, False, state.year, state.month
+                    self.quotes[key] = results[source.id, mode].get(target.id)
+                return
         for mode in ('land', 'fastest'):
             key = source.id, target.id, source.owner, mode, False, state.year, state.month
             routes = game._supply_tree_quotes(batch['trees'], batch['graph'], batch['access'],
@@ -791,10 +808,11 @@ class StrategicAI:
         recovery = {row['city']:row for row in self.recovery_wait.get(owner,()) if row['grain_gap'] or row['gold_gap']}
         occupied={row['city']:row for row in self.occupation.get(owner,()) if row['next_grain_gap']}
         sources = {order['source'] for order in pending} | set(recovery) | set(occupied)
+        marching = self.game._march_ids(self.state)
         for city in logistics._fronts(self.game, self.state, owner):
-            if not self.available(city):
+            if not self.available(city, marching=marching):
                 continue
-            ids = self.defenders(city)
+            ids = self.defenders(city, marching=marching)
             troops = sum(self.state.officers[ident].troops for ident in ids)
             gold_goal, grain_goal = military_budget.frontline_stocks(troops, len(ids))
             if city.id in recovery:

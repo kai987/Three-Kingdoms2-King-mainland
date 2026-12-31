@@ -147,6 +147,65 @@ class SeasonalPay(unittest.TestCase):
                             new['city_development']['cities'][self.city.id]['income'])
         self.assertEqual(new['domestic'], domestic.view(g, s))
 
+    @unittest.skipUnless(ai_core.enabled(), 'native march core')
+    def test_mixed_storage_quotes_match_scalar_and_refresh_after_repair(self):
+        g, s, c = self.game, self.state, self.city
+        s.phase = 'ai'
+        budgets = econ.plan(g, s, c.owner).budgets
+        jobs, limits = {}, {}
+        for i, key in enumerate(list(budgets)[:6]):
+            jobs[key] = (budgets[key], {1: 2000, 12: 150}, i * 50,
+                         city_economy.monthly_income(g, key, s), {3: 4000})
+            limits[key] = i * 700
+        self.assertGreaterEqual(len(jobs), 4)
+        def scalar():
+            return {key: econ._forecast(g, s, s.cities[key], row, inbound, held, 9, income, docks,
+                                       limit=limits[key])
+                    for key, (row, inbound, held, income, docks) in jobs.items()}
+
+        with g._strategy_routes(), patch.object(econ.public_granary, 'enabled', return_value=True), \
+                patch.object(econ.public_granary, 'capacity', side_effect=lambda g, s, c, seats: limits[c.id]), \
+                patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as invoke:
+            expected = scalar()
+            first = econ._forecast_batch(g, s, jobs, 9)
+            self.assertEqual(first, expected)
+            key = next(iter(jobs))
+            first[key].balances.clear()
+            self.assertEqual(econ._forecast_batch(g, s, jobs, 9), expected)
+            self.assertEqual(invoke.call_count, 1)
+            limits[key] = 1000000
+            self.assertEqual(econ._forecast_batch(g, s, jobs, 9), scalar())
+            self.assertEqual(invoke.call_count, 2)
+            self.assertEqual(len(invoke.call_args.kwargs['cities']), 1)
+
+    @unittest.skipUnless(ai_core.enabled(), 'native march core')
+    def test_rally_forest_is_shared_only_for_the_same_access_and_month(self):
+        from remake.strategic_ai import StrategicAI
+        g, s = self.game, self.state
+        owner = self.city.owner
+        cities = [c for c in s.cities.values() if c.owner == owner]
+        self.assertGreaterEqual(len(cities), 12)
+        a = StrategicAI(g, s)
+        target = self.city
+        donors = [c for c in cities if c != target][:5]
+        modes = ('land', 'fastest')
+        expected = {(c.id, m): g._travel_path(s, c.id, target.id, owner, m) for c in donors for m in modes}
+        with g._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as calls:
+            def check():
+                batch = {}
+                for c in donors:
+                    a.rally_quotes(c, target, batch)
+                    for m in modes:
+                        self.assertEqual(a.quote(c, target, m, adjacent=False), expected[c.id, m])
+            check()
+            check()
+            forests = [call for call in calls.call_args_list if call.args[0] == 'supply_forest']
+            self.assertEqual(len(forests), 1)
+            s.month += 1
+            for c in donors:
+                a.rally_quotes(c, target, {})
+            self.assertEqual(sum(call.args[0] == 'supply_forest' for call in calls.call_args_list), 2)
+
     def test_public_granary_schedule_reuses_only_production(self):
         g, s, c = self.game, self.state, self.city
         s.phase = 'ai'
