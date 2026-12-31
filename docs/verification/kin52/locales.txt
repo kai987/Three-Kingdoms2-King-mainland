@@ -1,0 +1,2 @@
+{"exact": 833, "patterns": 106, "terms": 67, "names": 2584}
+{"locale": "zh-Hant", "phrases": 756, "characters": 3980}

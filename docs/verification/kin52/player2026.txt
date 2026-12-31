@@ -1,0 +1,12 @@
+faction seed turn year month day hefei governor receipt Liu_faction Liu_station Runan
+wei 2026 0 200 1 1 neutral None None wei ['runan'] wei
+wei 2026 3 200 2 1 neutral None None wei ['runan'] wei
+wei 2026 6 200 3 1 neutral None None wei ['runan'] wei
+wei 2026 9 200 4 1 neutral None None wei ['runan'] wei
+wei 2026 12 200 5 1 neutral None None wei ['runan'] wei
+wei 2026 15 200 6 1 neutral None None wei ['runan'] wei
+wei 2026 18 200 7 1 neutral None None wei ['runan'] wei
+wei 2026 21 200 8 1 neutral None None wei ['jiujiang'] shu
+wei 2026 24 200 9 1 neutral None None wei ['jiujiang'] shu
+wei 2026 26 200 9 21 neutral None None wei ['jiujiang'] shu
+wei 2026 27 200 10 1 neutral None unavailable wei ['jiujiang'] shu

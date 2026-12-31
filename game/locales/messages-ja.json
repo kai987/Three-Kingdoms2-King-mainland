@@ -4,6 +4,7 @@
   "scope": "Display-only text, never applied to state or save data. Japanese officer spellings reuse the existing supplied identity crosswalk; they do not verify historical biographies. Long original source quotations remain explicitly identified as original-language documents.",
   "official_japanese_scenario_source": "https://www.gamecity.ne.jp/sangokushi14/wpk/scenario.html",
   "exact": {
+    "劉馥單騎入合肥，置揚州州治，合肥歸曹操。": "劉馥が単騎で合肥に入り、揚州の州治を置きました。合肥は曹操の領地となりました。",
     "漢靈帝劉宏崩，劉協繼承帝位。": "霊帝劉宏が崩御し、劉協が皇位を継ぎました。",
     "漢靈帝劉宏在洛陽，何進任河南尹。": "漢の霊帝劉宏が洛陽にあり、何進は河南尹を務めます。",
     "漢靈帝劉宏在洛陽，何進任大將軍。": "漢の霊帝劉宏が洛陽にあり、何進は大将軍を務めます。",

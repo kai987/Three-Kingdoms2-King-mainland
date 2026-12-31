@@ -1895,7 +1895,7 @@ function renderMap(){
  const ownerName=(id,city)=>{
   if(id==='neutral'){
    const history=(preview?.city_history||view.catalog.city_history)?.[city];
-   return history?.neutral_label||(history?.opening?.basis==='unmapped_local_han_administration'?'地方汉郡（中立）':'无主');
+   return neutralCityLabel(history,preview||game)||(history?.opening?.basis==='unmapped_local_han_administration'?'地方汉郡（中立）':'无主');
   }
   const row=factionsById.get(id);
   return mapFactionName(row)||'守备军';
@@ -2518,6 +2518,15 @@ function cityMonsoonShipments(id){
   ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
 }
 
+function neutralCityLabel(history,date){
+ if(history?.opening?.basis==='guandu_hefei'){
+  return (date.year*100+date.month)<20004?
+   battlePlain('孫策名義所屬（推定）· 空城','孫策の名目領（推定）・空城'):
+   battlePlain('無主空城','無主の空城');
+ }
+ return history?.neutral_label;
+}
+
 // In the volunteer opening the engine assigns a field commander automatically.
 // Distinguish that role from the historical office of commandery administrator.
 function localCommandLabel(id,year,history,owner){
@@ -2563,7 +2572,7 @@ async function showCityInformation(id,{local=false}={}){
   const workNames={relief:'購糧賑濟',repair:'災後重建',resettle:'安置流民',governance:'整頓吏治',preparedness:'防災整備',land:'農牧整備',area:'拓地',industry:'興辦工坊',wall:'修繕城防',town:'城鎮建設'};
   const body=`<div class="city-information" data-inspected-city="${id}" data-information-mode="${preview?'preview':'live'}">
    <p class="small">${preview?'剧本开局预览':'当前战役'} · ${GameCalendar.text({...data,day:data.day??1})}</p>
-   <p class="city-information-owner">归属：${escapeHtml(c.owner==='neutral'&&history?.neutral_label?history.neutral_label:c.owner_name)}${authorityLabel?' · '+escapeHtml(authorityLabel):''}</p>
+   <p class="city-information-owner">归属：${escapeHtml(c.owner==='neutral'?(neutralCityLabel(history,data)||c.owner_name):c.owner_name)}${authorityLabel?' · '+escapeHtml(authorityLabel):''}</p>
    ${developmentStats}
    ${budget?`<p data-local-budget>地方自治 · ${workNames[budget.action]||'休養生息'} · 用金 ${budget.cost} · 用糧 ${budget.ration} · 用材 ${budget.timber} · 用工 ${budget.labor}<br>本月購糧 ${budget.imports} · 售糧 ${budget.exports}</p>`:''}
    ${GameI18n.t(cityName(id))!==GameI18n.t(seatName(id))?`<p class="small" data-city-alias>${cityCommandText('城址別稱','別称')} ${escapeHtml(seatName(id))}</p>`:''}
@@ -3320,8 +3329,10 @@ function foodIncome(id,income){
  return f?cityCommandText('糧','穀物')+f.grain+' / 肉'+(f.meat-f.retained)+' / 魚'+f.fish:'粮'+income.grain;
 }
 function factionIdentityHtml(owner,city){
- if(owner==='neutral'&&city&&view.catalog.city_history?.[city]?.authority_184?.owner===owner)
-  return escapeHtml(view.catalog.city_history[city].neutral_label);
+ if(owner==='neutral'&&city){
+  const neutral=neutralCityLabel(view.catalog.city_history?.[city],view.game);
+  if(neutral)return escapeHtml(neutral);
+ }
 
  const row=view.catalog.factions?.find(f=>f.id===owner);
  const face=row?.ruler_person_id&&typeof GamePortraits!=='undefined'?GamePortraits.html(row.ruler_person_id,row.captain||'',{size:'detail'}):'';

@@ -25,6 +25,81 @@ def step(game):
     game.command('ai',dict(turn=prior),game.revision)
 
 
+class HefeiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = Catalog(ROOT/'game/data/campaigns/200-01.json')
+
+    def setUp(self):
+        self.game = Headless(self.catalog)
+        self.game.command('new', dict(faction='wei', seed=2026), 0)
+        self.state = self.game.state
+        self.source = self.state.cities['runan']
+        self.target = self.state.cities['hefei']
+        self.person = self.catalog.ids[dated_events.LIU_FU]
+        self.ledger = self.state.extension['dated_events']
+
+    def test_october_posting_once_without_extra_troops_or_draws(self):
+        from remake import historical_campaigns, treasures
+        state, game = self.state, self.game
+        officer = state.officers[self.person]
+        troops = self.source.reserves + officer.troops
+        target = self.target.reserves
+        draws = state.rng.draws
+        for m in range(1, 10):
+            state.month = m
+            dated_events.process(game, state)
+            self.assertNotIn('hefei', self.ledger)
+            self.assertIn('hefei', historical_campaigns.reserved_sortie_targets(game,state,'wu'))
+            self.assertEqual(self.target.owner, 'neutral')
+        state.month, state.turn = 10, 28
+        with patch.object(dated_events, '_hefei_posting', wraps=dated_events._hefei_posting) as appoint:
+            dated_events.process(game, state)
+            dated_events.process(game, state)
+            appoint.assert_called_once()
+        self.assertEqual(self.ledger['hefei'], 'established')
+        self.assertEqual(self.target.owner, 'wei')
+        self.assertEqual(self.target.roster.officer_ids, [self.person])
+        self.assertNotIn(self.person, self.source.roster.officer_ids)
+        self.assertEqual(self.source.reserves, troops)
+        self.assertEqual((self.target.reserves, officer.troops, state.rng.draws), (target,0,draws))
+        self.assertNotIn('hefei', historical_campaigns.reserved_sortie_targets(game,state,'wu'))
+        treasures.synchronize(game,state)
+        self.assertEqual(state.extension['treasury']['cities']['hefei']['governor'], self.person)
+        dated_events.validate_state(game,state)
+        with patch.dict(self.ledger,hefei='invalid'), self.assertRaises(ValueError):
+            dated_events.validate_state(game,state)
+
+    def test_no_forced_conquest_recall_or_second_attempt(self):
+        for reason in ('occupied','deployed','dead','posted','besieged','moved','successor'):
+            with self.subTest(reason=reason):
+                state = deepcopy(self.state)
+                state.month, state.turn = 10, 28
+                target = state.cities['hefei']
+                if reason == 'occupied':
+                    target.owner = 'wu'
+                if reason == 'dead':
+                    state.officers[self.person].alive = False
+                if reason == 'moved':
+                    state.cities['runan'].roster.officer_ids.remove(self.person)
+                if reason == 'posted':
+                    state.extension['treasury']['cities']['runan'].update(governor_mode='manual', governor=self.person)
+                if reason == 'deployed':
+                    state.extension['travel']['marches'].append(dict(target='wei', officers=[self.person]))
+                if reason == 'besieged':
+                    state.extension['travel']['marches'].append(dict(target='hefei', officers=[]))
+                if reason == 'successor':
+                    state.extension['leaders']['wei'] = self.person
+                before = deepcopy(state.cities)
+                dated_events.process(self.game,state)
+                self.assertEqual(state.extension['dated_events']['hefei'],
+                                 'occupied' if reason == 'occupied' else 'unavailable')
+                self.assertEqual(state.cities, before)
+                target.owner = 'neutral'
+                dated_events.process(self.game,state)
+                self.assertEqual(target.owner,'neutral')
+
+
 class DatedEventsTests(unittest.TestCase):
     def game(self,kind='founding'):
         game=Headless(dated_catalog(kind))

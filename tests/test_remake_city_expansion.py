@@ -105,10 +105,7 @@ class CityExpansionTests(unittest.TestCase):
                     original['initial_city_resources'][city]['reserves'] -= troops
                 for field in ('initial_city_resources', 'city_income'):
                     self.assertEqual({key: catalog.data[field][key] for key in legacy}, original[field])
-                opening = dict(plan['owners'])
-                if scenario == 'mainland200-01':
-                    opening['hefei'] = 'wei'
-                self.assertEqual({key: state.cities[key].owner for key in expected}, opening)
+                self.assertEqual({key: state.cities[key].owner for key in expected}, plan['owners'])
                 for city in ('donglai', 'langya', 'taishan', 'xuantu'):
                     self.assertEqual(catalog.data['initial_city_resources'][city], plan['resources'][city])
                     if note := plan.get('opening_notes', {}).get(city):
@@ -160,13 +157,11 @@ class CityExpansionTests(unittest.TestCase):
 
     def test_primary_source_garrisons_and_late_ownership(self):
         guandu = self.start('mainland200-01')
-        self.assertEqual(guandu.state.cities['hefei'].owner, 'wei')
-        self.assertEqual(guandu.catalog.data['city_history']['hefei']['opening']['owner'], 'wei')
+        self.assertEqual(guandu.state.cities['hefei'].owner, 'neutral')
+        self.assertEqual(guandu.state.cities['hefei'].roster.officer_ids, [])
         liu_fu = guandu.catalog.ids['san14-candidate-0956']
         self.assertEqual(guandu.state.officers[liu_fu].faction_id, 'wei')
-        self.assertNotIn(liu_fu, guandu.state.cities['runan'].roster.officer_ids)
-        self.assertEqual(guandu.state.cities['hefei'].roster.officer_ids, [liu_fu])
-        self.assertEqual(guandu.catalog.data['initial_governors']['hefei']['person_id'], 'san14-candidate-0956')
+        self.assertIn(liu_fu, guandu.state.cities['runan'].roster.officer_ids)
         for scenario, city, owner, people in [
             ('mainland202-06', 'hefei', 'wei', ('0956',)),
             ('mainland215-08', 'hefei', 'wei', ('0663', '0913', '0102')),

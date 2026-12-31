@@ -48,14 +48,11 @@ WUWEI_COMPANIONS = {
 # https://zh.wikisource.org/wiki/後漢書/卷73
 WEI_YOU = 'san14-candidate-0196'
 GAO_ROU = 'san14-candidate-0253'
-LIU_FU = 'san14-candidate-0956'
-LIU_FU_SOURCE = 'https://zh.wikisource.org/zh-hant/三國志/卷15#劉馥'
-HEFEI_NOTE = '官渡劇本將建安五年劉馥入合肥、建立揚州州治的部署併入開局，任命確月待考。'
 OPENING_POSTS = {
     **{scenario: dict.fromkeys(people, 'wuwei') for scenario, people in WUWEI_COMPANIONS.items()},
     'mainland190-01': {**dict.fromkeys(EARLY_WUWEI, 'wuwei'), WEI_YOU: 'yan'},
     'mainland191-10': {**dict.fromkeys(EARLY_WUWEI, 'wuwei'), WEI_YOU: 'yan'},
-    'mainland200-01': {**GUANDU_MA_TENG_POSTS, LIU_FU: 'hefei'},
+    'mainland200-01': GUANDU_MA_TENG_POSTS,
     # The original places Gao Rou under Gao Gan at Jinyang.
     # https://wikiwiki.jp/sangokushi14/高柔
     'mainland202-06': {**dict.fromkeys(LATER_WUWEI, 'wuwei'), GAO_ROU: 'taiyuan'},
@@ -68,9 +65,18 @@ OPENING_POSTS = {
 
 def apply(data):
     """Revise new openings while keeping saved campaigns tied to the same catalog."""
-    hefei = data.get('city_history', {}).get('hefei')
-    if hefei:
-        hefei['detail'] = hefei['detail'].replace('200年正月開局先列空城，任命確月待考。', HEFEI_NOTE)
+    if data['id'] == 'mainland200-01' and 'hefei' in data.get('city_history', {}):
+        # A nominal claim grants no taxes, garrison, governor or map colouring.
+        history = data['city_history']['hefei']
+        history['neutral_label'] = '孫策名義所屬（推定）· 空城'
+        history['opening'].update(basis='guandu_hefei',
+            note='正月孫策名義所屬為劇本推定。顧雍曾任合肥長，史書未記為孫策所任。四月起按無主空城處理。'
+                 '依《資治通鑑》記事次序，遊戲取十月為劉馥赴任月。城池已易主或本人不能赴任時，依戰局發展。')
+        history['detail_ja'] = ('正月は孫策の名目上の領地とするシナリオ上の推定。駐屯軍はなく、四月以降は無主。'
+                               '顧雍が合肥長を務めた時期と任命者は不詳。『資治通鑑』の記述順に従い、'
+                               '十月に合肥が空城で劉馥が赴任できれば、曹操の下で揚州の州治を置く。')
+        history['sources'].extend(['https://zh.wikisource.org/zh-hant/三國志/卷52#顧雍',
+                                   'https://zh.wikisource.org/zh-hant/資治通鑑/卷063'])
     posts = OPENING_POSTS.get(data['id'])
     if posts is None or data['officer_count'] < 1083:
         return
@@ -78,13 +84,6 @@ def apply(data):
     officers = {row['person_id']: row for row in data['initial_officers']}
     owners = data['initial_owners']
     governors = data.get('initial_governors', {})
-    if LIU_FU in posts:
-        # Model Liu Fu's wartime posting at scenario start. Transfer his
-        # existing command from Runan without adding a second garrison.
-        owners['hefei'] = 'wei'
-        governors['hefei'] = dict(person_id=LIU_FU, source=LIU_FU_SOURCE)
-        hefei['opening'].update(owner='wei', note=HEFEI_NOTE)
-        hefei['garrisons'] = [dict(person_id=LIU_FU, name='刘馥', basis='attested_expansion_post')]
     for person, city in posts.items():
         officer = officers[person]
         source = officer['city']

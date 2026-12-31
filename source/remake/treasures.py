@@ -630,6 +630,10 @@ def validate(game, state, *, previous=False, legacy=False):
             raise ValueError('Treasury appointed governor')
         if mode == 'historical':
             post = game.catalog.data.get('initial_governors', {}).get(key)
+            if key == 'hefei' and game.catalog.data['id'] == 'mainland200-01' and city.owner == 'wei':
+                # Saves made with the earlier January appointment retain it.
+                from .dated_events import LIU_FU
+                post = {'person_id': LIU_FU}
             if post is None or game.catalog.ids[post['person_id']] != row['governor']:
                 raise ValueError('Treasury historical governor')
     cargo_amounts = [convoy.get('cargo', {}).get('treasure', 0)

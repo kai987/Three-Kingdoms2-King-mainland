@@ -3,13 +3,54 @@
 The calendar changes existing state only: no new people, resources or RNG.
 Player recruitment and city ownership take precedence over a historical script.
 """
-from .officers import OFFICER_TROOP_CAP, YearState
+from .officers import OFFICER_TROOP_CAP, YearState, transfer_officers
 from . import officer_relations
 
 FOUNDING_FIELDS = {'id','faction','date','city','cities','ruler','members','required_owner',
                    'require_unaligned','scope','basis','source_urls'}
 COUP_FIELDS = {'id','faction','date','ruler','successor','victims','basis','source_urls'}
 FOUNDING_TROOP_TARGET = 1000
+
+# Zizhi Tongjian 63 places the posting under Jian'an 5 after the October
+# entries. The month is a scenario convention, not a dated appointment.
+HEFEI_DATE = (200, 10)
+LIU_FU = 'san14-candidate-0956'
+HEFEI_OUTCOMES = {'established', 'occupied', 'unavailable'}
+
+
+def hefei_vacant(game, state):
+    city = state.cities.get('hefei')
+    return (city is not None and game.catalog.data['id'] == 'mainland200-01'
+            and city.owner == 'neutral' and not city.roster.officer_ids)
+
+
+def _hefei_posting(game, state):
+    from . import domestic
+    if not hefei_vacant(game, state):
+        return 'occupied'
+    source = state.cities.get('runan')
+    target = state.cities['hefei']
+    key = game.catalog.ids.get(LIU_FU)
+    person = state.officers.get(key)
+    # Do not recall a reassigned, deployed, captured or manually posted officer.
+    if (not source or source.owner != 'wei' or not person or not person.alive or person.health <= 0
+            or person.faction_id != 'wei' or key not in source.roster.officer_ids
+            or state.extension['leaders'].get('wei') != game.catalog.data['faction_rulers']['wei']
+            or key in game._march_ids(state)
+            or any(m['target'] == 'hefei' for m in state.extension['travel']['marches'])):
+        return 'unavailable'
+    governor = state.extension.get('treasury', {}).get('cities', {}).get('runan', {})
+    if ((governor.get('governor_mode') == 'manual' and governor.get('governor') == key)
+            or key in domestic.officers_reserved_for_duty(state, 'wei')):
+        return 'unavailable'
+    # Liu travels alone. Preserve his troops at the previous station. The
+    # common turn-close synchronization selects the sole resident as governor.
+    transfer_officers(source.roster, target.roster, [key])
+    source.reserves += person.troops
+    person.troops = 0
+    target.owner = 'wei'
+    game._note(state, '劉馥單騎入合肥，置揚州州治，合肥歸曹操。')
+    return 'established'
 
 
 def foundings(catalog):
@@ -171,6 +212,9 @@ def process(game, state):
         return
     pool = state.extension['dated_events']
     now = (state.year, state.month)
+    if (now == HEFEI_DATE and state.day == 1 and game.catalog.data['id'] == 'mainland200-01'
+            and 'hefei' not in pool):
+        pool['hefei'] = _hefei_posting(game, state)
     for pid, date in exit_dates(game.catalog).items():
         if now < tuple(date) or pid in pool['retirements']:
             continue
@@ -239,9 +283,14 @@ def validate_state(game, state):
     if not enabled(game.catalog):
         return
     pool = state.extension.get('dated_events')
-    if not isinstance(pool, dict) or set(pool) != {'foundings','retirements','coups'}:
+    if not isinstance(pool, dict) or set(pool) - {'hefei'} != {'foundings','retirements','coups'}:
         raise ValueError('Dated event receipt fields')
-    if not all(isinstance(pool[k], dict) for k in pool):
+    # Receipts are optional for saves that already passed October on old rules.
+    if 'hefei' in pool and (game.catalog.data['id'] != 'mainland200-01'
+                            or (state.year, state.month) < HEFEI_DATE
+                            or not isinstance(pool['hefei'], str) or pool['hefei'] not in HEFEI_OUTCOMES):
+        raise ValueError('Invalid Hefei appointment')
+    if not all(isinstance(pool[k], dict) for k in ('foundings','retirements','coups')):
         raise ValueError('Dated event receipt domain')
     rules = {r['id']: r for r in foundings(game.catalog)}
     now = (state.year,state.month)

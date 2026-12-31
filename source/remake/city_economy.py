@@ -505,10 +505,6 @@ def opening_development(data, city_id, tier):
     size = TIER_MULTIPLIERS[tier]
     gold, grain = income['gold'], income['grain']
     controlled = data['initial_owners'].get(city_id, 'neutral') != 'neutral'
-    # Liu Fu takes over the ruined county in the Guandu opening. Keep its
-    # low prior governance baseline, also pinned in existing campaign saves.
-    if city_id == 'hefei' and data.get('id') == 'mainland200-01':
-        controlled = False
     # Grain and gold already account for regional geography, war and recovery.
     # Use per-tier production for governance so a capital is not automatically
     # more stable than a prosperous small city.

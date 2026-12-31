@@ -459,7 +459,12 @@ def _active_sorties(game, state, owner):
 
 def reserved_sortie_targets(game, state, owner):
     """Hand the relevant front to the dated named expedition, not the generic planner."""
-    return {target.id for _, target, _ in _active_sorties(game, state, owner)}
+    targets = {target.id for _, target, _ in _active_sorties(game, state, owner)}
+    if state.year == 200 and game.catalog.data['id'] == 'mainland200-01':
+        from . import dated_events
+        if (state.year, state.month) < dated_events.HEFEI_DATE and dated_events.hefei_vacant(game, state):
+            targets.add('hefei')
+    return targets
 
 
 def dispatch_frontier_sorties(game, state):

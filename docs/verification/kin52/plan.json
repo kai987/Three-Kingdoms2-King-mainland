@@ -1,0 +1,7 @@
+{
+  "base":"65fd78d7c82773c0e20db3246d8668d76e663ac8","pre_change":"e3efe45d2c01201a14766e86e1f945cfca610819",
+  "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5","seed":2026,
+  "requirements":["Distinguish Sun Ce's nominal link from effective control through 200-03. Model the vacancy in April. Conditional October entry in Guandu only, no seizure from actual occupants or duplicated troops.",
+    "Preserve earlier and intermediate saves, keep the original neutral opening balances, verify core and world across all starting dates.",
+    "Test command and observer progression, single settlement, troop conservation, change of station and defense, both UI languages, 76 turn family checks."]
+}
