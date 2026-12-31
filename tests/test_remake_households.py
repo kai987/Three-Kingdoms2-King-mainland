@@ -74,6 +74,7 @@ class Households(unittest.TestCase):
         self.assertEqual(gold-1020,state.cities['jiangxia'].gold)
         self.assertIn(key,self.restore().cities['jiangxia'].roster.officer_ids)
 
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
     def test_birth_respects_age_spacing_and_death_without_cap(self):
         self.start()
         state = self.order(first=439,second=248)

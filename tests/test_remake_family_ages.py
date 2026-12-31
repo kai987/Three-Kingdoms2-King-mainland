@@ -156,6 +156,44 @@ class FamilyAges(unittest.TestCase):
         staff.synchronize(self.game,self.s,checks=False)
         staff.validate(self.game,self.s)
 
+    def test_random_spouses_use_local_clerk_stats_and_fixed_age_bands(self):
+        seeds = range(256)
+        self.assertEqual({h._match_age(n, True) for n in seeds}, {13, 14, 15})
+        self.assertEqual({h._match_age(n, False) for n in seeds}, {15})
+        for first, woman in ((520, True), (815, False)):
+            self.setUp()
+            city = self.choices()[first]['city']
+            self.game.command('strategy', dict(action='marry', city=city, first=first, second=None),
+                              self.game.revision)
+            self.refresh()
+            key, = self.pool['matches']
+            match = h._match_record(self.game, self.s, key)
+            self.assertEqual(match['gender'], 'female' if woman else 'male')
+            self.assertIn(h._age(self.game, self.s, key), (13, 14, 15) if woman else (15,))
+            ratings = h.view(self.game, self.s)['members'][key]['stats']
+            self.assertEqual(ratings, [match['profile'][k] for k in h.STATS])
+            if key not in self.s.officers:
+                self.assertEqual(ratings, h.pending_cards(self.game, self.s)[key]['stats'])
+            n = int(key[6:])
+            self.people['next_id'] = n
+            candidate = staff.new_candidate(self.game, self.s, city, [100 if woman else 0])
+            self.assertEqual(candidate['profile'], match['profile'])
+            self.assertEqual(match['profile']['leadership'], staff._leadership(self.s, n))
+
+    def test_legacy_spouse_keeps_existing_birthday_and_gets_command_rating(self):
+        with patch.object(h, '_match_age', return_value=38):
+            self.marry(second=None)
+        key, = self.pool['matches']
+        person = self.people['people'][key]
+        rating = person['profile'].pop('leadership')
+        self.s.officers[key].profile = staff.officer_profile(person)
+        saved = self.game.export_save()
+        self.game.load_save(saved, self.game.revision)
+        self.refresh()
+        self.assertEqual(h._age(self.game, self.s, key), 38)
+        self.assertEqual(self.people['people'][key]['profile']['leadership'], rating)
+        self.restore()
+
     def test_role_limits_downgrade_and_no_implicit_secondary(self):
         self.marry()
         self.assertEqual(self.choices()[520]['limit'],8)
@@ -188,14 +226,14 @@ class FamilyAges(unittest.TestCase):
 
     def test_conception_month_boundaries_and_no_reroll(self):
         self.assertEqual([h.conception_rate(n) for n in (12,13,15,16,18,19,20,29,30,34,35,39,40,44,45,46)],
-                         [0,100,100,225,225,250,275,275,175,175,115,115,30,30,20,0])
+                         [0,225,225,225,225,225,225,225,175,175,125,125,50,50,15,15])
         calls, seed = [], staff._seed
         def draw(key):
             if key.startswith('family:'):
                 calls.append(key)
-                return 275 if len(calls)==1 else 274
+                return 225 if len(calls)==1 else 224
             return seed(key)
-        with patch.object(staff,'_seed',side_effect=draw):
+        with patch.object(staff,'_seed',side_effect=draw), patch.object(h, '_miscarried', return_value=False):
             self.marry(second=321)
             self.assertNotIn('due',self.pool['couples'][0])
             self.advance(1)
@@ -212,6 +250,37 @@ class FamilyAges(unittest.TestCase):
         self.advance(8)
         self.assertEqual(len(self.pool['children']),6)
         self.assertNotIn('due',self.pool['couples'][0])
+
+    def test_loss_midpoints_and_conception_age_even_over_45(self):
+        ages = (12, 13, 15, 16, 18, 19, 20, 24, 25, 29, 30, 34, 35, 39, 40, 44, 45, 46, 70)
+        expected = (0, 1580, 1580, 1100, 1100, 1100, 1100, 1100, 985, 985,
+                    1300, 1300, 2085, 2085, 3320, 3320, 5525, 5525, 5525)
+        self.assertEqual(tuple(map(h.loss_rate, ages)), expected)
+        self.marry(second=321)
+        row = self.pool['couples'][0]
+        now = self.pool['month']
+        row['due'] = now + h.INTERVAL
+        for years, risk in zip(ages[1:], expected[1:]):
+            with patch.object(h, '_age_at', return_value=years) as age:
+                with patch.object(staff, '_seed', return_value=risk-1):
+                    self.assertTrue(h._miscarried(self.game, self.s, row))
+                age.assert_called_once_with(self.game, self.s, 321, now)
+                with patch.object(staff, '_seed', return_value=risk):
+                    self.assertFalse(h._miscarried(self.game, self.s, row))
+
+    def test_older_mother_can_deliver_and_save(self):
+        with patch.object(h, '_match_age', return_value=49), patch.object(h, '_conceive'):
+            self.marry(second=None)
+        row = self.pool['couples'][0]
+        self.assertEqual(h._current_rate(self.game, self.s, row, self.pool['month']), 15)
+        row['due'] = self.pool['month'] + 8
+        self.restore()
+        self.assertEqual(h.view(self.game, self.s)['families'][0]['loss_rate'], 5525)
+        with patch.object(h, '_miscarried', return_value=False) as check:
+            self.advance(8)
+            check.assert_called_once()
+        self.assertGreater(len(self.pool['children']), 0)
+        h.validate(self.game, self.s)
 
     def test_save_rejects_bad_due_and_underage_service(self):
         key = self.child(180)
@@ -294,6 +363,38 @@ class FamilyAges(unittest.TestCase):
 
 
 class CalendarDelivery(unittest.TestCase):
+    def test_loss_one_check_save_restore_and_next_cycle(self):
+        from test_remake_civil_staff_campaign import CivilStaffCampaignTests, staff_catalog
+        game = Campaign(staff_catalog())
+        game.command('new', dict(faction='shu', households=True, officer_bonds=True, seed=88), 0)
+        step = CivilStaffCampaignTests().step
+        pool = lambda: game.state.extension[h.FIELD]
+        with patch.object(h, '_conceive'):
+            game.command('strategy', dict(action='marry',city='xiangyang',first=951,second=None), game.revision)
+        pool()['couples'][0]['due'] = pool()['month'] + 8
+        for _ in range(6):
+            step(game)
+        saved = game.export_save()
+        for _ in range(2):
+            game.load_save(saved, game.revision)
+            with patch.object(h, '_miscarried', return_value=True) as check, \
+                    patch.object(h, '_conceive') as try_again:
+                for _ in range(3):
+                    step(game)
+                h.settle(game, game.state)
+                check.assert_called_once()
+                try_again.assert_not_called()
+                self.assertNotIn('due', pool()['couples'][0])
+                self.assertNotIn('loyalty_due', pool()['couples'][0])
+                self.assertFalse(pool()['children'])
+                self.assertEqual(sum('流產' in line for line in game.state.log), 1)
+                after = game.export_save()
+                game.load_save(after, game.revision)
+                for _ in range(3):
+                    step(game)
+                try_again.assert_called_once()
+                check.assert_called_once()
+
     def test_real_turn_twins_over_new_year(self):
         from test_remake_civil_staff_campaign import CivilStaffCampaignTests, staff_catalog
         game = Campaign(staff_catalog())

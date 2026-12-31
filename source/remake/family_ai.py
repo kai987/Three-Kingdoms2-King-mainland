@@ -7,7 +7,8 @@ from . import city_economy, civil_staff, command_books, fiscal, households as h,
 def _future(age):
     # Planning allowance only. Never suppress an actual conception or delivery.
     # One prospective seat per full year under 35, then a smaller allowance.
-    return max(0, 35 - age) + max(0, (h.LAST_BIRTH - max(35, age) + 1) // 2)
+    # Retain a seat for the open-ended, low-frequency band.
+    return max(1, max(0, 35 - age) + (h.RATES[-1][0] - max(35, age) + 1) // 2)
 
 
 def _reserves(game, state, owners):
@@ -25,8 +26,9 @@ def _reserves(game, state, owners):
         if city and city.owner in owners:
             active = h._active(state, pair)
             age = h._age(game, state, pair['parents'][1])
-            if active and age < h.LAST_BIRTH:
-                families[city.owner] += 1
+            if active:
+                # Keep the existing AI limit on high-frequency households.
+                families[city.owner] += int(age < h.RATES[-1][0])
                 pending[city.owner] += _future(age)
             pending[city.owner] += int('due' in pair)
     return pending, families

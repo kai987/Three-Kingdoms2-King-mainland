@@ -833,6 +833,7 @@ PATTERNS = [runtime_pattern(*row) for row in [
 
 
 TERMS = pairs('''
+流產=>流産
 蜀汉=>蜀漢
 蜀漢=>蜀漢
 孙吴=>孫呉

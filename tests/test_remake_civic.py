@@ -278,7 +278,7 @@ class CivicTrial(unittest.TestCase):
         self.assertEqual(row["ended"]["reason"], "break_treaty")
 
     def test_friends_offers_respect_costs_and_exhaustion(self):
-        for op in ("gift", "visit", "sworn", "mentor"):
+        for op in ("gift", "visit", "sworn", "adopt"):
             with self.subTest(op=op):
                 self.setUp()
                 if op == "gift":

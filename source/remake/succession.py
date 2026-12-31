@@ -317,7 +317,14 @@ def family_priorities(state, previous, alive, *, index=None):
 
 def ruler_relatives(state, ruler_id, candidates):
     """Use known blood ties plus direct adoption and marriage relationships."""
+    from . import officer_bonds
+
     relatives = set(family_priorities(state, ruler_id, candidates))
+    for parent, child in officer_bonds.adoptions(state):
+        if ruler_id in (parent, child):
+            other = child if ruler_id == parent else parent
+            if other in candidates:
+                relatives.add(other)
     ruler = state.officers.get(ruler_id)
     if ruler is None:
         return relatives

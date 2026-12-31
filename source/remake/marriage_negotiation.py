@@ -28,7 +28,7 @@ def value(officer):
     return 5 + sum(stats) // 25 + premium
 
 
-def dynasties(game, state, owners, locations):
+def dynasties(game, state, owners, locations, live_parents=None):
     """Political marriage only. Direct sworn ties do not confer succession rights."""
     leaders = state.extension['leaders']
     rosters = defaultdict(set)
@@ -41,6 +41,10 @@ def dynasties(game, state, owners, locations):
         if owner in owners:
             rosters[owner].add(key)
     adopted = defaultdict(set)
+    if live_parents is None:
+        live_parents = officer_bonds.adoptive_parents(state)
+    for child, parent in live_parents.items():
+        adopted[parent].add(child)
     for parent, child in marriage_lineage.ADOPTIONS:
         adopted[parent].add(child)
     policy = officer_relations.policy()

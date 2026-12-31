@@ -1,0 +1,73 @@
+{
+  "base": "1fa8572fbafa96c08a60d7c5d23427406d1ae097",
+  "main": "7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "baseline_ci": 52921516924,
+  "report": "89505555cb1fbf8fb72652c84af43e6b467ee019",
+  "scope": [
+    "opening stock audit only",
+    "random spouse age and attributes",
+    "live council language",
+    "adoption and campaign family graph"
+  ],
+  "thresholds": [
+    "reproduce relief43 results from archive",
+    "no change in standard opening gold or grain",
+    "same random clerk profile for the same identity",
+    "female age 13..15, male 15; no service before 15",
+    "retain saved birth dates and old mentor ties",
+    "same-turn and reload consistency; reject duplicate and invalid adoption without spending",
+    "both language directions, retained family controls, zero writes for language switches",
+    "both sexes and both sides of adoptive link, biological and history views intact"
+  ],
+  "campaign": "208-10",
+  "seed": 2026,
+  "extension": {
+    "request": "Remove age difference. Award relationship and ruling consort loyalty per child.",
+    "baseline": "5 affinity per delivery, no loyalty bonus",
+    "thresholds": [
+      "same age and younger parents allowed; no cycles",
+      "5 per child, cap 100; singleton, twins, triplets; only current ruler wives and concubines gain loyalty",
+      "pending mother credited once on service; no replay on load or duplicate month",
+      "verified previous conception rates before follow-up"
+    ]
+  },
+  "pregnancy": {
+    "supersedes": "initial monthly rates and age ceiling",
+    "input": "requested midpoints, corrected 16-19 inclusive",
+    "thresholds": [
+      "conception per mille 225/225/225/225/175/125/50/15",
+      "loss per 10000 at 13,16,20,25,30,35,40,45+ = 1580/1100/1100/985/1300/2085/3320/5525",
+      "age at conception, once at month 3; same-month reentry and save/load do not reroll",
+      "no birth or rewards after loss; eligible next month; delivery after age 45"
+    ],
+    "sample": {
+      "seeds": [
+        1,
+        100000
+      ],
+      "scores": 50,
+      "start": 2505,
+      "ages": [
+        13,
+        15,
+        16,
+        19,
+        20,
+        24,
+        25,
+        29,
+        30,
+        34,
+        35,
+        39,
+        40,
+        44,
+        45,
+        46,
+        70
+      ],
+      "absolute_percentage_point_limit": 0.6,
+      "denominators": "100000 eligible cycles and 100000 independent pregnancies per age, paired by seed across ages"
+    }
+  }
+}

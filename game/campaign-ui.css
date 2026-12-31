@@ -405,6 +405,16 @@ html[data-interface=oil]{
 }
 
 /* Family council. The candidate columns share the same order and scale. */
+#dialog #strategy .fertility-rates{
+ width:min(100%,38rem);table-layout:fixed;border-collapse:collapse;
+ font:500 clamp(14px,1.18vw,17px)/1.45 var(--ui);font-variant-numeric:tabular-nums
+}
+#dialog #strategy .fertility-rates :is(th,td){
+ padding:5px 7px;text-align:right;white-space:normal;border-bottom:1px solid #90704766
+}
+#dialog #strategy .fertility-rates th:first-child{text-align:left;width:26%}
+#dialog #strategy .fertility-rates thead th{background:#173a33;color:#fff3d8}
+#dialog #strategy .fertility-rates tbody tr:nth-child(even){background:#90704712}
 #dialog #strategy .family-arrange{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #dialog #strategy .match-columns{
  grid-column:1/-1;display:grid;min-width:0;gap:12px;

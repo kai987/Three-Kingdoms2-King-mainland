@@ -11,11 +11,17 @@ from .strategy import check, check_keys
 FIELD = 'households'
 AGE = women_debut.SERVICE
 MIN_AGE = (AGE, women_debut.DEBUT)
-LAST_BIRTH = 45
-# Monthly simulation rates, per mille. No parity multiplier.
-RATES = ((13,100), (16,225), (19,250), (20,275), (30,175), (35,115), (40,30), (45,20))
+# Minimum age, monthly base conception per mille, total loss per 10,000
+# pregnancies. These are game parameters. The last band is open-ended.
+RATES = (
+    (13, 225, 1580), (16, 225, 1100), (20, 225, 1100), (25, 225, 985),
+    (30, 175, 1300), (35, 125, 2085), (40, 50, 3320), (45, 15, 5525),
+)
+LOSS_MONTH = 3
 INTERVAL = 8
 MULTIPLE_DENOMINATOR = 89
+BIRTH_AFFINITY = 5
+CONSORT_LOYALTY = 5
 STATS = ('leadership', 'martial_strength', 'intellect', 'politics', 'virtue')
 # Stable portrait IDs including the three additional women in the 5.20 review.
 from . import historical_women, marriage_lineage, marriage_register
@@ -120,6 +126,7 @@ def _age(game, state, key):
 def _match_record(game, state, key):
     row = state.extension[FIELD]['matches'][key]
     person = recruit(game, state, int(key[6:]), row['home'], 100 if row['female'] else 0)
+    staff.complete_profile(state, int(key[6:]), person)
     return dict(person, life_version=2, match_birth=row['birth'], match_start=row['start'])
 
 
@@ -202,18 +209,23 @@ def _identity(state, key):
     return state.officers[key].person_id if key in state.officers else key
 
 
-def _line(state, key, *, recorded=False):
+def _line(state, key, *, recorded=False, adopted=None):
     """Only compare direct lines and siblings. Shared distant ancestors are allowed."""
     pool = state.extension[FIELD]
     # A newly documented tie bars a new proposal, but must not invalidate a
     # marriage in an older save or rewrite its original social ledger.
     ancestors, siblings, grandparents = _kin(historical_women.present(state), not recorded)
     ident = _identity(state, key)
+    if adopted is None:
+        adopted = {} if recorded else officer_bonds.adoptive_parents(state)
+
     def parents(person):
         if person in pool['children']:
             pair = pool['children'][person]['pair']
-            return {_identity(state, k) for k in pool['couples'][pair]['parents']}
-        return ancestors.get(person, set())
+            direct = {_identity(state, k) for k in pool['couples'][pair]['parents']}
+        else:
+            direct = ancestors.get(person, set())
+        return direct | {adopted[person]} if person in adopted else direct
     direct = parents(ident)
     seen, todo = set(), list(direct.union(grandparents.get(ident, ())))
     while todo:
@@ -237,11 +249,11 @@ def _compatible(a, b):
                  or 50 + a.get('bonds', {}).get(str(b['key']), 0) >= MARRIAGE_BOND))
 
 
-def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None, recorded=False):
+def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None, recorded=False, adopted=None):
     name = pending['name'] if pending else game.person_name(state, key)
     entry = dict(key=key, city=city.id, owner=city.owner, age=age, female=woman,
                  name=name, surname=historical_women.SURNAMES.get(_identity(state,key),_surname(name)).translate(_VARIANTS), wife=wife,
-                 used=used, limit=limit, **_line(state, key, recorded=recorded))
+                 used=used, limit=limit, **_line(state, key, recorded=recorded, adopted=adopted))
     if pending:
         entry.update(portrait=pending['portrait'], profile=dict(pending['profile']))
     return entry
@@ -287,6 +299,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
     active = []
+    adopted = officer_bonds.adoptive_parents(state)
     preferences = defaultdict(dict)
     data=officer_bonds.graph(state)
     if data:
@@ -308,7 +321,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
             else:
                 wives.add(husband)
     def eligible(key, *args, **kwargs):
-        entry = _candidate(game,state,key,*args,**kwargs)
+        entry = _candidate(game,state,key,*args,adopted=adopted,**kwargs)
         if key in preferences:
             entry['bonds'] = preferences[key]
             if data:
@@ -333,7 +346,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
         blocked = treaty.partners(state, state.player, active, locations)
         allowed = {owner for owner in homes if owner not in blocked
                    and (owner, state.player) not in hostile and (state.player, owner) not in hostile}
-        dynasty = treaty.dynasties(game, state, allowed, locations)
+        dynasty = treaty.dynasties(game, state, allowed, locations, adopted)
     for city in sorted(state.cities.values(), key=lambda c: c.id):
         if city.owner not in allowed:
             continue
@@ -376,7 +389,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
                 continue
             city = state.cities[site]
             yield dict(_candidate(game,state,person['id'],city if city.owner==owner else homes[owner],
-                                  age,woman,pending=person),pool_only=True,site=site)
+                                  age,woman,pending=person,adopted=adopted),pool_only=True,site=site)
     for ref, posting in state.extension.get(women_debut.FIELD, {}).items():
         key = int(ref)
         city = women_debut.residence(state, posting, homes)
@@ -442,18 +455,35 @@ def _origin(game, state, key, city, locations):
     return {art.region(home, staff._culture(game, home)):1024}
 
 
+def _rates(age):
+    return next((band for band in reversed(RATES) if age >= band[0]), (0, 0, 0))
+
+
 def conception_rate(age):
-    if age > LAST_BIRTH:
-        return 0
-    return next((rate for floor, rate in reversed(RATES) if age >= floor), 0)
+    return _rates(age)[1]
+
+
+def loss_rate(age):
+    return _rates(age)[2]
+
+
+def _pregnancy_risk(game, state, row):
+    return loss_rate(_age_at(game, state, row['parents'][1], row['due'] - INTERVAL))
+
+
+def _miscarried(game, state, row):
+    # A separate deterministic draw per pregnancy, even after a load. Never
+    # sample per fetus or consume the shared campaign RNG.
+    a, b = row['parents']
+    start = row['due'] - INTERVAL
+    return staff._seed(f'pregnancy-loss:{state.seed}:{a}:{b}:{start}') % 10000 < _pregnancy_risk(game, state, row)
 
 
 def _current_rate(game, state, row, now):
     a, b = row['parents']
-    if (not _active(state, row) or _age(game,state,a) < MIN_AGE[0]
-            or _age_at(game,state,b,now + INTERVAL) > LAST_BIRTH):
+    if not _active(state, row) or _age_at(game, state, a, now) < MIN_AGE[0]:
         return 0
-    return officer_bonds.fertility(state,row,conception_rate(_age(game,state,b)))
+    return officer_bonds.fertility(state, row, conception_rate(_age_at(game, state, b, now)))
 
 
 def _conceive(game, state, row, now):
@@ -532,15 +562,9 @@ def _enlist(game, state, city, person):
         equipment.register(game, state, state.officers[key])
 
 
-def _match_age(seed, target, woman):
-    # Draw independently of the campaign RNG. A wide tail keeps older ages eligible.
-    floor = MIN_AGE[woman]
-    def sample(i):
-        n = staff._seed(f'match:{seed}:{i}')
-        if n % 5 == 0:
-            return floor + n // 5 % (105 - floor)
-        return min(104, max(floor, target + n // 5 % 9 - 4))
-    return min((sample(i) for i in range(4)), key=lambda age: abs(age - target))
+def _match_age(seed, woman):
+    # Generation never changes a recorded birthday or advances either RNG.
+    return women_debut.DEBUT + staff._seed(f'match-age:{seed}') % 3 if woman else AGE
 
 
 @lru_cache(maxsize=512)
@@ -581,7 +605,8 @@ def _seek(game, state, home, first, offer=None):
     check(offer is not None)
     number, person = offer
     key = person['id']
-    age = _match_age(f'{state.seed}:{key}', first['age'], woman)
+    staff.complete_profile(state, number, person)
+    age = _match_age(f'{state.seed}:{key}', woman)
     birth = staff.month_index(state) - 12 * age
     if age >= AGE and game._city_occupancy(state, home) < game.catalog.rules.city_officer_capacity:
         _enlist(game, state, home, dict(person, life_version=2, match_birth=birth, match_start=staff.month_index(state)))
@@ -911,6 +936,16 @@ def birth_count(seed, father, mother, month):
         size += 1
 
 
+def _credit_consort(state, couple):
+    """A pending resident has no loyalty until commissioned. Credit exactly once."""
+    key = couple['parents'][1]
+    mother = state.officers.get(key)
+    if not _alive(state, key):
+        del couple['loyalty_due']
+    elif mother and mother.faction_id:
+        mother.loyalty = min(100, mother.loyalty + couple.pop('loyalty_due'))
+
+
 def _deliver(game, state, index, couple, now, siblings):
     a, b = couple['parents']
     size = birth_count(state.seed, a, b, now)
@@ -918,7 +953,6 @@ def _deliver(game, state, index, couple, now, siblings):
     if people['next_id'] + size - 1 > 1000000:
         return
     children = state.extension[FIELD]['children']
-    officer_bonds.change(state,a,b,5,'birth')
     stats = [_parent_stats(game, state, k) for k in (a,b)]
     names = []
     for order in range(1, size+1):
@@ -933,6 +967,11 @@ def _deliver(game, state, index, couple, now, siblings):
         siblings[index,gender] += 1
         if state.player in (couple['owner'],couple.get('ended',{}).get('owner')):
             names.append(_child_record(game, state, key)['name'])
+    officer_bonds.change(state, a, b, BIRTH_AFFINITY * size, 'birth')
+    father = state.officers.get(a)
+    if (father and state.extension['leaders'].get(father.faction_id) == a and _active(state, couple)):
+        couple['loyalty_due'] = min(100, couple.get('loyalty_due', 0) + CONSORT_LOYALTY * size)
+        _credit_consort(state, couple)
     if names:
         label = '誕生' if size == 1 else f'{size}胞胎'
         game._note(state, ' · '.join(_name(game,state,k) for k in (a,b)) + '　' + label + '　' + '、'.join(names))
@@ -956,13 +995,21 @@ def settle(game, state):
     children = pool['children']
     expecting, deliveries = set(), []
     for i, couple in enumerate(pool['couples']):
+        if 'loyalty_due' in couple:
+            _credit_consort(state, couple)
         if 'due' not in couple:
             continue
         mother = couple['parents'][1]
         if not _alive(state, mother):
             del couple['due']
         elif couple['due'] > now:
+            # The same monthly guard covers losses and deliveries. On loss
+            # the next eligible cycle begins the following month.
             expecting.add(mother)
+            if now == couple['due'] - INTERVAL + LOSS_MONTH and _miscarried(game, state, couple):
+                del couple['due']
+                if state.player in (couple['owner'], couple.get('partner'), couple.get('ended', {}).get('owner')):
+                    game._note(state, _name(game, state, mother) + '　流產')
         else:
             del couple['due']
             deliveries.append((i,couple))
@@ -1006,10 +1053,14 @@ def view(game, state):
                 members[key] = dict(name=_name(game,state,key), age=_age(game,state,key),
                                     serving=key in state.officers and str(key) not in state.extension.get(women_debut.FIELD, {}),
                                     alive=_alive(state,key))
+                if key in pool.get('matches', {}):
+                    members[key]['stats'] = _parent_stats(game, state, key)
                 if key in state.extension['civil_staff'].get('discharges', {}):
                     members[key].update(serving=False, discharged=True)
         entry = dict(row, pair=index, children=[], changes=_changes(state,row,registry),
                      widowed='ended' not in row and not _active(state,row))
+        if 'due' in row and pool['month'] < row['due'] - INTERVAL + LOSS_MONTH:
+            entry['loss_rate'] = _pregnancy_risk(game, state, row)
         if 'ended' in row:
             entry['ended'] = dict(row['ended'])
             entry['custody'] = residence.id if residence else None
@@ -1042,8 +1093,9 @@ def view(game, state):
             p.update(previous=previous[p['key']], children=births[p['key']])
     return dict(**social, candidates=candidates, families=families, members=members,
                 negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile),
-                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,
-                multiple_denominator=MULTIPLE_DENOMINATOR)
+                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, loss_month=LOSS_MONTH,
+                multiple_denominator=MULTIPLE_DENOMINATOR, birth_affinity=BIRTH_AFFINITY,
+                consort_loyalty=CONSORT_LOYALTY)
 
 
 def validate(game, state):
@@ -1077,7 +1129,7 @@ def validate(game, state):
                   for entries in shelf.values() for e in entries))
     initial = set()
     for row in pool['couples']:
-        valid(isinstance(row,dict) and set(row)-{'opening','secondary','due','partner','ended','promoted','agreement'}=={'parents','owner','home','kind','start','origin'}
+        valid(isinstance(row,dict) and set(row)-{'opening','secondary','due','partner','ended','promoted','agreement','loyalty_due'}=={'parents','owner','home','kind','start','origin'}
               and type(row.get('secondary', False)) is bool and ('secondary' in row or pool['version']==1)
               and row['home'] in state.cities
               and (row['owner'] in game.catalog.factions or row.get('opening') and row['owner'] == 'neutral')
@@ -1139,6 +1191,7 @@ def validate(game, state):
                   and person['hired_month']-record['birth'] >= AGE*12
                   and person['female_rate']==(100 if record['female'] else 0))
     latest, siblings, batches = {}, Counter(), {}
+    delivered = Counter()
     for key,child in sorted(pool['children'].items(),key=lambda r:(len(r[0]),r[0])):
         valid_key(key)
         valid(isinstance(child,dict) and set(child)-{'art_version','retired','multiple','order'}=={'pair','birth','origin','stats','sibling'}
@@ -1165,7 +1218,6 @@ def validate(game, state):
         if order == 1:
             valid(month-max(latest.get(b,0),union['start']) >= INTERVAL)
         valid(child['origin']==union['origin']
-              and _age_at(game,state,b,month) <= LAST_BIRTH
               and isinstance(child['stats'],list) and len(child['stats'])==2
               and all(isinstance(stats,list) and len(stats)==5 and all(staff._int(n,1,100) for n in stats)
                       for stats in child['stats']))
@@ -1173,6 +1225,7 @@ def validate(game, state):
         valid(type(child['sibling']) is int and child['sibling']==siblings[i,sex])
         siblings[i,sex] += 1
         latest[b] = child['birth']
+        delivered[i] += 1
         if key in state.officers:
             person = staff_pool['people'][key]
             valid(person['hired_month']-child['birth']>=AGE*12 and person.get('birth_month')==child['birth'])
@@ -1197,11 +1250,14 @@ def validate(game, state):
                       and state.officers[b].person_id == 'san14-candidate-0622')
             valid(_age_at(game,state,k,row['start']) >= (14 if prince else MIN_AGE[sex]))
         valid(not _female(game,state,a) and _female(game,state,b))
+        if 'loyalty_due' in row:
+            amount = row['loyalty_due']
+            valid(staff._int(amount, 1, min(100, CONSORT_LOYALTY * delivered[i]))
+                  and amount % CONSORT_LOYALTY == 0)
         if 'due' in row:
             valid(b not in expecting and staff._int(row['due'], now + 1, now + INTERVAL)
                   and ('ended' not in row or row['due'] <= row['ended']['month'] + INTERVAL)
-                  and row['due'] >= max(row['start'], latest.get(b,0)) + INTERVAL
-                  and _age_at(game,state,b,row['due']) <= LAST_BIRTH)
+                  and row['due'] >= max(row['start'], latest.get(b,0)) + INTERVAL)
             expecting.add(b)
         if 'secondary' in row:
             pair = [_candidate(game,state,k,state.cities[row['home']],0,bool(sex),recorded=True,

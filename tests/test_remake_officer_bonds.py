@@ -767,15 +767,72 @@ class Bonds(TestCase):
         self.reject(first=439, second=439, op='visit')
         self.reject(first=439, second=520, op='visit')
         self.reject(first=439, second=98, op='sworn')
-        self.reject(first=98, second=439, op='mentor')
-        self.order(first=439, second=98, op='mentor')
-        self.assertEqual(self.edge(439, 98)['kind'], 'mentor')
-        self.assertEqual(self.score(439, 98), 60)
+        self.reject(first=439, second=98, op='mentor')
+        self.order(first=999, second=98, op='adopt')
+        self.assertEqual(self.edge(999, 98)['kind'], 'adopt')
+        self.assertEqual(self.score(999, 98), 60)
         self.assertEqual(old - self.state.cities[self.city].gold, 30)
-        self.reject(first=439, second=98, op='gift')
+        self.reject(first=999, second=98, op='gift')
         self.reload()
         self.advance()
-        self.assertEqual(self.score(439, 98), 61)
+        self.assertEqual(self.score(999, 98), 61)
+
+    def test_adoption_snapshot_and_unchanged_bloodlines(self):
+        self.start()
+        original = h._line(self.state, 119)
+        _, locations, _ = h._household_index(self.state)
+        with patch.object(rel, 'adoption_rules', wraps=rel.adoption_rules) as snapshot:
+            before = rel.view(self.g, self.state, locations, set())
+            self.assertEqual(snapshot.call_count, 1)
+        self.assertIn(119, before['people'][951]['adoptable'])
+        self.assertNotIn(958, before['people'][999]['adoptable'])  # Liu Feng
+        self.order(first=951, second=119, op='adopt')
+        self.reject(first=999, second=119, op='adopt')
+        self.assertEqual(h._line(self.state, 119, recorded=True), original)
+        self.assertEqual(set(h._line(self.state, 119)['parents']),
+                         {*original['parents'], self.state.officers[951].person_id})
+        self.assertIn(119, succession.ruler_relatives(self.state, 951, {119}))
+        choices = {r['key']:r for r in h._candidates(self.g, self.state)}
+        self.assertTrue(choices[119]['dynasty'])
+        self.assertFalse(h._compatible(choices[119], choices[951]))
+        self.reject(action='marry', first=951, second=119)
+        self.reload()
+        self.advance()
+        self.assertFalse(rel.adoption_rules(self.state)(999,119))
+
+    def test_adoptive_siblings_age_and_same_turn_rechecks(self):
+        self.start()
+        self.order(first=999, second=119, op='adopt')
+        # Re-read after the action with no time advance; the previous parent
+        # cannot be replaced even if the target could act again.
+        self.state.extension['officer_actions'].clear()
+        self.reject(first=951, second=119, op='adopt')
+        self.order(first=999, second=98, op='adopt')
+        self.reject(action='marry', first=98, second=119)
+        self.reload()
+        rel._edge(rel.graph(self.state), 951, 98, 'adopt')
+        with self.assertRaises(ValueError):
+            rel.validate(self.state)
+
+    def test_younger_and_same_age_adopter_without_cycles(self):
+        self.start()
+        self.order(first=439, second=98, op='adopt')  # 27 → 30
+        self.state.extension['officer_actions'].clear()
+        self.order(first=98, second=744, op='adopt')  # 30 → 30
+        self.reload()
+        self.state.extension['officer_actions'].clear()
+        self.reject(first=744, second=439, op='adopt')
+        rel._edge(rel.graph(self.state), 744, 439, 'adopt')
+        with self.assertRaises(ValueError):
+            rel.validate(self.state)
+
+    def test_mentor_save_stays_a_mentor(self):
+        self.start()
+        edge = rel._edge(rel.graph(self.state), 439, 98, 'mentor', 60)
+        edge.update(why='mentor', delta=10)
+        self.reload()
+        self.assertEqual(self.edge(439, 98)['kind'], 'mentor')
+        self.assertFalse(rel.adoptive_parents(self.state))
 
     def test_gifts_spend_real_treasure_and_sworn_is_not_blood(self):
         self.start()
@@ -815,6 +872,7 @@ class Bonds(TestCase):
         self.assertEqual(self.score(439, 98), 57)
         self.assertEqual(self.state.rng.draws, draws)
 
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
     def test_parent_and_half_siblings_survive_remarriage_and_change(self):
         self.start('wei')
         self.order('marry', first=520, second=317)
@@ -836,7 +894,71 @@ class Bonds(TestCase):
         self.assertEqual(self.score(520, a), 81)
         self.assertEqual(self.pool['children'][a]['pair'], 0)
 
-    def test_fertility_scales_existing_trial_but_respects_cap(self):
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_ruling_wife_and_concubine_receive_per_child_credit_once(self):
+        self.start('wei')
+        self.order('marry', first=520, second=317)
+        self.order('marry', first=520, second=321, secondary=True)
+        for union in self.pool['couples']:
+            union['due'] = self.pool['month'] + 8
+        self.advance(7)
+        for mother in (317, 321):
+            self.state.officers[mother].loyalty = 60
+            self.edge(520, mother)['value'] = 50
+        # June is outside the quarterly loyalty adjustment. Both deliveries
+        # settle on the same pass. Replaying it must not repeat either credit.
+        with patch.object(h, 'birth_count', side_effect=lambda seed, a, b, m: 2 if b == 317 else 3), \
+                patch.object(h, '_deliver', wraps=h._deliver) as deliveries:
+            self.advance()
+            self.assertEqual(deliveries.call_count, 2)
+            self.assertEqual(len(self.pool['children']), 5)
+            for mother, amount in ((317, 10), (321, 15)):
+                self.assertEqual(self.edge(520, mother)['delta'], amount)
+                self.assertEqual(self.edge(520, mother)['why'], 'birth')
+                self.assertEqual(self.state.officers[mother].loyalty, 60 + amount)
+            self.assertTrue(all('loyalty_due' not in row for row in self.pool['couples']))
+
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_nonruler_and_cap_on_birth(self):
+        for owner, father, mother, expected in [('shu', 439, 248, 98), ('wei', 520, 317, 100)]:
+            with self.subTest(owner=owner), patch.object(h, 'birth_count', return_value=1):
+                self.start(owner)
+                self.order('marry', first=father, second=mother)
+                self.pool['couples'][0]['due'] = self.pool['month'] + 8
+                self.advance(7)
+                self.state.officers[mother].loyalty = 98
+                self.edge(father, mother)['value'] = 98
+                self.advance()
+                self.assertEqual(len(self.pool['children']), 1)
+                self.assertEqual(self.score(father, mother), 100)
+                self.assertEqual(self.state.officers[mother].loyalty, expected)
+
+    @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
+    def test_consort_loyalty_waits_for_service_and_survives_save(self):
+        from test_remake_civil_staff_campaign import CivilStaffCampaignTests, staff_catalog
+        self.g = campaign.Campaign(staff_catalog())
+        self.g.command('new', dict(faction='shu', households=True, officer_bonds=True, seed=88), 0)
+        self.city = 'xiangyang'
+        step = CivilStaffCampaignTests().step
+        with patch.object(h, '_match_age', return_value=13), patch.object(h, '_conceive'):
+            self.order('marry', first=951, second=None)
+            mother, = self.pool['matches']
+            self.pool['couples'][0]['due'] = self.pool['month'] + 8
+            with patch.object(h, 'birth_count', return_value=1):
+                for _ in range(24):
+                    step(self.g)
+                self.assertNotIn(mother, self.state.officers)
+                self.assertEqual(self.pool['couples'][0]['loyalty_due'], 5)
+                self.reload()
+                for _ in range(48):
+                    step(self.g)
+                self.assertEqual(self.state.officers[mother].loyalty, 85)
+                self.assertNotIn('loyalty_due', self.pool['couples'][0])
+                self.reload()
+                h.settle(self.g, self.state)
+                self.assertEqual(self.state.officers[mother].loyalty, 85)
+
+    def test_fertility_scales_existing_trial_and_has_no_age_ceiling(self):
         self.start()
         self.order('marry', first=439, second=248)
         row = self.pool['couples'][0]
@@ -853,7 +975,7 @@ class Bonds(TestCase):
         row.pop('due', None)
         with patch.object(h, '_age_at', return_value=46), patch.object(staff, '_seed', return_value=0):
             h._conceive(self.g, self.state, row, self.pool['month'])
-        self.assertNotIn('due', row)
+        self.assertEqual(row['due'], self.pool['month'] + 8)
 
     def test_same_turn_reconciliation_uses_current_affinity(self):
         self.start('wei')

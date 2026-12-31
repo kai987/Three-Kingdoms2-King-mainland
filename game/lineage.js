@@ -82,6 +82,10 @@
   }
   if(game){
    const ref=k=>slots.get(String(k));
+   // Live adoptions keep the biological branches and the historical register intact.
+   for(const edge of Object.values(book?.social?.edges||{})){
+    if(edge.kind==='adopt')link(ref(edge.a),ref(edge.b),'a','game',edge);
+   }
    for(const row of book?.couples||[]){
     const [a,b]=row.parents.map(ref);
     link(a,b,'w','game',row);

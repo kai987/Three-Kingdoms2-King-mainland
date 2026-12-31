@@ -394,6 +394,13 @@ def _leadership(state, number):
     return NEUTRAL - 10 + _seed(f'local-command:{state.seed}:{number}') % 21
 
 
+def complete_profile(state, number, person):
+    """The same deterministic command rating for clerk offers and generated matches."""
+    if 'politics' in person['profile'] and 'gender' in person:
+        person['profile']['leadership'] = _leadership(state, number)
+    return person
+
+
 def new_candidate(campaign, state, site, rates=None):
     pool = state.extension['civil_staff']
     number = pool['next_id']
@@ -408,8 +415,7 @@ def new_candidate(campaign, state, site, rates=None):
         person = households.recruit(campaign, state, number, site, rates[0])
     else:
         person = _recruit_record(campaign, state, number, site)
-    if 'politics' in person['profile'] and 'gender' in person:
-        person['profile']['leadership'] = _leadership(state, number)
+    complete_profile(state, number, person)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
@@ -954,8 +960,18 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             raise ValueError('Civil staff gender field')
         if any(person.get(k) != v for k, v in expected.items() if k != 'profile'):
             raise ValueError('Civil staff generated identity/profile')
-        if (isinstance(person['profile'], dict) and 'leadership' in person['profile']
-                and 'birth_month' not in person and 'match_birth' not in person and 'gender' in person):
+        if 'match_birth' in person:
+            # Old matches lack exactly the command rating. Accept only that
+            # reproducible profile, then upgrade it in the existing load pass.
+            if allow_legacy_profiles and person['profile'] == expected['profile']:
+                complete_profile(state, number, expected)
+                if 'leadership' in expected['profile']:
+                    migrations.append((person, expected['profile']))
+                    expected['profile'] = person['profile']
+            else:
+                complete_profile(state, number, expected)
+        elif (isinstance(person['profile'], dict) and 'leadership' in person['profile']
+              and 'birth_month' not in person and 'gender' in person):
             expected['profile']['leadership'] = _leadership(state, number)
         if person['profile'] != expected['profile']:
             # Localisation and both portrait generations share the same numeric

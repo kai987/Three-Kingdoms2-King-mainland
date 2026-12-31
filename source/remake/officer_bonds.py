@@ -10,7 +10,7 @@ from itertools import combinations
 from . import civil_staff as staff, command_books, diplomacy
 from .errors import GameError
 
-KINDS = ('peer', 'parent', 'sibling', 'sworn', 'mentor')
+KINDS = ('peer', 'parent', 'sibling', 'sworn', 'mentor', 'adopt')
 SWORN_TRIO = ('san14-candidate-0952', 'san14-candidate-0147', 'san14-candidate-0656')
 REASONS = (
     'kin',
@@ -26,6 +26,7 @@ REASONS = (
     'visit',
     'sworn',
     'mentor',
+    'adopt',
     'study',
     'care',
     'service',
@@ -35,7 +36,7 @@ REASONS = (
     'recruit',
     'betray',
 )
-COST = dict(visit=20, gift=0, sworn=50, mentor=30)
+COST = dict(visit=20, gift=0, sworn=50, adopt=30)
 
 
 def graph(state):
@@ -366,13 +367,70 @@ def _residents(game, state, city, absent):
     ]
 
 
-def _eligibility(state, ready):
+def adoptions(state):
+    data = graph(state)
+    if data:
+        for edge in data['edges'].values():
+            if edge['kind'] == 'adopt':
+                yield edge['a'], edge['b']
+
+
+def adoptive_parents(state):
+    return {state.officers[b].person_id: state.officers[a].person_id for a, b in adoptions(state)}
+
+
+def _historical_adoptees():
+    from . import marriage_lineage, officer_relations
+
+    # Court policy dates govern succession, not whether a family-tree link
+    # exists. Yuan Shao's adoptive father Yuan Cheng has no campaign slot.
+    taken = {'san14-candidate-0035'}
+    taken.update(child for _, child in marriage_lineage.ADOPTIONS)
+    policy = officer_relations.policy()
+    for row in (*policy['records'], *policy['exceptions']):
+        if row['kind'] == 'adopted':
+            taken.add(row['person_id'])
+    return taken
+
+
+def adoption_rules(state):
+    """One read-only snapshot per view, AI selection or order. Never retain across actions."""
     from . import households as h
 
-    students = {
-        e['b'] for e in graph(state)['edges'].values() if e['kind'] == 'mentor' and h._alive(state, e['a'])
-    }
-    return {i: dict(intellect=state.officers[i].profile.intellect, student=i in students) for i in ready}
+    edges = graph(state)['edges']
+    adopted = adoptive_parents(state)
+    taken = _historical_adoptees().union(adopted)
+    spouses = defaultdict(set)
+    for row in state.extension[h.FIELD]['couples']:
+        a, b = row['parents']
+        spouses[a].add(b)
+        spouses[b].add(a)
+
+    lines = {}
+
+    def line(key):
+        if key not in lines:
+            lines[key] = h._line(state, key, adopted=adopted)
+        return lines[key]
+
+    def allowed(a, b):
+        if a == b or state.officers[b].person_id in taken:
+            return False
+        edge = edges.get(pair(a, b))
+        if edge and (edge['kind'] != 'peer' or edge['value'] < 50):
+            return False
+        parent, child = line(a), line(b)
+        if (a in spouses.get(b, ()) or parent['identity'] in child['kin']
+                or child['identity'] in parent['kin'] or set(parent['parents']).intersection(child['parents'])):
+            return False
+        # A new parent must not make partners into siblings or direct relatives.
+        for partner in spouses.get(b, ()):
+            other = line(partner)
+            if parent['identity'] in other['parents'] or other['identity'] in parent['kin']:
+                return False
+        return True
+
+    return allowed
 
 
 def order(game, state, city, body):
@@ -388,17 +446,10 @@ def order(game, state, city, body):
     strategy.check(a in ready and b in ready and city.gold >= COST[op])
     old = data['edges'].get(pair(a, b))
     value = score(state, a, b)
-    if op in ('mentor', 'sworn'):
-        strategy.check((not old or old['kind'] == 'peer') and pair(a, b) not in _married(state))
-        if op == 'mentor':
-            facts = _eligibility(state, ready)
-            strategy.check(
-                not facts[b]['student']
-                and facts[a]['intellect'] >= facts[b]['intellect'] + 10
-                and value >= 50
-            )
-        else:
-            strategy.check(value >= 65)
+    if op == 'adopt':
+        strategy.check(adoption_rules(state)(a, b))
+    elif op == 'sworn':
+        strategy.check((not old or old['kind'] == 'peer') and pair(a, b) not in _married(state) and value >= 65)
     if op == 'gift':
         strategy.check(treasures.count(state, city.id) > 0)
         treasures.debit(state, city.id, 1, reason='spent')
@@ -407,9 +458,9 @@ def order(game, state, city, body):
     for i in (a, b):
         state.extension['officer_actions'][str(i)] = state.turn
     edge = _edge(data, a, b)
-    if op in ('mentor', 'sworn'):
+    if op in ('adopt', 'sworn'):
         edge.update(a=a, b=b, kind=op)
-    _adjust(edge, dict(mentor=10, sworn=15, gift=10, visit=5)[op], op, staff.month_index(state))
+    _adjust(edge, dict(adopt=10, sworn=15, gift=10, visit=5)[op], op, staff.month_index(state))
 
 
 def view(game, state, locations, absent):
@@ -424,7 +475,13 @@ def view(game, state, locations, absent):
             ids = _residents(game, state, city, absent)
             cities[city.id] = dict(ids=ids, gifts=treasures.count(state, city.id))
             people.update(dict.fromkeys(ids))
-    details = _eligibility(state, people)
+    allowed = adoption_rules(state)
+    details = {}
+    for city in cities.values():
+        ids = city['ids']
+        for i in ids:
+            details[i] = dict(intellect=state.officers[i].profile.intellect, age=h._age(game, state, i),
+                              adoptable=[other for other in ids if allowed(i, other)])
     rows = []
     for key, e in data['edges'].items():
         a, b = e['a'], e['b']
@@ -434,7 +491,9 @@ def view(game, state, locations, absent):
             people.setdefault(i, None)
         rows.append(dict(e, married=key in marriages, synergy=synergy(e['value'])))
     for i in people:
-        people[i] = dict(name=h._name(game, state, i), alive=h._alive(state, i), **details.get(i, {}))
+        people[i] = dict(name=h._name(game, state, i), alive=h._alive(state, i),
+                         female=h._female(game, state, i),
+                         **details.get(i, {}))
     return dict(people=people, rows=rows, cities=cities, costs=dict(COST))
 
 
@@ -478,3 +537,23 @@ def validate(state):
             and ('battle' not in e or type(e['battle']) in (str, int))
         ):
             raise ValueError('Officer relationship')
+
+    children = set()
+    for a, b in adoptions(state):
+        if a not in state.officers or b not in state.officers or b in children:
+            raise ValueError('Invalid adoptive family')
+        children.add(b)
+    if children:
+        taken = _historical_adoptees()
+        adopted = adoptive_parents(state)
+        if taken.intersection(adopted):
+            raise ValueError('Existing adoptive family')
+        for child in children:
+            # A cycle may include biological links, not only social edges.
+            line = h._line(state, child, adopted=adopted)
+            if line['identity'] in line['kin']:
+                raise ValueError('Circular adoption')
+        for union in pool['couples']:
+            edge = data['edges'].get(pair(*union['parents']))
+            if edge and edge['kind'] == 'adopt':
+                raise ValueError('Adoption conflicts with marriage')
