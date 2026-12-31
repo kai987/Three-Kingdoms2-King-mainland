@@ -91,7 +91,7 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  const cargo={node:'a',from:'a',to:'c',good:'silk',amount:2,step:0,legs:[{city:'b'},{city:'c'}]};
  const ext={agriculture:{freight:{contracts:[caravan],markets:{bc:{b:'wei',c:'wu'},stale:{a:'wu',b:'wei'}}}},
   strategy_council:{industry:{orders:[
-   {seller:'wei',buyer:'wu',cargo:[cargo,{...cargo,step:2}]},
+   {seller:'wei',buyer:'wu',private:{retail:35},cargo:[cargo,{...cargo,step:2}]},
    {seller:'wu',buyer:'shu',cargo:[cargo]}]}}};
  const state={player:'wei',cities:{a:{owner:'wei'},b:{owner:'wei'},c:{owner:'wu'}},extension:ext};
  const team={id:4,owner:'wei',target:'b',regional:{cargo:340},cargo:{grain:500},
@@ -113,6 +113,7 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
   [['a','b'],340,false],[['b','c'],2,true],[['a','b','c'],2,false]]);
  const observed=commerce.prepare({...ctx,game:{...state,player:'observer'}});
  assert.equal(observed.traffic.length,5);
+ assert.equal(observed.traffic.filter(r=>r.privateTrade).length,1);
  assert.equal(commerce.project(observed,'trade','buy',false).values.size,3);
  assert.equal(JSON.stringify(ctx),input);
  const panel=create(),host={dataset:{},querySelector:s=>s==='#map-topics'?bar:null};

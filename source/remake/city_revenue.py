@@ -107,6 +107,9 @@ def close(state, incomes):
         else:
             row['previous'] = {}
         row.update(used=0, current=dict.fromkeys(COUNTERS,0))
+    market = industry.pool(state).get('market')
+    if market:
+        market['spent'].clear()
     pool['month'] = period(state)
 
 
@@ -115,16 +118,28 @@ def capacity(state, key):
     return min(6,(people+9999)//10000)
 
 
+def purchasing_power(state, key):
+    # Local sales and private shipments draw from the same monthly purse.
+    # A change of ownership cannot refresh the market's spent allowance.
+    row = state.extension[FIELD]['cities'][key]
+    receipts = row['previous'].get('gold', 0)
+    per_slot = 25 + 5*(receipts >= 150) + 5*(receipts >= 400)
+    spent = industry.pool(state)['market']['spent'].get(key, 0)
+    return max(0, capacity(state, key)*per_slot - spent)
+
+
 def choices(state, city, *, automated=False):
     """Read a single local warehouse, never scan routes or other cities."""
     key = city.id
     row = state.extension[FIELD]['cities'][key]
     if row['owner'] != city.owner or city.owner=='neutral' or row['used']>=capacity(state,key):
         return {}
-    town = industry.pool(state)['towns'][key]
+    p = industry.pool(state)
+    town = p['towns'][key]
+    limit = purchasing_power(state, key) if 'market' in p else 100_000_000
     offers = {}
     for good,n in sorted(town['stock'].items()):
-        if good not in PRICES or city.gold+PRICES[good]>100_000_000:
+        if good not in PRICES or PRICES[good]>limit or city.gold+PRICES[good]>100_000_000:
             continue
         reserve = industry.policy(town,good)['reserve']
         if n>max(reserve, 4 if automated else 0):
@@ -144,6 +159,10 @@ def _post_sale(state, city, good, price):
     industry.change(industry.pool(state)['towns'][city.id],good,-1)
     row = register(state,city.id)
     row['used'] += 1
+    if 'market' in industry.pool(state):
+        from . import civilian_market
+        civilian_market.absorb(industry.pool(state), city.id, good)
+        industry.count(industry.pool(state)['market'], 'spent', city.id, price)
     row['current']['local'] += price
     row['current']['batches'] += 1
     city.gold += price
@@ -165,6 +184,8 @@ def fund_shortfall(state, city, gap):
         protected = max(1, industry.policy(town, good)['reserve'])
         count = min(slots, town['stock'].get(good, 0) - protected)
         for _ in range(count):
+            if 'market' in industry.pool(state) and offers[good] > purchasing_power(state, city.id):
+                break
             income += _post_sale(state, city, good, offers[good])
             operations.record_sale(state,city,'payroll',good)
             slots -= 1
@@ -218,4 +239,4 @@ def validate(state):
                   and all(industry.natural(n) for n in log.values())
                   and log['batches'] <= (r['used'] if name=='current' else 6)
                   and log['batches']*min(PRICES.values()) <= log['local'] <= log['batches']*max(PRICES.values())
-                  and (log['contracts'] > 0 or log['exports'] == log['transport'] == 0))
+                  and (log['contracts'] > 0 or log['exports'] == 0 and (not log['transport'] or 'market' in industry.pool(state))))

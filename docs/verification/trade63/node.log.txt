@@ -1,0 +1,13 @@
+6793038c8e387be06b37a208efdf555d9c1dff6fe1f1bf47d8ab07c612c01a75
+tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed
+Mineral sites: three separate pins, one district, no hidden hosts or virtual iron
+Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified
+Trade pins: owned, internal, foreign, neutral, invalid terms and observer verified
+tests/test_remake_strategy.cjs
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+tests/test_remake_capacity_ui.cjs
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+All passed

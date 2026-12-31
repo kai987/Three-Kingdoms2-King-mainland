@@ -781,7 +781,11 @@ function openRoadSafety(){
 // Shared by new player and observer campaigns only. Imported campaigns
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(fullWorld=false){
+ // Economic trial on loopback only. Never upgrades an imported save.
+ const marketTrial=['127.0.0.1','localhost','[::1]'].includes(globalThis.location?.hostname)
+  && location.hash==='#trade63';
  return {
+  ...(marketTrial?{civilian_market:1}:{}),
   ...(fullWorld?{full_world:true}:{}),
   battle_rules_version:536,terrain_march:true,historic_roads:true,
   han_autonomy:true,historical_women:true,households:true,opening_marriages:1,officer_bonds:true,

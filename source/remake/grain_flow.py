@@ -76,6 +76,18 @@ def cover(game, state, city, missing, civilian):
                     gap = cost - credit - max(0, city.gold - keep)
                     row['raised'] += city_revenue.fund_shortfall(state, city, gap)
                 cash = max(cash, city.gold - keep)
+        # General-market relief follows normal assistance. Extend the same
+        # local line outside winter only when this meal would still be short.
+        if (public*price > (cash+credit)*batch and state.month not in (11, *WINTER)
+                and 'market' in (industry.pool(state) or {}) and grain_security.enabled(state)
+                and operations.allowed(state, city, 'grain')):
+            from . import city_revenue
+            credit = winter_supply.credit(state, city, stock, price, batch, row['due'])
+            cost = (public*price+batch-1)//batch
+            if cost > cash+credit:
+                raised = city_revenue.fund_shortfall(state, city, cost-cash-credit)
+                row['raised'] += raised
+                cash = max(0, city.gold-fiscal.floors(state,city)[0])
         public = min(public,(cash+credit)*batch//price)
         if public:
             cost = (public*price+batch-1)//batch

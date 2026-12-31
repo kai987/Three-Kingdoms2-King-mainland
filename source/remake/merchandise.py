@@ -112,6 +112,13 @@ def graph(game,state,owner,good):
     if key in memo:
         return memo[key]
     base = roads.network(game,state,owner)
+    # Distinct realms often have the same physical closures. Share only
+    # adjusted edges, never transit permissions or the searched frontier.
+    physical = ('freight', id(base.edges), kind)
+    if physical in memo:
+        incoming, edges = memo[physical]
+        memo[key] = base._replace(inbound=incoming, edges=edges, profile=kind)
+        return memo[key]
     data = memo.get('route_data')
     if data is None:
         data = {e['id']:e for e in game._known_routes(state)}
@@ -125,6 +132,7 @@ def graph(game,state,owner,good):
         leg = adjusted(e,kind,r['land_km'],r['sea_km'],wind)
         incoming[e.target].append(leg)
         edges[pair]=leg
+    memo[physical] = incoming, edges
     memo[key] = roads.Network(owner,incoming,edges,base.transit,base.conflicts,base.refusals,kind)
     return memo[key]
 
@@ -201,7 +209,7 @@ def harbour_capacity(game,state):
     return memo['harbours']
 
 
-def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
+def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None,inbound=None):
     if not natural(n,1,3) or good not in ind.goods(p) or buyer.id==seller.id:
         return []
     if seller.owner=='neutral' or buyer.owner=='neutral':
@@ -237,8 +245,16 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
     value = price(p,seller,buyer,good,terms[0])
     if good == 'grain' and not local:
         value = grain_rotation.discount(state, seller, value)
+    if 'market' in p and good != 'grain' and not local:
+        from . import civilian_market as cm
+        inbound = cm.incoming(p) if inbound is None else inbound
+        def local_rate(c):
+            return cm.factor(cm.climate(game,state,c), good, cm.supply(p,c.id,good,inbound),
+                             any(c.owner in pair for pair in net.conflicts))
+        ask, demand = local_rate(seller), local_rate(buyer)
+        value = cm.scaled(value, (ask+demand)//2)
     minimum = ind.policy(p['towns'][seller.id],good)['profit']
-    if not local and seller.gold+value*n>100000000:
+    if not local and (seller.gold+value*n>100000000 or value*n>1000):
         return []
     if not local and minimum:
         costs = mining.reference_costs(batch.hosts.get(seller.id, ()), 5 <= state.month <= 8,
@@ -279,6 +295,9 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
             if ledger:
                 result[-1]['turns'] = grain_delivery.remaining_turns(
                     game, state, cargo, buyer.owner, seller.owner, True)
+    if 'market' in p and good != 'grain' and not local:
+        for offer in result:
+            offer.update(sourceRate=ask, targetRate=demand)
     return result
 
 
@@ -310,11 +329,27 @@ def suppliers(state,p):
 
 
 def buyers(game,state,p,seller,good,n,holds,target=None,*,batch=None):
-    """Solicit nearby customers. Re-check treasury, demand and directed route at sale."""
+    """Re-check actual demand, treasury and directed trade rights on sale."""
     if available(p,seller,good)<n:
         return
-    net = roads.network(game,state,seller.owner)
     batch = batch or workforce.index(state, p)
+    if 'market' in p and good != 'grain':
+        from . import civilian_market as cm
+        inbound = cm.incoming(p)
+        for key in ([target] if target else sorted(state.cities)):
+            buyer = state.cities[key]
+            if buyer.owner in ('neutral',seller.owner) or buyer.gold < 500:
+                continue
+            if cm.supply(p,key,good,inbound)+n > cm.target(cm.climate(game,state,buyer),good):
+                continue
+            ceiling = cm.budget(state,buyer)
+            if not ceiling:
+                continue
+            for bid in quotes(game,state,p,buyer,seller,good,n,holds,barter=False,batch=batch,inbound=inbound):
+                if bid['days'] <= cm.MAX_DAYS and bid['cash']+bid['fee'] <= ceiling:
+                    yield bid
+        return
+    net = roads.network(game,state,seller.owner)
     adjacent = sorted({e.target for e in net.edges.values() if e.source==seller.id})
     for key in adjacent:
         buyer = state.cities[key]
@@ -338,8 +373,12 @@ def inquiry(game,state,city_id,good,n,direction='buy'):
         if direction=='sell':
             return list(buyers(game,state,p,c,good,n,holds))
         batch = workforce.index(state, p)
+        inbound = None
+        if 'market' in p:
+            from . import civilian_market
+            inbound = civilian_market.incoming(p)
         for seller in suppliers(state,p)[good]:
-            bids.extend(quotes(game,state,p,c,seller,good,n,holds,batch=batch))
+            bids.extend(quotes(game,state,p,c,seller,good,n,holds,batch=batch,inbound=inbound))
     return sorted(bids,key=lambda v:(v['cash']+v['fee'],v['days'],v['source']))
 
 
@@ -352,12 +391,12 @@ def remove(p,source,g,n):
 
 
 def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0,
-             diplomatic_batch=None,contract_batch=None):
+             diplomatic_batch=None,contract_batch=None,private=None,private_batch=None):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
     if p['stage'] >= 8:
-        batch = diplomatic_batch or routine_batch or contract_batch or workforce.index(state, p)
+        batch = private_batch or diplomatic_batch or routine_batch or contract_batch or workforce.index(state, p)
         for leg in bid['cargo']:
             workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
@@ -371,8 +410,12 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
         require(routine_batch is not None and state.extension.get('fiscal_balance') == 4
                 and seller.owner == buyer.owner and type(freight_grant) is int
                 and 0 < freight_grant <= due <= bid['fee'] + surcharge and seller.gold >= freight_grant)
-    require(buyer.gold>=due-freight_grant,'到岸資金不足。')
-    if diplomatic_batch is not None:
+    require(private or buyer.gold>=due-freight_grant,'到岸資金不足。')
+    if private:
+        from . import civilian_market
+        require(private_batch and not (sale or aid or escort or freight_grant or diplomatic_batch or routine_batch))
+        civilian_market.reserve(state, p, buyer, private)
+    elif diplomatic_batch is not None:
         # diplomacy.execute owns the single book and the envoy action.
         require(state.extension.get(grain_delivery.FIELD)==2 and bid['good']=='grain'
                 and routine_batch is None and not (aid or escort or freight_grant) and len(bid['cargo'])==1)
@@ -381,7 +424,8 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
     else:
         require(state.extension.get('fiscal_balance') in (3, 4) and bid['good']=='grain'
                 and not sale and escort and not aid and len(bid['cargo'])==1)
-    buyer.gold -= due - freight_grant
+    if not private:
+        buyer.gold -= due - freight_grant
     seller.gold -= freight_grant
     p['carrier']+=surcharge
     cargo = []
@@ -401,6 +445,8 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
     p['next']+=1
     if grain_delivery.FIELD in state.extension:
         order['freightGrant'] = freight_grant
+    if private:
+        order['private'] = private
     p['orders'].append(order)
     note(state,p,buyer.owner,buyer.id,'shipped',bid['good'],bid['amount'])
 
@@ -410,7 +456,7 @@ def execute(game,state,p,city,data):
     if op in ('recall','extend'):
         strategy.check_keys(data,'op','id')
         entry = next((r for r in p['orders'] if r['id']==data['id']),None)
-        require(natural(data['id'],1) and entry and entry['buyer']==city.owner and entry['wait']>=2
+        require(natural(data['id'],1) and entry and 'private' not in entry and entry['buyer']==city.owner and entry['wait']>=2
                 and not entry['returning'])
         if op=='extend':
             entry['wait']=0
@@ -541,11 +587,16 @@ def finish(state,p,r,*,room=None):
     cash = r['cash']
     for i,item in enumerate(r['cargo']):
         recipient = r['buyer'] if (i==0)!=back else r['seller']
-        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],
-            room=room, load=f"trade:{r['id']}:{i}")
+        if back or 'private' not in r:
+            put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],
+                room=room, load=f"trade:{r['id']}:{i}")
         if back:
             cash+=item['fee']-item['paid']
-    if back:
+    if 'private' in r:
+        from . import civilian_market
+        civilian_market.settle(state, p, r)
+        cash = 0 if back else r['cash']
+    elif back:
         # The receiving city funds the nonrefundable escort first. Return
         # unspent mileage to the contributing treasury up to its actual share.
         share = min(cash, r.get('freightGrant', 0))
@@ -564,6 +615,8 @@ def finish(state,p,r,*,room=None):
                    turns=state.turn-r['start']+1,turn=state.turn,returned=back,good=first['good'],
                    amount=first['amount'],cash=cash,paid=sum(a['paid'] for a in r['cargo']),
                    payment=token['good'] if token else '',units=token['amount'] if token else 0)
+    if 'private' in r:
+        receipt['private'] = r['private']
     p['archive'].append(receipt)
     del p['archive'][:-64]
     for owner,k in ((r['buyer'],r['target']),(r['seller'],r['source'])):
@@ -616,7 +669,7 @@ def advance(game,state,p):
                     reason='warehouse'
             if reason:
                 r.update(wait=r['wait']+1,reason=reason)
-                if r['wait']>=2 and not r['returning'] and r['buyer']!=state.player:
+                if r['wait']>=2 and not r['returning'] and (r['buyer']!=state.player or 'private' in r):
                     turn_back(game,state,r)
             else:
                 r.update(wait=0,reason='')

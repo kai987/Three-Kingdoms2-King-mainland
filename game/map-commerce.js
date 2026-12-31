@@ -55,11 +55,11 @@
   }
   const mines=catalog.mineral_sites?.filter(m=>rows.has(m.city));
   for(const m of mines||[])rows.get(m.city).mines.push(m);
-  function shipment(from,to,good,amount,path,held=false,back=false,order=null){
+  function shipment(from,to,good,amount,path,held=false,back=false,order=null,privateTrade=false){
    if(!rows.has(from)||!rows.has(to))return;
    const leg=order?.legs?.[order.step],start=order?.legs?.[order.step-1]?.until||0;
    const progress=leg?.until>start?Math.max(0,Math.min(1,(order.elapsed-start)/(leg.until-start))):0;
-   traffic.push({from,to,good,amount,path,held,back,leg,progress,elapsed:order?.elapsed,days:order?.days});
+   traffic.push({from,to,good,amount,path,held,back,leg,progress,...(privateTrade?{privateTrade}:{}),elapsed:order?.elapsed,days:order?.days});
   }
   // Regional orders have an associated logistics team. Read its current
   // destination and itinerary without counting it as a second shipment.
@@ -92,7 +92,7 @@
    for(const a of o.cargo){
     if(a.step>=a.legs.length)continue;
     shipment(a.node,o.returning?a.from:a.to,a.good,a.good==='grain'?a.amount*100:a.amount,
-     [a.node,...a.legs.slice(a.step).map(l=>l.city)],!!o.reason,o.returning,a);
+     [a.node,...a.legs.slice(a.step).map(l=>l.city)],!!o.reason,o.returning,a,!!o.private);
    }
   }
   for(const o of ext.food?.orders||[]){
@@ -247,7 +247,7 @@
    const art=r.leg?.mode==='river'?'merchant-river':r.leg?.mode==='sea'?'merchant-sea':'wagon';
    const status=r.held?(ja?'待機':'等待'):r.back?(ja?'帰路':'返程'):(ja?'輸送中':'在途');
    const tag=r.held||r.back||!length?status:Math.floor(100*(r.progress||0))+'%';
-   const title=[report.rows.get(r.from).site.name,'→',report.rows.get(r.to).site.name,text(r.good,ja),'×',r.amount,status,r.days?r.elapsed+'/'+r.days+' 日':''].join(' ');
+   const title=(r.privateTrade?'民間商隊 · ':'')+[report.rows.get(r.from).site.name,'→',report.rows.get(r.to).site.name,text(r.good,ja),'×',r.amount,status,r.days?r.elapsed+'/'+r.days+' 日':''].join(' ');
    html.push('<g data-shipment="'+index+'" data-caravan="'+kind+'" transform="translate('+x+' '+y+')"><title>'+escape(title)+'</title>'+
     '<g class="cargo-pin"><circle class="market-hit" cy="-10" r="13"/><circle r="3"/><use class="oil-icon" href="#oil-'+art+'" transform="translate(0 -12) scale(22)"/>'+
     '<g class="cargo-status"><rect x="-17" y="-38" width="34" height="15" rx="4"/><text y="-27">'+tag+'</text></g>'+
@@ -332,13 +332,16 @@
    const refresh=()=>{
     const home=get('home').value;
     const localTrade=home===id;
+    const regionalSale=game.extension?.strategy_council?.industry?.market&&get('item').value!=='grain';
     get('sell').disabled=own&&!localTrade;
     panel.querySelector('[data-route]').textContent=localTrade?
-     t('本城向各地採購，或向有需求的鄰城出售。','各地から購入、または需要のある隣接都市に売却。'):
+     (regionalSale?t('本城向各地採購，或向有需求的通商城池出售。','各地から購入、または需要のある通商先に売却。'):
+      t('本城向各地採購，或向有需求的鄰城出售。','各地から購入、または需要のある隣接都市に売却。')):
      own?t('從產地調入本方城池，仍需支付運費。','産地から自都市へ移送。運賃が必要です。'):
+     regionalSale?t('僅查此城報價，依供需、預算與路權成交。','この都市だけを照会。需給・予算・通行権に応じて取引します。'):
      t('僅查此城的報價。出售限有需求的鄰城。','この都市のみ照会。売却先は需要のある隣接都市のみ。');
    };
-   get('home').onchange=refresh;
+   get('item').onchange=get('home').onchange=refresh;
    refresh();
    form.onsubmit=e=>{
     e.preventDefault();

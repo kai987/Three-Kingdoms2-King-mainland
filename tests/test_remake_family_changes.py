@@ -76,6 +76,21 @@ class FamilyChanges(unittest.TestCase):
     def choices(self):
         return {p['key']: p for p in h._candidates(self.g, self.s)}
 
+    def test_promoted_opening_consort_counts_as_primary(self):
+        game = Campaign(Catalog(ROOT / 'game/data/campaigns/215-08.json'))
+        game.command('new', dict(faction='wu', seed=2026, households=True, opening_marriages=1), 0)
+        state = game.state
+        pool = state.extension[h.FIELD]
+        first = next(row for row in pool['couples'] if row['parents'] == [552, 840])
+        self.assertTrue(first['secondary'])
+        pool['couples'].append(dict(parents=[552,443], start=pool['month'], kind='internal',
+                                    owner='wu', home='danyang', secondary=True,
+                                    origin={'jiangdong':512, 'south':512}))
+        with self.assertRaises(ValueError):
+            h.validate(game,state)
+        first.update(secondary=False, promoted=pool['month'])
+        h.validate(game,state)
+
     def test_separate_promote_and_remarry_same_turn(self):
         self.start()
         self.marry()

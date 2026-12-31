@@ -46,7 +46,8 @@ def index(state, p):
     for order in p['orders']:
         for leg in order['cargo']:
             # Joint settlement may recall either half even after one has arrived.
-            field[leg['from']]['carriers'] += shipment(leg['amount'])
+            role = 'merchants' if 'private' in order else 'carriers'
+            field[leg['from']][role] += shipment(leg['amount'])
     for order in state.extension.get('food',{}).get('orders',()):
         field[order['source']]['carriers'] += shipment(order['amount'])
     return Index(mining.districts(frozenset(state.cities)), field)
@@ -76,6 +77,8 @@ def allocate(state, p, key, batch, *, include_works=True):
     limit = capacity
     for job in ('sailors', 'porters', 'drovers', 'carriers'):
         assign(job, field.get(job, 0), deployed=True)
+    if field.get('merchants'):
+        assign('merchants', field['merchants'], deployed=True)
     storage = state.extension.get('public_granary', {}).get('safety', {}).get(key, {})
     if storage.get('work') == state.turn:
         assign('construction', storage['hands'], deployed=True)

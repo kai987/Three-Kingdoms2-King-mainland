@@ -67,6 +67,14 @@
 
 官倉搶修尋料只在一次詢價中共用通行圖。每次出貨後重讀實存量與可用運力，下一次行動重新建立路網視圖。驗證用 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_granary_resilience test_remake_seasonal_pay test_remake_supply_contracts`。確認一次結算、同旬變更、讀檔後防重、期限及運輸實物守恆。
 
+### 跨區求購與民間商隊
+
+[區域交易驗收](verification/trade63/README.md)保存開局詢價、逐旬運單、未配對原因與重播步驟。只有新局帶有 `civilian_market=1` 時才建立市集帳，舊檔不追加入帳。民間交易與官府交易共用實物運單、通行權及封鎖判斷，出發扣庫，抵達結款。折返不入官帳。每月民間購買力由本地銷售與民間商隊共用，易主不刷新，僅由月結重置。
+
+玩家和觀戰在 `industry.tick` 共用一次換旬。通過 `last` 防重後，以本旬人力快照先扣民間消耗，再輪查四城，最多發兩單，同城不能在一輪撮合中重複參與。出貨即登記人力，同旬工坊不能重用。讀取報價不消耗購買力或派車。路網只在同一讀取範圍內共用，通行權與反向尋路依買方分開。庫存、在途貨物、駐軍、產能、委任、工程、出口政策、金糧、災害或戰況變更後，下一次詢價重新計算。月度官購沿用原有行動額度，軍馬不擴大自動採購半徑。
+
+驗證 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_city_revenue.RegionalCivilianTrade`。覆蓋同旬兩次呼叫只撮合一次、同旬發貨後重報、玩家自留與授權、斷路折返、時效食品、到貨結款、存讀及債額。執行 `node tools/trade63/rules.cjs` 核對新局入口，再以 `bash tools/trade63/ui.sh` 驗證地圖操作。
+
 ### 驗證計算量與結果
 
 [全劇本經濟與效能驗收](verification/perf31/README.md)收錄同種子的五年觀戰、三十年固定城域、換旬視圖與存檔比對，以及桌面和觸控拖圖檢查。使用 `bash tools/perf31/check.sh` 單獨驗證計算次數、資料更新和失敗時不扣費。

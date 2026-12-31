@@ -1,0 +1,26 @@
+diff --git a/source/remake/households.py b/source/remake/households.py
+index d2694f2e0..867679bfe 100644
+--- a/source/remake/households.py
++++ b/source/remake/households.py
+@@ -1315,13 +1315,17 @@ def validate(game, state):
+             valid(person['hired_month']-child['birth']>=AGE*12 and person.get('birth_month')==child['birth'])
+     valid(all(size == total for size, total, _ in batches.values()))
+     wives, occupied, used, expecting = set(), set(), Counter(), set()
+-    prior_wives = set()
++    prior_wives = {}
+     for i,row in enumerate(pool['couples']):
+         a,b = row['parents']
+         if row.get('secondary') or 'promoted' in row:
+-            valid((a in prior_wives or row.get('opening')) and row['kind'] != 'history')
+-        else:
+-            prior_wives.add(a)
++            valid((row.get('opening') or a in prior_wives and prior_wives[a] <= row['start'])
++                  and row['kind'] != 'history')
++        # A promoted opening consort is a primary spouse from promotion
++        # onward, even when there was no earlier recorded primary marriage.
++        if not row.get('secondary'):
++            since = row.get('promoted', row['start'])
++            prior_wives[a] = min(since, prior_wives.get(a, since))
+         for sex, k in enumerate((a,b)):
+             if k in pool['children']:
+                 valid(pool['children'][k]['pair'] < i)
