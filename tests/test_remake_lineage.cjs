@@ -58,6 +58,29 @@ assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
  book.couples.push({parents:[7,11],start:2500,secondary:false});
  assert.equal(status(),'正妻');
 }
+{
+ // The daughter's given name is traditional. The parentage is attested in Sanguozhi 36.
+ const father=pid(147),daughter=pid(157),guanSuo=pid(162);
+ function checkPair(tree){
+  const girl=tree.people.get(daughter);
+  assert.equal(girl.father,father);
+  assert.equal(girl.mother,undefined);
+  for(const [from,to,group,label] of [[father,daughter,'down','女兒'],[daughter,father,'up','父親']]){
+   const nodes=layout(tree,from).nodes.filter(n=>n.id===to);
+   assert.equal(nodes.length,1);
+   assert.equal(nodes[0].group,group);
+   assert.equal(role(nodes[0],tree.people.get(to),tree.people.get(from)),label);
+  }
+ }
+ checkPair(index);
+ assert(!get(147).down.has(guanSuo));
+ const campaign=(...ids)=>graph(data,{}, {officers:ids.map(person_id=>({person_id}))});
+ const family=campaign(father,daughter,guanSuo);
+ checkPair(family);
+ assert(family.people.get(father).down.has(guanSuo));
+ assert(!campaign(father).people.has(daughter));
+ assert(!campaign(daughter).people.has(father));
+}
 delete globalThis.GameI18n;
 assert(get(521).up.has('@曹嵩'));
 assert(get(673).up.has('@陳紀（潁川）'));
