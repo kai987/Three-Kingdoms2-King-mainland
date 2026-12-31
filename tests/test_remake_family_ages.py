@@ -292,6 +292,47 @@ class FamilyAges(unittest.TestCase):
         self.assertEqual(limit(13), 6)
         self.assertEqual(limit(60), 4)
 
+    def test_recorded_adoption_survives_a_loyalty_exception(self):
+        game, state = self.game, self.s
+        father = state.officers[951].person_id  # Liu Bei
+        son = state.officers[958].person_id     # Liu Feng
+        original = h._kin(True, True)[0].get(son, set()).copy()
+        self.assertEqual(consort_limits.allowances(game, state).get(958), 6)
+        dated_events._retire(game, state, father)
+        inherited = {}
+        self.assertEqual(consort_limits.allowances(game, state, inherited=inherited)[958], 8)
+        self.assertEqual(inherited[958], 8)
+        self.assertEqual(h._kin(True, True)[0].get(son, set()), original)
+
+    def test_named_collateral_lines_supply_generation_but_no_inheritance(self):
+        game = Campaign(Catalog(ROOT/'game/data/campaigns/200-01.json'))
+        game.command('new', dict(seed=2026, faction='wei', households=True), 0)
+        state = game.state
+        limits = consort_limits.allowances(game, state)
+        # Ma Dai under Ma Teng, Zhang Yun and Liu Pan under Liu Biao.
+        self.assertEqual([limits.get(k) for k in (765, 594, 950)], [6, 6, 6])
+        dated_events._retire(game, state, state.officers[770].person_id)
+        inherited = {}
+        consort_limits.allowances(game, state, inherited=inherited)
+        self.assertEqual(inherited[768], 8)   # Ma Chao
+        self.assertNotIn(765, inherited)
+
+    def test_collateral_labels_are_relative_to_the_current_ruler(self):
+        state = self.s
+        # Cao Xiu is in Cao Pi's generation. Cao Hong is in Cao Cao's.
+        limits = consort_limits.allowances(self.game, state)
+        self.assertEqual([limits.get(k) for k in (504, 510)], [6, 8])
+        state.extension['leaders']['wei'] = 525
+        with patch.object(h.battle_command, 'governor', return_value=None):
+            post = state.extension['domestic']['factions']['wei']
+            post.update(civil=None, military=None, specialists={})
+            limits = consort_limits.allowances(self.game, state)
+            self.assertEqual(limits.get(504), 8)
+            self.assertEqual(limits.get(510), 6)
+            for month, expected in ((3, 6), (4, None), (6, 6)):
+                state.year, state.month = 226, month
+                self.assertEqual(consort_limits.allowances(self.game, state).get(510), expected)
+
     def test_inheritance_captured_before_death_and_persists_in_save(self):
         game, state = self.game, self.s
         def cap(key):

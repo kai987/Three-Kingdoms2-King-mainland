@@ -38,11 +38,11 @@ def register_ceiling(game, state, key):
 
 # Personal grants with an identifiable holder, not hereditary grants to the entire
 # household. Dates without an exact month are scenario cutoffs, not historical dates.
-# (person, first month at six, first month at eight). See docs/verification/kin55.
+# (person, first month at six, first month at eight). See docs/verification/kin55 and kin57.
 _GRANTS = {
     'wei': (
         (124, 19501, 0), (16, 19801, 0), (663, 19901, 0), (618, 20101, 0),
-        (442, 20101, 0), (518, 20601, 0), (114, 21301, 0),
+        (442, 20101, 0), (518, 20601, 0), (511, 20809, 0), (114, 21301, 0), (505, 22002, 0),
         (500, 21201, 22204), (516, 21201, 22204), (515, 21701, 22204),
         (528, 21701, 22204), (533, 0, 22204),
         (501, 22001, 22204), (344, 22002, 0), (346, 24902, 0), (348, 23901, 26403),
@@ -63,8 +63,14 @@ _GRANTS = {
 @lru_cache(maxsize=2)
 def _fixed_family(expanded):
     """Only immutable catalogue links are shared between campaigns."""
-    from . import households as h, succession
-    parents, siblings, _ = h._kin(expanded, True)
+    from . import households as h, officer_relations, succession
+    base, siblings, grandparents = h._kin(expanded, True)
+    # A falling-out (e.g. Liu Bei and Liu Feng) changes loyalty, not adoption.
+    # Do not change the shared marriage eligibility cache.
+    parents = {child: family.copy() for child, family in base.items()}
+    for row in officer_relations.policy()['exceptions']:
+        if row['kind'] == 'adopted':
+            parents.setdefault(row['person_id'], set()).add(row['ruler_id'])
     children, peers = defaultdict(set), defaultdict(set)
     for child, family in parents.items():
         for parent in family:
@@ -74,17 +80,32 @@ def _fixed_family(expanded):
             peers[person].update(group - {person})
     for person, group in siblings.items():
         peers[person].update(group)
+    # The loyalty policy is keyed by ruler, which can be the younger party.
+    # Keep directed collateral links separate from parentage and inheritance.
+    nephews, grandchildren = defaultdict(set), defaultdict(set)
+    pid = history_arc.pid
+    for elder, younger in ((771, 766), (638, 625), (736, 727), (521, 505)):
+        nephews[pid(elder)].add(pid(younger))
+    for kind, a, b in h.marriage_lineage.BLOOD:
+        if kind == 'uncle_nephew':
+            nephews[a].add(b)
+    for child, elders in grandparents.items():
+        for elder in elders:
+            grandchildren[elder].add(child)
+    # Cao Hong belongs to Cao Cao's generation and Cao Xiu to Cao Pi's.
+    cross_generation = {(pid(526), pid(511)), (pid(505), pid(521))}
     for kind, a, b in (*succession._family_rows(), *h.marriage_lineage.BLOOD):
-        if kind == 'cousin':
+        if kind == 'cousin' and (a, b) not in cross_generation:
             peers[a].add(b)
             peers[b].add(a)
-    return children, peers, parents
+    return children, peers, parents, siblings, nephews, grandchildren
 
 
 def _kinship(game, state, adopted, used, grant, inherited):
     from . import households as h
     pool = state.extension[h.FIELD]
-    children, peers, parents = _fixed_family(h.historical_women.present(state))
+    children, peers, parents, siblings, nephews, grandchildren = _fixed_family(
+        h.historical_women.present(state))
     additions, extra_parents = defaultdict(set), defaultdict(set)
 
     def connect(parent, child):
@@ -125,11 +146,16 @@ def _kinship(game, state, adopted, used, grant, inherited):
         level = {root} | peers.get(root, set()) | sworn.get(root, set())
         for parent in parents.get(root, set()) | extra_parents.get(root, set()):
             level.update(offspring(parent))
+            level.update(nephews.get(parent, ()))
+            for relative in siblings.get(parent, ()):
+                level.update(offspring(relative))
         seen = set()
         for amount in (ROYAL, 6, 4, 2):
+            if amount == 6:
+                level.update(nephews.get(root, ()))
+            elif amount == 4:
+                level.update(grandchildren.get(root, ()))
             level.difference_update(seen)
-            if not level:
-                break
             seen.update(level)
             for person in level:
                 ident = slot(person)
@@ -191,6 +217,8 @@ def allowances(game, state, *, adopted=None, used=None, inherited=None):
 
     for owner, rows in _GRANTS.items():
         for number, noble, prince in rows:
+            if number == 511 and 22604 <= now < 22606:  # Cao Hong lost his fief until Cao Rui's accession.
+                continue
             key = game.catalog.ids.get(history_arc.pid(number))
             officer = state.officers.get(key)
             if not officer or officer.faction_id != owner:
