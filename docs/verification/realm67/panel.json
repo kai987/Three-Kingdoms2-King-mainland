@@ -1,0 +1,688 @@
+{
+  "browser": "156.0.8078.4",
+  "rows": [
+    {
+      "fullscreen": false,
+      "zoom": 2,
+      "dpr": 1,
+      "viewport": [
+        782,
+        1397
+      ],
+      "pxPerUnit": 0.716,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 8,
+      "dpr": 1,
+      "viewport": [
+        782,
+        1397
+      ],
+      "pxPerUnit": 2.864,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 12,
+      "dpr": 1,
+      "viewport": [
+        782,
+        1397
+      ],
+      "pxPerUnit": 4.297,
+      "tilePx": [
+        671,
+        645
+      ],
+      "terrain": [
+        1564,
+        2291
+      ],
+      "renderedPxPerUnit": 4.297,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": false,
+      "zoom": 16,
+      "dpr": 1,
+      "viewport": [
+        782,
+        1397
+      ],
+      "pxPerUnit": 5.729,
+      "tilePx": [
+        894,
+        860
+      ],
+      "terrain": [
+        1564,
+        2291
+      ],
+      "renderedPxPerUnit": 5.729,
+      "files": [
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-6-4.webp"
+      ],
+      "bytes": 6464608
+    },
+    {
+      "fullscreen": false,
+      "zoom": 24,
+      "dpr": 1,
+      "viewport": [
+        782,
+        1397
+      ],
+      "pxPerUnit": 8.593,
+      "tilePx": [
+        1342,
+        1290
+      ],
+      "terrain": [
+        1564,
+        2291
+      ],
+      "renderedPxPerUnit": 8.593,
+      "files": [
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-6-4.webp"
+      ],
+      "bytes": 6464608
+    },
+    {
+      "fullscreen": true,
+      "zoom": 2,
+      "dpr": 1,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "pxPerUnit": 1.935,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": true,
+      "zoom": 8,
+      "dpr": 1,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "pxPerUnit": 7.741,
+      "tilePx": [
+        1209,
+        1162
+      ],
+      "terrain": [
+        3220,
+        1398
+      ],
+      "renderedPxPerUnit": 3.246,
+      "files": [
+        "/assets/map-426/eqc-4-2.webp",
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-8-2.webp",
+        "/assets/map-426/eqc-4-3.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-8-3.webp",
+        "/assets/map-426/eqc-4-4.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp",
+        "/assets/map-426/eqc-8-4.webp"
+      ],
+      "bytes": 27633250
+    },
+    {
+      "fullscreen": true,
+      "zoom": 12,
+      "dpr": 1,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "pxPerUnit": 11.611,
+      "tilePx": [
+        1813,
+        1743
+      ],
+      "terrain": [
+        3220,
+        1398
+      ],
+      "renderedPxPerUnit": 4.868,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": true,
+      "zoom": 16,
+      "dpr": 1,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "pxPerUnit": 15.482,
+      "tilePx": [
+        2417,
+        2324
+      ],
+      "terrain": [
+        3220,
+        1398
+      ],
+      "renderedPxPerUnit": 6.491,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    },
+    {
+      "fullscreen": true,
+      "zoom": 24,
+      "dpr": 1,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "pxPerUnit": 23.223,
+      "tilePx": [
+        3626,
+        3486
+      ],
+      "terrain": [
+        3220,
+        1398
+      ],
+      "renderedPxPerUnit": 9.737,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    },
+    {
+      "fullscreen": false,
+      "zoom": 2,
+      "dpr": 1.5,
+      "viewport": [
+        1173,
+        1516
+      ],
+      "pxPerUnit": 1.074,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 8,
+      "dpr": 1.5,
+      "viewport": [
+        1173,
+        1516
+      ],
+      "pxPerUnit": 4.297,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 12,
+      "dpr": 1.5,
+      "viewport": [
+        1173,
+        1516
+      ],
+      "pxPerUnit": 6.445,
+      "tilePx": [
+        1006,
+        968
+      ],
+      "terrain": [
+        2060,
+        2184
+      ],
+      "renderedPxPerUnit": 5.657,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": false,
+      "zoom": 16,
+      "dpr": 1.5,
+      "viewport": [
+        1173,
+        1516
+      ],
+      "pxPerUnit": 8.593,
+      "tilePx": [
+        1342,
+        1290
+      ],
+      "terrain": [
+        2060,
+        2184
+      ],
+      "renderedPxPerUnit": 7.543,
+      "files": [
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-6-4.webp"
+      ],
+      "bytes": 6464608
+    },
+    {
+      "fullscreen": false,
+      "zoom": 24,
+      "dpr": 1.5,
+      "viewport": [
+        1173,
+        1516
+      ],
+      "pxPerUnit": 12.89,
+      "tilePx": [
+        2012,
+        1935
+      ],
+      "terrain": [
+        2060,
+        2184
+      ],
+      "renderedPxPerUnit": 11.314,
+      "files": [
+        "/assets/map-426/eqc-6-3.webp"
+      ],
+      "bytes": 2157720
+    },
+    {
+      "fullscreen": true,
+      "zoom": 2,
+      "dpr": 1.5,
+      "viewport": [
+        3840,
+        1968
+      ],
+      "pxPerUnit": 1.874,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": true,
+      "zoom": 8,
+      "dpr": 1.5,
+      "viewport": [
+        3840,
+        1968
+      ],
+      "pxPerUnit": 7.497,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": true,
+      "zoom": 12,
+      "dpr": 1.5,
+      "viewport": [
+        3840,
+        1968
+      ],
+      "pxPerUnit": 11.246,
+      "tilePx": [
+        1756,
+        1688
+      ],
+      "terrain": [
+        3272,
+        1375
+      ],
+      "renderedPxPerUnit": 4.791,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": true,
+      "zoom": 16,
+      "dpr": 1.5,
+      "viewport": [
+        3840,
+        1968
+      ],
+      "pxPerUnit": 14.994,
+      "tilePx": [
+        2341,
+        2251
+      ],
+      "terrain": [
+        3272,
+        1375
+      ],
+      "renderedPxPerUnit": 6.388,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    },
+    {
+      "fullscreen": true,
+      "zoom": 24,
+      "dpr": 1.5,
+      "viewport": [
+        3840,
+        1968
+      ],
+      "pxPerUnit": 22.491,
+      "tilePx": [
+        3511,
+        3377
+      ],
+      "terrain": [
+        3272,
+        1375
+      ],
+      "renderedPxPerUnit": 9.582,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    },
+    {
+      "fullscreen": false,
+      "zoom": 2,
+      "dpr": 2,
+      "viewport": [
+        1789,
+        1494
+      ],
+      "pxPerUnit": 1.423,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 8,
+      "dpr": 2,
+      "viewport": [
+        1789,
+        1494
+      ],
+      "pxPerUnit": 5.692,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": false,
+      "zoom": 12,
+      "dpr": 2,
+      "viewport": [
+        1789,
+        1494
+      ],
+      "pxPerUnit": 8.538,
+      "tilePx": [
+        1333,
+        1282
+      ],
+      "terrain": [
+        2563,
+        1756
+      ],
+      "renderedPxPerUnit": 6.114,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": false,
+      "zoom": 16,
+      "dpr": 2,
+      "viewport": [
+        1789,
+        1494
+      ],
+      "pxPerUnit": 11.384,
+      "tilePx": [
+        1777,
+        1709
+      ],
+      "terrain": [
+        2563,
+        1756
+      ],
+      "renderedPxPerUnit": 8.153,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp"
+      ],
+      "bytes": 4332764
+    },
+    {
+      "fullscreen": false,
+      "zoom": 24,
+      "dpr": 2,
+      "viewport": [
+        1789,
+        1494
+      ],
+      "pxPerUnit": 17.075,
+      "tilePx": [
+        2666,
+        2563
+      ],
+      "terrain": [
+        2563,
+        1756
+      ],
+      "renderedPxPerUnit": 12.229,
+      "files": [
+        "/assets/map-426/eqc-6-3.webp"
+      ],
+      "bytes": 2157720
+    },
+    {
+      "fullscreen": true,
+      "zoom": 2,
+      "dpr": 2,
+      "viewport": [
+        3840,
+        1904
+      ],
+      "pxPerUnit": 1.813,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": true,
+      "zoom": 8,
+      "dpr": 2,
+      "viewport": [
+        3840,
+        1904
+      ],
+      "pxPerUnit": 7.253,
+      "tilePx": [],
+      "terrain": [],
+      "renderedPxPerUnit": null,
+      "files": [],
+      "bytes": 0
+    },
+    {
+      "fullscreen": true,
+      "zoom": 12,
+      "dpr": 2,
+      "viewport": [
+        3840,
+        1904
+      ],
+      "pxPerUnit": 10.88,
+      "tilePx": [
+        1699,
+        1633
+      ],
+      "terrain": [
+        3327,
+        1353
+      ],
+      "renderedPxPerUnit": 4.712,
+      "files": [
+        "/assets/map-426/eqc-5-2.webp",
+        "/assets/map-426/eqc-6-2.webp",
+        "/assets/map-426/eqc-7-2.webp",
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp",
+        "/assets/map-426/eqc-5-4.webp",
+        "/assets/map-426/eqc-6-4.webp",
+        "/assets/map-426/eqc-7-4.webp"
+      ],
+      "bytes": 18802502
+    },
+    {
+      "fullscreen": true,
+      "zoom": 16,
+      "dpr": 2,
+      "viewport": [
+        3840,
+        1904
+      ],
+      "pxPerUnit": 14.507,
+      "tilePx": [
+        2265,
+        2178
+      ],
+      "terrain": [
+        3326,
+        1353
+      ],
+      "renderedPxPerUnit": 6.282,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    },
+    {
+      "fullscreen": true,
+      "zoom": 24,
+      "dpr": 2,
+      "viewport": [
+        3840,
+        1904
+      ],
+      "pxPerUnit": 21.76,
+      "tilePx": [
+        3397,
+        3267
+      ],
+      "terrain": [
+        3327,
+        1353
+      ],
+      "renderedPxPerUnit": 9.424,
+      "files": [
+        "/assets/map-426/eqc-5-3.webp",
+        "/assets/map-426/eqc-6-3.webp",
+        "/assets/map-426/eqc-7-3.webp"
+      ],
+      "bytes": 6444970
+    }
+  ]
+}

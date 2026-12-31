@@ -1,0 +1,196 @@
+BASELINE d669f23a484986c454475887af295552b6717c2b
+First dry approach attempts: rejected road 142 (16 wet intervals), road 375 (3 wet intervals).
+Map 5.59 historical input mismatches: game/map-border-curves.js, game/map-gis-data.js, game/map-ice-surfaces.js, source/remake/world_campaign.py
+Historical 5.54 image manifest: AssertionError
+Legacy coast compiler: AssertionError: hejian@855,166
+First terrain test: FAILED (errors=6)
+ERROR: test_actual_convoy (test_remake_historic_roads.HistoricalNetwork.test_actual_convoy)
+ERROR: test_guards_tolls_repairs_and_conservation (test_remake_historic_roads.HistoricalNetwork.test_guards_tolls_repairs_and_conservation)
+ERROR: test_named_works_and_old_save (test_remake_historic_roads.HistoricalNetwork.test_named_works_and_old_save)
+ERROR: test_once_only_and_opening (test_remake_historic_roads.HistoricalNetwork.test_once_only_and_opening)
+ERROR: test_parallel_departure_and_saving (test_remake_historic_roads.HistoricalNetwork.test_parallel_departure_and_saving)
+ERROR: test_route_order_and_passage (test_remake_historic_roads.HistoricalNetwork.test_route_order_and_passage)
+Current checks after reprofiling and paired overlays:
+physical-before
+Verified physical inputs in the drawing cache: 14
+coast-current
+208 Taxila–Mathura gap (map units) 42.630773
+extra multi-district shore pockets 11
+shore rings reviewed 61 thin islands or slivers 54 arcs 106
+non-canal ports 128 small islands ['lelang@1248,156', 'dunxun@98.21154,10.45']
+marine sections 218 unique strokes 1507 display length 7064.85 Myanmar shared 202.67
+559-gap
+districts 14 gap 42.63077306946239
+endpoints in projection [(51.78125, 527.78125), (70.21875, 566.21875)]
+endpoints E,N [(73.99158653846153, 32.407291666666666), (74.70072115384616, 31.126041666666666)]
+other territory in interval []
+registered link [['taxila', 'mathura', 'plain', [(74.3, 32.1), (75.6, 31.3), (77.2, 28.6)]]]
+559-measure
+baseline passages {'crossings': 653, 'control': 283}
+marine samples on dry land / all samples (0, 232566)
+water
+Both outlets: GIS, four seasons, core, world and 16 px detail
+roads-current
+Shared approaches 13 baxi:hanzhong dai:taiyuan donghai:shanyang yinping:zitong changshan:zhongshan xinggu:zangke jiangxia:yiyang changshan:zhongshan wuchang:jiangxia xinggu:zangke anping:anping@115.55,37.98 buyeo:xuantu baxi:hanzhong
+Dated scenes 120 Zitong incl. both roads 30 remaining 0 []
+Unchanged 5.54 / Guangxin / Punjab / Pearl grid
+Roads, land and wet pieces 569 [1106, 537] bank exceptions [(480, 0, 1099.8731567779382, 588.7398214, 0.020688292875860624)]
+Jhelum sea True
+Chenab sea True
+Ravi sea True
+Beas sea True
+Sutlej sea True
+Same grid with shared banks, including the historical Micang variant
+Roads, land and wet pieces 570 [1104, 534] bank exceptions [(480, 0, 1099.8731567779382, 588.7398214, 0.020688292875860624)]
+Jhelum sea True
+Chenab sea True
+Ravi sea True
+Beas sea True
+Sutlej sea True
+trials2
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 53.549s
+
+OK
+bohaitests
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 10.559s
+
+OK
+js
+Bohai: both outlets, no overdraw, shared approaches, port and legacy verified 60 1140
+before
+port before southern arm 0
+changshan before southern arm 0
+shanyang before southern arm 0
+bohai before southern arm 0
+north before southern arm 0
+site-verification
+port after southern arm 1
+changshan after southern arm 1
+shanyang after southern arm 1
+bohai after southern arm 1
+north after southern arm 1
+play
+camera [
+  { x: 1178, y: 338, zoom: 21 },
+  'mainland208-10',
+  { x: 1178, y: 338, zoom: 21 }
+]
+new game: southern services, legacy flag, channel count [ 8, false, 1 ]
+physical-after
+Verified physical inputs in the drawing cache: 14
+{"files": 6319, "bytes": 2219693079, "commit": "d669f23a484986c454475887af295552b6717c2b", "content_sha256": "96a5e229c6ca23914f5fc9c3237568b3f7137d3b6a81f66879bbc071f63273d1"}
+Installed bundle 6319 files; 25 chart/assets and six Python modules paired.
+tests/test_remake_map_actions.cjs
+tests/test_remake_map_bank_bends.cjs
+tests/test_remake_map_bohai.cjs
+tests/test_remake_map_boundaries.cjs
+tests/test_remake_map_bridge_fit.cjs
+tests/test_remake_map_bridges.cjs
+tests/test_remake_map_canal_art.cjs
+tests/test_remake_map_canal_beds.cjs
+tests/test_remake_map_chibi.cjs
+tests/test_remake_map_chronology.cjs
+tests/test_remake_map_coasts.cjs
+tests/test_remake_map_corridors.cjs
+tests/test_remake_map_detail.cjs
+tests/test_remake_map_diannong.cjs
+tests/test_remake_map_disasters.cjs
+tests/test_remake_map_extent.cjs
+tests/test_remake_map_fork_banks.cjs
+tests/test_remake_map_fort_sites.cjs
+tests/test_remake_map_geography.cjs
+tests/test_remake_map_grain.cjs
+tests/test_remake_map_harbours.cjs
+tests/test_remake_map_history.cjs
+tests/test_remake_map_ice.cjs
+tests/test_remake_map_junctions.cjs
+tests/test_remake_map_military.cjs
+tests/test_remake_map_navigation.cjs
+tests/test_remake_map_people.cjs
+tests/test_remake_map_ramps.cjs
+tests/test_remake_map_realms.cjs
+tests/test_remake_map_render_cache.cjs
+tests/test_remake_map_river_curves.cjs
+tests/test_remake_map_road_fit.cjs
+tests/test_remake_map_road_merges.cjs
+tests/test_remake_map_road_sharing.cjs
+tests/test_remake_map_round_bends.cjs
+tests/test_remake_map_sailing.cjs
+tests/test_remake_map_shared_ferries.cjs
+tests/test_remake_map_shore.cjs
+tests/test_remake_map_surface.cjs
+tests/test_remake_map_survey.cjs
+tests/test_remake_map_terrain.cjs
+tests/test_remake_map_title_centres.cjs
+tests/test_remake_map_topics.cjs
+tests/test_remake_map_trails.cjs
+tests/test_remake_rim.cjs
+tests/test_remake_world_chart.cjs
+
+Shared-stroke checks, after the double-outlet overlay
+Early screenshot mismatches: the live campaign used the full roster and the static preview used the core roster. The first fixed-delay runs could also capture SVG or the completed worker frame. A worker-only wait timed out while inspecting the live network layer. Pin roster explicitly, wait for worker terrain where enabled and compare again.
+The unfiltered catalog run is in ink-unfiltered.tsv. Apply calendar gates before comparing the playable openings in ink.tsv. The 279-11 timing input was unchanged.
+Marine checks use the signed display arcs as reference. Smoothing makes the unsmoothed pricing polylines unsuitable for pointwise comparisons.
+Scene recheck
+60 scenes: all river edges and masks preserved. Sample: [
+  '27911', 1,
+  3610,    '3657.62380',
+  104,     63125,
+  3490,    '3613.89600',
+  104,     61141,
+  3394,    '3505.61554',
+  105,     59572
+]
+Bohai: both outlets, no overdraw, shared approaches, port and legacy verified 60 1140
+directions 660 single-draw chains 1385 Myanmar overlap 202.67
+Map scripts passed 46
+----------------------------------------------------------------------
+Ran 30 tests in 66.639s
+
+OK
+Installed bundle 6319 files; 25 chart/assets and six Python modules paired.
+Verified physical inputs in the drawing cache: 14
+projection false rows 30
+projection true rows 60
+现有航线 79.7097 304 0.9014 []
+偏南试线 72.7383 299 0.559 []
+直连两端 70.5206 228 0.0 [(1167.2971466223037, 347.7920360987967), (1167.4297450371976, 347.6738108729709)]
+full matched
+core matched
+Local and packed Chromium captures, paired SHA-256
+f9f69c9c632ca02094c91720729cec602a9073e4c9d578d4cfb6670cdbe10235  build/bohai66/gpu-core-18966/after-bohai.jpg
+f9f69c9c632ca02094c91720729cec602a9073e4c9d578d4cfb6670cdbe10235  build/bohai66/gpu-core-18968/after-bohai.jpg
+ae99d7bcbab85020b59dc11a06254782da60523b1b395eec461466a0f45a352e  build/bohai66/gpu-core-18966/after-changshan.jpg
+ae99d7bcbab85020b59dc11a06254782da60523b1b395eec461466a0f45a352e  build/bohai66/gpu-core-18968/after-changshan.jpg
+d997f87b0e9b8c951b8da449bc09a996fd1106af851060a0191bea7c8d25271e  build/bohai66/gpu-core-18966/after-mobile.jpg
+d997f87b0e9b8c951b8da449bc09a996fd1106af851060a0191bea7c8d25271e  build/bohai66/gpu-core-18968/after-mobile.jpg
+c30ee422ddd2326ea085e452f42579c5fabc2fb4c2071a93b7ccfe67823b8176  build/bohai66/gpu-core-18966/after-north.jpg
+c30ee422ddd2326ea085e452f42579c5fabc2fb4c2071a93b7ccfe67823b8176  build/bohai66/gpu-core-18968/after-north.jpg
+9f56ae1c910a3702255b93f9f64aa1dadbb301c4f2e8317c71accea3e8a27af1  build/bohai66/gpu-core-18966/after-off.jpg
+9f56ae1c910a3702255b93f9f64aa1dadbb301c4f2e8317c71accea3e8a27af1  build/bohai66/gpu-core-18968/after-off.jpg
+73905413129c66baeb38e145ac90aaeb938c752a4f0192e2727ada2c7c357630  build/bohai66/gpu-core-18966/after-port.jpg
+73905413129c66baeb38e145ac90aaeb938c752a4f0192e2727ada2c7c357630  build/bohai66/gpu-core-18968/after-port.jpg
+f11750849cdf058bec28e9e56258d3343e1f381e8c3e8acda1340203ce88e55b  build/bohai66/gpu-core-18966/after-shanyang.jpg
+f11750849cdf058bec28e9e56258d3343e1f381e8c3e8acda1340203ce88e55b  build/bohai66/gpu-core-18968/after-shanyang.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-core-18966/survey.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-core-18968/survey.jpg
+b7a93bb3de19d7346f09444a7e270d9d42378b89470c00be6e71aed9944549c7  build/bohai66/gpu-full-18966/after-bohai.jpg
+b7a93bb3de19d7346f09444a7e270d9d42378b89470c00be6e71aed9944549c7  build/bohai66/gpu-full-18968/after-bohai.jpg
+cedd8e1d00fcbcc82fbfc620108ed3734136d8b21b72a826ec1958c8444aa6e9  build/bohai66/gpu-full-18966/after-changshan.jpg
+cedd8e1d00fcbcc82fbfc620108ed3734136d8b21b72a826ec1958c8444aa6e9  build/bohai66/gpu-full-18968/after-changshan.jpg
+513097c55929c853d6babff665f78b98954c983d9625bd7881b8425371ebd1ef  build/bohai66/gpu-full-18966/after-mobile.jpg
+513097c55929c853d6babff665f78b98954c983d9625bd7881b8425371ebd1ef  build/bohai66/gpu-full-18968/after-mobile.jpg
+4e44ae71924fe53d59d6eace083a34ba42621345d05d01fb9499b04bd958221e  build/bohai66/gpu-full-18966/after-north.jpg
+4e44ae71924fe53d59d6eace083a34ba42621345d05d01fb9499b04bd958221e  build/bohai66/gpu-full-18968/after-north.jpg
+0f447ed9d6e33d5b579d518601cf89353360a1fe4473800c267fea8e120c00a2  build/bohai66/gpu-full-18966/after-off.jpg
+0f447ed9d6e33d5b579d518601cf89353360a1fe4473800c267fea8e120c00a2  build/bohai66/gpu-full-18968/after-off.jpg
+b3fe3217feae986ed80d0743a13c0066de35c2cd4250ec11e1b57e9698f00262  build/bohai66/gpu-full-18966/after-port.jpg
+b3fe3217feae986ed80d0743a13c0066de35c2cd4250ec11e1b57e9698f00262  build/bohai66/gpu-full-18968/after-port.jpg
+db60c0330405994465351045a866d2dbd761c31494a7fd452f0c813f0b78d9c5  build/bohai66/gpu-full-18966/after-shanyang.jpg
+db60c0330405994465351045a866d2dbd761c31494a7fd452f0c813f0b78d9c5  build/bohai66/gpu-full-18968/after-shanyang.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-full-18966/survey.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-full-18968/survey.jpg

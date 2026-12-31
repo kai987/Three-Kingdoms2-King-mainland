@@ -30,6 +30,13 @@ for(const [key,[mode,ps]] of paths){
   directions++;
  }
 }
+// Some distinct arc numbers describe exactly the same two-point link.
+// Compare the complete edge union independently of the paint-id index.
+const edge=(a,b)=>[a.join(','),b.join(',')].sort().join(':');
+const edges=p=>p.slice(1).map((b,i)=>edge(p[i],b));
+const atlasEdges=new Set(lanes.flatMap(edges));
+const uniqueLanes=new Map(lanes.map(p=>[[JSON.stringify(p),JSON.stringify(p.slice().reverse())].sort()[0],p]));
+assert.equal(lanes.length-uniqueLanes.size,124);
 for(const reverse of [false,true]){
  const seen=new Set(),lines=[];
  for(const [k,[t,p]] of paths.slice().reverse().sort((a,b)=>Number(a[1][0]==='explore')-Number(b[1][0]==='explore'))){
@@ -40,8 +47,11 @@ for(const reverse of [false,true]){
    lines.push(q);
   }
  }
- assert.equal(seen.size,lanes.length);
- assert(Math.abs(sum(lanes)-sum(lines))<1e-6);
+ assert.equal(seen.size,uniqueLanes.size);
+ const drawn=lines.flatMap(edges);
+ assert.equal(drawn.length,atlasEdges.size);
+ assert.deepEqual(new Set(drawn),atlasEdges);
+ assert(Math.abs(sum([...uniqueLanes.values()])-sum(lines))<1e-6);
 }
 const ids=k=>new Set(refs[k].map(Math.abs));
 const north='mokji:zhouhu:sea',east='gaya:zhouhu:sea';
@@ -55,4 +65,4 @@ for(const key of [north,east]){
 const x=ids('dunxun:ksetra:sea'),y=ids('anuradhapura:dunxun:sea');
 const shared=sum([...x].filter(n=>y.has(n)).map(n=>lanes[n-1]));
 assert(shared>150);
-console.log('directions',directions,'single-draw chains',lanes.length,'Myanmar overlap',shared.toFixed(2));
+console.log('directions',directions,'single-draw chains',uniqueLanes.size,'Myanmar overlap',shared.toFixed(2));

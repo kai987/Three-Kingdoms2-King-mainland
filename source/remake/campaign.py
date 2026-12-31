@@ -893,6 +893,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'grain_delivery' in payload:
                         from . import grain_delivery
                         grain_delivery.configure(candidate, payload[grain_delivery.FIELD])
+                    if 'civilian_market' in payload:
+                        from . import civilian_market
+                        civilian_market.enable(candidate, payload[civilian_market.FIELD])
                     if 'operational_rules' in payload:
                         from . import operations
                         operations.configure(candidate, payload[operations.FIELD])

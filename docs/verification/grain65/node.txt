@@ -1,0 +1,9 @@
+Passed new grain rules and local v1 control payloads across both map modes.
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed
+Mineral sites: three separate pins, one district, no hidden hosts or virtual iron
+Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified
+Trade pins: owned, internal, foreign, neutral, invalid terms and observer verified

@@ -52,7 +52,16 @@ for(const [season,panel,old] of current){
  if(oldRow)assert.equal(oldRow[3],old);
  else assert.equal(panel,'eqc-7-5');
 }
-for(const [season,panel,,sha,,size] of baseAssets.filter(r=>!current.some(c=>c[0]===r[0]&&c[1]===r[1])).concat(current)){
+const prior=baseAssets.filter(r=>!current.some(c=>c[0]===r[0]&&c[1]===r[1])).concat(current);
+const hebei=table('assets',survey.hebei);
+assert.equal(hebei.length,16);
+for(const [season,panel,old] of hebei){
+ assert(seasons.includes(season)&&['eqc-6-2','eqc-7-2','world','expanded'].includes(panel));
+ const oldRow=prior.find(r=>r[0]===season&&r[1]===panel);
+ if(oldRow)assert.equal(oldRow[3],old);
+ else assert(panel.startsWith('eqc-'));
+}
+for(const [season,panel,,sha,,size] of prior.filter(r=>!hebei.some(c=>c[0]===r[0]&&c[1]===r[1])).concat(hebei)){
  const group=installed.get(season);
  assert(group&&!group.has(panel),season+'/'+panel);
  const file=path.join(project,'game/assets/map-426',season==='autumn'?'':season,panel+'.webp');
@@ -83,11 +92,12 @@ console.log('Water checks',areas.length*views.length*seasons.length,'seasonal vi
 require('../game/map-gis-data.js');
 const roads=globalThis.GameGISData.roads;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-assert.equal(digest(JSON.stringify(roads)),'7ec66dd90f46cd7f2c1fff4c0fbdf580e2d4e8f0b76422a4a5ca1c56658226b3',
+assert.equal(digest(JSON.stringify(roads)),'79d52ce92310e96affe9926c8971998d68181e86d032c44e630d918ce04d7c65',
  'Roads changed. Repeat tools/punjab/check.py before accepting the new road geometry.');
 for(const [file,sha] of [
  [evidence+'/water.tif','b98bfc0d7d1bcc631847fb4c29ecc35588690a6c0b5a4e953d4ec7dd69491913'],
  [survey.guangxin,'1a1055e0f644d7f49951b7c2b30fb7b1f74a781bcd5f55aacbeab898e4b4a454'],
+ [survey.hebei+'/rivers.tif','d4bb837881f2b31bc91749cf2bccdc000e6236741d054decb8753155a576b6ef'],
  [survey.estuary+'/delta.tif','6045c8d6a1a399f63bf4365928f6b87b66e7814bfd4f40f1ee9cf666b92d7863'],
  [survey.punjab+'/punjab.tif','e9a8e5cff639756feec93e8188a993aca26a4d9c19f398d3d8b2490421c62631'],
  [survey.punjab+'/channels.json','ac0d8d6e76fab440e2efeedf83ee6d2a0a5cee484b93c63ddc1b9663eccfb4f2']
@@ -120,7 +130,15 @@ console.log('Punjab: 5 ferries, 60 seasonal river views and 5 restored GIS profi
 // The registered edges, road breaks and independent water receipts travel together.
 const deltaFile=name=>JSON.parse(fs.readFileSync(path.join(project,survey.estuary,name+'.json'),'utf8'));
 require('../game/map-shores.js');
-for(const [tableName,entries] of Object.entries(deltaFile('interfaces'))){
+const hebeiFile=name=>JSON.parse(fs.readFileSync(path.join(project,survey.hebei,name+'.json'),'utf8'));
+const revisedSurface=hebeiFile('surface');
+const overlay=deltaFile('interfaces');
+for(const key of ['dry','wet']){
+ const cells=revisedSurface[key];
+ assert(cells.every(i=>i%1092>=682&&i%1092<=735&&Math.floor(i/1092)>=307&&Math.floor(i/1092)<=359));
+ overlay.surface[key]=overlay.surface[key].concat(cells).sort((a,b)=>a-b);
+}
+for(const [tableName,entries] of Object.entries(overlay)){
  for(const [id,line] of Object.entries(entries))assert.deepEqual(globalThis.GameShores[tableName][id],line);
 }
 const edgesMeasured=deltaFile('arcs');
@@ -153,3 +171,43 @@ const dated=table('epochs',survey.estuary);
 assert.equal(new Set(dated.map(row=>row[0])).size,30);
 for(const [,,,hefei,shouchun,contact] of dated)assert(+hefei<+shouchun&&contact==='True');
 console.log('Pearl delta: 13 source and decoded views, four tidal passages, 30 district epochs');
+
+// Two upstream axes, two independently traced outlets, unchanged sea services.
+const cuts=hebeiFile('crossings');
+for(const row of cuts){
+ const [a,b,legs]=roads[row.index];
+ assert.deepEqual([a,b],[row.source,row.target]);
+ assert.deepEqual(legs.filter(([wet])=>wet).map(([,line])=>[line[0],line.at(-1)]),row.crossings);
+}
+const routes=hebeiFile('routes'), data=globalThis.GameGISData;
+assert.equal(routes.regular.length,10);
+assert.equal(routes.exploration.length,17);
+assert.deepEqual(routes.regular,data.voyages.filter(v=>v.group==='sea'&&[v.from,v.to].includes('bohai')));
+assert.deepEqual(routes.exploration,data.voyages.filter(v=>v.stops.includes('bohai@992,184')));
+assert(!data.voyages.some(v=>v.parts.some(([k])=>k===routes.southLink)));
+assert.equal(data.paths[routes.southLink][1].length,73);
+assert.deepEqual(data.dates['27911'].sites.changshan[0],[1104.94,357.36]);
+assert.deepEqual(roads[32][2][3][1].slice().reverse(),roads[322][2][1][1]);
+const profiles=['hutuo','zhang'].flatMap(name=>[1,2,3].map(i=>name+'-'+i));
+const checklist=rows=>new Set(['GIS',...seasons.flatMap(s=>views.map(v=>s+'-'+v))].flatMap(view=>rows.map(r=>view+'/'+r)));
+const widths=checklist(profiles);
+const connections=checklist(profiles.concat(['941,165:992,184','941,165:956,135','956,135:993,155',
+ '831,198:879,168','863,224:941,165','879,168:956,135','south-sea']));
+for(const [view,reach,n,,dry,lost] of table('channels',survey.hebei)){
+ assert(connections.delete(view+'/'+reach)&&+n>100&&+dry===0&&+lost===0);
+}
+for(const [view,reach,n,prior,now] of table('widths',survey.hebei)){
+ assert(widths.delete(view+'/'+reach)&&+n>=50&&+now>0&&+now<+prior);
+}
+assert.equal(connections.size+widths.size,0);
+const local=table('local',survey.hebei);
+assert.equal(local.length,169);
+assert(local.every(([, , ,now])=>+now===1));
+const reaches=JSON.parse(fs.readFileSync(path.join(project,survey.hebei,'reaches.geojson'))).features;
+assert.deepEqual(reaches.map(f=>f.properties.key).sort(),profiles.slice().sort());
+for(const {properties:p} of reaches){
+ assert.equal(p.scale,1);
+ assert.equal(p.width,p.base);
+ assert(Math.abs(p.priorWidth-1.5*p.base)<1e-6);
+}
+console.log('Hutuo and Zhang: six original-width reaches, two mouths and shared Zhending ferry verified');

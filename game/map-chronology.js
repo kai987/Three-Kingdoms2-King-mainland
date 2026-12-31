@@ -46,7 +46,7 @@
    yiyang:[date<22201?'章陵～':'安昌～',112.77,32],
    hepu:['合浦～',109.32,21.71],
    runan:wei?['新息～',114.74,32.34]:['平輿～',114.97,32.75],
-   changshan:date>=26512?['真定～',114.50,38.12]:['元氏～',114.45,37.83],
+   changshan:date>=26512?['真定～',114.50,38.12,114.49769231,38.088]:['元氏～',114.45,37.83],
    yunnan:date>=22510?['梇棟～',101.24,25.58]:['雲南縣～',100.75,25.41],
    changli:['昌黎～',121.23,41.51],
    linchuan:['臨汝～',116.36,27.98],
@@ -261,15 +261,15 @@
  // The per-layer key still checks route order, active sites and discoveries.
  const surveys=new Map();
  let current;
- function select(scenario,expanded=false,legacyStation=false,priorGuangxin=false){
+ function select(scenario,expanded=false,legacyStation=false,priorGuangxin=false,priorBohai=priorGuangxin){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
-  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||(current.chart.gis.expanded===expanded&&!!current.chart.gis.legacyStation===legacyStation&&!!current.chart.gis.priorGuangxin===priorGuangxin)))return;
+  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||(current.chart.gis.expanded===expanded&&!!current.chart.gis.legacyStation===legacyStation&&!!current.chart.gis.priorGuangxin===priorGuangxin&&!!current.chart.gis.priorBohai===priorBohai)))return;
   E.select(E.active);
-  const base=root.GameMapRegistration,key=date+':'+Number(expanded)+':'+Number(legacyStation)+':'+Number(priorGuangxin);
+  const base=root.GameMapRegistration,key=date+':'+Number(expanded)+':'+Number(legacyStation)+':'+Number(priorGuangxin)+':'+Number(priorBohai);
   const saved=surveys.get(key);
   const chart=saved&&saved.base===base&&saved.gis===root.GameGIS&&saved.rim===root.GameRimDistricts
-    ?saved.chart:root.GameGIS?.register(base,date,expanded,legacyStation,priorGuangxin);
+    ?saved.chart:root.GameGIS?.register(base,date,expanded,legacyStation,priorGuangxin,priorBohai);
   if(chart){
    surveys.delete(key);
    if(surveys.size>=3)surveys.delete(surveys.keys().next().value);

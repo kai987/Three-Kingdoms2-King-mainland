@@ -781,7 +781,11 @@ function openRoadSafety(){
 // Shared by new player and observer campaigns only. Imported campaigns
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(fullWorld=false){
+ // Retain the v1 control on loopback for matched campaign replays.
+ const previousMarket=['127.0.0.1','localhost','[::1]'].includes(globalThis.location?.hostname)
+  && location.hash==='#trade63';
  return {
+  civilian_market:previousMarket?1:2,
   ...(fullWorld?{full_world:true}:{}),
   battle_rules_version:536,terrain_march:true,historic_roads:true,
   han_autonomy:true,historical_women:true,households:true,opening_marriages:1,officer_bonds:true,
@@ -1864,11 +1868,11 @@ function renderMap(){
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld,!preview&&fullWorld&&view.catalog.xiyu_station==='legacy',
-  !preview&&!!view.catalog.prior_guangxin);
+  !preview&&!!view.catalog.prior_guangxin,!preview&&!!view.catalog.prior_bohai);
  const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
  const baseWorld=extent?.world(campaignWorld)??campaignWorld;
  const world=rim?{...baseWorld,...rim.bounds}:baseWorld;
- const maxZoom=24;
+ const maxZoom=32;
  const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
  const baseBackgroundHref=mapBackgroundHref(world.background);
  const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
@@ -2122,7 +2126,7 @@ function renderMap(){
   <p id="map-empty" hidden>${battleText('查無相符城池','一致する都市がありません')}</p>
   <div id="map-matches"></div>
  </dialog>`;
- const zoomLabel=locationText('地圖縮放比例（1–24 倍）','地図の倍率（1～24倍）');
+ const zoomLabel=locationText(`地圖縮放比例（1–${maxZoom} 倍）`,`地図の倍率（1～${maxZoom}倍）`);
  const toolbar=`<div class="map-toolbar" role="group" aria-label="地图视角"><button id="region" class="${mapMode==='region'?'selected':''}" aria-pressed="${mapMode==='region'}">本城</button><button type="button" id="map-closeup" title="${locationText('放大至選定城池','選択した都市を拡大')}">近景</button><button id="all-map" class="${mapMode==='all'?'selected':''}" aria-pressed="${mapMode==='all'}">全图</button><label class="city-jump"><select id="city-jump" aria-label="选择城池" ${busy?'disabled':''}>${active.map(c=>`<option value="${c.id}" ${c.id===focused?'selected':''} ${mapAction?.kind==='recruit'&&!mapAction.targets.includes(c.id)?'disabled':''}>${escapeHtml(mapCityName(c.id))} · ${escapeHtml(ownerDetail(owners[c.id],c.id))}</option>`).join('')}</select></label>
  <button type="button" id="map-find" title="${searchName}" aria-label="${searchName}" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="5.5"/><path d="M12 12L18 18"/></svg></button><button id="map-labels" data-label-mode="${cityLabels}" aria-label="切换城名显示" title="城名：${labelName}"><span class="map-labels-full">城名：${labelName}</span><span class="map-labels-compact">${{major:'名：主',giant:'名：巨',large:'名：大',all:'名：全',none:'名：隐'}[cityLabels]}</span></button>
  <button type="button" id="map-fullscreen" title="${fullscreenName}" aria-label="${fullscreenName}">
@@ -2157,7 +2161,7 @@ function renderMap(){
  ${!preview&&view.catalog.weather?`<div class="map-weather-control"><button id="map-weather" type="button" aria-pressed="false">${battleText('天氣','天候')}</button></div>`:''}
  ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('圓點表示降雪和積雪。冰區航速　浮冰 75% · 部分封凍 50% · 冰封停航','丸印は降雪と積雪。氷域の航速　流氷 75%・一部結氷 50%・全面結氷は運休')}</div>`:''}
  <div class="map-zoom-controls" role="group" aria-label="${zoomLabel}"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="${zoomLabel}">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
- <p id="map-gesture-help" class="visually-hidden">${locationText('拖曳地圖，用滾輪或雙指縮放至 24 倍。點選近景放大至選定城池。','ドラッグで移動、ホイールまたはピンチで最大24倍に拡大。近景で選択した都市を拡大。')}</p>
+ <p id="map-gesture-help" class="visually-hidden">${locationText(`拖曳地圖，用滾輪或雙指縮放至 ${maxZoom} 倍。點選近景放大至選定城池。`,`ドラッグで移動、ホイールまたはピンチで最大${maxZoom}倍に拡大。近景で選択した都市を拡大。`)}</p>
  <div class="map-bottom-bar">${toolbar}<time id="map-date" data-season="${landscape?.seasonName(date.month)||''}" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
  </div>${picker}${reports?'<dialog id="map-disasters" aria-labelledby="disaster-heading"></dialog>':''}${mapAction&&!marchMap?actionPrompt:''}</div>
  ${marchMap?`<div class="map-march-panel" id="map-march-panel">${actionPrompt}<section id="map-march-preview" aria-labelledby="map-march-heading" hidden>
@@ -2283,7 +2287,8 @@ function renderMap(){
     nameKey=settings.key;
    }
   }
-  $('#map-zoom').textContent=`${Math.round(zoom*100)}%`;
+  const output=$('#map-zoom'),percent=`${Math.round(zoom*100)}%`;
+  if(output.textContent!==percent)output.textContent=percent;
   $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=maxZoom-1e-6;
   for(const[id,selected]of [['region',mapMode==='region'],['all-map',zoom<=1+1e-6&&!mapCamera.filling],['map-fill',!!mapCamera.filling]]){$('#'+id).classList.toggle('selected',selected);$('#'+id).setAttribute('aria-pressed',String(selected));}
  };
@@ -2374,7 +2379,13 @@ function renderMap(){
   $('#map-projection').disabled=fullWorld;
  }
  $('#map-fill').onclick=()=>mapCamera.zoom<=1?mapNavigation.fill(...center):mapNavigation.fill();
- $('#map-zoom-out').onclick=()=>mapNavigation.zoomBy(1/1.25);$('#map-zoom-in').onclick=()=>mapNavigation.zoomBy(1.25);
+ // Keep the previous maximum as a reachable stop in either direction.
+ const stepZoom=factor=>{
+  const {x,y,zoom}=mapNavigation.snapshot();
+  if((zoom-24)*(zoom*factor-24)<0)mapNavigation.focus(x,y,24);
+  else mapNavigation.zoomBy(factor);
+ };
+ $('#map-zoom-out').onclick=()=>stepZoom(1/1.25);$('#map-zoom-in').onclick=()=>stepZoom(1.25);
  $('#city-jump').onchange=()=>choose($('#city-jump').value);
  $('#map-labels').onclick=()=>{cityLabels={major:'giant',giant:'large',large:'all',all:'none',none:'major'}[cityLabels];renderMap();};
  updateMapWeather(environment);

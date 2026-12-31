@@ -1,0 +1,9 @@
+{
+  "candidate": {
+    "civilian_market": 1
+  },
+  "commonValidation": "control.patch",
+  "change": "Apply the same promotion date check to both arms. Repeat original failed cases from opening. No change to game decisions.",
+  "workers": 8,
+  "market": "4 rotating buyer districts, at most 2 profitable private consignments per turn. No new horse or arms route for automatic purchases. Public sales up to 90 days. Test the same inputs and gates as plan.json."
+}

@@ -15,13 +15,14 @@ sys.path[:0] = ['source','tools/shore']
 from terrain import compact, ll, read
 
 OUT=Path('docs/verification/historic-roads')
-HYDRO=['docs/verification/'+name+'.tif' for name in ('map-554/water','map-564/guangxin','punjab/punjab')]
-INPUTS=[*HYDRO,'game/map-gis-data.js','build/m507/height.bin',
+HYDRO=['docs/verification/'+name+'.tif' for name in ('map-554/water','map-564/guangxin','punjab/punjab','estuary/delta','river64/rivers')]
+HEIGHT='build/m507/height.bin'
+INPUTS=[*HYDRO,'game/map-gis-data.js',HEIGHT,
         *['build/m553/climate/wc2.1_10m_'+v+'.zip' for v in ('tavg','prec')],
         'docs/verification/map-554/world.gpkg']
 gis=read('gis-data')
 sites={k:v[0] for e in gis['dates'].values() for k,v in e['sites'].items()}
-dem=np.memmap(INPUTS[4],'<i2','r',shape=(4200,4368))
+dem=np.memmap(HEIGHT,'<i2','r',shape=(4200,4368))
 with rasterio.open(HYDRO[0]) as src:
     mask=src.read(1)
     for name in HYDRO[1:]:

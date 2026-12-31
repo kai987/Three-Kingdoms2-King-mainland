@@ -1,0 +1,1 @@
+Full coverage, both seeds in all scenarios including all zero-shortage controls. Retain both pilots. Worker count 7 for follow-up.

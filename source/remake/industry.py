@@ -469,6 +469,9 @@ def tick(game,state,council,routes):
     # Lock one allocation for this whole shift. Completed work cannot free a
     # second shift of the same residents before the next ten-day boundary.
     batch = workforce.index(state, p)
+    if 'market' in p:
+        from . import civilian_market
+        civilian_market.match(game, state, p, batch)
     labor = {}
     service = state.extension.get('taxation',{}).get('stage',0)>=3
     if service:
@@ -523,6 +526,10 @@ def view(game,state,council,ports,*,marching=None):
         from .shipyards import plans
         result = {}
         available = goods(p)
+        if 'market' in p:
+            from . import civilian_market as cm, diplomacy
+            inbound = cm.incoming(p)
+            wars = {f for pair in diplomacy.active_conflicts(state)[1] for f in pair}
         ledger = None
         if 'grain_delivery' in state.extension:
             from . import grain_delivery
@@ -541,6 +548,11 @@ def view(game,state,council,ports,*,marching=None):
                 plans={g:blueprint(game,state,p,c,r,g,absent) for g in RECIPES
                        if p['stage']>=8 or g not in mining.RECIPES},
                 officers=[i for i in c.roster.officer_ids if i not in absent and domestic._working(state,c.owner,i)])
+            if 'market' in p:
+                ctx = cm.climate(game,state, c)
+                result[k]['rates'] = cm.rates(state, p, c, ctx, inbound, wars)
+                result[k]['demand'] = {g:max(0, cm.target(ctx,g)-cm.supply(p,k,g,inbound))
+                                       for g in available if g != 'grain'}
             if ledger:
                 result[k]['grainLedger'] = ledger(c)
             if operations.stage(state)>=23:
@@ -569,7 +581,8 @@ def validate(game,state,council,valid):
     p=council[FIELD]
     valid(isinstance(p,dict) and set(p)=={'stage','towns','knowledge','orders','next','last','archive',
           'carrier','unclaimed','combat','notes','policy','serial','planned','losses'} |
-          ({'mining'} if p.get('stage')==8 else set()) | ({'contracts'} if 'contracts' in p else set()))
+          ({'mining'} if p.get('stage')==8 else set()) | ({'contracts'} if 'contracts' in p else set()) |
+          ({'market'} if 'market' in p else set()))
     valid(natural(p['stage'],3,8) and cattle_freight.book(state) is not None
           and all(natural(p[k],1) for k in ('next','serial')) and natural(p['carrier'])
           and natural(p['last'],state.turn-1,state.turn-1) and natural(p['planned'],0,state.turn)
@@ -605,10 +618,12 @@ def validate(game,state,council,valid):
     if p['orders']:
         data=game.catalog.data
         edges={e['id']:e for e in route_network.variants(data['travel_routes']+data.get('exploration_routes',[]))}
+    market = p.get('market')
+    bulk = isinstance(market, dict) and market.get('version') == 2
     delivery = 'grain_delivery' in state.extension
     extra = {'freightGrant'} if delivery else set()
     for r in p['orders']:
-        valid(isinstance(r,dict) and set(r)==extra | {'id','start','buyer','seller','source','target','cash',
+        valid(isinstance(r,dict) and set(r)==extra | ({'private'} if 'market' in p and 'private' in r else set()) | {'id','start','buyer','seller','source','target','cash',
               'cargo','escort','wait','reason','returning'} and natural(r['id'],1,p['next']-1)
               and r['id'] not in ids and natural(r['start'],1,state.turn) and natural(r['cash'],0,1000)
               and all(r[k] in game.catalog.factions for k in ('buyer','seller'))
@@ -624,7 +639,9 @@ def validate(game,state,council,valid):
             a,b=(r['source'],r['target']) if not index else (r['target'],r['source'])
             valid(isinstance(item,dict) and set(item)=={'from','to','good','amount','legs','days','fee','market',
                   'node','step','elapsed','paid'} and item['from']==a and item['to']==b
-                  and item['good'] in goods(p) and natural(item['amount'],1,3)
+                  and item['good'] in goods(p) and natural(item['amount'],1,
+                      30 if (item['good']=='grain' and bulk
+                             and len(r['cargo'])==1 and (r['escort'] or 'private' in r)) else 3)
                   and (not index or item['good'] in merchandise.PAYMENT)
                   and natural(item['days'],int(not r['returning']),180) and natural(item['elapsed'],0,item['days'])
                   and natural(item['fee'],1,240) and natural(item['paid'],0,item['fee'])
@@ -657,6 +674,9 @@ def validate(game,state,council,valid):
         if r['reason']=='warehouse':
             valid(any(a['good']=='grain' for a in r['cargo'])
                   and all(a['step']==len(a['legs']) for a in r['cargo']))
+    if 'market' in p:
+        from . import civilian_market
+        civilian_market.validate(state, p, valid)
     holds=incoming(p)
     for k,r in p['towns'].items():
         valid(isinstance(r,dict) and r.keys()==TOWN_FIELDS and r['owner']==state.cities[k].owner
@@ -666,7 +686,8 @@ def validate(game,state,council,valid):
         for table,maxval in (('stock',LIMIT),('arms',LIMIT),('used',LIMIT),('produced',10**9),('consumed',10**9)):
             values=r[table]
             valid(isinstance(values,dict) and values.keys()<=(ARMS if table=='arms' else allowed)
-                  and all(natural(n,0,maxval) for n in values.values()))
+                  and all(natural(n,0,30 if bulk and table=='used' and g=='grain' else maxval)
+                          for g,n in values.items()))
         valid(isinstance(r['brood'],list) and all(natural(q,0,quarter(state)+4) and natural(n,1,region(k)[0])
               for q,n in r['brood']) and sum(n for q,n in r['brood'])<=region(k)[0]*4)
         valid(isinstance(r['exports'],dict))

@@ -1,0 +1,164 @@
+{
+  "arm": "candidate",
+  "count": 60,
+  "gates": {
+    "coverage": true,
+    "cpu": true,
+    "missing": false,
+    "orders": true,
+    "realms": true,
+    "small": true,
+    "unpaid": true,
+    "variety": true
+  },
+  "interrupted": {
+    "215-08_2026.json.gz": {
+      "completePrefix": 32,
+      "failure": "ValueError: Family register"
+    },
+    "221-07_20810.json.gz": {
+      "completePrefix": 23,
+      "failure": "ValueError: Family register"
+    }
+  },
+  "losses": [
+    "184-02_2026",
+    "191-10_2026",
+    "200-01_2026",
+    "208-10_20810",
+    "211-07-tongguan_20810",
+    "212-12_20810",
+    "215-08_2026",
+    "217-07_2026",
+    "235-01_2026",
+    "249-01_20810",
+    "263-05_20810"
+  ],
+  "passed": false,
+  "pilot": {
+    "candidate": {
+      "cpu": 21.52006,
+      "gold": 1138848,
+      "goods": {
+        "hide": 22,
+        "horses": 2,
+        "rattan": 1,
+        "silk": 26,
+        "spice": 44,
+        "tea": 7,
+        "timber": 39
+      },
+      "grain": 60862069,
+      "market": {
+        "arrived": 456,
+        "consumed": 463,
+        "duty": 110,
+        "loss": 485,
+        "margin": 7058,
+        "retail": 17889,
+        "returned": 18,
+        "risk": 916,
+        "sent": 525
+      },
+      "merchant": 101,
+      "missing": 1,
+      "orders": 141,
+      "realms": 523,
+      "sales": 2640,
+      "small": 442,
+      "unpaid": 263,
+      "winter": 0
+    },
+    "control": {
+      "cpu": 19.60473,
+      "gold": 1134571,
+      "goods": {
+        "horses": 2,
+        "timber": 36
+      },
+      "grain": 60873468,
+      "market": {},
+      "merchant": 0,
+      "missing": 1,
+      "orders": 38,
+      "realms": 526,
+      "sales": 687,
+      "small": 445,
+      "unpaid": 557,
+      "winter": 0
+    }
+  },
+  "survey": {
+    "candidate": {
+      "cells": 6965,
+      "multi": 1586,
+      "offers": 1829
+    },
+    "control": {
+      "cells": 6965,
+      "multi": 29,
+      "offers": 1075
+    }
+  },
+  "totals": {
+    "candidate": {
+      "cpu": 80.72971,
+      "gold": 6233510,
+      "goods": {
+        "hide": 674,
+        "horses": 7,
+        "iron": 14,
+        "iron_ore": 38,
+        "lake_salt": 1,
+        "rattan": 54,
+        "rock_salt": 6,
+        "sea_salt": 16,
+        "silk": 753,
+        "spice": 911,
+        "tea": 156,
+        "timber": 554,
+        "well_salt": 3
+      },
+      "grain": 384463012,
+      "market": {
+        "arrived": 10697,
+        "consumed": 12150,
+        "duty": 2969,
+        "loss": 11723,
+        "margin": 156854,
+        "retail": 421946,
+        "returned": 428,
+        "risk": 23637,
+        "sent": 11574
+      },
+      "merchant": 2599,
+      "missing": 463,
+      "orders": 3187,
+      "realms": 3731,
+      "sales": 57036,
+      "small": 3145,
+      "unpaid": 8590,
+      "winter": 70
+    },
+    "control": {
+      "cpu": 75.46185,
+      "gold": 6276679,
+      "goods": {
+        "horses": 6,
+        "iron": 8,
+        "timber": 527
+      },
+      "grain": 389404288,
+      "market": {},
+      "merchant": 0,
+      "missing": 307,
+      "orders": 541,
+      "realms": 3734,
+      "sales": 8986,
+      "small": 3143,
+      "unpaid": 9884,
+      "winter": 56
+    }
+  },
+  "unpaired": []
+}

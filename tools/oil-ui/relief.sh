@@ -11,7 +11,7 @@ import numpy as np
 directory = Path("docs/verification")
 with rasterio.open(directory / "map-554/water.tif") as grid:
     water = grid.read(1)
-    for patch in ("map-564/guangxin.tif", "punjab/punjab.tif", "estuary/delta.tif"):
+    for patch in ("map-564/guangxin.tif", "punjab/punjab.tif", "estuary/delta.tif", "river64/rivers.tif"):
         with rasterio.open(directory / patch) as part:
             i, j = grid.index(*part.xy(0, 0))
             water[i:i+part.height, j:j+part.width] = part.read(1)

@@ -32,7 +32,14 @@ def offers(game,state,key,good,count,direction,*,automatic=False):
     available_hands = {}
     with agriculture.reading_duty(game,state):
         adjacent = None
-        if sale and 'grain_delivery' in state.extension:
+        regional = 'market' in p
+        if regional:
+            from . import civilian_market as cm
+            holds = {}
+            for o in pool['orders']:
+                if o['good'] == good:
+                    holds[o['target']] = holds.get(o['target'], 0)+o['amount']
+        if sale and not regional and 'grain_delivery' in state.extension:
             net = roads.network(game, state, home.owner)
             adjacent = {e.target for e in net.edges.values() if e.source == key}
         for dest,other in state.cities.items():
@@ -50,7 +57,9 @@ def offers(game,state,key,good,count,direction,*,automatic=False):
                 continue
             if (automatic or a.owner!=b.owner and not sale) and a.grain<r['meal'].get('need',0)*2:
                 continue
-            if sale and a.owner!=b.owner and (b.gold<500 or b.grain>max(2500,3*pool['cities'][b.id]['meal'].get('need',0))):
+            if sale and regional and a.owner==b.owner:
+                continue
+            if sale and not regional and a.owner!=b.owner and (b.gold<500 or b.grain>max(2500,3*pool['cities'][b.id]['meal'].get('need',0))):
                 continue
             if a.id not in available_hands:
                 available_hands[a.id] = workforce.free(state,p,a.id,labor)
@@ -61,10 +70,22 @@ def offers(game,state,key,good,count,direction,*,automatic=False):
             if not rights(state,net,a,b):
                 continue
             unit = PRICE[good] if a.owner!=b.owner else 0
+            if regional and unit:
+                ctx = cm.climate(game,state,b)
+                have = available(pool['cities'][b.id], good, state.turn+1)//SIZE + holds.get(b.id,0)
+                if sale and have+count > cm.target(ctx, good):
+                    continue
+                if sale and a.grain < r['meal'].get('need',0)*2:
+                    continue
+                ceiling = cm.budget(state,b) if sale else b.gold
+                rate = cm.factor(ctx,good,have,any(b.owner in pair for pair in net.conflicts))
+                unit = cm.scaled(unit,rate)
             for path in merchandise.paths(game,state,b.owner,a.id,b.id,mode,count):
                 leg = merchandise.consignment(path,good,count)
                 arrival = state.turn+(leg['days']+9)//10
                 if available(r,good,arrival)<n or b.gold<unit*count+leg['fee']:
+                    continue
+                if regional and unit and sale and (leg['days']>cm.MAX_DAYS or unit*count+leg['fee']>ceiling):
                     continue
                 bids.append(dict(source=a.id,target=b.id,good=good,amount=count,unit=unit,
                                  cash=unit*count,fee=leg['fee'],days=leg['days'],cargo=[leg]))

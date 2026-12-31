@@ -48,7 +48,7 @@ with (out/'openings.tsv').open('w') as file:
                         quote=game._quote([a,b],[leg])
                         parts=winter_travel.plan(game,quote,state)
                         assert sum(p.work for p in parts)==leg['days']*winter_travel.QUANTA
-                        assert set(w.SEA_KEYS[key])=={p.reach for p in parts if p.reach in pool['ice']},(path,key,a,b,w.SEA_KEYS[key],parts)
+                        assert set(w.water_keys(r))=={p.reach for p in parts if p.reach in pool['ice']},(path,key,a,b,w.water_keys(r),parts)
                         assert bool(winter_travel.forecast(game,state,quote)[3])==(key in closed)
                         successful+=1
             snap=session.export_save(compact=True)

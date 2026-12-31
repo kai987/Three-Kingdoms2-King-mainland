@@ -241,7 +241,7 @@ for(const folder of ['campaigns','supplements']){
    assert.equal(owners[zones[p]-1],owners[i]);
    assert.notEqual(owners[i],'neutral');
    assert.notEqual(grid.costs[p],3);
-   assert(size>=8&&size<=50&&area>0);
+   assert(size>=contract.titleSize.min&&size<=contract.titleSize.max&&area>0);
   }
   if(epoch===20810&&folder==='campaigns'){
    const by=id=>titles.filter(t=>owners[t.i]===id);

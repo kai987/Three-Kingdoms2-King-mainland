@@ -1,0 +1,5 @@
+Identical view boxes, title text, positions, font sizes and rendered widths
+before.jpg (856, 819) changed bounds (543, 0, 657, 49) max RGB delta [4, 4, 5] mean absolute delta [0.00247, 0.00235, 0.00373]
+after.jpg (856, 819) changed bounds (543, 0, 657, 49) max RGB delta [4, 4, 5] mean absolute delta [0.00247, 0.00235, 0.00373]
+before-mobile.jpg (844, 262) changed bounds (543, 0, 641, 49) max RGB delta [5, 5, 7] mean absolute delta [0.00786, 0.00837, 0.014]
+after-mobile.jpg (844, 262) changed bounds (191, 0, 641, 129) max RGB delta [5, 5, 7] mean absolute delta [0.00838, 0.00922, 0.01622]

@@ -231,20 +231,132 @@
   }
   return rev?parts.reverse().map(([kind,p])=>[kind,p.slice().reverse()]):parts;
  }
+ // Branch at the surveyed southern gate. Reuse the first two signed arcs
+ // of the exploration chart up to the west buoy. No exploration stop,
+ // destination, or discovery requirement is added to regular services.
+ const southSea='sea425:992,184:west',southRiver='941,165:992,184';
+ const southRefs=coast=>coast.refs['992,184:1048,233'].slice(0,2);
+ function bohai(data){
+  const coast=root.GameCoasts;
+  if(!coast||!data.paths[southRiver])return data;
+  const line=southRefs(coast).flatMap((r,i)=>{
+   const arc=coast.lanes[Math.abs(r)-1];
+   return (r<0?arc.slice().reverse():arc).slice(i?1:0);
+  });
+  const paths={...data.paths,[southSea]:['sea',line,null]};
+  const voyages=data.voyages.map(v=>{
+   if(v.group!=='sea'||(v.from!=='bohai'&&v.to!=='bohai'))return v;
+   const inbound=v.to==='bohai';
+   const outward=inbound?v.parts.slice().reverse():v.parts;
+   if(outward[3]?.[0]!=='sea425:west:delta')return v;
+   const parts=[[southRiver,inbound],[southSea,inbound],...outward.slice(3)];
+   return {...v,parts:inbound?parts.reverse():parts};
+  });
+  // The old landing was an isolated single dry cell. End the existing
+  // approach on the near bank and keep the registered river berth.
+  const port='hejian@879,168',bank=[1144.6875,366.4375];
+  const [,berth,modes]=data.ports[port];
+  const roads=data.roads.map(row=>{
+   if(row[1]!==port)return row;
+   const [a,b,p]=row;
+   return [a,b,[...p.slice(0,4),[0,[...p[4][1].slice(0,-2),bank]]],[bank,berth]];
+  });
+  return {...data,paths,voyages,roads,ports:{...data.ports,[port]:[bank,berth,modes]}};
+ }
+ // Compile exact undirected river edges once per immutable chart. Keep
+ // only overlaps, including reversed approaches and partial mouth pieces.
+ // Visibility is resolved separately: a locked route must never claim ink.
+ const rivers=new WeakMap();
+ function sharedEdges(paths){
+  if(rivers.has(paths))return rivers.get(paths);
+  const edges=new Map(),shared=[];
+  // Keep ice-bearing routes first, then regular routes, then discoveries.
+  const priority=([key,[kind]])=>kind==='explore'?2:root.GameIceSurfaces?.[key]?0:1;
+  const entries=Object.entries(paths).sort((a,b)=>priority(a)-priority(b)||a[1][1].length-b[1][1].length);
+  for(const [key,[mode,ps]] of entries){
+   if(mode!=='river'&&mode!=='canal'&&!root.GameMapSurvey?.mouths?.[key])continue;
+   for(const [medium,path] of reaches(root.GameMapSurvey,key,mode,ps)){
+    if(medium!=='river'&&medium!=='canal')continue;
+    let a=String(path[0]);
+    for(let i=1;i<path.length;i++){
+     const b=String(path[i]),token=edgeKey(a,b);
+     if(a!==b){
+      const prior=edges.get(token);
+      if(!prior)edges.set(token,[[key,i-1]]);
+      else{
+       if(prior.length===1)shared.push(prior);
+       prior.push([key,i-1]);
+      }
+     }
+     a=b;
+    }
+   }
+  }
+  rivers.set(paths,shared);
+  return shared;
+ }
+ function riverInk(paths,visible){
+  const skip=new Map();
+  for(const group of sharedEdges(paths)){
+   let owned=false;
+   for(const [key,index] of group){
+    if(!visible.has(key))continue;
+    if(owned){
+     if(!skip.has(key))skip.set(key,new Set());
+     skip.get(key).add(index);
+    }
+    owned=true;
+   }
+  }
+  return (key,pieces,rev=false)=>{
+   const hidden=skip.get(key);
+   if(!hidden)return pieces;
+   const result=[];
+   for(const piece of pieces){
+    const [mode,ps]=piece;
+    if(mode!=='river'&&mode!=='canal'){result.push(piece);continue;}
+    let start=0;
+    for(let i=0;i<ps.length-1;i++){
+     if(!hidden.has(rev?ps.length-2-i:i))continue;
+     if(i>start)result.push([mode,ps.slice(start,i+1)]);
+     start=i+1;
+    }
+    if(ps.length>start+1)result.push([mode,ps.slice(start)]);
+   }
+   return result;
+  };
+ }
+ // Separate exploration arcs can have different ids for the very same
+ // two-point connector. Canonicalize only its paint id, never its direction.
+ function edgeKey(a,b){return a<b?a+'>'+b:b+'>'+a;}
+ const connectors=new WeakMap();
+ function coastalIds(lanes){
+  if(connectors.has(lanes))return connectors.get(lanes);
+  const first=new Map(),aliases=new Map();
+  lanes.forEach((p,i)=>{
+   if(p.length!==2)return;
+   const key=edgeKey(String(p[0]),String(p[1]));
+   if(first.has(key))aliases.set(i+1,first.get(key));
+   else first.set(key,i+1);
+  });
+  connectors.set(lanes,aliases);
+  return aliases;
+ }
  // Each view owns its set of visible signed chains. An unopened route can
  // never reserve the trunk. Join consecutive arcs to keep dash phase and ships.
  function visibleReaches(seen,key,mode,points,rev=false){
   const pieces=reaches(root.GameMapSurvey,key,mode,points,rev);
-  const coast=root.GameCoasts,refs=coast?.refs[key];
+  const coast=root.GameCoasts,refs=key===southSea?southRefs(coast):coast?.refs[key];
   if(!refs)return pieces;
-  const result=[];
+  const result=[],aliases=coastalIds(coast.lanes);
   for(const [medium,path] of pieces){
    if(medium==='river'){result.push([medium,path]);continue;}
    let current;
    for(let i=0;i<refs.length;i++){
     const id=rev?-refs[refs.length-1-i]:refs[i],k=Math.abs(id);
-    if(seen.has(k)){current=null;continue;}
-    seen.add(k);
+    const paint=aliases.get(k)??k;
+    if(seen.has(paint)){current=null;continue;}
+    seen.add(paint);
     const arc=coast.lanes[k-1];
     if(!current){current=[];result.push([medium,current]);}
     for(let j=+!!current.length;j<arc.length;j++)current.push(arc[id<0?arc.length-1-j:j]);
@@ -255,11 +367,17 @@
  // Share surveyed landings only for verified approaches on BOTH banks.
  // Never cluster by distance alone (adjacent channels and islands are common).
  // This private chart feeds ink, highlights and moving units together.
- function shareLandings(roads,extra){
+ function shareLandings(roads,extra,priorBohai=false){
   const byEdge=new Map(roads.map(r=>[r[0]+':'+r[1],r[2]]));
   const north=byEdge.get('jiameng:hanzhong'),south=byEdge.get('fuxian:zitong');
   const west=byEdge.get('jianning:xinggu'),east=byEdge.get('julu:anping');
   const same=(p,q)=>String(p)===String(q);
+  // A single clear-water crossing just west of the Changshan sandbar.
+  // Use the same approach past the northern bend for both dated seats.
+  const northBank=[1105.3125,352.875],southBank=[1105.3125,357.375];
+  const bend=[northBank,[1105.375,352.5],[1105.75,352.25],[1106.5,352.125],
+   [1108.75,352.125],[1109.5,351.9375],[1110.25,351.5625]];
+  const lu=byEdge.get('shanyang:lu'),dai=byEdge.get('dai:taiyuan');
   function join(row){
    const [a,b,original,pier]=row;
    let parts=original;
@@ -272,7 +390,18 @@
     const replace=(inland,span,outland,end=i+2)=>{
      parts=[...parts.slice(0,i-1),dry(inland),[1,span],dry(outland),...parts.slice(end)];
     };
-    if(a==='yinping'&&b==='zitong'&&same(ps[0],[850.375,543.35156244])&&south){
+    if(!priorBohai&&a==='dai'&&b==='taiyuan'&&same(ps[0],[1110.62738805,353])){
+     const exit=parts[i+3][1];
+     replace([...left.slice(0,-6),...back(bend)],[northBank,southBank],[southBank,...exit.slice(1)],i+4);
+    }else if(!priorBohai&&a==='changshan'&&b==='zhongshan'&&i===1&&dai&&parts.length===5){
+     const later=same(ps[0],[1105.625,357.54500962]);
+     const entry=later?left.slice(0,-1):[...left.slice(0,9),[1106.4375,358.75],dai[4][1][1]];
+     replace([...entry,southBank],[southBank,northBank],[...bend,...parts[4][1].slice(later?6:9)],i+4);
+    }else if(!priorBohai&&a==='donghai'&&b==='shanyang'&&i===3&&lu){
+     // Branch east of the confluence. Both roads use the lower crossing.
+     replace([...left.slice(0,-3),...back(lu[2][1].slice(0,17))],
+      back(lu[1][1]),back(lu[0][1]),parts.length);
+    }else if(a==='yinping'&&b==='zitong'&&same(ps[0],[850.375,543.35156244])&&south){
      // Join the Jinniu road inland, and split only at the common eastern bend.
      replace([...left.slice(0,-3),...south[0][1].slice(-3)],south[1][1],
       [...south[2][1].slice(0,3),...right.slice(5)]);
@@ -302,5 +431,5 @@
   }
   return {roads:roads.map(join),extra:extra&&Object.fromEntries(Object.entries(extra).map(([k,row])=>[k,join(row)]))};
  }
- root.GameSurveyView={shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
+ root.GameSurveyView={bohai,riverInk,shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
 })(globalThis);

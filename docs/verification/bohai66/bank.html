@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渤海南汊 · 航线比选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e1c;color:#f5eed9;font:16px/1.6 system-ui}
+main{max-width:1120px;margin:auto;padding:1em 3vw}header{display:flex;align-items:center;justify-content:space-between}
+h1{font:600 clamp(22px,3vw,32px)/1.4 serif;margin:.6em 0}
+a{color:#dfc48b}section{display:grid;gap:1.5em;grid-template-columns:1.6fr 1fr;align-items:center}
+svg{width:100%;background:#736642;border:1px solid #b3a275;border-radius:4px}
+label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:.75em 0;gap:.3em .5em;border-bottom:1px solid #38524c;cursor:pointer}
+input{accent-color:var(--ink);width:1.25em;height:1.25em}
+small{grid-column:2/-1;color:#c1d5cb}b{color:var(--ink)}strong{font-variant-numeric:tabular-nums}
+p{line-height:1.8}svg text{fill:white;stroke:#1a2b27;stroke-width:.12;paint-order:stroke;font-size:.74px;font-weight:600}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:0}main{padding:0 4vw}p{font-size:15px}}
+</style>
+<main>
+<header><h1>渤海南汊 · 航线比选</h1><a href="index.html">返回双汊对照</a></header>
+<section>
+<svg viewBox="0 0 27 24" role="img" aria-label="南汊原泊位至入海口的水陆格网。蓝色是水面，褐色是陆地，北方朝上。"></svg>
+<div><div id="lines"></div>
+<p>固定同一泊位和入海口，偏南试线缩短了 <strong>6.97 公里</strong>。两点直连会擦过南岸，图中红圈标出碰陆位置。</p>
+<p>勾选各条线查看走向。蓝色为水面，褐色为陆地。图上每单位有 8 格，距岸按经过水格中心到最近陆格中心的最小距离估算。格网没有水深数据。</p>
+</div>
+</section>
+<p>只比较内河段，出海后的航线相同。偏南试线把原航线各点向直线对应点移动一半。游戏仍使用金色虚线所示的现有航线。</p>
+</main>
+<script src="bank.js"></script>
+<script>
+const svg=document.querySelector('svg'),panel=document.querySelector('#lines');
+const pos=([x,y])=>[x-bank.x,y-bank.y];
+const point=p=>pos(p).join(' ');
+const water=bank.water.map(([x,y,n])=>'M'+x+' '+y+'h'+n+'v1h-'+n+'Z').join('');
+let layers='<path d="'+water+'" transform="scale(.125)" fill="#124d61" shape-rendering="crispEdges"/>';
+for(const [i,line] of bank.lines.entries()){
+ const colour=['#ffdb76','#88f9df','#ff917e'][i];
+ const d='M'+line.points.map(point).join('L');
+ layers+='<g id="lane'+i+'"><path d="'+d+'" fill="none" stroke="'+colour+'" stroke-width=".13" stroke-linecap="round" stroke-dasharray="'+['.12 .26','none','.42 .22'][i]+'"/>';
+ for(const p of line.dry){
+  const [x,y]=pos(p);
+  layers+='<circle cx="'+x+'" cy="'+y+'" r=".39" stroke="'+colour+'" stroke-width=".07" fill="none"/>';
+ }
+ layers+='</g>';
+ const label=document.createElement('label');
+ label.style.setProperty('--ink',colour);
+ label.innerHTML='<input type="checkbox" checked><b>'+line.name+'</b><strong>'+line.km.toFixed(2)+' 公里</strong><small>碰陆 '+line.dry.length+' 段 · 最小距岸约 '+(line.clearance*8).toFixed(1)+' 格</small>';
+ label.querySelector('input').onchange=e=>svg.querySelector('#lane'+i).style.display=e.target.checked?'':'none';
+ panel.append(label);
+}
+const points=bank.lines[0].points;
+for(const [p,title,dx,dy] of [[points[0],'原泊位',-3.25,1.2],[points.at(-1),'入海口',.45,-.48],[bank.port,'渤海港',.55,.65]]){
+ const [x,y]=pos(p);
+ layers+='<circle cx="'+x+'" cy="'+y+'" r=".21" fill="white" stroke="#14282a" stroke-width=".08"/><text x="'+(x+dx)+'" y="'+(y+dy)+'">'+title+'</text>';
+}
+svg.innerHTML=layers+'<text x="1" y="1.6">北 ↑</text>';
+</script>
+</html>

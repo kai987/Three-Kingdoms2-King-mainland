@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from functools import lru_cache
 from hashlib import sha256
 
-from . import ice_routes, winter_agriculture, winter_climate, seismic_belts, world_climate
+from . import bohai_survey, ice_routes, winter_agriculture, winter_climate, seismic_belts, world_climate
 from .climate_regions import REGIONS, WINTER_MONTHS
 from .winter_climate import DURATION, LEGACY_DEPTH as MAX_DEPTH, MELT, SNOWFALL
 
@@ -349,7 +349,13 @@ SEA_KEYS = {name: tuple(dict.fromkeys(k for band in spec[1:] for k, _ in band if
             for name, spec in ice_routes.SEA.items()}
 
 
+SOUTH_KEYS = {name: tuple(k for band in spec[1:] for k, _ in band if k)
+              for name, spec in bohai_survey.ICE.items()}
+
+
 def water_keys(raw):
+    if raw.get('bohai_south'):
+        return SOUTH_KEYS[raw['id']]
     return SEA_KEYS.get(raw.get('id')) or tuple(s['reach_id'] for s in raw.get('river_segments', ()))
 
 

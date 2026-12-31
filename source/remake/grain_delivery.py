@@ -24,7 +24,7 @@ def configure(state, value):
 def cargo(state, pool):
     """Onward goods only. Buyer and seller swap legs can have opposite destinations."""
     for order in pool['orders']:
-        if order['returning']:
+        if order['returning'] or 'private' in order:
             continue
         for i, leg in enumerate(order['cargo']):
             key = leg['to']

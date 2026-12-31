@@ -61,6 +61,7 @@ def plan(game,state,council):
             if not edge.get('one_way'):
                 ports[b].add(edge['mode'])
     indexed=ind.incoming(p)
+    sources = trade.suppliers(state,p) if 'market' in p else None
     labor = workforce.index(state, p)
     requested=set(indexed)
     occupied=set()
@@ -166,16 +167,36 @@ def plan(game,state,council):
                         need=missing
                         if need in ind.materials(p['stage'],key) and ind.room(p,key,need,indexed)>0:
                             ind.gather(state,city,p,r,need,indexed)
+                            if sources and city not in sources[need]:
+                                sources[need].append(city)
                             continue
             if not stock(r,need) and (key,need) not in requested:
                 options=[]
-                for src in sorted(links[key]):
+                # Only widen civilian inputs. Retain local military horse
+                # procurement, export permissions and the existing action cap.
+                nearby = links[key]
+                if sources and need != 'horses':
+                    nearby = nearby.union(s.id for s in sources[need])
+                if sources:
+                    from . import civilian_market
+                    inbound = civilian_market.incoming(p)
+                for src in sorted(nearby):
                     s=state.cities[src]
                     source=p['towns'][src]
                     if (not stock(source,need) or (s.owner==state.player and need not in source['exports'])
                             or operations.stage(state)>=24 and not operations.allowed(state,s,'production')):
                         continue
-                    options.extend(trade.quotes(game,state,p,city,s,need,1,indexed,barter=False,batch=labor))
+                    options.extend(trade.quotes(game,state,p,city,s,need,1,indexed,barter=False,batch=labor,
+                                                inbound=inbound if sources else None))
+                if sources and not options and need == 'iron' and not stock(r,'iron_ore') and (key,'iron_ore') not in requested:
+                    for s in sources['iron_ore']:
+                        if (s.owner==state.player and 'iron_ore' not in p['towns'][s.id]['exports']
+                                or not operations.allowed(state,s,'production')):
+                            continue
+                        options.extend(trade.quotes(game,state,p,city,s,'iron_ore',1,indexed,
+                                                    barter=False,batch=labor,inbound=inbound))
+                if sources:
+                    options = [q for q in options if q['days'] <= 90]
                 if options:
                     best=min(options,key=lambda q:(q['cash']+q['fee'],q['days'],q['source']))
                     if best['cash']+best['fee']+5<=min(120,budget) and best['days']<=90:

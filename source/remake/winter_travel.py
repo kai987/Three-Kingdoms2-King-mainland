@@ -11,7 +11,7 @@ from functools import lru_cache
 from math import lcm
 from typing import NamedTuple
 
-from . import climate_regions, ice_routes, logistics_rules as rules, winter_weather as weather
+from . import bohai_survey, climate_regions, ice_routes, logistics_rules as rules, winter_weather as weather
 
 QUANTA = 644 * rules.DAY_TICKS
 SPEED_UNIT = 644
@@ -79,7 +79,7 @@ def _parts_for_leg(game, leg, state=None):
     source, target = leg['from'], leg['to']
     ruleset = game.catalog.data['travel_rules']
     key = (leg['id'], source, target, leg['days'], leg.get('water_days'), leg.get('embark_days'))
-    coast = ice_routes.SEA.get(leg['id'])
+    coast = (bohai_survey.ICE if leg.get('bohai_south') else ice_routes.SEA).get(leg['id'])
     if coast:
         campaign = state if state is not None else getattr(game, 'state', None)
         pool = getattr(campaign, 'extension', {}).get(weather.POOL, {})

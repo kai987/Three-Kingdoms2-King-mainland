@@ -74,7 +74,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  if(projection==='eqc'){
   Object.assign(box,{x:0,y:0,width:78,height:75});
   Object.assign(svg.dataset,{gis:'426',zoom:'24'});
-  detail(svg,4.7);
+  detail(svg,8.1);
   assert.equal(layer.children.length,1);
   assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
   for(const [folder,months] of [['winter/',[12,1,2]],['spring/',[3,4,5]],['summer/',[6,7,8]],['',[9,10,11]]]){
@@ -82,7 +82,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    let first;
    for(const month of months){
     svg.dataset.mapMonth=String(month);
-    detail(svg,4.7);
+    detail(svg,8.1);
     assert.equal(layer.children.length,1);
     assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
     assert.notEqual(layer.firstChild,previous);
@@ -91,19 +91,52 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    }
   }
   const native=layer.firstChild;
-  assert.equal(require('../gis/map-contract.json').nativeTilePercent,1200);
-  for(const zoom of ['12','11.9999']){
+  const contract=require('../gis/map-contract.json');
+  assert.deepEqual([contract.mediumTilePercent,contract.nativeTilePercent,contract.maxZoomPercent],[1200,2000,3200]);
+  assert.deepEqual([contract.nativeAbovePixelsPerUnit,contract.earlyNativeAbovePixelsPerUnit],[8,9.6]);
+  for(const zoom of ['32','24','20','19.9999']){
+   svg.dataset.zoom=zoom;
+   detail(svg,8.1);
+   assert.equal(layer.firstChild,native,'native tier uses the decoded tile');
+  }
+  svg.dataset.zoom='19.99';
+  detail(svg,9.6);
+  const medium=layer.firstChild;
+  assert.equal(medium.href,'/assets/map-426/mid/eqc-0-0.webp');
+  assert.deepEqual([medium.x,medium.y,medium.width,medium.height],[-.125,-.125,156.25,150.25]);
+  for(const zoom of ['20','24','31.99']){
+   svg.dataset.zoom=zoom;
+   for(const density of [5.453,6.544,8]){
+    detail(svg,density);
+    assert.equal(layer.firstChild,medium,'keep 8px tiles on low density canvases');
+   }
+  }
+  for(const zoom of ['16','12','11.9999']){
    svg.dataset.zoom=zoom;
    detail(svg,2.35);
-   assert.equal(layer.firstChild,native,'1200% retains the decoded native tile');
+   assert.equal(layer.firstChild,medium);
   }
   svg.dataset.zoom='11.99';
   detail(svg,2.35);
   assert.equal(layer.children.length,0);
-  svg.dataset.zoom='12';
-  detail(svg,2.35);
-  assert.equal(layer.children.length,1);
+  detail(svg,5);
+  assert.equal(layer.firstChild.href,medium.href);
+  detail(svg,10);
   assert.equal(layer.firstChild.href,native.href);
+  svg.dataset.zoom='12';
+  for(const [folder,month] of [['winter/',1],['spring/',4],['summer/',7],['',10]]){
+   svg.dataset.mapMonth=String(month);
+   detail(svg,2.35);
+   assert.equal(layer.children.length,1);
+   assert.equal(layer.firstChild.href,'/assets/map-426/mid/'+folder+'eqc-0-0.webp');
+  }
+  const failedMid=layer.firstChild;
+  failedMid.error();
+  assert.match(failedMid.href,/retry=1/);
+  svg.dataset.zoom='32';
+  detail(svg,2.35);
+  assert.equal(layer.firstChild.href,native.href);
+  assert.equal(layer.children.length,1);
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

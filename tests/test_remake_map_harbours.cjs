@@ -77,6 +77,20 @@ const anchors=new Map(require('node:fs').readFileSync(require('node:path').join(
  return [fields[0],fields.slice(6,8).map(Number)];
 }));
 assert.equal(anchors.size,145);
+// Hejian and Anping need distinct banks even after the Lu canal opens.
+const hebei=require('node:fs').readFileSync(require('node:path').join(
+ __dirname,'..',contract.survey.hebei,'ports.tsv'),'utf8').trim().split('\n').slice(1);
+assert.equal(hebei.length,24);
+for(const row of hebei){
+ const [id,,,x,y,distance]=row.split('\t');
+ assert(+distance<=contract.shoreTolerance);
+ if(id==='hejian@855,166')anchors.set(id,[1134.0625,359.25]);
+ assert.deepEqual([+x,+y],anchors.get(id));
+}
+const [,portId,pieces,jetty]=GameGISData.roads[374];
+assert.deepEqual(pieces.at(-1)[1].at(-1),anchors.get(portId));
+assert.deepEqual(jetty,[anchors.get(portId),GameGISData.ports[portId][1]]);
+assert(Math.hypot(...anchors.get(portId).map((v,i)=>v-anchors.get('anping@115.55,37.98')[i]))>contract.portWidth);
 const island=JSON.parse(require('node:fs').readFileSync(require('node:path').join(
  __dirname,'..',contract.survey.extension),'utf8'));
 const [lon,lat]=island.features.find(f=>f.properties.name==='州胡港').geometry.coordinates;

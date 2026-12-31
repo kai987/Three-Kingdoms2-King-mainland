@@ -1,0 +1,7 @@
+{
+ "baseline":"ecf74ba2b26c60b16e3ce881e425071dadd3d5cb",
+ "comparison":"docs/verification/lod68/limits.json in the baseline vs the same Chromium scenes in this revision",
+ "scope":"Only change GIS level selection between 2000% and 3199% for terrain at or below 8 pixels per unit. Never change the map geometry or graphics budgets.",
+ "inputs":"tools/lod68/limits.cjs, identical camera, viewport, seasonal files and three output sizes. Include the return from 3200%. Keep all pairs and errors.",
+ "gates":"Same view and camera, no missing or mixed tiles, 16 at 3200%, no change in 4K fullscreen, at least 50% lower visible tile bytes and 70% fewer decoded pixels at 2000% and 2400% on narrow touch and split desktop. Recheck map, packing, desktop and touch."
+}

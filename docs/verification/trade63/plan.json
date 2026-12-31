@@ -1,0 +1,10 @@
+{
+  "baseline":"f8eba4b3467745a682cad26ad4e9bf3e007d53ab",
+  "branch":"codex/trade63",
+  "options":"docs/verification/kin54/options.json",
+  "cases":"docs/verification/tax-long/scenarios.txt",
+  "seeds":[2026,20810],
+  "turns":108,
+  "scope":"30 full-world normal historical observer campaigns per seed, discard views only. Identical official rules except the merchandise market. First 36 turns in 200-01,208-10,210-11,234-02 tracked separately. Count settled non-grain shipments, exclude returns. Record every failure, early finish and unpaired case.",
+  "gates":"60 complete pairs, final save round trip, nonnegative city stocks, more foreign deliveries and at least two additional goods in aggregate. Pooled unpaid person-months and missed meal city-turns may rise at most 5% or 5 records, whichever greater. Total ending realms and surviving opening one/two-city realms each >=98% of control. Report every loss of 3+ realms. Median CPU per campaign <=110% of control. Leave default off on failure."
+}

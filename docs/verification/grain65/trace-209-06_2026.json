@@ -1,0 +1,663 @@
+{
+  "case": "209-06",
+  "seed": 2026,
+  "save": "183a04cfa8c183a6a524642a2ba6b20831f254181e2c39c7f5c801dd600f8841",
+  "rows": [
+    {
+      "turn": 39,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 132,
+      "stock": 12,
+      "market": 0,
+      "gold": 175,
+      "floor": 165,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 41,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 725,
+      "stock": 12,
+      "market": 0,
+      "gold": 143,
+      "floor": 165,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 42,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 1197,
+      "stock": 21,
+      "market": 0,
+      "gold": 143,
+      "floor": 150,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 44,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 344,
+      "stock": 20,
+      "market": 0,
+      "gold": 105,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 45,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 965,
+      "stock": 15,
+      "market": 0,
+      "gold": 105,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 47,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 280,
+      "stock": 7,
+      "market": 0,
+      "gold": 77,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 48,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 878,
+      "stock": 13,
+      "market": 0,
+      "gold": 77,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 49,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 381,
+      "stock": 8,
+      "market": 3518,
+      "gold": 0,
+      "floor": 105,
+      "power": 100,
+      "incoming": 349,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 50,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 1032,
+      "stock": 2966,
+      "market": 3319,
+      "gold": 0,
+      "floor": 105,
+      "power": 100,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 51,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 763,
+      "stock": 12,
+      "market": 0,
+      "gold": 50,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 53,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 3,
+      "stock": 11,
+      "market": 0,
+      "gold": 36,
+      "floor": 105,
+      "power": 13,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 54,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 720,
+      "stock": 6,
+      "market": 0,
+      "gold": 36,
+      "floor": 105,
+      "power": 13,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 56,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 159,
+      "stock": 4,
+      "market": 0,
+      "gold": 23,
+      "floor": 105,
+      "power": 13,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 57,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 661,
+      "stock": 4,
+      "market": 0,
+      "gold": 23,
+      "floor": 105,
+      "power": 13,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 59,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 79,
+      "stock": 2,
+      "market": 0,
+      "gold": 0,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 60,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 584,
+      "stock": 4,
+      "market": 0,
+      "gold": 0,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 63,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 500,
+      "stock": 2,
+      "market": 0,
+      "gold": 0,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 64,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 242,
+      "stock": 19,
+      "market": 3563,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 72,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 65,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 917,
+      "stock": 84,
+      "market": 3412,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 66,
+      "key": "yinping",
+      "owner": "wei",
+      "missing": 331,
+      "stock": 2,
+      "market": 0,
+      "gold": 0,
+      "floor": 105,
+      "power": 25,
+      "incoming": 0,
+      "accessible": [],
+      "dispatched": []
+    },
+    {
+      "turn": 66,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 774,
+      "stock": 16,
+      "market": 3250,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 8
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 67,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 179,
+      "stock": 17,
+      "market": 3489,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 12
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 68,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 763,
+      "stock": 17,
+      "market": 3372,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 12
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 69,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 697,
+      "stock": 17,
+      "market": 3237,
+      "gold": 0,
+      "floor": 105,
+      "power": 75,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 13
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 70,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 154,
+      "stock": 16,
+      "market": 3396,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 18
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 71,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 628,
+      "stock": 15,
+      "market": 3370,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 19
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 72,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 575,
+      "stock": 7,
+      "market": 3344,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 20
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 73,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 109,
+      "stock": 6,
+      "market": 3356,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 25
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 74,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 527,
+      "stock": 6,
+      "market": 3340,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 24
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 75,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 482,
+      "stock": 6,
+      "market": 3323,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 24
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 76,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 132,
+      "stock": 7,
+      "market": 3236,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 29
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    },
+    {
+      "turn": 77,
+      "key": "tianshui",
+      "owner": "ma_teng",
+      "missing": 429,
+      "stock": 990,
+      "market": 3219,
+      "gold": 0,
+      "floor": 105,
+      "power": 50,
+      "incoming": 0,
+      "accessible": [
+        {
+          "city": "nanan",
+          "days": 7,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 29
+        },
+        {
+          "city": "guangwei",
+          "days": 8,
+          "owner": "ma_teng",
+          "raw_surplus_lots": 0
+        }
+      ],
+      "dispatched": []
+    }
+  ]
+}

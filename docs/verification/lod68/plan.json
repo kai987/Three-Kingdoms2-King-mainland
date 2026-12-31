@@ -1,0 +1,7 @@
+{
+ "baseline":"59802eb868363557d6836d8efe74d445641bd5ed",
+ "branch":"codex/lod68",
+ "scope":"GIS background sampling, camera gestures and 3200% maximum on campaign map. Keep authored originals, GIS, logic, saves and both interfaces.",
+ "tiles":{"allSeasons":4,"count":784,"medium":[1250,1202],"source":[2498,2402],"gutter":1,"maxAggregateBytesRatio":0.45,"maxDecodedPixelsRatio":0.26,"minRGBPSNR":28},
+ "camera":{"reference":"tools/gl61/map.cjs","desktop":[1440,920,1],"touch":[390,844,2],"repeats":3,"zooms":[1,5,12,19,24],"additional":[20,32],"limits":"Equal final camera, controls, selection, restored frames and appearance after settle. Aim for fewer jobs and lower paired main thread time, 60/30 fps desktop/touch. Median P95 drag frame interval cannot grow more than 17 ms. No increase in zoom writes. Include cold tile loads, gesture bursts and 4K sampling. No claim of physical device results."}
+}

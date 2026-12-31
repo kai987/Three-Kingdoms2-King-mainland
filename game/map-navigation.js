@@ -119,7 +119,7 @@
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
-  let frame=null,settle=null;
+  let frame=null,settle=null,lastWheelFrame=-Infinity;
   function cancelFrame(){
    if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
@@ -130,9 +130,14 @@
    if(settle!==null){win.clearTimeout(settle);settle=null;}
    if(frame===null)frame=win.requestAnimationFrame(()=>{
     frame=null;
-    if(!motion.active()||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
+    // A single wheel step commits immediately. During a sustained gesture
+    // keep the same anchored composite until its coverage limit or release.
+    const wheel=batchZoom&&!pointers.size;
+    const preview=svg.dataset.gpu&&(pinch||wheel&&now()-lastWheelFrame<90);
+    lastWheelFrame=wheel?now():-Infinity;
+    if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,125);
+     settle=win.setTimeout(paint,batchZoom?90:125);
     }
    });
   }

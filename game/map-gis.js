@@ -7,8 +7,7 @@
  const query=new URLSearchParams(root.location?.search);
  const mode=query.get('map4');
  if(!data||mode&&mode!=='426')return;
- const shared=root.GameSurveyView?.shareLandings(data.roads,root.HistoricSurvey?.roads);
- if(shared)data={...data,roads:shared.roads};
+ const shared=root.GameSurveyView?.shareLandings(data.roads,root.HistoricSurvey?.roads,true);
  const survey=shared?.extra?{...root.HistoricSurvey,roads:shared.extra}:root.HistoricSurvey;
  const channel=survey?.ruxu;
  const trunk='968,502:1050,401',voyageId='hefei:danyang:ruxu:river';
@@ -39,7 +38,7 @@
   "danyang@118.86,32.01": [1217.88341, 540.49245],
   "wujun@120.62,31.3": [1264.78679, 560.35923]
  };
- const landing=k=>canalLandings[k]??data.ports[k][0];
+
  // Optional entry cameras for the Map 5.0 landscapes.
  // A subsequent pan, scenario selection or load uses the normal map camera.
  // The local game server reserves URL queries for authentication. A fragment
@@ -47,6 +46,10 @@
  const landmark=query.get('map5')||root.location?.hash?.match(/^#map5=([a-z]+)$/)?.[1];
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['bohai',{x:1178,y:338,zoom:21}],
+  ['changshan',{x:1106,y:356,zoom:24}],
+  ['shanyang',{x:1160,y:440,zoom:24}],
+  ['hejian',{x:1146,y:365,zoom:24}],
   ['zitong',{x:851.6,y:543.9,zoom:22}],
   ['licao',{x:1111,y:404,zoom:22}],
   ['typhoon',{x:1105,y:894,zoom:4.3}],
@@ -86,17 +89,23 @@
  ]).get(landmark)||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
  const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();
- const voyageIndex=new Map(data.voyages.map(v=>[v.id,v]));
- for(const v of data.voyages)if(v.group==='canal')
-  voyageIndex.set([v.from,v.to,v.id.slice('historical_canal_'.length),'river'].join(':'),v);
- const byPair=new Map();
- for(const v of data.voyages){
-  if(v.group==='canal')continue;
-  const type=v.group==='river'?'river':'sea';
-  for(const key of [v.from+':'+v.to,v.to+':'+v.from]){
-   if(!byPair.has(key+':'+type))byPair.set(key+':'+type,v);
+ function index(chart){
+  const voyageIndex=new Map(chart.voyages.map(v=>[v.id,v]));
+  for(const v of chart.voyages)if(v.group==='canal')
+   voyageIndex.set([v.from,v.to,v.id.slice('historical_canal_'.length),'river'].join(':'),v);
+  const byPair=new Map();
+  for(const v of chart.voyages){
+   if(v.group==='canal')continue;
+   const type=v.group==='river'?'river':'sea';
+   for(const key of [v.from+':'+v.to,v.to+':'+v.from]){
+    if(!byPair.has(key+':'+type))byPair.set(key+':'+type,v);
+   }
   }
+  return {data:chart,voyageIndex,byPair};
  }
+ const prior=index(shared?{...data,roads:shared.roads}:data);
+ const current=root.GameSurveyView?.bohai?.(data)??data;
+ const updated=current===data?prior:index({...current,roads:root.GameSurveyView.shareLandings(current.roads).roads});
  // Use the local tangent along the wet centreline. The last vertex often
  // turns sharply towards a pier and is a poor guide to sailing direction.
  function directionMarks(points){
@@ -124,7 +133,9 @@
   }
   return '<g class="sailing-direction" aria-hidden="true">'+html+'</g>';
  }
- function register(base,date,expanded,legacyStation=false,priorGuangxin=false){
+ function register(base,date,expanded,legacyStation=false,priorGuangxin=false,priorBohai=priorGuangxin){
+  const {data,voyageIndex,byPair}=priorBohai?prior:updated;
+  const landing=k=>canalLandings[k]??data.ports[k][0];
   // Never change the current chart while drawing an older priced itinerary.
   const paths=priorGuangxin?{...data.paths,...data.priorGuangxin}:data.paths;
   const original=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
@@ -294,14 +305,17 @@
    }
    // The lower Yangtze is already inked by the Lujiang service when present.
    if(pending.has(trunk))pending.delete('ruxuEast');
+   const ink=root.GameSurveyView?.riverInk?.(paths,pending);
    const ordered=[...pending].sort(([a],[b])=>Number(paths[a][0]==='explore')-Number(paths[b][0]==='explore'));
    for(const [key,{r,v,rev,directed}] of ordered){
      const [kind,ps]=paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
      const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
-     lanes.set(key,parts.map(([medium,points])=>{
+     // Masks and journey availability use full geometry, even if all
+     // visible edges are already drawn by another service.
+     if(parts.some(([mode])=>mode==='river'||mode==='canal'))riverSections.add(key);
+     lanes.set(key,(ink?ink(key,parts,rev):parts).map(([medium,points])=>{
       const sea=medium==='sea'||medium==='explore';
-      if(!sea)riverSections.add(key);
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
        (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
@@ -459,7 +473,7 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,segments,journey,inland,focus,
+  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,priorBohai,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original

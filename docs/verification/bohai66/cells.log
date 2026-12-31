@@ -1,0 +1,21 @@
+port [1143.3125, 364.8125] => [1144.6875, 366.4375] berth [1144.562, 365.438] max bank offset 0.125
+32 dai taiyuan cell intervals 1351 wet spans 1
+37 donghai shanyang cell intervals 818 wet spans 2
+142 shanyang lu cell intervals 329 wet spans 1
+181 changshan zhongshan cell intervals 309 wet spans 1
+322 changshan zhongshan cell intervals 213 wet spans 1
+375 hejian hejian@879,168 cell intervals 320 wet spans 2
+Shared ferries verified 30 dates
+941,165:956,135 wet intervals 411
+956,135:993,155 wet intervals 216
+sea425:993,155:west wet intervals 156
+941,165:992,184 wet intervals 304
+sea425:992,184:west wet intervals 303
+continuous bohai:beihai:sea
+continuous xindu:bohai:sea
+continuous bohai:jinan:sea
+continuous bohai:xiapi:sea
+continuous bohai:danyang:sea
+continuous bohai:jianan:sea
+continuous bohai:nanhai:sea
+continuous bohai:jiaozhi:sea

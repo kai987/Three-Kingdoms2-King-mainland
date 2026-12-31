@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渤海双汊与津渡 · 同视角对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e1c;color:#f5eed9;font:16px/1.6 system-ui}
+main{max-width:1480px;margin:auto;padding:1em 2vw}
+header{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1rem}
+h1{font:600 clamp(22px,3vw,32px)/1.4 serif;margin:0}
+a{color:#ddc18c}nav{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+button{padding:6px 14px;background:#193531;border:1px solid #55766d;color:inherit;font:inherit;cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:#dfc48b;color:#132a25;border-color:#dfc48b}
+button:hover{border-color:#fff}p{margin:0 0 1em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;position:relative}img{display:block;width:100%;border:1px solid #765e37}
+figcaption{position:absolute;top:8px;left:8px;color:white;background:#102321e6;padding:2px 12px;border-left:3px solid #e1c17e}
+footer{display:flex;gap:16px;flex-wrap:wrap;margin-top:1em;font-size:14px}
+@media(max-width:740px){section{grid-template-columns:1fr}figure:last-child{order:-1}button{padding:4px 9px}}
+</style>
+<main>
+<header><h1>渤海双汊与津渡</h1><span id="period"></span></header>
+<nav aria-label="对照区域"></nav>
+<p id="note" aria-live="polite"></p>
+<section>
+<figure><a><img alt=""></a><figcaption>调整前</figcaption></figure>
+<figure><a><img alt=""></a><figcaption>调整后</figcaption></figure>
+</section>
+<footer><a href="bank.html">南岸里程比选</a><a href="after-mobile.jpg">手机横屏模拟</a><a href="after-off.jpg">关闭陆路</a><a href="survey.jpg">分期勘察图</a><a href="transport.geojson">GIS 线位</a></footer>
+</main>
+<script>
+const areas=[
+ ['bohai','渤海双汊','渤海郡的十条常设海运中，北汊通辽西、辽东，南汊通北海等八地。两汊都在入海口换用海线。'],
+ ['changshan','常山北','看河中小岛的西侧。两条道路共用两岸津口，渡船不再停靠小岛。'],
+ ['shanyang','山阳东','山阳至鲁、东海的两条道路改在汇流处以南共渡，过河后再分开。'],
+ ['port','河间港','画面中央是钜鹿至河间的内河港。原来的港标在一格孤岛上，现在接到东南岸的进港路，泊位不变。'],
+ ['north','北汊虚线','看港口以北向东北延伸的细河。共用航段只画一次，虚线之间重新留出了间隙。']
+];
+function show([id,title,text]){
+ document.querySelector('#period').textContent=id==='north'?'279 年 11 月':'184 年 2 月';
+ document.querySelector('#note').textContent=text;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===title));
+ document.querySelectorAll('figure').forEach((f,i)=>{
+  const file=(i?'after-':'before-')+id+'.jpg';
+  f.querySelector('a').href=file;
+  f.querySelector('img').src=file;
+  f.querySelector('img').alt=title+' · '+f.querySelector('figcaption').textContent;
+ });
+}
+for(const a of areas){
+ const b=document.createElement('button');
+ b.textContent=a[1];b.onclick=()=>show(a);document.querySelector('nav').append(b);
+}
+show(areas[0]);
+</script>
+</html>

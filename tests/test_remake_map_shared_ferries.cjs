@@ -5,7 +5,7 @@ for(const name of ['map-corridors','map-registration','map-geography','map-canal
  'map-road-fit','map-bridge-banks','map-bridge-fit','map-fort-sites','map-harbour-data','map-harbours','map-chronology'])require('../game/'+name+'.js');
 for(const name of ['map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-shores','map-survey-view','map-road-survey','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
-const d=GameGISData;
+const d=GameSurveyView.bohai(GameGISData);
 const core=new Map();
 for(const folder of ['campaigns','supplements']){
  for(const path of require('../game/data/'+folder+'/index.json').catalogs){

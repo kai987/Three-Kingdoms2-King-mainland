@@ -347,7 +347,9 @@ def validate(game,state):
         check(set(o)==set('id buyer seller source target node good amount lots cash fee started legs elapsed step wait'.split())
               and o['buyer'] in game.catalog.factions and o['seller'] in game.catalog.factions
               and natural(o['started'],1,state.turn) and natural(o['fee']) and natural(o['cash'])
-              and o['cash']==(0 if o['buyer']==o['seller'] else trade.PRICE[o['good']]*o['amount'])
+              and o['cash'] in ({0} if o['buyer']==o['seller'] else
+                  {((trade.PRICE[o['good']]*rate+50)//100)*o['amount'] for rate in
+                   ((60,80,100,120,150,180,200,220) if 'market' in industry.pool(state) else (100,))})
               and natural(o['step'],0,len(o['legs'])-1) and natural(o['wait'],0,2)
               and o['legs'][-1]['city']==o['target'] and isinstance(o['lots'],list))
         for q in o['lots']:

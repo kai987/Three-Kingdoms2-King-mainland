@@ -20,6 +20,11 @@ def registered(junctions=True):
         interfaces["arcs"].update(delta)
         for key in delta:
             interfaces["curves"].pop(key, None)
+        hebei=OUT.parent/'river64'
+        interfaces['shapes'].update(json.loads((hebei/'shapes.json').read_text()))
+        surface=json.loads((hebei/'surface.json').read_text())
+        for key,values in surface.items():
+            interfaces['surface'][key]=sorted(interfaces['surface'][key]+values)
     return interfaces
 
 
