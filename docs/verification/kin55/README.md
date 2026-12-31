@@ -31,16 +31,18 @@
 
 ## 復算
 
-在專案根目錄執行，需已安裝遊戲依賴和瀏覽器測試套件。對照由相同腳本在 plan.json 指定的基準原始碼上運行。開局只讀資料，無須執行完整戰役。
+在專案根目錄執行，需已安裝遊戲依賴和瀏覽器測試套件。對照由相同腳本在 plan.json 指定的基準原始碼上運行。開局只讀資料，無須執行完整戰役。對照目錄只解壓原始碼時會缺少遊戲資料，也不能直接使用主目錄的原生行軍模組。以下先確認共用資料一致，再連結唯讀輸入，指定 Python 行軍後端。已驗證可逐位元組重建對照。
 
 ```sh
 set -e
 mkdir -p build/kin55
-export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 MARCH_CORE_BACKEND=python
 base=$(python3 -c 'import json; print(json.load(open("docs/verification/kin55/plan.json"))["baseline"])')
-mkdir -p build/kin55/control
-git archive "$base" source | tar -x -C build/kin55/control
-PYTHONPATH=build/kin55/control/source python3 tools/kin55/openings.py >build/kin55/before.jsonl
+control=$(mktemp -d build/kin55/control.XXXXXX)
+git archive "$base" source | tar -x -C "$control"
+git diff --exit-code "$base" HEAD -- game/config game/assets/map-presentation.json
+ln -s "$PWD/game" "$control/game"
+PYTHONPATH="$control/source" python3 tools/kin55/openings.py >build/kin55/before.jsonl
 export PYTHONPATH=source:tests
 python3 tools/kin55/openings.py >build/kin55/after.jsonl
 python3 tools/kin55/compare.py build/kin55/before.jsonl build/kin55/after.jsonl
