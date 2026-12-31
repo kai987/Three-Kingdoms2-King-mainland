@@ -5279,7 +5279,7 @@ function renderObserver(){
  `<p role="status">${winner?battleText(GameI18n.t(faction(winner),'zh-Hant')+'完成天下統一。',GameI18n.t(faction(winner),'ja')+'が天下を統一しました。'):battleText('觀戰已結束。','観戦が終了しました。')}</p>`}
  <div class="actions observer-actions"><button id="observer-city">${battleText('查看城池','都市情報')} · ${escapeHtml(cityName(city.id))}</button></div>
  ${transferDecision(city.id)}
- <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${roadSafetyPanel()}${factionLedger({observer:true})}`;
+ <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${factionLedger({observer:true})}`;
  for(const node of inspector.querySelectorAll('details'))node.open=open.includes(node.id||node.className);
  if(ledgerScroll){
   const ledger=inspector.querySelector('.faction-ledger-scroll');

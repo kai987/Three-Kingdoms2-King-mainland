@@ -1,0 +1,5 @@
+Normal setup payloads with opening_reserves: 0
+Closer age vs high-stat loyal child, equal bond other target
+Leader vs closer age, equal bond leader target
+Higher bond vs leader other target
+No eligible partner leader seek

@@ -78,8 +78,14 @@ for(const key of index.people.keys()){
  const {nodes,links,siblingGroups}=layout(index,key);
  assert.equal(new Set(nodes.map(n=>n.id)).size,nodes.length,key);
  assert.equal(new Set(nodes.map(n=>[n.x,n.y].join())).size,nodes.length);
- const siblings=nodes.filter(n=>n.group==='siblings').sort((a,b)=>b.x-a.x);
- assert.deepEqual(siblingGroups.flatMap(g=>g.children),siblings);
+ const siblings=nodes.filter(n=>n.group==='siblings');
+ const members=siblingGroups.flatMap(g=>g.children);
+ if(siblings.length){
+  assert.deepEqual(members,[...siblings,nodes[0]].sort((a,b)=>a.x-b.x));
+  assert.equal(siblingGroups.filter(g=>g.own).length,1);
+  assert(siblingGroups.find(g=>g.own).children.includes(nodes[0]));
+  for(let i=1;i<members.length;i++)assert(members[i].x-members[i-1].x>=104);
+ }else assert.equal(members.length,0);
  for(const {mother,children} of siblingGroups){
   for(const child of children)assert.equal(index.people.get(child.id).mother,mother?.key);
   if(!mother)assert.equal(children.length,1);
@@ -95,6 +101,29 @@ for(const key of index.people.keys()){
  assert(links.every(e=>e.from!==e.to));
 }
 
+// Switch focus across branches. A younger principal wife's child still
+// precedes an older secondary wife's child. Twins use recorded birth order.
+{
+ const ids=['dad','side','wife','young','older','twin2','twin1','early','baby'];
+ const officers=Object.fromEntries(ids.map(person_id=>[person_id,{person_id}]));
+ const people=ids.map((id,i)=>[id,id,i===1||i===2?'female':'male']);
+ const couples=[{parents:['dad','side'],secondary:true,start:2200},{parents:['dad','wife'],start:2210}];
+ const children={young:{pair:1,birth:2300,birth_phase:2},older:{pair:1,birth:2288},
+  twin2:{pair:1,birth:2300,birth_phase:1,order:2},twin1:{pair:1,birth:2300,birth_phase:1,order:1},
+  early:{pair:0,birth:2260},baby:{pair:0,birth:2305}};
+ const expected=[['older','twin1','twin2','young'],['early','baby']];
+ const index=graph({people,edges:[]},{},{officers,extension:{households:{couples,children}}});
+ for(const id of expected.flat()){
+  const {siblingGroups,origin,nodes}=layout(index,id);
+  assert.equal(origin.x,0);
+  assert.deepEqual(siblingGroups.map(g=>g.children.map(n=>n.id)),expected);
+  const own=siblingGroups.find(g=>g.own);
+  assert.deepEqual(own.parents.map(n=>n.id),['dad',own.mother.key]);
+  assert.deepEqual(siblingGroups.find(g=>!g.own).parents.map(n=>n.id),['dad']);
+  assert.equal(nodes.filter(n=>n.id===id).length,1);
+  assert.equal(own.parents[0].x+own.parents[1].x,own.children[0].x+own.children.at(-1).x);
+ }
+}
 (async()=>{
  const pool={matches:{'clerk-000001':{}},couples:[
   {parents:[7,11],start:2100,ended:{month:2130,reason:'separate'}},
@@ -141,8 +170,8 @@ for(const key of index.people.keys()){
  // Remarriage never retroactively changes maternity. The pending child
  // and the enlisted son must both link back to the original birth record.
  const siblingMothers=id=>layout(g,id).siblingGroups.map(group=>[group.mother?.key,group.children.map(n=>n.id)]);
- assert.deepEqual(siblingMothers(son.key),[['clerk-000001',['clerk-000003']]]);
- assert.deepEqual(siblingMothers('clerk-000003'),[[pid(816),[son.key]]]);
+ for(const id of [son.key,'clerk-000003'])assert.deepEqual(siblingMothers(id),
+  [['clerk-000001',['clerk-000003']],[pid(816),[son.key]]]);
  const tree=layout(g,father.key);
  assert(tree.nodes.some(n=>n.id==='clerk-000004'&&n.row===2));
  assert.equal(tree.nodes.filter(n=>n.id===pid(816)).length,1);

@@ -94,6 +94,7 @@ dialog .command-dialogue{margin:16px 0}
  flex:none;align-items:center;justify-content:flex-start;flex-wrap:nowrap;
  gap:18px;padding:12px 22px;border-bottom:1px solid var(--scene-rule)
 }
+#event-dialog [data-event-countdown]{display:block;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0}
 #event-dialog [data-event-kind] .event-kicker{
  flex:none;font-size:15px;line-height:1.5;margin:0;padding:2px 9px;
  color:#fff4d7;background:#852d20;border:1px solid #ca7850;letter-spacing:.04em

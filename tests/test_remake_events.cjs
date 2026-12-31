@@ -65,7 +65,7 @@ class Modal extends Target{
  constructor(){super();this.open=false;this.html='';this.shows=0;this.closes=0;this.focuses=0;this.buttons=new Map();this.scrollTop=0;}
  set innerHTML(value){
   this.html=value;this.buttons.clear();
-  const controls=['data-event-next','data-event-skip','data-event-visit','data-event-history-filter','data-event-history-close','data-event-history-back','data-language-picker'];
+  const controls=['data-event-countdown','data-event-next','data-event-skip','data-event-visit','data-event-history-filter','data-event-history-close','data-event-history-back','data-language-picker'];
   controls.push(...[...value.matchAll(/data-event-history-entry="\d+"/g)].map(match=>match[0]));
   for(const control of controls)if(value.includes(control))this.buttons.set(`[${control}]`,{onclick:null,focus:()=>{this.focuses++;this.focused=control;}});
  }
@@ -77,12 +77,12 @@ class Modal extends Target{
 function selectHistory(modal,id){modal.querySelector(`[data-event-history-entry="${id}"]`).onclick();}
 function historyFilter(modal,value){modal.querySelector('[data-event-history-filter]').onchange({target:{value}});}
 function visibleHistoryIds(modal){return [...modal.innerHTML.matchAll(/data-event-history-entry="(\d+)"/g)].map(match=>Number(match[1]));}
-function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialogue}={}){
+function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,dialogue}={}){
  const modal=new Modal(),parent=new Target(),doc=new Target(),tasks=[],header={textContent:'',setAttribute(k,v){this[k]=v}},i18n={locale:'zh-Hant',t:value=>value};
  doc.querySelector=selector=>selector==='#event-history'?header:null;parent.open=false;
  let current=view(items),busy=false,preview=false;
  const portraitRequests=[],portraits={entry:id=>id==='person-a'?{path:'/assets/portraits/original/001.png'}:null,html(id,name){portraitRequests.push([id,name]);return `<span data-portrait-person="${id}"><img src="/assets/portraits/original/001.png"></span>`;}};
- const events=create({document:doc,modal,parentDialog:parent,i18n,dialogue,portraits:providedPortraits||portraits,originalUI,onVisit,getView:()=>current,isBusy:()=>busy,isPreview:()=>preview,schedule:fn=>tasks.push(fn)});
+ const events=create({clock,document:doc,modal,parentDialog:parent,i18n,dialogue,portraits:providedPortraits||portraits,originalUI,onVisit,getView:()=>current,isBusy:()=>busy,isPreview:()=>preview,schedule:fn=>tasks.push(fn)});
  const drain=()=>{let guard=0;while(tasks.length){assert(guard++<20,'No polling loop while modal/busy');tasks.shift()();}};
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
@@ -601,6 +601,41 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  for(const event of campaignRows.slice(3)){
   assert(!validEvent({...event,person_ids:event.person_ids.slice(1)}));
   assert(!validEvent({...event,person_ids:[...event.person_ids,'other']}));
+ }
+ {
+  let now=0;
+  const pending=new Map();
+  const clock={performance:{now:()=>now},setTimeout(fn,delay){pending.set(fn,now+delay);return fn;},clearTimeout(fn){pending.delete(fn);}};
+  function elapse(ms){
+   now+=ms;
+   for(const [fn,at] of [...pending])if(at<=now){pending.delete(fn);fn();}
+  }
+  const f=fixture([],{clock}),v=view(campaignRows.slice(0,2));
+  v.game.player='observer';
+  f.setView(v);f.parent.open=true;f.events.observe(v,{newGame:true});f.drain();
+  elapse(12000);assert.equal(pending.size,0);
+  f.parent.open=false;f.parent.emit('close');f.drain();
+  const label=()=>f.modal.querySelector('[data-event-countdown]')?.textContent;
+  assert.equal(label(),'10 秒後下一則');
+  elapse(3500);assert.equal(label(),'7 秒後下一則');
+  f.i18n.locale='ja';f.doc.emit('game-language-change');
+  assert.equal(label(),'7秒後に次へ');assert.equal(pending.size,1);
+  elapse(6499);assert.deepEqual(f.events.snapshot().active,[1]);
+  elapse(1);assert.deepEqual(f.events.snapshot().active,[2]);
+  assert.equal(label(),'10秒後に閉じる');
+  elapse(9999);assert(f.modal.open);elapse(1);assert(!f.modal.open);assert.equal(pending.size,0);
+  assert(f.events.history());selectHistory(f.modal,1);
+  elapse(11000);assert(f.modal.open);assert.equal(label(),undefined);
+  f.events.clear();f.events.observe(v,{newGame:true});f.drain();
+  elapse(9000);
+  const stale=[...pending.keys()][0];
+  f.modal.querySelector('[data-event-next]').onclick();stale();elapse(1000);
+  assert.equal(label(),'9秒後に閉じる');assert.equal(pending.size,1);
+  f.modal.querySelector('[data-event-next]').onclick();assert.equal(pending.size,0);
+  f.events.observe(v,{newGame:true});f.drain();f.events.observe(v,{baseline:true});assert.equal(pending.size,0);
+  f.events.observe(view(campaignRows),{newGame:true});f.drain();
+  assert(f.modal.open);assert.equal(label(),undefined);assert.equal(pending.size,0);
+  f.events.observe(v,{newGame:true});f.drain();f.events.dispose();assert.equal(pending.size,0);
  }
  const campaignView=view(campaignRows),campaignBefore=JSON.stringify(campaignView),campaignPlayback=fixture();
  campaignPlayback.setView(campaignView);

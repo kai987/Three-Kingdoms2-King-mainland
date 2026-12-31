@@ -1,0 +1,8 @@
+{
+ "base":"91271b77e4f94b99679124b63c7a6ea7136ef25f",
+ "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+ "branch":"codex/kin44",
+ "criteria":["Observer only: 10 seconds from showing each automatic batch, no leftover timers after close/reset, no countdown on history or player events; remove observer supply button while preserving the player action.",
+ "One card per focus, rank mothers by marital status, birth time within each branch, preserve actual parentage, no duplicate caption for focus mother. Validate historical and campaign views.",
+ "Verify opening reserve defaults and actual AI marriage tie-breakers without changing economic and AI rules. Diagnose three marked positions from actual map geometry; compare shared boundaries with the centreline, tolerance 1/32 game unit, leave original geography untouched."]
+}
