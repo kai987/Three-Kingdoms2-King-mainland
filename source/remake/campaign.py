@@ -1244,6 +1244,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         history_arc.finish(self,state)
         if state.phase == 'finished':
             return
+        if 'households' in state.extension:
+            from . import family_ai
+            family_ai.clerk_orders(self, state, execute=True)
         if 'domestic' in state.extension:
             from .domestic import finish_faction_turn
             finish_faction_turn(self,state,state.player)

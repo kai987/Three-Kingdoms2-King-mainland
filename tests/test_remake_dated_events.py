@@ -50,8 +50,13 @@ class HefeiTests(unittest.TestCase):
             state.month = m
             dated_events.process(game, state)
             self.assertNotIn('hefei', self.ledger)
+            if m == 4:
+                from remake import history_arc
+                scene = next(s for s in history_arc._due(game, state) if s.key=='sunce')
+                history_arc._resolve(game, state, scene, history_arc._options(game, state, scene))
+                self.assertFalse(state.officers[556].alive)
             self.assertIn('hefei', historical_campaigns.reserved_sortie_targets(game,state,'wu'))
-            self.assertEqual(self.target.owner, 'neutral')
+            self.assertEqual(self.target.owner, 'wu' if m<4 else 'neutral')
         state.month, state.turn = 10, 28
         with patch.object(dated_events, '_hefei_posting', wraps=dated_events._hefei_posting) as appoint:
             dated_events.process(game, state)
@@ -70,12 +75,40 @@ class HefeiTests(unittest.TestCase):
         with patch.dict(self.ledger,hefei='invalid'), self.assertRaises(ValueError):
             dated_events.validate_state(game,state)
 
+    def test_survival_and_city_control_take_priority(self):
+        from remake import history_arc
+        for life in ('historical','none'):
+            state = deepcopy(self.state)
+            state.month, state.turn = 4, 10
+            scene = next(s for s in history_arc._due(self.game, state) if s.key=='sunce')
+            if life=='none':
+                state.extension['lifespan']='none'
+                self.assertIsNone(history_arc._options(self.game,state,scene))
+            else:
+                history_arc._resolve(self.game,state,scene,None)
+            state.month, state.turn = 10, 28
+            dated_events.process(self.game,state)
+            self.assertTrue(state.officers[556].alive)
+            self.assertEqual(state.cities['hefei'].owner,'wu')
+            self.assertIn(self.person,state.cities['runan'].roster.officer_ids)
+        for name in ('occupied','garrison'):
+            state = deepcopy(self.state)
+            target = state.cities['hefei']
+            if name == 'occupied':
+                target.owner = 'wei'
+            else:
+                target.roster.officer_ids.append(552)
+            dated_events.release_hefei(self.game,state)
+            self.assertNotEqual(target.owner,'neutral')
+
     def test_no_forced_conquest_recall_or_second_attempt(self):
-        for reason in ('occupied','deployed','dead','posted','besieged','moved','successor'):
+        for reason in ('survived','occupied','deployed','dead','posted','besieged','moved','successor'):
             with self.subTest(reason=reason):
                 state = deepcopy(self.state)
                 state.month, state.turn = 10, 28
                 target = state.cities['hefei']
+                target.owner = 'neutral'
+                state.officers[556].alive = reason == 'survived'
                 if reason == 'occupied':
                     target.owner = 'wu'
                 if reason == 'dead':

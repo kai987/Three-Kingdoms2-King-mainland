@@ -931,7 +931,10 @@
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });
-  group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+  group.innerHTML=`<defs><mask id="realm-channel-cut" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="8192" height="8192">
+    <rect x="-4096" y="-4096" width="8192" height="8192" fill="white"/>
+    <path d="${covered}" stroke="black" stroke-width=".26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   </mask><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
    </pattern><path id="realm-border" d="${solid}" vector-effect="non-scaling-stroke"/></defs>
    <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}${hits.join('')}

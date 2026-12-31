@@ -160,8 +160,8 @@ class HistoricalScenarioTests(unittest.TestCase):
         liu_fu = game.catalog.ids['san14-candidate-0956']
         preview = session.preview_city('mainland200-01', 'hefei')['city']
         self.assertIsNone(preview['governor'])
-        self.assertEqual(preview['owner'], 'neutral')
-        self.assertIn('孫策', preview['owner_name'])
+        self.assertEqual(preview['owner'], 'wu')
+        self.assertEqual(preview['owner_name'], game.catalog.factions['wu']['name'])
         self.assertEqual(preview['officers'], [])
         self.assertIn(liu_fu, game.state.cities['runan'].roster.officer_ids)
 

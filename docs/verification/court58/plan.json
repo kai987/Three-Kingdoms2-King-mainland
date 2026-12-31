@@ -1,0 +1,11 @@
+{
+ "baseline":"dbc303c61f9931bb63be08f9c14a08b299c09928",
+ "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+ "branch":"codex/kin44","seed":2026,
+ "inputs":["kin53/borders.txt","kin54/options.json","kin57/after.jsonl","river-ink/spans.tsv"],
+ "checks":["200-01 core and world: Sun Ce owns Hefei until death, no transfer on survival, no overwrite of occupied city, one Liu Fu posting",
+ "All 30 epochs: repair the 3 contacts and inspect other junctions; no GIS water, coast or shipping edits, shared arcs reversed, yellow river runs within 1/32 unit, no new invalid polygons",
+ "1% rate round trips, forecast agrees with settlement, preview does not post, 3-month guard and relief preserved",
+ "Marriage: maintain kin rules and fiscal floor, rank legal candidates, age 17 generated clerk priority and proposals, no double debit, read-only previews",
+ "Compare opening state in all 60 cases, report unpaired cases and targeted regression results"]
+}

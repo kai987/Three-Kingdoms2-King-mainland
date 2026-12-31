@@ -4,7 +4,7 @@ from dataclasses import replace
 from functools import lru_cache
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, consort_limits, diplomacy,
-               family_portraits as art, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
+               family_portraits as art, diplomatic_terms as prices, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
 from .name_book import GIVEN, child_name, surname as _surname
 from .officers import initialize_officer
 from .strategy import check, check_keys
@@ -768,7 +768,8 @@ def order(game, state, home, data):
     foreign = b is not None and a['owner'] != b['owner']
     check(('offer' in data) == foreign)
     if foreign:
-        check(a.get('dynasty') and home.gold >= COSTS['treaty'])
+        check(a.get('dynasty'))
+        charge = wedding_charge(state, home, COSTS['treaty'])
         # Either side can be the reigning husband. Never turn a primary offer
         # into a secondary marriage when his household has changed.
         husband = b if a['female'] else a
@@ -781,7 +782,7 @@ def order(game, state, home, data):
         if result is None:
             game._note(state, f'聯姻交涉遭拒 · {a["name"]} · {b["name"]} · 聘禮未交割')
             return
-        home.gold -= COSTS['treaty']
+        prices.wedding_debit(state, home, charge)
         # Children reside with the receiving court. Keep both original signatories.
         pair = (b, a) if data['offer']['direction'] == 'send' else (a, b)
         _couple(game, state, *pair, 'internal' if b.get('recruit') else 'treaty', secondary)
@@ -797,14 +798,23 @@ def order(game, state, home, data):
 COSTS = dict(internal=40, seek=120, treaty=100)
 
 
-def _marry(game, state, home, a, b, secondary, *, locations=None):
+def wedding_charge(state, home, fee, *, use_grain=False):
+    if not use_grain and home.gold >= fee:
+        return 'gold', fee
+    from . import transport_capacity
+    amount = prices.wedding_grain(fee)
+    check(transport_capacity.current_grain(state, home) >= amount)
+    return 'grain', amount
+
+
+def _marry(game, state, home, a, b, secondary, *, locations=None, use_grain=False):
     check(not a.get('pool_only'))
     if b and b.get('pool_only'):
         check(b['owner']==a['owner'] and _compatible(a,b))
     check(b is None or a['owner'] == b['owner'])
     kind = 'seek' if b is None else 'internal'
     cost = COSTS[kind]
-    check(home.gold >= cost)
+    charge = wedding_charge(state, home, cost, use_grain=use_grain)
     if kind == 'seek':
         offer = _seek_offer(game, state, home, a)
         if offer is None:
@@ -818,7 +828,7 @@ def _marry(game, state, home, a, b, secondary, *, locations=None):
     elif b.get('pool_only'):
         clerk_pool.spouse(game, state, home, b)
     _couple(game,state,a,b,kind,secondary,locations=locations)
-    home.gold -= cost
+    prices.wedding_debit(state, home, charge)
 
 
 def abilities(seed, pair):
@@ -1134,8 +1144,11 @@ def view(game, state):
             p.update(previous=previous[p['key']], children=births[p['key']])
     # Display only. Child and action references always address the original pair index.
     families.sort(key=lambda row: row.get('opening_date', float('inf')))
+    from . import family_ai
+    terms = treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile)
+    proposals = family_ai.clerk_orders(game, state, candidates=candidates, stock=terms['land'])
     return dict(**social, candidates=candidates, families=families, members=members,
-                negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile),
+                negotiation=terms, proposals=proposals,
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, recovery=RECOVERY, loss_month=LOSS_MONTH,
                 multiple_denominator=MULTIPLE_DENOMINATOR, birth_affinity=BIRTH_AFFINITY,
                 consort_loyalty=CONSORT_LOYALTY)

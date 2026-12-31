@@ -2,7 +2,7 @@
 from . import command_books, fiscal, industry, mining, payroll, strategy
 from .errors import GameError
 
-CAPS = (0, 2, 5, 8)
+CAPS = range(9)
 CREWS = (200, 600, 1200)
 CENSUS = 20
 # Dates below the year are scenario conventions. Only open the local decision
@@ -118,7 +118,7 @@ def decide(state,city,row,key,adopt):
         else:
             p.update(land=min(100,p['land']),household=min(100,p['household']),
                      service=min(2,p['service']))
-        if p['service']!=8:
+        if p['service']<=5:
             row['mobilized'] = 0
         if max(p['land'],p['household'])<=100:
             row['war'] = 0
@@ -341,7 +341,7 @@ def plan(game,state):
 def validate(state,key,row,stage,check,now):
     nat = industry.natural
     s = row['shift']
-    check(nat(row['mobilized'],0,3) and bool(row['mobilized'])==(row['policy']['service']==8))
+    check(nat(row['mobilized'],0,3) and bool(row['mobilized'])==(row['policy']['service']>5))
     check(type(s) is dict and nat(row['days']) and row['days']%10==0
           and nat(row['hungry'],0,2) and nat(row['unpaid']))
     if s:

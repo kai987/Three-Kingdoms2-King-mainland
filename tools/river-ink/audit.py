@@ -10,7 +10,8 @@ from shapely import LineString
 sys.path.insert(0, 'tools/shore')
 from terrain import read, OUT
 
-from contacts import matches, registered, REPORT as dest
+from contacts import matches, registered
+dest = OUT.parent/'court58'
 atlas, data, edition = map(read, ('survey', 'gis-data', 'shores'))
 ink = edition.pop('riverStrokes')
 assert edition.pop('service') == json.loads((OUT/'passage.json').read_text())

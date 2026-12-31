@@ -203,6 +203,11 @@ class CampaignSession:
         if self.game.state:
             from .march_preview import map_road_status
             state = self.game.state
+            if state.phase == 'city' and 'households' in state.extension:
+                from . import family_ai
+                proposals = family_ai.clerk_orders(self.game, state)
+                if proposals:
+                    result['catalog']['marriage_advice'] = proposals
             result['catalog']['map_road_status'] = map_road_status(
                 self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
             from . import road_disasters, seismic_belts, seismic_field, regional_hazards, historical_disasters

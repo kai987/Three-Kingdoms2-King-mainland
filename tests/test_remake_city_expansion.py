@@ -105,7 +105,11 @@ class CityExpansionTests(unittest.TestCase):
                     original['initial_city_resources'][city]['reserves'] -= troops
                 for field in ('initial_city_resources', 'city_income'):
                     self.assertEqual({key: catalog.data[field][key] for key in legacy}, original[field])
-                self.assertEqual({key: state.cities[key].owner for key in expected}, plan['owners'])
+                owners = dict(plan['owners'])
+                if scenario == 'mainland200-01':
+                    # san14_opening_posts applies the reviewed Guandu ownership at load.
+                    owners['hefei'] = 'wu'
+                self.assertEqual({key: state.cities[key].owner for key in expected}, owners)
                 for city in ('donglai', 'langya', 'taishan', 'xuantu'):
                     self.assertEqual(catalog.data['initial_city_resources'][city], plan['resources'][city])
                     if note := plan.get('opening_notes', {}).get(city):
@@ -157,7 +161,7 @@ class CityExpansionTests(unittest.TestCase):
 
     def test_primary_source_garrisons_and_late_ownership(self):
         guandu = self.start('mainland200-01')
-        self.assertEqual(guandu.state.cities['hefei'].owner, 'neutral')
+        self.assertEqual(guandu.state.cities['hefei'].owner, 'wu')
         self.assertEqual(guandu.state.cities['hefei'].roster.officer_ids, [])
         liu_fu = guandu.catalog.ids['san14-candidate-0956']
         self.assertEqual(guandu.state.officers[liu_fu].faction_id, 'wei')

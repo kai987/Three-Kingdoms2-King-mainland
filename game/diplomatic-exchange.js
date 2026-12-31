@@ -26,11 +26,19 @@
  const releaseText=(n,t)=>n?t('撤防超額 '+n+' 人，低忠誠武將轉在野，所部轉預備兵。','退避枠超過 '+n+'名。低忠誠の武将は在野となり兵は予備兵へ。'):'';
  const riskText=t=>t('未達必成價，願冒險交涉。遭拒仍消耗命令書。','確約額未満で交渉する。断られても命令書を消費します。');
  const poolText=t=>t('全勢力調集金、糧、寶（先用本城，割讓城除外）','全都市の金・兵糧・宝を使用（本城優先、割譲都市を除く）');
- function available(cities,home,offer,fee){
+ function weddingCost(stock,fee,units){
+  const grain=stock.gold<fee;
+  const kind=grain?'grain':'gold',amount=grain?fee*units.grain/units.gold:fee;
+  return {kind,amount,poor:stock[kind]<amount,text:amount+(grain?' 糧':' 金')};
+ }
+ function available(cities,home,offer,fee,units){
   const amounts={gold:0,grain:0,treasure:0};
   const keys=offer.pool?Object.keys(cities).filter(k=>!offer.cities.includes(k)):[home];
   for(const k of keys)for(const kind of resources)amounts[kind]+=cities[k][kind];
-  if(keys.includes(home))amounts.gold-=fee;
+  if(keys.includes(home)&&fee){
+   const {kind,amount}=weddingCost(cities[home],fee,units);
+   amounts[kind]-=amount;
+  }
   return amounts;
  }
  function guide(t,points,units,land,selected){
@@ -308,7 +316,7 @@
     data.spouses=[a?.key,b?.key];data.secondary=!!(a?.wife||b?.wife);
     const names=rows=>rows.map(x=>[x.key,translate(x.name)+' · '+x.age+' · '+city(x.city)]);
     choices.innerHTML=field('first',t('我方宗室','自勢力の一門'),names(local),a?.key)+field('second',t('對方宗室','相手の一門'),names(foreign),b?.key)+
-     '<p>'+(!a||!b?t('暫無合適配對','該当する組み合わせがありません'):t(data.secondary?'納妾聯姻':'正妻聯姻',data.secondary?'側室':'正室')+t(' · 雙方留任，另付 ',' · 所属維持、別途 ')+q.wedding_fee+' 金')+'</p>';
+     '<p>'+(!a||!b?t('暫無合適配對','該当する組み合わせがありません'):t(data.secondary?'納妾聯姻':'正妻聯姻',data.secondary?'側室':'正室')+t(' · 雙方留任，另付 ',' · 所属維持、別途 ')+'<span data-marriage-cost></span>')+'</p>';
    }
   }
   function update(){
@@ -337,8 +345,10 @@
     if(incoming>seat.room+Number(officer?.city===seats[i]))message=t('交割城安置名額不足','受渡都市の受入枠が不足しています');
     if(wed&&obj.officer!==null&&data.spouses.includes(obj.officer))message=t('聯姻者須留任','婚姻当事者の移籍はできません');
     const fee=!i&&wed?q.wedding_fee:0;
-    if(seat.gold<fee)message=t('交割城不足以支付聯姻費','受渡都市の婚姻費用が不足しています');
-    const stock=available(cities,seats[i],obj,fee);
+    const charge=weddingCost(seat,fee,q.units);
+    if(fee&&choices.querySelector('[data-marriage-cost]'))choices.querySelector('[data-marriage-cost]').textContent=charge.text;
+    if(charge.poor)message=t('交割城不足以支付聯姻費','受渡都市の婚姻費用が不足しています');
+    const stock=available(cities,seats[i],obj,fee,q.units);
     for(const k of resources){
      const input=first(side+'-'+k),unit=q.units[k],net=stock[k];
      const limit=Math.floor(Math.min(net,balances[1-i][k+'_room'])/unit)*unit;
@@ -410,11 +420,11 @@
   return [tr(party?.display_name||party?.name||p.target),t(...labels[p.pact]),
    p.pact.includes('alliance')?board.turns+' 旬':'',
    p.spouses.length?[...p.spouses.map(k=>tr(root.GameStrategy.familyCandidate(view,k).name)),
-    p.secondary?t('納妾','側室'):t('正妻','正室'),board.wedding_fee+' 金'].join(' · '):'',
+    p.secondary?t('納妾','側室'):t('正妻','正室'),weddingCost(board.owners[view.game.player].cities[retained(board.owners[view.game.player].cities,p.give.cities,p.city)],board.wedding_fee,board.units).text].join(' · '):'',
    p.attack_city?city(p.attack_city):'',detail('give',view.game.player,p.city),detail('take',p.target,p.partner_city),
    p.risk?riskText(t):''].filter(Boolean).join(' ／ ');
  }
- const api={mount,territories,confirm,chance,guide,riskText,political,releaseText,maxima,poolText,available};
+ const api={mount,territories,confirm,chance,guide,riskText,political,releaseText,maxima,poolText,available,weddingCost};
  root.GameExchange=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

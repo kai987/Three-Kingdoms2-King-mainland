@@ -52,7 +52,7 @@ const dir='docs/verification/river-ink/';
   console.log('preview',normal);
   assert(normal.solid&&normal.sections&&normal.paired);
   assert.equal(normal.bank,'none');
-  assert.equal(normal.shared[0],'none');
+  assert.notEqual(normal.shared[0],'none');
   assert.equal(normal.lane[1],'1.2px, 3.4px');
   await page.evaluate(()=>{
    document.querySelector('#stage').dataset.network='true';
@@ -72,7 +72,7 @@ const dir='docs/verification/river-ink/';
   },normal);
   const ice=await inspect();
   assert.equal(ice.lane[1],'1.2px, 5.6px');
-  assert.equal(ice.shared[0],'none');
+  assert.notEqual(ice.shared[0],'none');
   await page.evaluate(()=>delete document.querySelector('[data-river-reach="1089,406:1145,427"]').dataset.iceState);
   await frame('overview',1259,541,6);
   await frame('yalu',1363,297,33);

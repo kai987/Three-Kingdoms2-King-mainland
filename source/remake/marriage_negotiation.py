@@ -190,8 +190,11 @@ def quote(game, state, candidates, away, fee, hostile):
         if city.id not in cities:
             record = cities[city.id] = dict(room=cap - game._city_occupancy(state, city))
             if owner == player:
-                record.update(treasure=land[city.id]['treasure'], can_pay=city.gold >= fee,
-                              gold=max(0, city.gold - fee), grain=land[city.id]['grain'],
+                stock = land[city.id]
+                currency, amount = prices.wedding_cost(stock, fee)
+                record.update(treasure=stock['treasure'], can_pay=stock[currency] >= amount,
+                              gold=max(0, city.gold - (fee if currency == 'gold' else 0)),
+                              grain=max(0, stock['grain'] - (amount if currency == 'grain' else 0)),
                               items=list(_inventory(game, state, city, away)))
             else:
                 record.update(treasure=treasures.CITY_CAP-treasures.count(state, city.id),

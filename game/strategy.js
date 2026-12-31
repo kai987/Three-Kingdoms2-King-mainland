@@ -5,6 +5,20 @@
  const workBooks = new WeakMap();
  // Family-only residents have no officer entry. Keep confirmation data with this view only.
  const familyChoices=new WeakMap(),familyBooks=new WeakMap();
+ function marriageTermsFor(view){return familyBooks.get(view)?.negotiation;}
+ function marriageAdvice(rows,t,city){
+  if(!rows?.length)return '';
+  const waiting=rows.filter(r=>r.reason==='funds').length;
+  const reason={partner:t('暫無合法人選','候補なし'),funds:t('預留俸糧後金糧不足，下旬再議','俸給確保後の金・兵糧不足。次旬に再検討'),
+   books:t('命令書不足，下旬再議','命令書不足。次旬に再検討'),ready:t('本旬結束時安排','今旬の終了時に実施')};
+  return '<details class="marriage-advice"><summary>'+t('婚配提案','縁組の提案')+' · '+rows.length+
+   (waiting?'　'+t('金糧不足 ','金・兵糧不足 ')+waiting:'')+'</summary><p>'+
+   t('年滿 17 歲的未婚女文吏，旬末自動配婚。每次消耗一張命令書。','17歳以上の未婚の女性文官を旬末に自動で縁組します。1件ごとに命令書1枚を使います。')+'</p>'+
+   rows.map(r=>'<p>'+escape(r.woman)+(r.man?' × '+escape(r.man)+' · '+(r.secondary?t('側室','側室'):t('正妻','正室'))+
+    '<br>'+t('子女五維預估 ','子の能力合計予測 ')+r.expected+' · '+escape(city(r.city))+' · '+
+    (r.reason==='funds'?r.gold+t(' 金或 ',' 金または ')+r.grain+' 糧':r.use_grain?r.grain+' 糧':r.gold+' 金'):'')+
+    '<br>'+reason[r.reason]+'</p>').join('')+'</details>';
+ }
  function familyCandidate(view,ref){return familyChoices.get(view)?.get(ref);}
  function fronts(grain, army) {
   const byCity = new Map(grain.rows.map(row => [row.id, {...row, military:army.cities[row.id], arrivals:[]}]));
@@ -661,7 +675,7 @@
   }
   panel.hidden=false;
   if(!own.can_pay){
-   panel.textContent=city(a.city)+' · '+t('不足 100 金支付聯姻費。','外交婚の費用100金が足りません。');
+   panel.textContent=city(a.city)+' · '+t('金糧不足以支付聯姻費。','外交婚の金・兵糧が足りません。');
    submit.disabled=true;
    return;
   }
@@ -678,7 +692,7 @@
    const risk=panel.querySelector('[name=offer-risk]');
    if(event?.target!==risk)risk.checked=false;
    const offer=readOffer(panel);
-   const stock=root.GameExchange.available(q.land,a.city,offer,q.fee);
+   const stock=root.GameExchange.available(q.land,a.city,offer,q.fee,q);
    for(const label of fields.querySelectorAll('[data-stock]')){
     const key=label.dataset.stock,step=q[key]||1;
     const max=Math.floor(Math.min(stock[key],other[key])/step)*step;
@@ -943,7 +957,7 @@
    const own=ownMatches(ctx);
    const seats=Object.entries(game.cities).filter(([,c])=>c.owner===game.player).map(([k,c])=>[k,city(k)+' · '+c.gold+' 金']);
    return '<h3>'+t('本勢力婚配','自勢力の縁組')+'</h3>'+
-    familyRules(t,book)+
+    marriageAdvice(book.proposals,t,city)+familyRules(t,book)+
     (own.length?'<fieldset class="family-arrange">'+
      field(t('名分','区分'),select('union',[
       ...(own.some(p=>!p.wife)?[['primary',t('婚配','縁組')]]:[]),
@@ -988,9 +1002,11 @@
     const pair=[a,b].filter(Boolean);
     const seat=host.querySelector('[data-family-seat]');
     const cost=method.value==='seek'?120:method.value==='internal'?40:book.negotiation.fee;
-    const poor=a&&game.cities[a.city].gold<cost;
-    seat.textContent=a?t('支出城池 ','費用負担都市 ')+ctx.city(a.city)+' · '+game.cities[a.city].gold+' 金　'+t('費用 ','費用 ')+cost+' 金'+
-     (poor?t('（金不足）','（資金不足）'):''):'';
+    const charge=a&&root.GameExchange.weddingCost(book.negotiation.land[a.city],cost,book.negotiation);
+    const poor=charge?.poor;
+    seat.textContent=a?t('支出城池 ','費用負担都市 ')+ctx.city(a.city)+' · '+game.cities[a.city].gold+' 金 · '+
+     book.negotiation.land[a.city].grain+t(' 可用糧　費用 ',' 使用可能兵糧　費用 ')+charge.text+
+     (poor?t('（金糧不足）','（金・兵糧不足）'):''):'';
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
      const o=game.officers[p.key],values=matchValues(game,p);
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
@@ -1496,8 +1512,11 @@
    const scopes=[['city',t('本城','この都市')]];
    if(district)scopes.push(['district',t('所屬軍團','所属軍団')+' × '+district.members.length]);
    scopes.push(['realm',t('全勢力領地','全領地')]);
-   const rate=(name,title,war)=>field(title,select(name,(war?[0,75,100,125]:[0,75,100]).map(n=>
-    [n,({0:t('蠲免','免除'),75:t('輕徵','軽減'),100:t('常額','通常'),125:t('戰時','戦時')})[n]+' '+n+'%']),p[name]));
+   const rate=(name,title,max)=>{
+    const attrs=' min="0" max="'+max+'" step="1" value="'+p[name]+'"';
+    return '<div class="levy-rate"><label>'+title+' <input type="number" inputmode="numeric" required name="'+name+'"'+attrs+'> %</label>'+
+     '<input type="range" data-rate="'+name+'" aria-label="'+title+'"'+attrs+'></div>';
+   };
    const line=(title,read)=>'<tr><th>'+title+'</th><td>'+read(q)+'</td><td>'+(last.month?read(last):'—')+'</td></tr>';
    const money=x=>x.cash+' 金'+(x.silk?' ＋ '+x.silk+t(' 帛',' 絹'):'');
    return '<h3>'+escape(city(id))+' · '+t('賦役簿','賦役台帳')+'　'+(q.front?t('前線','前線'):t('腹地','後方'))+
@@ -1519,13 +1538,13 @@
     line(t('應調／市稅','戸調／市税'),x=>x.due+' / '+x.tax)+line(t('合計實收','受取合計'),money)+'</tbody></table>'+
     '<p class="small">'+t('按已發布政令及當前收成試算。扣除民食與屯田官得後，僅調整實耕定額。','発布済みの令と現状の収穫で試算。民の食糧と屯田の官収分を除き、実耕分だけを調整します。')+'</p>'+
     '<fieldset data-levy><legend>'+t('下月政令','来月の政令')+'</legend>'+field(t('範圍','範囲'),select('scope',scopes,'city'))+
-    rate('land',t('田租','田租'),extra)+rate('household',t('戶調','戸調'),true)+
-    (pool.stage>=3?field(t('每旬役額','毎旬の徭役枠'),select('service',[[0,t('全雇工','全員雇用')],[2,'2%'],[5,'5%'],[8,t('前線 8%','前線 8%')]],p.service)):'')+
+    rate('land',t('田租','田租'),extra?125:100)+rate('household',t('戶調','戸調'),125)+
+    (pool.stage>=3?rate('service',t('每旬役額','毎旬の徭役枠'),8):'')+
     (extra?field(t('以帛抵金','絹で代納'),select('cloth',[[0,t('不折納','なし')],[1,t('至多一批','最大1組')],[2,t('至多兩批','最大2組')]],p.cloth))+
      field(t('遇災蠲免','災害減免'),select('relief',[[0,t('關','なし')],[1,t('自動','自動')]],Number(p.relief))):'')+
     '<output class="small" aria-live="polite"></output>'+button('levy',t('發布政令 · 一令','発布・命令書1枚'))+'</fieldset>'+
     serviceLedger(t,row,q,labor,pool.stage)+
-    '<p class="small">'+t('田租與戶調每三個月只能上調一次，每次一檔。戰時限無欠糧的前線，最長三個月。','引き上げは3か月に1度、1段階まで。戦時の増徴は借糧のない前線で最長3か月。')+
+    '<p class="small">'+t('田租與戶調每三個月只能上調一次，每次最多升至下一檔（75、100、125%）。戰時限無欠糧的前線，最長三個月。','引き上げは3か月に1度、次の区切り（75・100・125%）まで。戦時の増徴は借糧のない前線で最長3か月。')+
     (row.war?t('　戰時剩餘 ','　戦時残り ')+row.war+t(' 月','か月'):'')+'</p>'+
     (extra?'<p class="small">'+t('戰時田租超額向民廩借，至多借半，次月起分三月還。災情二級輕租，三級免租減調。產帛地每批需織戶 50 人、抵 30 金。','戦時の田租超過分は民間備蓄の半分まで借り、翌月から3か月で返済。災害2で軽減、3で田租免除・戸調軽減。絹産地では織工50人で1組、30金を代納。')+'</p>':'');
   },
@@ -1534,39 +1553,61 @@
    const keys=Object.keys(pool.cities).filter(k=>pool.cities[k].owner===game.player);
    const district=Object.values(game.extension.strategy_council.districts||{}).find(v=>v.members.includes(id));
    const publish=form.querySelector('[data-order=levy]'),notice=form.querySelector('output');
-   const steps=[0,75,100,125];
+   const numbers=[...form.querySelectorAll('input[type=number]')];
    function update(){
+    const invalid=numbers.find(field=>!field.validity.valid);
+    if(invalid){
+     publish.disabled=true;
+     notice.textContent=t('請輸入整數，範圍 ','整数を入力してください　')+'0–'+invalid.max+'%';
+     return;
+    }
     const {scope,policy:p}=panels.taxation.order(ctx,'levy',form);
     const members=scope==='realm'?keys:scope==='district'?district.members:[id];
-    let grain=0,cash=0,silk=0,loan=0,paid=0,rebate=0,changes=0;
-    function block(reason){notice.textContent=reason;publish.disabled=true;}
+    let grain=0,cash=0,silk=0,loan=0,paid=0,rebate=0,changes=0,rent=0,house=0,market=0,workers=0;
+    let problem='';
+    function block(reason){if(!problem)problem=reason;}
     for(const k of members){
      const row=pool.cities[k],old=row.policy;
      const {assessment:q,levy_choices:choices}=catalog.city_development.cities[k];
      if(Object.keys(p).some(field=>old[field]!==p[field])){
       changes++;
-      if(p.service>old.service&&(row.history.at(-1)?.heavy||(p.service===8&&(!q.front||row.debt.principal))))
-       return block(city(k)+t(' · 重役後不得增役，8% 限無欠糧前線',' · 重役後の増役は禁止、8%は借糧のない前線限定'));
-      if(Math.max(p.land,p.household)===125&&(!q.front||row.debt.principal||row.history?.at(-1)?.heavy))
-       return block(city(k)+t(' · 僅無欠糧的前線可加徵',' · 借糧のない前線だけが増徴できます'));
+      if(p.service>old.service&&(row.history.at(-1)?.heavy||(p.service>5&&(!q.front||row.debt.principal))))
+       block(city(k)+t(' · 重役後不得增役，超過 5% 限無欠糧前線',' · 重役後の増役は禁止、5%超は借糧のない前線限定'));
+      if(Math.max(p.land,p.household)>100&&(!q.front||row.debt.principal||row.history?.at(-1)?.heavy))
+       block(city(k)+t(' · 僅無欠糧的前線可加徵',' · 借糧のない前線だけが増徴できます'));
       for(const name of ['land','household']){
-       const up=steps.indexOf(p[name])-steps.indexOf(old[name]);
-       if(up>1||(up>0&&pool.month-row.raised<3))
-        return block(city(k)+t(' · 每三個月只能上調一檔',' · 引き上げは3か月に1段階までです'));
+       const before=old[name],ceiling=before<75?75:before<100?100:125;
+       if(p[name]>ceiling||(p[name]>before&&pool.month-row.raised<3))
+        block(city(k)+t(' · 每三個月只能上調一檔',' · 引き上げは3か月に1段階までです'));
       }
      }
-     const [rentCap,houseCap]=choices.limits[Number(p.relief)];
-     const [net,kept,borrow,repay]=choices.land[Math.min(rentCap,p.land)];
-     const due=choices.household[Math.min(houseCap,p.household)];
+     // Mirror taxation.terms and repayment using one physical assessment per city.
+     const [rentCap,houseCap]=choices.limits[Number(p.relief)], [roll,population]=choices.scale;
+     const bill=Math.floor(q.quota*Math.min(rentCap,p.land)/100),kept=Math.max(0,q.quota-bill);
+     const borrow=Math.min(Math.max(0,bill-q.quota),Math.floor(q.opening/2),Math.max(0,q.room-q.base));
+     const received=q.base-kept+borrow-(q.outside||0);
+     const repay=Math.min(choices.repayment,Math.max(0,choices.safe+received));
+     const due=Math.floor(q.house*Math.min(houseCap,p.household)*roll/(100*population));
      const batches=Math.min(p.cloth,choices.capacity,Math.floor(due/choices.price));
-     grain+=net;rebate+=kept;loan+=borrow;paid+=repay;
+     if(p.service&&!(p.relief&&row.last.level>=3))
+      workers+=Math.floor((catalog.city_labor[k].population-(row.hidden||0))*p.service/100);
+     rent+=q.quota-kept+borrow;house+=due;market+=q.tax;
+     grain+=received-repay;rebate+=kept;loan+=borrow;paid+=repay;
      cash+=due+q.tax-batches*choices.price;silk+=batches;
     }
-    if(!changes)return block(t('政令未變。調整選項可免費試算。','変更なし。設定を変えると無料で試算できます。'));
-    publish.disabled=false;
-    notice.textContent=t('試算 ','試算 ')+members.length+t(' 城 · 實收 ',' 都市・受取 ')+cash+t(' 金',' 金')+
-     (silk?' ＋ '+silk+t(' 帛',' 絹'):'')+t(' · 官倉淨入 ',' · 入庫差引 ')+grain+
-     t(' · 留民 ',' · 減免 ')+rebate+(loan?t(' · 借入 ',' · 借入 ')+loan:'')+(paid?t(' · 償還 ',' · 返済 ')+paid:'');
+    if(!changes)block(t('政令未變。調整選項可免費試算。','変更なし。設定を変えると無料で試算できます。'));
+    publish.disabled=!!problem;
+    const figures=[[t('田租實徵','田租徴収'),rent],[t('戶調','戸調'),house],[t('市稅','市税'),market],
+     [t('實收金','受取金'),cash],[t('官倉淨入','入庫差引'),grain],[t('留民','減免'),rebate],
+     [t('借入','借入'),loan],[t('償還','返済'),paid],[t('折帛','代納絹'),silk]];
+    if('service' in p)figures.push([t('每旬役額','毎旬の徭役枠'),workers]);
+    notice.innerHTML=t('試算 ','試算 ')+members.length+t(' 城',' 都市')+
+     '<div class="levy-totals">'+figures.map(([label,value])=>'<span>'+label+' <b>'+value+'</b></span>').join('')+'</div>'+escape(problem);
+   }
+   for(const slider of form.querySelectorAll('[data-rate]')){
+    const number=form.querySelector('[name="'+slider.dataset.rate+'"]');
+    slider.oninput=()=>{number.value=slider.value;update();};
+    number.oninput=()=>{if(number.validity.valid)slider.value=number.value;update();};
    }
    form.onchange=update;
    update();
@@ -2388,7 +2429,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,firstShortage,expectedTalent,historicalPartners,comparePartners,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily,readReport,workStatus,impediments};
+ const api={fronts,firstShortage,expectedTalent,historicalPartners,comparePartners,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,marriageTermsFor,marriageAdvice,treatyConfirm,familyChange,bondConfirm,readFamily,readReport,workStatus,impediments};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

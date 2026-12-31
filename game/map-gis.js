@@ -397,7 +397,7 @@
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
-    '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
+    '<g class="navigation-ink" fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
    const historic=book?itineraries(book,dry,epoch,used,activeIds):null;
    const trails=historic?.paths??Object.entries(named).filter(([k,rows])=>rows.length===sections[k].length)
     .map(([k,rows])=>'<path data-shu-road="'+k+'" vector-effect="non-scaling-stroke" d="'+rows.join('')+'"/>').join('');

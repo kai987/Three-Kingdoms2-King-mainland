@@ -55,7 +55,7 @@ class TaxStages(unittest.TestCase):
             self.levy(land=75)
         self.command('new',dict(self.opts,taxation=1))
         for invalid in (dict(land=125),dict(cloth=1),dict(relief=True),dict(land=False),
-                        dict(household=80),dict(reserve=5),dict(relief=0)):
+                        dict(household=80.5),dict(reserve=5),dict(relief=0)):
             with self.assertRaises(GameError):
                 self.levy(**invalid)
         self.levy(land=0,household=75)
@@ -130,6 +130,35 @@ class TaxStages(unittest.TestCase):
         self.assertEqual(self.s.extension['city_revenue']['cities']['shujun']['current']['rural'],0)
         with self.assertRaises(ValueError):
             tax.post(self.g,self.s,self.c,tax.batch(self.g,self.s),income,{}, {},100)
+
+    def test_percent_points_round_trip_and_post(self):
+        for rate in range(126):
+            self.assertTrue(tax.policy_valid(dict(tax.NORMAL,land=rate,household=rate,service=rate%9),5))
+        for rate in (True, 17.5, -1, 126):
+            self.assertFalse(tax.policy_valid(dict(tax.NORMAL,land=rate),2))
+        view = self.levy(land=83,household=79)
+        row = view['catalog']['city_development']['cities']['shujun']
+        q,d = row['assessment'],row['levy_choices']
+        self.assertEqual(len(d['household']),4)
+        self.assertEqual(q['due'],q['house']*79//100)
+        self.assertEqual(q['rebate'],q['quota']-q['quota']*83//100)
+        saved = self.ss.export_save(compact=True)
+        self.ss.load_save(saved,self.ss.revision)
+        self.refresh()
+        self.assertEqual(saved,self.ss.export_save(compact=True))
+        self.s.month += 1
+        index = tax.batch(self.g,self.s,posting=True)
+        tax.post(self.g,self.s,self.c,index,dict(gold=q['house']+q['tax'],grain=q['base'],reserves=0),
+                 dict(households=q['house'],tax=q['tax']),{},0)
+        closed = self.rows['shujun']['last']
+        for key in ('cash','accepted','rebate','due','land','household'):
+            self.assertEqual(q[key],closed[key],key)
+
+    def test_one_point_wartime_and_cooldown(self):
+        self.levy(key='hanzhong',household=101)
+        self.assertEqual(self.rows['hanzhong']['war'],3)
+        with self.assertRaises(GameError):
+            self.levy(key='hanzhong',household=102)
 
     def test_full_granary_private_food_and_estate_excluded(self):
         self.assertEqual(tax.terms(1000,500,700,200,75,0,1000),(100,25,0,0))

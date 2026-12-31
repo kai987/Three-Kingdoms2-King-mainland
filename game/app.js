@@ -2519,11 +2519,7 @@ function cityMonsoonShipments(id){
 }
 
 function neutralCityLabel(history,date){
- if(history?.opening?.basis==='guandu_hefei'){
-  return (date.year*100+date.month)<20004?
-   battlePlain('孫策名義所屬（推定）· 空城','孫策の名目領（推定）・空城'):
-   battlePlain('無主空城','無主の空城');
- }
+ if(history?.opening?.basis==='guandu_hefei')return battlePlain('無主空城','無主の空城');
  return history?.neutral_label;
 }
 
@@ -3614,6 +3610,7 @@ function renderCity(){
  ${grainRecoveryNotice(city.id,{faction:true})||grainRecoveryNotice(city.id)}
  ${commandBookHint()}${owned?allocationCompatibilityNotice():''}
  <div class="city-information-entry">
+ ${view.catalog.marriage_advice?GameStrategy.marriageAdvice(view.catalog.marriage_advice,battleText,cityName):''}
  ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
  <div class="strategy-entry"><button type="button" id="strategy-open" aria-controls="dialog">軍議</button>${owned&&globalThis.GameRealmManagement?'<button type="button" id="realm-open" aria-controls="dialog">勢力管理</button>':''}<button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div></div>
  <div class="court-orders">${cityCommandTabs(city)}

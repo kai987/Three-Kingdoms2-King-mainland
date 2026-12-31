@@ -24,10 +24,27 @@ def hefei_vacant(game, state):
             and city.owner == 'neutral' and not city.roster.officer_ids)
 
 
+def release_hefei(game, state):
+    # Called only from the successful historical assassination branch.
+    if game.catalog.data['id'] != 'mainland200-01':
+        return
+    city = state.cities.get('hefei')
+    if (not city or city.owner != 'wu' or city.roster.officer_ids
+            or any(m['target'] == city.id for m in state.extension['travel']['marches'])):
+        return
+    city.owner = 'neutral'
+    game._note(state, '孫策遇刺身亡，合肥守備撤離，城中無主。')
+
+
 def _hefei_posting(game, state):
     from . import domestic
     if not hefei_vacant(game, state):
         return 'occupied'
+    # An older neutral opening has no proof of an assassination. A living
+    # Sun Ce still prevents the historical handover in this case.
+    sun_ce = state.officers.get(game.catalog.ids.get('san14-candidate-0557'))
+    if sun_ce and sun_ce.alive:
+        return 'unavailable'
     source = state.cities.get('runan')
     target = state.cities['hefei']
     key = game.catalog.ids.get(LIU_FU)
