@@ -183,12 +183,16 @@ def _local_free(game, state, pid, city):
             in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW})
 
 
-def retire_resident(game, state, officer, home):
+def retire_resident(game, state, officer, home, *, before_death=None):
     """Return troops once and remove a resident whose location is already known."""
     ident = officer.runtime_id
     released = officer.troops
     if released and home is None:
         raise ValueError('Retiring officer has no soldier destination')
+    if before_death is None:
+        from .consort_limits import death_recorder
+        before_death = death_recorder(game, state)
+    before_death(officer)
     if home is not None:
         from . import domestic
         domestic.add_reserves(game,state,home,released,morale_value=domestic.morale(state,home.id))
@@ -198,13 +202,13 @@ def retire_resident(game, state, officer, home):
     return released
 
 
-def _retire(game,state,pid):
+def _retire(game, state, pid, before_death=None):
     ident = game.catalog.ids[pid]
     officer = state.officers.get(ident)
     if officer is None or not officer.alive:
         return 0
     home = next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
-    return retire_resident(game, state, officer, home)
+    return retire_resident(game, state, officer, home, before_death=before_death)
 
 
 def process(game, state):
@@ -215,10 +219,12 @@ def process(game, state):
     if (now == HEFEI_DATE and state.day == 1 and game.catalog.data['id'] == 'mainland200-01'
             and 'hefei' not in pool):
         pool['hefei'] = _hefei_posting(game, state)
+    from .consort_limits import death_recorder
+    before_death = death_recorder(game, state)
     for pid, date in exit_dates(game.catalog).items():
         if now < tuple(date) or pid in pool['retirements']:
             continue
-        released=_retire(game,state,pid)
+        released=_retire(game, state, pid, before_death)
         game._note(state, f'{game.catalog.name(game.catalog.ids[pid])}于本月到达史料记载的寿命边界，释放兵员{released}归原城。')
         pool['retirements'][pid] = dict(date=list(now), turn=state.turn, released=released)
     for rule in foundings(game.catalog):
@@ -266,7 +272,8 @@ def process(game, state):
                 state.officers[i].faction_id==rule['faction'] and i not in game._march_ids(state) for i in ids))
         released=0
         if possible:
-            released=sum(_retire(game,state,p) for p in rule['victims'])
+            before_death = death_recorder(game, state)
+            released=sum(_retire(game, state, p, before_death) for p in rule['victims'])
             leader=game.catalog.ids[rule['successor']]
             state.extension['leaders'][rule['faction']]=leader
             state.officers[leader].loyalty=100

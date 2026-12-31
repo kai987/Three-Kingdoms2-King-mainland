@@ -467,7 +467,8 @@ def select_deployment(city: CityRoster, selected: Iterable[int], officers: Mappi
 
 
 def advance_year(people: Iterable[PersonDefinition], officers: Mapping[int, RuntimeOfficer],
-                 cities: Iterable[CityRoster], previous_year: int, next_year: int, *, natural_deaths=True):
+                 cities: Iterable[CityRoster], previous_year: int, next_year: int, *, natural_deaths=True,
+                 before_death=None):
     """Apply sourced year events without auto-recruiting or reviving anyone.
 
     Death-year membership remains a review boundary; absent an exact scenario
@@ -519,6 +520,8 @@ def advance_year(people: Iterable[PersonDefinition], officers: Mapping[int, Runt
                            'already_dead': True, 'released_troops': 0, 'origin_city': None,
                            'resource_disposition': 'none; already-dead calendar receipt only'})
             continue
+        if before_death is not None:
+            before_death(officer)
         released_troops = officer.troops
         origin_city = next((c.city_id for c in rosters if ident in c.officer_ids), None)
         officer.alive = False

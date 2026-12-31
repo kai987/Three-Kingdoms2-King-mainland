@@ -319,13 +319,16 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
     if away is None:
         away = game._march_ids(state)
     leaders = set(state.extension['leaders'].values())
-    limits = consort_limits.allowances(game, state)
+    inherited = {}
+    limits = consort_limits.allowances(game, state, adopted=adopted, used=used, inherited=inherited)
     if members is not None:
         # A full household drops out of the picker but still needs its current
         # quota in the family list, including after demotion or loss of office.
         for key in wives | used.keys():
             if key in members and members[key]['serving']:
                 members[key].update(used=used[key], limit=consort_limits.capacity(state, key, limits))
+                if key in inherited:
+                    members[key]['inherited_limit'] = inherited[key]
     dynasty = set()
     if local or ai_owners is not None:
         allowed = {state.player} if local else ai_owners
@@ -362,6 +365,8 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
             if ai_owners is None and city.owner != state.player and not eligible_house:
                 continue
             person = eligible(key, city, age, woman, wife=key in wives, used=used[key], limit=limit)
+            if not woman and key in inherited:
+                person['inherited_limit'] = inherited[key]
             if eligible_house:
                 person.update(treaty.person_terms(officer, dynasty[key]))
             yield person
@@ -1149,7 +1154,7 @@ def validate(game, state):
         valid(isinstance(key,str) and staff._ID.fullmatch(key) and
               key == f"clerk-{int(key[6:]):06d}" and 1 <= int(key[6:]) < staff_pool['next_id'])
 
-    valid(isinstance(pool,dict) and set(pool)-{'matches','social','opening_version','phase'}=={'version','month','couples','children'}
+    valid(isinstance(pool,dict) and set(pool)-{'matches','social','opening_version','phase','consort_legacy'}=={'version','month','couples','children'}
           and type(pool['version']) is int and pool['version'] in (1,2)
           and type(pool['month']) is int and pool['month']==now
           and ('phase' not in pool or (staff._int(pool['phase'],0,2) and pool['phase']==_phase(state)))
@@ -1158,6 +1163,13 @@ def validate(game, state):
     if 'opening_version' in pool:
         valid(pool['version'] == 2 and type(pool['opening_version']) is int
               and pool['opening_version'] == marriage_register.VERSION)
+    if 'consort_legacy' in pool:
+        legacy = pool['consort_legacy']
+        valid(isinstance(legacy, dict) and len(legacy) <= len(state.officers))
+        for person, amount in legacy.items():
+            officer = state.officers.get(game.catalog.ids.get(person, person))
+            valid(officer is not None and officer.person_id == person and not officer.alive
+                  and not female(state, officer) and staff._int(amount, 1, consort_limits.ROYAL))
     if 'social' in pool:
         officer_bonds.validate(state)
     matches = pool.get('matches', {})

@@ -17,12 +17,12 @@ from . import households as h
 from . import officer_bonds as bonds
 
 
-def decision(state, row, offers, status, owner):
+def decision(state, row, offers, owner, *, ruler, senior):
     """Protect pregnancies and stable political connections. No duration limits."""
     if "due" in row:
         return
     bond = bonds.score(state, *row["parents"])
-    if "promote" in offers and bond >= (80 if status == 8 else 72):
+    if "promote" in offers and bond >= (80 if ruler else 72):
         return "promote"
     if "break_treaty" in offers:
         other = offers["break_treaty"]["other"]
@@ -32,9 +32,9 @@ def decision(state, row, offers, status, owner):
             return "break_treaty"
     elif "dismiss" in offers and bond <= 28:
         return "dismiss"
-    elif "repudiate" in offers and status >= 2 and bond <= 12:
+    elif "repudiate" in offers and senior and bond <= 12:
         return "repudiate"
-    elif "separate" in offers and bond <= (20 if status >= 2 else 30):
+    elif "separate" in offers and bond <= (20 if senior else 30):
         return "separate"
 
 
@@ -70,7 +70,8 @@ def _change(game, state, owners, danger):
         if not h._active(state, row):
             continue
         offers = h._changes(state, row, index, owner=owner)
-        op = decision(state, row, offers, h._capacity(state, a, leaders, officers), owner)
+        # Experience, kinship and inherited slots never raise divorce pressure.
+        op = decision(state, row, offers, owner, ruler=a in leaders, senior=a in leaders or a in officers)
         if not op:
             continue
         gold, grain = fiscal.floors(state, city, gold=offers[op]["gold"])

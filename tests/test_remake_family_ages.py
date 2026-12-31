@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
-from remake import civil_staff as staff, consort_limits, households as h, operations, domestic
+from remake import civil_staff as staff, consort_limits, dated_events, households as h, operations, domestic
 from remake.campaign import Campaign, Catalog
 from remake.errors import GameError
 
@@ -130,8 +130,17 @@ class FamilyAges(unittest.TestCase):
         self.assertNotIn(son,self.choices())
         self.advance(1)
         self.assertEqual(self.choices()[son]['age'],15)
+        self.assertEqual(self.choices()[son]['limit'],6)
         self.assertIn(son,self.s.officers)
         self.assertEqual(staff.definition(self.people['people'][son]).service_year,self.s.year)
+
+    def test_son_inherits_before_commission_and_without_an_active_marriage(self):
+        son = self.child(179,False)
+        dated_events._retire(self.game,self.s,self.s.officers[520].person_id)
+        self.assertNotIn(son,self.choices())
+        self.advance(1)
+        candidate = self.choices()[son]
+        self.assertEqual((candidate['limit'],candidate['inherited_limit']), (8,8))
 
     def test_female_minimum_and_rejected_attempt_is_atomic(self):
         key = self.child(155)
@@ -219,9 +228,9 @@ class FamilyAges(unittest.TestCase):
         self.assertEqual(consort_limits.capacity(self.s, 'clerk-000001', {}), 0)
 
     def test_quota_uses_present_office_once_per_query_not_per_person(self):
-        # Cao Pi is a regular serving officer in this opening. Change his posts
+        # Yin Li is a regular serving officer in this opening. Change his posts
         # without advancing time and ensure none stack, even with a governorship.
-        key = 525
+        key = 13
         post = self.s.extension['domestic']['factions']['wei']
         with patch.object(h.battle_command, 'governor', return_value=None) as governors, \
                 patch.object(consort_limits, 'allowances', wraps=consort_limits.allowances) as calls:
@@ -229,16 +238,104 @@ class FamilyAges(unittest.TestCase):
             self.assertEqual(calls.call_count, 1)
             self.assertEqual(governors.call_count, len(self.s.cities))
             post['specialists'] = {'farm':key, 'train':key}
-            self.assertEqual(self.choices()[key]['limit'], 2)
-            governors.return_value = key
             self.assertEqual(self.choices()[key]['limit'], 3)
-            post['civil'] = key
+            governors.return_value = key
             self.assertEqual(self.choices()[key]['limit'], 4)
+            post['civil'] = key
+            self.assertEqual(self.choices()[key]['limit'], 8)
             post['military'] = 520
             self.assertEqual(self.choices()[520]['limit'], 8)
             post['civil'] = None
-            self.assertEqual(self.choices()[key]['limit'], 3)
+            self.assertEqual(self.choices()[key]['limit'], 4)
             self.assertEqual(calls.call_count, 6)
+
+    def test_experience_bands_and_maximum_over_office(self):
+        from remake.officers import experience_tier
+        key = 13
+        officer = self.s.officers[key]
+        for n, threshold in enumerate((1000, 2000, 3500, 5000, 7500, 10000, 15000), 1):
+            for experience, expected in ((threshold - 1, n), (threshold, n + 1)):
+                officer.experience, officer.tier = experience, experience_tier(experience)
+                self.assertEqual(consort_limits.capacity(self.s,key,{}),expected)
+                self.assertEqual(consort_limits.capacity(self.s,key,{key:4}),max(4,expected))
+        officer.experience = 49999
+        with patch.object(h.battle_command, 'governor', return_value=key):
+            self.assertEqual(self.choices()[key]['limit'],8)
+        self.s.extension['domestic']['factions']['wei']['specialists'] = {'train':key}
+        self.assertEqual(self.choices()[key]['limit'],8)
+        self.assertEqual(self.choices()[392]['limit'],8)
+        self.assertEqual(self.choices()[214]['limit'],8)
+
+    def test_royal_blood_sworn_sister_adopted_sons_and_grandchildren(self):
+        s = self.s
+        post = s.extension['domestic']['factions']['wei']
+        self.assertEqual(consort_limits.allowances(self.game,s)[525], 6)
+        self.assertEqual(consort_limits.allowances(self.game,s)[182], 6)  # Guan Ping
+        # Same-turn social changes. A sworn sister's adopted son belongs in
+        # the first generation. Her own sworn brother is not the ruler's.
+        self.pool['social'] = {'edges':{
+            '321|520':dict(kind='sworn',a=520,b=321),
+            '13|321':dict(kind='adopt',a=321,b=13),
+            '13|60':dict(kind='adopt',a=13,b=60),
+            '60|90':dict(kind='adopt',a=60,b=90),
+            '90|196':dict(kind='adopt',a=90,b=196),
+            '307|321':dict(kind='sworn',a=321,b=307),
+        }}
+        def limit(k):
+            return consort_limits.capacity(s,k,consort_limits.allowances(self.game,s))
+        self.assertEqual([limit(k) for k in (13,60,90,196,307)], [6,4,2,1,1])
+        post['military'] = 90
+        self.assertEqual(limit(90), 8)
+        self.pool['social']['edges'].pop('321|520')
+        self.assertEqual(limit(13), 1)
+        self.pool['social']['edges']['13|520'] = dict(kind='adopt',a=520,b=13)
+        self.assertEqual(limit(13), 6)
+        self.assertEqual(limit(60), 4)
+
+    def test_inheritance_captured_before_death_and_persists_in_save(self):
+        game, state = self.game, self.s
+        def cap(key):
+            return consort_limits.capacity(state, key, consort_limits.allowances(game,state))
+        self.assertEqual(cap(525),6)
+        father = state.officers[520].person_id
+        dated_events._retire(game,state,father)
+        self.assertEqual(self.pool['consort_legacy'][father],8)
+        self.assertEqual(cap(525),8)
+        self.assertEqual(cap(515),8)
+        game._reconcile_factions(state)
+        self.restore()
+        self.assertEqual(self.pool['consort_legacy'][father],8)
+        self.pool['consort_legacy'][father] = 120
+        with self.assertRaises(ValueError):
+            h.validate(self.game,self.s)
+
+    def test_emperor_sons_only_inherit_eight_across_a_death_batch(self):
+        game = Campaign(Catalog(ROOT/'game/data/campaigns/221-07.json'))
+        game.command('new',dict(seed=2026,faction='wei',households=True),0)
+        state = game.state
+        recorder = consort_limits.death_recorder(game,state)
+        with patch.object(consort_limits,'allowances', wraps=consort_limits.allowances) as calls:
+            self.assertEqual(calls.call_count,0)
+            for k in (525,515):
+                dated_events._retire(game,state,state.officers[k].person_id,recorder)
+            self.assertEqual(calls.call_count,1)
+        self.assertEqual(state.extension[h.FIELD]['consort_legacy'][state.officers[525].person_id],8)
+        self.assertEqual(consort_limits.allowances(game,state)[500],8)
+
+    def test_adopted_son_keeps_higher_personal_and_inherited_limits(self):
+        s = self.s
+        self.pool['social'] = {'edges':{'13|60':dict(kind='adopt',a=13,b=60)}}
+        s.officers[13].experience = 5000
+        child = s.officers[60]
+        dated_events._retire(self.game,s,s.officers[13].person_id)
+        limits = consort_limits.allowances(self.game,s)
+        self.assertEqual(consort_limits.capacity(s,60,limits),5)
+        child.experience = 15000
+        self.assertEqual(consort_limits.capacity(s,60,limits),8)
+        child.experience = 0
+        self.assertEqual(consort_limits.allowances(self.game,s,used={60:7})[60],7)
+        dated_events._retire(self.game,s,child.person_id)
+        self.assertEqual(self.pool['consort_legacy'][child.person_id],5)
 
     def test_ceremonial_dress_and_pending_or_refused_accession_do_not_entitle_emperor(self):
         def limit():
@@ -297,7 +394,7 @@ class FamilyAges(unittest.TestCase):
     def test_marquis_prince_and_accession_order(self):
         def current():
             return consort_limits.allowances(self.game, self.s)
-        self.assertEqual(current()[146], 6)  # Guan Yu
+        self.assertEqual(current()[146], 8)  # Guan Yu: sworn brother outranks marquis
         self.assertEqual(current()[662], 6)  # Zhang Liao
         self.s.year, self.s.month = 217, 7
         self.assertEqual(current()[515], 6)  # Cao Zhi, before the grant of a kingdom

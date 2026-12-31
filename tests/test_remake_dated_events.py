@@ -251,10 +251,10 @@ class DatedEventsTests(unittest.TestCase):
             city = state.cities['xiangyang']
             return city.reserves + sum(state.officers[i].troops for i in city.roster.officer_ids)
         retire = dated_events._retire
-        def record_retirement(campaign, state, person):
+        def record_retirement(campaign, state, person, before_death=None):
             soldiers = garrison(state)
             reserves = state.cities['xiangyang'].reserves
-            released = retire(campaign, state, person)
+            released = retire(campaign, state, person, before_death)
             self.assertEqual(garrison(state), soldiers)
             self.assertEqual(state.cities['xiangyang'].reserves, reserves + released)
             return released

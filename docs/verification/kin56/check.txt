@@ -1,0 +1,4 @@
+Unpaired: []
+60 matched saves, draw counts and opening marriage counts
+before male candidates by allowance [(0, 724), (1, 13596), (3, 2854), (4, 2766), (6, 330), (8, 2375), (120, 52)]
+after male candidates by allowance [(0, 724), (1, 12916), (4, 2712), (6, 606), (8, 5693), (120, 52)]

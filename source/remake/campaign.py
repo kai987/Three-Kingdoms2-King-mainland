@@ -1313,9 +1313,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             self._note(state, '潁川設襄城典農中郎將，治襄城縣，統理屯田。')
         domestic.synchronize(self,state)
         if state.year > state.calendar_cursor:
+            from .consort_limits import death_recorder
             events = advance_year(self.all_person_definitions(state), state.officers,
                                   [c.roster for c in state.cities.values()], state.calendar_cursor, state.year,
-                                  natural_deaths=state.extension.get('lifespan') != 'none')
+                                  natural_deaths=state.extension.get('lifespan') != 'none',
+                                  before_death=death_recorder(self, state))
             count = 0
             for event in events:
                 key = f'{event["event"]}:{event["person_id"]}:{event["year"]}'

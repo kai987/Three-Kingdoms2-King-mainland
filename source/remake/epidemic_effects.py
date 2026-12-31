@@ -110,7 +110,8 @@ def settle_peak(game, state, keys):
     """One shock on reaching peak. No daily reroll or scan per candidate."""
     if not keys:
         return
-    from . import facilities, refugees, dated_events
+    from . import facilities, refugees, dated_events, consort_limits
+    before_death = consort_limits.death_recorder(game, state)
     absent = game._march_ids(state) | facilities._battle_ids(state)
     protected = set(state.extension['leaders'].values())
     for candidates in state.extension.get('pending_succession', {}).values():
@@ -141,7 +142,7 @@ def settle_peak(game, state, keys):
                      and len(city.roster.officer_ids) > 1
                      and epi._draw(state, key, f'critical:{ident}') % 100 < 10)
             if fatal:
-                dated_events.retire_resident(game, state, officer, city)
+                dated_events.retire_resident(game, state, officer, city, before_death=before_death)
                 deaths += 1
             else:
                 officer.health = max(min(1,officer.health), officer.health-injury)

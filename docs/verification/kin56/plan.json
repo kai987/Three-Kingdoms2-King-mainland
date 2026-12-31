@@ -1,0 +1,11 @@
+{
+  "baseline":"1c636de86407fdd93cf82a144f93f4ecb9fe8726",
+  "main":"7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "branch":"codex/kin44",
+  "seed":2026,
+  "gate":["Use maximum of live offices, dated title, experience, kinship and inheritance",
+    "Preserve the throne-only 120 and cap inherited allowances at eight",
+    "Check peer, birth and adoption paths at 8 / 6 / 4 / 2 with no spousal or indirect sworn propagation",
+    "One lineage index per candidate query or death batch; re-evaluate on same-turn edits",
+    "No changes in initial state, RNG or marriages for 60 paired starts"]
+}
