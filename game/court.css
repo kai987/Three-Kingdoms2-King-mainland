@@ -1594,7 +1594,9 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map [data-gpu-layer] canvas{display:block;max-width:none;max-height:none;image-rendering:auto}
 .map-viewport{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1}
 .map-pan{display:flex;flex-direction:column;flex:1;min-height:0;transform-origin:0 0;will-change:transform}
-.map-viewport.moving #world-map[data-gpu]{overflow:visible;clip-path:inset(-28% -47%)}
+/* Keep the composited overscan clipped by the viewport between gestures.
+   Toggling the clip on release repaints every foreignObject twice. */
+.map-viewport .map-pan #world-map[data-gpu]{overflow:visible;clip-path:inset(-28% -47%)}
 .map-viewport.moving #world-map:not([data-gpu]){
  transform-origin:0 0;overflow:visible;clip-path:inset(-28%);will-change:transform
 }

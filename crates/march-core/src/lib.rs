@@ -6,9 +6,11 @@
 //! `march_call` and `march_free`, with their original lengths.
 
 mod forecast;
+mod fronts;
 mod hazards;
 mod paths;
 mod supply_forest;
+mod supply_weather;
 mod tactical;
 
 use serde_json::{json, Number, Value};
@@ -253,6 +255,8 @@ fn execute(request: &Value) -> Result<Value> {
         "strategic_routes" => paths::strategic_routes(context(request)?.as_ref(), request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
+        "supply_fronts" => fronts::batch(request),
+        "supply_weather" => supply_weather::batch(request),
         "supply_forest" => supply_forest::batch(request),
         "city_grain_forecasts" => forecast::batch(request),
         "allocate" => hazards::allocate_request(request),

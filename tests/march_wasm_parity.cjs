@@ -48,6 +48,19 @@ const {createJsonClient}=require('../game/march-worker.js');
  assert.deepEqual(call(forecast),[
   [0,10,8,100,[1,3],[[4,8,1,0],[0,6,0,3]]], [null,0,0,83,null,[]]
  ]);
+ const policies=call({...forecast,cities:[
+  {...forecast.cities[0],policy:[0,10,20,30,true,22]},
+  {...forecast.cities[1],policy:[30,12,20,10,false,15]}
+ ]});
+ assert.deepEqual(policies[0][6],[0,0,30,20,30,30,15,0,0,0,0]);
+ assert.deepEqual(policies[1][6],[90,145,0,160,18,9,10,7,5,2,7]);
+ assert.deepEqual(call({op:'supply_weather',routes:[
+  [100000,[[322000,644,125000,50000],[241500,483,110000,20000]]],
+  [100000,[[322000,644,125000,50000],[115000,460,110000,20000]]]
+ ]}),[[117500,35000,[35000]],[115000,30000,[30000]]]);
+ assert.throws(()=>call({op:'supply_weather',routes:[[1,[[1,0,10,20]]]]}),/speed/);
+ assert.deepEqual(call({op:'supply_fronts',cities:{a:'a',b:'b',c:'c',d:'neutral'},
+  graph:{a:['b','d'],b:['a'],c:['a'],d:['c'],x:['b']},allies:[['b','a']]}),['c']);
  const excess={...forecast.cities[0],limit:4,grain:20};
  assert.deepEqual(call({...forecast,cities:[excess]}),[[null,10,5,0,null,[[4,8,0,12],[0,6,0,6]]]]);
  assert.throws(()=>call({...forecast,opening:3}),/opening installment/);

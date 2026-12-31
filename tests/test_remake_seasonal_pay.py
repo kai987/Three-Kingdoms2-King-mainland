@@ -362,6 +362,43 @@ class SeasonalPay(unittest.TestCase):
             self.assertGreater(get().balances[0], get(held=9000).balances[0])
             self.assertEqual(compute.call_count, 5)
 
+    def test_production_basis_lives_for_one_read_only_plan(self):
+        game, state, key = self.game, self.state, self.city.id
+        row = state.extension['city_development']['cities'][key]
+
+        @city_economy.production_quote
+        def read(game, state):
+            first = city_economy.production_basis(game, state, key, row)
+            self.assertIs(first, city_economy.production_basis(game, state, key, row))
+            return first
+
+        prior = read(game, state)
+        row['population'] += 10
+        self.assertNotEqual(prior, read(game, state))
+        self.assertEqual(read(game, state), city_economy.production_basis(game, state, key, row))
+
+    @unittest.skipUnless(ai_core.enabled(), 'compiled forecast core required')
+    def test_policy_batch_is_fresh_after_a_change_of_troops_and_storage(self):
+        game, state, city = self.game, self.state, self.city
+        state.phase = 'ai'
+        with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as call:
+            def read():
+                return econ.plan(game, state, city.owner)
+            first = read()
+            batches = [c.kwargs['cities'] for c in call.call_args_list if c.args[0]=='city_grain_forecasts']
+            self.assertEqual(len(batches), 1)
+            self.assertTrue(all('policy' in row for row in batches[0]))
+            self.assertEqual(first.budgets, read().budgets)
+            self.assertEqual(sum(c.args[0]=='city_grain_forecasts' for c in call.call_args_list), 1)
+            city.grain //= 2
+            city.reserves += 500
+            second = read()
+            self.assertNotEqual(first.budgets[city.id], second.budgets[city.id])
+        with patch.object(ai_core, 'enabled', return_value=False):
+            reference = read()
+        self.assertEqual(reference.budgets, second.budgets)
+        self.assertEqual(reference.cities, second.cities)
+
     def test_independent_forecast_memo_expires_on_date_and_production_change(self):
         g,s,c = self.game,self.state,self.city
         memo = {}

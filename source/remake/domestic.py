@@ -842,19 +842,26 @@ def record_attempt(state, owner, ident, success):
             retry_turn=state.turn if success else state.turn + RULES['automatic_retry_turns'])
 
 
-def auto_assign(game, state, owner):
+def auto_assign(game, state, owner, *, opening=None):
     """Enable AI work policies for the current faction appointments."""
     row = appointments(state, owner)
-    if not row or owner in state.extension.get('ended_factions', []) or not any(
-            city.owner == owner for city in state.cities.values()):
+    if not row or owner in state.extension.get('ended_factions', []):
+        return
+    if opening is not None:
+        if owner not in opening:
+            return
+        holdings, fronts = opening[owner]
+    elif not any(city.owner == owner for city in state.cities.values()):
         return
     row['policy'].update(auto_recruit=True, auto_persuade=True, recruit_enabled=True, training_enabled=True)
     if 'logistics' in state.extension:
         from . import logistics
-        fronts = {c.id for c in logistics._fronts(game, state, owner)}
+        if opening is None:
+            holdings = None
+            fronts = {c.id for c in logistics._fronts(game, state, owner)}
         row['policy']['task_order'] = (['recruit', 'personnel', 'transport'] if fronts
                                        else ['transport', 'personnel', 'recruit'])
-        logistics.prepare_ai(game, state, owner)
+        logistics.prepare_ai(game, state, owner, fronts=fronts, holdings=holdings)
 
 
 prepare_ai = auto_assign

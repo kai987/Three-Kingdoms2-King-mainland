@@ -45,6 +45,11 @@ class Surface{
 }
 const win=new Surface();win.performance={now:()=>100};const svg=new Surface();svg.ownerDocument={defaultView:win};
 let changes=0;const nav=attach(svg,{world,initial:null,onChange:()=>changes++});near(nav.snapshot().zoom,1);nav.focus(556,557,3);
+let commits=0;
+svg.setAttribute=function(name,value){if(name==='viewBox')commits++;this[name]=value;};
+nav.focus(556,557,3);nav.resize();assert.equal(commits,0,'identical camera');
+nav.focus(557,557,3);assert.equal(commits,1);near(nav.snapshot().x,557);
+nav.focus(556,557,3);assert.equal(commits,2);
 svg.fire('pointerdown');win.fire('pointermove',{clientX:403});assert(!svg.captured.size);win.fire('pointerup',{clientX:403});assert(!nav.shouldSuppressClick({detail:1}));
 svg.fire('pointerdown');win.fire('pointermove',{clientX:440});assert(svg.captured.has(1));win.fire('pointerup',{clientX:440});assert(nav.shouldSuppressClick({detail:1}));assert(!nav.shouldSuppressClick({detail:0}));assert(svg.fire('click').stopped);
 svg.fire('pointerdown');win.fire('pointerup');assert(!nav.shouldSuppressClick({detail:1}));

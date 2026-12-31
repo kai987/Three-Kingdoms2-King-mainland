@@ -46,7 +46,7 @@
 
  if(typeof module!=='undefined'&&module.exports){module.exports={overlaps,segments,frame,contains,cityIndex};return;}
 
- function list(svg){
+ function list(svg,terrainOnly){
   const jobs=[],defs=new Map(),styles=new Map();
   const style=e=>{if(!styles.has(e))styles.set(e,getComputedStyle(e));return styles.get(e);};
   const visible=e=>e&&style(e).display!=='none'&&style(e).visibility==='visible'&&+style(e).opacity>0;
@@ -93,6 +93,7 @@
     if(items.length&&items.every(Boolean))jobs.push({name:'terrain',nodes,items});
    }
   }
+  if(terrainOnly)return jobs;
   group('border',svg.querySelectorAll('#realm-areas > use[href="#realm-border"]'),stroke);
   // The live atlas filters toggle individual reaches, banks and ferry signs
   // synchronously. Keep those SVG layers live together while inspecting them.
@@ -165,15 +166,32 @@
   const slots=[];
   // Keep the last complete frame through short pans and wheel/pinch bursts.
   // It stays in world coordinates. Never drag past the displayed texture.
-  let presented;
+  let presented,revision=0;
   const covers=box=>!presented||contains(presented.rect,box);
-  function release(){
-   for(const {el,nodes} of slots){
-    el.remove();
+  function release(terrainOnly=false){
+   for(let i=slots.length-1;i>=0;i--){
+    const {el,nodes}=slots[i];
+    if(terrainOnly&&el.dataset.gpuLayer!=='terrain')continue;
+    el.remove();slots.splice(i,1);
     for(const n of nodes)n.removeAttribute('data-gpu-source');
    }
-   slots.length=0;presented=null;
-   delete svg.dataset.gpu;
+   if(!terrainOnly||!slots.length){
+    presented=null;
+    delete svg.dataset.gpu;
+   }
+  }
+  // Tile nodes can disappear and return in a pinch without changing the
+  // authored plate. Compare actual decoded sources and coordinates, never
+  // just the zoom level or the number of tiles.
+  function tilesKey(){
+   return JSON.stringify([...svg.querySelectorAll('#map-detail image')].map(n=>
+    ['href','x','y','width','height','data-ready'].map(k=>n.getAttribute(k))));
+  }
+  function aligned(){
+   return presented&&dpr===presented.dpr&&scale===presented.scale&&covers(view);
+  }
+  function restore(){
+   clearTimeout(timer);serial++;current=presented;
   }
   function destroy(){
    if(dead)return;
@@ -193,7 +211,7 @@
    waiting=false;
    if(dead||!svg.isConnected||serial!==id){
     for(const im of images)im.close();
-    if(!dead&&svg.isConnected)schedule();
+    if(!dead&&svg.isConnected&&!current)schedule();
     return;
    }
    try{
@@ -210,33 +228,40 @@
      el.append(canvas);
      return {nodes,el};
     });
-    release();
+    release(current.terrainOnly);
     for(const slot of batch){
      slot.nodes[0].before(slot.el);slots.push(slot);
      for(const n of slot.nodes)n.setAttribute('data-gpu-source','');
     }
-    presented={rect,scale,dpr};
-    svg.dataset.gpu='webgl2';
+    presented=current={rect,scale,dpr,revision,tiles:current.tiles};
+    if(!svg.dataset.gpu)svg.dataset.gpu='webgl2';
    }catch{destroy();}
    finally{for(const im of images)im.close();}
   }
   function render(){
    if(dead||waiting||!svg.isConnected||!view||svg.classList.contains('dragging'))return;
    try{
-    // Read the original CSS without painting an intermediate SVG frame.
-    for(const {nodes} of slots)for(const n of nodes)n.removeAttribute('data-gpu-source');
-    const jobs=list(svg);
-    for(const {nodes} of slots)for(const n of nodes)n.setAttribute('data-gpu-source','');
-    if(!jobs.length){release();return;}
+    // Non-tile scene changes release the whole frame in the observer.
+    // For a pan on the same grid only the new terrain needs CSS or GPU work.
+    const terrainOnly=!!aligned();
+    const changed=terrainOnly?slots.filter(s=>s.el.dataset.gpuLayer==='terrain'):slots;
+    for(const {nodes} of changed)for(const n of nodes)n.removeAttribute('data-gpu-source');
+    const jobs=list(svg,terrainOnly);
+    for(const {nodes} of changed)for(const n of nodes)n.setAttribute('data-gpu-source','');
+    if(!jobs.length){
+     release(terrainOnly);
+     if(presented)presented.tiles=null;
+     return;
+    }
     if(!worker){
      clearTimeout(expiry);worker=spare||new Worker(source,{name:'map-layers'});spare=null;
      worker.onmessage=receive;worker.onerror=failure;worker.onmessageerror=failure;
     }
     // Align the overscan to physical pixels so high-contrast edges
     // don't blur when the compositor positions a ready layer.
-    const rect=expand(view,Math.ceil(view.width*pad*scale*dpr)/(scale*dpr),
+    const rect=terrainOnly?presented.rect:expand(view,Math.ceil(view.width*pad*scale*dpr)/(scale*dpr),
      Math.ceil(view.height*.32*scale*dpr)/(scale*dpr));
-    current={jobs,rect};waiting=true;
+    current={jobs,rect,terrainOnly,revision,tiles:tilesKey()};waiting=true;
     worker.postMessage({id:serial,rect,scale,dpr,layers:jobs.map(j=>({name:j.name,items:j.items}))});
    }catch{destroy();}
   }
@@ -252,30 +277,48 @@
   function change(box,ratio){
    if(dead)return;
    const density=root.devicePixelRatio||1;
-   const reusable=current&&scale===ratio&&dpr===density&&contains(current.rect,expand(box,box.width*.47,box.height*.28));
+   // Check the viewport itself. The camera calls covers() before every
+   // compositor move and rebases synchronously at the edge of the texture.
+   const reusable=current&&current.revision===revision&&scale===ratio&&dpr===density&&contains(current.rect,box);
    view=box;scale=ratio;dpr=density;
    cull(box,scale);
-   if(!reusable)invalidate(presented&&density===presented.dpr&&covers(box)&&
-    ratio>=presented.scale*.84&&ratio<=presented.scale*1.18);
+   if(reusable)return;
+   const covered=presented&&density===presented.dpr&&covers(box);
+   if(covered&&revision===presented.revision&&ratio===presented.scale){
+    // A wheel/pinch burst ended back inside the committed frame. Cancel
+    // even an in-flight replacement, without discarding the visible image.
+    restore();
+    return;
+   }
+   invalidate(covered&&ratio>=presented.scale*.84&&ratio<=presented.scale*1.18);
   }
   const observer=new MutationObserver(records=>{
    let tiles=false;
    for(const r of records){
     if(r.type==='childList'&&[...r.addedNodes,...r.removedNodes].every(e=>e.dataset?.gpuLayer))continue;
+    // Heading arrows stay vector-only. Scaling one must not drop the
+    // river, terrain and border bitmaps already under the pointer.
+    if(r.attributeName==='style'&&r.target.classList?.contains('sailing-direction'))continue;
     if(r.target===svg&&r.attributeName==='class'){
      if(!svg.classList.contains('dragging')&&!current)schedule();
      continue;
     }
     // A change of detail tiles within this same GIS plate can be shown
     // atomically. Topic, ownership, season and theme changes cannot.
-    if(r.target.closest?.('#map-detail')){tiles=true;continue;}
-    invalidate();return;
+    if((r.type==='childList'||['href','data-ready'].includes(r.attributeName))&&
+       r.target.closest?.('#map-detail')){tiles=true;continue;}
+    revision++;invalidate();return;
    }
-   if(tiles)invalidate(true);
+   if(tiles){
+    revision++;
+    if(aligned()&&presented.tiles===tilesKey()){
+     presented.revision=revision;restore();
+    }else invalidate(true);
+   }
   });
   for(const el of [svg,svg.closest('#stage'),svg.closest('.map-frame'),document.documentElement,document.body]){
    if(el)observer.observe(el,{attributes:true,attributeFilter:['data-interface','data-topic','data-network',
-    'data-realms','data-army','data-army-metric','data-districts','data-layers-off','data-no-realm-colour','class']});
+    'data-ink','data-range','data-realms','data-army','data-army-metric','data-districts','data-layers-off','data-no-realm-colour','class']});
   }
   for(const el of svg.querySelectorAll('#map-detail,#oil-relief,#oil-symbols,#army-marks,#harbours,.navigation-ink,[data-road-tier],#realm-areas')){
    observer.observe(el,{subtree:true,childList:true,attributes:true,
@@ -407,7 +450,7 @@
    gl.viewport(0,0,w,h);gl.useProgram(program);
    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    const activePaths=new Set(layers.flatMap(layer=>layer.items.filter(p=>p.d).map(p=>p.d)));
-   for(const key of paths.keys())if(!activePaths.has(key))paths.delete(key);
+   if(activePaths.size)for(const key of paths.keys())if(!activePaths.has(key))paths.delete(key);
    const images=[];
    const sx=w/rect.width,sy=h/rect.height;
    function beginInk(){

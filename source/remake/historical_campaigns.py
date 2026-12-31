@@ -1,5 +1,6 @@
 """Conditional historical campaigns and diplomacy."""
 
+from functools import cache
 from . import grain_rotation
 from math import dist
 
@@ -630,9 +631,15 @@ def alliances(state):
     return scripted + [pair for pair in diplomacy.alliances(state) if not historical_allied(state, *pair)]
 
 
-def allied(state, first, second):
+@cache
+def _diplomacy():
+    # Resolve the circular import once. Never memoize treaty decisions.
     from . import diplomacy
-    return historical_allied(state, first, second) or (first != second and diplomacy.allied(state, first, second))
+    return diplomacy
+
+
+def allied(state, first, second):
+    return historical_allied(state, first, second) or (first != second and _diplomacy().allied(state, first, second))
 
 
 def attack_blocked(state, owner, other):

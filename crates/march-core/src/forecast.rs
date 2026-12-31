@@ -8,6 +8,8 @@ struct City {
     grain: u64,
     // Optional for legacy batches with one common ceiling.
     limit: Option<u64>,
+    // Regular harvest, residents, reserves, stationed, frontier, strategic target.
+    policy: Option<(u32, u32, u32, u32, bool, u64)>,
     booked: u64,
     fixed: u32,
     safety: u64,
@@ -85,14 +87,45 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
     } else {
         city.safety.saturating_sub(stock).saturating_sub(city.late)
     };
-    Ok(json!([
+    let mut result = json!([
         zero,
         reserve,
         tail,
         limit.saturating_sub(initial),
         risk_day.map(|day| (day, extra_gap)),
         rows
-    ]))
+    ]);
+    if let Some((regular, civilians, reserves, stationed, frontier, target)) = city.policy {
+        // Keep the signed balance until the final clamp. Wartime availability
+        // uses actual stock, exports use uncommitted stock only.
+        let (active_rate, reserve_rate) = if frontier { (30, 30) } else { (18, 9) };
+        let spare = (i128::from(regular) - i128::from(civilians) - i128::from(city.wages)) * 100
+            - i128::from(reserves) * reserve_rate;
+        let local = spare.max(0) / active_rate;
+        let bonus = city.grain.saturating_sub(u64::from(city.fixed));
+        let wartime = (spare + i128::from(bonus) * 100).max(0) / active_rate;
+        let allocation = if frontier {
+            i128::from(reserves)
+        } else {
+            (spare - i128::from(stationed) * active_rate).max(0) / (active_rate - reserve_rate)
+        };
+        let floor = u64::from(city.fixed).max(reserve as u64) + extra_gap;
+        let values = json!([
+            local as u64,
+            wartime as u64,
+            (i128::from(stationed) - local).max(0) as u64,
+            allocation as u64,
+            active_rate as u64,
+            reserve_rate as u64,
+            floor,
+            initial.saturating_sub(city.fixed.into()),
+            initial.saturating_sub(city.safety),
+            initial.saturating_sub(target),
+            initial.saturating_sub(floor)
+        ]);
+        result.as_array_mut().unwrap().push(values);
+    }
+    Ok(result)
 }
 
 pub(crate) fn batch(request: &Value) -> Result<Value> {

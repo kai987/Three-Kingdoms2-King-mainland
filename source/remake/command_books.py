@@ -89,7 +89,8 @@ def unspent(state, owner):
 
 def remaining(state, owner):
     available = unspent(state, owner)
-    if available and state.extension.get('transport_infrastructure_rules_version') == 308 and owner != state.player:
+    if (available and state.extension.get('transport_infrastructure_rules_version') == 308
+            and owner != state.player and state.extension.get('transport_infrastructure', {}).get('jobs')):
         from . import transport_infrastructure
         return max(0, available - transport_infrastructure.outstanding_books(state, owner))
     return available

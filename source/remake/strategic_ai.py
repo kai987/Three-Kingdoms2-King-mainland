@@ -1339,9 +1339,12 @@ def run(campaign, state, payload):
     road_done = set(relief_done) if x.get('route_safety_mode')=='full' else None
     if has_domestic:
         from .domestic import prepare_ai, prioritize_grain
+        from . import logistics
+        opening = logistics.opening_fronts(campaign, state) if "logistics" in x else None
         for owner in sorted(campaign.catalog.factions):
             if owner != state.player:
-                prepare_ai(campaign,state,owner)
+                prepare_ai(campaign, state, owner, opening=opening)
+        del opening
     while x['ai_cursor'] < len(x['ai_queue']):
         key = x['ai_queue'][x['ai_cursor']];x['ai_cursor'] += 1
         city = state.cities.get(key)
