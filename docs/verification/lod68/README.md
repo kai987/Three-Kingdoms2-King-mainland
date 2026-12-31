@@ -60,3 +60,7 @@ node tools/gl61/scenes.cjs local "$B/scenes.json"
 node tools/realm67/panel.cjs "$url" "$B"
 node tools/lod68/limits.cjs "$url" "$B/limits.json"
 ```
+
+## 遠端檢查補正
+
+首次檢查 53042800100 在來源驗證時指出西晉字級修改後的 map-realms.js 仍登記了舊雜湊。執行 `NODE_PATH=$PWD/tools/browser-tests/node_modules node game/build_map_bridges.cjs --passages --output build/lod68/bridges.json`。對照 3965a48f6 的 game/config/route-passages.json，653 條過水統計、283 條通行控制逐項相同。唯一差異為編譯器登記的 map-realms.js 來源雜湊。使用工作流的 PYTHONPATH 重跑來源、翻譯、存檔、糧餉及歷史取證檢查，11 項通過。
