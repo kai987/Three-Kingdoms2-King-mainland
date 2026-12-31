@@ -305,15 +305,17 @@
    }
    // The lower Yangtze is already inked by the Lujiang service when present.
    if(pending.has(trunk))pending.delete('ruxuEast');
-   const ink=root.GameSurveyView?.northernInk?.(pending);
+   const ink=root.GameSurveyView?.riverInk?.(paths,pending);
    const ordered=[...pending].sort(([a],[b])=>Number(paths[a][0]==='explore')-Number(paths[b][0]==='explore'));
    for(const [key,{r,v,rev,directed}] of ordered){
      const [kind,ps]=paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
-     const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ink?ink(key,ps):ps,rev)??[[kind,rev?reverse(ps):ps]];
-     lanes.set(key,parts.map(([medium,points])=>{
+     const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
+     // Masks and journey availability use full geometry, even if all
+     // visible edges are already drawn by another service.
+     if(parts.some(([mode])=>mode==='river'||mode==='canal'))riverSections.add(key);
+     lanes.set(key,(ink?ink(key,parts,rev):parts).map(([medium,points])=>{
       const sea=medium==='sea'||medium==='explore';
-      if(!sea)riverSections.add(key);
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
        (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+

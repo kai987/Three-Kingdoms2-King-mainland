@@ -6,6 +6,7 @@ const base=new URL(process.argv[2]||'http://127.0.0.1:18966/');
 assert.equal(base.hostname,'127.0.0.1');
 const stage=process.argv[3]||'after';
 const out=process.argv[4]||'build/bohai66';
+const world=process.argv[5]==='full';
 (async()=>{
  const browser=await chromium.launch();
  const page=await browser.newPage({viewport:{width:1580,height:910},reducedMotion:'reduce'});
@@ -27,8 +28,13 @@ const out=process.argv[4]||'build/bohai66';
  await page.waitForLoadState('networkidle');
  fs.mkdirSync(out,{recursive:true});
  const shot=async (name,full)=>{
-  await page.waitForTimeout(1000);
+  // The first frame may still be using the SVG fallback while the
+  // worker builds its atlas. Compare only like-for-like presentations.
+  if(name==='off')await page.waitForTimeout(1200);
+  else await page.waitForFunction(()=>document.querySelector('#world-map [data-gpu-layer="terrain"]'),null,{timeout:12000});
+  await page.waitForTimeout(350);
   await page.waitForFunction(()=>[...document.querySelectorAll('#map-detail image')].every(i=>i.dataset.ready));
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
   await (full?page:page.locator('.map-frame')).screenshot({path:out+'/'+stage+'-'+name+'.jpg',quality:94});
  };
 
@@ -36,9 +42,13 @@ const out=process.argv[4]||'build/bohai66';
   await page.locator('[data-chapter="mainland'+year+'"]').evaluate(el=>el.click());
   await page.waitForFunction(y=>setupPreview?.id==='mainland'+y,year);
  };
+ // A running loopback campaign can preselect a different world size.
+ // Pin the preview only. Never start, save or alter the running campaign.
+ await page.locator('#full-world').evaluate((el,full)=>{if(el.checked!==full)el.click()},world);
  await select('184-02');
  for (const [id,x,y,z] of [['port',1143,366,24],['changshan',1107,356,24],['shanyang',1160,440,24],['bohai',1180,340,21],['north',1171,340,24]]){
   if(id==='north')await select('279-11');
+  assert.equal(await page.evaluate(()=>!!setupPreview.full_world),world);
   await page.evaluate(()=>{cityLabels='none';renderMap()});
   await page.evaluate(v=>mapNavigation.focus(...v),[x,y,z]);
   await shot(id,false);

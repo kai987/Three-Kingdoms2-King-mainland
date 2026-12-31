@@ -263,25 +263,84 @@
   });
   return {...data,paths,voyages,roads,ports:{...data.ports,[port]:[bank,berth,modes]}};
  }
- // The Hai canal and inland service share a tail, which also contains
- // the reversed Zhangwu approach. Stop drawing at the common vertex.
- // Compute once from the registered paths, not from screen proximity.
- const hai='941,165:956,135',inland='879,168:956,135',short='956,135:933,141';
- function overlap(a,b,backwards){
-  const p=root.GameGISData?.paths[a]?.[1],q=root.GameGISData?.paths[b]?.[1];
-  if(!p||!q)return 0;
-  let n=0;
-  while(n<Math.min(p.length,q.length)&&String(p.at(-1-n))===String(backwards?q[n]:q.at(-1-n)))n++;
-  return Math.max(0,n-1);
+ // Compile exact undirected river edges once per immutable chart. Keep
+ // only overlaps, including reversed approaches and partial mouth pieces.
+ // Visibility is resolved separately: a locked route must never claim ink.
+ const rivers=new WeakMap();
+ function sharedEdges(paths){
+  if(rivers.has(paths))return rivers.get(paths);
+  const edges=new Map(),shared=[];
+  // Keep ice-bearing routes first, then regular routes, then discoveries.
+  const priority=([key,[kind]])=>kind==='explore'?2:root.GameIceSurfaces?.[key]?0:1;
+  const entries=Object.entries(paths).sort((a,b)=>priority(a)-priority(b)||a[1][1].length-b[1][1].length);
+  for(const [key,[mode,ps]] of entries){
+   if(mode!=='river'&&mode!=='canal'&&!root.GameMapSurvey?.mouths?.[key])continue;
+   for(const [medium,path] of reaches(root.GameMapSurvey,key,mode,ps)){
+    if(medium!=='river'&&medium!=='canal')continue;
+    let a=String(path[0]);
+    for(let i=1;i<path.length;i++){
+     const b=String(path[i]),token=edgeKey(a,b);
+     if(a!==b){
+      const prior=edges.get(token);
+      if(!prior)edges.set(token,[[key,i-1]]);
+      else{
+       if(prior.length===1)shared.push(prior);
+       prior.push([key,i-1]);
+      }
+     }
+     a=b;
+    }
+   }
+  }
+  rivers.set(paths,shared);
+  return shared;
  }
- const common=overlap(inland,hai,false),approach=overlap(hai,short,true);
- function northernInk(keys){
-  const canal=keys.has(hai),branch=keys.has(short);
-  return (key,ps)=>{
-   if(key===inland&&canal&&common)return ps.slice(0,-common);
-   if((key===hai||key===inland)&&branch&&approach)return ps.slice(0,-approach);
-   return ps;
+ function riverInk(paths,visible){
+  const skip=new Map();
+  for(const group of sharedEdges(paths)){
+   let owned=false;
+   for(const [key,index] of group){
+    if(!visible.has(key))continue;
+    if(owned){
+     if(!skip.has(key))skip.set(key,new Set());
+     skip.get(key).add(index);
+    }
+    owned=true;
+   }
+  }
+  return (key,pieces,rev=false)=>{
+   const hidden=skip.get(key);
+   if(!hidden)return pieces;
+   const result=[];
+   for(const piece of pieces){
+    const [mode,ps]=piece;
+    if(mode!=='river'&&mode!=='canal'){result.push(piece);continue;}
+    let start=0;
+    for(let i=0;i<ps.length-1;i++){
+     if(!hidden.has(rev?ps.length-2-i:i))continue;
+     if(i>start)result.push([mode,ps.slice(start,i+1)]);
+     start=i+1;
+    }
+    if(ps.length>start+1)result.push([mode,ps.slice(start)]);
+   }
+   return result;
   };
+ }
+ // Separate exploration arcs can have different ids for the very same
+ // two-point connector. Canonicalize only its paint id, never its direction.
+ function edgeKey(a,b){return a<b?a+'>'+b:b+'>'+a;}
+ const connectors=new WeakMap();
+ function coastalIds(lanes){
+  if(connectors.has(lanes))return connectors.get(lanes);
+  const first=new Map(),aliases=new Map();
+  lanes.forEach((p,i)=>{
+   if(p.length!==2)return;
+   const key=edgeKey(String(p[0]),String(p[1]));
+   if(first.has(key))aliases.set(i+1,first.get(key));
+   else first.set(key,i+1);
+  });
+  connectors.set(lanes,aliases);
+  return aliases;
  }
  // Each view owns its set of visible signed chains. An unopened route can
  // never reserve the trunk. Join consecutive arcs to keep dash phase and ships.
@@ -289,14 +348,15 @@
   const pieces=reaches(root.GameMapSurvey,key,mode,points,rev);
   const coast=root.GameCoasts,refs=key===southSea?southRefs(coast):coast?.refs[key];
   if(!refs)return pieces;
-  const result=[];
+  const result=[],aliases=coastalIds(coast.lanes);
   for(const [medium,path] of pieces){
    if(medium==='river'){result.push([medium,path]);continue;}
    let current;
    for(let i=0;i<refs.length;i++){
     const id=rev?-refs[refs.length-1-i]:refs[i],k=Math.abs(id);
-    if(seen.has(k)){current=null;continue;}
-    seen.add(k);
+    const paint=aliases.get(k)??k;
+    if(seen.has(paint)){current=null;continue;}
+    seen.add(paint);
     const arc=coast.lanes[k-1];
     if(!current){current=[];result.push([medium,current]);}
     for(let j=+!!current.length;j<arc.length;j++)current.push(arc[id<0?arc.length-1-j:j]);
@@ -371,5 +431,5 @@
   }
   return {roads:roads.map(join),extra:extra&&Object.fromEntries(Object.entries(extra).map(([k,row])=>[k,join(row)]))};
  }
- root.GameSurveyView={bohai,northernInk,shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
+ root.GameSurveyView={bohai,riverInk,shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
 })(globalThis);

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 for(const name of ['map-corridors','map-registration','map-geography','map-canal-data','map-canal-art','world-chart',
  'land-chart','map-river-curves','project-map','map-geo-bridges','map-extent','map-road-field',
  'map-road-fit','map-bridge-banks','map-bridge-fit','map-fort-sites','map-harbour-data','map-harbours','map-chronology'])require('../game/'+name+'.js');
-for(const name of ['map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-shores','map-survey-view','map-road-survey','regional-art','map-gis'])require('../game/'+name+'.js');
+for(const name of ['map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-shores','map-ice-surfaces','map-survey-view','map-road-survey','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
 const d=GameGISData;
 const branch='941,165:992,184',bay='sea425:992,184:west',hai='941,165:956,135';
@@ -24,11 +24,41 @@ function edges(p){return p.slice(1).map((q,i)=>key(p[i],q));}
 // Any subset on its own and either direction must retain the entire union.
 for(let mask=1;mask<8;mask++){
  const keys=new Set(north.filter((_,i)=>mask&(1<<i)));
- const ink=GameSurveyView.northernInk(keys);
+ const ink=GameSurveyView.riverInk(d.paths,keys);
  const all=[...keys].flatMap(k=>edges(d.paths[k][1]));
- const shown=[...keys].flatMap(k=>edges(ink(k,d.paths[k][1])));
+ const shown=[...keys].flatMap(k=>ink(k,[['river',d.paths[k][1]]]).flatMap(([,ps])=>edges(ps)));
  assert.equal(shown.length,new Set(all).size);
  assert.deepEqual(new Set(shown),new Set(all));
+}
+// Include mouth-split exploration paths, reversed approaches and changes
+// to visibility on the same chart. No phantom bridges across removed runs.
+const chart=Object.keys(edited.paths);
+for(const keys of [new Set(chart),new Set(chart.filter((_,i)=>i%2)),new Set(chart.filter(k=>edited.paths[k][0]==='explore'))]){
+ const ink=GameSurveyView.riverInk(edited.paths,keys);
+ for(const reverse of [false,true]){
+  const all=new Set(),once=new Set();
+  function collect(target,pieces){
+   for(const [mode,ps] of pieces){
+    if(mode!=='river')continue;
+    for(let i=1;i<ps.length;i++){
+     if(String(ps[i-1])===String(ps[i]))continue;
+     const segment=key(ps[i-1],ps[i]);
+     if(target===once)assert(!target.has(segment),segment);
+     target.add(segment);
+    }
+   }
+  }
+  for(const k of keys){
+   const [mode,ps]=edited.paths[k];
+   const raw=GameSurveyView.reaches(GameMapSurvey,k,mode,ps,reverse);
+   const shown=ink(k,raw,reverse);
+   collect(all,raw);
+   collect(once,shown);
+   assert.deepEqual(shown.filter(([m])=>m!=='river'),raw.filter(([m])=>m!=='river'));
+   if(GameIceSurfaces[k]&&raw.some(([m])=>m==='river'))assert(shown.some(([m])=>m==='river'),k);
+  }
+  assert.deepEqual(once,all);
+ }
 }
 for(const reverse of [false,true]){
  const seen=new Set(),shown=[];
@@ -77,6 +107,12 @@ for(const folder of ['campaigns','supplements']){
 assert.equal(views,60);
 assert.equal(journeys,1140);
 assert.deepEqual(unavailable,{'xindu:bohai:sea':20,'bohai:jianan:sea':10});
+// A completed canal is also an inland overlay for the realm mask.
+const canalChart=GameGIS.register(GameMapRegistration,'27911',true).gis;
+const canals=d.voyages.filter(v=>v.group==='canal');
+const open=canalChart.scene({activeIds:new Set(canals.flatMap(v=>[v.from,v.to])),
+ riverLines:canals.map(v=>({...v,mode:'river'})),seaRoutes:[],discoveredIds:new Set()});
+for(const v of canals)for(const [k] of v.parts)assert(open.riverSections.has(k),k);
 const prev=GameGIS.register(GameMapRegistration,'20810',true,false,false,true).gis;
 assert(!prev.journey('bohai:beihai:sea','bohai','beihai')[1].d.includes(gate.join(' ')));
 console.log('Bohai: both outlets, no overdraw, shared approaches, port and legacy verified',views,journeys);

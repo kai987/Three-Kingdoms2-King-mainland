@@ -130,3 +130,67 @@ tests/test_remake_map_topics.cjs
 tests/test_remake_map_trails.cjs
 tests/test_remake_rim.cjs
 tests/test_remake_world_chart.cjs
+
+Shared-stroke checks, after the double-outlet overlay
+Early screenshot mismatches: the live campaign used the full roster and the static preview used the core roster. The first fixed-delay runs could also capture SVG or the completed worker frame. A worker-only wait timed out while inspecting the live network layer. Pin roster explicitly, wait for worker terrain where enabled and compare again.
+The unfiltered catalog run is in ink-unfiltered.tsv. Apply calendar gates before comparing the playable openings in ink.tsv. The 279-11 timing input was unchanged.
+Marine checks use the signed display arcs as reference. Smoothing makes the unsmoothed pricing polylines unsuitable for pointwise comparisons.
+Scene recheck
+60 scenes: all river edges and masks preserved. Sample: [
+  '27911', 1,
+  3610,    '3657.62380',
+  104,     63125,
+  3490,    '3613.89600',
+  104,     61141,
+  3394,    '3505.61554',
+  105,     59572
+]
+Bohai: both outlets, no overdraw, shared approaches, port and legacy verified 60 1140
+directions 660 single-draw chains 1385 Myanmar overlap 202.67
+Map scripts passed 46
+----------------------------------------------------------------------
+Ran 30 tests in 66.639s
+
+OK
+Installed bundle 6319 files; 25 chart/assets and six Python modules paired.
+Verified physical inputs in the drawing cache: 14
+projection false rows 30
+projection true rows 60
+现有航线 79.7097 304 0.9014 []
+偏南试线 72.7383 299 0.559 []
+直连两端 70.5206 228 0.0 [(1167.2971466223037, 347.7920360987967), (1167.4297450371976, 347.6738108729709)]
+full matched
+core matched
+Local and packed Chromium captures, paired SHA-256
+f9f69c9c632ca02094c91720729cec602a9073e4c9d578d4cfb6670cdbe10235  build/bohai66/gpu-core-18966/after-bohai.jpg
+f9f69c9c632ca02094c91720729cec602a9073e4c9d578d4cfb6670cdbe10235  build/bohai66/gpu-core-18968/after-bohai.jpg
+ae99d7bcbab85020b59dc11a06254782da60523b1b395eec461466a0f45a352e  build/bohai66/gpu-core-18966/after-changshan.jpg
+ae99d7bcbab85020b59dc11a06254782da60523b1b395eec461466a0f45a352e  build/bohai66/gpu-core-18968/after-changshan.jpg
+d997f87b0e9b8c951b8da449bc09a996fd1106af851060a0191bea7c8d25271e  build/bohai66/gpu-core-18966/after-mobile.jpg
+d997f87b0e9b8c951b8da449bc09a996fd1106af851060a0191bea7c8d25271e  build/bohai66/gpu-core-18968/after-mobile.jpg
+c30ee422ddd2326ea085e452f42579c5fabc2fb4c2071a93b7ccfe67823b8176  build/bohai66/gpu-core-18966/after-north.jpg
+c30ee422ddd2326ea085e452f42579c5fabc2fb4c2071a93b7ccfe67823b8176  build/bohai66/gpu-core-18968/after-north.jpg
+9f56ae1c910a3702255b93f9f64aa1dadbb301c4f2e8317c71accea3e8a27af1  build/bohai66/gpu-core-18966/after-off.jpg
+9f56ae1c910a3702255b93f9f64aa1dadbb301c4f2e8317c71accea3e8a27af1  build/bohai66/gpu-core-18968/after-off.jpg
+73905413129c66baeb38e145ac90aaeb938c752a4f0192e2727ada2c7c357630  build/bohai66/gpu-core-18966/after-port.jpg
+73905413129c66baeb38e145ac90aaeb938c752a4f0192e2727ada2c7c357630  build/bohai66/gpu-core-18968/after-port.jpg
+f11750849cdf058bec28e9e56258d3343e1f381e8c3e8acda1340203ce88e55b  build/bohai66/gpu-core-18966/after-shanyang.jpg
+f11750849cdf058bec28e9e56258d3343e1f381e8c3e8acda1340203ce88e55b  build/bohai66/gpu-core-18968/after-shanyang.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-core-18966/survey.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-core-18968/survey.jpg
+b7a93bb3de19d7346f09444a7e270d9d42378b89470c00be6e71aed9944549c7  build/bohai66/gpu-full-18966/after-bohai.jpg
+b7a93bb3de19d7346f09444a7e270d9d42378b89470c00be6e71aed9944549c7  build/bohai66/gpu-full-18968/after-bohai.jpg
+cedd8e1d00fcbcc82fbfc620108ed3734136d8b21b72a826ec1958c8444aa6e9  build/bohai66/gpu-full-18966/after-changshan.jpg
+cedd8e1d00fcbcc82fbfc620108ed3734136d8b21b72a826ec1958c8444aa6e9  build/bohai66/gpu-full-18968/after-changshan.jpg
+513097c55929c853d6babff665f78b98954c983d9625bd7881b8425371ebd1ef  build/bohai66/gpu-full-18966/after-mobile.jpg
+513097c55929c853d6babff665f78b98954c983d9625bd7881b8425371ebd1ef  build/bohai66/gpu-full-18968/after-mobile.jpg
+4e44ae71924fe53d59d6eace083a34ba42621345d05d01fb9499b04bd958221e  build/bohai66/gpu-full-18966/after-north.jpg
+4e44ae71924fe53d59d6eace083a34ba42621345d05d01fb9499b04bd958221e  build/bohai66/gpu-full-18968/after-north.jpg
+0f447ed9d6e33d5b579d518601cf89353360a1fe4473800c267fea8e120c00a2  build/bohai66/gpu-full-18966/after-off.jpg
+0f447ed9d6e33d5b579d518601cf89353360a1fe4473800c267fea8e120c00a2  build/bohai66/gpu-full-18968/after-off.jpg
+b3fe3217feae986ed80d0743a13c0066de35c2cd4250ec11e1b57e9698f00262  build/bohai66/gpu-full-18966/after-port.jpg
+b3fe3217feae986ed80d0743a13c0066de35c2cd4250ec11e1b57e9698f00262  build/bohai66/gpu-full-18968/after-port.jpg
+db60c0330405994465351045a866d2dbd761c31494a7fd452f0c813f0b78d9c5  build/bohai66/gpu-full-18966/after-shanyang.jpg
+db60c0330405994465351045a866d2dbd761c31494a7fd452f0c813f0b78d9c5  build/bohai66/gpu-full-18968/after-shanyang.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-full-18966/survey.jpg
+d6bd08b4f55af64b6acda38e4fb80994fbbbd1c1711fc6f1ee4235863ec7ad47  build/bohai66/gpu-full-18968/survey.jpg
