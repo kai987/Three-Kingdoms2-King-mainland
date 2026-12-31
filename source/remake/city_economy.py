@@ -6,10 +6,11 @@ and rear-city frontier maintenance settles at the month rollover.
 from contextvars import ContextVar
 from .view_transport import copy_json
 from copy import deepcopy
-from functools import wraps
+from functools import cache, wraps
 from heapq import heappop, heappush
 
 from . import agriculture, economy_rules, farmland, grain_units, winter_agriculture, winter_climate, regional_hazards
+from . import public_works, irrigation, canals, seismic_belts
 from .route_hazards import route_allowed
 from .route_network import effective
 
@@ -157,17 +158,27 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
         farming = _farm_rates(game, state, city_id)
+    # This scope ends before any order can alter damage, workers or taxes.
+    # A month crossing the farm reform may still supply a different rate.
+    quote = _QUOTE.get()
+    cache = quote[3] if quote and game is quote[0] and state is quote[1] else None
+    if cache is not None:
+        key = ('basis', city_id, id(row), town, farming)
+        if key in cache:
+            return cache[key]
     construction = None
     if state.extension.get('strategy_council', {}).get('public_works'):
-        from . import public_works, irrigation
         construction = (public_works.crop_bonus(state, city_id), irrigation.bonus(state, city_id, 'area'))
         task = public_works.active(state, city_id)
         if task or public_works.extra_due(state, city_id):
             construction = (construction, task, public_works.workers(state, city_id))
-    return (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
+    basis = (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
             farming, construction)
+    if cache is not None:
+        cache[key] = basis
+    return basis
 
 
 def _normal_income(game, city_id, state, date, town):
@@ -185,13 +196,11 @@ def _normal_income(game, city_id, state, date, town):
         if quote is not None and game is quote[0] and state is quote[1]:
             cache = quote[3]
     if cache is not None and state.extension.get('strategy_council', {}).get('public_works'):
-        from . import public_works
         if public_works.active(state, city_id) or public_works.extra_due(state, city_id):
             # Population, priority occupations and the remaining shift may
             # change between two orders. Do not reuse a pre-contract yield.
             cache = None
     if cache is not None:
-        from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
         # Only pasture has a seasonal physical yield here. Calendar weather,
         # damage, posted taxes and the current recruitment cap are applied
@@ -234,14 +243,20 @@ def _credit_harvest(income, percent, split):
     return regular
 
 
+@cache
+def _finance():
+    # Local finance imports city production during initialization.
+    from . import local_finance
+    return local_finance
+
+
 def _levy(state, key, income):
     # Apply after the production cache. Roster, cash crisis and garrison can
     # change independently between orders. Preserve emergency recruitment.
     if not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4 or key not in state.cities:
         return
-    from . import local_finance
     city = state.cities[key]
-    if local_finance.crowded_arrears(state, city):
+    if _finance().crowded_arrears(state, city):
         troops = city.reserves + sum(state.officers[k].troops for k in city.roster.officer_ids)
         income['reserves'] = min(income['reserves'], max(0, 3000 - troops))
 
@@ -255,7 +270,7 @@ def monthly_income(game, city_id, state, *, date=None, town=None, split=None, re
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
     _levy(state, city_id, income)
-    if 'city_revenue' in state.extension:
+    if 'city_revenue' in state.extension and date == (state.year, state.month):
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if '_farm' in income:
@@ -275,7 +290,7 @@ def climate_production(game, city_id, state, *, date=None, town=None, split=None
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
     _levy(state, city_id, income)
-    if 'city_revenue' in state.extension:
+    if 'city_revenue' in state.extension and date == (state.year, state.month):
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if loss:

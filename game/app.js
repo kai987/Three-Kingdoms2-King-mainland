@@ -2242,13 +2242,20 @@ function renderMap(){
   if(scale&&lastScale!==scale){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
-   $('#world-map').dataset.ink=ink;
-   $('#world-map').style?.setProperty('--mine-scale',Math.min(1.4,1/scale));
-   $('#world-map').style?.setProperty('--sailing-scale',Math.min(.95,1/scale));
-   landscape?.prepareRoads?.($('#world-map'));
-   $('#world-map').style?.setProperty('--bridge-width',Math.max(.85,5.4/scale)+'px');
-   $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
-   if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
+   const map=$('#world-map');
+   if(map.dataset.ink!==ink)map.dataset.ink=ink;
+   // Inheriting these zoom variables at the SVG root invalidates thousands
+   // of unrelated <use> instances twice on a zoom and camera restore.
+   landscape?.prepareRoads?.(map);
+   const mine=Math.min(1.4,1/scale);
+   for(const node of map.querySelectorAll('#mineral-marks,#trade-caravans,.district-seat'))
+    node.style.setProperty('--mine-scale',mine);
+   for(const node of map.querySelectorAll('.sailing-direction'))
+    node.style.setProperty('--sailing-scale',Math.min(.95,1/scale));
+   map.querySelector?.('#bridge-layer')?.style.setProperty('--bridge-width',Math.max(.85,5.4/scale)+'px');
+   const range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
+   if(map.dataset.range!==range)map.dataset.range=range;
+   if(extent?.active)map.style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.
    // Reserve the displayed positions before laying out disaster callouts.
    const placed=[];

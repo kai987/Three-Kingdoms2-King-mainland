@@ -101,7 +101,21 @@
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
   const layers=batchZoom?root?.GameMapLayers?.mount(svg):null;
-  function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);layers?.change(b,camera.viewportWidth/b.width);}
+  let lastBox,lastZoom,lastScale,lastDensity;
+  function paint(){
+   if(destroyed)return;
+   cancelFrame();
+   const b=camera.box(),scale=camera.viewportWidth/b.width;
+   const box=b.x+' '+b.y+' '+b.width+' '+b.height,zoom=String(camera.zoom);
+   if(box!==lastBox)svg.setAttribute('viewBox',box);
+   if(zoom!==lastZoom)svg.dataset.zoom=zoom;
+   // A button or a restored camera can change UI selection even at exactly
+   // the same position. Only the map raster depends solely on these inputs.
+   onChange(camera.snapshot(),scale);
+   if(box!==lastBox||scale!==lastScale||lastDensity!==win.devicePixelRatio)
+    layers?.change(b,scale);
+   lastBox=box;lastZoom=zoom;lastScale=scale;lastDensity=win.devicePixelRatio;
+  }
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
@@ -189,7 +203,16 @@
    e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
    zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true,r);
   }
-  function resize(){if(motion?.rect())paint();const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
+  function resizeCamera(){
+   const moving=!!motion?.rect();
+   if(moving)cancelFrame();
+   const r=rect();
+   if(r.width===size.width&&r.height===size.height)return moving||lastDensity!==win.devicePixelRatio;
+   size=r;camera.resize(r.width,r.height);
+   if(pointers.size>=2)startPinch();
+   return true;
+  }
+  function resize(){if(resizeCamera())paint();}
   function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options));}
   listen(svg,'pointerdown',down);listen(win,'pointermove',move,{passive:false});listen(win,'pointerup',finish);listen(win,'pointercancel',finish);listen(svg,'lostpointercapture',finish);
   listen(svg,'wheel',wheel,{passive:false});listen(svg,'click',click,true);
@@ -198,7 +221,7 @@
   paint();
   return {
    actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
-   fill(x,y){resize();camera.fill(x,y);paint();},
+   fill(x,y){resizeCamera();camera.fill(x,y);paint();},
    focus(x,y,zoom=3){camera.focus(x,y,zoom);paint();},reset(){camera.reset();paint();},
    destroy(){destroyed=true;layers?.destroy();cancelFrame();for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
   };

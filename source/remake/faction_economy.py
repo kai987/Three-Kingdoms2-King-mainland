@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from . import agriculture, public_granary
+from . import agriculture, public_granary, staging_supply, strategic_granary
 from . import ai_core, city_economy, domestic, facilities, historical_campaigns
 from . import logistics, logistics_rules, logistics_strategy, military_budget, winter_agriculture, winter_climate
 
@@ -69,7 +69,6 @@ class Commitments:
 
 def pending(state, owner, *, granary=False, except_id=None, transshipment_tags=True):
     book = Commitments()
-    from . import staging_supply, strategic_granary
     coordinate = granary and strategic_granary.enabled(state, 'coordination')
 
     def hold(item, city):
@@ -298,7 +297,7 @@ def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regi
     return previous[1]
 
 
-def _forecast_batch(game, state, jobs, turns, *, seats=None):
+def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None):
     """Quote only memo misses, in caller order, with a single native or WASM request."""
     if not jobs:
         return {}
@@ -348,13 +347,27 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
                                rations=rations, wages=row['wage_grain'], months=months,
                                late=sum(amount for eta, amount in inbound.items() if eta > turns),
                                receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
+            if allocations is not None:
+                frontier = city_economy.frontier_outpost_at(game.catalog.data, key, state.year, state.month)
+                misses[key]['policy'] = (row['regular'], row['residents'], city.reserves,
+                                         row['active'], bool(frontier), row['target'])
     quotes = ()
     if misses:
         quotes = ai_core.invoke('city_grain_forecasts', opening=opening, limit=logistics.LIMIT,
                                 cities=list(misses.values()))
     for (key, inputs), quote in zip(misses.items(), quotes, strict=True):
         row, inbound, _, _, docks = jobs[key]
-        zero, reserve, tail, room, risk, steps = quote
+        zero, reserve, tail, room, risk, steps, *policy = quote
+        if allocations is not None:
+            # Attach only to the current decision. The forecast memo deliberately
+            # knows nothing about the strategic target or the present levy.
+            (local, wartime, excess, fill, active_rate, reserve_rate, floor,
+             above_minimum, above_safety, above_strategy, exportable), = policy
+            allocations[key] = dict(
+                minimum_export_floor=floor, above_minimum=above_minimum, above_safety=above_safety,
+                above_strategy=above_strategy, exportable=exportable, sustainable_local=local,
+                sustainable_combined=local, sustainable_wartime=wartime, excess_troops=excess,
+                sustainable_allocation=fill, active_rate=active_rate, reserve_rate=reserve_rate)
         gaps, balances, timeline = [], [], []
         receipts = {}
         for day, (harvest, due, missing, settled) in zip(days, steps, strict=True):
@@ -671,7 +684,11 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                 continue
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
-    fresh = _forecast_batch(game, state, jobs, turns, seats=seats) if storage else _forecast_batch(game, state, jobs, turns)
+    allocations = {}
+    if dependencies is not None:
+        fresh = _forecast_batch(game, state, jobs, turns, seats=seats, allocations=allocations)
+    else:
+        fresh = _forecast_batch(game, state, jobs, turns, seats=seats) if storage else _forecast_batch(game, state, jobs, turns)
     for key, row in (updated if caching else budgets).items():
         city = state.cities[key]
         held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']
@@ -692,12 +709,15 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         if docks:
             timely += sum(amount for ahead, amount in docks.items() if ahead <= (first or turns))
         row.update(current_shortfall=projected.first_missing, zero_in=first, inbound=due[key],
-                   timely_grain=timely, minimum_export_floor=reserve,
-                   above_minimum=max(0, city.grain-held-minimum),
-                   above_safety=max(0, city.grain-held-safety),
-                   above_strategy=max(0, city.grain-held-row['target']),
-                   exportable=max(0, city.grain-held-reserve))
-        row.update(capacity(game, state, city, row))
+                   timely_grain=timely)
+        if key in allocations:
+            row.update(allocations[key])
+        else:
+            row.update(minimum_export_floor=reserve, above_minimum=max(0, city.grain-held-minimum),
+                       above_safety=max(0, city.grain-held-safety),
+                       above_strategy=max(0, city.grain-held-row['target']),
+                       exportable=max(0, city.grain-held-reserve))
+            row.update(capacity(game, state, city, row))
         if caching:
             stored = (*row_inputs[key], row.copy(), projected.for_batch({}))
             if economy_memo is not None:

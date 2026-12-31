@@ -338,6 +338,48 @@ def _planning_forecasts(game, state, quote):
     return objects[identity][1]
 
 
+def price_supply_routes(game, state, quotes):
+    """Fill the active AI quote window, never the campaign, with dated trips."""
+    window = _quote_window.get()
+    if window is None or window[0] is not game or window[1] is not state or not weather.movement(state):
+        return
+    from . import ai_core
+    if not ai_core.enabled():
+        return
+    # Land and fastest often resolve to exactly the same route. The window
+    # owns the shape dictionaries and is invalidated on weather/ice changes.
+    pending = {}
+    for quote in quotes:
+        if quote:
+            cache = _planning_forecasts(game, state, quote)
+            if cache is not None and (0, None) not in cache:
+                pending[id(cache)] = cache, quote
+    if len(pending) < 4:
+        return
+    jobs, destinations = [], []
+    for cache, quote in pending.values():
+        # Reject blocked or unusual inputs here, leaving their scalar forecast
+        # (which records the exact blocking reach and partial cost) intact.
+        if quote['days'] > 720:
+            continue
+        parts = []
+        for part in plan(game, quote, state):
+            speed, food, loss, ice = medium(state, part)
+            if not speed or ice or part.work > 0xffffffff:
+                break
+            parts.append((part.work, speed, food, loss))
+        else:
+            node = quote['path'][-1]
+            jobs.append((wait_rate(state, game.catalog.climate.cities[node]['climate_region_id']), parts))
+            destinations.append(cache)
+    # Cap both directions of each ABI transfer, including daily exposures.
+    for offset in range(0, len(jobs), 128):
+        results = ai_core.invoke('supply_weather', routes=jobs[offset:offset+128])
+        for cache, (food, loss, rates) in zip(destinations[offset:offset+128], results, strict=True):
+            cache[0, None] = len(rates), food, loss, None
+            cache['cargo_weights', 0] = False, tuple(rates)
+
+
 def forecast(game, state, quote, *, position=0, stop=None):
     quotes = _planning_forecasts(game, state, quote)
     if quotes is None:
@@ -350,7 +392,14 @@ def forecast(game, state, quote, *, position=0, stop=None):
 
 def _forecast_uncached(game, state, quote, *, position=0, stop=None):
     """Today’s published road and ice conditions held for an estimate."""
-    segments = tuple(_segments(plan(game, quote, state), position, stop))
+    parts = plan(game, quote, state)
+    if not position and stop is None:
+        if not parts:
+            return 0, 0, 0, None
+        waiting = wait_rate(state, game.catalog.climate.cities[quote['path'][-1]]['climate_region_id'])
+        return _forecast(tuple(p.work for p in parts if p.work),
+                         tuple(medium(state, p) for p in parts if p.work), waiting)
+    segments = tuple(_segments(parts, position, stop))
     if not segments:
         return 0, 0, 0, None
     # The rounded day ends at the route's next real stopping point.
@@ -650,22 +699,24 @@ def preview(game, state, quote, *, units=0, cargo=0, back=None):
 
 @lru_cache(maxsize=4096)
 def _cargo_rates(workloads,rates):
-    result=[]
-    left=Fraction(1)
-    weight=0
-    for amount,(speed,_,loss,ice) in zip(workloads,rates):
-        if ice:
-            return None
-        duration=Fraction(amount,speed*rules.DAY_TICKS)
-        while duration>=left:
-            result.append(int(weight+left*loss))
-            duration-=left
-            left=Fraction(1)
-            weight=0
-        left-=duration
-        weight+=duration*loss
-    if left<1:
-        result.append(int(weight))
+    # Partial legs, independent forecasts and hosts without WASM. Use
+    # a common integer day exactly as in _forecast, rounding at midnight.
+    if any(ice for _, _, _, ice in rates):
+        return None
+    day = lcm(*(speed * rules.DAY_TICKS for speed, _, _, _ in rates))
+    result = []
+    left, weight = day, 0
+    for amount, (speed, _, loss, _) in zip(workloads, rates):
+        duration = amount * (day // (speed * rules.DAY_TICKS))
+        if duration >= left:
+            result.append((weight + left * loss) // day)
+            count, duration = divmod(duration - left, day)
+            result.extend([loss] * count)
+            left, weight = day, 0
+        left -= duration
+        weight += duration * loss
+    if left < day:
+        result.append(weight // day)
     return tuple(result)
 
 

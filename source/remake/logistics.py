@@ -534,6 +534,8 @@ def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=Non
                 best[key] = rank, leg
         result.update({f'{a}:{b}:{mode}':game._quote([a,b],[entry[1]])
                        for (a,b,mode),entry in best.items()})
+    if len(result) >= 4:
+        winter_travel.price_supply_routes(game, state, result.values())
     return result
 
 
@@ -1749,15 +1751,36 @@ def _auto_transfer_city(game, state, city_id):
     return True
 
 
-def prepare_ai(game, state, owner):
-    fronts = {c.id for c in _fronts(game, state, owner)}
+def opening_fronts(game, state):
+    """Return private policy inputs. Discard before the first order or treaty."""
+    from . import ai_core
+    phase = getattr(game, '_ai_routes', None)
+    if not phase or phase[0] is not game.catalog.data or not ai_core.enabled():
+        return None
+    holdings = {}
     for key, city in state.cities.items():
-        if city.owner == owner:
-            policy = _pool(state)['cities'][key]['policy']
-            policy['enabled'] = key not in fronts
-            policy['allow_sea'] = policy['allow_special'] = False
-            policy['max_gold'] = max(policy['max_gold'], 2000)
-            policy['max_grain'] = max(policy['max_grain'], grain_units.amount(5000))
+        if city.owner != 'neutral':
+            holdings.setdefault(city.owner, ([], set()))[0].append(key)
+    graph = game._directional_neighbors(game._known_routes(state), phase[1])
+    fronts = ai_core.invoke('supply_fronts', graph=graph,
+                            cities={key: c.owner for key, c in state.cities.items()},
+                            allies=historical_campaigns.alliances(state))
+    for key in fronts:
+        holdings[state.cities[key].owner][1].add(key)
+    return holdings
+
+
+def prepare_ai(game, state, owner, *, fronts=None, holdings=None):
+    if fronts is None:
+        fronts = {c.id for c in _fronts(game, state, owner)}
+    if holdings is None:
+        holdings = (key for key, city in state.cities.items() if city.owner == owner)
+    for key in holdings:
+        policy = _pool(state)['cities'][key]['policy']
+        policy['enabled'] = key not in fronts
+        policy['allow_sea'] = policy['allow_special'] = False
+        policy['max_gold'] = max(policy['max_gold'], 2000)
+        policy['max_grain'] = max(policy['max_grain'], grain_units.amount(5000))
 
 
 def auto_dispatch(game, state, owner):

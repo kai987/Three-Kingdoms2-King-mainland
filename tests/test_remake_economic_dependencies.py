@@ -40,9 +40,18 @@ class PlanningTests(TestCase):
             return self.plan(**kw)
 
     def check(self, expected, **kw):
-        with patch.object(economy,'capacity', wraps=economy.capacity) as visits:
+        # A miss can be priced with the grain batch or by the scalar policy.
+        # Count both, including duplicate work, and check native request size.
+        with (patch.object(economy, 'capacity', wraps=economy.capacity) as visits,
+              patch.object(economy, '_forecast_batch', wraps=economy._forecast_batch) as batches,
+              patch.object(economy.ai_core, 'invoke', wraps=economy.ai_core.invoke) as native):
             actual = self.plan(**kw)
-        self.assertCountEqual([call.args[2].id for call in visits.call_args_list], expected)
+        scalar = [call.args[2].id for call in visits.call_args_list]
+        batched = [key for call in batches.call_args_list for key in call.kwargs.get('allocations', {})]
+        requests = sum('policy' in row for call in native.call_args_list
+                       if call.args[0] == 'city_grain_forecasts' for row in call.kwargs['cities'])
+        self.assertEqual(len(batched), requests)
+        self.assertCountEqual(scalar + batched, expected)
         reference = self.fresh(**{k:v for k,v in kw.items() if not k.endswith('_memo')})
         self.assertEqual(repr(actual),repr(reference))
         return actual

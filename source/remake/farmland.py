@@ -1,7 +1,7 @@
 """District land use. Physical areas in km², livestock food in ration equivalents."""
 from functools import lru_cache
 from typing import NamedTuple
-from . import economy_rules, grain_units, irrigation, public_works
+from . import agriculture, economy_rules, grain_units, irrigation, public_works
 
 YIELD_DIVISOR = 31_000_000
 
@@ -139,7 +139,6 @@ def queue(state, key, area):
 
 
 def natural(game, state, key):
-    from . import agriculture
     base = agriculture.natural(game.catalog, key)
     if not state.extension.get('farmland') or key not in GRAZING:
         return base

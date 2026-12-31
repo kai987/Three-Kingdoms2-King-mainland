@@ -1,0 +1,1 @@
+The desktop baseline run was interrupted on 2027-01-01 JST after the first touch pair. No complete desktop sample had been written. The completed pair is kept in initial-touch. Rebuild after Rust lint and DOM adapter fixes, restart the static server and replay both complete pairs from the identical input.

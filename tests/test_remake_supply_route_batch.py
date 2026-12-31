@@ -1,9 +1,9 @@
 """A shared route search must preserve the per-target search and its tie order."""
 from random import Random
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 from unittest.mock import patch
 
-from remake import logistics, march_core, route_hazards, winter_weather
+from remake import ai_core, logistics, march_core, route_hazards, winter_travel as travel, winter_weather
 from test_remake_regional_market import OWNER, SOURCE, TARGET, controlled
 
 
@@ -260,3 +260,68 @@ class SupplyRouteBatchTests(TestCase):
                     self.assertGreater(previous, 0)
                     ai_core.routes(game, state, OWNER, pairs)
                     self.assertEqual(sum(call.args[0] == 'supply_forest' for call in invoke.call_args_list), previous)
+
+
+@skipUnless(march_core.enabled(), 'requires the compiled core')
+class PlanningBatchTests(TestCase):
+    def setUp(self):
+        from remake.campaign import Catalog
+        from test_remake_winter_weather import Headless, ROOT
+        self.game = Headless(Catalog(ROOT/'game/data/campaigns/184-02.json'), record_journal=False)
+        with winter_weather.experiment(5):
+            self.game.command('new', dict(faction='observer', seed=2026), 0)
+        self.state = self.game.state
+        self.state.phase = 'ai'
+
+    def test_one_front_read_per_policy_pass(self):
+        game, state = self.game, self.state
+        with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as calls:
+            def read():
+                data = logistics.opening_fronts(game, state)
+                for owner, (cities, front) in data.items():
+                    self.assertEqual(cities, [key for key, c in state.cities.items() if c.owner == owner])
+                    self.assertEqual(front, {c.id for c in logistics._fronts(game, state, owner)})
+                return data
+            first = read()
+            key = next(iter(next(front for _, front in first.values() if front)))
+            state.cities[key].owner = 'neutral'
+            self.assertNotEqual(read(), first)
+            self.assertEqual(sum(c.args[0]=='supply_fronts' for c in calls.call_args_list), 2)
+
+    def test_weather_projection_owns_only_one_read_window(self):
+        game, state = self.game, self.state
+        pool = state.extension[winter_weather.POOL]
+        roads = [r for r in game._known_routes(state) if r['mode']=='land'][:6]
+        quotes = [game._python_travel_path(state, r['from'], r['to'],
+                  state.cities[r['to']].owner, 'land') for r in roads]
+        quotes = list({tuple(q['path']):q for q in quotes if q}.values())
+        self.assertGreaterEqual(len(quotes), 4)
+        def costs():
+            return [(travel.forecast(game,state,q),travel.cargo_weights(game,state,q,0)) for q in quotes]
+        with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as calls:
+            for severity in (2,3):
+                for row in pool['regions'].values():
+                    row['severity'] = severity
+                reference = costs()
+                with travel.candidate_quotes(game,state):
+                    for _ in range(2):
+                        travel.price_supply_routes(game,state,quotes+quotes)
+                        self.assertEqual(costs(),reference)
+            batches=[c.kwargs['routes'] for c in calls.call_args_list if c.args[0]=='supply_weather']
+            self.assertEqual([len(b) for b in batches], [len(quotes)]*2)
+
+    def test_fractional_days(self):
+        rng = Random(62)
+        routes, expected = [], []
+        for _ in range(80):
+            parts = [(rng.randrange(1,5*travel.QUANTA),rng.choice((644,560,460,322,483)),
+                      rng.randrange(260000),rng.randrange(300000)) for _ in range(1+rng.randrange(12))]
+            wait = rng.randrange(200000)
+            work = tuple(p[0] for p in parts)
+            rates = tuple((*p[1:],None) for p in parts)
+            routes.append((wait,parts))
+            days, food, loss, _ = travel._forecast(work,rates,wait)
+            weights = travel._cargo_rates(work,rates)
+            self.assertEqual(days,len(weights))
+            expected.append([food,loss,list(weights)])
+        self.assertEqual(ai_core.invoke('supply_weather',routes=routes),expected)

@@ -1231,9 +1231,11 @@ class CoordinationTests(TestCase):
             self.assertEqual(list(result.cities), list(reference.cities))
             return result
         first = compare()
-        with patch.object(faction_economy, 'capacity', wraps=faction_economy.capacity) as measure:
+        with (patch.object(faction_economy, 'capacity', wraps=faction_economy.capacity) as measure,
+              patch.object(faction_economy.ai_core, 'invoke', wraps=faction_economy.ai_core.invoke) as native):
             self.assertEqual(read(), first)
             self.assertEqual(measure.call_count, 0)
+            self.assertFalse(any(c.args[0] == 'city_grain_forecasts' for c in native.call_args_list))
         a, b = list(first.cities)[:2]
         state.cities[a].grain -= 1
         cache.after_order(SimpleNamespace(channel='ordinary', source=a, target=b), True)

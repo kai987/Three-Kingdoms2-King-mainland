@@ -1,0 +1,149 @@
+{
+  "url": "local",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": false,
+      "disable": false,
+      "viewport": [
+        661,
+        629,
+        1
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "originalOverview": true,
+      "aligned": true,
+      "terrain": "adf238b9e104e74780f9d6137b283a3985bab00a57d9eb6cb24e745c1c7caabc",
+      "cached": "adf238b9e104e74780f9d6137b283a3985bab00a57d9eb6cb24e745c1c7caabc",
+      "channels": true,
+      "network": [
+        "border"
+      ],
+      "hiddenRoads": true,
+      "hiddenInSvg": true,
+      "lossRestored": 142,
+      "tap": "henan",
+      "army": [
+        "road-trunk",
+        "water",
+        "ports",
+        "army"
+      ],
+      "pins": 142,
+      "switched": "court",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": true,
+      "disable": false,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "originalOverview": true,
+      "aligned": true,
+      "terrain": "e413c23537c5b00ddb1f6c546373d77563a4b81f6141dfeeaf20ab64f1a3931b",
+      "cached": "e413c23537c5b00ddb1f6c546373d77563a4b81f6141dfeeaf20ab64f1a3931b",
+      "channels": true,
+      "network": [
+        "border"
+      ],
+      "hiddenRoads": true,
+      "hiddenInSvg": true,
+      "tap": "henan",
+      "army": [
+        "road-trunk",
+        "water",
+        "ports",
+        "army"
+      ],
+      "pins": 142,
+      "switched": "court",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
+      "overflow": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "mobile": true,
+      "disable": true,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": false,
+      "layers": [],
+      "originalOverview": true,
+      "aligned": true,
+      "tap": "henan",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
+      "overflow": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": true,
+      "disable": false,
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "originalOverview": true,
+      "aligned": true,
+      "tap": "henan",
+      "overviews": [
+        "/assets/map-426/winter/expanded.webp",
+        "/assets/map-426/expanded.webp"
+      ],
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}
