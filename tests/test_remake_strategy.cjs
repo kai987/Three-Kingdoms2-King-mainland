@@ -96,3 +96,23 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  assert.equal(firstShortage(cities,'shu',{a:forecast.a}),null);
  assert.equal(firstShortage(cities,'shu',null),null);
 }
+
+// The dialog's original city is navigation context only. Keep the original
+// identity types, especially a pending clerk paired with a numbered officer.
+{
+ const family=require('../game/strategy.js').panels.family;
+ const values={first:'146',second:'clerk-000007',method:'internal','change-city':'anding',
+  'bond-city':'xiapi','bond-a':'146','bond-b':'324'};
+ const host={querySelector:s=>({value:values[s.slice(7,-2)]})};
+ const ctx={id:'qiao',matches:new Map([['146',{key:146,city:'xiapi'}],['clerk-000007',{key:'clerk-000007',city:'qiao'}]]),
+  catalog:{council:{families:{social:{cities:{xiapi:{ids:[146,324]}}}}}}};
+ assert.deepEqual(family.order(ctx,'marry',host),{action:'marry',city:'xiapi',first:146,second:'clerk-000007'});
+ values.method='seek';
+ assert.deepEqual(family.order(ctx,'marry',host),{action:'marry',city:'xiapi',first:146,second:null});
+ values.first='';
+ assert.equal(family.order(ctx,'marry',host),undefined);
+ assert.deepEqual(family.order(ctx,'family_change',host,{dataset:{pair:'3',op:'promote'}}),
+  {action:'family_change',city:'anding',pair:3,op:'promote'});
+ assert.deepEqual(family.order(ctx,'bond_action',host,{dataset:{op:'visit'}}),
+  {action:'bond_action',city:'xiapi',first:146,second:324,op:'visit'});
+}

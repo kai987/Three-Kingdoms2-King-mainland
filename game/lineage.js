@@ -235,17 +235,35 @@
   for(const edge of links){
    if(edge.from===origin&&edge.to.branch!=null)edge.from=groups[edge.to.branch].head;
   }
-  for(const [group,entries,sign] of [['siblings',siblings,-1],['mates',center.mates,1]]){
-   let i=0;
-   for(const [id,ties] of entries){
-    if(byId.has(id))continue;
-    const n=add(id,0,group,ties);
-    n.x=sign*(118+104*i++);
-    links.push({from:origin,to:n,ties});
-   }
+  // A sibling can share just one parent with the focus. Use their own
+  // biological record, never the father's current spouse or a foster parent.
+  const maternal=new Map();
+  for(const [id,ties] of siblings){
+   if(byId.has(id))continue;
+   const mother=people.get(people.get(id).mother);
+   // Unknown mothers are not evidence of a shared mother.
+   const key=mother?.key??id;
+   if(!maternal.has(key))maternal.set(key,{mother,children:[]});
+   maternal.get(key).children.push(add(id,0,'siblings',ties));
   }
-  for(const n of nodes)n.y=n.parentBranch?166:n.row*154+(groups.length&&n.row>0?166:0);
-  return {nodes,links,origin,counts,siblings,collateral,groups};
+  const siblingGroups=[...maternal.values()];
+  let left=118,right=118;
+  for(const g of siblingGroups){
+   for(const n of g.children){
+    n.x=-left;left+=104;
+    links.push({from:origin,to:n,ties:n.ties});
+   }
+   left+=20;
+  }
+  for(const [id,ties] of center.mates){
+   if(byId.has(id))continue;
+   const n=add(id,0,'mates',ties);
+   n.x=right;right+=104;
+   links.push({from:origin,to:n,ties});
+  }
+  const parentGap=siblingGroups.length?92:0;
+  for(const n of nodes)n.y=n.parentBranch?166:n.row*154+(n.row<0?-parentGap:groups.length&&n.row>0?166:0);
+  return {nodes,links,origin,counts,siblings,collateral,groups,siblingGroups,parentGap};
  }
 
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -337,10 +355,19 @@
    tree.groups.map((g,i)=>'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
     ' <b>'+g.children.length+'</b></button>').join('')+'</div></div>';
  }
+ function siblingNav(tree){
+  const links=tree.siblingGroups.map((g,i)=>g.mother?
+   '<button type="button" data-kin-siblings="'+i+'">'+label(g.mother)+' <b>'+g.children.length+'</b></button>':'').join('');
+  return links?'<div class="kin-branches"><span>'+t('手足生母','きょうだいの実母')+'</span><div>'+links+'</div></div>':'';
+ }
  // The branch already identifies the other parent visually. Keep that
  // information available when a card is read without the surrounding tree.
  function parentDescription(index,center,n,p){
   if(n.parentBranch)return parentTitle(center);
+  if(n.group==='siblings'){
+   const mother=index.people.get(p.mother);
+   return mother?t('生母','実母')+' · '+label(mother):t('生母未載','実母不詳');
+  }
   if(n.group!=='down'||n.row!==1)return '';
   const other=index.people.get(center.gender==='female'?p.father:p.mother);
   return parentTitle(center)+(other?' · '+label(other):t('未載','不詳'));
@@ -398,7 +425,7 @@
    tab('campaign',t('本局家譜','戦役家系図'))+tab('history',t('史實家譜','史実家系図'))+'</div>'+button('back','‹ '+t('上一步','戻る'),!steps.length)+
    '<div class="kin-jumps">'+jumps.map(([k,title,count])=>button(k,title+' '+count,!count)).join('')+'</div>'+
    '<div class="kin-zoom">'+button('minus','−')+button('home',t('居中','中央'))+button('plus','＋')+'</div></div>'+
-   branchNav(tree,center)+
+   branchNav(tree,center)+siblingNav(tree)+
    '<div class="kin-body"><div class="kin-paper" tabindex="0" role="region" aria-label="'+label(center)+' '+t('家譜','家系図')+'">'+
    '<div class="kin-sheet"><div class="kin-canvas"></div></div></div><aside class="kin-record">'+info(center,index,opt,tree)+'</aside></div>';
   const paper=host.querySelector('.kin-paper'),sheet=paper.firstElementChild,canvas=sheet.firstElementChild;
@@ -412,7 +439,7 @@
   for(const n of positions){n.x+=padX-minX;n.y+=padY-minY;}
   for(const g of tree.groups)if(g.head.caption){g.head.x+=tree.origin.x;g.head.y+=tree.origin.y;}
   const strokes=tree.links.map(({from:a,to:b,ties})=>{
-   const mid=(a.y+b.y)/2;
+   const mid=(a.y+b.y)/2-(a===tree.origin&&b.row<0?tree.parentGap/2:0);
    const along=a.y===b.y;
    const path=along?'M'+a.x+' '+a.y+'H'+b.x:'M'+a.x+' '+a.y+'V'+mid+'H'+b.x+'V'+b.y;
    const kind=along||b.parentBranch&&b.group==='mates'?b.group:ties.some(e=>e.kind==='a'||e.kind==='f')?'adopt':'line';
@@ -424,7 +451,20 @@
     '" width="'+(g.width+14)+'" height="296" rx="10"/>';
   });
   const captions=tree.groups.filter(g=>g.head.caption);
+  const mothers=tree.siblingGroups.map(g=>{
+   const {mother,children}=g;
+   const first=children[0].x,last=children.at(-1).x,x=(first+last)/2,y=tree.origin.y;
+   g.head={x,y:y-122};
+   const fork='M'+x+' '+(y-98)+'V'+(y-79)+'M'+last+' '+(y-79)+'H'+first+
+    children.map(n=>'M'+n.x+' '+(y-79)+'V'+(y-60)).join('');
+   strokes.push('<path class="kin-siblings" d="'+fork+'"/>');
+   const tag=mother?'button':'span';
+   return '<'+tag+' class="kin-sib-mother"'+(mother?' type="button" data-kin-mother="'+escape(mother.key)+'"':'')+'>'+
+    (mother?'<small>'+t('生母','実母')+'</small><strong>'+label(mother)+'</strong>':
+     t('生母未載','実母不詳'))+'</'+tag+'>';
+  });
   canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+bands.join('')+strokes.join('')+'</svg>'+
+   mothers.join('')+
    captions.map(g=>'<span class="kin-caption">'+branchLabel(g,center)+'</span>').join('')+
    positions.map(n=>{
     const p=index.people.get(n.id);
@@ -441,7 +481,11 @@
    const {x,y}=captions[i].head;
    el.style.left=x+'px';el.style.top=y+'px';
   });
-  const cards=canvas.querySelectorAll('button');
+  canvas.querySelectorAll('.kin-sib-mother').forEach((el,i)=>{
+   const {x,y}=tree.siblingGroups[i].head;
+   el.style.left=x+'px';el.style.top=y+'px';
+  });
+  const cards=canvas.querySelectorAll('button[data-person-key]');
   for(let i=0;i<cards.length;i++){
    cards[i].style.left=positions[i].x+'px';cards[i].style.top=positions[i].y+'px';
   }
@@ -466,9 +510,13 @@
    host.querySelector('[data-kin=minus]').disabled=scale.value<=.4;
    host.querySelector('[data-kin=plus]').disabled=scale.value>=1.6;
    // Include both direct parents and children when the viewport fits three generations.
-   const fitParents=center.up.size&&paper.clientHeight>=(154+320+132)*scale.value;
-   const offset=fitParents?(320-154)/2:160;
-   jump(tree.origin,tree.groups.length?Math.round(scale.value*offset):!minY&&maxY?64:minY&&!maxY?-64:0);
+   const fitParents=center.up.size&&paper.clientHeight>=(154+tree.parentGap+320+132)*scale.value;
+   const offset=fitParents?(320-154-tree.parentGap)/2:160;
+   if(tree.siblingGroups.length&&!tree.groups.length&&!center.mates.size){
+    const leftmost=tree.siblingGroups.at(-1).children.at(-1).x;
+    const shift=Math.min((tree.origin.x-leftmost)/2,Math.max(0,paper.clientWidth/(2*scale.value)-114));
+    jump({x:tree.origin.x-shift,y:tree.origin.y},-Math.round(88*scale.value));
+   }else jump(tree.origin,tree.groups.length?Math.round(scale.value*offset):!minY&&maxY?64:minY&&!maxY?-64:0);
   };
   resize();
   let drag=null,ignore=false;
@@ -490,8 +538,12 @@
    if(ignore&&paper.contains(b)&&e.detail){ignore=false;return;}
    if(b.dataset.kinBranch!=null){
     jump(tree.groups[Number(b.dataset.kinBranch)].head,0);
+   }else if(b.dataset.kinSiblings!=null){
+    jump(tree.siblingGroups[Number(b.dataset.kinSiblings)].head,Math.round(62*scale.value));
    }else if(b.dataset.kinMode){
     if(b.dataset.kinMode!==opt.mode)opt.switchTo(b.dataset.kinMode);
+   }else if(b.dataset.kinMother){
+    steps.push(focus);opt.render(b.dataset.kinMother);
    }else if(b.dataset.personKey){
     if(b.dataset.personKey===focus){if(center.external)jump(tree.origin);else opt.detail(center);return;}
     steps.push(focus);opt.render(b.dataset.personKey);

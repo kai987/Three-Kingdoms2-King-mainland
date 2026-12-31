@@ -403,3 +403,59 @@ html[data-interface=oil]{
   }
  }
 }
+
+/* Family council. The candidate columns share the same order and scale. */
+#dialog #strategy .family-arrange{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dialog #strategy .match-columns{
+ grid-column:1/-1;display:grid;min-width:0;gap:12px;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,425px),1fr))
+}
+#dialog #strategy .match-picker{
+ min-width:0;container-type:inline-size;align-self:start;border:1px solid #907047;
+ background:#fff5dbb8;color:#302616;font:500 16px/1.35 var(--ui)
+}
+#dialog #strategy .match-bar{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:8px;padding:6px}
+#dialog #strategy .match-bar strong{color:#58321e}
+#dialog #strategy .match-bar [data-count]{font:600 15px var(--ui);color:#864125}
+#dialog #strategy .match-picker :is(input,select){box-sizing:border-box;width:100%;font:inherit;padding:4px 6px;min-height:35px}
+#dialog #strategy .match-picker>select{font-size:14px;white-space:nowrap;text-overflow:ellipsis}
+#dialog #strategy .match-scroll{
+ position:relative;overflow:auto;max-height:clamp(180px,29dvh,340px);
+ scrollbar-width:thin;scrollbar-color:#987345 #f2dfb5
+}
+#dialog #strategy .match-scroll p{margin:6px;padding:8px;text-align:center}
+#dialog #strategy .match-picker .match-line{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) repeat(6,2.15em);
+ box-sizing:border-box;width:100%;text-align:center;padding:5px 6px;gap:1px
+}
+#dialog #strategy .match-picker[data-affinity] .match-line{
+ grid-template-columns:minmax(0,1fr) repeat(6,2.15em) 2.45em
+}
+#dialog #strategy .match-line>span:first-child{text-align:left;overflow-wrap:anywhere}
+#dialog #strategy .match-head{position:sticky;top:0;z-index:1;background:var(--council-ink);color:#ffedbf;font-size:inherit}
+body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed]{
+ min-height:44px;margin:0;border:0;border-bottom:1px solid #a5834c65;box-shadow:none;border-radius:0;
+ font:inherit;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none;white-space:normal;
+ background:transparent;color:#302616;filter:none
+}
+#dialog #strategy .match-line small{font-size:.82em;color:inherit}
+body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=false]:hover{background:#cfab685e}
+body #dialog #strategy .council-content .match-picker button.match-line[aria-pressed=true]{
+ background:#205047;color:#fff4d7;box-shadow:inset 4px 0 #edbd63
+}
+#dialog #strategy .family-arrange [data-family-seat]{grid-column:1/-1;font-weight:700;color:var(--council-accent)}
+#dialog #strategy .family-arrange :is([data-family-hint],[data-family-seat],[data-family-preview]):empty{display:none}
+#dialog #strategy .family-arrange [data-order=marry]{grid-column:1/-1;justify-self:start}
+@container (max-width:410px){
+ #dialog #strategy .match-picker .match-bar{grid-template-columns:minmax(0,1fr) auto}
+ #dialog #strategy .match-bar strong{grid-column:1/-1}
+ #dialog #strategy .match-picker .match-scroll{font-size:14px}
+ #dialog #strategy .match-picker .match-scroll .match-line{grid-template-columns:minmax(0,1fr) repeat(6,1.82em);padding-inline:3px}
+ #dialog #strategy .match-picker[data-affinity] .match-scroll .match-line{
+  grid-template-columns:minmax(0,1fr) repeat(6,1.82em) 2.15em
+ }
+ #dialog #strategy .match-line small{display:block;font-size:12px}
+}
+@media(max-width:510px){
+ #dialog #strategy .family-arrange{grid-template-columns:minmax(0,1fr)}
+}

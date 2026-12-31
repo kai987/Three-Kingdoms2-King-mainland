@@ -122,3 +122,11 @@ body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:n
  #kin-tree .kin-branches{padding-inline:5px;gap:5px}
  #kin-tree .kin-branches button{padding-inline:5px}
 }
+#kin-tree .kin-canvas .kin-sib-mother{
+ position:absolute;transform:translate(-50%,-50%);box-sizing:border-box;width:108px;height:48px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px 3px;line-height:1.18;
+ border:1px solid #4f7567;background:#f8eed4;color:#214638;font-size:14px;text-align:center
+}
+#kin-tree .kin-canvas .kin-sib-mother strong{font-size:14px}
+#kin-tree .kin-canvas span.kin-sib-mother{border-style:dashed;color:#735f41}
+#kin-tree .kin-canvas button.kin-sib-mother:hover{background:#214638;color:#ffedc4}

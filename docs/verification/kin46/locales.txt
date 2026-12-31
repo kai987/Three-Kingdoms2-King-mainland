@@ -1,0 +1,5 @@
+{"exact": 832, "patterns": 106, "terms": 66, "names": 2584}
+{"locale": "zh-Hant", "phrases": 756, "characters": 3980}
+{"check": true, "historical": 23, "fictional_excluded": 6, "fictional_adaptations": 5, "cities": 3259, "factions": 285, "future_factions": 2, "scheduled_faction_foundings": 2, "scheduled_faction_coups": 1, "boundary_links": 2001, "opening_officers": 9030, "new_factions": 43, "city_changes": 109, "officer_changes": 796, "city_change_records": 111, "officer_change_records": 831}
+{"scenarios": 29, "fictional": 6, "historical": 23, "people": 1943, "rulers": 360, "corrections": 129, "chronology": 117, "check": true, "write": false}
+{"changes": 686, "chronology": 104, "faction_openings": 111, "fictional": 6, "historical": 23, "new_people": 22, "people": 1083, "scenarios": 29}

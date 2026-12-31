@@ -442,9 +442,8 @@
   if(!orders.length)return '';
   return '<div class="family-changes">'+orders.map(([op,offer])=>{
    const other=offer.other?' · '+escape(ctx.faction(offer.other)):'';
-   const poor=ctx.game.cities[ctx.id].gold<offer.gold;
-   return '<button type="button" data-order="family_change" data-pair="'+row.pair+'" data-op="'+op+'"'+(poor?' disabled':'')+'>'+
-    familyCost(t,op,offer)+other+(poor?t('（金不足）','（資金不足）'):'')+'</button>';
+   return '<button type="button" data-order="family_change" data-pair="'+row.pair+'" data-op="'+op+'" data-fee="'+offer.gold+'">'+
+    familyCost(t,op,offer)+other+'<span hidden>'+t('（金不足）','（資金不足）')+'</span></button>';
   }).join('')+'</div>';
  }
  const bondOps={visit:['拜訪','訪問'],gift:['贈寶','贈り物'],sworn:['結義','義兄弟の契り'],mentor:['收徒','弟子に迎える']};
@@ -463,9 +462,10 @@
   return t(...bondOps[payload.op])+' · '+names.join(' → ')+' · '+(payload.op==='gift'?t('寶 1','宝 1'):s.costs[payload.op]+' 金');
  }
  function socialPanel(ctx,book){
-  const {t,id}=ctx,s=book.social;
+  const {t}=ctx,s=book.social;
   if(!s)return '';
-  const place=s.cities[id],name=k=>root.GameI18n.t(s.people[k].name);
+  const locations=Object.entries(s.cities).filter(([key,place])=>place.ids.length>=2&&ctx.game.cities[key]?.owner===ctx.game.player);
+  const name=k=>root.GameI18n.t(s.people[k].name);
   const rows=s.rows.slice().sort((a,b)=>b.month-a.month||b.value-a.value);
   const history=rows.map(r=>{
    const kind=t(...bondKinds[r.married?'spouse':r.kind]);
@@ -479,11 +479,12 @@
   }).join('');
   const list=Object.keys(s.people).map(k=>[k,name(k)]);
   const select=(key,items)=>'<select name="'+key+'">'+options(items)+'</select>';
-  const local=place.ids.map(k=>[k,name(k)+' · '+t('智','知')+s.people[k].intellect]);
+  const seats=locations.map(([key,place])=>[key,ctx.city(key)+' · '+place.ids.length+'人 · '+ctx.game.cities[key].gold+' 金']);
   return '<details open data-social><summary>'+t('武將人際關係','武将の人間関係')+' · '+rows.length+'</summary>'+
    '<p>'+t('親善 0～100，初識 50。親善影響婚育、忠誠、登用、勸降、外交及戰場協同。同城每月增進，久別半年後逐月疏遠。','親密度は0～100、初対面は50。婚姻、出産、忠誠、登用、寝返り、外交、共闘に影響します。同じ都市で毎月上がり、半年離れると毎月下がります。')+'</p>'+
-   (local.length>=2?'<fieldset class="bond-arrange"><legend>'+t('本城往來 · 雙方本旬行動 · 命令書 1','都市内の交流・双方が行動・命令書1枚')+'</legend>'+
-    '<label>'+t('發起','発起人')+select('bond-a',local)+'</label><label>'+t('對象','相手')+select('bond-b',local)+'</label>'+
+   (seats.length?'<fieldset class="bond-arrange"><legend>'+t('同城往來 · 雙方本旬行動 · 命令書 1','同じ都市の交流・双方が行動・命令書1枚')+'</legend>'+
+    field(t('所在城池','所在地'),select('bond-city',seats))+
+    field(t('發起','発起人'),select('bond-a',[]))+field(t('對象','相手'),select('bond-b',[]))+
     '<div class="family-changes">'+Object.keys(bondOps).map(op=>'<button type="button" data-order="bond_action" data-op="'+op+'">'+t(...bondOps[op])+' · '+(op==='gift'?t('寶 1','宝 1'):s.costs[op]+' 金')+'</button>').join('')+'</div>'+
     '<output data-bond-score></output></fieldset>':'<p>'+t('需要兩名本旬尚未行動且在城的現役武將。','今旬未行動で在城している武将が2人必要です。')+'</p>')+
    '<label>'+t('查閱人物','人物を絞り込む')+select('bond-filter',[['',t('全部關係','すべて')],...list])+'</label>'+
@@ -492,7 +493,7 @@
  function bindSocial(ctx,host){
   const s=ctx.catalog.council.families?.social;
   if(!s)return;
-  const {id,t,game}=ctx,place=s.cities[id],filter=host.querySelector('[name=bond-filter]');
+  const {t,game}=ctx,filter=host.querySelector('[name=bond-filter]');
   filter.onchange=()=>{
    let count=0;
    for(const el of host.querySelectorAll('[data-bond-a]')){
@@ -503,8 +504,10 @@
   };
   const first=host.querySelector('[name=bond-a]'),second=host.querySelector('[name=bond-b]');
   if(!first)return;
-  second.selectedIndex=1;
+  const seat=host.querySelector('[name=bond-city]');
+  if(s.cities[ctx.id]?.ids.length>=2)seat.value=ctx.id;
   function refresh(){
+   const id=seat.value,place=s.cities[id];
    for(const item of second.options)item.disabled=item.value===first.value;
    if(first.value===second.value)second.selectedIndex=first.selectedIndex===0?1:0;
    const a=first.value,b=second.value;
@@ -518,7 +521,13 @@
    host.querySelector('[data-bond-score]').textContent=t('親善 ','親密度 ')+value+' · '+bondLabel(t,value)+' · '+t('寶 ','宝 ')+place.gifts+'　'+
     t('拜訪 +5，贈寶 +10。普通關係滿 65 可結義，滿 50 且師長智力高 10 可收無師者為徒。','訪問 +5、贈り物 +10。通常の間柄で65以上なら義兄弟、50以上かつ知力が10高ければ師のいない相手を弟子にできます。');
   }
-  first.onchange=second.onchange=refresh;refresh();
+  seat.onchange=()=>{
+   const people=s.cities[seat.value].ids.map(k=>[k,root.GameI18n.t(s.people[k].name)+' · '+t('智','知')+s.people[k].intellect]);
+   first.innerHTML=second.innerHTML=options(people);
+   second.selectedIndex=1;
+   refresh();
+  };
+  first.onchange=second.onchange=refresh;seat.onchange();
  }
  function familyName(p,key=p.key){
   if(p.portrait||String(key).startsWith('clerk-'))return root.GameI18n.generatedName(p.name);
@@ -554,7 +563,10 @@
   }).join('');
  }
  function ownMatches(ctx){
-  return ctx.catalog.council.families.candidates.filter(p=>!p.pool_only&&p.owner===ctx.game.player&&p.city===ctx.id);
+  // The council context belongs to one revision and one opening city.
+  const {game,id}=ctx;
+  return ctx.initiators??=ctx.catalog.council.families.candidates.filter(p=>!p.pool_only&&p.owner===game.player&&game.cities[p.city]?.owner===game.player)
+   .sort((a,b)=>Number(b.city===id)-Number(a.city===id));
  }
  const treatyModes={
   receive:['接受聯姻 · 對方加入我方','婚姻を受諾・相手を迎える'],
@@ -624,7 +636,7 @@
   }
   panel.hidden=false;
   if(!own.can_pay){
-   panel.textContent=t('本城不足 100 金支付聯姻費。','外交婚の費用100金が足りません。');
+   panel.textContent=city(a.city)+' · '+t('不足 100 金支付聯姻費。','外交婚の費用100金が足りません。');
    submit.disabled=true;
    return;
   }
@@ -686,7 +698,7 @@
      '<div data-marriage-chart></div>'+
     '<small>'+(mode==='alliance'?t('雙方各自留任，同盟至少 ','双方の所属を維持。同盟 ')+q.duration+t(' 旬，原期限較長時保留原期限。',' 旬以上。従来の期限のほうが長ければ維持します。'):
       t('轉仕者原兵留城，解除聯姻後仍留任。忠誠低時宜及時賞賜。','移籍時に兵を残し、離婚後も所属は変わりません。忠誠の低い武将には早めに褒美を与えましょう。'))+
-     t('武將撤往保留城，府庫、糧、寶與預備兵隨城移交。割讓本城時不重複計入本城金糧寶。','武将は残る都市へ退き、金・兵糧・宝・予備兵は都市と共に移ります。割譲都市の物資は二重計上しません。')+'</small>')+
+     t('武將撤往保留城，府庫、糧、寶與預備兵隨城移交。割讓支出城池時不重複計入該城金糧寶。','武将は残る都市へ退き、金・兵糧・宝・予備兵は都市と共に移ります。割譲都市の物資は二重計上しません。')+'</small>')+
      '<label class="exchange-risk" hidden><input type="checkbox" name="offer-risk">'+root.GameExchange.riskText(t)+'</label>';
    root.GameExchange.maxima(fields,t);
    if(!b.recruit)root.GameExchange.territories(fields.querySelector('[data-marriage-chart]'),{
@@ -726,8 +738,8 @@
    '<p>'+t('只統計自動決策。孕期不主動解除婚姻。離婚後可立即再婚或復婚。','自動決定のみ集計。懐妊中は離縁を控えます。離縁後すぐに再婚・復縁できます。')+'</p></details>';
  }
  function familyAway(ctx){
-  const {catalog,game,id,t}=ctx;
-  const officers=new Set(game.cities[id].roster.officer_ids);
+  const {catalog,game,t}=ctx;
+  const officers=new Set(Object.values(game.cities).filter(c=>c.owner===game.player).flatMap(c=>c.roster.officer_ids));
   const rows=[];
   for(const row of catalog.logistics?.convoys??game.extension?.logistics?.convoys??[]){
    if(row.owner!==game.player)continue;
@@ -756,46 +768,150 @@
    t('個月出生。各胎次機率相同，子女不限人數。最晚','か月で誕生します。出産回数による確率の変化や人数制限はありません。出産は')+book.last_birth+t('歲生育。','歳までです。')+'</p><p>'+
    t('每次分娩有 1/','出産ごとに1/')+book.multiple_denominator+t(' 的機會多一名孩子，每多一人再按相同機率判定。','の確率で子が1人増え、同じ確率で次の子を判定します。')+'</p></details>';
  }
+ const matchStats=['leadership','martial_strength','intellect','politics','virtue'];
+ const matchTitles=['統','武','知','政','魅'];
+ function matchValues(game,p){
+  const profile=game.officers[p.key]?.profile??p.profile;
+  return matchStats.map(k=>profile?.[k]??null);
+ }
+ function matchPicker(t,name,social){
+  const first=name==='first',title=first?t('我方人選','自勢力の候補'):t('婚配對象','相手の候補');
+  const search=t('姓名、城池或勢力','名前・都市・勢力');
+  const sort=[['',first?t('本城優先','現在の都市順'):t('推薦順','おすすめ順')],['age',t('年齡 ↑','年齢 ↑')],
+   ...[t('統率','統率'),t('武力','武力'),t('智力','知力'),t('政治','政治'),t('魅力','魅力')].map((label,i)=>[String(i),label+' ↓'])];
+  if(!first&&social)sort.push(['bond',t('親善 ↓','親密度 ↓')]);
+  return '<div class="match-picker" data-match-list="'+name+'"'+(first?'':' data-partners')+(!first&&social?' data-affinity':'')+'>'+
+   '<div class="match-bar"><strong>'+title+' <span data-count></span></strong>'+
+    '<input type="search" aria-label="'+title+' · '+search+'" placeholder="'+search+'">'+
+    '<select aria-label="'+title+' · '+t('排序','並び順')+'">'+options(sort)+'</select></div>'+
+   '<div class="match-scroll"><div class="match-line match-head"><span>'+t('人物 · 所在','人物・所在')+'</span>'+
+   [t('歲','歳'),...matchTitles,...(!first&&social?[t('親善','親密')]:[])].map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+   '<div data-matches></div></div><select name="'+name+'" aria-label="'+title+'"></select></div>';
+ }
+ // Keep the native quick selector and the comparison list on the same keys.
+ // Filtering and sorting are local to the current view and never post orders.
+ function bindPicker(ctx,host,select){
+  const {game,t}=ctx,box=select.closest('.match-picker'),social=ctx.catalog.council.families.social;
+  const search=box.querySelector('input'),sort=box.querySelector('select'),body=box.querySelector('[data-matches]');
+  const showBond=select.name==='second'&&!!social;
+  let rows=[],selected;
+  function sync(){
+   selected?.setAttribute('aria-pressed','false');
+   selected=body.children[select.selectedIndex];
+   if(!selected)return;
+   selected.setAttribute('aria-pressed','true');
+   const scroll=body.parentElement,offset=selected.offsetTop;
+   const head=scroll.firstElementChild.offsetHeight;
+   if(offset<scroll.scrollTop+head)scroll.scrollTop=offset-head;
+   else if(offset+selected.offsetHeight>scroll.scrollTop+scroll.clientHeight)
+    scroll.scrollTop=offset+selected.offsetHeight-scroll.clientHeight;
+  }
+  function render(){
+   const previous=select.value,query=search.value.trim().toLowerCase(),key=sort.value;
+   const items=rows.filter(row=>row.search.includes(query));
+   if(key)items.sort((a,b)=>key==='age'?a.p.age-b.p.age:key==='bond'?b.bond-a.bond:(b.values[key]??-1)-(a.values[key]??-1));
+   box.querySelector('[data-count]').textContent=query?items.length+'/'+rows.length:items.length;
+   select.innerHTML=options(items.map(r=>[r.p.key,r.description]));
+   select.hidden=!items.length;
+   if(items.some(r=>String(r.p.key)===previous))select.value=previous;
+   body.innerHTML=items.map(({p,name,place,values,bond,description})=>
+    '<button type="button" class="match-line" data-pick="'+escape(p.key)+'" aria-pressed="false" title="'+escape(description)+'">'+
+    '<span><b>'+escape(name)+'</b> <small>'+(p.female?'女':'男')+' · '+escape(place)+'</small></span>'+
+    [p.age,...values,...(showBond?[bond]:[])].map(v=>'<span>'+escape(v??'—')+'</span>').join('')+'</button>').join('')||
+     '<p>'+t('沒有符合條件的人選','該当する候補がいません')+'</p>';
+   return previous!==select.value;
+  }
+  body.onclick=e=>{
+   const row=e.target.closest('[data-pick]');
+   if(!row||row.dataset.pick===select.value)return;
+   select.value=row.dataset.pick;select.onchange();
+  };
+  search.oninput=sort.onchange=()=>{
+   if(render())select.onchange();else sync();
+   // Show the highest-ranked matches without changing a still valid selection.
+   body.parentElement.scrollTop=0;
+  };
+  return {sync,set(list,person){
+   search.value='';
+   const ownName=ctx.faction(game.player);
+   rows=list.map(p=>{
+    const name=familyName(p),place=(p.owner===game.player?'':ctx.faction(p.owner)+' · ')+ctx.city(p.city);
+    const bond=50+(person?.bonds?.[p.key]??0);
+    const description=describePerson(ctx,p)+(showBond?t(' · 親善 ',' · 親密度 ')+bond:'');
+    return {p,name,place,values:matchValues(game,p),bond,description,search:[name,p.name,place,p.owner===game.player?ownName:''].join(' ').toLowerCase()};
+   });
+   render();
+  }};
+ }
  panels.family={
   title:['家族','家族'],
   render(ctx){
-   const {catalog,t,city,id}=ctx,book=catalog.council.families;
+   const {catalog,t,city,id,game}=ctx,book=catalog.council.families;
    if(!book)return '<p>'+t('此存檔未記錄家族婚育。','このセーブには婚姻・出産記録がありません。')+'</p>';
    const own=ownMatches(ctx);
-   return civicFamily(ctx)+socialPanel(ctx,book)+'<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
-    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。女性武將滿 13 歲登場，子女出生即登記。滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。女性武将は13歳で登場し、子は誕生時に家系図に載ります。仕官は15歳からです。')+'</p>'+familyRules(t,book)+familyAway(ctx)+
+   const seats=Object.entries(game.cities).filter(([,c])=>c.owner===game.player).map(([k,c])=>[k,city(k)+' · '+c.gold+' 金']);
+   return '<h3>'+t('本勢力婚配','自勢力の縁組')+'</h3>'+
+    familyRules(t,book)+
     (own.length?'<fieldset class="family-arrange">'+
      field(t('名分','区分'),select('union',[
       ...(own.some(p=>!p.wife)?[['primary',t('婚配','縁組')]]:[]),
       ...(own.some(p=>p.wife)?[['secondary',t('納妾','側室を迎える')]]:[])]))+
-     field(t('本城人選','この都市の候補'),select('first',[]))+
      field(t('方式','方法'),select('method',[['internal',t('本勢力配婚 · 40 金','勢力内の縁組・40 金')],['treaty',t('外交聯姻 · 100 金','外交婚・100 金')],['recruit',t('聯姻收編降將 · 100 金','婚姻で降将を迎える・100 金')],['seek',t('隨機招親 · 120 金','配偶者探し・120 金')]],ctx.diplomatic?'treaty':'internal'))+
-     '<label data-partners>'+t('對象','相手')+' <select name="second"></select></label><div data-family-hint></div>'+
+     '<div class="match-columns">'+matchPicker(t,'first',book.social)+matchPicker(t,'second',book.social)+'</div>'+
+     '<div data-family-seat></div><div data-family-hint></div>'+
      '<div data-family-preview></div><div data-negotiation hidden></div>'+button('marry',t('確認婚配 · 命令書 1','縁組を決定・命令書 1'))+'</fieldset>':
-     '<p>'+t('本城沒有合適人選，請改選其他都市。','この都市に対象者がいません。他の都市を選んでください。')+'</p>')+
+     '<p>'+t('本勢力暫無合適人選。','自勢力に該当する候補がいません。')+'</p>')+familyAway(ctx)+
+    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。女性武將滿 13 歲登場，子女出生即登記。滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。女性武将は13歳で登場し、子は誕生時に家系図に載ります。仕官は15歳からです。')+'</p>'+
     '<p>'+t('現時新文吏女性機率','新規文吏の女性確率')+' '+book.rate+'% · '+t('子女隨父姓。','子は父の姓を継ぎます。')+'</p>'+
+    civicFamily(ctx)+socialPanel(ctx,book)+
     '<h3>'+t('家譜 · 出生五維與家系來源','家系図・生来の能力と出自')+'</h3>'+
     (book.families.length?'<p>'+t('各項異動耗命令書 1。正妻空缺時可扶正。婚姻解除後保留家譜、血緣與繼承資格，未入仕子女隨父家，已入仕者留任。','変更ごとに命令書1枚。正妻がいない場合は側室を正妻にできます。離婚後も家系、血縁、相続資格は変わらず、未仕官の子は父方に残ります。仕官済みの子は留任します。')+'</p>':'')+
+    (book.families.some(row=>Object.keys(row.changes||{}).length)?field(t('家族異動支出城池','家族変更の費用負担都市'),select('change-city',seats,id)):'')+
     (familyRows(ctx,book)||'<p>'+t('尚無婚姻紀錄。','婚姻の記録はありません。')+'</p>');
   },
   bind(ctx,host){
    bindSocial(ctx,host);
+   const payer=host.querySelector('[name=change-city]');
+   if(payer){
+    payer.onchange=()=>{
+     const gold=ctx.game.cities[payer.value].gold;
+     for(const el of host.querySelectorAll('[data-order=family_change]')){
+      el.disabled=gold<Number(el.dataset.fee);
+      el.querySelector('span').hidden=!el.disabled;
+     }
+    };
+    payer.onchange();
+   }
    const first=host.querySelector('[name=first]');
    if(!first)return;
    const {t,game,catalog}=ctx,union=host.querySelector('[name=union]');
    const second=host.querySelector('[name=second]'),method=host.querySelector('[name=method]');
-   const lookup=value=>catalog.council.families.candidates.find(p=>String(p.key)===value);
+   const own=ownMatches(ctx);
+   ctx.matches??=new Map(catalog.council.families.candidates.map(p=>[String(p.key),p]));
+   const lookup=value=>ctx.matches.get(value);
+   const initiators=bindPicker(ctx,host,first),partners=bindPicker(ctx,host,second);
    function preview(){
-    const pair=[lookup(first.value),lookup(second.value)].filter(Boolean);
+    partners.sync();
+    const a=lookup(first.value),b=lookup(second.value),book=catalog.council.families;
+    const pair=[a,b].filter(Boolean);
+    const seat=host.querySelector('[data-family-seat]');
+    const cost=method.value==='seek'?120:method.value==='internal'?40:book.negotiation.fee;
+    const poor=a&&game.cities[a.city].gold<cost;
+    seat.textContent=a?t('支出城池 ','費用負担都市 ')+ctx.city(a.city)+' · '+game.cities[a.city].gold+' 金　'+t('費用 ','費用 ')+cost+' 金'+
+     (poor?t('（金不足）','（資金不足）'):''):'';
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
-     const o=game.officers[p.key],s=o?.profile??p.profile;
+     const o=game.officers[p.key],values=matchValues(game,p);
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
-     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
+     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+'<br>'+matchTitles.map((k,i)=>k+' '+(values[i]??'—')).join('　')+'</div></div>';
     }).join('');
-    const [a,b]=pair,book=catalog.council.families;
     const submit=host.querySelector('[data-order=marry]'),hint=host.querySelector('[data-family-hint]');
+    submit.textContent=union.value==='secondary'?t('確認納妾 · 命令書 1','側室を迎える・命令書 1'):t('確認婚配 · 命令書 1','縁組を決定・命令書 1');
     host.querySelector('[data-negotiation]').hidden=true;
-    submit.disabled=!b&&method.value!=='seek';
+    submit.disabled=!a||poor||(!b&&method.value!=='seek');
+    if(!a||(!b&&method.value==='internal')){
+     hint.textContent=t('無合適人選，請調整篩選條件、名分或方式。','対象者がいません。絞り込み、区分または方法を変えてください。');
+     return;
+    }
     if(['treaty','recruit'].includes(method.value)){
      hint.textContent=method.value==='recruit'?t('本家與我方俘虜或亡國在野的單身降將成婚。降將須滿 15 歲，每次一人。','一族と、捕虜または滅亡勢力の在野武将のうち15歳以上で現在独身の一人が縁組します。'):
       t('限君主及宗室，含與現任君主直接結義的本勢力武將。離異、喪偶或已有子女均可再婚。已有正妻的君主可按名額納妾。未入仕者滿 15 歲方可入仕。交戰中或已有聯姻的勢力不可再談。','君主と一族に加え、現君主と義兄弟の契りを結んだ自勢力の武将も対象です。離縁・死別後は子がいても再婚できます。正妻がいる君主は上限まで側室を迎えられます。仕官は15歳から。交戦中・縁組中の勢力は対象外です。');
@@ -804,59 +920,51 @@
       negotiationPanel(ctx,host,a,b);
      }
      else{
-      const towns=[...new Set(book.candidates.filter(p=>p.dynasty&&p.owner===game.player&&p.city!==ctx.id).map(p=>ctx.city(p.city)))];
-      hint.textContent+=t(' 本城暫無合適組合。',' この都市には対象の組み合わせがありません。');
-      if(towns.length)hint.textContent+=t(' 其他可選宗室所在城池有',' 他の一族の所在都市は ')+towns.join('、')+'。';
+      hint.textContent+=t(' 暫無合適組合。',' 対象の組み合わせがありません。');
      }
     }else if(b&&book.social){
      const n=50+(a.bonds?.[b.key]??0),gap=book.marriage_bond-n;
-     submit.disabled=gap>0;
+     submit.disabled=poor||gap>0;
      hint.textContent=t('親善 ','親密度 ')+n+' / '+book.marriage_bond+
       (gap>0?t(' · 還差 ',' · あと ')+gap+t(' 分',' 点'):'');
     }
    }
    function refresh(){
+    initiators.sync();
     const seek=method.value==='seek';
     const person=lookup(first.value),list=seek||!person?[]:partnerChoices(ctx,person,method.value);
-    second.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)+
-     (catalog.council.families.social?t(' · 親善 ',' · 親密度 ')+(50+(person.bonds?.[p.key]||0)):
-      person.bonds?.[p.key]?t(' · 親善 ',' · 親密度 ')+person.bonds[p.key]:'')]));
-    host.querySelector('[data-partners]').hidden=seek||!list.length;
-    const submit=host.querySelector('[data-order=marry]');
-    submit.disabled=!seek&&!list.length;
-    submit.textContent=union.value==='secondary'?t('確認納妾 · 命令書 1','側室を迎える・命令書 1'):t('確認婚配 · 命令書 1','縁組を決定・命令書 1');
+    host.querySelector('[data-partners]').hidden=seek;
+    partners.set(list,person);
     host.querySelector('[data-family-hint]').textContent=seek?t('優先招親年齡相近的本地人。滿 15 歲入仕後佔一個名額並領薪。','年齢の近い地元の人を優先します。15歳以降、仕官時に定員一名分と俸給が必要です。'):
-     !list.length?t('無合適人選，可更換方式或本城人選。','相手がいません。方法か武将を変えてください。'):
      '';
     preview();
    }
    function people(){
-    const previous=first.value,foreign=['treaty','recruit'].includes(method.value);
-    const own=ownMatches(ctx);
+    const foreign=['treaty','recruit'].includes(method.value);
     const list=own.filter(p=>p.wife===(union.value==='secondary')&&(!foreign||p.dynasty));
-    first.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)]));
-    if(list.some(p=>String(p.key)===previous))first.value=previous;
+    initiators.set(list);
     refresh();
    }
    union.onchange=()=>{
-    const unavailable=union.value==='secondary'&&!ownMatches(ctx).some(p=>p.wife&&p.ruler&&p.dynasty);
+    const unavailable=union.value==='secondary'&&!own.some(p=>p.wife&&p.ruler&&p.dynasty);
     for(const k of ['treaty','recruit'])method.querySelector('[value='+k+']').disabled=unavailable;
     if(unavailable&&['treaty','recruit'].includes(method.value))method.value='internal';
     people();
    };
+   if(ctx.diplomatic&&!own.some(p=>p.dynasty&&!p.wife)&&own.some(p=>p.dynasty&&p.wife))union.value='secondary';
    first.onchange=refresh;method.onchange=people;second.onchange=preview;union.onchange();
   },
   order(ctx,key,host,el){
    if(key==='bond_action'){
-    const ids=ctx.catalog.council.families.social.cities[ctx.id].ids;
+    const city=input(host,'bond-city'),ids=ctx.catalog.council.families.social.cities[city].ids;
     const pick=field=>ids.find(k=>String(k)===input(host,field));
-    return {action:key,op:el.dataset.op,first:pick('bond-a'),second:pick('bond-b')};
+    return {action:key,city,op:el.dataset.op,first:pick('bond-a'),second:pick('bond-b')};
    }
-   if(key==='family_change')return {action:key,pair:Number(el.dataset.pair),op:el.dataset.op};
-   const find=field=>ctx.catalog.council.families.candidates.find(p=>String(p.key)===input(host,field));
+   if(key==='family_change')return {action:key,city:input(host,'change-city'),pair:Number(el.dataset.pair),op:el.dataset.op};
+   const find=field=>ctx.matches.get(input(host,field));
    const a=find('first'),b=input(host,'method')==='seek'?null:find('second');
    if(!a||b===undefined)return;
-   return {action:'marry',first:a.key,second:b?.key??null,...(a.wife||b?.wife?{secondary:true}:{}),
+   return {action:'marry',city:a.city,first:a.key,second:b?.key??null,...(a.wife||b?.wife?{secondary:true}:{}),
     ...(['treaty','recruit'].includes(input(host,'method'))?{offer:readOffer(host)}:{})};
   }
  };
@@ -2085,7 +2193,7 @@
      const position=body.scrollTop;
      dialog.close();
      const ok=await api.command('strategy',{city:id,...payload});
-     if(!ok&&(payload.offer||payload.bid)&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
+     if(!ok&&(tab==='family'||payload.offer||payload.bid)&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
       dialog.showModal();
       el.focus();
      }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab,position);

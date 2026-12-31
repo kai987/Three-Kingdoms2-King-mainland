@@ -1,0 +1,17 @@
+{
+  "base": "d01ef540064e5829307534a4d36fa4828eb06ef3",
+  "main": "7767233e94d9c2d060470f81cd4efcd43bdaadc5",
+  "baseline_ci": 52841460506,
+  "scope": "Family council picking, command origin and sibling maternity presentation. No simulation rule changes.",
+  "fixtures": {
+    "turn159": "931726e0ae300cff3bfb26affe881f487c750acb85ad95efcca2125ec211986e",
+    "turn237": "177aba4f98b16f3c9656dae192acb4fd7e62fa13e2bfa5a78db55b50e5319ac0"
+  },
+  "acceptance": [
+    "All eligible first candidates from all controlled cities, no foreign or pool-only initiators",
+    "Five attributes visible for both lists without opening personal intelligence",
+    "One valid remote order charges only its chosen origin, no mutation on selection",
+    "Siblings associated with their recorded mothers, no guessed maternity or duplicate person nodes",
+    "No failed related tests or page exceptions. Check Japanese and traditional Chinese, desktop and mobile."
+  ]
+}
