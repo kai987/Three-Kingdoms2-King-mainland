@@ -762,18 +762,29 @@
    for(let row=Math.max(0,Math.floor(y-up/step));row<Math.min(h,Math.ceil(y+down/step));row++)
     blocked.fill(1,row*w+a,row*w+b);
   }
+  const ordinaryMax=50,largeLength=1.30,largeBreadth=1.25;
   for(let i=1;i<groups.length;i++){
    const g=groups[i];
    if(!g.area)continue;
-   g.target=Math.floor(Math.min(50,8+Math.sqrt(g.area)*.032));
+   g.target=Math.floor(Math.min(72,8+Math.sqrt(g.area)*.032));
+   g.preferred=g.target*(g.target>ordinaryMax ? .90 : .72);
+  }
+  // A large title also needs room for the overview's visual scale. Keep
+  // the ordinary fit in narrow gaps instead of shrinking other realms.
+  function fit(g,length,breadth){
+   const normal=Math.min(length/(g.cols*1.09),breadth/1.17)*step;
+   if(g.target<=ordinaryMax||normal<=ordinaryMax)return Math.min(g.target,Math.floor(normal));
+   const large=Math.min(length/(g.cols*largeLength),breadth/largeBreadth)*step;
+   return Math.max(ordinaryMax,Math.min(g.target,Math.floor(large)));
   }
   // Project the land centroid onto the range of legal text centres.
   // A full-size fit at the centroid always wins. Let the font shrink a
   // little before pushing it away, but keep a legible minimum in tight areas.
   function consider(g,left,right,top,bottom,size,vertical){
-   const penalty=1.3*(g.target-size)+6*Math.max(0,.72*g.target-size)+(vertical?5:0);
+   const penalty=1.3*(g.target-size)+6*Math.max(0,g.preferred-size)+(vertical?5:0);
    if(g.best&&penalty>=g.best.score)return;
-   const half=size/(2*step),dx=half*(vertical?1.17:g.cols*1.09),dy=half*(vertical?g.cols*1.09:1.17);
+   const length=g.cols*(size>ordinaryMax?largeLength:1.09),breadth=size>ordinaryMax?largeBreadth:1.17;
+   const half=size/(2*step),dx=half*(vertical?breadth:length),dy=half*(vertical?length:breadth);
    let cx=Math.max(left+dx,Math.min(g.x,right-dx));
    let cy=Math.max(top+dy,Math.min(g.y,bottom-dy));
    if(grid.costs[Math.floor(cy)*w+Math.floor(cx)]===3){
@@ -809,12 +820,11 @@
      const top=stack[--n],rows=heights[top],lo=n?stack[n-1]+1:start;
      const group=groups[region[y*w+top]];
      if(group.best?.score===0)continue;
-     const width=x-lo,chars=group.cols*1.09;
-     const horizontal=Math.min(width/chars,rows/1.17)*step;
-     if(horizontal>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(horizontal)),false);
+     const width=x-lo,horizontal=fit(group,width,rows);
+     if(horizontal>=8)consider(group,lo,x,y+1-rows,y+1,horizontal,false);
      if(grid.ox!=null&&horizontal<8&&rows>width){
-      const upright=Math.min(rows/chars,width/1.17)*step;
-      if(upright>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(upright)),true);
+      const upright=fit(group,rows,width);
+      if(upright>=8)consider(group,lo,x,y+1-rows,y+1,upright,true);
      }
     }
     if(change)start=x;

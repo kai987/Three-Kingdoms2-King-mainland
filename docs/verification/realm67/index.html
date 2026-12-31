@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西晋 · 势力名称对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a211f;color:#fff2d5;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:32px 4% 60px}
+header,.views,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{flex-wrap:wrap;margin:0 0 20px}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.06em;line-height:1.3;margin:6px 0}
+h1{font-size:clamp(28px,3vw,38px)}
+h2{font-size:24px;margin:36px 0 10px}
+small,span{color:#ecce91}
+nav{gap:0;border:1px solid #b39868}
+button{border:0;padding:10px 24px;font:inherit;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#102a28;background:#efd39c}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+figure{margin:0;flex:1;min-width:0}
+figcaption{padding:10px 0;border-top:1px solid #957a4f}
+img{display:block;width:100%;border:1px solid #b39868}
+p{color:#d7decf;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 0;text-align:right;border-bottom:1px solid #35534f}
+th{text-align:right;font-weight:500;color:#ecce91}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:680px){.views{display:grid;gap:18px}body{font-size:14px}main{padding-top:18px}button{padding:8px 20px}td,th{padding:9px 2px}}
+</style>
+<main>
+<header>
+<div><small>279 年 11 月　·　全域地图　/　写实油画</small><h1>西晋势力名称对照</h1></div>
+<nav aria-label="截图视口"><button aria-pressed="true">电脑</button><button aria-pressed="false">手机横屏</button></nav>
+</header>
+<div class="views">
+<figure><figcaption>调整前 <span>西晋 36 级</span></figcaption><a href="before.jpg"><img src="before.jpg" alt="调整前的西晋与孙吴"></a></figure>
+<figure><figcaption>调整后 <span>西晋 60 级</span></figcaption><a href="after.jpg"><img src="after.jpg" alt="调整后的西晋与孙吴"></a></figure>
+</div>
+<p id="width" aria-live="polite"></p>
+<p>全域图上，西晋的字号提高了 67%，孙吴保持 30 级。核心图上的西晋从 49 级提高到 60 级。大面积领土的字号上限由 50 级提高到 72 级，实际字号随可用空间变化。</p>
+<h2>4K 全屏下的近景细节</h2>
+<p>每个地图单位的横向像素数。数据来自 Chromium 对 3840 × 2160 屏幕的模拟，显示缩放分别为 100%、150% 和 200%。</p>
+<table>
+<thead><tr><th>地图缩放</th><th>原图</th><th>屏幕占用</th><th>WebGL 底图</th></tr></thead>
+<tbody>
+<tr><td>1200%</td><td>16</td><td>10.88–11.61</td><td>4.71–4.87</td></tr>
+<tr><td>1600%</td><td>16</td><td>14.51–15.48</td><td>6.28–6.49</td></tr>
+<tr><td>2400%</td><td>16</td><td>21.76–23.22</td><td>9.42–9.74</td></tr>
+</tbody>
+</table>
+<p>当前近景底图受画布像素预算限制，部分原图细节没有显示出来。本次保留原图分辨率。上方的全域截图使用总览图。</p>
+</main>
+<script>
+const buttons=document.querySelectorAll('button');
+function show(mobile){
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===mobile));
+ document.querySelectorAll('figure a').forEach((link,i)=>{
+  const path=(i?'after':'before')+(mobile?'-mobile':'')+'.jpg';
+  link.href=path;
+  link.querySelector('img').src=path;
+ });
+ document.getElementById('width').textContent=(mobile?'模拟横屏 · 220%　“西晋”宽度从 25 增至 42':'电脑视口 · 215%　“西晋”宽度从 77 增至 128')+' CSS 像素。点击截图可查看原尺寸。';
+}
+buttons.forEach((button,i)=>button.onclick=()=>show(i));
+show(0);
+</script>
+</html>

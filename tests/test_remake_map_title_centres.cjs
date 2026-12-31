@@ -60,3 +60,17 @@ assert(parts[0].size>parts[1].size&&parts[0].area>parts[1].area);
 assert(Math.abs(parts[0].x-ox-95)<.01&&Math.abs(parts[1].x-ox-240)<.01);
 assert(Math.abs((parts[0].area+parts[1].area)/210000-1)<.001);
 console.log('Detached districts: separate centroids, dry areas and sizes, no tiny island spill passed');
+
+// A very large, clear two-character realm can now reach the new cap.
+// The same land with a longer label must still fit between the edges.
+zones.fill(1);
+mesh.areas.set('A',5000000);
+const title=name=>R.titleSites(mesh,sites,['one','neutral'],[name,''])[0];
+const empire=title('西晉');
+assert.equal(empire.size,72);
+assert.equal(empire.size,require('../gis/map-contract.json').survey.titleSize.max);
+assert.equal(title('大漢').size,empire.size);
+assert(title('代北鮮卑').size<empire.size);
+mesh.areas.set('A',1151460);
+assert.equal(title('孫吳').size,42);
+console.log('Realm area, maximum title size, long names and unchanged lower range passed');
