@@ -154,3 +154,31 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
              {spouse:false,total:490},{spouse:true,total:470}];
  assert.deepEqual(rows.sort(comparePartners).map(p=>p.total),[300,450,470,490]);
 }
+
+{
+ // Grain is shipped in lots of 100. Do not count a return, a held load, a
+ // monthly order, an outgoing caravan or a non-grain shipment as relief.
+ const {panels}=require('../game/strategy.js');
+ const order=(id,amount,fields={})=>({id,source:'a',target:'b',seller:'x',buyer:'y',
+  cargo:[{good:'grain',amount}],...fields});
+ const orders=[order(1,30),order(2,13,{private:{}}),order(3,3),order(4,25,{returning:true}),
+   order(5,18,{reason:'warehouse',wait:1}),order(6,22,{source:'b',target:'a'}),
+   order(7,25,{cargo:[{good:'tea',amount:25}]})];
+ const market={version:2};
+ const game={cities:{b:{grain:0}},extension:{
+  strategy_council:{industry:{orders,market,towns:{b:{auto:true}}}},
+  grain_market:{b:{stock:123,capacity:456}},
+  food:{stage:1,cities:{b:{meal:{},waste:0}}},taxation:{cities:{b:{flow:{}}}}
+ }};
+ const catalog={city_food:{b:{poultry:'chicken',normal:[],output:[],loss:[],held:[0,0]}}};
+ const show=lang=>panels.food.render({game,catalog,id:'b',t:(...args)=>args[lang],city:k=>k});
+ const zh=show(0),ja=show(1);
+ assert.match(zh,/備荒在途 · 官倉／民市<\/th><td>3,000／1,300/);
+ assert.match(zh,/受阻待運<\/th><td>1,800/);
+ assert.match(ja,/備蓄輸送中 · 官倉／市<\/th><td>3,000／1,300/);
+ assert.match(zh,/跨境購糧/);
+ assert.match(ja,/民間市場へ/);
+ market.version=1;
+ orders.length=0;
+ assert.doesNotMatch(show(0),/備荒在途/);
+}

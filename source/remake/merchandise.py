@@ -498,7 +498,11 @@ def turn_back(game,state,r):
             revised.append(dict(item,step=0,elapsed=0,legs=[],days=0))
             continue
         owner = r['seller'] if i==0 else r['buyer']
-        options = paths(game,state,owner,item['node'],item['from'],item['good'],item['amount'],back=True)
+        weight = item['amount']
+        if item['good']=='grain' and weight>3:
+            from . import facilities
+            weight = F(weight * grain_delivery.SIZE, facilities._rule(game, 'trade_batch_grain'))
+        options = paths(game,state,owner,item['node'],item['from'],item['good'],weight,back=True)
         if not options:
             return False
         way = consignment(options[0],item['good'],item['amount'])
@@ -664,7 +668,9 @@ def advance(game,state,p):
             if room and arrived and not r['returning']:
                 # Atomic barter. Do not credit either side or pay the supplier
                 # until both halves can be received. Returns use unclaimed.
-                if any(a['good']=='grain' and room(state.cities[a['to']])<a['amount']*grain_delivery.SIZE
+                from . import grain_market
+                if any(a['good']=='grain' and (grain_market.available(state, a['to'], 'sell')
+                       if 'private' in r else room(state.cities[a['to']])) < a['amount']*grain_delivery.SIZE
                        for a in r['cargo']):
                     reason='warehouse'
             if reason:

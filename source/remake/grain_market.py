@@ -68,14 +68,21 @@ def available(state, city_id, direction):
     return market['stock'] if direction == 'buy' else market['capacity'] - market['stock']
 
 
-def transfer(state, city_id, direction, grain, *, gold=None, rate=None, channel=None, payer=None):
+def transfer(state, city_id, direction, grain, *, gold=None, rate=None, channel=None, payer=None, load=None):
     """Move an already-quoted amount between the market and its buyer/seller."""
     market = row(state, city_id)
     if market is None:
         return
     if type(grain) is not int or not 0 < grain <= available(state, city_id, direction):
         raise ValueError('Market stock transfer')
-    items = grain_rotation.exchange(state, city_id, direction, grain, channel)
+    if load is not None:
+        if direction != 'sell':
+            raise ValueError('Inbound consignment only')
+        items = grain_rotation.unpack(state, load, grain)
+        if items:
+            grain_rotation.add(grain_rotation.ledger(state)['cities'][city_id]['market'], items)
+    else:
+        items = grain_rotation.exchange(state, city_id, direction, grain, channel)
     before = market['stock']
     if direction == 'buy':
         market['purchased'] += grain

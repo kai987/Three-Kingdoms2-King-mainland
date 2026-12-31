@@ -19,7 +19,7 @@ MAX_DAYS = 90
 
 
 def enable(state, version):
-    industry.require(industry.natural(version, 1, 1) and city_revenue.FIELD in state.extension
+    industry.require(industry.natural(version, 1, 2) and city_revenue.FIELD in state.extension
                      and state.extension.get('fiscal_balance') == 4 and 'grain_delivery' in state.extension)
     industry.pool(state)['market'] = dict(version=version, pantry={}, spent={}, stats=dict.fromkeys(STATS, 0))
 
@@ -179,6 +179,11 @@ def match(game, state, p, batch):
     from . import merchandise
     market = p['market']
     consume(state, market)
+    used = set()
+    if market['version'] == 2:
+        from . import grain_caravans
+        used = grain_caravans.match(game, state, p, batch)
+    cutoff = len(used) + 4
     live = sorted(k for k, c in state.cities.items() if c.owner != 'neutral')
     if len(live) < 2:
         return
@@ -197,7 +202,6 @@ def match(game, state, p, batch):
     if not sources:
         return
     holds, reserved = incoming(p), industry.incoming(p)
-    used = set()
     start = (state.turn-1)*4 % len(live)
     contexts, hands, prices = {}, {}, {}
 
@@ -280,7 +284,7 @@ def match(game, state, p, batch):
                 merchandise.dispatch(state,p,bid,private=bill,private_batch=batch)
                 batch.field[seller.id]['merchants'] += workforce.shipment(1)
                 used.update((key, seller.id))
-                if len(used) == 4:
+                if len(used) == cutoff:
                     break
 
 
@@ -306,7 +310,12 @@ def settle(state, p, order):
             p['market']['spent'][k] -= bill['retail']-leg['paid']
             city_revenue.register(state, k)['used'] -= 1
         return
-    absorb(p, order['target'], leg['good'])
+    if leg['good'] == 'grain':
+        from . import grain_market, grain_delivery
+        grain_market.transfer(state, order['target'], 'sell', leg['amount'] * grain_delivery.SIZE,
+                              load=f"trade:{order['id']}:0", channel='civilian_caravan')
+    else:
+        absorb(p, order['target'], leg['good'])
     cattle_freight._credit(state, order['seller'], order['source'], order['cash'])
     # The producer may renew one native harvest from realized net receipts.
     # The merchant crew returns from this job; no order can commission mines,
@@ -339,7 +348,7 @@ def settle(state, p, order):
 def validate(state, p, valid):
     data = p['market']
     valid(type(data) is dict and set(data) == {'version','pantry','spent','stats'}
-          and industry.natural(data['version'], 1, 1) and city_revenue.FIELD in state.extension
+          and industry.natural(data['version'], 1, 2) and city_revenue.FIELD in state.extension
           and state.extension.get('fiscal_balance') == 4 and 'grain_delivery' in state.extension)
     for table in ('pantry', 'spent'):
         valid(type(data[table]) is dict and data[table].keys() <= state.cities.keys())
@@ -352,7 +361,9 @@ def validate(state, p, valid):
     valid(s['sent'] == s['arrived'] + s['returned'] + len(active))
     for r in active:
         leg, bill = r['cargo'][0], r['private']
-        valid(len(r['cargo']) == leg['amount'] == 1 and leg['good'] in DAILY and r['cash'] > 0
+        valid(len(r['cargo']) == 1 and r['cash'] > 0
+              and ((leg['amount'] == 1 and leg['good'] in DAILY) or
+                   (data['version'] == 2 and leg['good'] == 'grain' and 4 <= leg['amount'] <= 30))
               and not r['escort'] and type(bill) is dict and set(bill) == set(STATS[4:])
               and all(industry.natural(n) for n in bill.values()) and bill['margin'] > 0
               and bill['retail'] == r['cash']+leg['fee']+sum(bill[k] for k in ('risk','duty','margin','loss')))

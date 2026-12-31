@@ -69,11 +69,19 @@
 
 ### 跨區求購與民間商隊
 
-[區域交易驗收](verification/trade63/README.md)保存開局詢價、逐旬運單、未配對原因與重播步驟。只有新局帶有 `civilian_market=1` 時才建立市集帳，舊檔不追加入帳。民間交易與官府交易共用實物運單、通行權及封鎖判斷，出發扣庫，抵達結款。折返不入官帳。每月民間購買力由本地銷售與民間商隊共用，易主不刷新，僅由月結重置。
+[區域交易驗收](verification/trade63/README.md)保存開局詢價、逐旬運單、未配對原因與重播步驟。新局帶有 `civilian_market=1` 或 `2` 時建立市集帳，舊檔不追加入帳。民間交易與官府交易共用實物運單、通行權及封鎖判斷，出發扣庫，抵達結款。折返不入官帳。每月民間購買力由本地銷售與民間商隊共用，易主不刷新，僅由月結重置。
 
 玩家和觀戰在 `industry.tick` 共用一次換旬。通過 `last` 防重後，以本旬人力快照先扣民間消耗，再輪查四城，最多發兩單，同城不能在一輪撮合中重複參與。出貨即登記人力，同旬工坊不能重用。讀取報價不消耗購買力或派車。路網只在同一讀取範圍內共用，通行權與反向尋路依買方分開。庫存、在途貨物、駐軍、產能、委任、工程、出口政策、金糧、災害或戰況變更後，下一次詢價重新計算。月度官購沿用原有行動額度，軍馬不擴大自動採購半徑。
 
-驗證 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_city_revenue.RegionalCivilianTrade`。覆蓋同旬兩次呼叫只撮合一次、同旬發貨後重報、玩家自留與授權、斷路折返、時效食品、到貨結款、存讀及債額。執行 `node tools/trade63/rules.cjs` 核對新局入口，再以 `bash tools/trade63/ui.sh` 驗證地圖操作。
+驗證 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_city_revenue.RegionalCivilianTrade`。覆蓋同旬兩次呼叫只撮合一次、同旬發貨後重報、玩家自留與授權、斷路折返、時效食品、到貨結款、存讀及債額。舊版入口核對腳本 `node tools/trade63/rules.cjs` 對應 `59c0f9730` 的新局配置。可在該版以 `bash tools/trade63/ui.sh` 驗證地圖操作。
+
+### 備荒糧運與民市入庫
+
+[備荒糧運驗收](verification/grain65/README.md)的市集第 2 版沿用同一個 `industry.tick`。每旬消費後、一般貨物撮合前，先查各城能支應的旬數。有缺口才建本批的糧運與可售量索引，每個求糧城只做一次反向尋路。按旬排序，最多三單。發貨後立即扣除庫存、出口額度和人力，排除交易雙方，普通商隊仍有兩單。庫存、訂單、通行權、城主、預算、委任、糧齡策略、民間購買力或日期變動後不沿用上次結果。
+
+官府與民間共用實物行程，分開核算在途及卸貨空間。運往民市的糧食不得計入官倉可用量。到貨轉移原批次並結算一次，退運不增加收入。預購以三個月薪俸、工程和運費承諾為優先，缺餐時仍沿用原先的地方救濟和商欠機制。每月 `grain_flow.balance` 單獨防重，缺糧時先保口糧再加工。
+
+執行 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_grain_caravans`、`node tests/test_remake_strategy.cjs` 及 `node tools/grain65/rules.cjs`，核對呼叫數、同旬發貨後重查、舊版隔離、倉滿折返及官民分流。
 
 ### 驗證計算量與結果
 

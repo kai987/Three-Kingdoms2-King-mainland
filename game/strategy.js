@@ -1841,6 +1841,22 @@
  for(const method of ['render','bind','order'])panels.navy[method]=(ctx,...rest)=>
   (prod(ctx)?.stage>=5?newNavy:oldNavy)[method]?.(ctx,...rest);
  const oldMarket=panels.market;
+ function grainReliefKind(order,t){
+  if(order.private)return t('民運入市','民間市場へ');
+  return order.buyer===order.seller?t('境內調糧','領内輸送'):t('跨境購糧','他勢力から買付');
+ }
+ function grainReliefRows(orders,id,t,line){
+  let granary=0,market=0,held=0;
+  for(const o of orders){
+   if(o.target!==id||o.returning||o.cargo[0].amount<=3)continue;
+   const qty=o.cargo[0].amount*100;
+   if(o.reason)held+=qty;
+   else if(o.private)market+=qty;
+   else granary+=qty;
+  }
+  return line(t('備荒在途 · 官倉／民市','備蓄輸送中 · 官倉／市'),fmt(granary)+'／'+fmt(market))+
+   (held?line(t('受阻待運','輸送保留'),fmt(held)):'');
+ }
  function ledgerOrders(ctx){
   const {game,t,city}=ctx,p=prod(ctx);
   const mine=o=>[o.buyer,o.seller].includes(game.player);
@@ -1863,6 +1879,7 @@
   }).join('');
   return '<h3 data-contracts>'+t('長期供貨合同','定期取引')+'</h3>'+(series||'<p>'+t('尚無合同。查價後可選擇按月供貨。','契約なし。見積後に定期取引を選択できます。')+'</p>')+'<h3>'+t('商隊運單','商隊輸送')+'</h3>'+held+
    (p.orders.filter(mine).map(o=>'<fieldset><legend>#'+o.id+'　'+line(o)+'</legend>'+
+    (o.cargo[0].good==='grain'&&o.cargo[0].amount>3?grainReliefKind(o,t)+' · ':'')+
     (o.private?t('民間商隊 · 不耗命令書','民間商隊・命令書不要')+' · ':'')+
     (o.reason?t(...reasons[o.reason])+' · '+o.wait+t(' 旬',' 旬'):o.returning?t('折返','返送'):t('在途','輸送中'))+
     o.cargo.map(a=>'<p>'+label(t,a.good)+' × '+a.amount+'　'+escape(city(a.node))+
@@ -1870,6 +1887,7 @@
       '　'+a.elapsed+'/'+a.days+t(' 日',' 日')+'</p>').join('')+
     (!o.private&&o.buyer===game.player&&o.wait>=2&&!o.returning?linkedButton('recall',t('折返','返送'),o.id)+linkedButton('extend',t('延約','延長'),o.id):'')+'</fieldset>').join('')||t('無在途運單','輸送なし'))+
    '<details><summary>'+t('交割記錄','受渡記録')+'</summary>'+p.archive.filter(mine).slice(-12).reverse().map(o=>'<p>#'+o.id+' '+line(o)+'　'+label(t,o.good)+' × '+o.amount+
+    (o.good==='grain'&&o.amount>3?' · '+grainReliefKind(o,t):'')+
     (o.private?t(' · 民間商隊',' · 民間商隊')+(o.returned?'':t(' · 關稅 ',' · 関税 ')+o.private.duty+t(' · 淨利 ',' · 純益 ')+o.private.margin+t(' · 貨款',' · 代金')):'')+
     (o.units&&!o.returned?' · '+label(t,o.payment)+' × '+o.units:'')+' · '+o.cash+' 金 · '+o.turns+t(' 旬',' 旬')+(o.returned?t(' · 已退',' · 返送済'):'')+'</p>').join('')+'</details>';
  }
@@ -1909,6 +1927,7 @@
     content+='<fieldset data-grain-flow><legend>'+t('糧市與冬賑','穀物市と冬の救済')+'</legend>'+
      '<table class="food-flow"><tbody>'+
      line(t('市存／容量','市の在庫／容量'),fmt(market.stock)+'／'+fmt(market.capacity))+
+     (local.market?.version===2?grainReliefRows(transit,id,t,line):'')+
      line(t('上旬民購／官購','前旬の民間購入／官買い'),fmt(flow.private)+'／'+fmt(flow.procured))+
      line(t('上旬官付／賒購','前旬の支払い／掛け買い'),flow.cost+'／'+flow.borrowed+' 金')+
      line(t('本月還款／尚欠','今月の返済／残債'),flow.repaid+'／'+flow.due+' 金')+
@@ -1921,8 +1940,8 @@
       line(t('運費協款 · 受／助','運賃の支援 · 受／払'),flow.freightAid+'／'+flow.freightSent+' 金'):'')+
      line(t('本月民間加工','今月の民間加工'),fmt(flow.processed))+
      line(t('本月官倉售糧','今月の官倉売却'),fmt(flow.sold)+' · '+flow.earned+' 金')+
-     line(t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
-     line(t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
+     line(local.market?.version===2?t('例行調糧 · 發運／訂入','月例輸送 · 発送／発注'):t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
+     line(local.market?.version===2?t('例行調糧 · 運費與護送','月例輸送 · 運賃と護衛費'):t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
      '<p class="small">'+(winter?
       t('口糧與俸糧共用市集額度。委任後，十一月至二月或受敵時的俸糧可賒至三個月供應額，平時俸糧限一個月。先留俸與工程款，再還欠款。','食糧と俸給米は共通の掛け枠を使います。委任時の俸給米は平時は市の月間供給額まで、11月から2月と敵の接近時は3か月分まで。俸給と工事費を残して返済します。'):
       t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。'))+'</p>'+
@@ -1935,7 +1954,11 @@
       flow.debtAid!==undefined?
       t('委任後可出售超過一年儲備的餘糧，並以民市售貨補俸。七月至二月提前調運，缺運費時可由境內供糧城補足。到貨後入倉。','委任すると一年分を超える余剰米を売り、市での売上を俸給に充てます。7月から2月に早めに手配し、自勢力の発送元が不足運賃を負担できます。到着時に入庫します。'):
       t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。'))+'</p>'+
+     (local.market?.version===2?'<p class="small">'+t(
+      '另按旬備荒，九至十一月提前備冬糧。官府優先調運境內餘糧，必要時向可通商勢力求購。民間商隊自籌貨款，送抵後補充民市。',
+      '別途、旬ごとに備蓄を補い、9〜11月に冬支度をします。官は領内の余剰米を優先し、必要に応じて交易可能な勢力から購入します。民間商隊は自己資金で仕入れ、到着後に市へ納めます。')+'</p>':'')+
      transit.map(o=>'<p>#'+o.id+' '+escape(city(o.source))+' → '+escape(city(o.target))+' · '+fmt(o.cargo[0].amount*100)+' · '+
+      (o.cargo[0].amount>3&&!o.returning?grainReliefKind(o,t)+' · ':'')+
       (o.returning?t('退回中','返送中'):o.wait?t('受阻','足止め'):t('在途','輸送中'))+'</p>').join('')+'</fieldset>';
    }
    if(f.stage>=2){

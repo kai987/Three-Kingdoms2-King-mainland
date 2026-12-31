@@ -618,6 +618,8 @@ def validate(game,state,council,valid):
     if p['orders']:
         data=game.catalog.data
         edges={e['id']:e for e in route_network.variants(data['travel_routes']+data.get('exploration_routes',[]))}
+    market = p.get('market')
+    bulk = isinstance(market, dict) and market.get('version') == 2
     delivery = 'grain_delivery' in state.extension
     extra = {'freightGrant'} if delivery else set()
     for r in p['orders']:
@@ -637,7 +639,9 @@ def validate(game,state,council,valid):
             a,b=(r['source'],r['target']) if not index else (r['target'],r['source'])
             valid(isinstance(item,dict) and set(item)=={'from','to','good','amount','legs','days','fee','market',
                   'node','step','elapsed','paid'} and item['from']==a and item['to']==b
-                  and item['good'] in goods(p) and natural(item['amount'],1,3)
+                  and item['good'] in goods(p) and natural(item['amount'],1,
+                      30 if (item['good']=='grain' and bulk
+                             and len(r['cargo'])==1 and (r['escort'] or 'private' in r)) else 3)
                   and (not index or item['good'] in merchandise.PAYMENT)
                   and natural(item['days'],int(not r['returning']),180) and natural(item['elapsed'],0,item['days'])
                   and natural(item['fee'],1,240) and natural(item['paid'],0,item['fee'])
@@ -682,7 +686,8 @@ def validate(game,state,council,valid):
         for table,maxval in (('stock',LIMIT),('arms',LIMIT),('used',LIMIT),('produced',10**9),('consumed',10**9)):
             values=r[table]
             valid(isinstance(values,dict) and values.keys()<=(ARMS if table=='arms' else allowed)
-                  and all(natural(n,0,maxval) for n in values.values()))
+                  and all(natural(n,0,30 if bulk and table=='used' and g=='grain' else maxval)
+                          for g,n in values.items()))
         valid(isinstance(r['brood'],list) and all(natural(q,0,quarter(state)+4) and natural(n,1,region(k)[0])
               for q,n in r['brood']) and sum(n for q,n in r['brood'])<=region(k)[0]*4)
         valid(isinstance(r['exports'],dict))

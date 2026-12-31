@@ -1,0 +1,11 @@
+{
+ "base":"70406792b897a26639953e8db84127d79c214eb2",
+ "remote":"f8eba4b3467745a682cad26ad4e9bf3e007d53ab",
+ "old":"docs/verification/trade63",
+ "options":"docs/verification/kin54/options.json",
+ "cases":"docs/verification/tax-long/scenarios.txt",
+ "seeds":[2026,20810],
+ "turns":108,
+ "scope":"Observer, full world, normal, historical life. Compare civilian_market 2 against archived 1 (aid) and control. Same kin54 config slot 1. Repeat aid diagnostics on 210-11, 201-05 and 209-06 with seed 2026. No changes to grain production, weather, initial stocks, fighting rules or trade63 v1.",
+ "gates":"60 complete matched saves, nonnegative stocks. Fewer missed city-turns and winter misses than aid (357,80), at most 322 missed overall, at most 61 winter vs control. No more than 5% increase in unpaid person-months over aid, at least 98% of control ending realms and small survivors. Preserve previous non-grain gates (more foreign orders and at least two new types vs control). Median CPU <=110% of control. Positive fulfilled relief and civilian deliveries. Retain exceptions. Default off unless accepted."
+}

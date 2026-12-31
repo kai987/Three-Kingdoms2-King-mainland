@@ -1,0 +1,27 @@
+$ python3 -m unittest test_remake_grain_caravans test_remake_grain_delivery test_remake_grain_flow test_remake_grain_market test_remake_grain_rotation test_remake_grain_security test_remake_grain_timing test_remake_grain_relief test_remake_grain_recovery test_remake_grain_economy test_remake_city_revenue test_remake_fiscal test_remake_industry test_remake_public_granary test_remake_supply_contracts test_remake_winter_supply
+..............................................................................................................................................................
+----------------------------------------------------------------------
+Ran 158 tests in 212.337s
+
+OK
+$ python3 -m unittest -v test_remake_grain_caravans  # three additional tests
+test_autumn_lead_and_processing_reserve (test_remake_grain_caravans.GrainCaravans.test_autumn_lead_and_processing_reserve) ... ok
+test_bulk_quota_only_for_new_grain_cargo (test_remake_grain_caravans.GrainCaravans.test_bulk_quota_only_for_new_grain_cargo) ... ok
+test_full_civilian_market_does_not_fall_back_to_empty_official_store (test_remake_grain_caravans.GrainCaravans.test_full_civilian_market_does_not_fall_back_to_empty_official_store) ... ok
+test_industry_once_and_version_isolation (test_remake_grain_caravans.GrainCaravans.test_industry_once_and_version_isolation) ... ok
+test_isolated_public_import_from_large_realm_and_in_flight_reload (test_remake_grain_caravans.GrainCaravans.test_isolated_public_import_from_large_realm_and_in_flight_reload) ... ok
+test_live_embargo_policy_and_cash_floor (test_remake_grain_caravans.GrainCaravans.test_live_embargo_policy_and_cash_floor) ... ok
+test_lost_passage_returns_original_lots_and_releases_purchase (test_remake_grain_caravans.GrainCaravans.test_lost_passage_returns_original_lots_and_releases_purchase) ... ok
+test_pending_and_protected_stock_excluded_from_a_fresh_read (test_remake_grain_caravans.GrainCaravans.test_pending_and_protected_stock_excluded_from_a_fresh_read) ... ok
+test_private_grain_keeps_age_and_never_enters_public_granary (test_remake_grain_caravans.GrainCaravans.test_private_grain_keeps_age_and_never_enters_public_granary) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.349s
+
+OK
+$ python3 -m unittest test_remake_production_trade test_remake_regional_market test_remake_operations test_remake_food test_remake_strategy
+..........................................................................
+----------------------------------------------------------------------
+Ran 74 tests in 201.792s
+
+OK

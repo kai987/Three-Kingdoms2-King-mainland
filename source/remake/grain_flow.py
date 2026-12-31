@@ -114,6 +114,10 @@ def retail(game,state,city,account,small,available):
     if (winter_supply.enabled(state) and state.month in PREPARE + WINTER
             and city.grain < 3 * protect and operations.allowed(state, city, 'grain')):
         protect *= 3
+    if ((industry.pool(state) or {}).get('market', {}).get('version') == 2
+            and operations.allowed(state, city, 'grain')):
+        need = state.extension['food']['cities'][city.id]['meal'].get('need', 0)
+        protect = max(protect, (12 if state.month in PREPARE + WINTER else 6) * need - city.grain)
     demand = min(mouths//(6 if small else 10),max(0,market['stock']-protect))
     if demand:
         grain_market.transfer(state,city.id,'buy',demand,channel='processing')
