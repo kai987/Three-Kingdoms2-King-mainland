@@ -1,0 +1,10 @@
+Baseline 59802eb868363557d6836d8efe74d445641bd5ed
+Candidate 3877b907f7b001265d1dff2b60ca385b025d52ed
+The first three runs were made with the candidate above. A 1.27% increase in 390px mixed gesture median vs baseline prompted two additional full groups of three. Retain the first group and both planned repeated groups, no exclusions. Run each group sequentially with clean browser processes, identical settings, tools/gl61/map.cjs and tools/lod68/gestures.cjs. Report ratio of pooled medians, raw task times, zoom writes and p95 from all 9 measurements per viewport and arm. Same gates as docs/verification/lod68/plan.json for every group. The timing does not include the time to start a new game. No physical phone measurements.
+From repository root, let OUT point to this directory and start the original and new local servers as in docs/verification/lod68/README.md, then
+for i in '' 2 3; do
+ node tools/gl61/map.cjs "$OUT/map$i.json" http://127.0.0.1:18981/ http://127.0.0.1:18982/
+ node tools/gl61/map.cjs "$OUT/map$i.json" verify
+ node tools/lod68/gestures.cjs "$OUT/gestures$i.json" http://127.0.0.1:18982/ http://127.0.0.1:18981/
+done
+python3 "$OUT/repeat.py"

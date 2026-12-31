@@ -80,3 +80,16 @@ node tools/lod68/limits.cjs "$url" "$B/limits.json"
 第二次檢查 53043090531 通過道路前檢後，發現先前的渤海及糧運回歸尚未登記於封閉測試清冊。補入兩項 related 模組並保留全部原項目。分別設定 MARCH_CORE_BACKEND 為 python、rust 及 PYTHONPATH 為 source:tests，執行 `python3 -B -m unittest test_remake_ci_shards test_remake_bohai test_remake_grain_caravans`，兩端各 26 項通過。
 
 第三次檢查 53043274934 在劇本屬性稽核指出原開局存檔摘要過期。以 Python 後端執行 `python3 tools/officer-placement/audit_campaign_stats.py` 重算後加 `--check` 驗證。相對 ecf74ba2b 的 docs/officer-stat-scenarios-v1.json，逐劇本只有 opening_save_sha256 更新，去除該欄後兩份 JSON 完全相同。歷史、君主、部屬、原始裝備和能力值檢查均通過，重新產生地圖錨點、顯示與翻譯檔案沒有差異。
+
+第四次檢查 53044245935 中，涪陵接駁預覽原先要求大地圖有單一完全相同的 SVG 路徑。共用河段去重後，預覽仍畫整段，地圖已分配給多條服務。測試改為核對精確座標組成的每條無向邊。預覽不可為空，每段在大地圖上都要恰好出現一次。保留兩個港口、邊框、語言切換和實際發運 2,500 糧的核對。[桌面與觸控](final/wharf.log)均通過。此補正沒有改動遊戲程式或圖檔。
+
+## 最終九輪補測
+
+以 3877b907f 同一套遊戲程式和前述對照重跑首組三輪後，觸控合計耗時波動，依[補測設定](final/repeat-plan.txt)再加兩組三輪。保留全部九輪，使用合併樣本各自的中位數。[原始檔案](final/)可用 `python3 docs/verification/lod68/final/repeat.py` 復算[統計](final/paired.json)。最終 30 個 [4K 視角](final/panel.json)與原測相同，[四組瀏覽器場景](final/scenes.json)無錯誤。
+
+| 版面 | 拖曳、縮放及還原 ms | 拖曳幀距 P95 ms | 連續縮放 ms | 連續縮放 viewBox 寫入 |
+| --- | ---: | ---: | ---: | ---: |
+| 桌面 | 294.41 → 284.78 | 16.8 → 16.8 | 478.92 → 200.64 | 16 → 2 |
+| 觸控模擬 | 384.49 → 388.65 | 16.8 → 16.8 | 539.31 → 213.92 | 16 → 1 |
+
+桌面與觸控模擬連續縮放主執行緒耗時分別減少 58.1% 與 60.3%。混合操作桌面減少 3.3%，觸控模擬增加 1.1%。兩者拖曳幀率中位數約 58.4，桌面未達 60 幀目標。手勢資料涵蓋瀏覽器工作量，未測量實機能耗。

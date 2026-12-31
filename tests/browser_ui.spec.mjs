@@ -5884,11 +5884,28 @@ test('wharf facilities default to current routing and dispatch a real river rela
   const lane=svg.querySelector('[data-wharf-preview-mode="river"]');
   const ends=[lane.getPointAtLength(0),lane.getPointAtLength(lane.getTotalLength())];
   const bounds=svg.getBBox(),box=svg.viewBox.baseVal;
-  return {onMap:[...document.querySelectorAll('#world-map .river-lane')].some(n=>n.getAttribute('d')===lane.getAttribute('d')),
+  // A through service can borrow stretches drawn by other services in
+  // either direction. Check every surveyed edge, including the shared ones.
+  const edges=path=>{
+   const d=path.getAttribute('d');
+   if(!/^M[-.0-9]+ [-.0-9]+(?:L[-.0-9]+ [-.0-9]+)+$/.test(d))throw Error('Unexpected GIS river path '+d.slice(0,80));
+   const points=d.slice(1).split('L'),out=[];
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    if(a!==b)out.push(a<b?a+'>'+b:b+'>'+a);
+   }
+   return out;
+  };
+  const visible=new Map();
+  for(const path of document.querySelectorAll('#world-map .river-lane')){
+   for(const edge of edges(path))visible.set(edge,(visible.get(edge)||0)+1);
+  }
+  const preview=edges(lane);
+  return {onMap:preview.length>0,missing:preview.filter(e=>!visible.has(e)),duplicates:preview.filter(e=>visible.get(e)>1),
    inside:bounds.x>box.x&&bounds.y>box.y&&bounds.x+bounds.width<box.x+box.width&&bounds.y+bounds.height<box.y+box.height,
    ports:[...svg.querySelectorAll('circle')].filter(p=>ends.some(q=>Math.hypot(q.x-p.cx.baseVal.value,q.y-p.cy.baseVal.value)<.01)).length};
  });
- expect(wharfInk).toEqual({onMap:true,inside:true,ports:2});
+ expect(wharfInk).toEqual({onMap:true,missing:[],duplicates:[],inside:true,ports:2});
  await page.locator('#dialog').screenshot({path:testInfo.outputPath('wharf-zh-Hant.png')});
  await page.locator('#dialog-language').selectOption('ja');
  await expect(panel).toContainText('最終受取見込み');
