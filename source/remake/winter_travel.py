@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from fractions import Fraction
 from functools import lru_cache
+from math import lcm
 from typing import NamedTuple
 
 from . import climate_regions, ice_routes, logistics_rules as rules, winter_weather as weather
@@ -237,19 +238,28 @@ def day(state, parts, position, *, rest_region, moving=True, on_leg=False, stop=
 
 @lru_cache(maxsize=8192)
 def _forecast(workloads, rates, waiting):
-    duration = Fraction(0)
-    ration = Fraction(0)
-    cargo = Fraction(0)
+    # Keep all three sums over one denominator. Only a change of speed
+    # can require rescaling. Never round a leg or charge waiting on ice.
+    scale = 1
+    duration = ration = cargo = 0
     for amount, (speed, weight, loss, ice) in zip(workloads, rates):
         if ice:
-            return None, int(ration), int(cargo), ice
-        time = Fraction(amount, speed*rules.DAY_TICKS)
-        duration += time
-        ration += time*weight
-        cargo += time*loss
-    days = rules.ceil_div(duration.numerator, duration.denominator)
-    ration += (days-duration)*waiting
-    return days, int(ration), int(cargo), None
+            return None, ration // scale, cargo // scale, ice
+        divisor = speed * rules.DAY_TICKS
+        if scale % divisor:
+            common = lcm(scale, divisor)
+            factor = common // scale
+            duration *= factor
+            ration *= factor
+            cargo *= factor
+            scale = common
+        ticks = amount * (scale // divisor)
+        duration += ticks
+        ration += ticks * weight
+        cargo += ticks * loss
+    days = rules.ceil_div(duration, scale)
+    ration += (days * scale - duration) * waiting
+    return days, ration // scale, cargo // scale, None
 
 
 _quote_window = ContextVar('transport_quote_window', default=None)

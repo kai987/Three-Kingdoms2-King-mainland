@@ -493,6 +493,7 @@ class _PlanInputs:
 
 
 @agriculture.duty_scope
+@city_economy.production_quote
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
          granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
          economy_memo=None, report=None):

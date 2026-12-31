@@ -1,7 +1,7 @@
 """Atomic scenario switching. Failed new/load requests retain the current game."""
 from copy import deepcopy
 from threading import RLock
-from .view_transport import encoding
+from .view_transport import copy_json, encoding
 from . import women_debut, agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from . import historic_roads
 from .campaign import Campaign, Catalog, GameError, verified_save_content
@@ -16,16 +16,15 @@ from .treasures import opening_stock as opening_treasure_stock
 DEFAULT_SCENARIO = 'mainland184-02'
 
 
-def _copy_geography(value):
-    """Detach the world pack's JSON containers without copying immutable leaves."""
-    kind = type(value)
-    if kind is dict:
-        return {k: _copy_geography(v) for k, v in value.items()}
-    if kind is list:
-        return [_copy_geography(v) for v in value]
-    if kind in (str, int, float, bool, type(None)):
-        return value
-    return deepcopy(value)
+def configure_game_process():
+    """Once at startup of the standalone server or the dedicated game worker."""
+    import gc
+    young, middle, old = gc.get_threshold()
+    # A full-map command creates tens of thousands of short-lived containers.
+    # Let adjacent batches die by reference count before traversing the heap.
+    # Retain automatic cycle collection and respect host overrides.
+    if young in (700, 2000):
+        gc.set_threshold(14000, middle, old)
 
 
 def _agricultural_balance(factors, balance, bonus, active_bill, wage, facility):
@@ -362,7 +361,7 @@ class CampaignSession:
         result['catalog']['travel_hazards']=self.game.catalog.data.get('travel_hazards')
         for field in ('added_city_ids','regional_roads','river_routes','city_label_offsets','city_history'):
             result['catalog'][field]=self.game.catalog.data.get(field,[] if field in ('added_city_ids','regional_roads','river_routes') else {})
-        result['catalog']['world_pack']=self._world_pack if encoding() else _copy_geography(self._world_pack)
+        result['catalog']['world_pack']=self._world_pack if encoding() else copy_json(self._world_pack)
         result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
         if self.game.catalog.data.get('prior_guangxin'):
             result['catalog']['prior_guangxin']=True

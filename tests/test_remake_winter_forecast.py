@@ -483,3 +483,54 @@ class WinterForecastTests(TestCase):
                     for slot in slots:
                         joint=slot[0] if table is forecast.ROAD_NORMALS else slot
                         self.assertEqual(sum(row[-1] for row in joint),forecast.SHARES)
+
+
+class TurnQuoteTests(TestCase):
+    def test_forecast_rounds_only_at_stop_or_blockage(self):
+        from fractions import Fraction
+        from random import Random
+        rng = Random(6001)
+        speeds = [travel.SPEED_UNIT*100//pct for pct in weather.TIME_PERCENT]
+        speeds.extend(travel.SPEED_UNIT*pct//100 for pct in weather.SPEED_PERCENT if pct)
+        for n in range(120):
+            work = [rng.randint(1, 5*travel.QUANTA) for _ in range(n % 16)]
+            rates = [(rng.choice(speeds), rng.randint(1, 260000), rng.randint(0, 300000), None)
+                     for _ in work]
+            if n % 3 == 1 and rates:
+                rates[n//3 % len(rates)] = (0, 0, 0, 'ice')
+            wait = rng.randrange(260000)
+            duration = ration = cargo = Fraction(0)
+            for amount, (speed, weight, loss, ice) in zip(work, rates):
+                if ice:
+                    expected = None, int(ration), int(cargo), ice
+                    break
+                step = Fraction(amount, speed*logistics_rules.DAY_TICKS)
+                duration += step
+                ration += step*weight
+                cargo += step*loss
+            else:
+                days = logistics_rules.ceil_div(duration.numerator, duration.denominator)
+                expected = days, int(ration + (days-duration)*wait), int(cargo), None
+            self.assertEqual(travel._forecast(tuple(work), tuple(rates), wait), expected)
+
+    def test_reprice_after_same_turn_action_and_at_farm_reform(self):
+        from remake import city_economy, agriculture
+        from types import SimpleNamespace
+        state = SimpleNamespace(extension={agriculture.FIELD: {}}, year=263, month=11, yield_rate=300)
+        game = object()
+
+        @city_economy.production_quote
+        def quote(game, state):
+            return [city_economy._farm_rates(game, state, 'yingchuan', date)
+                    for date in (None, (263, 12), (264, 1), (264, 2))]
+
+        def rates(game, state, city, date):
+            return state.yield_rate - int(bool(date and date >= agriculture.REFORM))
+
+        with patch.object(agriculture, 'rates', side_effect=rates) as read:
+            self.assertEqual(quote(game, state), [300, 300, 299, 299])
+            self.assertEqual(read.call_count, 2)
+            state.yield_rate = 500
+            self.assertEqual(quote(game, state), [500, 500, 499, 499])
+            self.assertEqual(read.call_count, 4)
+            self.assertIsNone(city_economy._QUOTE.get())

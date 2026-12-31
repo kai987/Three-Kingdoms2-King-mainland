@@ -108,3 +108,38 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  allowed=true;wheel();n.destroy();assert.equal(frames.size,0);assert.equal(timers.size,0);
  console.log('map motion: burst, world position, settle, command, fallback and disposal passed');
 }
+
+// Main SVG zoom bursts integrate every delta, then paint once before the
+// next frame or synchronously on an intervening tap, release or command.
+{
+ const surface=new Surface(), frames=new Map();
+ let seq=0, paints=0;
+ win.requestAnimationFrame=f=>{frames.set(++seq,f);return seq};
+ win.cancelAnimationFrame=id=>frames.delete(id);
+ surface.id='world-map';
+ surface.ownerDocument={defaultView:win,createElement:()=>({append(){}})};
+ surface.before=()=>{};
+ surface.parentElement={classList:{contains:name=>name==='map-frame'}};
+ const n=attach(surface,{world,onChange:()=>paints++}), reference=new Camera(world,1000,500);
+ function burst(){
+  for(const x of [600,350,500]){
+   surface.fire('wheel',{deltaY:-25,clientX:x});
+   reference.zoomAt(reference.zoom*Math.exp(.0625),x/1000,.5);
+  }
+  assert.equal(frames.size,1);
+  near(n.snapshot().x,reference.x);near(n.snapshot().zoom,reference.zoom);
+ }
+ burst();assert.equal(paints,1);
+ const fn=frames.values().next().value;frames.clear();fn();
+ assert.equal(paints,2);near(Number(surface.viewBox.split(' ')[2]),reference.box().width);
+ burst();surface.fire('pointerdown',touch(1,350,250));
+ assert.equal(paints,3);assert.equal(frames.size,0);
+ surface.fire('pointerdown',touch(2,650,250));
+ win.fire('pointermove',touch(1,300,250));win.fire('pointermove',touch(2,700,250));
+ assert.equal(paints,3);assert.equal(frames.size,1);
+ win.fire('pointerup',touch(2,700,250));win.fire('pointerup',touch(1,300,250));
+ assert.equal(paints,4);assert.equal(frames.size,0);
+ near(Number(surface.dataset.zoom),reference.zoom*4/3);
+ surface.fire('wheel',{deltaY:50});n.destroy();assert.equal(frames.size,0);
+ console.log('map SVG: wheel and pinch batching, tap, release and cancellation passed');
+}

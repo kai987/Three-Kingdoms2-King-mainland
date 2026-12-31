@@ -1120,7 +1120,8 @@ def main():
     if args.audit_log:
         sys.addaudithook(audit_hook)
     sys.path.insert(0, str(ROOT / 'source'))
-    from remake.session import CampaignSession
+    from remake.session import CampaignSession, configure_game_process
+    configure_game_process()
     from remake.cloud_config import public_config, content_security_policy
     cloud_config = dict(enabled=False, slots=5) if args.test_lab else public_config(HERE / 'config/cloud-save-public.json')
     cloud_csp = content_security_policy(cloud_config)
