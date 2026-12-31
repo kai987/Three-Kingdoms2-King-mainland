@@ -1,17 +1,17 @@
 {
   "inputs": {
     "map-canal-data.js": "6c6f1ecfd39f19541f8b41c1d63c7df2620446c656b9e3bd0de2a12e3ebaa322",
-    "map-gis-data.js": "a9d2778c45a92a3bc211229a7e51e01333899ccf4b05e0f0601a4e6faa44303e"
+    "map-gis-data.js": "db93cf195c39a7f5469ef1edf61a93117f71f41d26af2366388a9f6f39af0860"
   },
   "outputs": {
     "assets/map-waterworks/xin-spring.webp": "a2c5778ea74871b38343833fad584aca9be14e2be37d792747d9badb65a18c0a",
     "assets/map-waterworks/xin-summer.webp": "777fe0eeef2416e9df854e4594a292bf2aa3ce858c53d1aae86628e3e8e56f16",
     "assets/map-waterworks/xin-autumn.webp": "25fc6bfd4b7bb9bd9ba7b4843f1066090c0471abdb95f43be3b7dabee82d6390",
     "assets/map-waterworks/xin-winter.webp": "d9f6b7fd099fd24c1c8ed080164d24ee619e32753e92d41b7bb9f095e258242b",
-    "assets/map-waterworks/li-spring.webp": "e8e28a5c6292a6d30679d5e14a108e31fdbf99014b75173281f92ce55724b634",
-    "assets/map-waterworks/li-summer.webp": "2cad9da143cf34ea4b6b153265b5d34bffab9f3d632517efe29fe19c38cf5acb",
-    "assets/map-waterworks/li-autumn.webp": "62324291b7139ec869f1c568353c9e338b9ea641d3fb7be9d0221a63f662d8d8",
-    "assets/map-waterworks/li-winter.webp": "a92d369fc4b247740511c8eb7e55a4996894ae55f34eed686fcb248b586f6c65",
+    "assets/map-waterworks/li-spring.webp": "b836d27a62bb70cd75d9b88e784104ae5b6bd4b6d4aff49c74443e49884c3306",
+    "assets/map-waterworks/li-summer.webp": "464688b30aa2dd638cdc07dcb61cd72e1f43e11b8bb5c5f2b642f1e327763420",
+    "assets/map-waterworks/li-autumn.webp": "dcaeeb8eee7b37a94f1e1385394d8f76700a8f134e6c18138dc412cade683002",
+    "assets/map-waterworks/li-winter.webp": "b5b260352f2320e524ef0c48c7485083010c391f606013bbaae4fc19c029e16a",
     "assets/map-waterworks/jia-spring.webp": "66a60381db5096110c8382eb07d3271be427304a3a9afaade9d7422006944c4c",
     "assets/map-waterworks/jia-summer.webp": "0157e56fe54959c13a2081b52851572a9137c9d567e2284bdffc2ec007b66a92",
     "assets/map-waterworks/jia-autumn.webp": "72e1c89c06c941ef5b3f7056ee40774a4167cb0f26730c112ca9f7150a090cb1",
@@ -20,14 +20,14 @@
     "assets/map-waterworks/taolu-summer.webp": "51a98c685dc341d09c9d50320b0c29036374506190e20ca064cdb3e8348e5c9e",
     "assets/map-waterworks/taolu-autumn.webp": "26fb5822cd0ff12cff50d3ce54f5b6ce4bf55091a8ec787a0e25a271e04213cb",
     "assets/map-waterworks/taolu-winter.webp": "19c4b90d82df69ab169bd8b6c8b2b2db43e1f8bb7f64a31af68538d00c252309",
-    "assets/map-waterworks/baima-spring.webp": "e24b68b4b65700e1496d1582a2335d376930f4e3be0ee49f7553265cc134fa06",
-    "assets/map-waterworks/baima-summer.webp": "1bbbef84ea1ac2f8c55d7bb7e4f7d56907ebf0029964b5ef695cff9b3312eacf",
-    "assets/map-waterworks/baima-autumn.webp": "b3a2230b89df0e4ff50d7ed149b15d74a3d50303394eddf505a55df91a17cbcd",
-    "assets/map-waterworks/baima-winter.webp": "ee659e020c57302ce47247dac6efbf4a5750367fc9733bae4787d9e8663faf82",
-    "assets/map-waterworks/lukou-spring.webp": "5a9e987278ca91c013a263a4fe044b00d868c9273e250a0d2ab55d7a898807f7",
-    "assets/map-waterworks/lukou-summer.webp": "13fe1ddc739531135482e5a73e5147b6fdeaa83d95e10b42c5c704b18fb33c6e",
-    "assets/map-waterworks/lukou-autumn.webp": "0f66de555c85538441f23746a7c402c4dc450b9256ca61e3b112fed86e9a7d8c",
-    "assets/map-waterworks/lukou-winter.webp": "ab1aacfe48d9d493eb0d9b40c98867859697e7cf6e5238f1ce5eeaf7b7de257d",
+    "assets/map-waterworks/baima-spring.webp": "85b6c3f51ff889d92aa22c477afd9384216e09f60df8b6cf1ed29400a934cbf5",
+    "assets/map-waterworks/baima-summer.webp": "7240bf6b39759e043240cecab76554556ba18787b8d1f25e21231d8b50115b04",
+    "assets/map-waterworks/baima-autumn.webp": "d3b816bd8f0600ed02572c0abb1d6e7ec6806fb7982eaea1b79e6dbd385f7f78",
+    "assets/map-waterworks/baima-winter.webp": "295f9b69c285cd988ef6e7e41b4956abf481bf8eaddc2ff4298503fcc60f0b6f",
+    "assets/map-waterworks/lukou-spring.webp": "63f200c791a32a6d8f8e9f0bd7db5aac3c4e5cd1f526157309d4ca1ca71960bd",
+    "assets/map-waterworks/lukou-summer.webp": "16eddcdabf6e3d63f17860d943e8d80801bdd5fd5145a6784ab11eefc47ffc64",
+    "assets/map-waterworks/lukou-autumn.webp": "ccc547b99d11c226d55b193c2401fd6a4c72c3737255e916abdb9693d8863512",
+    "assets/map-waterworks/lukou-winter.webp": "5a29ad5a6070c6363c54b2b4583f46e7760b4e2a0a2365a55055f92daeadad36",
     "assets/map-waterworks/bian-spring.webp": "dbd56faddd454791e5c8bac0ab302a87cd6aba8e4c6e5554adae7fdacf34c4e7",
     "assets/map-waterworks/bian-summer.webp": "760e0b92783f01cc92092639429b15b98a4198fc4717071b143286fdf141c180",
     "assets/map-waterworks/bian-autumn.webp": "116cd7ebdee07c1a75e91b9d87e595278c3f4a63b26b6813f3e23fc5c3dd6433",
@@ -44,6 +44,6 @@
     "assets/map-waterworks/pogang-summer.webp": "4e25fd82fa1c16dd7529398b38c09865081e258ccc4c5cc5b6c720ff3788240c",
     "assets/map-waterworks/pogang-autumn.webp": "14d04b9a4d25b1cf9803e3628c247ae85544a6f8dbeeab0931bf17d680ab5e91",
     "assets/map-waterworks/pogang-winter.webp": "867dc04931b88c7f8f7267d53d807d0c0dec4987149121cd8419850a1fe47d63",
-    "map-canal-beds.js": "fb6b8fddcc76c8568d666033b89fd2a74afb1e66e4252de1d17edfc8c5fa15f9"
+    "map-canal-beds.js": "b33584a0fd1622e3c9b28a4a99e15a9fde08a93409bafc49cb7c44776baf0b02"
   }
 }

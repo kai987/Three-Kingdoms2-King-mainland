@@ -1,0 +1,1032 @@
+{
+  "regular": [
+    {
+      "id": "bohai:liaoxi:sea",
+      "from": "bohai",
+      "to": "liaoxi",
+      "group": "sea",
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:xin-sea",
+          false
+        ],
+        [
+          "sea425:xin-sea:north",
+          false
+        ],
+        [
+          "sea425:1057,141:north",
+          true
+        ]
+      ],
+      "stops": [
+        "bohai@941,165",
+        "liaoxi@1057,141"
+      ]
+    },
+    {
+      "id": "bohai:liaodong:sea",
+      "from": "bohai",
+      "to": "liaodong",
+      "group": "sea",
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:xin-sea",
+          false
+        ],
+        [
+          "sea425:xin-sea:north",
+          false
+        ],
+        [
+          "sea425:north:1111,131",
+          false
+        ],
+        [
+          "1111,131:1147,101",
+          false
+        ],
+        [
+          "1147,101:1175,82",
+          false
+        ],
+        [
+          "1175,82:1198,83",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@941,165",
+        "liaodong@1198,83"
+      ]
+    },
+    {
+      "id": "bohai:beihai:sea",
+      "from": "bohai",
+      "to": "beihai",
+      "group": "sea",
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:1048,233:bei",
+          true
+        ]
+      ],
+      "stops": [
+        "bohai@941,165",
+        "beihai@1048,233"
+      ]
+    },
+    {
+      "id": "xindu:bohai:sea",
+      "stops": [
+        "xindu@1058,532",
+        "bohai@941,165"
+      ],
+      "parts": [
+        [
+          "1058,532:1115,501",
+          false
+        ],
+        [
+          "1115,501:1131,503",
+          false
+        ],
+        [
+          "1131,503:1147,483",
+          false
+        ],
+        [
+          "sea425:1147,483:bay",
+          false
+        ],
+        [
+          "sea425:1183,415:bay",
+          true
+        ],
+        [
+          "1183,415:1161,393",
+          false
+        ],
+        [
+          "1161,393:1125,355",
+          false
+        ],
+        [
+          "1125,355:1095,329",
+          false
+        ],
+        [
+          "sea425:1095,329:donghai",
+          false
+        ],
+        [
+          "sea425:donghai:1153,277",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          true
+        ],
+        [
+          "sea425:dong:strait",
+          true
+        ],
+        [
+          "sea425:bei:dong",
+          true
+        ],
+        [
+          "sea425:delta:bei",
+          true
+        ],
+        [
+          "sea425:west:delta",
+          true
+        ],
+        [
+          "sea425:993,155:west",
+          true
+        ],
+        [
+          "956,135:993,155",
+          true
+        ],
+        [
+          "941,165:956,135",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "xindu",
+      "to": "bohai"
+    },
+    {
+      "id": "bohai:jinan:sea",
+      "stops": [
+        "bohai@941,165",
+        "jinan@964,199"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:995,187:delta",
+          true
+        ],
+        [
+          "964,199:995,187",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "jinan"
+    },
+    {
+      "id": "bohai:xiapi:sea",
+      "stops": [
+        "bohai@941,165",
+        "xiapi@996,379"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:bei:dong",
+          false
+        ],
+        [
+          "sea425:dong:strait",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          true
+        ],
+        [
+          "sea425:donghai:1153,277",
+          true
+        ],
+        [
+          "sea425:1095,329:donghai",
+          true
+        ],
+        [
+          "1125,355:1095,329",
+          true
+        ],
+        [
+          "1101,359:1125,355",
+          true
+        ],
+        [
+          "996,379:1101,359",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "xiapi"
+    },
+    {
+      "id": "bohai:danyang:sea",
+      "stops": [
+        "bohai@941,165",
+        "danyang@1050,401"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:bei:dong",
+          false
+        ],
+        [
+          "sea425:dong:strait",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          true
+        ],
+        [
+          "sea425:donghai:1153,277",
+          true
+        ],
+        [
+          "sea425:1095,329:donghai",
+          true
+        ],
+        [
+          "1125,355:1095,329",
+          true
+        ],
+        [
+          "1101,359:1125,355",
+          true
+        ],
+        [
+          "996,379:1101,359",
+          true
+        ],
+        [
+          "1031,375:996,379",
+          true
+        ],
+        [
+          "1031,375:1093,397",
+          false
+        ],
+        [
+          "1050,401:1089,406",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "danyang"
+    },
+    {
+      "id": "bohai:jianan:sea",
+      "stops": [
+        "bohai@941,165",
+        "jianan@1086,613"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:bei:dong",
+          false
+        ],
+        [
+          "sea425:dong:strait",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          true
+        ],
+        [
+          "sea425:donghai:1153,277",
+          true
+        ],
+        [
+          "sea425:1095,329:donghai",
+          true
+        ],
+        [
+          "1125,355:1095,329",
+          true
+        ],
+        [
+          "1161,393:1125,355",
+          true
+        ],
+        [
+          "1183,415:1161,393",
+          true
+        ],
+        [
+          "sea425:1183,415:bay",
+          false
+        ],
+        [
+          "sea425:bay:kuai",
+          false
+        ],
+        [
+          "sea425:kuai:lin",
+          false
+        ],
+        [
+          "sea425:lin:min",
+          false
+        ],
+        [
+          "sea425:1105,621:min",
+          true
+        ],
+        [
+          "1086,613:1105,621",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "jianan"
+    },
+    {
+      "id": "bohai:nanhai:sea",
+      "stops": [
+        "bohai@941,165",
+        "nanhai@796,824"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:bei:dong",
+          false
+        ],
+        [
+          "sea425:dong:strait",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          true
+        ],
+        [
+          "sea425:donghai:1153,277",
+          true
+        ],
+        [
+          "sea425:1095,329:donghai",
+          true
+        ],
+        [
+          "1125,355:1095,329",
+          true
+        ],
+        [
+          "1161,393:1125,355",
+          true
+        ],
+        [
+          "1183,415:1161,393",
+          true
+        ],
+        [
+          "sea425:1183,415:bay",
+          false
+        ],
+        [
+          "sea425:bay:kuai",
+          false
+        ],
+        [
+          "sea425:kuai:lin",
+          false
+        ],
+        [
+          "sea425:lin:min",
+          false
+        ],
+        [
+          "sea425:min:tai",
+          false
+        ],
+        [
+          "sea425:tai:1071,691",
+          false
+        ],
+        [
+          "sea425:1071,691:shantou",
+          false
+        ],
+        [
+          "sea425:shantou:shanwei",
+          false
+        ],
+        [
+          "sea425:shanwei:pearl425",
+          false
+        ],
+        [
+          "sea425:796,824:pearl425",
+          true
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "nanhai"
+    },
+    {
+      "id": "bohai:jiaozhi:sea",
+      "stops": [
+        "bohai@941,165",
+        "jiaozhi@452,876"
+      ],
+      "parts": [
+        [
+          "941,165:956,135",
+          false
+        ],
+        [
+          "956,135:993,155",
+          false
+        ],
+        [
+          "sea425:993,155:west",
+          false
+        ],
+        [
+          "sea425:west:delta",
+          false
+        ],
+        [
+          "sea425:delta:bei",
+          false
+        ],
+        [
+          "sea425:bei:dong",
+          false
+        ],
+        [
+          "sea425:dong:strait",
+          false
+        ],
+        [
+          "sea425:strait:1187,231",
+          false
+        ],
+        [
+          "1153,277:1187,231",
+          true
+        ],
+        [
+          "sea425:donghai:1153,277",
+          true
+        ],
+        [
+          "sea425:1095,329:donghai",
+          true
+        ],
+        [
+          "1125,355:1095,329",
+          true
+        ],
+        [
+          "1161,393:1125,355",
+          true
+        ],
+        [
+          "1183,415:1161,393",
+          true
+        ],
+        [
+          "sea425:1183,415:bay",
+          false
+        ],
+        [
+          "sea425:bay:kuai",
+          false
+        ],
+        [
+          "sea425:kuai:lin",
+          false
+        ],
+        [
+          "sea425:lin:min",
+          false
+        ],
+        [
+          "sea425:min:tai",
+          false
+        ],
+        [
+          "sea425:tai:1071,691",
+          false
+        ],
+        [
+          "sea425:1071,691:shantou",
+          false
+        ],
+        [
+          "sea425:shantou:shanwei",
+          false
+        ],
+        [
+          "sea425:shanwei:pearl425",
+          false
+        ],
+        [
+          "sea425:pearl425:gao",
+          false
+        ],
+        [
+          "sea425:gao:qiong",
+          false
+        ],
+        [
+          "sea425:qiong:565,871",
+          false
+        ],
+        [
+          "sea425:565,871:hepu",
+          false
+        ],
+        [
+          "sea425:hepu:452,876",
+          false
+        ]
+      ],
+      "group": "sea",
+      "from": "bohai",
+      "to": "jiaozhi"
+    }
+  ],
+  "exploration": [
+    {
+      "id": "explore:liaodong:bohai:sea",
+      "from": "liaodong",
+      "to": "bohai",
+      "group": "explore",
+      "parts": [
+        [
+          "1188,144:992,184",
+          false
+        ]
+      ],
+      "stops": [
+        "liaodong@1188,144",
+        "bohai@992,184"
+      ]
+    },
+    {
+      "id": "explore:liaoxi:bohai:sea",
+      "from": "liaoxi",
+      "to": "bohai",
+      "group": "explore",
+      "parts": [
+        [
+          "1056,140:992,184",
+          false
+        ]
+      ],
+      "stops": [
+        "liaoxi@1057,141",
+        "bohai@992,184"
+      ]
+    },
+    {
+      "id": "explore:bohai:donghai:sea",
+      "from": "bohai",
+      "to": "donghai",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1056,308",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "donghai@1056,308"
+      ]
+    },
+    {
+      "id": "explore:bohai:beihai:sea",
+      "from": "bohai",
+      "to": "beihai",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1048,233",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "beihai@1048,233"
+      ]
+    },
+    {
+      "id": "explore:bohai:lelang:sea",
+      "from": "bohai",
+      "to": "lelang",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1248,156",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "lelang@1248,156"
+      ]
+    },
+    {
+      "id": "explore:bohai:daifang:sea",
+      "from": "bohai",
+      "to": "daifang",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1283,201",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "daifang@1283,201"
+      ]
+    },
+    {
+      "id": "explore:bohai:wujun:sea",
+      "from": "bohai",
+      "to": "wujun",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1176,428",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "wujun@1176,428"
+      ]
+    },
+    {
+      "id": "explore:bohai:kuaiji:sea",
+      "from": "bohai",
+      "to": "kuaiji",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1188,536",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "kuaiji@1188,536"
+      ]
+    },
+    {
+      "id": "explore:bohai:linhai:sea",
+      "from": "bohai",
+      "to": "linhai",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1148,568",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "linhai@1148,568"
+      ]
+    },
+    {
+      "id": "explore:bohai:nanhai:sea",
+      "from": "bohai",
+      "to": "nanhai",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:796,824",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "nanhai@796,824"
+      ]
+    },
+    {
+      "id": "explore:bohai:gaoliang:sea",
+      "from": "bohai",
+      "to": "gaoliang",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:716,852",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "gaoliang@716,852"
+      ]
+    },
+    {
+      "id": "explore:bohai:hepu:sea",
+      "from": "bohai",
+      "to": "hepu",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:532,844",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "hepu@532,844"
+      ]
+    },
+    {
+      "id": "explore:bohai:jiaozhi:sea",
+      "from": "bohai",
+      "to": "jiaozhi",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:452,876",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "jiaozhi@452,876"
+      ]
+    },
+    {
+      "id": "explore:bohai:jiuzhen:sea",
+      "from": "bohai",
+      "to": "jiuzhen",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:400,908",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "jiuzhen@400,908"
+      ]
+    },
+    {
+      "id": "explore:bohai:rinan:sea",
+      "from": "bohai",
+      "to": "rinan",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:436,996",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "rinan@436,996"
+      ]
+    },
+    {
+      "id": "explore:bohai:zhuya:sea",
+      "from": "bohai",
+      "to": "zhuya",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:552,868",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "zhuya@552,868"
+      ]
+    },
+    {
+      "id": "explore:bohai:yizhou:sea",
+      "from": "bohai",
+      "to": "yizhou",
+      "group": "explore",
+      "parts": [
+        [
+          "992,184:1120,688",
+          false
+        ]
+      ],
+      "stops": [
+        "bohai@992,184",
+        "yizhou@1120,688"
+      ]
+    }
+  ],
+  "northGate": [
+    0,
+    12,
+    1181.0,
+    327.2533944153577
+  ],
+  "southLink": "941,165:992,184",
+  "southPoints": 73,
+  "southLinkVoyages": 0,
+  "ports": {
+    "bohai@941,165": [
+      [
+        1168.3125,
+        351.1875
+      ],
+      [
+        1165.312,
+        349.562
+      ],
+      [
+        "river",
+        "sea"
+      ]
+    ],
+    "bohai@992,184": [
+      [
+        1181.6875,
+        341.8125
+      ],
+      [
+        1180.3125,
+        336.1875
+      ],
+      [
+        "explore"
+      ]
+    ]
+  }
+}

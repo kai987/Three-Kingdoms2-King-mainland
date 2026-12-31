@@ -1,15 +1,16 @@
 // Same 16 px/unit painter and 3 px/unit overview sampling as Map 5.54.
 'use strict';
 const fs=require('node:fs'),sharp=require('sharp'),assert=require('node:assert/strict');
+const work=process.argv[2]||'build/estuary';
 sharp.concurrency(1);
 sharp.cache(false);
-const raw={width:2498,height:2402,channels:3},tiles=JSON.parse(fs.readFileSync('build/estuary/panels.json')).map(n=>'eqc-'+(n%14-2)+'-'+(Math.floor(n/14)-2));
+const raw={width:2498,height:2402,channels:3},tiles=JSON.parse(fs.readFileSync(work+'/panels.json')).map(n=>'eqc-'+(n%14-2)+'-'+(Math.floor(n/14)-2));
 (async()=>{
  for(const season of ['spring','summer','autumn','winter']){
   const dir='game/assets/map-426/'+(season==='autumn'?'':season+'/');
   const changed=new Map();
   for(const tile of tiles){
-  const input=fs.readFileSync('build/estuary/'+season+'/'+tile+'.rgb');
+  const input=fs.readFileSync(work+'/'+season+'/'+tile+'.rgb');
   assert.equal(input.length,raw.width*raw.height*3);
   const encoded=await sharp(input,{raw}).webp({quality:86,effort:3,smartSubsample:true}).toBuffer();
   changed.set(tile,encoded);

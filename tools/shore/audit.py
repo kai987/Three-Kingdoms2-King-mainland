@@ -10,7 +10,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 from contacts import matches, registered
 REPORT = Path("docs/verification/estuary")
-RESULT = REPORT.parent/"court58"
+RESULT = REPORT.parent/"river64"
 from ink import river_strokes
 from terrain import read, OUT
 
@@ -30,8 +30,14 @@ def bundle(target):
         assert (output/name).read_bytes()==raw and manifest['files'][name]['sha256']==digest, name
         records.append(f'{digest}  {name}')
     assert html.index('map-shores.js')<html.index('map-survey-view.js')<html.index('map-gis.js')
-    for item in Path(REPORT/'assets.tsv').read_text().splitlines()[1:]:
-        season,panel,_,digest,*_=item.split('\t')
+    panels = {}
+    for edition in (REPORT,RESULT):
+        for item in (edition/'assets.tsv').read_text().splitlines()[1:]:
+            season,panel,old,digest,*_=item.split('\t')
+            if (season,panel) in panels:
+                assert panels[season,panel]==old
+            panels[season,panel]=digest
+    for (season,panel),digest in panels.items():
         name='assets/map-426/'+('' if season=='autumn' else season+'/')+panel+'.webp'
         assert sha256((output/name).read_bytes()).hexdigest()==digest, name
         records.append(f'{digest}  {name}')

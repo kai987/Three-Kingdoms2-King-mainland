@@ -1,10 +1,10 @@
-// Run from the repository root with the 5.54 terrain workbench available.
+// Run from the repository root after tools/river64/render_tiles.py prepares the revised shore field.
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),sharp=require('sharp');
 const {execFileSync}=require('node:child_process');
 const sha=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
 const tmp='build/rain36',dest='game/assets/map-waterworks';
-const header='build/m554/survey.h',banks='tools/map-512/banks.h';
+const header='build/river64/survey.h',banks='tools/map-512/banks.h';
 fs.mkdirSync(tmp,{recursive:true});
 fs.mkdirSync(dest,{recursive:true});
 // Only replace the five shore-distance queries. Vegetation, brush coordinates,

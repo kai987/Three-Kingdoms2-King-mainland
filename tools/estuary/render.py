@@ -6,16 +6,15 @@ import numpy as np
 import cv2
 from delta import WORK,SITE,X,Y,W,H,water
 BOX = rasterio.windows.Window((X+312)*8,(Y+300)*8,W*8,H*8)
-def render(old,wet):
+def render(old,wet,*,box=BOX,work=WORK,allowed={105,106,107,119,120,121}):
     # Reconstruct the signed distance field independently of roads.
-    work=WORK
     with rasterio.open('docs/verification/map-554/water.tif') as src:
         shape=src.shape
     shutil.copyfile('build/m554/shore.raw',work/'shore.raw')
     field=np.memmap(work/'shore.raw','<i2','r+',shape=shape)
     y,x=np.where(old!=wet)
-    y,x=y+BOX.row_off,x+BOX.col_off
-    values=wet[y-BOX.row_off,x-BOX.col_off]
+    y,x=y+box.row_off,x+box.col_off
+    values=wet[y-box.row_off,x-box.col_off]
     y0,y1=y.min()-306,y.max()+307
     x0,x1=x.min()-306,x.max()+307
     m=(field[y0-300:y1+300,x0-300:x1+300]>0).astype('u1')
@@ -32,7 +31,7 @@ def render(old,wet):
     panels={(j+y0+dy)//1200*14+(i+x0+dx)//1248 for j,i in zip(yy,xx) for dx in (-3,3) for dy in (-3,3)}
     print("updated shore samples",len(yy))
     print("panels", panels)
-    assert panels <= {105,106,107,119,120,121}, panels
+    assert panels <= allowed, panels
     (work/"panels.json").write_text(json.dumps(sorted(map(int, panels))))
     prev[:]=fresh
     field.flush()
