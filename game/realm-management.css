@@ -1,0 +1,93 @@
+/* Constrain both axes to the ledger. Its first column and headings stay in view. */
+body #dialog[open]:has(>#realm-office){
+ display:flex;flex-direction:column;width:min(1320px,96vw);max-width:96vw;height:min(920px,94dvh);
+ max-height:94dvh;overflow:hidden;padding:0;gap:0;border:2px solid var(--council-line);background:var(--parchment,#f7e9c8);
+ color:#36291a;box-shadow:0 15px 60px #140d09aa;
+ &>.dialog-heading,&>.dialog-actions{position:static;flex:none;width:100%;margin:0;min-height:0;padding:9px 18px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-sizing:border-box}
+ &>.dialog-heading{background:var(--lacquer,var(--council-ink));color:#ffedc2;border-bottom:1px solid #b8955d}
+ & #dialog-title{font-size:clamp(21px,2vw,31px);letter-spacing:.1em;color:#ffebbc;margin:0}
+ &>.dialog-actions{border-top:1px solid #b8955d;background:var(--council-ink);color:#ffebbc;font-size:15px}
+ &>.dialog-actions button{min-height:34px;padding-block:3px;font-size:16px}
+}
+body #dialog #realm-office{
+ display:flex;flex-direction:column;gap:0;min-height:0;min-width:0;flex:1;
+ font-size:16px;line-height:1.4;text-align:left;overflow:hidden;color:#382819;
+ & *{box-sizing:border-box}
+ & :is(button,select,input){width:auto;min-width:0;max-width:100%;margin:0;padding:6px 12px;min-height:36px;height:auto;
+  font:inherit;font-size:16px;letter-spacing:normal;line-height:1.35;background:#fff6df;color:#37291c;
+  border:1px solid var(--council-line);border-radius:2px;box-shadow:none;text-shadow:none}
+ & button{cursor:pointer;white-space:nowrap;font-weight:bold}
+ & button:disabled{opacity:.55;cursor:default}
+ & button:enabled:hover,& button[aria-pressed=true],& button:is([data-issue],[data-batch]){
+  background:var(--council-selected);color:#fff3cd;border-color:#ac874e}
+ & :focus-visible{outline:2px solid #c58739;outline-offset:-2px}
+ & nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--council-ink)}
+ & nav button{border:0;border-inline-end:1px solid #ffde8c42;border-bottom:3px solid transparent;
+  background:transparent;color:#f2dbb3;min-height:48px;font-size:18px;border-radius:0}
+ & nav button[aria-pressed=true]{background:#ffe7a923;border-bottom-color:#ffcf6d;color:#fff2bd}
+ & .realm-bar,& .realm-tools,& .realm-bar>div,& .realm-selection,& .realm-batch,& .realm-controls{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+ & .realm-bar{justify-content:space-between;padding:10px 16px 2px}
+ & .realm-total{font-weight:bold;color:var(--council-accent);margin-inline-start:auto;font-variant-numeric:tabular-nums}
+ & .realm-tools{padding:8px 16px 12px;flex-wrap:nowrap}
+ & .realm-tools input{flex:1;max-width:430px}
+ & .realm-tools select{min-width:100px}
+ & output{font-size:15px;color:#644229;font-variant-numeric:tabular-nums}
+ & .realm-scroll{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#fff6df87;border-block:1px solid #977247}
+ & table{border-collapse:separate;border-spacing:0;table-layout:auto;width:max-content;min-width:100%;font:inherit;margin:0;
+  background:none;color:inherit;border:none;font-variant-numeric:tabular-nums}
+ & tr{background:none;--paper:#fff3da}
+ & th,& td{vertical-align:middle;white-space:nowrap;padding:6px 13px;border:0;border-bottom:1px solid #b8955d55;
+  background:transparent;color:inherit;font-size:16px;line-height:1.35;text-align:right}
+ & th:first-child{position:sticky;left:0;text-align:left;border-inline-end:1px solid #b8955d99}
+ & thead th{position:sticky;top:0;z-index:2;padding:0;background:var(--council-ink)}
+ & thead th:first-child{z-index:3}
+ & thead button,& tbody button,& tbody button[aria-pressed=true]{padding:6px 13px;background:none;border:0;color:inherit}
+ & thead button{width:100%;text-align:inherit;color:#f7e7be;min-height:41px}
+ & thead th:not([aria-sort=none]) button{color:#ffce6d}
+ & tbody tr{cursor:pointer}
+ & tbody tr:nth-child(even){background:#b17d3912;--paper:#f9eacd}
+ & tbody tr:hover{background:#f4dfac;--paper:#f4dfac}
+ & tbody tr[aria-selected=true]{background:#f1d195;--paper:#f1d195}
+ & tbody tr[aria-selected=true] th{box-shadow:inset 4px 0 var(--council-accent)}
+ & tbody th:first-child{z-index:1;background:var(--paper);padding:3px 0 3px 7px}
+ & tbody input[type=checkbox]{appearance:auto;vertical-align:middle;width:18px;height:18px;min-height:0;accent-color:var(--council-selected)}
+ & .realm-alert{color:#942c16;font-weight:bold}
+ & .realm-empty{padding:35px 14px;text-align:center}
+ & .realm-dock{padding:10px 16px;max-height:32%;overflow:auto;background:#ffedc59c}
+ & .realm-dock:empty{display:none}
+ & .realm-selection{gap:4px 16px;margin-bottom:6px}
+ & .realm-selection strong{font-size:19px;color:var(--council-accent)}
+ & .realm-selection small{font-size:14px}
+ & .realm-controls label{display:flex;align-items:center;gap:4px;font-size:16px}
+ & .realm-controls input{width:74px}
+ & .realm-batch{margin-bottom:6px;border-bottom:1px solid #b8955d99;padding-bottom:6px}
+}
+@media(max-width:760px),(max-height:580px){
+ body #dialog[open]:has(>#realm-office){
+  max-height:100dvh;height:100dvh;width:100%;max-width:100%;margin:auto;
+  &>.dialog-heading,&>.dialog-actions{padding:4px 8px}
+  & .language-picker{font-size:13px;margin:0}
+  & #dialog-title{font-size:19px}
+ }
+ body #dialog #realm-office{
+  font-size:14px;
+  & nav{grid-template-columns:repeat(3,1fr)}
+  & nav button,& :is(button,select,input){font-size:14px;padding:5px 7px;min-height:35px}
+  & .realm-tools input{font-size:16px}
+  & .realm-tools input::placeholder{font-size:13px}
+  & .realm-bar,& .realm-tools,& .realm-dock{padding:5px 7px;gap:4px}
+  & .realm-bar>div,& .realm-controls{gap:4px}
+  & .realm-total,& output{font-size:13px}
+  & .realm-tools select{min-width:72px;width:86px}
+  & th,& td,& thead button,& tbody button{font-size:15px;padding:5px 8px}
+  & .realm-selection strong{font-size:16px}
+ }
+}
+@media(max-height:580px){
+ body #dialog #realm-office{
+  & nav{grid-template-columns:repeat(6,1fr)}
+  & .realm-bar,& .realm-tools{padding-block:2px}
+  & .realm-dock{max-height:26%}
+ }
+}

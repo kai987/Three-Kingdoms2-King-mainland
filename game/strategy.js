@@ -2082,6 +2082,12 @@
    '</div>').join('')+'</nav><section class="council-content" tabindex="0"></section>';
  }
  const military = root?.GameMapMilitary?.create();
+ async function readReport(view,request){
+  const {game,catalog,revision}=view;
+  const report=await military.read({game,catalog,revision,request});
+  if(report.council?.construction)workBooks.set(view,report.council.construction);
+  return report;
+ }
  let serial = 0;
  async function open(api,id,tab='front',scroll=0) {
   const v=api.view(), {game,catalog}=v, {dialog}=api;
@@ -2089,20 +2095,25 @@
   const token=++serial;
   const t=(zh,ja)=>root.GameI18n.locale==='ja'?ja:zh;
   const title=t('軍議','軍議')+' · '+api.city(id);
-  const actions='<button data-cancel>'+t('返回','戻る')+'</button>';
+  const actions=(api.manage&&game.cities[id].owner===game.player?'<button type="button" data-realm-open>'+t('勢力管理','勢力管理')+'</button>':'')+
+   '<button data-cancel>'+t('返回','戻る')+'</button>';
   api.dialogue(title,'<div id="strategy" aria-live="polite">'+t('匯整軍情中…','軍情を集計中…')+'</div>',actions);
   const host=dialog.querySelector('#strategy');
   if (!host) return;
   const fresh=()=>serial===token && api.view()===v && host.isConnected && dialog.open;
   try {
-   const army=await military.read({game,catalog,revision:v.revision,request:api.request});
+   const army=await readReport(v,api.request);
    if(!fresh())return;
    const active=catalog.cities.filter(c=>game.cities[c.id]);
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
    const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
    if(owned)ctx.urgent=firstShortage(game.cities,game.player,catalog.strategic_granary?.cities);
-   if(army.council?.construction)workBooks.set(v,army.council.construction);
+   const manage=dialog.querySelector('[data-realm-open]');
+   if(manage)manage.onclick=()=>{
+    if(fresh())api.manage(({construction:'works',food:'finance',taxation:'finance',industry:'trade',exchange:'trade',
+     market:'trade',revenue:'trade',freight:'trade',navy:'military',posts:'military',district:'military',allies:'military'})[tab]||'personnel');
+   };
    if(army.council?.families){
     familyBooks.set(v,army.council.families);
     familyChoices.set(v,new Map(army.council.families.candidates.map(p=>[p.key,p])));
@@ -2200,9 +2211,9 @@
     });
     panels[tab].bind?.(ctx,host);
     if(tab==='exchange'&&ctx.mapMarket){
-     const {contracts,origin,good}=ctx.mapMarket;
+     const {contracts,good}=ctx.mapMarket;
      ctx.mapMarket=api.mapMarket=null;
-     if(origin&&host.querySelector('[name=good]')?.value!==good){
+     if(good&&host.querySelector('[name=good]')?.value!==good){
       host.querySelector('[data-bids]').textContent=t('本局無此貨物，請另選貨物查價。','この品は取引できません。別の品を選んでください。');
      }else if(contracts)queueMicrotask(()=>host.querySelector('[data-contracts]')?.scrollIntoView({block:'center'}));
      else host.querySelector('[data-inquire]')?.click();
@@ -2234,7 +2245,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,firstShortage,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily};
+ const api={fronts,firstShortage,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily,readReport,workStatus,impediments};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

@@ -2695,8 +2695,36 @@ function councilLinks(cityId){
   marriage:view.game.extension.households&&(()=>openCouncilAt(cityId,'family',true))
  };
 }
+function openRealmManagement(cityId,area){
+ return GameRealmManagement.open({
+  dialog,dialogue:openDialog,view:()=>view,command,busy:()=>busy||!!setupPreview||isObserver(),
+  request:path=>request(path,undefined,{refreshOnConflict:false}),away:marching,
+  city:id=>GameI18n.t(cityName(id)),name:id=>GameI18n.t(name(id)),
+  loyalty:id=>isRuler(id)?null:view.game.officers[id]?.loyalty,
+  go(action,id,person,back,good){
+   const city=view.game.cities[id];
+   if(busy||setupPreview||!city||city.owner!==view.game.player||view.game.phase!=='city')return;
+   switch(action){
+    case 'profile':return showPerson(person,{back});
+    case 'move':return transferCity(city,person);
+    case 'hire':return recruitOfficer(city,null,person);
+    case 'registry':return staffInterface()?.openRegistry();
+    case 'treasury':return treasuryInterface()?.open(id);
+    case 'allocate':return allocate(city,person,GameCommandBooks.activeAllocation(view,id)?.id??null);
+    case 'civic':return facilitiesInterface()?.open(id,{section:'civic',action:'recovery'});
+    case 'town':return facilitiesInterface()?.open(id,{section:'civic',action:'development'});
+    case 'exchange':return openCouncilAt(id,'exchange',false,good?{good,direction:'buy'}:null);
+    case 'armory':return facilitiesInterface()?.open(id,{service:'armory'});
+    case 'council':return openCouncilAt(id,'front');
+   }
+   const links=councilLinks(id);
+   if(Object.hasOwn(links,action))return links[action]?.(back);
+   if(Object.hasOwn(GameStrategy.panels,action))return openCouncilAt(id,action);
+  }
+ },cityId,area);
+}
 function openCouncilAt(cityId,tab,diplomatic=false,mapMarket=null){
- return GameStrategy.open({diplomatic,mapMarket,exchangeMap,get links(){return councilLinks(cityId);},openCity:id=>openCouncilAt(id,'front'),
+ return GameStrategy.open({diplomatic,mapMarket,exchangeMap,manage:globalThis.GameRealmManagement?(area=>openRealmManagement(cityId,area)):null,get links(){return councilLinks(cityId);},openCity:id=>openCouncilAt(id,'front'),
   dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
   city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id))
  },cityId,tab);
@@ -3576,7 +3604,7 @@ function renderCity(){
  ${commandBookHint()}${owned?allocationCompatibilityNotice():''}
  <div class="city-information-entry">
  ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
- <div class="strategy-entry"><button type="button" id="strategy-open" aria-controls="dialog">軍議</button><button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div></div>
+ <div class="strategy-entry"><button type="button" id="strategy-open" aria-controls="dialog">軍議</button>${owned&&globalThis.GameRealmManagement?'<button type="button" id="realm-open" aria-controls="dialog">勢力管理</button>':''}<button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div></div>
  <div class="court-orders">${cityCommandTabs(city)}
  <button type="button" id="court-diplomacy" aria-controls="dialog" disabled>${cityCommandText('外交','外交')}</button>
  <button type="button" id="court-supply" aria-controls="dialog" ${owned&&view.catalog.domestic?'':'disabled'}>${cityCommandText('支援','支援')}</button>
@@ -3608,6 +3636,7 @@ function renderCity(){
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
  const strategyButton=$('#strategy-open');
  if(strategyButton)strategyButton.onclick=()=>openCouncilAt(city.id);
+ if($('#realm-open'))$('#realm-open').onclick=()=>openRealmManagement(city.id);
  if($('#city-domestic'))$('#city-domestic').onclick=()=>delegationInterface()?.open(city.id,'domestic');
  const logistics=$('#city-logistics'),supply=$('#court-supply'),diplomacy=$('#court-diplomacy');
  if(logistics)logistics.onclick=()=>delegationInterface()?.open(city.id,'logistics');
@@ -4174,7 +4203,7 @@ function departure(city,targetCity=null){
  pick();
 }
 
-function recruitOfficer(city,targetCity=null){
+function recruitOfficer(city,targetCity=null,preferred=null){
  const free=(view.catalog.recruitable?.[city.id]||[]).filter(i=>!targetCity||view.game.extension.free_locations[i]===targetCity),enemy=(view.catalog.persuadable?.[city.id]||[]).filter(i=>!targetCity||view.game.cities[targetCity].roster.officer_ids.includes(i));
  if(!free.length&&!enemy.length)return notice('附近暂无可招募的在野武将或可劝降的敌将。可在“人物库”查看年代与配置。');
  openDialog('招募与劝降',`${targetCity?`<p data-recruit-city="${targetCity}">寻访城池：${escapeHtml(cityName(targetCity))}</p>`:''}<label class="field">人事方式<select id="recruit-mode"><option value="recruit_officer" ${!free.length?'disabled':''}>在野招募 · 60金</option><option value="persuade_officer" ${!enemy.length?'disabled':''} ${!free.length?'selected':''}>邻城劝降 · 100金</option></select></label><p>对方可能拒绝。取消不扣资源或命令书；君主不能直接劝降。</p><label class="field">执行武将<select id="recruit-actor">${sortedOfficers(city.roster.officer_ids,'virtue').map(i=>`<option value="${i}" ${officerUnavailable(i)?'disabled':''}>${escapeHtml(officerChoiceText(i,{loyalty:true}))}</option>`).join('')}</select></label><p class="small officer-choice-summary" id="recruit-actor-summary"></p><label class="field">目标武将<select id="recruit-person"></select></label><p class="small officer-choice-summary" id="recruit-person-summary"></p><div id="personnel-dialogue-guidance"></div><div id="personnel-command-books"></div><p class="small" id="personnel-boundary" role="status"></p><p class="small">最多${capacity()}人。转属成功后保留体力、带兵、装备和经验；忠诚按本作招募规则重新结算。</p>`,'<button data-cancel>取消</button><button id="confirm-officer" class="primary">确认寻访</button>');
@@ -4187,6 +4216,10 @@ function recruitOfficer(city,targetCity=null){
  };
  const draw=()=>{$('#recruit-person').innerHTML=sortedOfficers($('#recruit-mode').value==='recruit_officer'?free:enemy,'virtue').map(i=>`<option value="${i}">${escapeHtml(officerChoiceText(i,{loyalty:true}))}</option>`).join('');summary();};
  $('#recruit-mode').onchange=draw;$('#recruit-actor').onchange=summary;$('#recruit-person').onchange=summary;draw();
+ if(preferred!=null&&(free.includes(preferred)||enemy.includes(preferred))){
+  $('#recruit-mode').value=free.includes(preferred)?'recruit_officer':'persuade_officer';
+  draw();$('#recruit-person').value=String(preferred);summary();
+ }
  $('#confirm-officer').onclick=async()=>{if(!hasCommandBook($('#recruit-mode').value))return notice(commandBookReason($('#recruit-mode').value),true);if(await command($('#recruit-mode').value,{city:city.id,actor:GameOfficerChoices.ref($('#recruit-actor').value),officer:GameOfficerChoices.ref($('#recruit-person').value)}))dialog.close();};
 }
 function transferDetourHtml(preview){
@@ -4200,7 +4233,7 @@ function transferDetourHtml(preview){
  </div><div data-transfer-supply-map></div>
  <button type="button" id="use-transfer-detour" aria-pressed="false">${battleText('採用補給繞行路線','この迂回路を使う')}</button>`;
 }
-function transferCity(city){
+function transferCity(city,preferred=null){
  const destinations=Object.values(view.game.cities).filter(c=>c.id!==city.id&&c.owner===view.game.player);
  if(!destinations.length)return notice('没有其他本方城池可接收武将。');
  const introduction=view.catalog.travel_rules?`<p><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">可經相通的本方城池、無主城和同盟領地調任。目的城須屬本方，上限${capacity()}人；使用全勢力共用命令書。</span><span data-locale-only="ja" data-l10n-native="ja" hidden>自勢力の都市、空白都市、同盟領を経由して移動できます。目的都市は自勢力、定員${capacity()}人まで。勢力全体で共有する命令書を使います。</span></p>${marchSupplyRuleHtml()}`:`<p>可经过相通的本方城池及无主城，不能穿过敌城；目的城必须属本方。费用为每人每段道路5粮。使用全势力共用命令书，目的城仍最多${capacity()}人。</p>`;
@@ -4280,6 +4313,10 @@ function transferCity(city){
  };
  selection=GameOfficerSelection.bind(dialog.querySelectorAll('input[name=transfer-officer]'),{limit:capacity(),isEligible:input=>{if(!view.catalog.travel_rules||usesLogisticsV2())return true;if(!baseQuote)return false;if(input.checked)return true;const selected=[...dialog.querySelectorAll('input[name=transfer-officer]:checked')].map(e=>GameOfficerChoices.ref(e.value));return marchGrain([...selected,GameOfficerChoices.ref(input.value)],baseQuote)<=city.grain;},onChange:()=>{if(selection)updateEstimate();}});
  $('#transfer-city').onchange=updateEstimate;if($('#route-mode'))$('#route-mode').onchange=updateEstimate;watchRouteDialog(updateEstimate);updateEstimate();
+ if(preferred!=null){
+  const chosen=[...dialog.querySelectorAll('input[name=transfer-officer]')].find(input=>input.value===String(preferred));
+  if(chosen&&!chosen.checked&&!chosen.disabled)chosen.click();
+ }
  $('#confirm-transfer').onclick=async()=>{
   if(!hasCommandBook('transfer'))return notice(commandBookReason('transfer'),true);
   const selectedDetour=useDetour;
