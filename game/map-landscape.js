@@ -766,6 +766,8 @@
     image.setAttribute('href',url+(url.includes('?')?'&':'?')+'retry=1');
    },{once:true});
    image.addEventListener('load',()=>{image.dataset.ready='1'},{once:true});
+   // Roadside overlays sample source pixels on a canvas.
+   if(url.startsWith('https://'))image.setAttribute('crossorigin','anonymous');
    image.setAttribute('href',url);
    layer.append(image);
   }

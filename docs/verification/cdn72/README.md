@@ -4,7 +4,7 @@
 
 ## 部署與畫質
 
-Pages 清單從 8,922 個檔案、3,146,486,404 B 降至 1,331 個檔案、321,712,256 B，減少 **89.78%**。此口徑為 `runtime/build.json` 所列未封裝檔案大小，不含清單自身。R2 另存 **7,592 張、2,825,787,234 B**。網站新增一份圖像清單。兩邊的總儲存量並未減少。自包含版保留全部資產。
+Pages 清單從 8,922 個檔案、3,146,486,404 B 降至 1,331 個檔案、321,712,576 B，減少 **89.78%**。此口徑為 `runtime/build.json` 所列未封裝檔案大小，不含清單自身。R2 另存 **7,592 張、2,825,787,234 B**。網站新增一份圖像清單。兩邊的總儲存量並未減少。自包含版保留全部資產。
 
 | 獨立供應的圖片 | 數量 | 位元組 |
 |---|---:|---:|
@@ -35,7 +35,7 @@ Pages 清單從 8,922 個檔案、3,146,486,404 B 降至 1,331 個檔案、321,7
 
 GIS 開場不再預讀 11,370,062 B 的舊地圖。頁面提早啟動戰役 Worker，使初始化與後續資源載入重疊。未限速時手機啟動和兩種視口的地圖就緒時間均有小幅增加，未達兩端全面提速目標。[原始樣本](cold.json.gz)取自初測版。最終版本再為繪圖 Worker 補上不傳來源頁的設定。
 
-追加[限速測試](limited.json.gz)使用最終版本。兩個網站各由代理將所有本機請求共用的傳送預算設為每 10 毫秒 62,500 B，約 50 Mbps。公開 CDN 仍由獨立連線直取。未模擬電信商延遲、丟包或使用者整條線路限速，此組比較針對網站來源受限的情形。
+追加[限速測試](limited.json.gz)使用[修正 Worker 來源頁設定後的建置](pre-canvas.json.gz)。後續只為戰鬥頭像與放大切片補上匿名跨站圖像設定，保留原始計時樣本。兩個網站各由代理將所有本機請求共用的傳送預算設為每 10 毫秒 62,500 B，約 50 Mbps。公開 CDN 仍由獨立連線直取。未模擬電信商延遲、丟包或使用者整條線路限速，此組比較針對網站來源受限的情形。
 
 | 網站限速 | V3.7.4 | V3.7.5 | 中位數縮短 |
 |---|---:|---:|---:|
@@ -75,7 +75,8 @@ GIS 開場不再預讀 11,370,062 B 的舊地圖。頁面提早啟動戰役 Work
 
 - 初次建置的中間層目錄匹配錯誤，群組雜湊不符，建置停止。修正目錄比對後重建。總覽路由另補保留版本參數的測試。
 - 瀏覽器首輪 16 項中通過 14 項。兩個帳號復原測試原本禁止所有跨站請求，因此連公開的封面和肖像也被攔下。改為只准已登記的固定 CDN 路徑和 GET，禁止查詢參數、憑證和來源頁。重跑兩項均通過。
-- [初測圖塊請求](trial.json.gz)抓到繪圖執行緒未明確省略來源頁。補上設定後重跑 81 站，未再出現異常請求。未用初測樣本替代成功結果。
+- [初測圖塊請求](trial.json.gz)抓到繪圖執行緒未明確省略來源頁。補上設定後重跑 81 站，未再出現異常請求。
+- [首輪遠端工作](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53112242159)的戰場測試發現跨站肖像寫入畫布後，瀏覽器拒絕讀回像素。戰場與地圖切片改在指定圖片網址前先設定匿名 CORS，保留原有的逐幀、陣形、傷亡及亂數斷言。重新測試桌面、觸控的野戰、城戰和隊列，另在 81 站檢查有切片時可讀取畫布像素。這項修正增加 320 B，兩次建置的圖像清單相同。
 
 ## 重現
 
@@ -93,7 +94,7 @@ node tools/cdn72/test-edge.mjs
 node --use-system-ca tools/cdn72/audit.cjs "$B/final/runtime/art.json" "$B/remote.json"
 bash tools/map-545/check.sh
 PYTHONPATH=tests:source:. python3 -m unittest test_remake_web_build.WebBuildBoundaries test_remake_web_build.WebReleaseArtifact
-tools/browser-tests/node_modules/.bin/playwright test --config tools/cdn72/playwright.config.mjs --workers=2 --grep 'city road beds survive|map mouse/touch pan|Map 2.0 switches|pixel loading cover|original development commands|published event backdrops|recovery callback|succession updates live'
+tools/browser-tests/node_modules/.bin/playwright test --config tools/cdn72/playwright.config.mjs --workers=2 --grep 'city road beds survive|map mouse/touch pan|Map 2.0 switches|pixel loading cover|original development commands|published event backdrops|recovery callback|succession updates live|combat renders four attack frames|field soldier formations expose'
 ```
 
 另在對照提交的獨立工作樹，以不帶 `--cdn` 的指令產生完整網站。兩個終端分別用 `TK2_STATIC_TEST_PORT=18996 node tests/browser_static_server.mjs 舊版網站目錄` 與 `TK2_STATIC_TEST_PORT=18999 node tests/browser_static_server.mjs build/cdn72/final` 供應靜態版。用 `python3 -I -S -B game/serve.py --port 18991` 在舊版啟動遊戲，新版則用 18993。效能採樣依次執行。

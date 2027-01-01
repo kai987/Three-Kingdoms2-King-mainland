@@ -42,6 +42,11 @@ assert.match(port,/^\d+$/);
        if(performance.now()-begin>14000)throw Error('Unsettled '+[z,group.hasAttribute('data-direct'),group.children.length,s.dataset.gpu]);
        await f();
       }
+      if(group.children.length){
+       const ctx=document.createElement('canvas').getContext('2d');
+       ctx.drawImage(group.firstElementChild,0,0,1,1);
+       ctx.getImageData(0,0,1,1);
+      }
       const box=s.viewBox.baseVal,camera=mapNavigation.snapshot();
       const expected=[];
       if(group.children.length){

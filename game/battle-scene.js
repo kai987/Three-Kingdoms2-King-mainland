@@ -218,6 +218,9 @@
    row.promise=new Promise(resolve=>{
     if(!ImageType){row.status='unavailable';resolve(false);return;}
     const image=new ImageType();row.image=image;let timeout;
+    // Portraits can come from a separate host. Ask for readable pixels
+    // before setting src, including when a previous HTML image is cached.
+    image.crossOrigin='anonymous';
     const finish=okay=>{if(row.status!=='loading')return;clearTimeout(timeout);row.status=okay?'ready':'unavailable';resolve(okay);if(!disposed&&host?.isConnected!==false)invalidate();};
     image.onload=()=>finish(true);image.onerror=()=>finish(false);timeout=setTimeout(()=>finish(false),6000);image.src=root.GamePaths?.asset(path)||path;
    });return row;
