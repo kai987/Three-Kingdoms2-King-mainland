@@ -1746,8 +1746,25 @@ test('Map 2.2 garrisons, reserves, pressure and columns stay on the current camp
  await page.screenshot({path:testInfo.outputPath('front.png'),animations:'disabled',scale:'css'});
  await page.keyboard.press('Escape');
  await expect(map).toHaveAttribute('viewBox',box);
- await tab('disaster').click();await expect(marker).toBeHidden();
- await tab('army').click();await expect(marker).toBeVisible();
+ const pins=map.locator('#army-marks');
+ await tab('disaster').click();await expect(pins).toBeHidden();await expect(marker).toBeHidden();
+ await tab('army').click();await expect(pins).toBeVisible();
+ // The WebGL snapshot hides its source groups. Check the painted garrison
+ // bar at this city's coordinates, including after the asynchronous swap.
+ await expect.poll(()=>marker.evaluate(node=>{
+  const track=node.querySelector('.army-track');
+  if(!track)return false;
+  if(!node.hasAttribute('data-gpu-source'))return track.checkVisibility()&&track.getBoundingClientRect().width>0;
+  const canvas=node.parentNode.querySelector('[data-gpu-layer="army"] canvas');
+  if(!canvas?.checkVisibility())return false;
+  const bar=track.getBoundingClientRect(),layer=canvas.getBoundingClientRect();
+  const x=Math.floor((bar.x+bar.width/2-layer.x)*canvas.width/layer.width);
+  const y=Math.floor((bar.y+bar.height/2-layer.y)*canvas.height/layer.height);
+  if(!(x>=0&&x<canvas.width&&y>=0&&y<canvas.height))return false;
+  const sample=document.createElement('canvas').getContext('2d');
+  sample.drawImage(canvas,x,y,1,1,0,0,1,1);
+  return sample.getImageData(0,0,1,1).data[3]>0;
+ })).toBe(true);
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
  await page.locator('#map-fullscreen').click();await open.click();
  await expect(list.locator('h2')).toHaveText('軍事情勢');

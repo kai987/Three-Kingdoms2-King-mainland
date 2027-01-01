@@ -81,3 +81,7 @@ cargo test --manifest-path crates/march-core/Cargo.toml --locked
 ```
 
 [檢查輸出與工具版本](checks.txt)列出本機回歸及早期停止原因。重跑的毫秒值會隨設備負載變動。判定相容性時逐旬比對同一輪的完整輸出。
+
+## CI 補驗
+
+[第一輪桌面分組 4](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53177928125/job/164676137509)在軍情圖切換時只檢查武威 SVG 可見性。WebGL 接手後，來源元件會標記 data-gpu-source 並隱藏。等到此時檢查兩版，軍情畫布上武威兵力條中心都在 (892, 450)，RGBA 都為 (14, 33, 33, 255)。測試改為在災情模式確認圖層和標記隱藏，切回後確認軍情圖層可見，並檢查實際 SVG 兵力條或對應畫布該座標的像素。重跑桌面案例兩次皆通過。這次補驗沒有更改遊戲程式與計時樣本。

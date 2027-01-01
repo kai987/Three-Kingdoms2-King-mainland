@@ -350,3 +350,13 @@ Ran 257 tests in 196.844s
 
 OK
 Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+WebGL sources hidden, control
+WUWEI-MARK 892 450 14,33,33,255
+  1 passed (12.6s)
+WebGL sources hidden, new
+WUWEI-MARK 892 450 14,33,33,255
+  1 passed (12.9s)
+Desktop campaign Map 2.2 updated test
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1716:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (11.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1716:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (11.6s)
+  2 passed (25.0s)
