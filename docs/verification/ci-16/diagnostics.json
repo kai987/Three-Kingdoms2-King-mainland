@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "run": "53124666159",
+      "arm": "A",
+      "max_browser_queue_s": 17.0,
+      "last_before_gate": "verify / browser-ui (touch-chromium, 5)",
+      "last_start_s": 246.0,
+      "last_finish_s": 1177.0,
+      "campaign_worker_difference_s": 8.802
+    },
+    {
+      "run": "53126829326",
+      "arm": "B",
+      "max_browser_queue_s": 6.0,
+      "last_before_gate": "verify / browser-ui (desktop-chromium, 4)",
+      "last_start_s": 209.0,
+      "last_finish_s": 1101.0,
+      "campaign_worker_difference_s": 4.354
+    },
+    {
+      "run": "53131176945",
+      "arm": "B",
+      "max_browser_queue_s": 12.0,
+      "last_before_gate": "verify / browser-ui (touch-chromium, 3)",
+      "last_start_s": 213.0,
+      "last_finish_s": 1193.0,
+      "campaign_worker_difference_s": 5.468
+    },
+    {
+      "run": "53133380164",
+      "arm": "A",
+      "max_browser_queue_s": 59.0,
+      "last_before_gate": "verify / campaign-rules (python, 4)",
+      "last_start_s": 788.0,
+      "last_finish_s": 1312.0,
+      "campaign_worker_difference_s": 8.483
+    },
+    {
+      "run": "53135775026",
+      "arm": "A",
+      "max_browser_queue_s": 343.0,
+      "last_before_gate": "verify / browser-ui (touch-chromium, 3)",
+      "last_start_s": 659.0,
+      "last_finish_s": 1602.0,
+      "campaign_worker_difference_s": 7.523
+    },
+    {
+      "run": "53138745553",
+      "arm": "B",
+      "max_browser_queue_s": 361.0,
+      "last_before_gate": "verify / browser-ui (touch-chromium, 4)",
+      "last_start_s": 614.0,
+      "last_finish_s": 1491.0,
+      "campaign_worker_difference_s": 7.083
+    }
+  ],
+  "medians": {
+    "A": {
+      "max_browser_queue_s": 59.0,
+      "campaign_worker_difference_s": 8.483
+    },
+    "B": {
+      "max_browser_queue_s": 12.0,
+      "campaign_worker_difference_s": 5.468
+    }
+  }
+}

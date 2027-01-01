@@ -1,0 +1,29 @@
+{
+  "python-1": [],
+  "python-2": [
+    "test_remake_seasonal_pay.SeasonalPay.test_mixed_storage_quotes_match_scalar_and_refresh_after_repair",
+    "test_remake_seasonal_pay.SeasonalPay.test_policy_batch_is_fresh_after_a_change_of_troops_and_storage",
+    "test_remake_seasonal_pay.SeasonalPay.test_rally_forest_is_shared_only_for_the_same_access_and_month",
+    "test_remake_seasonal_pay.SeasonalPay.test_single_call_per_dated_leg_and_correct_reverse_denial"
+  ],
+  "python-3": [
+    "test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks"
+  ],
+  "python-4": [
+    "test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes",
+    "test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs",
+    "test_remake_supply_route_batch.PlanningBatchTests.test_fractional_days",
+    "test_remake_supply_route_batch.PlanningBatchTests.test_one_front_read_per_policy_pass",
+    "test_remake_supply_route_batch.PlanningBatchTests.test_weather_projection_owns_only_one_read_window",
+    "test_remake_supply_route_batch.SupplyRouteBatchTests.test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes",
+    "test_remake_supply_route_batch.SupplyRouteBatchTests.test_native_winter_legs_are_batched_across_filtered_graphs"
+  ],
+  "python-5": [],
+  "python-6": [],
+  "rust-1": [],
+  "rust-2": [],
+  "rust-3": [],
+  "rust-4": [],
+  "rust-5": [],
+  "rust-6": []
+}

@@ -1,0 +1,314 @@
+{
+  "run_id": 53097830108,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "verify / scope",
+      "id": 164423729170,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:01:09Z",
+      "completed_at": "2027-01-01T06:01:32Z"
+    },
+    {
+      "name": "verify / web-build",
+      "id": 164423869137,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:01:53Z",
+      "completed_at": "2027-01-01T06:05:58Z"
+    },
+    {
+      "name": "verify / source-and-browser",
+      "id": 164423869145,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:01:34Z",
+      "completed_at": "2027-01-01T06:10:36Z"
+    },
+    {
+      "name": "verify / native-rules",
+      "id": 164423869205,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:01:34Z",
+      "completed_at": "2027-01-01T06:02:58Z"
+    },
+    {
+      "name": "verify / offline-evidence",
+      "id": 164423870612,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:01:32Z",
+      "completed_at": "2027-01-01T06:01:32Z"
+    },
+    {
+      "name": "verify / docs-check",
+      "id": 164423871204,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:01:32Z",
+      "completed_at": "2027-01-01T06:01:32Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (early, 2026, both)",
+      "id": 164424331207,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:13Z",
+      "completed_at": "2027-01-01T06:05:24Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (early, 3, both)",
+      "id": 164424331208,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:13Z",
+      "completed_at": "2027-01-01T06:05:29Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (middle, 3, python)",
+      "id": 164424331258,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:05:26Z",
+      "completed_at": "2027-01-01T06:08:43Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+      "id": 164424331291,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:09:04Z",
+      "completed_at": "2027-01-01T06:11:58Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (middle, 3, rust)",
+      "id": 164424331302,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:05:31Z",
+      "completed_at": "2027-01-01T06:09:02Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (middle, 2026, python)",
+      "id": 164424331308,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:08:45Z",
+      "completed_at": "2027-01-01T06:12:13Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (late, 3, both)",
+      "id": 164424331313,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:12:00Z",
+      "completed_at": "2027-01-01T06:14:42Z"
+    },
+    {
+      "name": "verify / campaign-soak-replay (late, 2026, both)",
+      "id": 164424331315,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:12:15Z",
+      "completed_at": "2027-01-01T06:14:48Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 1)",
+      "id": 164424331346,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:00Z",
+      "completed_at": "2027-01-01T06:14:18Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 3)",
+      "id": 164424331443,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:00Z",
+      "completed_at": "2027-01-01T06:12:16Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 4)",
+      "id": 164424331460,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:13:49Z",
+      "completed_at": "2027-01-01T06:22:08Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 5)",
+      "id": 164424331471,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:14:06Z",
+      "completed_at": "2027-01-01T06:20:36Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 5)",
+      "id": 164424331479,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:14:20Z",
+      "completed_at": "2027-01-01T06:18:34Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 6)",
+      "id": 164424331484,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:15:21Z",
+      "completed_at": "2027-01-01T06:20:45Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 2)",
+      "id": 164424331494,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:12:32Z",
+      "completed_at": "2027-01-01T06:18:32Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 4)",
+      "id": 164424331498,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:00Z",
+      "completed_at": "2027-01-01T06:13:48Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 2)",
+      "id": 164424331510,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:00Z",
+      "completed_at": "2027-01-01T06:15:19Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 1)",
+      "id": 164424331518,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:00Z",
+      "completed_at": "2027-01-01T06:15:51Z"
+    },
+    {
+      "name": "verify / campaign-rules (python, 6)",
+      "id": 164424331557,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:15:53Z",
+      "completed_at": "2027-01-01T06:18:46Z"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 3)",
+      "id": 164424331622,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:03:01Z",
+      "completed_at": "2027-01-01T06:14:05Z"
+    },
+    {
+      "name": "verify / scoped-tests",
+      "id": 164424333509,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:02:59Z",
+      "completed_at": "2027-01-01T06:02:58Z"
+    },
+    {
+      "name": "verify / sample-rules",
+      "id": 164424333657,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:02:59Z",
+      "completed_at": "2027-01-01T06:02:58Z"
+    },
+    {
+      "name": "verify / wasm-parity",
+      "id": 164425321265,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:05:59Z",
+      "completed_at": "2027-01-01T06:09:27Z"
+    },
+    {
+      "name": "verify / browser-ui (desktop-chromium, 5)",
+      "id": 164425321315,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:20:26Z"
+    },
+    {
+      "name": "verify / browser-ui (desktop-chromium, 2)",
+      "id": 164425321351,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:05:59Z",
+      "completed_at": "2027-01-01T06:17:32Z"
+    },
+    {
+      "name": "verify / browser-ui (desktop-chromium, 1)",
+      "id": 164425321357,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:19:23Z"
+    },
+    {
+      "name": "verify / browser-ui (touch-chromium, 3)",
+      "id": 164425321370,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:11Z",
+      "completed_at": "2027-01-01T06:19:38Z"
+    },
+    {
+      "name": "verify / browser-ui (desktop-chromium, 4)",
+      "id": 164425321371,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:19Z",
+      "completed_at": "2027-01-01T06:18:40Z"
+    },
+    {
+      "name": "verify / browser-ui (touch-chromium, 4)",
+      "id": 164425321381,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:22:46Z"
+    },
+    {
+      "name": "verify / browser-ui (touch-chromium, 5)",
+      "id": 164425321384,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:24:30Z"
+    },
+    {
+      "name": "verify / browser-ui (touch-chromium, 1)",
+      "id": 164425321386,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:21:34Z"
+    },
+    {
+      "name": "verify / browser-ui (touch-chromium, 2)",
+      "id": 164425321401,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:21:51Z"
+    },
+    {
+      "name": "verify / browser-ui (desktop-chromium, 3)",
+      "id": 164425321430,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:06:00Z",
+      "completed_at": "2027-01-01T06:17:37Z"
+    },
+    {
+      "name": "verify / sample-ui",
+      "id": 164425323206,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:05:58Z",
+      "completed_at": "2027-01-01T06:05:58Z"
+    },
+    {
+      "name": "verify / resupply-ui",
+      "id": 164426455775,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:09:29Z",
+      "completed_at": "2027-01-01T06:14:02Z"
+    },
+    {
+      "name": "verify / campaign-soak",
+      "id": 164428213766,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:14:49Z",
+      "completed_at": "2027-01-01T06:15:01Z"
+    },
+    {
+      "name": "verify / sample-report",
+      "id": 164428284681,
+      "conclusion": "skipped",
+      "started_at": "2027-01-01T06:15:01Z",
+      "completed_at": "2027-01-01T06:15:01Z"
+    },
+    {
+      "name": "verify / gate",
+      "id": 164431438535,
+      "conclusion": "success",
+      "started_at": "2027-01-01T06:24:33Z",
+      "completed_at": "2027-01-01T06:24:45Z"
+    }
+  ]
+}

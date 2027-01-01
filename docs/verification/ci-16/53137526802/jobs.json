@@ -1,0 +1,3347 @@
+{
+  "id": 53137526802,
+  "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53137526802",
+  "event": "pull_request",
+  "path": ".github/workflows/remake.yml",
+  "head_sha": "5462594e52378d5de2a55fbf0b28bc8ebbd9da0f",
+  "head_branch": "codex/motion77",
+  "run_attempt": 1,
+  "created_at": "2027-01-01T12:19:52Z",
+  "updated_at": "2027-01-01T12:44:06Z",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 164547668818,
+      "name": "verify / scope",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:19:53Z",
+      "started_at": "2027-01-01T12:19:55Z",
+      "completed_at": "2027-01-01T12:20:13Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:19:55Z",
+          "completed_at": "2027-01-01T12:19:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:19:56Z",
+          "completed_at": "2027-01-01T12:19:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:19:58Z",
+          "completed_at": "2027-01-01T12:19:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Isolate manual sample from every approval and publication path",
+          "started_at": "2027-01-01T12:19:58Z",
+          "completed_at": "2027-01-01T12:19:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Select required checks from cumulative source changes",
+          "started_at": "2027-01-01T12:19:58Z",
+          "completed_at": "2027-01-01T12:20:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Find successful verification of the merged pull request",
+          "started_at": "2027-01-01T12:20:00Z",
+          "completed_at": "2027-01-01T12:20:00Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Download only the successful PR attempt's receipt",
+          "started_at": "2027-01-01T12:20:00Z",
+          "completed_at": "2027-01-01T12:20:00Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Reuse a completed standalone full check of the same PR tree",
+          "started_at": "2027-01-01T12:20:00Z",
+          "completed_at": "2027-01-01T12:20:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate PR evidence and finalize required jobs",
+          "started_at": "2027-01-01T12:20:01Z",
+          "completed_at": "2027-01-01T12:20:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check save compatibility, route sources, Japanese messages and the historical test budget before the matrix",
+          "started_at": "2027-01-01T12:20:01Z",
+          "completed_at": "2027-01-01T12:20:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Resolve checkout inputs from the current campaign partition",
+          "started_at": "2027-01-01T12:20:11Z",
+          "completed_at": "2027-01-01T12:20:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:20:11Z",
+          "completed_at": "2027-01-01T12:20:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:20:12Z",
+          "completed_at": "2027-01-01T12:20:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:20:12Z",
+          "completed_at": "2027-01-01T12:20:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:20:12Z",
+          "completed_at": "2027-01-01T12:20:12Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164547786199,
+      "name": "verify / web-build",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:20:13Z",
+      "started_at": "2027-01-01T12:20:15Z",
+      "completed_at": "2027-01-01T12:23:08Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:20:15Z",
+          "completed_at": "2027-01-01T12:20:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:20:16Z",
+          "completed_at": "2027-01-01T12:22:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:22:34Z",
+          "completed_at": "2027-01-01T12:22:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:22:34Z",
+          "completed_at": "2027-01-01T12:22:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix tools/web-runtime --ignore-scripts",
+          "started_at": "2027-01-01T12:22:35Z",
+          "completed_at": "2027-01-01T12:22:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the candidate once and retain its identity",
+          "started_at": "2027-01-01T12:22:36Z",
+          "completed_at": "2027-01-01T12:23:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check WASM and CPU replay parity for reused verification",
+          "started_at": "2027-01-01T12:23:02Z",
+          "completed_at": "2027-01-01T12:23:02Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:23:02Z",
+          "completed_at": "2027-01-01T12:23:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:23:05Z",
+          "completed_at": "2027-01-01T12:23:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:23:05Z",
+          "completed_at": "2027-01-01T12:23:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:23:06Z",
+          "completed_at": "2027-01-01T12:23:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:23:06Z",
+          "completed_at": "2027-01-01T12:23:06Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164547786221,
+      "name": "verify / source-and-browser",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:20:13Z",
+      "started_at": "2027-01-01T12:20:55Z",
+      "completed_at": "2027-01-01T12:29:57Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:20:56Z",
+          "completed_at": "2027-01-01T12:20:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:20:58Z",
+          "completed_at": "2027-01-01T12:23:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:23:46Z",
+          "completed_at": "2027-01-01T12:23:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline journey identity and transport decision evidence",
+          "started_at": "2027-01-01T12:23:51Z",
+          "completed_at": "2027-01-01T12:23:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:23:56Z",
+          "completed_at": "2027-01-01T12:24:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Current campaign and source builds",
+          "started_at": "2027-01-01T12:24:03Z",
+          "completed_at": "2027-01-01T12:25:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Browser scripts and interaction checks",
+          "started_at": "2027-01-01T12:25:39Z",
+          "completed_at": "2027-01-01T12:27:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pinned self-hosted cloud SDK",
+          "started_at": "2027-01-01T12:27:38Z",
+          "completed_at": "2027-01-01T12:27:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Original battle pixels and stable-ID portrait assets",
+          "started_at": "2027-01-01T12:27:40Z",
+          "completed_at": "2027-01-01T12:29:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline source collector tests and whitespace",
+          "started_at": "2027-01-01T12:29:53Z",
+          "completed_at": "2027-01-01T12:29:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:29:53Z",
+          "completed_at": "2027-01-01T12:29:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:29:54Z",
+          "completed_at": "2027-01-01T12:29:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:29:54Z",
+          "completed_at": "2027-01-01T12:29:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:29:54Z",
+          "completed_at": "2027-01-01T12:29:54Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164547786284,
+      "name": "verify / native-rules",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:20:13Z",
+      "started_at": "2027-01-01T12:20:46Z",
+      "completed_at": "2027-01-01T12:21:56Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:20:47Z",
+          "completed_at": "2027-01-01T12:20:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:20:49Z",
+          "completed_at": "2027-01-01T12:20:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:20:53Z",
+          "completed_at": "2027-01-01T12:20:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:20:54Z",
+          "completed_at": "2027-01-01T12:20:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "started_at": "2027-01-01T12:20:56Z",
+          "completed_at": "2027-01-01T12:20:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned marching-core toolchain",
+          "started_at": "2027-01-01T12:20:59Z",
+          "completed_at": "2027-01-01T12:21:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rust rules and reproducible native/WASM build",
+          "started_at": "2027-01-01T12:21:09Z",
+          "completed_at": "2027-01-01T12:21:50Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve native executable modes for the dependent parity jobs",
+          "started_at": "2027-01-01T12:21:50Z",
+          "completed_at": "2027-01-01T12:21:50Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:21:50Z",
+          "completed_at": "2027-01-01T12:21:52Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "started_at": "2027-01-01T12:21:52Z",
+          "completed_at": "2027-01-01T12:21:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:21:53Z",
+          "completed_at": "2027-01-01T12:21:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:21:53Z",
+          "completed_at": "2027-01-01T12:21:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:21:53Z",
+          "completed_at": "2027-01-01T12:21:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:21:53Z",
+          "completed_at": "2027-01-01T12:21:53Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164547788072,
+      "name": "verify / docs-check",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:20:13Z",
+      "started_at": "2027-01-01T12:20:13Z",
+      "completed_at": "2027-01-01T12:20:13Z",
+      "steps": []
+    },
+    {
+      "id": 164547788372,
+      "name": "verify / offline-evidence",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:20:13Z",
+      "started_at": "2027-01-01T12:20:13Z",
+      "completed_at": "2027-01-01T12:20:13Z",
+      "steps": []
+    },
+    {
+      "id": 164548385353,
+      "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:33:50Z",
+      "completed_at": "2027-01-01T12:36:36Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:33:51Z",
+          "completed_at": "2027-01-01T12:33:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:33:51Z",
+          "completed_at": "2027-01-01T12:33:55Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:33:55Z",
+          "completed_at": "2027-01-01T12:33:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:33:56Z",
+          "completed_at": "2027-01-01T12:33:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:33:56Z",
+          "completed_at": "2027-01-01T12:33:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:33:56Z",
+          "completed_at": "2027-01-01T12:36:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:36:34Z",
+          "completed_at": "2027-01-01T12:36:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:36:34Z",
+          "completed_at": "2027-01-01T12:36:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:36:34Z",
+          "completed_at": "2027-01-01T12:36:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:36:34Z",
+          "completed_at": "2027-01-01T12:36:34Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385379,
+      "name": "verify / campaign-soak-replay (early, 3, both)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:21:58Z",
+      "completed_at": "2027-01-01T12:24:31Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:21:58Z",
+          "completed_at": "2027-01-01T12:21:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:21:59Z",
+          "completed_at": "2027-01-01T12:22:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:22:04Z",
+          "completed_at": "2027-01-01T12:22:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:22:04Z",
+          "completed_at": "2027-01-01T12:22:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:22:04Z",
+          "completed_at": "2027-01-01T12:22:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:22:04Z",
+          "completed_at": "2027-01-01T12:24:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:24:29Z",
+          "completed_at": "2027-01-01T12:24:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:24:29Z",
+          "completed_at": "2027-01-01T12:24:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:24:30Z",
+          "completed_at": "2027-01-01T12:24:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:24:30Z",
+          "completed_at": "2027-01-01T12:24:30Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385397,
+      "name": "verify / campaign-soak-replay (middle, 3, rust)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:29:39Z",
+      "completed_at": "2027-01-01T12:32:30Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:29:40Z",
+          "completed_at": "2027-01-01T12:29:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:29:42Z",
+          "completed_at": "2027-01-01T12:29:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:29:47Z",
+          "completed_at": "2027-01-01T12:29:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:29:48Z",
+          "completed_at": "2027-01-01T12:29:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:29:49Z",
+          "completed_at": "2027-01-01T12:29:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:29:49Z",
+          "completed_at": "2027-01-01T12:32:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:32:26Z",
+          "completed_at": "2027-01-01T12:32:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:32:27Z",
+          "completed_at": "2027-01-01T12:32:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:32:27Z",
+          "completed_at": "2027-01-01T12:32:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:32:27Z",
+          "completed_at": "2027-01-01T12:32:27Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385407,
+      "name": "verify / campaign-soak-replay (early, 2026, both)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:21:58Z",
+      "completed_at": "2027-01-01T12:24:09Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:21:59Z",
+          "completed_at": "2027-01-01T12:22:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:22:00Z",
+          "completed_at": "2027-01-01T12:22:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:22:05Z",
+          "completed_at": "2027-01-01T12:22:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:22:05Z",
+          "completed_at": "2027-01-01T12:22:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:22:06Z",
+          "completed_at": "2027-01-01T12:22:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:22:06Z",
+          "completed_at": "2027-01-01T12:24:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:24:07Z",
+          "completed_at": "2027-01-01T12:24:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:24:08Z",
+          "completed_at": "2027-01-01T12:24:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:24:08Z",
+          "completed_at": "2027-01-01T12:24:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:24:08Z",
+          "completed_at": "2027-01-01T12:24:08Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385422,
+      "name": "verify / campaign-soak-replay (middle, 3, python)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:29:13Z",
+      "completed_at": "2027-01-01T12:31:11Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:29:14Z",
+          "completed_at": "2027-01-01T12:29:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:29:15Z",
+          "completed_at": "2027-01-01T12:29:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:29:19Z",
+          "completed_at": "2027-01-01T12:29:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:29:19Z",
+          "completed_at": "2027-01-01T12:29:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:29:19Z",
+          "completed_at": "2027-01-01T12:29:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:29:19Z",
+          "completed_at": "2027-01-01T12:31:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:31:08Z",
+          "completed_at": "2027-01-01T12:31:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:31:09Z",
+          "completed_at": "2027-01-01T12:31:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:31:09Z",
+          "completed_at": "2027-01-01T12:31:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:31:09Z",
+          "completed_at": "2027-01-01T12:31:09Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385442,
+      "name": "verify / campaign-soak-replay (late, 2026, both)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:37:35Z",
+      "completed_at": "2027-01-01T12:41:50Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:37:36Z",
+          "completed_at": "2027-01-01T12:37:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:37:37Z",
+          "completed_at": "2027-01-01T12:37:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:37:42Z",
+          "completed_at": "2027-01-01T12:37:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:37:42Z",
+          "completed_at": "2027-01-01T12:37:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:37:44Z",
+          "completed_at": "2027-01-01T12:37:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:37:44Z",
+          "completed_at": "2027-01-01T12:41:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:41:46Z",
+          "completed_at": "2027-01-01T12:41:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:41:47Z",
+          "completed_at": "2027-01-01T12:41:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:41:47Z",
+          "completed_at": "2027-01-01T12:41:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:41:48Z",
+          "completed_at": "2027-01-01T12:41:48Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385467,
+      "name": "verify / campaign-rules (python, 1)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:23:40Z",
+      "completed_at": "2027-01-01T12:33:49Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:23:41Z",
+          "completed_at": "2027-01-01T12:23:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:23:44Z",
+          "completed_at": "2027-01-01T12:26:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:56Z",
+          "completed_at": "2027-01-01T12:26:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:26:56Z",
+          "completed_at": "2027-01-01T12:27:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:27:00Z",
+          "completed_at": "2027-01-01T12:27:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:02Z",
+          "completed_at": "2027-01-01T12:27:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:27:04Z",
+          "completed_at": "2027-01-01T12:27:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 1/6",
+          "started_at": "2027-01-01T12:27:04Z",
+          "completed_at": "2027-01-01T12:33:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:33:44Z",
+          "completed_at": "2027-01-01T12:33:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:33:45Z",
+          "completed_at": "2027-01-01T12:33:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:33:45Z",
+          "completed_at": "2027-01-01T12:33:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:33:45Z",
+          "completed_at": "2027-01-01T12:33:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:33:45Z",
+          "completed_at": "2027-01-01T12:33:45Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385477,
+      "name": "verify / campaign-rules (rust, 1)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:24:11Z",
+      "completed_at": "2027-01-01T12:36:39Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:24:12Z",
+          "completed_at": "2027-01-01T12:24:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:24:13Z",
+          "completed_at": "2027-01-01T12:26:21Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:21Z",
+          "completed_at": "2027-01-01T12:26:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:26:22Z",
+          "completed_at": "2027-01-01T12:26:23Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:26:23Z",
+          "completed_at": "2027-01-01T12:26:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:25Z",
+          "completed_at": "2027-01-01T12:26:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:26:26Z",
+          "completed_at": "2027-01-01T12:26:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 1/6",
+          "started_at": "2027-01-01T12:26:26Z",
+          "completed_at": "2027-01-01T12:36:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:36:35Z",
+          "completed_at": "2027-01-01T12:36:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:36:37Z",
+          "completed_at": "2027-01-01T12:36:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:36:37Z",
+          "completed_at": "2027-01-01T12:36:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:36:37Z",
+          "completed_at": "2027-01-01T12:36:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:36:37Z",
+          "completed_at": "2027-01-01T12:36:38Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385494,
+      "name": "verify / campaign-rules (rust, 4)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:23:18Z",
+      "completed_at": "2027-01-01T12:32:06Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:23:19Z",
+          "completed_at": "2027-01-01T12:23:20Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:23:20Z",
+          "completed_at": "2027-01-01T12:23:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:23:48Z",
+          "completed_at": "2027-01-01T12:23:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:23:48Z",
+          "completed_at": "2027-01-01T12:23:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:23:49Z",
+          "completed_at": "2027-01-01T12:23:50Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:23:50Z",
+          "completed_at": "2027-01-01T12:23:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:23:51Z",
+          "completed_at": "2027-01-01T12:23:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 4/6",
+          "started_at": "2027-01-01T12:23:51Z",
+          "completed_at": "2027-01-01T12:32:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:32:03Z",
+          "completed_at": "2027-01-01T12:32:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:32:03Z",
+          "completed_at": "2027-01-01T12:32:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:32:04Z",
+          "completed_at": "2027-01-01T12:32:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:32:04Z",
+          "completed_at": "2027-01-01T12:32:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:32:04Z",
+          "completed_at": "2027-01-01T12:32:04Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385496,
+      "name": "verify / campaign-rules (rust, 2)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:24:59Z",
+      "completed_at": "2027-01-01T12:35:39Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:24:59Z",
+          "completed_at": "2027-01-01T12:25:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:25:01Z",
+          "completed_at": "2027-01-01T12:25:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:25:26Z",
+          "completed_at": "2027-01-01T12:25:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:25:26Z",
+          "completed_at": "2027-01-01T12:25:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:25:27Z",
+          "completed_at": "2027-01-01T12:25:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:25:28Z",
+          "completed_at": "2027-01-01T12:25:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:25:29Z",
+          "completed_at": "2027-01-01T12:25:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 2/6",
+          "started_at": "2027-01-01T12:25:29Z",
+          "completed_at": "2027-01-01T12:35:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:35:37Z",
+          "completed_at": "2027-01-01T12:35:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:35:37Z",
+          "completed_at": "2027-01-01T12:35:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:35:38Z",
+          "completed_at": "2027-01-01T12:35:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:35:38Z",
+          "completed_at": "2027-01-01T12:35:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:35:38Z",
+          "completed_at": "2027-01-01T12:35:38Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385516,
+      "name": "verify / campaign-rules (python, 3)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:22:10Z",
+      "completed_at": "2027-01-01T12:31:17Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:22:10Z",
+          "completed_at": "2027-01-01T12:22:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:22:11Z",
+          "completed_at": "2027-01-01T12:22:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:22:36Z",
+          "completed_at": "2027-01-01T12:22:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:22:37Z",
+          "completed_at": "2027-01-01T12:22:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:22:38Z",
+          "completed_at": "2027-01-01T12:22:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:22:39Z",
+          "completed_at": "2027-01-01T12:22:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:22:39Z",
+          "completed_at": "2027-01-01T12:22:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 3/6",
+          "started_at": "2027-01-01T12:22:39Z",
+          "completed_at": "2027-01-01T12:31:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:31:15Z",
+          "completed_at": "2027-01-01T12:31:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:31:16Z",
+          "completed_at": "2027-01-01T12:31:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:31:16Z",
+          "completed_at": "2027-01-01T12:31:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:31:16Z",
+          "completed_at": "2027-01-01T12:31:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:31:16Z",
+          "completed_at": "2027-01-01T12:31:16Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385519,
+      "name": "verify / campaign-soak-replay (late, 3, both)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:35:34Z",
+      "completed_at": "2027-01-01T12:38:37Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:35:34Z",
+          "completed_at": "2027-01-01T12:35:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:35:35Z",
+          "completed_at": "2027-01-01T12:35:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:35:40Z",
+          "completed_at": "2027-01-01T12:35:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:35:40Z",
+          "completed_at": "2027-01-01T12:35:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:35:41Z",
+          "completed_at": "2027-01-01T12:35:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:35:41Z",
+          "completed_at": "2027-01-01T12:38:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:38:34Z",
+          "completed_at": "2027-01-01T12:38:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:38:35Z",
+          "completed_at": "2027-01-01T12:38:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:38:35Z",
+          "completed_at": "2027-01-01T12:38:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:38:36Z",
+          "completed_at": "2027-01-01T12:38:36Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385612,
+      "name": "verify / campaign-rules (python, 4)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:32:38Z",
+      "completed_at": "2027-01-01T12:39:20Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:32:39Z",
+          "completed_at": "2027-01-01T12:32:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:32:40Z",
+          "completed_at": "2027-01-01T12:33:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:33:05Z",
+          "completed_at": "2027-01-01T12:33:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:33:06Z",
+          "completed_at": "2027-01-01T12:33:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:33:07Z",
+          "completed_at": "2027-01-01T12:33:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:33:08Z",
+          "completed_at": "2027-01-01T12:33:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:33:09Z",
+          "completed_at": "2027-01-01T12:33:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 4/6",
+          "started_at": "2027-01-01T12:33:09Z",
+          "completed_at": "2027-01-01T12:39:17Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:39:17Z",
+          "completed_at": "2027-01-01T12:39:17Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:39:17Z",
+          "completed_at": "2027-01-01T12:39:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:39:18Z",
+          "completed_at": "2027-01-01T12:39:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:39:18Z",
+          "completed_at": "2027-01-01T12:39:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:39:18Z",
+          "completed_at": "2027-01-01T12:39:18Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385625,
+      "name": "verify / campaign-rules (python, 5)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:35:41Z",
+      "completed_at": "2027-01-01T12:39:40Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:35:41Z",
+          "completed_at": "2027-01-01T12:35:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:35:42Z",
+          "completed_at": "2027-01-01T12:36:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:36:10Z",
+          "completed_at": "2027-01-01T12:36:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:36:10Z",
+          "completed_at": "2027-01-01T12:36:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:36:11Z",
+          "completed_at": "2027-01-01T12:36:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:36:12Z",
+          "completed_at": "2027-01-01T12:36:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:36:13Z",
+          "completed_at": "2027-01-01T12:36:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 5/6",
+          "started_at": "2027-01-01T12:36:13Z",
+          "completed_at": "2027-01-01T12:39:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:39:37Z",
+          "completed_at": "2027-01-01T12:39:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:39:38Z",
+          "completed_at": "2027-01-01T12:39:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:39:38Z",
+          "completed_at": "2027-01-01T12:39:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:39:38Z",
+          "completed_at": "2027-01-01T12:39:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:39:38Z",
+          "completed_at": "2027-01-01T12:39:38Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385642,
+      "name": "verify / campaign-rules (python, 6)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:37:55Z",
+      "completed_at": "2027-01-01T12:41:12Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:37:55Z",
+          "completed_at": "2027-01-01T12:37:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:37:57Z",
+          "completed_at": "2027-01-01T12:38:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:38:24Z",
+          "completed_at": "2027-01-01T12:38:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:38:25Z",
+          "completed_at": "2027-01-01T12:38:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:38:28Z",
+          "completed_at": "2027-01-01T12:38:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:38:30Z",
+          "completed_at": "2027-01-01T12:38:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:38:31Z",
+          "completed_at": "2027-01-01T12:38:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 6/6",
+          "started_at": "2027-01-01T12:38:31Z",
+          "completed_at": "2027-01-01T12:41:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:41:08Z",
+          "completed_at": "2027-01-01T12:41:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:41:09Z",
+          "completed_at": "2027-01-01T12:41:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:41:10Z",
+          "completed_at": "2027-01-01T12:41:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:41:10Z",
+          "completed_at": "2027-01-01T12:41:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:41:10Z",
+          "completed_at": "2027-01-01T12:41:10Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385643,
+      "name": "verify / campaign-rules (rust, 6)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:36:41Z",
+      "completed_at": "2027-01-01T12:40:42Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:36:41Z",
+          "completed_at": "2027-01-01T12:36:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:36:42Z",
+          "completed_at": "2027-01-01T12:37:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:37:05Z",
+          "completed_at": "2027-01-01T12:37:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:37:05Z",
+          "completed_at": "2027-01-01T12:37:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:37:07Z",
+          "completed_at": "2027-01-01T12:37:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:37:07Z",
+          "completed_at": "2027-01-01T12:37:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:37:08Z",
+          "completed_at": "2027-01-01T12:37:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 6/6",
+          "started_at": "2027-01-01T12:37:08Z",
+          "completed_at": "2027-01-01T12:40:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:40:39Z",
+          "completed_at": "2027-01-01T12:40:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:40:40Z",
+          "completed_at": "2027-01-01T12:40:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:40:40Z",
+          "completed_at": "2027-01-01T12:40:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:40:40Z",
+          "completed_at": "2027-01-01T12:40:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:40:40Z",
+          "completed_at": "2027-01-01T12:40:40Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385654,
+      "name": "verify / campaign-rules (rust, 5)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:34:19Z",
+      "completed_at": "2027-01-01T12:41:22Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:34:20Z",
+          "completed_at": "2027-01-01T12:34:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:34:22Z",
+          "completed_at": "2027-01-01T12:35:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:35:07Z",
+          "completed_at": "2027-01-01T12:35:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:35:07Z",
+          "completed_at": "2027-01-01T12:35:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:35:09Z",
+          "completed_at": "2027-01-01T12:35:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:35:10Z",
+          "completed_at": "2027-01-01T12:35:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:35:11Z",
+          "completed_at": "2027-01-01T12:35:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 5/6",
+          "started_at": "2027-01-01T12:35:12Z",
+          "completed_at": "2027-01-01T12:41:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:41:18Z",
+          "completed_at": "2027-01-01T12:41:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:41:19Z",
+          "completed_at": "2027-01-01T12:41:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:41:19Z",
+          "completed_at": "2027-01-01T12:41:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:41:19Z",
+          "completed_at": "2027-01-01T12:41:20Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:41:20Z",
+          "completed_at": "2027-01-01T12:41:20Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385664,
+      "name": "verify / campaign-rules (rust, 3)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:25:17Z",
+      "completed_at": "2027-01-01T12:35:32Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:25:18Z",
+          "completed_at": "2027-01-01T12:25:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:25:19Z",
+          "completed_at": "2027-01-01T12:25:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:25:45Z",
+          "completed_at": "2027-01-01T12:25:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:25:45Z",
+          "completed_at": "2027-01-01T12:25:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:25:46Z",
+          "completed_at": "2027-01-01T12:25:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:25:47Z",
+          "completed_at": "2027-01-01T12:25:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:25:48Z",
+          "completed_at": "2027-01-01T12:25:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 3/6",
+          "started_at": "2027-01-01T12:25:48Z",
+          "completed_at": "2027-01-01T12:35:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:35:29Z",
+          "completed_at": "2027-01-01T12:35:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:35:30Z",
+          "completed_at": "2027-01-01T12:35:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:35:30Z",
+          "completed_at": "2027-01-01T12:35:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:35:30Z",
+          "completed_at": "2027-01-01T12:35:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:35:30Z",
+          "completed_at": "2027-01-01T12:35:30Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385668,
+      "name": "verify / campaign-rules (python, 2)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:31:19Z",
+      "completed_at": "2027-01-01T12:40:03Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:31:20Z",
+          "completed_at": "2027-01-01T12:31:21Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:31:21Z",
+          "completed_at": "2027-01-01T12:31:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:31:45Z",
+          "completed_at": "2027-01-01T12:31:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:31:45Z",
+          "completed_at": "2027-01-01T12:31:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "started_at": "2027-01-01T12:31:46Z",
+          "completed_at": "2027-01-01T12:31:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:31:47Z",
+          "completed_at": "2027-01-01T12:31:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:31:48Z",
+          "completed_at": "2027-01-01T12:31:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 2/6",
+          "started_at": "2027-01-01T12:31:48Z",
+          "completed_at": "2027-01-01T12:40:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:40:01Z",
+          "completed_at": "2027-01-01T12:40:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:40:01Z",
+          "completed_at": "2027-01-01T12:40:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:40:02Z",
+          "completed_at": "2027-01-01T12:40:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:40:02Z",
+          "completed_at": "2027-01-01T12:40:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:40:02Z",
+          "completed_at": "2027-01-01T12:40:02Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548385989,
+      "name": "verify / campaign-soak-replay (middle, 2026, python)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:31:25Z",
+      "completed_at": "2027-01-01T12:34:17Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:31:25Z",
+          "completed_at": "2027-01-01T12:31:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:31:27Z",
+          "completed_at": "2027-01-01T12:31:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:31:32Z",
+          "completed_at": "2027-01-01T12:31:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:31:32Z",
+          "completed_at": "2027-01-01T12:31:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore this run's checked native reference",
+          "started_at": "2027-01-01T12:31:34Z",
+          "completed_at": "2027-01-01T12:31:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Full-duration cross-year campaign execution",
+          "started_at": "2027-01-01T12:31:35Z",
+          "completed_at": "2027-01-01T12:34:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain replay diagnostics even after failure",
+          "started_at": "2027-01-01T12:34:13Z",
+          "completed_at": "2027-01-01T12:34:14Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:34:14Z",
+          "completed_at": "2027-01-01T12:34:14Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:34:14Z",
+          "completed_at": "2027-01-01T12:34:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:34:15Z",
+          "completed_at": "2027-01-01T12:34:15Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548386706,
+      "name": "verify / sample-rules",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:21:56Z",
+      "completed_at": "2027-01-01T12:21:56Z",
+      "steps": []
+    },
+    {
+      "id": 164548387245,
+      "name": "verify / scoped-tests",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:21:56Z",
+      "started_at": "2027-01-01T12:21:56Z",
+      "completed_at": "2027-01-01T12:21:56Z",
+      "steps": []
+    },
+    {
+      "id": 164548791205,
+      "name": "verify / wasm-parity",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:25:19Z",
+      "completed_at": "2027-01-01T12:27:21Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:25:20Z",
+          "completed_at": "2027-01-01T12:25:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:25:22Z",
+          "completed_at": "2027-01-01T12:25:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:25:24Z",
+          "completed_at": "2027-01-01T12:25:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:25:24Z",
+          "completed_at": "2027-01-01T12:25:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix tools/web-runtime --ignore-scripts",
+          "started_at": "2027-01-01T12:25:25Z",
+          "completed_at": "2027-01-01T12:25:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:25:26Z",
+          "completed_at": "2027-01-01T12:25:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the exact candidate and compare WASM with CPU replay",
+          "started_at": "2027-01-01T12:25:33Z",
+          "completed_at": "2027-01-01T12:27:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Recheck downloaded candidate bytes after replay",
+          "started_at": "2027-01-01T12:27:18Z",
+          "completed_at": "2027-01-01T12:27:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:27:18Z",
+          "completed_at": "2027-01-01T12:27:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:27:19Z",
+          "completed_at": "2027-01-01T12:27:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:27:19Z",
+          "completed_at": "2027-01-01T12:27:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:27:19Z",
+          "completed_at": "2027-01-01T12:27:19Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791308,
+      "name": "verify / browser-ui (desktop-chromium, 1)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:26:01Z",
+      "completed_at": "2027-01-01T12:37:53Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:26:01Z",
+          "completed_at": "2027-01-01T12:26:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:26:02Z",
+          "completed_at": "2027-01-01T12:26:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:07Z",
+          "completed_at": "2027-01-01T12:26:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:26:07Z",
+          "completed_at": "2027-01-01T12:26:11Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:11Z",
+          "completed_at": "2027-01-01T12:26:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:12Z",
+          "completed_at": "2027-01-01T12:26:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:26:15Z",
+          "completed_at": "2027-01-01T12:26:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:26:16Z",
+          "completed_at": "2027-01-01T12:37:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:37:48Z",
+          "completed_at": "2027-01-01T12:37:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:37:48Z",
+          "completed_at": "2027-01-01T12:37:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:37:51Z",
+          "completed_at": "2027-01-01T12:37:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:37:51Z",
+          "completed_at": "2027-01-01T12:37:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:37:51Z",
+          "completed_at": "2027-01-01T12:37:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:37:51Z",
+          "completed_at": "2027-01-01T12:37:51Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791310,
+      "name": "verify / browser-ui (touch-chromium, 1)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:26:15Z",
+      "completed_at": "2027-01-01T12:43:52Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:26:16Z",
+          "completed_at": "2027-01-01T12:26:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:26:18Z",
+          "completed_at": "2027-01-01T12:26:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:24Z",
+          "completed_at": "2027-01-01T12:26:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:26:24Z",
+          "completed_at": "2027-01-01T12:26:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:40Z",
+          "completed_at": "2027-01-01T12:26:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:41Z",
+          "completed_at": "2027-01-01T12:27:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:27:10Z",
+          "completed_at": "2027-01-01T12:27:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:27:10Z",
+          "completed_at": "2027-01-01T12:43:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:43:34Z",
+          "completed_at": "2027-01-01T12:43:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:43:36Z",
+          "completed_at": "2027-01-01T12:43:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:43:48Z",
+          "completed_at": "2027-01-01T12:43:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:43:48Z",
+          "completed_at": "2027-01-01T12:43:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:43:49Z",
+          "completed_at": "2027-01-01T12:43:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:43:49Z",
+          "completed_at": "2027-01-01T12:43:49Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791324,
+      "name": "verify / browser-ui (touch-chromium, 2)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:27:35Z",
+      "completed_at": "2027-01-01T12:37:36Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:27:35Z",
+          "completed_at": "2027-01-01T12:27:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:27:36Z",
+          "completed_at": "2027-01-01T12:27:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:27:41Z",
+          "completed_at": "2027-01-01T12:27:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:27:41Z",
+          "completed_at": "2027-01-01T12:27:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:46Z",
+          "completed_at": "2027-01-01T12:27:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:47Z",
+          "completed_at": "2027-01-01T12:27:50Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:27:50Z",
+          "completed_at": "2027-01-01T12:27:50Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:27:50Z",
+          "completed_at": "2027-01-01T12:37:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:37:29Z",
+          "completed_at": "2027-01-01T12:37:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:37:30Z",
+          "completed_at": "2027-01-01T12:37:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:37:35Z",
+          "completed_at": "2027-01-01T12:37:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:37:35Z",
+          "completed_at": "2027-01-01T12:37:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:37:35Z",
+          "completed_at": "2027-01-01T12:37:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:37:35Z",
+          "completed_at": "2027-01-01T12:37:35Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791327,
+      "name": "verify / browser-ui (touch-chromium, 3)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:26:22Z",
+      "completed_at": "2027-01-01T12:36:05Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:26:22Z",
+          "completed_at": "2027-01-01T12:26:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:26:25Z",
+          "completed_at": "2027-01-01T12:26:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:31Z",
+          "completed_at": "2027-01-01T12:26:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:26:31Z",
+          "completed_at": "2027-01-01T12:26:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:37Z",
+          "completed_at": "2027-01-01T12:26:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:38Z",
+          "completed_at": "2027-01-01T12:26:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:26:47Z",
+          "completed_at": "2027-01-01T12:26:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:26:48Z",
+          "completed_at": "2027-01-01T12:35:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:35:57Z",
+          "completed_at": "2027-01-01T12:35:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:35:58Z",
+          "completed_at": "2027-01-01T12:36:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:36:02Z",
+          "completed_at": "2027-01-01T12:36:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:36:02Z",
+          "completed_at": "2027-01-01T12:36:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:36:02Z",
+          "completed_at": "2027-01-01T12:36:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:36:02Z",
+          "completed_at": "2027-01-01T12:36:02Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791332,
+      "name": "verify / browser-ui (desktop-chromium, 4)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:27:31Z",
+      "completed_at": "2027-01-01T12:39:37Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:27:32Z",
+          "completed_at": "2027-01-01T12:27:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:27:33Z",
+          "completed_at": "2027-01-01T12:27:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:27:39Z",
+          "completed_at": "2027-01-01T12:27:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:27:39Z",
+          "completed_at": "2027-01-01T12:27:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:47Z",
+          "completed_at": "2027-01-01T12:27:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:48Z",
+          "completed_at": "2027-01-01T12:28:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:28:10Z",
+          "completed_at": "2027-01-01T12:28:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:28:10Z",
+          "completed_at": "2027-01-01T12:39:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:39:29Z",
+          "completed_at": "2027-01-01T12:39:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:39:30Z",
+          "completed_at": "2027-01-01T12:39:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:39:33Z",
+          "completed_at": "2027-01-01T12:39:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:39:34Z",
+          "completed_at": "2027-01-01T12:39:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:39:34Z",
+          "completed_at": "2027-01-01T12:39:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:39:34Z",
+          "completed_at": "2027-01-01T12:39:34Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791333,
+      "name": "verify / browser-ui (desktop-chromium, 3)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:25:58Z",
+      "completed_at": "2027-01-01T12:39:24Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:25:59Z",
+          "completed_at": "2027-01-01T12:26:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:26:00Z",
+          "completed_at": "2027-01-01T12:26:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:06Z",
+          "completed_at": "2027-01-01T12:26:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:26:06Z",
+          "completed_at": "2027-01-01T12:26:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:13Z",
+          "completed_at": "2027-01-01T12:26:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:26:13Z",
+          "completed_at": "2027-01-01T12:26:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:26:19Z",
+          "completed_at": "2027-01-01T12:26:20Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:26:20Z",
+          "completed_at": "2027-01-01T12:39:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:39:18Z",
+          "completed_at": "2027-01-01T12:39:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:39:19Z",
+          "completed_at": "2027-01-01T12:39:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:39:22Z",
+          "completed_at": "2027-01-01T12:39:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:39:22Z",
+          "completed_at": "2027-01-01T12:39:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:39:22Z",
+          "completed_at": "2027-01-01T12:39:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:39:22Z",
+          "completed_at": "2027-01-01T12:39:22Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791345,
+      "name": "verify / browser-ui (desktop-chromium, 2)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:27:23Z",
+      "completed_at": "2027-01-01T12:41:43Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:27:23Z",
+          "completed_at": "2027-01-01T12:27:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:27:24Z",
+          "completed_at": "2027-01-01T12:27:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:27:29Z",
+          "completed_at": "2027-01-01T12:27:30Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:27:30Z",
+          "completed_at": "2027-01-01T12:27:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:40Z",
+          "completed_at": "2027-01-01T12:27:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:40Z",
+          "completed_at": "2027-01-01T12:27:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:27:44Z",
+          "completed_at": "2027-01-01T12:27:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:27:45Z",
+          "completed_at": "2027-01-01T12:41:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:41:38Z",
+          "completed_at": "2027-01-01T12:41:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:41:39Z",
+          "completed_at": "2027-01-01T12:41:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:41:41Z",
+          "completed_at": "2027-01-01T12:41:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:41:42Z",
+          "completed_at": "2027-01-01T12:41:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:41:42Z",
+          "completed_at": "2027-01-01T12:41:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:41:42Z",
+          "completed_at": "2027-01-01T12:41:42Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791372,
+      "name": "verify / browser-ui (desktop-chromium, 5)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:26:51Z",
+      "completed_at": "2027-01-01T12:41:29Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:26:52Z",
+          "completed_at": "2027-01-01T12:26:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:26:53Z",
+          "completed_at": "2027-01-01T12:26:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:26:59Z",
+          "completed_at": "2027-01-01T12:26:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:26:59Z",
+          "completed_at": "2027-01-01T12:27:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:04Z",
+          "completed_at": "2027-01-01T12:27:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:27:04Z",
+          "completed_at": "2027-01-01T12:27:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:27:08Z",
+          "completed_at": "2027-01-01T12:27:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:27:10Z",
+          "completed_at": "2027-01-01T12:41:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:41:24Z",
+          "completed_at": "2027-01-01T12:41:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:41:25Z",
+          "completed_at": "2027-01-01T12:41:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:41:27Z",
+          "completed_at": "2027-01-01T12:41:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:41:28Z",
+          "completed_at": "2027-01-01T12:41:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:41:28Z",
+          "completed_at": "2027-01-01T12:41:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:41:28Z",
+          "completed_at": "2027-01-01T12:41:28Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791381,
+      "name": "verify / browser-ui (touch-chromium, 4)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:28:33Z",
+      "completed_at": "2027-01-01T12:37:28Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:28:34Z",
+          "completed_at": "2027-01-01T12:28:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:28:35Z",
+          "completed_at": "2027-01-01T12:28:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:28:40Z",
+          "completed_at": "2027-01-01T12:28:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:28:40Z",
+          "completed_at": "2027-01-01T12:28:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:28:46Z",
+          "completed_at": "2027-01-01T12:28:47Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:28:47Z",
+          "completed_at": "2027-01-01T12:28:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:28:57Z",
+          "completed_at": "2027-01-01T12:28:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:28:58Z",
+          "completed_at": "2027-01-01T12:37:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:37:19Z",
+          "completed_at": "2027-01-01T12:37:20Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:37:20Z",
+          "completed_at": "2027-01-01T12:37:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:37:26Z",
+          "completed_at": "2027-01-01T12:37:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:37:26Z",
+          "completed_at": "2027-01-01T12:37:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:37:26Z",
+          "completed_at": "2027-01-01T12:37:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:37:26Z",
+          "completed_at": "2027-01-01T12:37:26Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548791389,
+      "name": "verify / browser-ui (touch-chromium, 5)",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:28:05Z",
+      "completed_at": "2027-01-01T12:40:33Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:28:06Z",
+          "completed_at": "2027-01-01T12:28:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:28:08Z",
+          "completed_at": "2027-01-01T12:28:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:28:13Z",
+          "completed_at": "2027-01-01T12:28:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:28:13Z",
+          "completed_at": "2027-01-01T12:28:23Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:28:23Z",
+          "completed_at": "2027-01-01T12:28:23Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:28:23Z",
+          "completed_at": "2027-01-01T12:28:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the exact immutable candidate",
+          "started_at": "2027-01-01T12:28:26Z",
+          "completed_at": "2027-01-01T12:28:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2027-01-01T12:28:28Z",
+          "completed_at": "2027-01-01T12:40:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain bounded per-case timing data",
+          "started_at": "2027-01-01T12:40:28Z",
+          "completed_at": "2027-01-01T12:40:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:40:29Z",
+          "completed_at": "2027-01-01T12:40:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:40:31Z",
+          "completed_at": "2027-01-01T12:40:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:40:31Z",
+          "completed_at": "2027-01-01T12:40:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:40:32Z",
+          "completed_at": "2027-01-01T12:40:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:40:32Z",
+          "completed_at": "2027-01-01T12:40:32Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164548792963,
+      "name": "verify / sample-ui",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:23:08Z",
+      "started_at": "2027-01-01T12:23:08Z",
+      "completed_at": "2027-01-01T12:23:08Z",
+      "steps": []
+    },
+    {
+      "id": 164550209384,
+      "name": "verify / resupply-ui",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:27:21Z",
+      "started_at": "2027-01-01T12:30:10Z",
+      "completed_at": "2027-01-01T12:34:57Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:30:11Z",
+          "completed_at": "2027-01-01T12:30:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:30:13Z",
+          "completed_at": "2027-01-01T12:33:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:33:12Z",
+          "completed_at": "2027-01-01T12:33:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:33:12Z",
+          "completed_at": "2027-01-01T12:33:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Segmented supply, courier rendezvous and physical return",
+          "started_at": "2027-01-01T12:33:26Z",
+          "completed_at": "2027-01-01T12:34:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:34:51Z",
+          "completed_at": "2027-01-01T12:34:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/browser-tools",
+          "started_at": "2027-01-01T12:34:53Z",
+          "completed_at": "2027-01-01T12:34:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:34:54Z",
+          "completed_at": "2027-01-01T12:34:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:34:54Z",
+          "completed_at": "2027-01-01T12:34:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:34:54Z",
+          "completed_at": "2027-01-01T12:34:54Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164555239629,
+      "name": "verify / campaign-soak",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:41:51Z",
+      "started_at": "2027-01-01T12:43:26Z",
+      "completed_at": "2027-01-01T12:43:38Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:43:27Z",
+          "completed_at": "2027-01-01T12:43:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:43:28Z",
+          "completed_at": "2027-01-01T12:43:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:43:33Z",
+          "completed_at": "2027-01-01T12:43:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:43:33Z",
+          "completed_at": "2027-01-01T12:43:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require every execution and exact Python/Rust state, save and RNG parity",
+          "started_at": "2027-01-01T12:43:34Z",
+          "completed_at": "2027-01-01T12:43:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain mandatory parity gate diagnostics",
+          "started_at": "2027-01-01T12:43:35Z",
+          "completed_at": "2027-01-01T12:43:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:43:36Z",
+          "completed_at": "2027-01-01T12:43:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:43:36Z",
+          "completed_at": "2027-01-01T12:43:36Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:43:36Z",
+          "completed_at": "2027-01-01T12:43:37Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164555865286,
+      "name": "verify / sample-report",
+      "conclusion": "skipped",
+      "created_at": "2027-01-01T12:43:39Z",
+      "started_at": "2027-01-01T12:43:39Z",
+      "completed_at": "2027-01-01T12:43:39Z",
+      "steps": []
+    },
+    {
+      "id": 164555943221,
+      "name": "verify / gate",
+      "conclusion": "success",
+      "created_at": "2027-01-01T12:43:52Z",
+      "started_at": "2027-01-01T12:43:54Z",
+      "completed_at": "2027-01-01T12:44:05Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "started_at": "2027-01-01T12:43:55Z",
+          "completed_at": "2027-01-01T12:43:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:43:56Z",
+          "completed_at": "2027-01-01T12:43:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:43:57Z",
+          "completed_at": "2027-01-01T12:43:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2027-01-01T12:43:57Z",
+          "completed_at": "2027-01-01T12:43:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fail if any required group failed, was cancelled or was skipped",
+          "started_at": "2027-01-01T12:43:57Z",
+          "completed_at": "2027-01-01T12:43:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collect scoped Python reports from this run",
+          "started_at": "2027-01-01T12:43:58Z",
+          "completed_at": "2027-01-01T12:43:58Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify complete scoped module and catalog coverage",
+          "started_at": "2027-01-01T12:43:58Z",
+          "completed_at": "2027-01-01T12:43:58Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:43:58Z",
+          "completed_at": "2027-01-01T12:43:59Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collect the exact commit's browser timings",
+          "started_at": "2027-01-01T12:43:59Z",
+          "completed_at": "2027-01-01T12:44:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify complete timing coverage and report measured shard costs",
+          "started_at": "2027-01-01T12:44:00Z",
+          "completed_at": "2027-01-01T12:44:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "started_at": "2027-01-01T12:44:00Z",
+          "completed_at": "2027-01-01T12:44:01Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download candidate for direct gate verification",
+          "started_at": "2027-01-01T12:44:01Z",
+          "completed_at": "2027-01-01T12:44:01Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify the original candidate after every required check passed",
+          "started_at": "2027-01-01T12:44:01Z",
+          "completed_at": "2027-01-01T12:44:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload the verified candidate record",
+          "started_at": "2027-01-01T12:44:02Z",
+          "completed_at": "2027-01-01T12:44:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record the verified PR source tree and coverage",
+          "started_at": "2027-01-01T12:44:03Z",
+          "completed_at": "2027-01-01T12:44:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload PR verification receipt",
+          "started_at": "2027-01-01T12:44:03Z",
+          "completed_at": "2027-01-01T12:44:03Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "started_at": "2027-01-01T12:44:03Z",
+          "completed_at": "2027-01-01T12:44:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "started_at": "2027-01-01T12:44:04Z",
+          "completed_at": "2027-01-01T12:44:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2027-01-01T12:44:04Z",
+          "completed_at": "2027-01-01T12:44:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "started_at": "2027-01-01T12:44:04Z",
+          "completed_at": "2027-01-01T12:44:04Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "merge_sha": "428119b72925af01d7e86c2fdcb63ec2b18cf60e",
+  "candidate": {
+    "name": "candidate-web-428119b72925af01d7e86c2fdcb63ec2b18cf60e",
+    "size_in_bytes": 322580282,
+    "digest": "sha256:dfcf08cd7e122f1b4eca3024a1a36a4e9679d15388973c2a473b0ba4cf7ba3ab"
+  },
+  "tree": "34f09192cb82e53d9574f06c9b93af4fce21dc79"
+}

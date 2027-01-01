@@ -1,0 +1,38 @@
+[
+  {
+    "run": "53119941055",
+    "arm": "A",
+    "job_id": 164493827487,
+    "job": "verify / browser-ui (desktop-chromium, 4)",
+    "tests": [
+      "tests/browser_ui.spec.mjs:5454:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save"
+    ],
+    "errors": [
+      "Test timeout of 240000ms exceeded."
+    ]
+  },
+  {
+    "run": "53122222772",
+    "arm": "A",
+    "job_id": 164500859959,
+    "job": "verify / browser-ui (touch-chromium, 5)",
+    "tests": [
+      "tests/browser_ui.spec.mjs:4311:1 › facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves"
+    ],
+    "errors": [
+      "Test timeout of 240000ms exceeded."
+    ]
+  },
+  {
+    "run": "53128773779",
+    "arm": "B",
+    "job_id": 164522066328,
+    "job": "verify / browser-ui (touch-chromium, 5)",
+    "tests": [
+      "tests/browser_ui.spec.mjs:4311:1 › facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves"
+    ],
+    "errors": [
+      "Test timeout of 240000ms exceeded."
+    ]
+  }
+]

@@ -1,0 +1,308 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "commit": "e85f0c48bfe41cba012987cf220665e9bd1dc4bf",
+      "tree": "3791c347b69847334c5815c862644e1b6dc43d25",
+      "run": "53124666159",
+      "seconds": {
+        "soak_runner": 1388.0,
+        "resupply_checkout": 49.0,
+        "elapsed": 1191.0,
+        "runner": 15676.0,
+        "browser": 7132.0,
+        "campaign": 5805.0,
+        "browser_steps": 6788.0,
+        "campaign_steps": 5159.0,
+        "checkouts": 983.0,
+        "downloads": 139.0,
+        "web_build_finish": 240.0,
+        "campaign_checkout": 529.0,
+        "browser_finish": 1177.0,
+        "campaign_finish": 1165.0
+      },
+      "tests": {
+        "python": 3262,
+        "rust": 3262
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "0dddb47a59ce8532343bb32ba5b2ce74e6627c76",
+      "tree": "60a45f3916a5310c2dea943a8b2aae76912fb2b1",
+      "run": "53126829326",
+      "seconds": {
+        "soak_runner": 1468.0,
+        "resupply_checkout": 20.0,
+        "elapsed": 1114.0,
+        "runner": 14586.0,
+        "browser": 7362.0,
+        "campaign": 4613.0,
+        "browser_steps": 7053.0,
+        "campaign_steps": 3938.0,
+        "checkouts": 902.0,
+        "downloads": 120.0,
+        "web_build_finish": 206.0,
+        "campaign_checkout": 531.0,
+        "browser_finish": 1101.0,
+        "campaign_finish": 942.0
+      },
+      "tests": {
+        "python": 3263,
+        "rust": 3263
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "0dddb47a59ce8532343bb32ba5b2ce74e6627c76",
+      "tree": "60a45f3916a5310c2dea943a8b2aae76912fb2b1",
+      "run": "53131176945",
+      "seconds": {
+        "soak_runner": 1487.0,
+        "resupply_checkout": 20.0,
+        "elapsed": 1206.0,
+        "runner": 15494.0,
+        "browser": 7685.0,
+        "campaign": 5241.0,
+        "browser_steps": 7387.0,
+        "campaign_steps": 4454.0,
+        "checkouts": 1032.0,
+        "downloads": 95.0,
+        "web_build_finish": 211.0,
+        "campaign_checkout": 657.0,
+        "browser_finish": 1193.0,
+        "campaign_finish": 1048.0
+      },
+      "tests": {
+        "python": 3263,
+        "rust": 3263
+      }
+    },
+    {
+      "arm": "A",
+      "commit": "e85f0c48bfe41cba012987cf220665e9bd1dc4bf",
+      "tree": "3791c347b69847334c5815c862644e1b6dc43d25",
+      "run": "53133380164",
+      "seconds": {
+        "soak_runner": 1446.0,
+        "resupply_checkout": 138.0,
+        "elapsed": 1364.0,
+        "runner": 15260.0,
+        "browser": 6829.0,
+        "campaign": 5716.0,
+        "browser_steps": 6520.0,
+        "campaign_steps": 5077.0,
+        "checkouts": 983.0,
+        "downloads": 103.0,
+        "web_build_finish": 190.0,
+        "campaign_checkout": 517.0,
+        "browser_finish": 1218.0,
+        "campaign_finish": 1312.0
+      },
+      "tests": {
+        "python": 3262,
+        "rust": 3262
+      }
+    },
+    {
+      "arm": "A",
+      "commit": "e85f0c48bfe41cba012987cf220665e9bd1dc4bf",
+      "tree": "3791c347b69847334c5815c862644e1b6dc43d25",
+      "run": "53135775026",
+      "seconds": {
+        "soak_runner": 1352.0,
+        "resupply_checkout": 171.0,
+        "elapsed": 1620.0,
+        "runner": 16069.0,
+        "browser": 7490.0,
+        "campaign": 5755.0,
+        "browser_steps": 7089.0,
+        "campaign_steps": 4993.0,
+        "checkouts": 1256.0,
+        "downloads": 156.0,
+        "web_build_finish": 358.0,
+        "campaign_checkout": 626.0,
+        "browser_finish": 1602.0,
+        "campaign_finish": 1480.0
+      },
+      "tests": {
+        "python": 3262,
+        "rust": 3262
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "0dddb47a59ce8532343bb32ba5b2ce74e6627c76",
+      "tree": "60a45f3916a5310c2dea943a8b2aae76912fb2b1",
+      "run": "53138745553",
+      "seconds": {
+        "soak_runner": 1341.0,
+        "resupply_checkout": 21.0,
+        "elapsed": 1508.0,
+        "runner": 14085.0,
+        "browser": 6787.0,
+        "campaign": 4855.0,
+        "browser_steps": 6369.0,
+        "campaign_steps": 4197.0,
+        "checkouts": 889.0,
+        "downloads": 195.0,
+        "web_build_finish": 262.0,
+        "campaign_checkout": 528.0,
+        "browser_finish": 1491.0,
+        "campaign_finish": 1309.0
+      },
+      "tests": {
+        "python": 3263,
+        "rust": 3263
+      }
+    }
+  ],
+  "medians": {
+    "soak_runner": {
+      "control": 1388.0,
+      "candidate": 1468.0,
+      "change_pct": 5.76,
+      "paired_seconds": [
+        80.0,
+        41.0,
+        -11.0
+      ]
+    },
+    "resupply_checkout": {
+      "control": 138.0,
+      "candidate": 20.0,
+      "change_pct": -85.51,
+      "paired_seconds": [
+        -29.0,
+        -118.0,
+        -150.0
+      ]
+    },
+    "elapsed": {
+      "control": 1364.0,
+      "candidate": 1206.0,
+      "change_pct": -11.58,
+      "paired_seconds": [
+        -77.0,
+        -158.0,
+        -112.0
+      ]
+    },
+    "runner": {
+      "control": 15676.0,
+      "candidate": 14586.0,
+      "change_pct": -6.95,
+      "paired_seconds": [
+        -1090.0,
+        234.0,
+        -1984.0
+      ]
+    },
+    "browser": {
+      "control": 7132.0,
+      "candidate": 7362.0,
+      "change_pct": 3.22,
+      "paired_seconds": [
+        230.0,
+        856.0,
+        -703.0
+      ]
+    },
+    "campaign": {
+      "control": 5755.0,
+      "candidate": 4855.0,
+      "change_pct": -15.64,
+      "paired_seconds": [
+        -1192.0,
+        -475.0,
+        -900.0
+      ]
+    },
+    "browser_steps": {
+      "control": 6788.0,
+      "candidate": 7053.0,
+      "change_pct": 3.9,
+      "paired_seconds": [
+        265.0,
+        867.0,
+        -720.0
+      ]
+    },
+    "campaign_steps": {
+      "control": 5077.0,
+      "candidate": 4197.0,
+      "change_pct": -17.33,
+      "paired_seconds": [
+        -1221.0,
+        -623.0,
+        -796.0
+      ]
+    },
+    "checkouts": {
+      "control": 983.0,
+      "candidate": 902.0,
+      "change_pct": -8.24,
+      "paired_seconds": [
+        -81.0,
+        49.0,
+        -367.0
+      ]
+    },
+    "downloads": {
+      "control": 139.0,
+      "candidate": 120.0,
+      "change_pct": -13.67,
+      "paired_seconds": [
+        -19.0,
+        -8.0,
+        39.0
+      ]
+    },
+    "web_build_finish": {
+      "control": 240.0,
+      "candidate": 211.0,
+      "change_pct": -12.08,
+      "paired_seconds": [
+        -34.0,
+        21.0,
+        -96.0
+      ]
+    },
+    "campaign_checkout": {
+      "control": 529.0,
+      "candidate": 531.0,
+      "change_pct": 0.38,
+      "paired_seconds": [
+        2.0,
+        140.0,
+        -98.0
+      ]
+    },
+    "browser_finish": {
+      "control": 1218.0,
+      "candidate": 1193.0,
+      "change_pct": -2.05,
+      "paired_seconds": [
+        -76.0,
+        -25.0,
+        -111.0
+      ]
+    },
+    "campaign_finish": {
+      "control": 1312.0,
+      "candidate": 1048.0,
+      "change_pct": -20.12,
+      "paired_seconds": [
+        -223.0,
+        -264.0,
+        -171.0
+      ]
+    }
+  },
+  "paired_coverage": true,
+  "passes": true,
+  "matched_runner_seconds": {
+    "A": 47005.0,
+    "B": 44165.0
+  }
+}

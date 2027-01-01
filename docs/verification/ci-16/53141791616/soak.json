@@ -1,0 +1,68 @@
+{
+  "schema": "tk2-campaign-soak-v2",
+  "policy": "defensive-administrator-v9-han-defensive-truce",
+  "failures": [],
+  "execution_count": 8,
+  "cases": [
+    {
+      "case": "early",
+      "seed": 3,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "9e22f2e36b803ab2f3030f4394418c13c279d4f297cb474224477a43d56f4c4f"
+    },
+    {
+      "case": "early",
+      "seed": 2026,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "f2687c86d27e0918def8da91031eb9318205f7cef3b6daec342f49f3d31b306b"
+    },
+    {
+      "case": "middle",
+      "seed": 3,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "39d6eb3d52f6ec780666333758350dcc55ec0e1e042a6cc2305e418903c55374"
+    },
+    {
+      "case": "middle",
+      "seed": 2026,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "f3b5de42aaea92fa40af9fd6f2142409b3ca19a2ca0ff8055479bbe18fdf1756"
+    },
+    {
+      "case": "late",
+      "seed": 3,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "291d4b626883863cc7290765987bf7447d14203da73edab224b4ee5494d05387"
+    },
+    {
+      "case": "late",
+      "seed": 2026,
+      "backends": [
+        "python",
+        "rust"
+      ],
+      "parity": true,
+      "sha256": "969a6e4f12d0914398289aabbabdb27801664a763060093eba58b38aaa354fb0"
+    }
+  ]
+}

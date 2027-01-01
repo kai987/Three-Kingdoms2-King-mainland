@@ -1,0 +1,90 @@
+    Finished `release` profile [optimized] target(s) in 0.10s
+    Finished `release` profile [optimized] target(s) in 0.02s
+{"native": "build/march-core/libmarch_core.dylib", "wasm_bytes": 495993, "sha256": "4b6611595ddd9aa83af8be4ed9a18e7c4d70b36329242a787a5f08bed4053c9a"}
+browser scopes: all 86 cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+✔ tests/test_remake_browser_scope.cjs (400.172334ms)
+✔ browser save inspection reads new bytes every time and preserves the full JSON (26.772583ms)
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+✔ tests/test_remake_browser_timings.cjs (323.724584ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.615375
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":19,"estimated_ms":1171407,"unmeasured":[]},{"index":2,"count":20,"estimated_ms":1180782,"unmeasured":[]},{"index":3,"count":20,"estimated_ms":1173508,"unmeasured":[]},{"index":4,"count":21,"estimated_ms":1182912,"unmeasured":[]},{"index":5,"count":6,"estimated_ms":590744,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":19,"estimated_ms":1171407,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":2,"count":20,"estimated_ms":1180782,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":3,"count":20,"estimated_ms":1173508,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":4,"count":21,"estimated_ms":1182912,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":5,"count":6,"estimated_ms":590744,"unmeasured":[]}],"discovered":6,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1482743,"unmeasured":[]},{"index":2,"count":21,"estimated_ms":1478911,"unmeasured":[]},{"index":3,"count":21,"estimated_ms":1483390,"unmeasured":[]},{"index":4,"count":21,"estimated_ms":1485980,"unmeasured":[]},{"index":5,"count":3,"estimated_ms":768767,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1482743,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":2,"count":21,"estimated_ms":1478911,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":3,"count":21,"estimated_ms":1483390,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":4,"count":21,"estimated_ms":1485980,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":5,"count":3,"estimated_ms":768767,"unmeasured":[]}],"discovered":3,"coverage":"assigned shard only"}
+test_applied_pixels_are_the_retained_native_art_without_blending (test_remake_terrain_art.CurrentMapTerrainArtTests.test_applied_pixels_are_the_retained_native_art_without_blending) ... ok
+test_check_rejects_a_stale_pinned_source_without_reading_or_writing_other_files (test_remake_terrain_art.CurrentMapTerrainArtTests.test_check_rejects_a_stale_pinned_source_without_reading_or_writing_other_files) ... ok
+test_current_base_is_exact_outside_the_art_delta_and_inside_all_protection (test_remake_terrain_art.CurrentMapTerrainArtTests.test_current_base_is_exact_outside_the_art_delta_and_inside_all_protection) ... ok
+test_existing_water_banks_and_current_road_repairs_survive_the_art_crop (test_remake_terrain_art.CurrentMapTerrainArtTests.test_existing_water_banks_and_current_road_repairs_survive_the_art_crop) ... ok
+test_fu_and_extended_yangtze_blue_pixels_and_two_pixel_banks_survive (test_remake_terrain_art.CurrentMapTerrainArtTests.test_fu_and_extended_yangtze_blue_pixels_and_two_pixel_banks_survive) ... ok
+test_islands_contract_by_one_quarter_under_fixed_castles_and_access_roads (test_remake_terrain_art.CurrentMapTerrainArtTests.test_islands_contract_by_one_quarter_under_fixed_castles_and_access_roads) ... ok
+test_luzon_is_shifted_south_and_clipped_at_the_map_edge (test_remake_terrain_art.CurrentMapTerrainArtTests.test_luzon_is_shifted_south_and_clipped_at_the_map_edge) ... ok
+test_luzon_ridge_cores_reuse_the_existing_terrain_pixels (test_remake_terrain_art.CurrentMapTerrainArtTests.test_luzon_ridge_cores_reuse_the_existing_terrain_pixels) ... ok
+test_northeast_shorelines_and_city_sites_match_the_revised_terrain (test_remake_terrain_art.CurrentMapTerrainArtTests.test_northeast_shorelines_and_city_sites_match_the_revised_terrain) ... ok
+test_redrawn_coasts_round_the_rim_and_transition_at_native_resolution (test_remake_terrain_art.CurrentMapTerrainArtTests.test_redrawn_coasts_round_the_rim_and_transition_at_native_resolution) ... ok
+test_render_is_deterministic_and_preserves_all_115_city_positions (test_remake_terrain_art.CurrentMapTerrainArtTests.test_render_is_deterministic_and_preserves_all_115_city_positions) ... ok
+test_transparent_source_reconstructs_the_independently_pinned_approved_art (test_remake_terrain_art.CurrentMapTerrainArtTests.test_transparent_source_reconstructs_the_independently_pinned_approved_art) ... ok
+test_world_surface_rebuilds_land_and_sea_beneath_the_current_foreground (test_remake_terrain_art.CurrentMapTerrainArtTests.test_world_surface_rebuilds_land_and_sea_beneath_the_current_foreground) ... ok
+test_browser_default_and_explicit_initial_selection_are_both_respected (test_remake_default_scenario.DefaultScenarioTests.test_browser_default_and_explicit_initial_selection_are_both_respected) ... ok
+test_explicit_start_and_partial_catalogs_never_depend_on_list_order (test_remake_default_scenario.DefaultScenarioTests.test_explicit_start_and_partial_catalogs_never_depend_on_list_order) ... ok
+test_first_menu_chooses_yellow_turban_independently_of_catalog_order (test_remake_default_scenario.DefaultScenarioTests.test_first_menu_chooses_yellow_turban_independently_of_catalog_order) ... ok
+test_manual_scenario_new_and_signed_load_keep_the_selected_campaign (test_remake_default_scenario.DefaultScenarioTests.test_manual_scenario_new_and_signed_load_keep_the_selected_campaign) ... ok
+test_release_fails_clearly_when_the_required_default_is_missing (test_remake_default_scenario.StaticDefaultManifestTests.test_release_fails_clearly_when_the_required_default_is_missing) ... ok
+test_release_selects184_instead_of_the_last_manifest_entry (test_remake_default_scenario.StaticDefaultManifestTests.test_release_selects184_instead_of_the_last_manifest_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 44.907s
+
+OK
+...............................................................................observation: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+..........................................................
+----------------------------------------------------------------------
+Ran 137 tests in 52.964s
+
+OK
+test_applied_pixels_are_the_retained_native_art_without_blending (test_remake_terrain_art.CurrentMapTerrainArtTests.test_applied_pixels_are_the_retained_native_art_without_blending) ... ok
+test_check_rejects_a_stale_pinned_source_without_reading_or_writing_other_files (test_remake_terrain_art.CurrentMapTerrainArtTests.test_check_rejects_a_stale_pinned_source_without_reading_or_writing_other_files) ... ok
+test_current_base_is_exact_outside_the_art_delta_and_inside_all_protection (test_remake_terrain_art.CurrentMapTerrainArtTests.test_current_base_is_exact_outside_the_art_delta_and_inside_all_protection) ... ok
+test_existing_water_banks_and_current_road_repairs_survive_the_art_crop (test_remake_terrain_art.CurrentMapTerrainArtTests.test_existing_water_banks_and_current_road_repairs_survive_the_art_crop) ... ok
+test_fu_and_extended_yangtze_blue_pixels_and_two_pixel_banks_survive (test_remake_terrain_art.CurrentMapTerrainArtTests.test_fu_and_extended_yangtze_blue_pixels_and_two_pixel_banks_survive) ... ok
+test_islands_contract_by_one_quarter_under_fixed_castles_and_access_roads (test_remake_terrain_art.CurrentMapTerrainArtTests.test_islands_contract_by_one_quarter_under_fixed_castles_and_access_roads) ... ok
+test_luzon_is_shifted_south_and_clipped_at_the_map_edge (test_remake_terrain_art.CurrentMapTerrainArtTests.test_luzon_is_shifted_south_and_clipped_at_the_map_edge) ... ok
+test_luzon_ridge_cores_reuse_the_existing_terrain_pixels (test_remake_terrain_art.CurrentMapTerrainArtTests.test_luzon_ridge_cores_reuse_the_existing_terrain_pixels) ... ok
+test_northeast_shorelines_and_city_sites_match_the_revised_terrain (test_remake_terrain_art.CurrentMapTerrainArtTests.test_northeast_shorelines_and_city_sites_match_the_revised_terrain) ... ok
+test_redrawn_coasts_round_the_rim_and_transition_at_native_resolution (test_remake_terrain_art.CurrentMapTerrainArtTests.test_redrawn_coasts_round_the_rim_and_transition_at_native_resolution) ... ok
+test_render_is_deterministic_and_preserves_all_115_city_positions (test_remake_terrain_art.CurrentMapTerrainArtTests.test_render_is_deterministic_and_preserves_all_115_city_positions) ... ok
+test_transparent_source_reconstructs_the_independently_pinned_approved_art (test_remake_terrain_art.CurrentMapTerrainArtTests.test_transparent_source_reconstructs_the_independently_pinned_approved_art) ... ok
+test_world_surface_rebuilds_land_and_sea_beneath_the_current_foreground (test_remake_terrain_art.CurrentMapTerrainArtTests.test_world_surface_rebuilds_land_and_sea_beneath_the_current_foreground) ... ok
+test_browser_default_and_explicit_initial_selection_are_both_respected (test_remake_default_scenario.DefaultScenarioTests.test_browser_default_and_explicit_initial_selection_are_both_respected) ... ok
+test_explicit_start_and_partial_catalogs_never_depend_on_list_order (test_remake_default_scenario.DefaultScenarioTests.test_explicit_start_and_partial_catalogs_never_depend_on_list_order) ... ok
+test_first_menu_chooses_yellow_turban_independently_of_catalog_order (test_remake_default_scenario.DefaultScenarioTests.test_first_menu_chooses_yellow_turban_independently_of_catalog_order) ... ok
+test_manual_scenario_new_and_signed_load_keep_the_selected_campaign (test_remake_default_scenario.DefaultScenarioTests.test_manual_scenario_new_and_signed_load_keep_the_selected_campaign) ... ok
+test_release_fails_clearly_when_the_required_default_is_missing (test_remake_default_scenario.StaticDefaultManifestTests.test_release_fails_clearly_when_the_required_default_is_missing) ... ok
+test_release_selects184_instead_of_the_last_manifest_entry (test_remake_default_scenario.StaticDefaultManifestTests.test_release_selects184_instead_of_the_last_manifest_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 51.274s
+
+OK
+...............................................................................observation: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+..........................................................
+----------------------------------------------------------------------
+Ran 137 tests in 48.625s
+
+OK

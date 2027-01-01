@@ -1,0 +1,64 @@
+{
+  "main": "acd27f0cd24091e7b1e06c92305900ce8134afe5",
+  "files": [
+    ".github/workflows/web-checks.yml",
+    "tests/test_remake_ci_shards.py",
+    "tools/browser-tests/full-case-durations.json",
+    "tools/campaign-soak/ci.py",
+    "tools/ci/campaign-durations.json",
+    "tools/ci/run_campaign_tests.py"
+  ],
+  "baseline": {
+    "arm": "A",
+    "commit": "428119b72925af01d7e86c2fdcb63ec2b18cf60e",
+    "tree": "34f09192cb82e53d9574f06c9b93af4fce21dc79",
+    "run": "53137526802",
+    "seconds": {
+      "soak_runner": 1349.0,
+      "resupply_checkout": 179.0,
+      "elapsed": 1454.0,
+      "runner": 15803.0,
+      "browser": 7506.0,
+      "campaign": 5713.0,
+      "browser_steps": 7169.0,
+      "campaign_steps": 5005.0,
+      "checkouts": 1188.0,
+      "downloads": 126.0,
+      "web_build_finish": 196.0,
+      "campaign_checkout": 596.0,
+      "browser_finish": 1440.0,
+      "campaign_finish": 1290.0
+    },
+    "tests": {
+      "python": 3270,
+      "rust": 3270
+    }
+  },
+  "validation": {
+    "arm": "B",
+    "commit": "74271cca99ce0c94ce13e8e51998d2e6053e1a55",
+    "tree": "67e8c9e1db408c776b491852cd1ed7f30fa69136",
+    "run": "53141791616",
+    "seconds": {
+      "soak_runner": 1460.0,
+      "resupply_checkout": 18.0,
+      "elapsed": 1165.0,
+      "runner": 15388.0,
+      "browser": 7599.0,
+      "campaign": 5037.0,
+      "browser_steps": 7266.0,
+      "campaign_steps": 4277.0,
+      "checkouts": 1008.0,
+      "downloads": 105.0,
+      "web_build_finish": 211.0,
+      "campaign_checkout": 627.0,
+      "browser_finish": 1149.0,
+      "campaign_finish": 1034.0
+    },
+    "tests": {
+      "python": 3271,
+      "rust": 3271
+    }
+  },
+  "identical_prior_coverage_and_replays": true
+}
