@@ -8,6 +8,7 @@
 mod forecast;
 mod fronts;
 mod hazards;
+mod parallel;
 mod paths;
 mod supply_forest;
 mod supply_weather;
@@ -253,6 +254,7 @@ fn execute(request: &Value) -> Result<Value> {
         "restore_route_legs" => restore_route_legs(request),
         "path" => paths::path(context(request)?.as_ref(), request),
         "strategic_routes" => paths::strategic_routes(context(request)?.as_ref(), request),
+        "survey_paths" => tactical::survey_paths(request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
         "supply_fronts" => fronts::batch(request),

@@ -77,7 +77,7 @@
     reject:error=>{cleanup();reject(error);}
    });
    signal?.addEventListener('abort',abort,{once:true});
-   try{target.postMessage({type:'request',id,...request,...(typeof request.view_cache==='string'?{accept_utf8:true}:{})});}catch{abort();}
+   try{target.postMessage({type:'request',id,...request,...(typeof request.view_cache==='string'?{accept_utf8:true,packed_previews:true}:{})});}catch{abort();}
   });
  }
  function listenActive(target,token){

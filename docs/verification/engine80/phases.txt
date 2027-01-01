@@ -1,0 +1,78 @@
+## battle
+........................................................................
+----------------------------------------------------------------------
+Ran 72 tests in 10.245s
+
+OK
+## wasm1
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+## cargo
+test parallel::tests::uneven_batches_keep_input_and_error_order ... ok
+test paths::supply_graph_tests::destination_queries_reuse_only_an_identical_graph ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+## clippy
+Checking march-core v0.1.0 (<project>/crates/march-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+## rustcheck
+Finished `release` profile [optimized] target(s) in 0.12s
+    Finished `release` profile [optimized] target(s) in 0.05s
+{"native": "<project>/build/march-core/libmarch_core.dylib", "wasm_bytes": 504445, "sha256": "4052107149f29ecfb1a28e844904f22151c1a92977fd0e4d0f932cca1eafb04a"}
+## rules
+................................................................................................
+----------------------------------------------------------------------
+Ran 96 tests in 92.682s
+
+OK
+## js6
+browser_boot
+Browser worker boot: fresh manifest, reusable SHA URLs, actual running version, canonical boundaries, verified parallel startup, bounded retries/streams/LRU and unchanged dispatch passed
+
+browser_client
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and guarded observer and player AI recovery passed
+
+browser_scope
+browser scopes: all 86 cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+
+browser_snapshot
+✔ browser save inspection reads new bytes every time and preserves the full JSON (3.395208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6.523041
+
+browser_timings
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+
+view_cache
+View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed
+
+map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map SVG: wheel and pinch batching, tap, release and cancellation passed
+
+map_cache
+Map storage: scoped GET, shared fetch, independent streams, digest validation, quotas, private responses and eviction passed
+
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+
+map_texture
+Terrain textures: bounded decoded set, next tile reused, order and season preserved
+
+map_survey
+openings 30 seats 6580 owner changes 60 sections 330 strokes 352
+
+map_delivery
+CDN map and character paths, bounded remote texture admission and local fallback OK
+b627cedcb60f413cc443a391dc1abf13c743a8b0ebc321a649471a5f7604b185 build/march-core/libmarch_core.dylib
+303d337e1824937c44c4ab8c7e71df97f2b840dd4ca8ec00cd43b0b6748128eb build/engine80/base/build/march-core/libmarch_core.dylib

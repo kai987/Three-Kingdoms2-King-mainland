@@ -58,8 +58,15 @@ def season(kind, month, elevation):
     return 100
 
 
-@lru_cache(maxsize=8192)
 def physical(key, reverse, month):
+    # season() has three distinct regimes. Only the static terrain
+    # integral is shared; weather, hazards and formation remain live.
+    period = 1 if month in (12, 1, 2) else 6 if 6 <= month <= 8 else 4
+    return _physical(key, reverse, period)
+
+
+@lru_cache(maxsize=8192)
+def _physical(key, reverse, month):
     from .terrain_tables import ROADS
     from . import bohai_survey
     if key in bohai_survey.TERRAIN:
@@ -82,6 +89,10 @@ def physical(key, reverse, month):
         item[0] += metres
         item[1] += metres*100000/rate
     return tuple((kind,*v) for kind,v in totals.items())
+
+
+physical.cache_clear = _physical.cache_clear
+physical.cache_info = _physical.cache_info
 
 
 def price(data, raw, leg, month, profile):

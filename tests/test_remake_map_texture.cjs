@@ -13,7 +13,8 @@ const gl=new Proxy({
   bound.url=args.at(-1).url;
   live.add(bound);peak=Math.max(peak,live.size);
  },
- drawArrays:()=>drawn.push(bound.url)
+ drawArrays:()=>drawn.push(bound.url),
+ drawArraysInstanced:(_mode,_start,_vertices,count)=>drawn.push([bound.url,count])
 },{get:(target,key)=>target[key]??(()=>{})});
 class OffscreenCanvas{
  addEventListener(){}
@@ -48,5 +49,10 @@ async function pass(id,season){
  assert.equal(await pass(3,'spring'),4,'no stale winter images');
  assert.equal(fetches,8);
  assert.equal(peak,2);
+ drawn.length=0;
+ const items=Array.from({length:69},(_,i)=>({url:i===67?'b':'a',x:i,y:0,width:1,height:1,alpha:i===66?.5:1}));
+ await worker.onmessage({data:{id:4,rect:{x:0,y:0,width:800,height:1600},scale:1,dpr:3,
+  layers:[{name:'ports',items}]}});
+ assert.deepEqual(drawn,[['a',64],['a',2],['a',1],['b',1],['a',1]],'stable alpha and icon order across batches');
  console.log('Terrain textures: bounded decoded set, next tile reused, order and season preserved');
 })().catch(e=>{console.error(e);process.exitCode=1});

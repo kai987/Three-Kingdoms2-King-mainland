@@ -224,9 +224,15 @@ def search(game,state,target,graph):
 
 
 def cost(path,amount,market):
-    days = sum(e.days for e in path) + (1 if market else 2)
-    fee = ceil(amount*sum(e.mileage for e in path)) + sum(e.booking for e in path) + int(not market)
-    return ceil(days),fee
+    # Same exact ticks as search(). Only the total may round up, including
+    # unusual speeds represented by fractional ticks and half cargo units.
+    days = mileage = booking = 0
+    for edge in path:
+        days += _units(edge.days, DAY_UNITS)
+        mileage += _units(edge.mileage, FEE_UNITS)
+        booking += edge.booking
+    fee = -(-mileage*amount // FEE_UNITS) + booking + int(not market)
+    return -(-days // DAY_UNITS) + (1 if market else 2), fee
 
 
 def schedule(path,market):

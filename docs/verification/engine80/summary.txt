@@ -1,0 +1,19 @@
+identical layers 20
+battle 2.2 → 0.7 ms (-69.65%)
+native 99 736.5 → 727.7 ms (-1.21%) AI 472.4 → 453.3 ms (-4.05%)
+native 180 729.4 → 711.1 ms (-2.52%) AI 471.3 → 451.7 ms (-4.16%)
+native average 733.0 → 719.4 ms (-1.86%)
+desktop 99 1883.8 → 1832.7 ms (-2.72%) AI 975.1 → 935.0 ms (-4.11%) helper 18 / 18
+desktop 180 1920.5 → 1860.3 ms (-3.14%) AI 938.9 → 902.2 ms (-3.91%) helper 0 / 0
+desktop average 1902.1 → 1846.5 ms (-2.93%) 957.0 → 918.6 ms (-4.01%)
+touch 99 1870.5 → 1785.8 ms (-4.53%) AI 970.5 → 927.2 ms (-4.46%) helper 18 / 18
+touch 180 1900.3 → 1829.5 ms (-3.73%) AI 916.3 → 892.2 ms (-2.62%) helper 0 / 0
+touch average 1885.4 → 1807.6 ms (-4.13%) 943.4 → 909.7 ms (-3.57%)
+fallback/desktop 99 2106.2 → 2057.9 ms (-2.29%) AI 1147.4 → 1121.4 ms (-2.26%) helper 0 / 1
+1440 P95 [16.700000000000728, 16.799999999999272] FPS [60, 60] main ms [190.70700000000002, 198.14700000000002]
+390 P95 [16.799999999999272, 16.799999999999272] FPS [60, 60.007600962788715] main ms [207.079, 205.83700000000005]
+2560 start, map 4010.2 → 4000.0 ms (-0.25%) 4377.7 → 4344.8 ms (-0.75%)
+440 start, map 3955.3 → 3976.1 ms (+0.53%) 4249.3 → 4264.6 ms (+0.36%)
+scenes 4
+WebKit static control scene exit 1 responses 3 GET 2
+WebKit static candidate scene exit 1 responses 4 GET 3

@@ -5,7 +5,7 @@ provisions and troop strength are deliberately read at the crossing.
 """
 from . import grain_rotation
 from functools import lru_cache
-from math import cos, hypot, radians
+from math import cos, floor, hypot, radians
 
 from . import logistics_rules, seismic_belts, winter_travel
 
@@ -27,6 +27,12 @@ def survey(catalog):
     # to one nearest port, and keep its closest approach only once per leg.
     coords = catalog.data['city_coordinates']
     ports = {k: coords[k] for k in catalog.seismic_waterways[0] if k in coords}
+    # A contact must be strictly within 1.1 degrees of latitude. Build
+    # candidate bands once; keep the exact test and distance/key tie break.
+    bands = {}
+    for key, (a, b) in ports.items():
+        for band in range(floor(b-1.1), floor(b+1.1)+1):
+            bands.setdefault(band, []).append((key, a, b))
     result = {}
     for route in (*catalog.data.get('sea_routes', ()), *catalog.data.get('exploration_routes', ())):
         if route['mode'] != 'sea':
@@ -41,7 +47,7 @@ def survey(catalog):
                 lon, lat = x+(xx-x)*i/count, y+(yy-y)*i/count
                 scale = cos(radians(lat))
                 km, key = min(((111.195*hypot((a-lon)*scale,b-lat), k)
-                               for k,(a,b) in ports.items() if abs(b-lat)<1.1 and abs(a-lon)<2),
+                               for k,a,b in bands.get(floor(lat), ()) if abs(b-lat)<1.1 and abs(a-lon)<2),
                               default=(float('inf'), None))
                 if km <= RADIUS_KM and (key not in closest or km < closest[key][0]):
                     closest[key] = km, distance+length*i/count

@@ -126,6 +126,11 @@
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict,touchedRealm;
   const now=()=>win.performance.now();
+  // A burst may contain several wheel or pinch updates before the next
+  // frame. The first sample reads layout. Keep every subsequent world
+  // delta, refreshing bounds at the next frame or camera reset.
+  let frameBounds=null;
+  const inputRect=()=>batchZoom?(frameBounds??=rect()):rect();
   const layers=batchZoom?root?.GameMapLayers?.mount(svg,()=>{
    if(!destroyed&&lastScale)root.GameMapLandscape?.detail(svg,lastScale);
   }):null;
@@ -151,14 +156,14 @@
   function cancelFrame(){
    if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
-   wheelEvents=0;motion?.reset();
+   frameBounds=null;wheelEvents=0;motion?.reset();
   }
   function requestPaint(){
    if(!win.requestAnimationFrame||(!batchZoom&&!motion?.active())){paint();return;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
    if(batchZoom&&!pointers.size)wheelEvents++;
    if(frame===null)frame=win.requestAnimationFrame(()=>{
-    frame=null;
+    frame=null;frameBounds=null;
     // Reuse the last complete frame from the first wheel tick. Commit
     // coalesced jumps immediately unless a gesture is already in progress.
     const wheel=batchZoom&&!pointers.size;
@@ -196,7 +201,7 @@
    if(e.pointerType!=='touch'&&e.button!==0)return;
    // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
    // the district below the fingertip, but commit only after gesture checks.
-   const pick=e.pointerType==='touch'&&(actions.realm||svg.hasAttribute?.('data-districts'))?
+   const pick=!pointers.size&&e.pointerType==='touch'&&(actions.realm||svg.hasAttribute?.('data-districts'))?
     svg.ownerDocument.elementFromPoint(e.clientX,e.clientY):null;
    touchedDistrict=pick?.dataset?.districtHit||pick?.dataset?.district;
    touchedRealm=actions.realm&&pick?.closest?.('.selectable-realm')?.dataset;
@@ -208,7 +213,7 @@
    const p=pointers.get(e.pointerId);if(!p)return;
    p.current={x:e.clientX,y:e.clientY};
    if(pointers.size>=2){
-    const[a,b]=[...pointers.values()],center=local({x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2});
+    const[a,b]=[...pointers.values()],center=local({x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2},inputRect());
     const distance=Math.max(1,Math.hypot(a.current.x-b.current.x,a.current.y-b.current.y));
     camera.zoomAt(pinch.zoom*distance/pinch.distance,center.x,center.y,pinch.anchor);e.preventDefault();requestPaint();return;
    }
@@ -253,10 +258,11 @@
    camera.zoomAt(camera.zoom*factor,p.x,p.y);if(defer)requestPaint();else paint();
   }
   function wheel(e){
-   e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
+   e.preventDefault();const r=inputRect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
    zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true,r);
   }
   function resizeCamera(){
+   frameBounds=null;
    const moving=!!motion?.rect();
    if(moving)cancelFrame();
    const r=rect();

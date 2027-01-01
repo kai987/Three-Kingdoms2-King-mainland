@@ -74,6 +74,20 @@ assert.deepEqual(sharedCache.hydrate({...switchPacket,scenarios_token:updatedTok
  expected({...otherFixed,scenarios:updatedScenarios},otherView,newRoutes));
 sharedCache.clear();assert.equal(sharedCache.token(true),'scenarios-v1||');
 assert.deepEqual(sharedCache.hydrate(packet(token,quote,state,fixed)),expected(fixed,state,routes));
+const previews=create();
+const packed={...packet(token,quote,state,scenarioSpecific),scenarios_token:scenariosToken,
+ packed_scenarios:{schema:'tk2-scenario-previews-v1',shared:[{field:'river_routes',value:[{id:17}]}],
+  rows:[1,2].map(id=>({values:{id},refs:{river_routes:0}}))}};
+const entries=previews.hydrate(packed).catalog.scenarios;
+assert.equal(typeof Object.getOwnPropertyDescriptor(entries[0],'river_routes').get,'function');
+entries[0].river_routes[0].id=18;
+assert.equal(entries[1].river_routes[0].id,17);
+const fresh=previews.hydrate(switchPacket).catalog.scenarios;
+fresh[0].river_routes=[];
+assert.deepEqual(JSON.parse(JSON.stringify(fresh)),[{id:1,river_routes:[]},{id:2,river_routes:[{id:17}]}]);
+packed.packed_scenarios.rows[0].refs.river_routes=1;
+assert.throws(()=>previews.hydrate(packed),/Invalid scenario field/);
+assert.equal(previews.hydrate(switchPacket).catalog.scenarios[0].river_routes[0].id,17);
 console.log('View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed');
 
 const signedCache=create();

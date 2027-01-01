@@ -15,6 +15,31 @@
   }
   return ()=>JSON.parse(text);
  }
+ // Shared geometry is large. Most turns only need titles and dates.
+ // Give every view and every scenario its own writable value on first
+ // use, including when assigned before the original field is read.
+ function packedSnapshot(packed){
+  if(packed?.schema!=='tk2-scenario-previews-v1'||!Array.isArray(packed.rows)||
+     !Array.isArray(packed.shared))throw Error('Invalid packed scenarios');
+  const tables=packed.shared.map(t=>scenarioSnapshot(t.value));
+  const rows=scenarioSnapshot(packed.rows.map(r=>r.values));
+  const links=packed.rows.map(({values,refs})=>Object.entries(refs).map(([key,index])=>{
+   if(!Number.isSafeInteger(index)||packed.shared[index]?.field!==key||
+      Object.hasOwn(values,key)||key==='__proto__')throw Error('Invalid scenario field');
+   return [key,tables[index]];
+  }));
+  return ()=>{
+   const scenarios=rows();
+   scenarios.forEach((row,i)=>{
+    for(const [key,read] of links[i]){
+     const set=value=>Object.defineProperty(row,key,{enumerable:true,configurable:true,writable:true,value});
+     Object.defineProperty(row,key,{enumerable:true,configurable:true,set,
+      get(){const value=read();set(value);return value;}});
+    }
+   });
+   return scenarios;
+  };
+ }
  function create(){
   const catalogs=new Map();let current='',routeCache=null,scenarioCache=null;
   function hydrate(value){
@@ -40,7 +65,9 @@
    let sharedScenarios=scenarioCache;
    if(scenarioToken!==undefined){
     if(typeof scenarioToken!=='string'||!(/^[a-f0-9]{64}$/).test(scenarioToken))throw Error('Invalid scenarios token');
-    if(Object.hasOwn(value,'shared_scenarios')){
+    if(Object.hasOwn(value,'packed_scenarios')){
+     sharedScenarios={token:scenarioToken,read:packedSnapshot(value.packed_scenarios)};
+    }else if(Object.hasOwn(value,'shared_scenarios')){
      if(!Array.isArray(value.shared_scenarios))throw Error('Invalid shared scenarios');
      sharedScenarios={token:scenarioToken,read:scenarioSnapshot(value.shared_scenarios)};
     }

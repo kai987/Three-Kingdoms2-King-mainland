@@ -1,0 +1,66 @@
+{
+  "url": "http://127.0.0.1:19183/control/",
+  "results": [
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mobile": true,
+      "disable": false,
+      "responses": [
+        {
+          "path": "/control/assets/map-426/atlas1/winter/expanded.webp",
+          "type": "image",
+          "sw": true,
+          "status": 200,
+          "time": 1798817765436
+        },
+        {
+          "path": "/control/assets/map-426/atlas2/expanded.webp",
+          "type": "image",
+          "sw": true,
+          "status": 200,
+          "time": 1798817766672
+        },
+        {
+          "path": "/control/assets/map-426/atlas2/expanded.webp",
+          "type": "image",
+          "sw": true,
+          "status": 200,
+          "time": 1798817768850
+        }
+      ],
+      "viewport": [
+        378,
+        286,
+        2
+      ],
+      "theme": "oil",
+      "cities": 142,
+      "gl": true,
+      "layers": [
+        "terrain",
+        "border",
+        "road-trunk",
+        "water",
+        "ports"
+      ],
+      "originalOverview": true,
+      "aligned": true,
+      "tap": "henan",
+      "overviews": [
+        "/control/assets/map-426/atlas1/winter/expanded.webp",
+        "/control/assets/map-426/atlas2/expanded.webp",
+        "/control/assets/map-426/atlas2/expanded.webp"
+      ],
+      "resources": []
+    }
+  ],
+  "errors": [],
+  "exit": 1,
+  "error": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "",
+    "2 !== 3",
+    ""
+  ]
+}

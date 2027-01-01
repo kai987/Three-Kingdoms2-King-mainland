@@ -158,21 +158,35 @@ def space(p,city,g,holds):
     return ind.room(p,city.id,g,holds)
 
 
+_WEIGHTS = {'heavy': F(3, 2), 'light': F(1, 2)}
+
+
 def paths(game,state,buyer,a,b,good,amount,*,back=False):
     net = graph(game,state,buyer,good)
     all_paths = roads.search(game,state,b,net).get(a,())
-    weight = {'heavy':F(3,2),'light':F(1,2)}.get(net.profile,1)
+    if not all_paths:
+        return []
+    # The transit graph and privileges belong to one read-only market
+    # inquiry. Different goods can use the same class and cargo weight.
+    memo = ag.batch_cache(game, state)
+    key = ('cargo_quotes', buyer, a, b, net.profile, amount)
+    if key in memo:
+        result = memo[key]
+        return list(result[:1] if back else result)
+    load = amount * _WEIGHTS.get(net.profile, 1)
     options = []
     for path in all_paths:
         fair = roads.privileged(state,path[0])
-        days,fee = roads.cost(path,amount*weight,fair)
+        days,fee = roads.cost(path,load,fair)
         if days<=roads.MAX_DAYS and fee<=roads.MAX_COST:
             options.append((fee,days,path,fair))
     if not options:
+        memo[key] = ()
         return []
     low = min(options)
     early = min(options,key=lambda v:(v[1],v[0],v[2]))
-    return [low] if back or low==early else [low,early]
+    memo[key] = (low,) if low==early else (low,early)
+    return list(memo[key][:1] if back else memo[key])
 
 
 def consignment(path,good,amount):

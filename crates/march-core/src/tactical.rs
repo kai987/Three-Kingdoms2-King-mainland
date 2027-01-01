@@ -87,18 +87,12 @@ fn neighbors(cell: usize, width: usize, size: usize) -> impl Iterator<Item = usi
     .flatten()
 }
 
-fn movement(
+fn field_paths(
     board: &Board,
     occupied: &[bool],
-    actor: &Unit,
-    enemies: &[Unit],
-    ranks: &[usize],
-    outgoing: &[f64],
-) -> Vec<Value> {
-    let mut rows = Vec::new();
-    let (Some(source), Some(costs)) = (actor.cell, actor.costs) else {
-        return rows;
-    };
+    source: usize,
+    costs: [usize; 6],
+) -> (Vec<usize>, Vec<usize>) {
     let mut distance = vec![usize::MAX; occupied.len()];
     let mut previous = vec![source; occupied.len()];
     distance[source] = 0;
@@ -119,6 +113,79 @@ fn movement(
             }
         }
     }
+    (distance, previous)
+}
+
+// Survey battles have additional flank, service and garrison rules. Send
+// only each goal's exact cost and last affordable step back to the scorer.
+#[derive(Deserialize)]
+struct Survey {
+    board: Board,
+    blocked: Vec<usize>,
+    actors: Vec<(usize, [usize; 6])>,
+    goals: Vec<usize>,
+}
+
+fn survey_actor(s: &Survey, blocked: &[bool], source: usize, costs: [usize; 6]) -> Value {
+    let (distance, previous) = field_paths(&s.board, blocked, source, costs);
+    Value::Array(
+        s.goals
+            .iter()
+            .map(|&goal| {
+                if distance[goal] == usize::MAX {
+                    return Value::Null;
+                }
+                let mut to = goal;
+                while distance[to] > s.board.points {
+                    to = previous[to];
+                }
+                json!([distance[goal], to, distance[to]])
+            })
+            .collect(),
+    )
+}
+
+pub(crate) fn survey_paths(request: &Value) -> Result<Value> {
+    let mut s = Survey::deserialize(request).map_err(|e| e.to_string())?;
+    let board = &s.board;
+    let n = board.tiles.len();
+    if board.width != 31
+        || n != 31 * 19
+        || board.tiles.iter().any(|&v| v >= 6)
+        || board.camp.is_some_and(|c| c >= n)
+        || s.actors.len() > MAX_BATTLE_OFFICERS
+        || s.goals.len() > n
+        || s.blocked.iter().chain(&s.goals).any(|&x| x >= n)
+        || s.actors
+            .iter()
+            .any(|(x, costs)| *x >= n || costs.iter().any(|v| !(1..=255).contains(v)))
+    {
+        return Err("Invalid survey field".into());
+    }
+    let mut blocked = vec![false; n];
+    for &cell in &s.blocked {
+        blocked[cell] = true;
+    }
+    let actors = std::mem::take(&mut s.actors);
+    let grid = std::sync::Arc::new((s, blocked));
+    crate::parallel::ordered(actors, 6, move |(source, costs)| {
+        Ok(survey_actor(&grid.0, &grid.1, source, costs))
+    })
+}
+
+fn movement(
+    board: &Board,
+    occupied: &[bool],
+    actor: &Unit,
+    enemies: &[Unit],
+    ranks: &[usize],
+    outgoing: &[f64],
+) -> Vec<Value> {
+    let mut rows = Vec::new();
+    let (Some(source), Some(costs)) = (actor.cell, actor.costs) else {
+        return rows;
+    };
+    let (distance, previous) = field_paths(board, occupied, source, costs);
     let affordable = |mut goal: usize| {
         if distance[goal] == usize::MAX {
             return None;

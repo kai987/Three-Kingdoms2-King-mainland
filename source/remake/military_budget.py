@@ -170,6 +170,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
                 roster_memo[key] = _staffed_budget(state, city, absent, ruler, staff)
             staffed = roster_memo[key]
         active, has_buyer, wage_gold, wage_grain = staffed
+        if dependencies is not None:
+            dependencies.garrisons[key] = active
         if stationed is not None:
             active = stationed.get(key, 0)
         if memo is not None or dependencies is not None:

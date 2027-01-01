@@ -1,0 +1,53 @@
+
+browser_boot
+Browser worker boot: fresh manifest, reusable SHA URLs, actual running version, canonical boundaries, verified parallel startup, bounded retries/streams/LRU and unchanged dispatch passed
+
+browser_client
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and guarded observer and player AI recovery passed
+
+browser_scope
+browser scopes: all 86 cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+
+browser_snapshot
+✔ browser save inspection reads new bytes every time and preserves the full JSON (4.871458ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.848292
+
+browser_timings
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+
+view_cache
+View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed
+
+map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map SVG: wheel and pinch batching, tap, release and cancellation passed
+
+map_cache
+Map storage: scoped GET, shared fetch, independent streams, digest validation, quotas, private responses and eviction passed
+
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+
+map_texture
+Terrain textures: bounded decoded set, next tile reused, order and season preserved
+
+map_survey
+openings 30 seats 6580 owner changes 60 sections 330 strokes 352
+
+map_delivery
+CDN map and character paths, bounded remote texture admission and local fallback OK
+..............................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 254 tests in 173.398s
+
+OK
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

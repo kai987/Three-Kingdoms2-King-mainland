@@ -4,7 +4,7 @@
  if(typeof module==='object'&&module.exports){module.exports=require('./march-abi.js');return;}
  importScripts('march-abi.js');
  const {createJsonClient}=root.Tk2MarchABI;
- let core=null,serial=Promise.resolve();
+ let core=null,serial=Promise.resolve(),batch=null;
  async function load(){
   if(!core)core=(async()=>{
    const response=await fetch(typeof location==='object'?new URL('wasm/march_core.wasm',location.href).href:'/wasm/march_core.wasm');
@@ -15,7 +15,16 @@
   return core;
  }
  root.onmessage=event=>{
-  const {id,request}=event.data||{};
+  const {id,request,raw}=event.data||{};
+  if(typeof raw==='string'){
+   serial=serial.then(async()=>{
+    try{
+     if(!batch)batch=root.Tk2MarchABI.createRawClient(await WebAssembly.instantiate(event.data.module,{}));
+     root.postMessage({id,raw:batch(raw)});
+    }catch{root.postMessage({id,raw:''});}
+   });
+   return;
+  }
   // The raw ABI result length belongs to one call. Keep calls serial even when
   // several route dialogs request previews while a batch is being prepared.
   serial=serial.then(async()=>{

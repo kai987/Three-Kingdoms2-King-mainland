@@ -48,7 +48,7 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
 (async()=>{
  const projection=Buffer.from(JSON.stringify({transport:'tk2-view-v1',view:{revision:0,game:null},static_catalog:{}}));
  const state={type:'request',path:'/api/state',method:'GET',body:null,view_cache:'scenarios-v1||',accept_utf8:true,shared_rows:true};
- for(const mode of ['first','load','corrupt']){
+ for(const mode of ['first','packed','load','corrupt']){
   const url='runtime/opening-view.json.gz';
   let hashed=false;
   const crypto={subtle:{async digest(algorithm,data){
@@ -62,10 +62,14 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
   await until(()=>f.requests.length===6&&hashed);await flush();
   f.releaseRuntime();await f.boot;
   if(mode==='load')f.self.onmessage({data:{...state,id:1,path:'/api/load',method:'POST',body:'{}'}});
-  for(const id of [2,3])f.self.onmessage({data:{...state,id}});
+  for(const id of [2,3])f.self.onmessage({data:{...state,id,packed_previews:mode==='packed'}});
   await until(()=>f.messages.some(row=>row.id===3));
   const read=id=>JSON.parse(new TextDecoder().decode(f.messages.find(row=>row.id===id).body));
-  if(mode==='first'){
+  if(mode==='packed'){
+   assert.deepEqual(read(2).packed_scenarios.shared,[{field:'world',value:[7]}]);
+   assert.equal(read(2).shared_scenarios,undefined);
+   assert.equal(f.compactDispatches.length,1);
+  }else if(mode==='first'){
    assert.deepEqual(read(2).shared_scenarios,[{id:'first',world:[7]}]);
    assert.equal(f.compactDispatches.length,1);
   }else assert.equal(read(2).revision,mode==='load'?2:1);
