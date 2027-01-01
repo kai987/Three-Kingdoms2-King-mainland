@@ -29,7 +29,9 @@
 
 [逐幀結果](performance.md)的自然操作組在前後兩版都未重現原截圖黑塊。故障注入組能讓舊版顯示偏移的圖層，修正版已擋下。這能驗證防護，原裝置合成器是否有其他問題仍未知。Chromium 觸控測試模擬手機尺寸和 DPR，未量測實體手機。4K 項為 3840×2160 實體像素的瀏覽器視口，包含操作面板。WebKit 桌面連續滾輪的中位間隔仍達 219.5 毫秒，兩版都有卡頓。Chromium 縮放也有長幀。所有配對中位數均未超過預設 15% 退步複核線。
 
-首次家譜回歸有兩項舊斷言失敗，分別為女性總數 79 增至 85、赤壁孫權家新增袁夫人。校正後重跑。初期試排曾納入備選虞氏，已依上輪名單改回蔡氏並重跑全部開局。逐幀比較在名冊調整前以舊檔進行，載入的舊名冊和地圖程式不變。最終建置再跑錯位注入、字牌、投影與瀏覽器操作驗收。三次建置的內容摘要分別為 browser.json 的 build0、prebuild 及 build1。未提交存檔或包含完整存檔內容的資料。
+最終建置另做了 [WebKit 的 iPhone 13 視口補測](webkit.json)。這組用合成的雙指指標事件逐幀往返三輪，每版各 96 個間隔。地圖從 3 倍到 10.2 倍再回到 3 倍，P50 由 227 到 233 毫秒，P95 由 315 到 339 毫秒。未見越界或底圖節點消失，沒有頁面錯誤。這組與 Chromium 的輸入及採樣方式不同，不宜橫向比較。另以測試攔截暫時放寬無 GPU 時的雙指預覽條件，提交鏡頭的峰值只有 7.98 倍，未通過 9 倍門檻，且 P95 升到 454 毫秒。保留 trial 原始記錄，未採用該改動。
+
+首次家譜回歸有兩項舊斷言失敗，分別為女性總數 79 增至 85、赤壁孫權家新增袁夫人。校正後重跑。[第一次遠端驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53192499578/job/164721005338)在策略測試遇到 63 與 58 的差異。五位新增人物具有可入戰役的婚姻，蔡氏的丈夫僅在史實家譜出現。現已逐對驗證婚期、雙向索引及家譜專屬例外。初期試排曾納入備選虞氏，已依上輪名單改回蔡氏並重跑全部開局。逐幀比較在名冊調整前以舊檔進行，載入的舊名冊和地圖程式不變。最終建置再跑錯位注入、字牌、投影與瀏覽器操作驗收。三次建置的內容摘要分別為 browser.json 的 build0、prebuild 及 build1。未提交存檔或包含完整存檔內容的資料。
 
 ## 重算
 
@@ -45,7 +47,8 @@ python3 tools/kin37/build.py && python3 tools/kin45/generate.py
 python3 "$T/openings.py" > "$B/openings.csv"
 cmp "$B/openings.csv" docs/verification/kin83/openings.csv
 bash tools/map-545/check.sh
-node tests/test_remake_lineage.cjs && node tests/test_remake_portraits.cjs && node tests/test_remake_officer_paintings.cjs
+for file in game/*.js; do node --check "$file" || exit 1; done
+for file in tests/test_remake_*.cjs; do node "$file" || exit 1; done
 python3 -B -m unittest test_remake_lineage test_remake_han_autonomy test_remake_households test_remake_officer_bonds test_remake_web_build test_remake_bohai
 python3 -I -S -B game/build_web.py --output "$B/new" > "$B/build1.log"
 # 在另一終端啟動 python3 -m http.server 19192 --bind 127.0.0.1 -d build/kin83
@@ -53,6 +56,7 @@ for arm in old new; do
   for client in chromium touch large 4k webkit; do node "$T/zoom.cjs" "$arm" "$client"; done
   for client in chromium touch; do node "$T/fault.cjs" "$arm" "$client"; done
 done
+for arm in old new trial; do node "$T/ios.cjs" "$arm"; done
 for client in chromium webkit; do node "$T/ui.cjs" "$client"; done
 tools/browser-tests/node_modules/.bin/playwright test -c "$T/playwright.config.mjs" --output "$B/pw" -g 'city road beds|map mouse/touch pan'
 python3 "$T/report.py" --collect
