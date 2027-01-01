@@ -413,9 +413,10 @@ def _run_recovery(game, state, owner, phase, idle_plans=None):
         from .transport_offer_cache import CityOfferCache
         operation.city_offers = CityOfferCache()
     memo = {} if features['incremental'] else None
-    started = process_time()
-    origins = command_books.remaining(state, owner)
     recorder = _observer.get()[0]
+    if recorder is not None:
+        started = process_time()
+        origins = command_books.remaining(state, owner)
     work, refused, available_sources = Counter(), set(), set()
     urgent = False
     while True:
@@ -513,11 +514,12 @@ def _run_recovery(game, state, owner, phase, idle_plans=None):
         remaining=sum(row.remaining for row in demands), sources=len(available_sources),
         dispatched=work['committed'] + (previous.get('dispatched', 0) if previous.get('turn') == state.turn else 0),
         blockers=dict(Counter(reason for key in operation.failures for reason in operation.failures[key])))
-    work['candidate_evaluations'] = operation.work['candidate_count'] - operation.work['reused_city_candidates']
-    observe('scheduler', state, owner=owner, phase=phase, shadow=False, initial_books=origins,
-            remaining_books=command_books.remaining(state, owner), demand_count=len(demands),
-            available_sources=len(available_sources), scheduler_cpu=process_time()-started,
-            **dict(operation.work + work))
+    if recorder is not None:
+        work['candidate_evaluations'] = operation.work['candidate_count'] - operation.work['reused_city_candidates']
+        observe('scheduler', state, owner=owner, phase=phase, shadow=False, initial_books=origins,
+                remaining_books=command_books.remaining(state, owner), demand_count=len(demands),
+                available_sources=len(available_sources), scheduler_cpu=process_time()-started,
+                **dict(operation.work + work))
     return bool(work['committed'])
 
 

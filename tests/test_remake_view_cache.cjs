@@ -112,3 +112,12 @@ assert(Object.is(signedCache.hydrate({...switchPacket,scenarios_token:scenariosT
  bad.view.catalog.civil_staff.cities.luoyang.employees=['missing'];
  assert.throws(()=>viewCache.hydrate(bad),/Missing city employee/);
 }
+{
+ const cache=create(),table=[{id:'a',cities:[{id:1}]},{id:'b',cities:[{id:2}]}];
+ const first=cache.hydrate({...switchPacket,static_catalog:otherSpecific,shared_scenarios:table}).catalog.scenarios;
+ const second=cache.hydrate(switchPacket).catalog.scenarios;
+ assert.equal(first.find(r=>r.id==='b').id,'b');
+ assert.equal(typeof Object.getOwnPropertyDescriptor(first[1],'cities').get,'function');
+ first[0].cities[0].id=7;first[1].cities=[];
+ assert.deepEqual(JSON.parse(JSON.stringify(second)),table);
+}

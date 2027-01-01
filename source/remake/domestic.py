@@ -995,9 +995,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
         return
     policy = post['policy']
     eligible = []
-    for key, city in sorted(state.cities.items()):
-        if city.owner != owner:
-            continue
+    for key in sorted(k for k, c in state.cities.items() if c.owner == owner):
         row = _pool(state)['cities'][key]
         if row['last_auto_turn'] == state.turn:
             continue
@@ -1130,7 +1128,10 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
                       defer_transport=coordinated, priority_fronts=priority_fronts,
                       settlement_owners=settlement_owners)
         from . import facilities
-        facilities.synchronize(game,state)
+        # The closing domestic pass cannot found or capture a city. Its
+        # first faction reconciles the board. Standalone calls always do so.
+        if settlement_owners is None:
+            facilities.synchronize(game,state)
         if military_budget.enabled(state) and owner!=state.player:
             budgets = economy_plan.budgets if economy_plan is not None else military_budget.budgets(game,state,owner)
             unfilled = {key for key, budget in budgets.items() if budget['deficit'] or budget.get('reserved_grain')}

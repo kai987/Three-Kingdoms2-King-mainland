@@ -48,6 +48,18 @@ const {createJsonClient}=require('../game/march-worker.js');
  assert.deepEqual(call(forecast),[
   [0,10,8,100,[1,3],[[4,8,1,0],[0,6,0,3]]], [null,0,0,83,null,[]]
  ]);
+ const sparse={...forecast.cities[0],receipts:[],late:0,
+  ledger:{turns:2,inbound:[[1,8],[2,3],[10,4]],docks:[[1,5],[2,2]]}};
+ const dense={...sparse,ledger:null,receipts:[[8,5],[3,2]],late:4};
+ const [summary,detail]=call({...forecast,cities:[sparse,dense]});
+ assert.deepEqual(summary.slice(0,6),detail);
+ assert.equal(summary[6],7); // zero at opening, only dock receipts count
+ const shortage={...sparse,grain:1,booked:0,ledger:{turns:2,inbound:[[1,8]],docks:[[1,1],[2,2]]}};
+ const [due]=call({...forecast,cities:[shortage]});
+ assert.equal(due[0],1);
+ assert.equal(due[6],1); // same-day inbound is too late
+ const [report]=call({...forecast,report:true,cities:[shortage]});
+ assert.deepEqual(report,[...due.slice(0,5),[due[5][0][2],due[5][1][2],0],due[6]]);
  const policies=call({...forecast,cities:[
   {...forecast.cities[0],policy:[0,10,20,30,true,22]},
   {...forecast.cities[1],policy:[30,12,20,10,false,15]}

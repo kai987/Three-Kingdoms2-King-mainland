@@ -902,12 +902,13 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     # Facility services can change funds, health and equipment, but never move people.
     absent = game._march_ids(state) | _battle_ids(state)
-    seats = public_granary.headquarters(game, state)
+    seats = public_granary.owner_seat(game, state, owner)
+    holdings = sorted((k, c) for k, c in state.cities.items() if c.owner == owner)
     budget, results = policy['gold_budget'], []
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
-        for key, city in sorted(state.cities.items()):
-            if city.owner != owner or key in food_priority or not command_books.can_spend(state, owner):
+        for key, city in holdings:
+            if key in food_priority or not command_books.can_spend(state, owner):
                 continue
             actors = [i for i in city.roster.officer_ids
                 if _resident(game, state, city, i, working=True, unused=True, healthy=True, absent=absent)]

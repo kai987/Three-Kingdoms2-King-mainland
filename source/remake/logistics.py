@@ -2643,6 +2643,9 @@ def _validate_strength(row,state):
 
 
 def validate(game, state):
+    # Journeys can span different dates, but all validate against the same
+    # complete catalog. Keep the lookup local even on rejected loads.
+    routes = None
     route_allowed, evaluate_leg = route_validators(game.catalog.data)
     pool = _pool(state)
     if (not isinstance(pool, dict) or set(pool) != {'schema', 'next_id', 'cities', 'convoys', 'receipts', 'reports'}
@@ -2758,7 +2761,8 @@ def validate(game, state):
                         and journey['arrival_turn']==journey['departure_turn']+quote['turns']):
                     raise ValueError('Logistics dynamic ETA')
             from .route_network import variants, valid_departure
-            routes = {r['id']: r for r in variants(game.catalog.data['travel_routes'] + game.catalog.data.get('exploration_routes', []))}
+            if routes is None:
+                routes = {r['id']: r for r in variants(game.catalog.data['travel_routes'] + game.catalog.data.get('exploration_routes', []))}
             legs = []
             for a, b, leg in zip(quote['path'], quote['path'][1:], quote['routes']):
                 raw = routes.get(leg.get('id'))

@@ -321,7 +321,7 @@ def officer_profile(person):
 
 def runtime_view(state, person):
     from . import battle_command
-    result = dict(person) if view_transport.encoding() else deepcopy(person)
+    result = dict(person) if view_transport.encoding() else view_transport.copy_json(person)
     result['age'] = age_at(person, month_index(state))
     status = state.extension.get('civil_staff', {}).get('discharges', {}).get(person['id'])
     if status:
@@ -816,8 +816,8 @@ def view(campaign, state):
         return result
     pool = state.extension['civil_staff']
     incoming = _incoming_transfers(state)
-    encoded = ({key: runtime_view(state, person) for key, person in pool['people'].items()}
-               if view_transport.encoding() else None)
+    borrowed = view_transport.encoding()
+    encoded = {key: runtime_view(state, person) for key, person in pool['people'].items()}
     former = {}
     for ident, status in pool.get('discharges', {}).items():
         if status == 'local':
@@ -826,7 +826,7 @@ def view(campaign, state):
                                                         else runtime_view(state, person))
     for key, city in state.cities.items():
         row = pool['cities'][key]
-        employees = [(encoded[ident] if encoded is not None else runtime_view(state, pool['people'][ident])) for ident in sorted(
+        employees = [(encoded[ident] if borrowed else view_transport.copy_json(encoded[ident])) for ident in sorted(
             i for i in city.roster.officer_ids if i in pool['people'] and state.officers[i].alive)]
         count, effective, limit = len(employees), _effective_count(state, city, incoming), target(campaign, key)
         paid = sum('discharge' not in p for p in employees)
@@ -857,7 +857,7 @@ def view(campaign, state):
         if city.owner in result['faction_counts']:
             result['faction_counts'][city.owner] += count
     result['candidates'] = clerk_pool.view(campaign,state)
-    result['people'] = list(encoded.values()) if encoded is not None else [runtime_view(state, p) for p in pool['people'].values()]
+    result['people'] = list(encoded.values())
     return result
 
 

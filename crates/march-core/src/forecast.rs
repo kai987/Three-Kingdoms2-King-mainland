@@ -15,11 +15,59 @@ struct City {
     safety: u64,
     rations: u32,
     wages: u32,
+    #[serde(default)]
     late: u64,
     // Each month-end supplies (harvest including bonuses, new monthly rations, climate loss).
     months: Vec<[u32; 3]>,
     // Each turn supplies ordinary receipts and any pre-meal wharf receipts.
+    #[serde(default)]
     receipts: Vec<[u32; 2]>,
+    // Sparse ledgers in the campaign planner. Deliveries settle after the
+    // meal, dock receipts before it. The old dense ABI remains supported.
+    ledger: Option<Ledger>,
+}
+
+#[derive(Deserialize)]
+struct Ledger {
+    turns: usize,
+    #[serde(default)]
+    inbound: Vec<(usize, u32)>,
+    #[serde(default)]
+    docks: Vec<(usize, u32)>,
+}
+
+impl Ledger {
+    fn expand(&self, city: &mut City) -> Result<()> {
+        if self.turns > 360 || !city.receipts.is_empty() || city.late != 0 {
+            return Err("Invalid grain ledger".into());
+        }
+        city.receipts.resize(self.turns, [0, 0]);
+        for (col, entries) in [&self.inbound, &self.docks].into_iter().enumerate() {
+            for &(day, amount) in entries {
+                if let Some(row) = day.checked_sub(1).and_then(|i| city.receipts.get_mut(i)) {
+                    row[col] = row[col]
+                        .checked_add(amount)
+                        .ok_or("Grain receipt overflow")?;
+                } else if col == 0 && day > self.turns {
+                    city.late += u64::from(amount);
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn timely(&self, first: Option<usize>) -> u64 {
+        let due = first.filter(|&d| d != 0).unwrap_or(self.turns);
+        let before = self.docks.iter().filter(|&&(day, _)| day <= due);
+        let after = self
+            .inbound
+            .iter()
+            .filter(|&&(day, _)| first.map_or(day <= self.turns, |d| day < d));
+        before
+            .chain(after)
+            .map(|&(_, amount)| u64::from(amount))
+            .sum()
+    }
 }
 
 #[derive(Deserialize)]
@@ -27,6 +75,10 @@ struct Batch {
     opening: usize,
     limit: u32,
     cities: Vec<City>,
+    // Reports rank shortages in the first three installments. They do not
+    // simulate a subsequent transfer or need the full projected balances.
+    #[serde(default)]
+    report: bool,
 }
 
 fn meal(stock: u64, before: u64, harvest: u64, due: u64, limit: u64) -> (u64, u64) {
@@ -35,7 +87,11 @@ fn meal(stock: u64, before: u64, harvest: u64, due: u64, limit: u64) -> (u64, u6
     (available.saturating_sub(due), due.saturating_sub(available))
 }
 
-fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
+fn forecast(mut city: City, opening: usize, limit: u64, report: bool) -> Result<Value> {
+    let ledger = city.ledger.take();
+    if let Some(book) = &ledger {
+        book.expand(&mut city)?;
+    }
     if city.months.len() != (opening + city.receipts.len()) / 3 {
         return Err("Forecast month inputs differ from horizon".into());
     }
@@ -49,7 +105,9 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
     let mut extra_gap = 0u64;
     let mut running = 0i64;
     let mut reserve = 0;
-    let mut rows = Vec::with_capacity(city.receipts.len());
+    let turns = city.receipts.len();
+    let mut rows = Vec::with_capacity(if report { 0 } else { turns });
+    let mut urgent = [0; 3];
     let mut months = city.months.into_iter();
     for (index, [after, before]) in city.receipts.into_iter().enumerate() {
         let installment = ((opening + index) % 3 + 1) as u64;
@@ -80,9 +138,15 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
             risk_day.get_or_insert(index + 1);
             extra_gap = (extra_gap + deficit - missing).min(u64::from(city.fixed));
         }
-        rows.push([harvest, due, missing, settled]);
+        if report {
+            if let Some(gap) = urgent.get_mut(index) {
+                *gap = missing;
+            }
+        } else {
+            rows.push([harvest, due, missing, settled]);
+        }
     }
-    let tail = if rows.is_empty() {
+    let tail = if turns == 0 {
         0
     } else {
         city.safety.saturating_sub(stock).saturating_sub(city.late)
@@ -93,7 +157,7 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
         tail,
         limit.saturating_sub(initial),
         risk_day.map(|day| (day, extra_gap)),
-        rows
+        if report { json!(urgent) } else { json!(rows) }
     ]);
     if let Some((regular, civilians, reserves, stationed, frontier, target)) = city.policy {
         // Keep the signed balance until the final clamp. Wartime availability
@@ -125,6 +189,12 @@ fn forecast(city: City, opening: usize, limit: u64) -> Result<Value> {
         ]);
         result.as_array_mut().unwrap().push(values);
     }
+    if let Some(book) = ledger {
+        result
+            .as_array_mut()
+            .unwrap()
+            .push(json!(book.timely(zero)));
+    }
     Ok(result)
 }
 
@@ -134,6 +204,6 @@ pub(crate) fn batch(request: &Value) -> Result<Value> {
         return Err("Invalid opening installment".into());
     }
     crate::parallel::ordered(batch.cities, 32, move |city| {
-        forecast(city, batch.opening, batch.limit.into())
+        forecast(city, batch.opening, batch.limit.into(), batch.report)
     })
 }

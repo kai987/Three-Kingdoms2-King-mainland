@@ -1706,7 +1706,7 @@ function bindRoadMap(conditions,chapters){
  const shared=new Map();
  const signs=conditions.map((row,i)=>{
   const line=$('#condition-path-'+i),sign=$('#condition-sign-'+i),note=$('#condition-note-'+i);
-  const point=line.getPointAtLength(line.getTotalLength()/2);
+  const point=globalThis.GameMapRenderCache?.midpoint?.(line)??line.getPointAtLength(line.getTotalLength()/2);
   const inspect=()=>{
    set(true);
    sign.dispatchEvent(new Event('map-road-inspect',{bubbles:true}));
@@ -5328,7 +5328,9 @@ function renderObserver(){
  const focused=inspector.contains(document.activeElement)?document.activeElement.id:null;
  const open=[...inspector.querySelectorAll('details[open]')].map(node=>node.id||node.className);
  const oldLedger=inspector.querySelector('.faction-ledger-scroll');
- const ledgerScroll=oldLedger&&{top:oldLedger.scrollTop,left:oldLedger.scrollLeft};
+ // A closed ledger has no scroll box. Reading its offsets forces layout
+ // of the freshly rebuilt map, even though there is nothing to restore.
+ const ledgerScroll=oldLedger?.closest('details')?.open&&{top:oldLedger.scrollTop,left:oldLedger.scrollLeft};
  const active=canObserve();
  // Keep the speed selector mounted when a turn refreshes the battle reports.
  if(!$('#observer-details')||Boolean($('#observer-speed'))!==active){
@@ -5383,7 +5385,7 @@ function renderObserver(){
  ${transferDecision(city.id)}
  <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${factionLedger({observer:true})}`;
  for(const node of inspector.querySelectorAll('details'))node.open=open.includes(node.id||node.className);
- if(ledgerScroll){
+ if(ledgerScroll&&(ledgerScroll.top||ledgerScroll.left)){
   const ledger=inspector.querySelector('.faction-ledger-scroll');
   ledger.scrollTop=ledgerScroll.top;ledger.scrollLeft=ledgerScroll.left;
  }

@@ -332,9 +332,8 @@ class CampaignSession:
                 batch = military_budget.ReportInputs(
                     self.game, state, absent, result['catalog']['facilities'].get('headquarters'))
                 reports, cities = {}, {}
-                for owner in sorted(batch.holdings):
-                    plan = faction_economy.plan(self.game, state, owner, stationed=stationed,
-                                                incomes=income, report=batch)
+                plans = faction_economy.report_plans(self.game, state, batch, stationed, income)
+                for owner, plan in plans.items():
                     reports[owner] = plan.summary(state)
                     if logistics_strategy.war_recovery(state):
                         reports[owner]['recovery'] = war_recovery.Forecast(self.game,state,owner,plan).view()

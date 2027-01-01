@@ -297,11 +297,24 @@ def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regi
     return previous[1]
 
 
-def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None):
+@dataclass(slots=True)
+class _ReportForecast:
+    # For summary(), recovery and the city ledger only. Never cache this
+    # projection in a planning phase or use it for a hypothetical order.
+    monthly: int
+    zero_in: int | None
+    gaps: tuple
+    reserve: int
+    receipts: dict
+    first_missing: int
+    agricultural_risk: tuple | None
+
+
+def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None, report=False):
     """Quote only memo misses, in caller order, with a single native or WASM request."""
     if not jobs:
         return {}
-    phase = getattr(game, '_ai_routes', None)
+    phase = None if report else getattr(game, '_ai_routes', None)
     schedule = (phase[1].setdefault('monthly_schedules', {})
                 if phase is not None and phase[0] is game.catalog.data else None)
     regional = {}
@@ -344,9 +357,18 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None):
         else:
             signatures[key] = signature
             misses[key] = dict(limit=limit, grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
-                               rations=rations, wages=row['wage_grain'], months=months,
-                               late=sum(amount for eta, amount in inbound.items() if eta > turns),
-                               receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
+                               rations=rations, wages=row['wage_grain'], months=months)
+            if allocations is not None and 0 <= turns <= 360:
+                # No dense zero pairs or late/timely scans for ordinary cities.
+                ledger = dict(turns=turns)
+                if inbound:
+                    ledger['inbound'] = list(inbound.items())
+                if docks:
+                    ledger['docks'] = list(docks.items())
+                misses[key]['ledger'] = ledger
+            else:
+                misses[key].update(late=sum(amount for eta, amount in inbound.items() if eta > turns),
+                                   receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
             if allocations is not None:
                 frontier = city_economy.frontier_outpost_at(game.catalog.data, key, state.year, state.month)
                 misses[key]['policy'] = (row['regular'], row['residents'], city.reserves,
@@ -354,13 +376,14 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None):
     quotes = ()
     if misses:
         quotes = ai_core.invoke('city_grain_forecasts', opening=opening, limit=logistics.LIMIT,
-                                cities=list(misses.values()))
+                                cities=list(misses.values()), report=report)
     for (key, inputs), quote in zip(misses.items(), quotes, strict=True):
         row, inbound, _, _, docks = jobs[key]
         zero, reserve, tail, room, risk, steps, *policy = quote
         if allocations is not None:
             # Attach only to the current decision. The forecast memo deliberately
             # knows nothing about the strategic target or the present levy.
+            timely = policy.pop() if 'ledger' in inputs else None
             (local, wartime, excess, fill, active_rate, reserve_rate, floor,
              above_minimum, above_safety, above_strategy, exportable), = policy
             allocations[key] = dict(
@@ -368,6 +391,13 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None, allocations=None):
                 above_strategy=above_strategy, exportable=exportable, sustainable_local=local,
                 sustainable_combined=local, sustainable_wartime=wartime, excess_troops=excess,
                 sustainable_allocation=fill, active_rate=active_rate, reserve_rate=reserve_rate)
+            if timely is not None:
+                allocations[key]['timely_grain'] = timely
+        if report:
+            receipts = {day: inbound[day] for day in sorted(inbound) if 0 < day <= turns}
+            forecasts[key] = _ReportForecast(row['fixed'], zero, tuple(enumerate(steps, 1)), reserve,
+                                             receipts, steps[0], tuple(risk) if risk else None)
+            continue
         gaps, balances, timeline = [], [], []
         receipts = {}
         for day, (harvest, due, missing, settled) in zip(days, steps, strict=True):
@@ -514,7 +544,7 @@ class _PlanInputs:
 @city_economy.production_quote
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
          granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
-         economy_memo=None, report=None):
+         economy_memo=None, report=None, _batch=None):
     # The scheduler owns its short-lived memo and discards changed endpoints.
     # Across schedulers, check the full production and price inputs again.
     # Never write caller-supplied estimates into the shared price book.
@@ -525,7 +555,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     if standalone:
         dates, regions = {}, {}
     direct = all(m is None for m in (forecast_memo, budget_memo, roster_memo, economy_memo))
-    if (phase and phase[0] is game.catalog.data and state.phase == 'ai'
+    if (report is None and phase and phase[0] is game.catalog.data and state.phase == 'ai'
             and base is None and stationed is None and incomes is None and (scheduler or direct)
             and 'city_development' in state.extension and 'domestic' in state.extension):
         dependencies = _PlanInputs(game, state, owner, turns)
@@ -534,7 +564,8 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                                       inbound_cache=projected_convoys, memo=budget_memo, roster_memo=roster_memo,
                                       dependencies=dependencies, report=report) if base is None else base)
     if not budgets:
-        return FactionEconomyPlan(owner, {}, {}, Commitments(), 0)
+        empty = FactionEconomyPlan(owner, {}, {}, Commitments(), 0)
+        return empty if _batch is None else lambda fresh, allocations: empty
     from . import strategic_granary, winter_strategy
     candidate = granary and strategic_granary.candidate(state)
     winter_reserves=winter_strategy.planned_reserves(game,state,owner)
@@ -631,7 +662,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     for key, row in budgets.items():
         city = state.cities[key]
         capacity_key = (public_granary.capacity(game, state, city, seats)
-                        if seats is not None and (caching or forecast_memo is not None or report is not None) else None)
+                        if seats is not None and (caching or standalone) else None)
         if caching:
             # Incoming risk reports are always taken from the live ledger.
             # Only firm, dated receipts enter the balance calculation.
@@ -687,60 +718,82 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                 continue
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
+    # Only the read-only campaign report can defer a quote. The closure
+    # retains that realm's private commitments, flow ledger and budgets.
+    def finish(fresh, allocations):
+        for key, row in (updated if caching else budgets).items():
+            city = state.cities[key]
+            held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']
+            docks = wharf_inbound.get(key)
+            if key in fresh and forecast_memo is not None:
+                forecast_memo[key] = jobs[key][3], signatures[key], fresh[key]
+                projected = fresh[key].for_batch(docks)
+            else:
+                projected = fresh[key] if key in fresh else reused[key]
+            forecast[key] = projected
+            reserve = max(minimum, projected.reserve)
+            if projected.agricultural_risk:
+                row['agricultural_risk'] = projected.agricultural_risk
+                reserve += projected.agricultural_risk[1]
+            first = projected.zero_in
+            timely = allocations.get(key, {}).get('timely_grain')
+            if timely is None:
+                timely = sum(amount for eta, amount in shipments[key].items()
+                             if (first is None and eta <= turns) or first is not None and eta < first)
+                if docks:
+                    timely += sum(amount for ahead, amount in docks.items() if ahead <= (first or turns))
+            row.update(current_shortfall=projected.first_missing, zero_in=first, inbound=due[key],
+                       timely_grain=timely)
+            if key in allocations:
+                row.update(allocations[key])
+            else:
+                row.update(minimum_export_floor=reserve, above_minimum=max(0, city.grain-held-minimum),
+                           above_safety=max(0, city.grain-held-safety),
+                           above_strategy=max(0, city.grain-held-row['target']),
+                           exportable=max(0, city.grain-held-reserve))
+                row.update(capacity(game, state, city, row))
+            if caching:
+                stored = (*row_inputs[key], row.copy(), projected.for_batch({}))
+                if economy_memo is not None:
+                    economy_memo[key] = stored
+                if dependencies is not None:
+                    dependencies.plans[key] = stored
+        # Risk reports are descriptive, even when delivery amounts match.
+        # Attach the fresh details after the numeric cache has taken its copy.
+        if granary or coordinated:
+            # Numeric forecasts start with private empty containers. All three
+            # ledgers below are local to this plan. Only populate affected cities.
+            for key, amounts in uncertain.items():
+                forecast[key].risky_receipts = dict(amounts)
+            if candidate or coordinated:
+                for key, amounts in conditional.items():
+                    forecast[key].conditional_receipts = dict(amounts)
+                for key, facts in convoy_rows.items():
+                    forecast[key].convoy_receipts = facts
+        return FactionEconomyPlan(owner, budgets, forecast, book,
+                                 sum(state.officers[ident].troops for ident in away))
+
+    if _batch is not None:
+        _batch.update(jobs)
+        return finish
     allocations = {}
     if dependencies is not None:
         fresh = _forecast_batch(game, state, jobs, turns, seats=seats, allocations=allocations)
     else:
         fresh = _forecast_batch(game, state, jobs, turns, seats=seats) if storage else _forecast_batch(game, state, jobs, turns)
-    for key, row in (updated if caching else budgets).items():
-        city = state.cities[key]
-        held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']
-        docks = wharf_inbound.get(key)
-        if key in fresh and forecast_memo is not None:
-            forecast_memo[key] = jobs[key][3], signatures[key], fresh[key]
-            projected = fresh[key].for_batch(docks)
-        else:
-            projected = fresh[key] if key in fresh else reused[key]
-        forecast[key] = projected
-        reserve = max(minimum, projected.reserve)
-        if projected.agricultural_risk:
-            row['agricultural_risk'] = projected.agricultural_risk
-            reserve += projected.agricultural_risk[1]
-        first = projected.zero_in
-        timely = sum(amount for eta, amount in shipments[key].items()
-                     if (first is None and eta <= turns) or first is not None and eta < first)
-        if docks:
-            timely += sum(amount for ahead, amount in docks.items() if ahead <= (first or turns))
-        row.update(current_shortfall=projected.first_missing, zero_in=first, inbound=due[key],
-                   timely_grain=timely)
-        if key in allocations:
-            row.update(allocations[key])
-        else:
-            row.update(minimum_export_floor=reserve, above_minimum=max(0, city.grain-held-minimum),
-                       above_safety=max(0, city.grain-held-safety),
-                       above_strategy=max(0, city.grain-held-row['target']),
-                       exportable=max(0, city.grain-held-reserve))
-            row.update(capacity(game, state, city, row))
-        if caching:
-            stored = (*row_inputs[key], row.copy(), projected.for_batch({}))
-            if economy_memo is not None:
-                economy_memo[key] = stored
-            if dependencies is not None:
-                dependencies.plans[key] = stored
-    # Risk reports are descriptive, even when delivery amounts match.
-    # Attach the fresh details after the numeric cache has taken its copy.
-    if granary or coordinated:
-        # Numeric forecasts start with private empty containers. All three
-        # ledgers below are local to this plan. Only populate affected cities.
-        for key, amounts in uncertain.items():
-            forecast[key].risky_receipts = dict(amounts)
-        if candidate or coordinated:
-            for key, amounts in conditional.items():
-                forecast[key].conditional_receipts = dict(amounts)
-            for key, facts in convoy_rows.items():
-                forecast[key].convoy_receipts = facts
-    return FactionEconomyPlan(owner, budgets, forecast, book,
-                             sum(state.officers[ident].troops for ident in away))
+    return finish(fresh, allocations)
+
+
+@agriculture.duty_scope
+@city_economy.production_quote
+def report_plans(game, state, batch, stationed, incomes):
+    """One immutable report and one ordered forecast batch for all owners."""
+    jobs, pending_plans, allocations = {}, {}, {}
+    for owner in sorted(batch.holdings):
+        pending_plans[owner] = plan(game, state, owner, stationed=stationed, incomes=incomes,
+                                    report=batch, _batch=jobs)
+    fresh = _forecast_batch(game, state, jobs, HORIZON, seats=batch.seats, allocations=allocations, report=True)
+    return {owner: finish(fresh, allocations) for owner, finish in pending_plans.items()}
 
 
 def allocation_limit(game, state, city, row):

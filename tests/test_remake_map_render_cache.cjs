@@ -370,3 +370,12 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
  assert.doesNotMatch(check.markup(),/data-tier="site"/);
  console.log('Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed');
 }
+{
+ let d='M0 0L8 0',visits=0;
+ const path={getAttribute:()=>d,getTotalLength:()=>{visits++;return 8;},getPointAtLength:x=>({x,y:visits})};
+ assert.deepEqual(GameMapRenderCache.midpoint(path),{x:4,y:1});
+ assert.deepEqual(GameMapRenderCache.midpoint({...path}),{x:4,y:1});
+ d='M8 8L0 8';
+ assert.deepEqual(GameMapRenderCache.midpoint(path),{x:4,y:2});
+ assert.equal(visits,2);
+}

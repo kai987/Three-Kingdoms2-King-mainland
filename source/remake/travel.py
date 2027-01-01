@@ -217,9 +217,8 @@ class TravelCampaign:
         shared = batch.setdefault('base_legs', {}) if batch is not None else None
         # The terrain search asks for only a few directions on some graphs.
         # Resolve direction and base cost together, without pricing every road.
-        # Use scalar helpers on ordinary, unprofiled supply legs. Special
-        # routes, including directional passes, check access and cost in one
-        # operation even when the caller does not provide a terrain profile.
+        # Fuse access and costing on sparse unprofiled reads, too. The
+        # verified browser catalog can address these by index alone.
         native_leg = shared is not None and ai_core.enabled()
 
         def prepared(raw, origin, destination):
@@ -242,7 +241,7 @@ class TravelCampaign:
                     if cached is not None and cached[0] is raw:
                         leg = cached[1]
                     else:
-                        if native_leg and (profile is not None or raw.get('special') or raw.get('one_way')):
+                        if native_leg:
                             leg, = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=[raw],
                                                   checks=[(0, origin, destination, state.month)])
                         else:
