@@ -103,7 +103,17 @@ vm.runInContext(source.slice(worldStart,worldEnd)+'\nglobalThis.display={backgro
 assert.equal(wideContext.display.backgroundHref,'/assets/map-wide.webp');
 assert.equal(wideContext.display.cameraKey,'0:0:1872:1800:/assets/map-navigation.png');
 assert.equal(JSON.stringify(world),worldBefore);
-assert.equal((source.match(/<image href="\$\{backgroundHref\}"/g)||[]).length,2,'Base map and mountain recolor layer use the same corrected image');
+// Check the rendered attributes, including the deferred GIS source.
+// An eager href on the adaptive plate would download the full atlas.
+const plate=source.match(/<image [^<>]+\/>(?=<g id="map-detail")/)[0];
+const mountain=source.match(/data-terrain-recolor="chengdu-west">(<image [^<>]+\/>)/)[1];
+for(const [survey,landscape,attr] of [[false,{detail:true},'href'],[true,null,'href'],[true,{detail:true},'data-atlas']]){
+ const {backgroundHref}=cameraContext.renderedWorld;
+ const render=image=>vm.runInNewContext('`'+image+'`',{survey,landscape,backgroundHref,world});
+ const extent='x="0" y="0" width="1352" height="1024"';
+ assert.equal(render(plate),`<image ${attr}="${backgroundHref}" ${extent}/>`);
+ assert.equal(render(mountain),`<image href="${backgroundHref}" ${extent} filter="url(#western-mountain-color)"/>`);
+}
 assert(!source.includes('<image href="${world.background}"'));
 
 // Existing owned castles need their outline above roads just as new castles
