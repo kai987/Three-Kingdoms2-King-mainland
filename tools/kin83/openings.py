@@ -5,7 +5,7 @@ import json
 import sys
 
 from remake import historical_women as ladies, households, women_debut
-from remake.session import CampaignSession
+from remake.session import CampaignSession, faction_officer_counts
 
 
 def audit():
@@ -16,12 +16,19 @@ def audit():
     out = csv.writer(sys.stdout,lineterminator='\n')
     out.writerow(['start','world','person','birth','debut','service','death','status','faction','city','spouse','rank','roundtrip'])
     for path in index['catalogs']:
-        session = CampaignSession([root/path],record_journal=False)
+        session = CampaignSession([root/path], record_journal=False, preview_historical_women=True)
+        preview = session._scenario_previews()[0]
         for world in (False, True):
             session.command('new',dict(faction='observer',seed=18402,full_world=world,
                 historical_women=True,households=True,opening_marriages=1,officer_bonds=True),session.revision)
             state = session.game.state
             cat = session.game.catalog
+            if not world:
+                # The scenario selection lists core factions before world expansion.
+                counts = faction_officer_counts(cat, state)
+                assert preview['faction_officers'] == counts, path
+                assert preview['serving'] == sum(counts.values()), path
+                assert preview['free'] == len(state.extension['free_locations']), path
             original = session.export_save(compact=True)
             session.load_save(original,session.revision)
             assert session.export_save(compact=True) == original, path

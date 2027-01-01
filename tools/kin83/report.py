@@ -18,8 +18,8 @@ if "--collect" in sys.argv:
     keys += [f"fault-{a}-{c}" for c in ("chromium","touch") for a in arms]
     keys += ["ui-chromium", "ui-webkit"]
     data = {k: json.loads((root/f"{k}.json").read_text()) for k in keys}
-    for k in ("build0","prebuild","build1"):
-        if k=="prebuild" and not (root/f"{k}.log").exists():
+    for k in ("build0","prebuild","build1","build2"):
+        if k in ("prebuild","build2") and not (root/f"{k}.log").exists():
             continue
         data[k] = json.loads((root/f"{k}.log").read_text())
         del data[k]["output"]

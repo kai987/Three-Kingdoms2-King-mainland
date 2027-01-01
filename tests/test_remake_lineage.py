@@ -278,6 +278,33 @@ class Register83(unittest.TestCase):
         self.assertEqual(h.posting('donggui',196,6),('hedong','han'))
         self.assertEqual(h.posting('donggui',196,10),('yingchuan','han'))
 
+    def test_active_preview_reuses_placement_and_preserves_garrisons(self):
+        from remake import historical_women as ladies
+        from remake.session import CampaignSession
+        paths = [ROOT/'game/data/campaigns'/f'{stamp}.json' for stamp in ('184-02','225-07')]
+        s = CampaignSession(paths, record_journal=False, preview_historical_women=True)
+        with patch.object(ladies, 'apply', wraps=ladies.apply) as apply:
+            city = s.preview_city('mainland184-02', 'henan')['city']
+            s.preview_city('mainland184-02', 'wei')
+            self.assertEqual(apply.call_count, 1)
+            self.assertEqual([o['troops'] for o in city['officers']
+                              if o['person_id']=='historical-lady-liu'], [0])
+            s.preview_city('mainland225-07', 'wei')
+            self.assertEqual(apply.call_count, 2)
+        for row in s._scenario_previews():
+            base = s.catalogs[row['id']]
+            expanded = ladies.apply(base)
+            resources, troops = base.opening_garrisons
+            post_resources, post_troops = expanded.opening_garrisons
+            self.assertEqual(resources, post_resources)
+            self.assertEqual(troops, {p:post_troops[p] for p in troops})
+            self.assertEqual(sum(troops.values()),sum(post_troops.values()))
+            self.assertNotIn('historical-lady-liu',base.ids)
+            s.command('new',dict(scenario=row['id'],faction='observer',seed=18402,
+                                 historical_women=True),s.revision)
+            from remake.session import faction_officer_counts
+            self.assertEqual(row['faction_officers'],faction_officer_counts(s.game.catalog,s.game.state))
+
     def test_dated_wives_and_estimated_years(self):
         from remake import historical_women as h, marriage_register as m
         self.assertEqual(len(h.ADDITIONS),6)

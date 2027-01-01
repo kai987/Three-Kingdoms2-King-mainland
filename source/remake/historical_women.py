@@ -85,6 +85,24 @@ def posting(key, year, month):
     return ('yingchuan' if year < 204 else 'wei'), 'wei'
 
 
+def opening_posts(data):
+    # One pass per immutable opening. Existing garrisons and allocations
+    # have priority. New entries begin with no troops.
+    from .women_debut import SERVICE
+    year = data['start_year']
+    owners = data['initial_owners']
+    seats = {owners[r['city']]: r['city'] for r in data['initial_officers'] if r.get('ruler')}
+    result = []
+    for key, _, _, b, d, *_ in ADDITIONS:
+        if int(b.rstrip('?')) + SERVICE <= year < int(d.rstrip('?')):
+            city, owner = posting(key, year, data['start_month'])
+            if owners.get(city) != owner:
+                city = seats.get(owner)
+            if city and owners.get(city) == owner:
+                result.append(dict(person_id=PREFIX+key, city=city, ruler=False))
+    return result
+
+
 def arrivals(catalog, state):
     # Compute once per entry pass, shared by minor and adult arrivals. Rebuild
     # after month changes, captures or deaths. Never infer a sponsor from the
@@ -189,6 +207,12 @@ def apply(parent, *, legacy=False):
             chronology_basis='historical_estimates',politics_source='estimated',ability_source=reference,configuration=dict(history=record)))
     from .equipment import build_initials
     data['equipment_initial']=dict(data['equipment_initial'],**build_initials(data['people'][-len(rows):],[]))
+    if not legacy:
+        posts = opening_posts(data)
+        if posts:
+            resources, troops = parent.opening_garrisons
+            catalog.opening_garrisons = resources, {**troops, **{r['person_id']: 0 for r in posts}}
+            data['initial_officers'] = [*data['initial_officers'], *posts]
     catalog.index_people()
     catalog.index_geography()
     return catalog

@@ -908,7 +908,8 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  // This resource fixture belongs to Liu Hong, irrespective of the title painting.
  await page.locator('#scenario').selectOption('mainland184-02');
  await page.locator('input[name=faction][value=han]').check();
- const hanResources=/金\s*24,?270\s*·\s*糧\s*808,?610\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*20,?717\s*·\s*現役\s*54/;
+ // Lady Liu is on the Henan roster with zero troops. Stock totals stay fixed.
+ const hanResources=/金\s*24,?270\s*·\s*糧\s*808,?610\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*20,?717\s*·\s*現役\s*55/;
  const openingResources=page.locator('.faction-choice [data-faction-resources="han"]');
  const openingSummary=page.locator('#setup-summary');
  const openingHan=page.locator('.faction-choice:has(input[value="han"])');
@@ -925,7 +926,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  expect(Math.abs(layout.cityIndent)).toBeLessThanOrEqual(1);
  for(const resources of [openingResources,openingSummary]){
   if(resources===openingResources)await expect(resources).toContainText(hanResources);
-  else for(const [key,value] of Object.entries({gold:'24,270',grain:'808,610',troops:'124,000',reserve:'20,717',officers:'54人'})){
+  else for(const [key,value] of Object.entries({gold:'24,270',grain:'808,610',troops:'124,000',reserve:'20,717',officers:'55人'})){
    await expect(resources.locator('[data-resource="'+key+'"] b')).toHaveText(value);
   }
   await expect(resources).not.toContainText('文吏');
@@ -989,7 +990,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const han=ledger.locator('tr[data-faction-resources="han"]');
  await expect(han.locator('[data-faction-allies]')).toHaveText('丁原、董卓、公孫瓚、馬騰、士燮、劉備、孫堅');
  await expect(ledger.locator('[data-faction-allies="yellow_turban"]')).toHaveText('—');
- await expect(han.locator('[data-faction-officers]')).toHaveText('54');
+ await expect(han.locator('[data-faction-officers]')).toHaveText('55');
  await expect(han.locator('th + td')).toHaveAttribute('data-faction-cities','han');
  await expect(han.locator('[data-faction-troops]')).toHaveText(/^124,?000$/);
  await expect(han.locator('[data-faction-troops] + td')).toHaveText(/^20,?717$/);

@@ -699,7 +699,7 @@ class WebReleaseArtifact(unittest.TestCase):
         index = json.loads((ROOT / 'game/data/campaigns/index.json').read_text())
         index['catalogs'].extend(json.loads((ROOT / 'game/data/supplements/index.json').read_text())['catalogs'])
         expected = CampaignSession([ROOT / 'game/data' / name
-                                    for name in index['catalogs']])._scenario_previews()
+                                    for name in index['catalogs']], preview_historical_women=True)._scenario_previews()
         self.assertEqual(previews, expected)
 
     def test_publication_hashes_and_cloud_callback_boundaries(self):

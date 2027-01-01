@@ -110,7 +110,7 @@ def preview_city_history(catalog):
 
 
 class CampaignSession:
-    def __init__(self, paths, *, initial_scenario=None, record_journal=True):
+    def __init__(self, paths, *, initial_scenario=None, record_journal=True, preview_historical_women=False):
         self.record_journal = record_journal
         catalogs=[Catalog(path, playable=True) for path in paths]
         if not catalogs:
@@ -129,6 +129,8 @@ class CampaignSession:
         self.game=Campaign(self.catalogs[initial_scenario], record_journal=self.record_journal)
         self.lock=RLock()
         self._opening_previews=None
+        self._preview_historical_women = preview_historical_women
+        self._preview_roster = None
         # Before a campaign starts, income depends only on the selected
         # catalog and the current default grain rules. Live views use state.
         self._opening_incomes={}
@@ -424,6 +426,15 @@ class CampaignSession:
                                                        for f in visible_factions(c)]} for c in self.catalogs.values()]
             for row in self._opening_previews:
                 counts = row['faction_officers']
+                if self._preview_historical_women:
+                    from . import historical_women
+                    data = self.catalogs[row['id']].data
+                    posts = historical_women.opening_posts(data)
+                    for post in posts:
+                        counts[data['initial_owners'][post['city']]] += 1
+                    row['configured'] += len(historical_women.ROWS)
+                    row['free'] += sum(int(b.rstrip('?')) + women_debut.SERVICE <= row['year'] < int(d.rstrip('?'))
+                                       for _, _, _, b, d, *_ in historical_women.ROWS) - len(posts)
                 row['serving'] = sum(counts.values())
                 for faction in row['factions']:
                     faction['initial_officers'] = counts[faction['id']]
@@ -487,6 +498,12 @@ class CampaignSession:
             c=self.catalogs[scenario]
             if isinstance(city,str) and city in world_campaign.SITES:
                 c=self.world_catalog(c)
+            if self._preview_historical_women:
+                from . import historical_women
+                # A chapter switch or world expansion invalidates this one-entry cache.
+                if self._preview_roster is None or self._preview_roster[0] is not c:
+                    self._preview_roster = c, historical_women.apply(c)
+                c = self._preview_roster[1]
             d=c.data
             if not isinstance(city,str) or city not in d['active_cities']:
                 raise GameError('请选择本剧本开放的城池。')
