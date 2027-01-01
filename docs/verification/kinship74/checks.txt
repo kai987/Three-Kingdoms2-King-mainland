@@ -1,0 +1,12 @@
+Passed 612 root traversals, 608 links, separate history and campaign records, cache and preview isolation.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 52.360s
+
+OK
+court-ja closed title 1.06 -> 10.83
+court-zh-Hant closed title 1.06 -> 10.83
+oil-ja closed title 1.08 -> 9.65
+oil-zh-Hant closed title 1.08 -> 9.65
+d8ed54e53f5d3fde8be54b9f97891b6ef89221196abab1009bcd60015faa61f5  build/kinship74/rosters.jsonl
+861ae84debd6e0a0a9251e40c2eb9e2bc90db1b57452b211cd0b727dd4d86cbe  build/kinship74/rules.json

@@ -136,6 +136,10 @@ for(const key of index.people.keys()){
   early:{pair:0,birth:2260},baby:{pair:0,birth:2305}};
  const expected=[['older','twin1','twin2','young'],['early','baby']];
  const index=graph({people,edges:[]},{},{officers,extension:{households:{couples,children}}});
+ const dad=layout(index,'dad');
+ assert.deepEqual(dad.groups.map(g=>g.head.id),['wife','side']);
+ assert.deepEqual(dad.groups.map(g=>g.children.map(n=>n.id)),expected);
+ assert(dad.groups[0].head.x<dad.groups[1].head.x);
  for(const id of expected.flat()){
   const {siblingGroups,origin,nodes}=layout(index,id);
   assert.equal(origin.x,0);
@@ -146,6 +150,38 @@ for(const key of index.people.keys()){
   assert.equal(nodes.filter(n=>n.id===id).length,1);
   assert.equal(own.parents[0].x+own.parents[1].x,own.children[0].x+own.children.at(-1).x);
  }
+}
+// The wife's child is born second. The branch moves with the mother,
+// even when one marriage has no children or a partner is promoted.
+{
+ const key=pid(952),side=pid(163),wife=pid(792),other=pid(565);
+ const people=[key,side,wife,other,'son','girl'].map(person_id=>[person_id,{person_id}]);
+ const officers=Object.fromEntries(people);
+ const couples=[{parents:[key,side],secondary:true,start:2300},
+  {parents:[key,wife],start:2310},{parents:[key,other],secondary:true,start:2290}];
+ function family(children){
+  return graph(data,{}, {officers,extension:{households:{couples,children}}});
+ }
+ const son={pair:0,birth:2320},girl={pair:1,birth:2330};
+ const order=(index,id)=>layout(index,id).nodes.filter(n=>n.group==='mates').sort((a,b)=>a.x-b.x).map(n=>n.id);
+ for(const children of [{},{son},{girl},{son,girl}]){
+  const g=family(children),tree=layout(g,key);
+  assert.deepEqual(order(g,key),[wife,other,side]);
+  for(const [id,child] of Object.entries(children)){
+   const head=tree.groups.find(group=>group.head.id===couples[child.pair].parents[1]).head;
+   assert(tree.links.some(e=>e.from===head&&e.to.id===id&&e.to.x===head.x));
+  }
+ }
+ const historical=order(index,key);
+ assert(historical.indexOf(wife)<historical.indexOf(side));
+ assert.deepEqual([...get(952).mates.keys()].slice(0,2),[side,wife]);
+ couples[1].ended={month:2340,reason:'separate'};
+ couples[0].secondary=false;
+ couples[0].promoted=2341;
+ const revised=family({son,girl});
+ assert.deepEqual(order(revised,key),[side,other,wife]);
+ assert.deepEqual(layout(revised,'girl').siblingGroups.map(g=>g.mother.key),[side,wife]);
+ assert.deepEqual(order(index,key),historical);
 }
 (async()=>{
  const pool={matches:{'clerk-000001':{}},couples:[

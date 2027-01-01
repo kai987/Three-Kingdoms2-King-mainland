@@ -399,6 +399,21 @@ body #inspector .city-command-panel.actions button.primary{background:linear-gra
 #inspector:has(.city-command-tabs) details:not([open])>summary,
 #inspector:has(.city-command-tabs) :is(.faction-logistics-overview,.city-command-unavailable){color:var(--ivory)}
 #inspector:has(.city-command-tabs) details[open]{background:var(--parchment);color:#1b312a;padding:8px}
+/* The sidebar stays on the current dark surface in both states. The same
+   proposal list inside the council continues to use paper and dark ink. */
+#inspector:has(.city-command-tabs) :is(.observer-return,details.marriage-advice){
+ background:var(--jade-panel);color:var(--ivory);border:1px solid var(--brass);
+ padding:8px 10px;overflow-wrap:anywhere
+}
+#inspector .observer-return{margin:0;gap:6px 10px}
+#inspector .observer-return strong{color:var(--pale);font-size:1.1em}
+#inspector .observer-return button{max-width:100%;white-space:normal}
+#inspector:has(.city-command-tabs) details.marriage-advice>summary{
+ color:var(--ivory);line-height:1.5
+}
+#inspector .marriage-advice summary::marker{color:var(--pale)}
+#inspector .marriage-advice summary:focus-visible{outline:2px solid var(--pale);outline-offset:3px}
+#inspector .marriage-advice p{border-color:var(--brass);color:var(--ivory)}
 body #inspector .city-command-footer.actions{background:var(--lacquer);padding:7px 0 9px;bottom:-12px;box-shadow:0 -5px 10px #03171680}
 body #inspector #city-command-footer #end-turn{font:700 24px var(--ui);color:#321c0d;min-height:50px;background:var(--leaf);outline-offset:-5px}
 body #map-tray,body[data-map-screen] #map-menu,body[data-map-screen] #map-dock,
