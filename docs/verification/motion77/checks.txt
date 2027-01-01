@@ -226,3 +226,23 @@ passages.log
   "legs": 653,
   "bridges": 287
 }
+
+5462594e5
+python3 -B -m unittest test_remake_march_preview test_remake_default_scenario test_remake_bohai
+python3 -B -m unittest test_remake_delegation_replay
+route-python.log
+Ran 22 tests in 34.943s
+
+OK
+route-rust.log
+Ran 22 tests in 50.342s
+
+OK
+delegation-python.log
+Ran 4 tests in 78.180s
+
+OK
+delegation.log
+Ran 4 tests in 75.245s
+
+OK

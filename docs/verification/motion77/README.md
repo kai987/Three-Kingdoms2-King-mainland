@@ -1,6 +1,12 @@
 # V3.7.6　操作、啟動與地圖驗收
 
-[開發計畫](plan.md) · [PR 172](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/172) · [版本檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53134965124)
+[開發計畫](plan.md) · [PR 172](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/172) · [版本檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53137526802)
+
+## 版本檢查與重跑
+
+- 首次檢查發現兩個追蹤檔未更新。40a19b2ed 以既有編譯器刷新通行資料的來源指紋，605400522 以種子 37 重新產生 29 個開局存檔指紋。
+- [第三輪檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53134965124) 的 4 個戰役分組失敗，總檢查也如期停止。5462594e52378d5de2a55fbf0b28bc8ebbd9da0f 僅改動三個測試。精簡清單以替身提供開場資料並斷言 184 年劇本，完整發行站另做引擎逐欄比對。回放對缺失統率的預期改為顯示 50，保留原始存檔、零值和亂數核對。235 年 1 月渤海至遼東按 [航程記錄](../outlets75/timing.tsv) 從 850.5 改為 839.4 公里，109 天改為 107 天，仍逐段核對運輸方式。
+- 本機以 Python 和 Rust 各重跑預設劇本、渤海及行軍預覽共 22 項，另各跑 4 組委任回放。結果見 checks.txt。這些變更不影響效能樣本。
 
 ## 對照與限制
 
