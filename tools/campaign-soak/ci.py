@@ -197,6 +197,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'fragment':
+            from remake.session import configure_game_process
+            configure_game_process()
             result = fragment(args.case, args.seed, args.backend, head=args.head,
                 run_id=args.run_id, attempt=args.attempt, progress=args.progress)
             write_json(args.output, result)

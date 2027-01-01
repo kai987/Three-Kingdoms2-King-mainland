@@ -238,13 +238,21 @@ def combine_modules(ordered, results):
                 workers=list(workers.values()))
 
 
+def configure_campaign_worker():
+    """Use the game's cyclic GC policy once in each long-lived campaign process."""
+    sys.path.insert(0, str(SOURCE))
+    from remake.session import configure_game_process
+    configure_game_process()
+
+
 def run_shard(files, workers, durations):
     if workers == 1 or len(files) <= 2 or durations is None:
         return run_groups(partition_modules(files, min(workers, len(files)), durations=durations))
     # Membership and checkout stay fixed. Feed longest first, then let the
     # next free worker consume each subsequent file. map yields in input order.
     ordered = module_order(files, durations)
-    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn')) as pool:
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn'),
+                             initializer=configure_campaign_worker) as pool:
         return combine_modules(ordered, pool.map(run_module, ordered, chunksize=1))
 
 
