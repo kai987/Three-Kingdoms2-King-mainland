@@ -176,6 +176,7 @@
   function render(){
    if(!active)return;
    const token=active,v=getView(),c=row(v,token.city);if(!c)return;
+   const scroll=valid(token)?dialog.scrollTop:0;
    const available=[...actors()].sort((a,b)=>(quote(v,token.city,b,token.kind)?.skill??0)-(quote(v,token.city,a,token.kind)?.skill??0));if(!available.some(id=>String(id)===String(token.actor)))token.actor=available[0]??null;
    const q=quote(v,token.city,token.actor,token.kind),cash=v.game.cities[token.city].gold;
    const governorBonus=Number.isInteger(q?.governor_bonus_percent)?'+'+q.governor_bonus_percent+'%':'—';
@@ -210,7 +211,9 @@
     const source=query('#cattle-source'),amount=query('#cattle-amount'),buy=query('#cattle-buy');
     const chosen=()=>o.offers[Number(source.value)],sort=query('#cattle-sort');
     if(sort){
+     if(token.cattleSort)sort.value=token.cattleSort;
      const refresh=()=>{
+      token.cattleSort=sort.value;
       const rows=o.offers.map((b,i)=>[b,i]).filter(([b])=>b.amount===Number(amount.value));
       if(sort.value==='fast')rows.sort(([a],[b])=>a.days-b.days||a.total-b.total);
       source.innerHTML=rows.map(([b,i])=>'<option value="'+i+'">'+esc(i18n.t(b.name))+' · '+b.total+' 金 · '+b.days+' 日 · '+b.turns+' 旬</option>').join('');
@@ -262,6 +265,7 @@
     finally{pending=false;if(valid(token))render();}
    };
    i18n.apply();
+   dialog.scrollTop=scroll;
   }
   function open(id){const v=getView();if(isBusy()||isPreview()||v?.game?.phase!=='city'||v.game.cities[id]?.owner!==v.game.player||!row(v,id))return;active={city:id,owner:v.game.player,identity:identity(v),kind:'develop_land',actor:null};render();}
   const language=()=>{if(active&&valid(active)&&!pending)render();};

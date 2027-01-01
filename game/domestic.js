@@ -455,10 +455,11 @@
    if(treasureContext!==null&&(treasureContext!==treasureIdentity()||active?.treasureContext!==treasureContext))return false;
    if(!canWrite()||!bookReady(kind)||kind==='set_domestic'&&officeConflict(active.draft))return false;const token=active;pending=true;for(const button of dialog.querySelectorAll?.('.dialog-actions button')||[])button.disabled=true;
    if(treasureContext!==null&&query('#dispatch-treasure'))query('#dispatch-treasure').disabled=true;
+   const scroll=dialog.scrollTop;
    let success=false;try{success=await command(kind,payload)!==false;}catch{success=false;}finally{pending=false;}
    if(active!==token||!showing()||treasureContext!==null&&treasureContext!==treasureIdentity())return success;
    token.error=!success;token.saved=success;token.savedKind=kind;if(success){const current=row(token.kind);if(current)token.draft=token.kind==='domestic'?domesticDraft(current):{policy:clone(current.policy)};}
-   render();return success;
+   render();dialog.scrollTop=scroll;return success;
   }
   function render(){if(active?.kind==='logistics')renderLogistics();else renderDomestic();}
   function refresh(){if(disposed||!showing()||pending)return;const scroll=dialog.scrollTop;render();dialog.scrollTop=scroll;}

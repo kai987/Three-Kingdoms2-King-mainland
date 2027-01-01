@@ -583,11 +583,11 @@
    const home=row.custody&&(row.due||row.children.some(k=>k.alive&&!k.serving))?
     '<p>'+t('未入仕子女隨父家 · ','未仕官の子は父方へ・')+escape(ctx.city(row.custody))+'</p>':'';
    const chance=row.current_rate==null?'':t(' · 當前月受孕率 ',' · 現在の月間懐妊率 ')+row.current_rate/10+'%';
-   const risk=row.loss_rate==null?'':' · '+t('本胎流產率 ','今回の流産率 ')+row.loss_rate/100+'%';
+   const risk=row.loss_rate==null?'':' · '+t('受孕時全孕期流產率 ','妊娠時の全期間流産率 ')+row.loss_rate/100+'%';
    const when=(month,phase=0)=>yearMonth(month)+['上旬','中旬','下旬'][phase];
    const due=row.due?' · '+t('預計出生 ','出産予定 ')+when(row.due,row.due_phase)+risk:
     row.recovery_until?' · '+t('可再受孕 ','再び妊娠可能 ')+when(...row.recovery_until):'';
-   return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(!row.ended&&!row.widowed?consortCount(t,book.members[a]):'')+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
+   return '<details open data-family="'+row.pair+'"><summary>'+parent(a)+'　×　'+parent(b)+(!row.ended&&!row.widowed?consortCount(t,book.members[a]):'')+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
     (row.secondary||row.promoted?t('側室','側室'):t('正妻','正妻'))+' · '+(row.opening?t('開局已有','開始時から'):yearMonth(row.start))+promotion+ended+chance+
     (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+generated+home+familyOrders(ctx,row)+
     row.children.map(k=>{
@@ -797,7 +797,12 @@
    const band=next?from+'–'+(next-1)+t('歲','歳'):from+t('歲以上','歳以上');
    return '<tr><th scope="row">'+band+'</th><td>'+rate/10+'%</td><td>'+loss/100+'%</td></tr>';
   }).join('');
-  return '<details><summary>'+t('婚配、納妾與生育規則','縁組・側室・出産の条件')+'</summary><p>'+
+  const weights=book.loss_weights||[],total=weights.reduce((a,b)=>a+b,0);
+  const windows=weights.map((weight,i)=>{
+   const end=(book.first_loss_turn+i)*10;
+   return '<tr><th scope="row">'+(end-10)+'–'+end+t(' 天','日')+'</th><td>'+(weight*100/total).toFixed(2)+'%</td></tr>';
+  }).join('');
+  return '<details class="family-rules"><summary>'+t('婚配、納妾與生育規則','縁組・側室・出産の条件')+'</summary><p>'+
    (book.marriage_bond?t(`本勢力婚配、再婚與復婚均需親善至少 ${book.marriage_bond}，無須等待。`,`勢力内の結婚・再婚・復縁には親密度 ${book.marriage_bond} 以上が必要です。待機期間はありません。`):'')+
    t('本勢力由你安排。其他勢力每年按財政、空位與命令書安排配婚、招親或納妾，欠俸或缺糧時暫緩。','自勢力の縁組は手動です。他勢力は毎年、財政・空き枠・命令書に応じて縁組、配偶者探し、側室の迎え入れを行います。俸給の滞納中や食糧難の時は見送ります。')+'</p><p>'+
    t('同姓、直系與兄弟姊妹不可婚配。異姓表親等旁系可聯姻。婚後不必同城。','同姓、直系、きょうだいは対象外です。別姓のいとこなど傍系とは縁組でき、同じ都市にいる必要はありません。')+'</p><p>'+
@@ -810,8 +815,10 @@
    t('每月基礎受孕率','月ごとの基本懐妊率')+'</th><th>'+t('整次妊娠流產率','妊娠1回あたりの流産率')+
    '</th></tr></thead><tbody>'+rates+'</tbody></table><p>'+
    (book.marriage_bond?t('親善度會調整每月受孕率。','親密度によって毎月の懐妊率が変わります。'):'')+
-   t(`自婚配當月起判定。受孕後第 ${book.loss_month} 個月只判定一次流產。流產後次月可再受孕。孕期 280 天（${book.interval} 旬），產後滿兩個月（${book.recovery} 旬）才可再受孕。無生育年齡上限。`,
-    `婚姻月から判定します。妊娠${book.loss_month}か月目に一度だけ流産の判定を行い、流産の翌月から再び妊娠できます。妊娠期間は280日（${book.interval}旬）です。出産から2か月（${book.recovery}旬）後に再び妊娠できます。出産年齢に上限はありません。`)+'</p><p>'+
+   t(`自婚配當月起判定。每胎按受孕年齡只判定一次流產，按下表分配至第 20 至 140 天，在對應區間末旬結算。流產後次月可再受孕。孕期 280 天（${book.interval} 旬），產後滿兩個月（${book.recovery} 旬）才可再受孕。無生育年齡上限。`,
+    `婚姻月から判定します。流産は妊娠時の年齢に基づいて妊娠ごとに一度だけ判定します。下表の割合で妊娠20～140日の期間に振り分け、該当期間の末に処理します。流産の翌月から再び妊娠できます。妊娠期間は280日（${book.interval}旬）です。出産から2か月（${book.recovery}旬）後に再び妊娠できます。出産年齢に上限はありません。`)+'</p>'+
+   '<table class="fertility-rates" data-loss-windows><thead><tr><th>'+t('孕期天數','妊娠日数')+'</th><th>'+
+    t('占全部流產比例','全流産に占める割合')+'</th></tr></thead><tbody>'+windows+'</tbody></table><p>'+
    (book.marriage_bond?t(`每名子女出生，夫妻親善 +${book.birth_affinity}。`,`子が生まれるごとに夫婦の親密度が${book.birth_affinity}上がります。`):'')+
    t(`君主的正妻或側室每生一名子女，生母忠誠 +${book.consort_loyalty}。多胞胎按人數計算，上限 100。未入仕者於入仕時補計。`,
     `君主の正室・側室は子1人につき忠誠が${book.consort_loyalty}上がります。多胎の場合は人数分を加算し、上限は100です。未仕官の母は仕官時に反映されます。`)+'</p><p>'+
@@ -916,7 +923,7 @@
    // Show the highest-ranked matches without changing a still valid selection.
    body.parentElement.scrollTop=0;
   };
-  return {sync,current:()=>items[select.selectedIndex],set(list,person){
+  return {sync,current:()=>items[select.selectedIndex],set(list,person,saved){
    search.value='';
    if(partner){
     // A different initiator must not keep a lower-ranked previous partner.
@@ -946,7 +953,15 @@
     return row;
    });
    if(partner)rows.sort(comparePartners);
+   if(saved){
+    search.value=saved.search;
+    chooseOption(sort,saved.sort);
+   }
    render();
+   if(saved&&items.length&&!chooseOption(select,saved.value)){
+    // Keep the next eligible person at the same sorted position.
+    select.selectedIndex=Math.max(0,Math.min(saved.index,items.length-1));
+   }
   }};
  }
  panels.family={
@@ -975,8 +990,12 @@
     (book.families.some(row=>Object.keys(row.changes||{}).length)?field(t('家族異動支出城池','家族変更の費用負担都市'),select('change-city',seats,id)):'')+
     (familyRows(ctx,book)||'<p>'+t('尚無婚姻紀錄。','婚姻の記録はありません。')+'</p>');
   },
-  bind(ctx,host){
+  bind(ctx,host,draft){
    bindSocial(ctx,host);
+   for(const [name,value] of draft?.fields||[]){
+    const el=host.querySelector('[name='+name+']');
+    if(el&&el.value!==value&&chooseOption(el,value))el.onchange?.();
+   }
    const payer=host.querySelector('[name=change-city]');
    if(payer){
     payer.onchange=()=>{
@@ -1010,14 +1029,14 @@
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
      const o=game.officers[p.key],values=matchValues(game,p);
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
-     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+consortCount(t,p)+'<br>'+matchTitles.map((k,i)=>k+' '+(values[i]??'—')).join('　')+'</div></div>';
+     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+' · '+escape(ctx.city(p.city))+consortCount(t,p)+'<br>'+matchTitles.map((k,i)=>'<span class="match-stat">'+k+' '+(values[i]??'—')+'</span>').join('　')+'</div></div>';
     }).join('');
     const choice=partners.current();
     if(b&&choice){
      const report=document.createElement('div');
      report.className='child-forecast';
      report.textContent=t('子女五維預估合計 ','子の能力合計予測 ')+estimated(choice.total)+'　'+
-      matchTitles.map((key,i)=>key+' '+estimated(choice.projected[i])).join('　')+
+      matchTitles.map((key,i)=>key+'\u00a0'+estimated(choice.projected[i])).join('　')+
       t('　出生時依雙方當時能力另行抽取。','　出生時の両親の能力に基づき抽選します。');
      host.querySelector('[data-family-preview]').append(report);
     }
@@ -1051,7 +1070,7 @@
     const seek=method.value==='seek';
     const person=lookup(first.value),list=seek||!person?[]:partnerChoices(ctx,person,method.value);
     host.querySelector('[data-partners]').hidden=seek;
-    partners.set(list,person);
+    partners.set(list,person,draft?.lists.second);
     host.querySelector('[data-family-hint]').textContent=seek?t('本地招親，女性 13～15 歲、男性 15 歲，能力按地方文吏生成。滿 15 歲入仕後佔一個名額並領薪。','地元で女性は13～15歳、男性は15歳の相手を探します。能力は地方文吏と同じ基準です。15歳以降、仕官時に定員一名分と俸給が必要です。'):
      '';
     preview();
@@ -1059,7 +1078,7 @@
    function people(){
     const foreign=['treaty','recruit'].includes(method.value);
     const list=own.filter(p=>p.wife===(union.value==='secondary')&&(!foreign||p.dynasty));
-    initiators.set(list);
+    initiators.set(list,null,draft?.lists.first);
     refresh();
    }
    union.onchange=()=>{
@@ -1069,7 +1088,13 @@
     people();
    };
    if(ctx.diplomatic&&!own.some(p=>p.dynasty&&!p.wife)&&own.some(p=>p.dynasty&&p.wife))union.value='secondary';
-   first.onchange=refresh;method.onchange=people;second.onchange=preview;union.onchange();
+   first.onchange=refresh;method.onchange=people;second.onchange=preview;
+   if(draft){
+    chooseOption(union,draft.union);
+    chooseOption(method,draft.method);
+   }
+   union.onchange();
+   draft=null; // A manual change of initiator starts a new partner ranking.
   },
   order(ctx,key,host,el){
    if(key==='bond_action'){
@@ -2259,34 +2284,41 @@
   if(report.council?.construction)workBooks.set(view,report.council.construction);
   return report;
  }
- // Native change events may flush microtasks before the delegated language
- // picker commits its locale. Rebuild only after GameI18n signals completion.
+ function chooseOption(el,value){
+  if(![...el.options].some(o=>o.value===value&&!o.disabled))return false;
+  el.value=value;return true;
+ }
+ // Retain UI state only within this council visit. Rebuild all candidate
+ // rows, pairings, costs and actions from the committed revision.
+ const sectionKey=d=>d.hasAttribute('data-family')?'pair:'+d.dataset.family:
+  d.hasAttribute('data-social')?'social':d.hasAttribute('data-civic-family')?'civic':d.className;
  function familyDraft(host){
-  const fields=['union','method','first','second','change-city','bond-city','bond-a','bond-b','bond-filter'];
-  const values=fields.map(name=>[name,host.querySelector('[name='+name+']')?.value]);
-  const lists=[...host.querySelectorAll('.match-picker')].map(box=>({
-   sort:box.querySelector('select').value,search:box.querySelector('input').value,
-   scroll:box.querySelector('.match-scroll').scrollTop
-  }));
-  const opened=[...host.querySelectorAll('details')].map(d=>d.open);
-  return ()=>{
-   for(const [name,value] of values){
-    const el=host.querySelector('[name='+name+']');
-    if(!el||el.value===value||![...el.options].some(o=>o.value===value&&!o.disabled))continue;
-    el.value=value;
-    el.onchange?.();
-   }
-   host.querySelectorAll('.match-picker').forEach((box,i)=>{
-    const sort=box.querySelector('select'),search=box.querySelector('input'),old=lists[i];
-    sort.value=old.sort;search.value=old.search;search.oninput();
-    box.querySelector('.match-scroll').scrollTop=old.scroll;
-   });
-   host.querySelectorAll('details').forEach((d,i)=>{if(i<opened.length)d.open=opened[i];});
-  };
+  const value=name=>host.querySelector('[name='+name+']')?.value;
+  const fields=['change-city','bond-city','bond-a','bond-b','bond-filter'].map(k=>[k,value(k)]);
+  const lists={};
+  for(const box of host.querySelectorAll('.match-picker')){
+   const select=box.querySelector('select[name]'),pane=box.querySelector('.match-scroll');
+   lists[select.name]={value:select.value,index:select.selectedIndex,scroll:pane.scrollTop,left:pane.scrollLeft,
+    search:box.querySelector('input').value,sort:box.querySelector('select').value};
+  }
+  const opened=new Map([...host.querySelectorAll('details')].map(d=>[sectionKey(d),d.open]));
+  return {union:value('union'),method:value('method'),fields,lists,opened,bonds:host.querySelector('.bond-list')?.scrollTop};
+ }
+ function restoreFamilyScroll(host,draft){
+  for(const d of host.querySelectorAll('details')){
+   const key=sectionKey(d);
+   if(draft.opened.has(key))d.open=draft.opened.get(key);
+  }
+  for(const box of host.querySelectorAll('.match-picker')){
+   const pane=box.querySelector('.match-scroll'),saved=draft.lists[box.dataset.matchList];
+   if(saved){pane.scrollTop=saved.scroll;pane.scrollLeft=saved.left;}
+  }
+  const bonds=host.querySelector('.bond-list');
+  if(bonds)bonds.scrollTop=draft.bonds||0;
  }
  let serial = 0, stopLanguage;
 
- async function open(api,id,tab='front',scroll=0) {
+ async function open(api,id,tab='front',scroll=0,familyState=null) {
   const v=api.view(), {game,catalog}=v, {dialog}=api;
   if (!game || game.phase!=='city' || !game.cities[id]) return;
   stopLanguage?.();
@@ -2357,6 +2389,7 @@
       api.openCity(el.dataset.shortage);return;
      }
      const position=host.querySelector('.council-content').scrollTop;
+     if(tab==='family')familyState=familyDraft(host);
      // Child forms can replace their entire footer after a command. Watch
      // this visit only and let the form's own cancel/cleanup run first.
      const back=()=>{
@@ -2364,7 +2397,7 @@
       if(serial===token&&current.game?.phase==='city'&&current.game.turn===game.turn&&
          current.game.player===game.player&&current.game.cities[id]?.owner===game.player&&
          current.catalog.scenario_id===catalog.scenario_id&&
-         current.game.extension?.campaign_id===game.extension?.campaign_id)return open(api,id,tab,position);
+         current.game.extension?.campaign_id===game.extension?.campaign_id)return open(api,id,tab,position,familyState);
      };
      ctx.links[el.dataset.jump]?.(back);
      if(!host.isConnected&&dialog.open&&serial===token){
@@ -2386,7 +2419,10 @@
     if(!fresh())return;
     const body=host.querySelector('.council-content');
     if(key===tab&&body.hasChildNodes())return;
-    if(body.hasChildNodes())positions.set(tab,body.scrollTop);
+    if(body.hasChildNodes()){
+     positions.set(tab,body.scrollTop);
+     if(tab==='family')familyState=familyDraft(host);
+    }
     tab=pages.includes(key)?key:'front';
     const group=host.querySelector('[data-tab="'+tab+'"]').parentNode.dataset.pages;
     lastPage.set(group,tab);
@@ -2417,15 +2453,17 @@
      const payload=panels[tab].order?.(ctx,key,host,el);
      if(!payload)return;
      const position=body.scrollTop;
+     if(tab==='family')familyState=familyDraft(host);
      const ok=await api.command('strategy',{city:id,...payload});
      if(serial!==token||!host.isConnected||!dialog.open)return;
      if(!ok&&api.view()===v){el.focus({preventScroll:true});return;}
-     const current=api.view().game;
+     const next=api.view(),current=next.game;
      if(current?.phase==='city'&&current.turn===game.turn&&current.player===game.player&&
-        current.cities[id]?.owner===game.player)open(api,id,tab,position);
+        current.cities[id]?.owner===game.player&&next.catalog.scenario_id===catalog.scenario_id&&
+        current.extension?.campaign_id===game.extension?.campaign_id)open(api,id,tab,position,familyState);
      else dialog.close();
     });
-    panels[tab].bind?.(ctx,host);
+    panels[tab].bind?.(ctx,host,tab==='family'?familyState:null);
     if(tab==='exchange'&&ctx.mapMarket){
      const {contracts,good}=ctx.mapMarket;
      ctx.mapMarket=api.mapMarket=null;
@@ -2436,6 +2474,7 @@
     }
     const filter=body.querySelector('[name=bond-filter]');
     if(filter?.value)filter.onchange();
+    if(tab==='family'&&familyState)restoreFamilyScroll(host,familyState);
     body.scrollTop=positions.get(tab)??0;
    }
    if(scroll)positions.set(tab,scroll);
@@ -2444,12 +2483,11 @@
    render(tab);
    const languageChanged=()=>{
     if(!fresh())return;
-    const restore=tab==='family'?familyDraft(host):null;
+    if(tab==='family')familyState=familyDraft(host);
     const top=host.querySelector('.council-content').scrollTop;
     heading.querySelector('h2').replaceChildren(sub,'軍議 · '+api.city(id));
     dialog.querySelector('[data-cancel]').textContent=t('返回','戻る');
     prepareNavigation();render(tab);
-    restore?.();
     host.querySelector('.council-content').scrollTop=top;
    };
    const doc=dialog.ownerDocument;

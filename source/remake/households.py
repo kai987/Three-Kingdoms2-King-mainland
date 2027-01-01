@@ -1,7 +1,9 @@
 """Opt-in families. No campaign or clerk RNG is consumed by a household."""
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
+from itertools import accumulate
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, consort_limits, diplomacy,
                family_portraits as art, diplomatic_terms as prices, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
@@ -18,7 +20,12 @@ RATES = (
     (13, 225, 1580), (16, 225, 1100), (20, 225, 1100), (25, 225, 985),
     (30, 175, 1300), (35, 125, 2085), (40, 50, 3320), (45, 15, 5525),
 )
-LOSS_MONTH = 3
+# Relative weights of losses, not 12 independent risks. The supplied
+# percentages round to 100.02%. Use all 10002 units without truncating the tail.
+LOSS_WEIGHTS = (3143, 2843, 2025, 1074, 337, 142, 117, 93, 92, 46, 45, 45)
+LOSS_CUMULATIVE = tuple(accumulate(LOSS_WEIGHTS))
+FIRST_LOSS_TURN = 3  # settle (20, 30] days on the third ten-day turn
+LAST_LOSS_TURN = FIRST_LOSS_TURN + len(LOSS_WEIGHTS) - 1
 TURNS_PER_MONTH = 3
 INTERVAL = 28  # ten-day turns from conception
 RECOVERY = 2 * TURNS_PER_MONTH
@@ -490,6 +497,14 @@ def _recovery(pool, tick):
 
 def _pregnancy_risk(game, state, row):
     return loss_rate(_age_at(game, state, row['parents'][1], (_deadline(row) - INTERVAL) // TURNS_PER_MONTH))
+
+
+@lru_cache(maxsize=4096)
+def _loss_turn(seed, father, mother, conceived):
+    # Independent timing, reproducible across reloads without saving a future
+    # outcome. Only immutable pregnancy identifiers enter this bounded cache.
+    draw = staff._seed(f'pregnancy-window:{seed}:{father}:{mother}:{conceived}')
+    return FIRST_LOSS_TURN + bisect_right(LOSS_CUMULATIVE, draw % LOSS_CUMULATIVE[-1])
 
 
 def _miscarried(game, state, row):
@@ -1035,12 +1050,16 @@ def settle(game, state):
         mother = couple['parents'][1]
         expecting.add(mother)
         deadline = _deadline(couple)
+        conceived = deadline - INTERVAL
+        elapsed = tick - conceived
         if not _alive(state, mother):
             del couple['due']
         elif deadline <= tick:
             del couple['due']
             deliveries.append((i,couple))
-        elif tick == deadline - INTERVAL + LOSS_MONTH * TURNS_PER_MONTH and _miscarried(game, state, couple):
+        elif (FIRST_LOSS_TURN <= elapsed <= LAST_LOSS_TURN
+              and elapsed == _loss_turn(state.seed, *couple['parents'], conceived)
+              and _miscarried(game, state, couple)):
             del couple['due']
             if state.player in (couple['owner'], couple.get('partner'), couple.get('ended', {}).get('owner')):
                 game._note(state, _name(game, state, mother) + '　流產')
@@ -1107,7 +1126,7 @@ def view(game, state):
         if 'due' in row:
             deadline = _deadline(row)
             entry['due'], entry['due_phase'] = divmod(deadline, TURNS_PER_MONTH)
-            if tick < deadline - INTERVAL + LOSS_MONTH * TURNS_PER_MONTH:
+            if tick < deadline - INTERVAL + LAST_LOSS_TURN:
                 entry['loss_rate'] = _pregnancy_risk(game, state, row)
         elif ready.get(mother, 0) > tick and _active(state, row):
             entry['recovery_until'] = divmod(ready[mother], TURNS_PER_MONTH)
@@ -1149,7 +1168,8 @@ def view(game, state):
     proposals = family_ai.clerk_orders(game, state, candidates=candidates, stock=terms['land'])
     return dict(**social, candidates=candidates, families=families, members=members,
                 negotiation=terms, proposals=proposals,
-                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, recovery=RECOVERY, loss_month=LOSS_MONTH,
+                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, recovery=RECOVERY,
+                loss_weights=list(LOSS_WEIGHTS), first_loss_turn=FIRST_LOSS_TURN,
                 multiple_denominator=MULTIPLE_DENOMINATOR, birth_affinity=BIRTH_AFFINITY,
                 consort_loyalty=CONSORT_LOYALTY)
 

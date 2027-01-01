@@ -1,0 +1,155 @@
+{
+  "width": 390,
+  "locale": "zh-Hant",
+  "phase": "before",
+  "errors": [],
+  "sizes": {
+    "marriage": [
+      [
+        44,
+        44
+      ],
+      [
+        70.390625,
+        70.390625
+      ]
+    ],
+    "dialogue": [
+      [
+        52,
+        52
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        48,
+        60
+      ]
+    ],
+    "compact": [
+      [
+        36,
+        36
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        40
+      ]
+    ],
+    "event": [
+      [
+        36,
+        36
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "lineage": [
+      [
+        78,
+        78
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        58,
+        58
+      ]
+    ]
+  },
+  "overflow": [],
+  "before": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "30",
+        "count": 15,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000042",
+        "count": 9,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 1,
+    "books": 0,
+    "marriages": 16,
+    "scroll": 968,
+    "union": "primary",
+    "method": "internal"
+  },
+  "cancelled": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "30",
+        "count": 15,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000042",
+        "count": 9,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 1,
+    "books": 0,
+    "marriages": 16,
+    "scroll": 968,
+    "union": "primary",
+    "method": "internal"
+  },
+  "after": {
+    "lists": [
+      {
+        "text": "",
+        "sort": "",
+        "top": 0,
+        "value": "76",
+        "count": 159,
+        "synced": true,
+        "ordered": false
+      },
+      {
+        "text": "",
+        "sort": "",
+        "top": 0,
+        "value": "clerk-000038",
+        "count": 8,
+        "synced": true,
+        "ordered": false
+      }
+    ],
+    "rev": 2,
+    "books": 1,
+    "marriages": 17,
+    "scroll": 968,
+    "union": "primary",
+    "method": "internal"
+  }
+}

@@ -308,7 +308,10 @@
   const save=()=>{
    const pane=q('.realm-scroll');
    if(selected)session.city=selected.city;
-   if(pane&&state){state.top=pane.scrollTop;state.left=pane.scrollLeft;}
+   if(pane&&state){
+    state.top=pane.scrollTop;state.left=pane.scrollLeft;
+    state.index=rows.indexOf(selected);
+   }
   };
   const again=message=>{
    const current=api.view();
@@ -356,7 +359,8 @@
    });
    rows=listing(data,table,state);
    if(!keepChecks)checked.clear();
-   selected=rows.find(r=>r.key===state.key)||(!state.key&&rows.find(r=>r.city===(session.city||origin)))||rows[0];
+   selected=rows.find(r=>r.key===state.key)||(!state.key&&rows.find(r=>r.city===(session.city||origin)))||
+    rows[restore&&state.index>=0?Math.min(state.index,rows.length-1):0];
    if(selected)state.key=selected.key;
    q('output').textContent=rows.length+' / '+data.length;
    q('[data-field]').value=state.field||'';
@@ -378,7 +382,7 @@
    pane.innerHTML=body?'<table aria-label="'+label(tables[table])+'"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table>':
     '<p class="realm-empty">'+(data.length?t('找不到相符的項目','該当する項目がありません'):t('目前沒有符合條件的項目','対象はありません'))+'</p>';
    pane.scrollLeft=left;pane.scrollTop=restore?state.top:0;
-   if(restore&&selected&&state.top===0){
+   if(restore&&selected&&state.index===undefined){
     const element=q('tr[aria-selected=true]');
     if(element.offsetTop+element.offsetHeight>pane.clientHeight)pane.scrollTop=element.offsetTop-pane.clientHeight/2;
    }

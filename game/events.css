@@ -34,11 +34,12 @@
 /* Spoken exchanges and factual receipts share the current paintings. */
 .dialogue-exchange{display:grid;gap:12px;margin:0 0 16px}
 .dialogue-turn{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:12px}
-.dialogue-face{width:48px;min-width:0}
-.dialogue-face .portrait-frame{display:block;width:48px!important;height:48px!important}
+.dialogue-face{--face-size:48px;width:var(--face-size);min-width:0}
+.dialogue-face :is(.portrait-frame,.civil-staff-portrait,.dialogue-role){
+ display:block;box-sizing:border-box;width:var(--face-size)!important;height:var(--face-size)!important;
+ border:1px solid #b89554;object-fit:contain;image-rendering:auto}
 .dialogue-face .portrait-frame img{width:100%;height:100%;object-fit:contain}
-.dialogue-face .civil-staff-portrait{display:block;width:48px;height:60px;object-fit:cover;image-rendering:auto}
-.dialogue-role{display:block;width:48px;height:60px;box-sizing:border-box;border:1px solid #b89554;
+.dialogue-role{
  background:#122421 var(--role-face,url("assets/court/people/soldier.webp")) center/cover no-repeat}
 [data-dialogue-role=clerk]{--role-face:url("assets/court/people/clerk.webp")}
 [data-dialogue-role=messenger]{--role-face:url("assets/court/people/messenger.webp")}
@@ -57,10 +58,7 @@
 dialog .command-dialogue{margin:16px 0}
 .dialogue-compact{gap:8px;margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dialogue-compact .dialogue-turn{grid-template-columns:32px minmax(0,1fr);gap:8px}
-.dialogue-compact .dialogue-face,.dialogue-compact .dialogue-role{width:32px}
-.dialogue-compact .dialogue-face .portrait-frame{width:32px!important;height:32px!important}
-.dialogue-compact .dialogue-role{width:32px!important;height:40px!important}
-.dialogue-compact .dialogue-face .civil-staff-portrait{width:32px;height:40px}
+.dialogue-compact .dialogue-face{--face-size:32px}
 .dialogue-compact .dialogue-role{font-size:18px}
 .dialogue-compact .dialogue-words{min-height:40px;padding:6px 9px}
 .dialogue-compact .dialogue-words p{font-size:15px}
@@ -127,8 +125,9 @@ dialog .command-dialogue{margin:16px 0}
 .event-person[hidden],.event-people:not(:has(.event-person:not([hidden]))){display:none}
 .event-person{display:flex;flex-direction:column;align-items:center;margin:0;gap:4px;min-width:0}
 .event-person figcaption{max-width:9em;overflow-wrap:anywhere;color:var(--scene-gold);text-align:center;font-size:15px}
-.event-staff-face{display:block;image-rendering:auto;object-fit:cover}
-.event-person .portrait-duel .portrait-frame,.event-staff-face{width:52px;height:52px}
+.event-staff-face{display:block;image-rendering:auto;object-fit:contain}
+.event-person :is(.portrait-frame,.event-staff-face){
+ box-sizing:border-box;width:52px;height:52px;border:2px solid #101b18}
 .event-art-caption{font-size:14px;color:var(--scene-gold);margin:6px 0 0;line-height:1.4}
 .event-archive{margin-top:8px;font-size:14px}
 .event-archive summary{cursor:pointer;width:fit-content;padding:6px 0;color:var(--scene-gold)}
@@ -211,7 +210,7 @@ dialog .command-dialogue{margin:16px 0}
  .event-overlay .dialogue-words{line-height:1.4}
  .event-people{max-width:none;gap:10px}
  .event-person{flex-direction:row;gap:5px}
- .event-person .portrait-duel .portrait-frame,.event-staff-face{width:32px;height:32px}
+ .event-person :is(.portrait-frame,.event-staff-face){width:32px;height:32px}
  .event-person figcaption{font-size:14px}
  .event-overlay .event-description .event-facts,.event-overlay .dialogue-words p{font-size:17px}
  .event-footer,.event-display,#event-dialog .event-actions,.event-view-tools{gap:8px}

@@ -1,0 +1,184 @@
+{
+  "width": 390,
+  "locale": "zh-Hant",
+  "phase": "after",
+  "errors": [],
+  "sizes": {
+    "marriage": [
+      [
+        70.390625,
+        70.390625
+      ],
+      [
+        70.390625,
+        70.390625
+      ]
+    ],
+    "dialogue": [
+      [
+        48,
+        48
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        48,
+        48
+      ]
+    ],
+    "compact": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "event": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "lineage": [
+      [
+        58,
+        58
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        58,
+        58
+      ]
+    ]
+  },
+  "overflow": [],
+  "before": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "30",
+        "count": 15,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000042",
+        "count": 9,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 1,
+    "books": 0,
+    "marriages": 16,
+    "scroll": 981,
+    "union": "primary",
+    "method": "internal"
+  },
+  "cancelled": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "30",
+        "count": 15,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000042",
+        "count": 9,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 1,
+    "books": 0,
+    "marriages": 16,
+    "scroll": 981,
+    "union": "primary",
+    "method": "internal"
+  },
+  "after": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "316",
+        "count": 14,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000041",
+        "count": 7,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 2,
+    "books": 1,
+    "marriages": 17,
+    "scroll": 981,
+    "union": "primary",
+    "method": "internal"
+  },
+  "visit": {
+    "lists": [
+      {
+        "text": "安",
+        "sort": "1",
+        "top": 38,
+        "value": "316",
+        "count": 14,
+        "synced": true,
+        "ordered": true
+      },
+      {
+        "text": "子",
+        "sort": "2",
+        "top": 38,
+        "value": "clerk-000041",
+        "count": 7,
+        "synced": true,
+        "ordered": true
+      }
+    ],
+    "rev": 3,
+    "books": 2,
+    "marriages": 17,
+    "scroll": 1734,
+    "union": "primary",
+    "method": "internal"
+  },
+  "localeChanged": true
+}
