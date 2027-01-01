@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / 'tools/ci/run_campaign_tests.py'
@@ -117,10 +117,11 @@ class CampaignCiShardTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
         web = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
         supply = workflow.split('  resupply-ui:\n', 1)[1].split('  gate:\n', 1)[0]
-        for job in (web, supply):
+        for job, extra in ((web, []), (supply, ['!/game/assets/map-426/', '!/game/assets/map-detail/*.webp'])):
             patterns = job.split('sparse-checkout: |', 1)[1].split('      - uses:', 1)[0].split()
             self.assertIn('/game/', patterns)
-            self.assertEqual([path for path in patterns if path.startswith('!')], ['!/game/assets/portraits/white/'])
+            self.assertEqual([path for path in patterns if path.startswith('!')],
+                             ['!/game/assets/portraits/white/', *extra])
         source = workflow.split('  source-and-browser:\n', 1)[1].split('  scoped-tests:\n', 1)[0]
         self.assertNotIn('sparse-checkout', source)
         self.assertIn('python game/build_portrait_manifest.py --check', source)
@@ -229,6 +230,21 @@ class CampaignCiShardTests(unittest.TestCase):
                 self.assertEqual([w['passed'] for w in report['workers']], [not fail, True])
                 self.assertEqual(sorted(report['module_ms']), report['files'])
                 self.assertEqual(sorted(f for w in report['workers'] for f in w['files']), report['files'])
+
+    def test_only_timed_campaign_workers_apply_game_process_settings(self):
+        files = [ROOT / 'tests' / f'test_remake_stub_{i}.py' for i in range(3)]
+        with patch.object(runner, 'ProcessPoolExecutor') as pool, patch.object(runner, 'combine_modules'):
+            runner.run_shard(files, 2, dict.fromkeys(files, 1))
+            self.assertIs(pool.call_args.kwargs['initializer'], runner.configure_campaign_worker)
+            self.assertEqual(pool.call_args.kwargs['max_workers'], 2)
+        session = Mock()
+        with patch.object(sys, 'path', sys.path.copy()), patch.dict(sys.modules, {'remake.session': session}):
+            with patch.object(sys, 'argv', ['ci', '--shard', '1', '--shards', '6', '--list-only']), \
+                    patch.object(sys, 'stdout', io.StringIO()):
+                self.assertEqual(runner.main(), 0)
+            session.configure_game_process.assert_not_called()
+            runner.configure_campaign_worker()
+            session.configure_game_process.assert_called_once_with()
 
     def test_full_shard_assigns_whole_modules_and_tracks_actual_workers(self):
         files = [ROOT / 'tests' / f'test_remake_stub_{i}.py' for i in range(4)]
