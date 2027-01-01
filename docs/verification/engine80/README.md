@@ -10,19 +10,21 @@
 | --- | ---: | ---: | ---: | ---: |
 | 原生 | 99 | 736.5 → 727.7 | 472.4 → 453.3 | 1.21% |
 | 原生 | 180 | 729.4 → 711.1 | 471.3 → 451.7 | 2.52% |
-| [桌面](paired-99-desktop.json) | 99 | 1883.8 → 1832.7 | 975.1 → 935.0 | 2.72% |
-| [桌面](paired-180-desktop.json) | 180 | 1920.5 → 1860.3 | 938.9 → 902.2 | 3.14% |
-| [觸控](paired-99-touch.json) | 99 | 1870.5 → 1785.8 | 970.5 → 927.2 | 4.53% |
-| [觸控](paired-180-touch.json) | 180 | 1900.3 → 1829.5 | 916.3 → 892.2 | 3.73% |
+| [桌面](paired-99-desktop.json) | 99 | 2010.5 → 1923.8 | 1047.5 → 1000.5 | 4.31% |
+| [桌面](paired-180-desktop.json) | 180 | 2039.6 → 2033.3 | 1029.3 → 1031.3 | 0.31% |
+| [觸控](paired-99-touch.json) | 99 | 1938.3 → 1918.5 | 1024.4 → 1003.2 | 1.02% |
+| [觸控](paired-180-touch.json) | 180 | 2051.1 → 2009.8 | 1034.2 → 1011.1 | 2.01% |
+| [iPhone 模擬](paired-99-iphone.json) | 99 | 2016.0 → 1934.5 | 1077.5 → 1014.7 | 4.04% |
+| [iPhone 模擬](paired-180-iphone.json) | 180 | 2020.8 → 1971.4 | 1001.6 → 981.2 | 2.45% |
 
-兩案等權平均，原生整旬縮短 1.86%，1440 × 920 桌面縮短 2.93%，390 × 844、DPR 2 觸控縮短 4.13%。瀏覽器 AI 分段分別縮短 4.01% 及 3.57%。原生 42 對（含六對暖機）、瀏覽器 24 對的存檔與視圖雜湊完全一致。第 99 旬組兩個視口各 18 次分片均收到有效回覆，第 180 旬組不再為 35 城建立第二執行緒。批次成功數以實際回覆 batches 為準，瀏覽器網路事件不一定列出巢狀 Worker。
+兩案等權平均，原生整旬縮短 1.86%，1440 × 920 桌面縮短 2.30%，390 × 844、DPR 2 觸控縮短 1.53%，同視口 DPR 3 的 iPhone 13 模擬縮短 3.24%。三組瀏覽器 AI 分別縮短 2.17%、2.15% 及 4.00%。桌面第 180 旬組的 AI 耗時增加 0.20%，同組整旬縮短 0.31%，差距很小。原生 42 對（含六對暖機）、瀏覽器 36 對的存檔與視圖雜湊完全一致。第 99 旬組桌面與一般觸控各 18 次分片均收到有效回覆。iPhone 組全部在戰役 Worker 計算。第 180 旬組不再為 35 城建立第二執行緒。批次成功數以實際回覆 batches 為準，瀏覽器網路事件不一定列出巢狀 Worker。
 
 [八對六戰場](battle.jsonl)在 GIS 棋盤上交換攻守方，測 1、13、30 點行動力和不同位置，每組五次，排除首輪後每版 24 次。完整候選清單平均 2.215 → 0.672 ms，減少 69.65%。30 對候選雜湊和順序一致。這個局部結果不能推算成整旬加速幅度。
 
 ## 五個階段與失效條件
 
 1. GIS 戰場由 Python 準備一次棋盤、阻擋和目標，Rust/WASM 回傳有序可達代價及可負擔的落點。每次決策重建，保留原有合法性、評分、平手次序及亂數入口。
-2. 原生最多一條輔助執行緒，至少 32 城或 6 支部隊才分片。瀏覽器須具備 JSPI、Worker 和至少四個邏輯核心，門檻為 64 城或 8 支部隊。複用已驗證的 WASM 模組，兩端記憶體獨立，只按原次序接合純計算。資源、指令、存檔、戰鬥及換旬仍由單一戰役執行。實測另在建構輔助 Worker 時拋錯，[兩旬回退](fallback/paired-99-desktop.json)只重算未回傳的部分，不重做命令。
+2. 原生最多一條輔助執行緒，至少 32 城或 6 支部隊才分片。瀏覽器須具備 JSPI、Worker、可掛起的 WASM 呼叫路徑和至少四個邏輯核心，門檻為 64 城或 8 支部隊。複用已驗證的 WASM 模組，兩端記憶體獨立，只按原次序接合純計算。資源、指令、存檔、戰鬥及換旬仍由單一戰役執行。實測另在建構輔助 Worker 時拋錯，[兩旬回退](fallback/paired-99-desktop.json)只重算未回傳的部分，不重做命令。
 3. SVG 圖示查找限當次快照。相鄰同紋理同透明度圖示每 64 個以內共用一次 WebGL2 繪製，遇向量、透明度變更、換圖或換層立即提交。保留 SVG 互動與回退。連續縮放僅在同一畫格內共用版面量測，重新定鏡或調整視窗後重讀。
 4. 城市預算與農務輪作在同一讀取範圍共用不在場武將、駐軍資料。貨物只在同次查詢內按買家、端點、運輸類別及數量共用報價。指令後重新讀取。海港以緯度預篩後保留實距判斷。地形積分按季節及方向計算。基礎路價按戰役、路網、月份、規則及方向保留至多 2,048 筆。地圖或後端更換、原生規則或路段變動均會重取。僅在記憶體內複製結果，沒有讀寫任何序列化快取。封鎖、外交、天候、隊伍條件、即時資源和調度仍逐次判斷。
 5. 開局先驗長度及 SHA-256，共用劇本表在讀到欄位時才展開為私有副本。解壓直接寫入有上限的目的緩衝區。依既有視窗判定將小視口壓縮圖快取從 24 MiB 收至 12 MiB，保留大視口 24 MiB 及原有 GPU 預算、地圖密度、九檔素材和相機限制。
@@ -44,6 +46,12 @@
 
 [原生與網頁測試](checks.txt)共 254 項 Python 測試通過，Rust/WASM 與 Python 對照 29,045 組通過。另有[各階段的原生、Clippy 及地圖檢查](phases.txt)。
 
+## 行動裝置相容性
+
+[第一批手機失敗記錄](pre-ios/failures.json)來自採用 iPhone 識別字串的 Chromium，217 年 7 月蜀漢開局，城池預測共有 81 列。內附 Pyodide 314.0.7 的 getPyEMTrampolinePtr 在 iOS 上改經 JavaScript 呼叫 Python。即便瀏覽器支援 JSPI，跨越這一層等待回覆也會觸發 SuspendError。依相同裝置條件，這類瀏覽器直接在原戰役 Worker 內完成整批 WASM 計算，保留畫面執行緒獨立運作。模擬 iPhone 的[三例](ios-tests.txt)皆已在修正版重跑，涵蓋開局、設施、命令書、取消、存檔與復原。
+
+[打包紀錄](builds.json)中 new 為[修正前量測](pre-ios/)，ios 為此次重測。兩者僅戰役 Worker、版本標識及相依清單有變，原生程式、WASM、地圖程式與圖像一致。地圖與啟動量測沿用 new，不推算實體 iOS 效能。修正後重新量測前述三個瀏覽器設定的整旬時間，iPhone 這一組預期不會建立輔助 Worker。
+
 ## 反例與調整
 
 - 開發伺服器的原始場景驗收通過。靜態站的 WebKit 場景在[第一次](scenes-retry-input.json)和[重試](scenes-retry2.json)都未通過「同路徑只回報一次 response」的既有斷言。獨立對照[基準](atlas-control.json)和[候選](atlas-new.json)也都重現。兩次 atlas2 回應都經過 Service Worker，對照及候選的[伺服器紀錄](trace-atlas.txt)各只有一次 atlas2 GET，未見重複下載。原有斷言不變，另用 bash tools/engine80/scenes.sh 可在靜態站單獨重現。
@@ -61,6 +69,9 @@ shasum -a 256 -c docs/verification/engine80/SHA256SUMS
 python3 tools/engine80/check.py
 bash tools/engine80/replay.sh
 bash tools/engine80/local.sh
+# Reproduce the three touch cases on the standard static build
+python3 -I -S -B game/build_web.py --output build/web
+node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs tests/browser_ui.spec.mjs:4334 tests/browser_ui.spec.mjs:4833 tests/browser_ui.spec.mjs:4897 --project=touch-chromium
 ```
 
 [重放腳本](../../../tools/engine80/replay.sh)載入保存的兩個原版輸入。需從零產生時，在獨立基準工作副本用基準的原生庫、PYTHONHASHSEED=0 和基準 source，複製本輪的 inputs.py 及 options.json 至相同相對路徑，再分別執行 python3 tools/engine80/inputs.py 0 和 1。分批紀錄欄位依序是操作、批量、呼叫次數和累計奈秒，追蹤命令為 python3 tools/engine80/batches.py 4。開發中間資料與正式配對分開，所有配對須逐旬核對。

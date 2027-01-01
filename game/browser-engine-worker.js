@@ -5,8 +5,15 @@ const base=new URL('.',self.location.href),decoder=new TextDecoder('utf-8',{fata
 let py,bridge,manifest,booting=true,stage='manifest',receivedBytes=0,runtimeReady=false;const loaded=new Set();
 // The campaign queue is serial. Only one stateless suffix can be in flight.
 // Clone the verified module, never the game's memory, credentials or RNG.
+function canSplitBatches(nav){
+ // Match the bundled Pyodide 314.0.7 getPyEMTrampolinePtr guard. On
+ // iOS it calls Python through JS frames, which cannot suspend even
+ // when JSPI exists and can_run_sync() returns true. Stay in this Worker.
+ return nav?.hardwareConcurrency>=4&&!/iPad|iPhone|iPod/.test(nav.userAgent)
+  &&!(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+}
 const parallel=typeof Worker==='function'&&typeof WebAssembly.Suspending==='function'
- &&self.navigator?.hardwareConcurrency>=4;
+ &&canSplitBatches(self.navigator);
 function batchHelper(module){
  let worker=null,serial=0,failed=false;
  return raw=>{

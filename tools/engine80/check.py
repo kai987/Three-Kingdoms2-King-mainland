@@ -53,6 +53,8 @@ def browser(path,target,mode,blocked=False):
     batches=[b for r in doc['rows'] for b in r['batches']]
     if blocked:
         assert doc['blocked'] and batches==[False]
+    elif mode=='iphone':
+        assert 'iPhone' in doc['options']['userAgent'] and not batches and not doc['candidate']['helpers']
     else:
         assert all(batches) and (batches or target==180)
     stats=[[mean(r[a][field] for r in doc['rows']) for a in ARMS] for field in ('ms','ai')]
@@ -87,7 +89,9 @@ if __name__=='__main__':
     tactical()
     native()
     if (V/'fallback/paired-99-desktop.json').exists():
-        for mode in ('desktop','touch'):
+        for mode in ('desktop','touch','iphone'):
+            if mode=='iphone' and not (V/'paired-99-iphone.json').exists():
+                continue  # The original, pre-iOS fix experiment.
             result=[browser('',t,mode) for t in (99,180)]
             print(mode,'average',*[comparison(list(map(mean,zip(*metric)))) for metric in zip(*result)])
         browser('fallback/',99,'desktop',True)

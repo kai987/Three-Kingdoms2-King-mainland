@@ -8,7 +8,7 @@ TK2_STATIC_TEST_PORT=19186 node tests/browser_static_server.mjs "$B/pair/control
 TK2_STATIC_TEST_PORT=19187 node tests/browser_static_server.mjs "$B/pair/new" >$B/newstatic.log 2>&1 & new=$!
 trap 'kill "$worker" "$old" "$new"' EXIT
 mkdir -p "$V/fallback"
-for mode in desktop touch; do
+for mode in desktop touch iphone; do
  for turn in 99 180; do
   node "$T/web.cjs" "$mode" "$turn" "$V"
  done

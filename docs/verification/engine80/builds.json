@@ -268,5 +268,59 @@
     "bytes": 504445
    }
   }
+ },
+ "ios": {
+  "schema": "tk2-static-build-v1",
+  "commit": "871b81393b61c2c3f7815806c28a496dc58be04a",
+  "pyodide_version": "314.0.7",
+  "content_sha256": "4107315dfc4c3123ba7e21b4303be9d43e5b01a68543400a12b710355c7893e9",
+  "art_count": 8730,
+  "art_sha256": "f79df268cf3cca8b7542dbd5a49d517aed001bdc450d7122982b42fde45e5eec",
+  "files": {
+   "browser-engine-worker.js": {
+    "sha256": "9e87433f96a52005998be9ae50711791de3663a91300c89f03267119cc8e62ab",
+    "bytes": 15217
+   },
+   "browser-engine.js": {
+    "sha256": "63a3ac497e8c4a3ae0c28d467cbb2d86b669d6d70d74b344176e6638372b605d",
+    "bytes": 12765
+   },
+   "index.html": {
+    "sha256": "ff7c8fe8e3c98195213bf83d081252b44c5c1d93b03dacc6b170a34bb40ff6e0",
+    "bytes": 56908
+   },
+   "map-layers.js": {
+    "sha256": "05a0e1a0167723a977eb2a07c7facd84d3a1479ba4fca7fec10736f366016fee",
+    "bytes": 30358
+   },
+   "map-navigation.js": {
+    "sha256": "94947f69ab06583c286df21726ac2c7c58fd198db822f32e82f11dab893be937",
+    "bytes": 18169
+   },
+   "march-worker.js": {
+    "sha256": "33010b916cf14310b7cdf7109902bb3674cb31bfb747db0a97a3c22eeba0824b",
+    "bytes": 1483
+   },
+   "runtime/engine-manifest.json": {
+    "sha256": "ac9863a25ac0069412272eff34f3ec0bd7858db5adf00a14e939a0b93517887f",
+    "bytes": 7033
+   },
+   "runtime/python.zip": {
+    "sha256": "9bc68d6cc05cbbac9e288e73db7b2526e057741184d65e1a9d586ab11ac28dd6",
+    "bytes": 1969072
+   },
+   "view-cache.js": {
+    "sha256": "d4e550c78a8fc77a302b0221caed13436dc8f228b7e3e622c3609a54e136b90b",
+    "bytes": 5674
+   },
+   "wasm/manifest.json": {
+    "sha256": "5155113e429a8520e24720bf7b4a1f03a71a4e02f259e5b55904cb1ba3cd8ee6",
+    "bytes": 1641
+   },
+   "wasm/march_core.wasm": {
+    "sha256": "4052107149f29ecfb1a28e844904f22151c1a92977fd0e4d0f932cca1eafb04a",
+    "bytes": 504445
+   }
+  }
  }
 }

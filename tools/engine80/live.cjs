@@ -11,7 +11,7 @@ assert.match(sha,/^[a-f0-9]{40}$/);
 (async()=>{
  const browser=await chromium.launch({channel:'chromium'});
  try{
-  for(const mode of ['desktop','touch']){
+  for(const mode of ['desktop','touch','iphone']){
    const sample=JSON.parse(fs.readFileSync(root+'paired-99-'+mode+'.json'));
    const page=await browser.newPage(sample.options),errors=[];
    page.setDefaultTimeout(120000);

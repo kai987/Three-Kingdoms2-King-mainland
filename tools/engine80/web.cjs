@@ -1,14 +1,18 @@
 // Run from the repository root. Two independent Chromium processes each
 // keep one focused campaign. Alternate order AB then BA. Never run in parallel.
-const {chromium}=require('../browser-tests/node_modules/playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {chromium,devices}=require('../browser-tests/node_modules/playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
 const path=require('node:path'),crypto=require('node:crypto');
 const mode=process.argv[2],nodes=['control','candidate'];
-assert.ok(['touch','desktop'].includes(mode));
+assert.ok(['touch','desktop','iphone'].includes(mode));
 const target=Number(process.argv[3]),build=process.argv[5]||'new',count=Number(process.argv[6]||6);
 const input=require('node:zlib').gunzipSync(fs.readFileSync('docs/verification/engine80/turn'+target+'.json.gz'));
 const record=path.join(process.argv[4],'paired-'+target+'-'+mode+'.json');
 const data={mode,save:crypto.createHash('sha256').update(input).digest('hex'),rows:[]};
 data.options=mode==='touch'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1440,height:920}};
+if(mode==='iphone'){
+ const {defaultBrowserType,...options}=devices['iPhone 13'];
+ data.options={...options,viewport:{width:390,height:844}};
+}
 const write=()=>fs.writeFileSync(record,JSON.stringify(data,null,1)+'\n');
 async function step(page){
  return page.evaluate(async()=>{
@@ -33,6 +37,7 @@ async function step(page){
    page.setDefaultTimeout(90000);
    const signals=data[name]={errors:[],helpers:0};
    page.on('pageerror',e=>signals.errors.push(e.message));
+   page.on('console',m=>{if(/SuspendError|Pyodide has suffered a fatal error/.test(m.text()))signals.errors.push(m.text());});
    page.context().on('request',r=>{if(r.url().includes('march-worker.js?v='))signals.helpers++});
    // Time the same AI entry on both release bundles. No runtime overlay
    // is written to disk or included in the public site.

@@ -1,0 +1,7 @@
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:4334:1 › facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves (1.9m)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:4833:1 › faction command books can all be spent in one city and survive save reload (2.2m)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:4897:1 › command-book confirmations and one paid city allocation flow preserve cancellation and save recovery (2.6m)
+
+  Slow test file: [touch-chromium] › tests/browser_ui.spec.mjs (6.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 passed (6.7m)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 root=Path('build/engine80/pair')
 entries={p:json.loads((root/p/'runtime/build.json').read_bytes())
-         for p in ('control','phase2','phase3','first','new') if (root/p).exists()}
+         for p in ('control','phase2','phase3','first','new','ios') if (root/p).exists()}
 base=entries['control']['files']
 changed={k for d in entries.values() for k,row in d['files'].items() if row!=base.get(k)}
 assert not any(k.startswith('assets/') for k in changed)

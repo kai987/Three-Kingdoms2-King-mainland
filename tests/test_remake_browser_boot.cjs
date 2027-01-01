@@ -42,7 +42,7 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
  };
  const context={self,loadPyodide,fetch,TextEncoder,TextDecoder,URL,Response,Blob,DecompressionStream,AbortController,Uint8Array,crypto,console,
   setTimeout(fn,ms){const timer={fn,ms,active:true};timers.push(timer);if(ms<30000)queueMicrotask(()=>{if(timer.active){timer.active=false;fn();}});return timer;},clearTimeout(timer){timer.active=false;}};
- vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../game/march-abi.js'),'utf8'),context);vm.runInContext(source+'\nglobalThis.workerTest={boot,catalog,loaded,assetUrl};',context);
+ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../game/march-abi.js'),'utf8'),context);vm.runInContext(source+'\nglobalThis.workerTest={boot,catalog,loaded,assetUrl,canSplitBatches};',context);
  return{...context.workerTest,self,messages,requests,writes,removed,dispatches,compactDispatches,timers,unpacked,manifest,assets,globals,get runCount(){return runCount;},releaseRuntime:()=>releaseRuntime()};
 }
 (async()=>{
@@ -76,6 +76,15 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
   assert.equal(read(3).revision,f.compactDispatches.length);
  }
  const concurrent=fixture({gateRuntime:true});await until(()=>concurrent.requests.length===5);
+ // A device reporting JSPI can still use the non-suspending iOS trampoline.
+ const nav={hardwareConcurrency:8,platform:'MacIntel',userAgent:'Macintosh',maxTouchPoints:0};
+ const split=concurrent.canSplitBatches;
+ assert.equal(split(nav),true);
+ assert.equal(split({...nav,maxTouchPoints:5}),false);
+ for(const model of ['iPhone','iPad','iPod'])assert.equal(split({...nav,userAgent:'Mozilla/5.0 ('+model+'; CPU OS)'}),false);
+ assert.equal(split({...nav,userAgent:'Android',platform:'Linux',maxTouchPoints:5}),true);
+ assert.equal(split({...nav,hardwareConcurrency:2}),false);
+ assert.equal(split(undefined),false);
  assert.deepEqual(concurrent.requests.map(row=>row.name).sort(),['wasm/march_core.wasm','runtime/engine-manifest.json','runtime/python.zip','runtime/scenario-previews.json','runtime/catalogs/first.json.gz'].sort(),'all verified startup assets download before Pyodide resolves');
  const manifestRequest=concurrent.requests.find(row=>row.name==='runtime/engine-manifest.json');
  assert.equal(manifestRequest.options.cache,'no-store');assert.match(manifestRequest.url.searchParams.get('t'),/^\d+$/,'public manifest URL bypasses a stale CDN key');
