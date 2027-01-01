@@ -87,13 +87,19 @@ class StaticDefaultManifestTests(unittest.TestCase):
             'map-estuaries.js', 'assets/map-estuaries.webp', *canals, *beds['inputs'], *beds['outputs'],
         )}
         rows = [dict(id=identity) for identity in identities]
+        projection = {'url': 'runtime/opening-view.json.gz'}
         with patch.object(WEB, 'static_allowlist', return_value={**maps, 'index.html': 'index.html', 'wasm/march_core.wasm': 'wasm/march_core.wasm'}), \
                 patch.object(WEB, 'copy_pyodide'), \
                 patch.object(WEB, 'write_cloud_config'), \
                 patch.object(WEB, 'runtime_catalogs', return_value=(rows, {})), \
+                patch.object(WEB, 'opening_view', return_value=projection) as opening, \
                 patch.object(WEB, 'python_bundle', return_value={}):
             WEB.build(folder)
-        return json.loads((folder / 'runtime/engine-manifest.json').read_text())
+        manifest = json.loads((folder / 'runtime/engine-manifest.json').read_text())
+        opening.assert_called_once()
+        self.assertEqual(opening.call_args.args[1]['initial_scenario'], DEFAULT_SCENARIO)
+        self.assertEqual(manifest['opening_view'], projection)
+        return manifest
 
     def test_release_selects184_instead_of_the_last_manifest_entry(self):
         with tempfile.TemporaryDirectory(prefix='tk2-default-manifest-') as directory:
