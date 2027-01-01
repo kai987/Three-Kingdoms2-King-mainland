@@ -2281,7 +2281,7 @@ function renderMap(){
    map.querySelector?.('#bridge-layer')?.style.setProperty('--bridge-width',Math.max(.85,5.4/scale)+'px');
    const range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(map.dataset.range!==range)map.dataset.range=range;
-   if(extent?.active)map.style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
+   if(extent?.active)for(const group of map.querySelectorAll('.extent-marks'))group.style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.
    // Reserve the displayed positions before laying out disaster callouts.
    const placed=[];
@@ -2744,6 +2744,11 @@ function councilLinks(cityId){
   marriage:view.game.extension.households&&(()=>openCouncilAt(cityId,'family',true))
  };
 }
+function sameCityTurn(snapshot){
+ return !setupPreview&&view.game?.phase==='city'&&snapshot.game.player===view.game.player&&
+  snapshot.game.turn===view.game.turn&&snapshot.catalog.scenario_id===view.catalog.scenario_id&&
+  snapshot.game.extension?.campaign_id===view.game.extension?.campaign_id;
+}
 function openRealmManagement(cityId,area){
  return GameRealmManagement.open({
   dialog,dialogue:openDialog,view:()=>view,command,busy:()=>busy||!!setupPreview||isObserver(),
@@ -2755,8 +2760,8 @@ function openRealmManagement(cityId,area){
    if(busy||setupPreview||!city||city.owner!==view.game.player||view.game.phase!=='city')return;
    switch(action){
     case 'profile':return showPerson(person,{back});
-    case 'move':return transferCity(city,person);
-    case 'hire':return recruitOfficer(city,null,person);
+    case 'move':return transferCity(city,person,back);
+    case 'hire':return recruitOfficer(city,null,person,back);
     case 'registry':return staffInterface()?.openRegistry();
     case 'treasury':return treasuryInterface()?.open(id);
     case 'allocate':return allocate(city,person,GameCommandBooks.activeAllocation(view,id)?.id??null);
@@ -3459,7 +3464,7 @@ function disasterAdviceDetails(item){
   return [t('搶修道路','道路の応急復旧'),`${escapeHtml(cityName(item.origin))} → ${escapeHtml(cityName(item.target))} · ${t(`道路中斷，尚餘 ${item.turns} 旬`,`通行止めはあと ${item.turns} 旬`)}`];
  }
 }
-function showDisasterAdvice(){
+function showDisasterAdvice({picks,scroll=0}={}){
  const snapshot=view,advice=snapshot.catalog.disaster_advice;
  if(!advice||busy)return;
  const t=battleText;
@@ -3488,6 +3493,7 @@ function showDisasterAdvice(){
  if(generation===undefined)return;
  dialog.scrollTop=0;
  const checks=[...dialog.querySelectorAll('[data-advice-pick]')];
+ if(picks)checks.forEach((c,i)=>{c.checked=picks.has(advice.items[i].id);});
  const apply=dialog.querySelector('[data-advice-apply]'),all=dialog.querySelector('[data-advice-all]');
  const total=dialog.querySelector('.advice-total');
  const current=()=>view===snapshot&&generation===dialogGeneration&&dialog.open;
@@ -3512,20 +3518,34 @@ function showDisasterAdvice(){
  $('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>{
   if(current()){$('#dialog-title').textContent=battlePlain(...title);refresh();}
  }));
- async function adopt(kind,payload){
+ const list=dialog.querySelector('.disaster-advice ol');
+ list.scrollTop=scroll;
+ async function adopt(kind,payload,submitted){
   if(!current()||sending||busy)return;
   sending=true;
+  const keep=new Set(selected().map(i=>i.id));
+  for(const id of submitted)keep.delete(id);
+  const top=list.scrollTop;
   try{
    const ok=await command(kind,payload);
    if(generation!==dialogGeneration||!dialog.open)return;
-   if(ok){dialog.close();return;}
+   if(ok){
+    const next=view.catalog.disaster_advice;
+    if(sameCityTurn(snapshot)&&next?.remaining>0&&next.items.length){
+     showDisasterAdvice({picks:keep,scroll:top});
+    }else dialog.close();
+    return;
+   }
    if($('#notice').classList.contains('error'))total.textContent=$('#notice').textContent;
   }finally{sending=false;}
  }
- apply.onclick=()=>adopt('disaster_batch',{ids:selected().map(i=>i.id)});
+ apply.onclick=()=>{
+  const ids=selected().map(i=>i.id);
+  return adopt('disaster_batch',{ids},ids);
+ };
  dialog.querySelectorAll('[data-adopt]').forEach(button=>button.onclick=()=>{
   const item=advice.items[Number(button.dataset.adopt)];
-  return adopt(item.kind,item.payload);
+  return adopt(item.kind,item.payload,[item.id]);
  });
 }
 
@@ -4292,10 +4312,14 @@ function departure(city,targetCity=null){
  pick();
 }
 
-function recruitOfficer(city,targetCity=null,preferred=null){
+function finishPersonnel(generation,back){
+ if(!dialog.open||generation!==dialogGeneration)return;
+ if(back)back();else dialog.close();
+}
+function recruitOfficer(city,targetCity=null,preferred=null,back=null){
  const free=(view.catalog.recruitable?.[city.id]||[]).filter(i=>!targetCity||view.game.extension.free_locations[i]===targetCity),enemy=(view.catalog.persuadable?.[city.id]||[]).filter(i=>!targetCity||view.game.cities[targetCity].roster.officer_ids.includes(i));
  if(!free.length&&!enemy.length)return notice('附近暂无可招募的在野武将或可劝降的敌将。可在“人物库”查看年代与配置。');
- openDialog('招募与劝降',`${targetCity?`<p data-recruit-city="${targetCity}">寻访城池：${escapeHtml(cityName(targetCity))}</p>`:''}<label class="field">人事方式<select id="recruit-mode"><option value="recruit_officer" ${!free.length?'disabled':''}>在野招募 · 60金</option><option value="persuade_officer" ${!enemy.length?'disabled':''} ${!free.length?'selected':''}>邻城劝降 · 100金</option></select></label><p>对方可能拒绝。取消不扣资源或命令书；君主不能直接劝降。</p><label class="field">执行武将<select id="recruit-actor">${sortedOfficers(city.roster.officer_ids,'virtue').map(i=>`<option value="${i}" ${officerUnavailable(i)?'disabled':''}>${escapeHtml(officerChoiceText(i,{loyalty:true}))}</option>`).join('')}</select></label><p class="small officer-choice-summary" id="recruit-actor-summary"></p><label class="field">目标武将<select id="recruit-person"></select></label><p class="small officer-choice-summary" id="recruit-person-summary"></p><div id="personnel-dialogue-guidance"></div><div id="personnel-command-books"></div><p class="small" id="personnel-boundary" role="status"></p><p class="small">最多${capacity()}人。转属成功后保留体力、带兵、装备和经验；忠诚按本作招募规则重新结算。</p>`,'<button data-cancel>取消</button><button id="confirm-officer" class="primary">确认寻访</button>');
+ const generation=openDialog('招募与劝降',`${targetCity?`<p data-recruit-city="${targetCity}">寻访城池：${escapeHtml(cityName(targetCity))}</p>`:''}<label class="field">人事方式<select id="recruit-mode"><option value="recruit_officer" ${!free.length?'disabled':''}>在野招募 · 60金</option><option value="persuade_officer" ${!enemy.length?'disabled':''} ${!free.length?'selected':''}>邻城劝降 · 100金</option></select></label><p>对方可能拒绝。取消不扣资源或命令书；君主不能直接劝降。</p><label class="field">执行武将<select id="recruit-actor">${sortedOfficers(city.roster.officer_ids,'virtue').map(i=>`<option value="${i}" ${officerUnavailable(i)?'disabled':''}>${escapeHtml(officerChoiceText(i,{loyalty:true}))}</option>`).join('')}</select></label><p class="small officer-choice-summary" id="recruit-actor-summary"></p><label class="field">目标武将<select id="recruit-person"></select></label><p class="small officer-choice-summary" id="recruit-person-summary"></p><div id="personnel-dialogue-guidance"></div><div id="personnel-command-books"></div><p class="small" id="personnel-boundary" role="status"></p><p class="small">最多${capacity()}人。转属成功后保留体力、带兵、装备和经验；忠诚按本作招募规则重新结算。</p>`,'<button data-cancel>取消</button><button id="confirm-officer" class="primary">确认寻访</button>');
  const summary=()=>{for(const kind of ['actor','person']){const id=$('#recruit-'+kind).value;$('#recruit-'+kind+'-summary').textContent=view.game.officers[id]?officerChoiceText(id,{loyalty:true}):'';}
   const actorId=$('#recruit-actor').value,targetId=$('#recruit-person').value,full=cityOccupancy(city)>=capacity(),poor=city.gold<($('#recruit-mode').value==='recruit_officer'?60:100),unavailable=actorId===''||officerUnavailable(actorId);
   const kind=$('#recruit-mode').value,books=!hasCommandBook(kind);
@@ -4309,7 +4333,7 @@ function recruitOfficer(city,targetCity=null,preferred=null){
   $('#recruit-mode').value=free.includes(preferred)?'recruit_officer':'persuade_officer';
   draw();$('#recruit-person').value=String(preferred);summary();
  }
- $('#confirm-officer').onclick=async()=>{if(!hasCommandBook($('#recruit-mode').value))return notice(commandBookReason($('#recruit-mode').value),true);if(await command($('#recruit-mode').value,{city:city.id,actor:GameOfficerChoices.ref($('#recruit-actor').value),officer:GameOfficerChoices.ref($('#recruit-person').value)}))dialog.close();};
+ $('#confirm-officer').onclick=async()=>{if(!hasCommandBook($('#recruit-mode').value))return notice(commandBookReason($('#recruit-mode').value),true);if(await command($('#recruit-mode').value,{city:city.id,actor:GameOfficerChoices.ref($('#recruit-actor').value),officer:GameOfficerChoices.ref($('#recruit-person').value)}))finishPersonnel(generation,back);};
 }
 function transferDetourHtml(preview){
  if(preview.state==='loading')return `<p class="small" role="status">${battleText('正在查找可補給的繞行路線…','補給できる迂回路を探しています…')}</p>`;
@@ -4322,11 +4346,11 @@ function transferDetourHtml(preview){
  </div><div data-transfer-supply-map></div>
  <button type="button" id="use-transfer-detour" aria-pressed="false">${battleText('採用補給繞行路線','この迂回路を使う')}</button>`;
 }
-function transferCity(city,preferred=null){
+function transferCity(city,preferred=null,back=null){
  const destinations=Object.values(view.game.cities).filter(c=>c.id!==city.id&&c.owner===view.game.player);
  if(!destinations.length)return notice('没有其他本方城池可接收武将。');
  const introduction=view.catalog.travel_rules?`<p><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">可經相通的本方城池、無主城和同盟領地調任。目的城須屬本方，上限${capacity()}人；使用全勢力共用命令書。</span><span data-locale-only="ja" data-l10n-native="ja" hidden>自勢力の都市、空白都市、同盟領を経由して移動できます。目的都市は自勢力、定員${capacity()}人まで。勢力全体で共有する命令書を使います。</span></p>${marchSupplyRuleHtml()}`:`<p>可经过相通的本方城池及无主城，不能穿过敌城；目的城必须属本方。费用为每人每段道路5粮。使用全势力共用命令书，目的城仍最多${capacity()}人。</p>`;
- openDialog('调动武将',`${introduction}${commandBookHint('transfer')}${view.catalog.travel_rules?routeModeSelect()+'<div id="transfer-estimate"></div><p id="transfer-supply"></p><div id="transfer-refill-forecast"></div>':''}<label class="field">目的城<select id="transfer-city">${destinations.map(c=>`<option value="${c.id}">${escapeHtml(cityName(c.id))} · ${cityOccupancy(c)}/${capacity()}人</option>`).join('')}</select></label><div class="selection-status"><p id="transfer-count" role="status" aria-live="polite"></p><p class="small" id="transfer-reason"></p></div><div class="officer-picker">${sortedOfficers(city.roster.officer_ids).map(i=>`<label><input type="checkbox" name="transfer-officer" value="${i}" ${officerUnavailable(i)?'disabled':''}>${escapeHtml(officerChoiceText(i,{loyalty:true}))}</label>`).join('')}</div>${view.catalog.travel_rules?'<section id="transfer-supply-detour" hidden></section>':''}`,'<button data-cancel>取消</button><button id="confirm-transfer" class="primary">确认调动</button>');
+ const generation=openDialog('调动武将',`${introduction}${commandBookHint('transfer')}${view.catalog.travel_rules?routeModeSelect()+'<div id="transfer-estimate"></div><p id="transfer-supply"></p><div id="transfer-refill-forecast"></div>':''}<label class="field">目的城<select id="transfer-city">${destinations.map(c=>`<option value="${c.id}">${escapeHtml(cityName(c.id))} · ${cityOccupancy(c)}/${capacity()}人</option>`).join('')}</select></label><div class="selection-status"><p id="transfer-count" role="status" aria-live="polite"></p><p class="small" id="transfer-reason"></p></div><div class="officer-picker">${sortedOfficers(city.roster.officer_ids).map(i=>`<label><input type="checkbox" name="transfer-officer" value="${i}" ${officerUnavailable(i)?'disabled':''}>${escapeHtml(officerChoiceText(i,{loyalty:true}))}</label>`).join('')}</div>${view.catalog.travel_rules?'<section id="transfer-supply-detour" hidden></section>':''}`,'<button data-cancel>取消</button><button id="confirm-transfer" class="primary">确认调动</button>');
  const detourPanel=$('#transfer-supply-detour');
  const readLogistics=logisticsPreviewForDialog($('#transfer-estimate'),'transfer');
  let selection,updating=false,limit=0,quote=null,baseQuote=null;
@@ -4417,7 +4441,7 @@ function transferCity(city,preferred=null){
   if(route_mode==='explore'&&!ids.some(id=>view.game.officers[id].troops>0))return notice('探索航行至少需要一名带兵武将。',true);
   const payload={source:city.id,target:$('#transfer-city').value,officers:ids,route_mode};
   if(useDetour)payload.supply_detour=true;
-  if(await command('transfer',payload))dialog.close();
+  if(await command('transfer',payload))finishPersonnel(generation,back);
  };
 }
 // Classify actual runtime entry before consulting immutable opening plans.

@@ -190,7 +190,9 @@
   const slots=[];
   // Keep the last complete frame through short pans and wheel/pinch bursts.
   // It stays in world coordinates. Never drag past the displayed texture.
-  let presented,revision=0;
+  let presented,revision=0,vectors=null;
+  // The worker keeps a matching display list. Only camera and tile changes
+  // may reuse it. All observed overlay/style changes invalidate both copies.
   const covers=box=>!presented||contains(presented.rect,box);
   function release(terrainOnly=false){
    for(let i=slots.length-1;i>=0;i--){
@@ -280,9 +282,12 @@
     // Non-tile scene changes release the whole frame in the observer.
     // For a pan on the same grid only the new terrain needs CSS or GPU work.
     const terrainOnly=!!aligned();
-    const changed=terrainOnly?slots.filter(s=>s.el.dataset.gpuLayer==='terrain'):slots;
+    const reuseVectors=!terrainOnly&&vectors!==null;
+    const changed=terrainOnly||reuseVectors?slots.filter(s=>s.el.dataset.gpuLayer==='terrain'):slots;
     for(const {nodes} of changed)for(const n of nodes)n.removeAttribute('data-gpu-source');
-    const jobs=list(svg,terrainOnly);
+    const jobs=list(svg,terrainOnly||reuseVectors);
+    const layers=jobs.map(j=>({name:j.name,items:j.items}));
+    if(reuseVectors)jobs.push(...vectors);
     for(const {nodes} of changed)for(const n of nodes)n.setAttribute('data-gpu-source','');
     if(!jobs.length){
      release(terrainOnly);
@@ -297,7 +302,8 @@
     // don't blur when the compositor positions a ready layer.
     const rect=terrainOnly?presented.rect:rasterFrame(view,scale,dpr);
     current={jobs,rect,terrainOnly,revision,tiles:tilesKey()};waiting=true;
-    worker.postMessage({id:serial,rect,scale,dpr,layers:jobs.map(j=>({name:j.name,items:j.items}))});
+    worker.postMessage({id:serial,rect,scale,dpr,layers,terrainOnly,reuseVectors});
+    if(!terrainOnly&&!reuseVectors)vectors=jobs.filter(j=>j.name!=='terrain');
    }catch{destroy();}
   }
   function schedule(){
@@ -320,6 +326,8 @@
    // Check the viewport itself. The camera calls covers() before every
    // compositor move and rebases synchronously at the edge of the texture.
    const reusable=current&&current.revision===revision&&scale===ratio&&dpr===density&&contains(current.rect,box);
+   if(dpr!==density||view&&(Math.abs(view.width*scale-box.width*ratio)>.5||
+      Math.abs(view.height*scale-box.height*ratio)>.5))vectors=null;
    view=box;scale=ratio;dpr=density;
    cull(box,scale);
    if(reusable)return;
@@ -330,7 +338,7 @@
     restore();
     return;
    }
-   invalidate(covered&&ratio>=presented.scale*.84&&ratio<=presented.scale*1.18);
+   invalidate(covered&&ratio>=presented.scale*.75&&ratio<=presented.scale*1.34);
   }
   const observer=new MutationObserver(records=>{
    let tiles=false;
@@ -347,7 +355,7 @@
     // atomically. Topic, ownership, season and theme changes cannot.
     if((r.type==='childList'||['href','data-ready','data-direct'].includes(r.attributeName))&&
        r.target.closest?.('#map-detail')){tiles=true;continue;}
-    revision++;invalidate();return;
+    vectors=null;revision++;invalidate();return;
    }
    if(tiles){
     revision++;
@@ -477,8 +485,10 @@
    }
    return parts;
   }
-  let budget,plate;
-  return async({rect,scale,dpr,layers,id})=>{
+  let budget,plate,overlays=[];
+  return async({rect,scale,dpr,layers,id,terrainOnly,reuseVectors})=>{
+   if(reuseVectors)layers.push(...overlays);
+   else if(!terrainOnly)overlays=layers.filter(layer=>layer.name!=='terrain');
    const mobile=Math.min(rect.width,rect.height)*scale<850;
    budget=(mobile?72:144)*1024*1024;
    const ratio=density(rect,scale,dpr,limit,false);

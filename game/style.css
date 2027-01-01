@@ -2206,3 +2206,16 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
  #strategy .levy-totals{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8em}
  #strategy .levy-totals span{gap:.25em;flex-wrap:wrap}
 }
+
+
+/* Native 32px pointers, both anchored at the spear tip. Preserve system
+   dragging, editing, busy and high-contrast affordances. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{
+  --spear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23091d1c' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath fill='%23ad3924' d='M13 16Q13 23 10 25Q17 24 18 17Z'/%3E%3Cpath fill='%23e7b958' d='M13 16L16 13 27 26 24 29Z'/%3E%3Cpath fill='%23ffebac' d='M2 2L22 12 15 15 12 22Z'/%3E%3C/g%3E%3Cpath fill='%231b6558' d='M6 6L15 15 12 18Z'/%3E%3Cpath fill='%23d28935' d='M6 6L18 12 15 14Z'/%3E%3C/svg%3E") 2 2,auto;
+  --spear-action:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg stroke='%2327190d' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath fill='%23d83b21' d='M14 15Q15 23 9 27Q18 26 20 16Q24 17 28 11Q21 14 17 12Z'/%3E%3Cpath fill='%23ffda70' d='M13 16L16 13 28 26 25 29Z'/%3E%3Cpath fill='%23fff4c0' d='M2 2L23 11 15 15 11 23Z'/%3E%3C/g%3E%3Cpath fill='%23be4522' d='M6 6L15 15 11 19Z'/%3E%3Cpath fill='%23f4aa2d' d='M6 6L19 11 15 14Z'/%3E%3C/svg%3E") 2 2,pointer;
+ }
+ body,dialog{cursor:var(--spear)}
+ :is(button:enabled,a[href],summary,select:enabled,input:enabled:is([type=checkbox],[type=radio]),[role=button]:not([aria-disabled=true])):not([aria-busy=true]),
+ #world-map:not(.dragging) :is(.city-hit,.map-city-name,[data-map-wharf],.map-condition-sign){cursor:var(--spear-action)}
+}

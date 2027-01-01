@@ -82,6 +82,21 @@ function requestedScenario(path,body){
  }catch{/* Invalid JSON is rejected by the Python request boundary. */}
  return null;
 }
+// Optional, one-shot projection for the very first empty view. It must
+// never mask a load, a command or a later refresh, even on a failed POST.
+let opening;
+function openingResponse(raw,previews){
+ const value=JSON.parse(decoder.decode(raw));
+ if(value.transport!=='tk2-view-v1'||value.view?.revision!==0||value.view.game!==null||!value.static_catalog)return;
+ // BrowserRuntime has already validated all row indices, IDs and size limits.
+ const packed=JSON.parse(decoder.decode(previews));
+ if(packed.schema!=='tk2-scenario-previews-v1')return;
+ value.shared_scenarios=packed.rows.map(({values,refs})=>{
+  for(const [field,index] of Object.entries(refs))values[field]=packed.shared[index].value;
+  return values;
+ });
+ return new TextEncoder().encode(JSON.stringify(value)).buffer;
+}
 const boot=(async()=>{
  progress();manifest=JSON.parse(decoder.decode(await bytes('runtime/engine-manifest.json',1024*1024,null,true)));
  if(manifest.schema!=='tk2-browser-engine-v1'||manifest.pyodide_version!=='314.0.7'||!Array.isArray(manifest.catalogs)||!manifest.catalogs.length||manifest.catalogs.length>64)throw Error('Invalid runtime manifest');
@@ -95,6 +110,9 @@ const boot=(async()=>{
  stage='loading';progress();
  // Only verified game assets run in parallel with Pyodide. No campaign or RNG
  // exists until every asset has passed its size and SHA checks.
+ // This optional acceleration does not gate startup on another download.
+ let snapshot;
+ if(manifest.opening_view)previewData(manifest.opening_view).then(data=>{snapshot=data;},()=>{});
  const [runtime,bundle,previews,initialData,aiCore]=await Promise.all([
   loadPyodide({indexURL:new URL('vendor/pyodide/',base).href}).then(value=>{runtimeReady=true;progress();return value;}),
   bytes(manifest.python_bundle.url,4*1024*1024,manifest.python_bundle.sha256).then(data=>verified(data,manifest.python_bundle.sha256)),
@@ -117,6 +135,7 @@ from remake.browser_runtime import BrowserRuntime
 from remake.session import configure_game_process
 configure_game_process()
 BrowserRuntime(json.loads(_tk2_paths), json.loads(_tk2_previews), _tk2_initial)`);
+ if(snapshot)opening=()=>openingResponse(snapshot,previews);
  booting=false;self.postMessage({type:'ready',build_commit:manifest.build_commit||null,shared_scenarios:true});
 })();
 boot.catch(()=>{booting=false;self.postMessage({type:'fatal'});});
@@ -127,6 +146,14 @@ self.onmessage=event=>{
  queue=queue.then(async()=>{
   try{
    await boot;
+   const first=opening;opening=null;
+   if(first&&message.method==='GET'&&message.path==='/api/state'&&message.body===null&&
+      message.view_cache==='scenarios-v1||'&&message.accept_utf8===true&&message.shared_rows===true){
+    try{
+     const buffer=first();
+     if(buffer){self.postMessage({type:'response',id:message.id,status:200,body:buffer},[buffer]);return;}
+    }catch{ /* A missing projection falls back to the live engine. */ }
+   }
    if(message.body!==null&&new TextEncoder().encode(message.body).length>2*1024*1024){self.postMessage({type:'response',id:message.id,status:413,body:'{"error":"Request too large"}'});return;}
    const scenario=requestedScenario(message.path,message.body);if(scenario)await catalog(scenario);
    // Pyodide314 preserves JS null as JsNull; omit the optional Python body

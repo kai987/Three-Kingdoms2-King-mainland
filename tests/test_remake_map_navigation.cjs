@@ -234,3 +234,23 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  m.reset();dx=15;assert.ok(move(6));assert.equal(reads,2);assert.equal(writes,3);
  assert.equal(move(70),false);
 }
+
+// Native scroll carries a pan. Pinching or committing returns the viewport
+// to zero, without dropping fractional movement from the logical camera.
+{
+ const svg={dataset:{gpu:'webgl2'},viewBox:{baseVal:{x:0,y:0,width:100}},
+  getBoundingClientRect:()=>({width:100,height:100})};
+ const points=[];
+ const viewport={classList:{remove(){}},scrollTo({left,top}){points.push([left,top]);},
+  setAttribute(name){this.mode=name;},removeAttribute(){this.mode=null;}};
+ let writes=0,pan=true;
+ const surface={style:{set transform(value){writes++;},removeProperty(){}}};
+ const m=sceneMotion(svg,viewport,()=>pan,()=>true,surface);
+ for(const x of [5,-6.5])assert.ok(m.move({x,y:0,width:100,height:100},100,100));
+ assert.deepEqual(points,[[55,32],[43.5,32]]);
+ assert.equal(viewport.mode,'data-scroll-drag');assert.equal(writes,1);
+ pan=false;
+ assert.ok(m.move({x:0,y:0,width:90,height:90},100,100));
+ assert.equal(viewport.mode,null);assert.equal(writes,2);assert.deepEqual(points.at(-1),[0,0]);
+ m.reset();
+}

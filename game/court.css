@@ -1606,7 +1606,11 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map [data-gpu-source]{visibility:hidden!important}
 #world-map .city-hit[data-off-map]:not(:focus-within)>g{opacity:0!important}
 #world-map [data-gpu-layer] canvas{display:block;max-width:none;max-height:none;image-rendering:auto}
-.map-viewport{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1}
+.map-viewport{display:flex;flex-direction:column;overflow:hidden;overflow-anchor:none;min-height:0;flex:1}
+/* Provide both scroll margins even on engines that clip SVG overflow. */
+.map-viewport[data-scroll-drag]{overflow:auto;scrollbar-width:none;overscroll-behavior:none;touch-action:none}
+.map-viewport[data-scroll-drag]::-webkit-scrollbar{display:none}
+.map-viewport[data-scroll-drag]>.map-pan::after{content:"";position:absolute;inset:0 -50% -32% 0;pointer-events:none}
 .map-pan{display:flex;flex-direction:column;flex:1;min-height:0;transform-origin:0 0;will-change:transform}
 /* Keep the composited overscan clipped by the viewport between gestures.
    Toggling the clip on release repaints every foreignObject twice. */

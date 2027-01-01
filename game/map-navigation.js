@@ -52,7 +52,13 @@
  function sceneMotion(svg,viewport,active,within=()=>true,surface=svg){
   // Transform the complete rendered scene, including its SVG interaction layer.
   // Rebase when we leave the cached margin, and settle before the next hit test.
-  let bounds=null,anchor,transform;
+  let bounds=null,anchor,transform,scrolling=false;
+  function endScroll(){
+   if(!scrolling)return;
+   viewport.scrollTo({left:0,top:0,behavior:'instant'});
+   viewport.removeAttribute('data-scroll-drag');
+   scrolling=false;
+  }
   return {
    active,
    rect:()=>bounds,
@@ -70,12 +76,28 @@
      bounds=svg.getBoundingClientRect();
      if(!svg.dataset.gpu)viewport.classList.add('moving');
     }
+    // Moving the transform on every frame makes Blink re-layerize the
+    // foreignObject canvases. At a fixed zoom, translate once to make room
+    // in both directions, then scroll the clipped viewport over that plate.
+    // The logical camera stays unrounded and is committed on pointer-up.
+    if(surface!==svg&&svg.dataset.gpu&&active()&&Math.abs(s-1)<1e-6&&viewport.scrollTo){
+     const x=Math.ceil(w*.5),y=Math.ceil(h*.32);
+     if(!scrolling){
+      viewport.setAttribute('data-scroll-drag','');
+      surface.style.transform=transform='translate3d('+x+'px,'+y+'px,0)';
+      scrolling=true;
+     }
+     viewport.scrollTo({left:x-dx,top:y-dy,behavior:'instant'});
+     return true;
+    }
+    endScroll();
     const next='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
     if(transform!==next)surface.style.transform=transform=next;
     return true;
    },
    reset(){
     if(!bounds)return;
+    endScroll();
     bounds=null;transform=null;
     surface.style.removeProperty('transform');viewport.classList.remove('moving');
    }
@@ -144,7 +166,7 @@
     wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?36:125);
+     settle=win.setTimeout(paint,batchZoom?24:125);
     }
    });
   }

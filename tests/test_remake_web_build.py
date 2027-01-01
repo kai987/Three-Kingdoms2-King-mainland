@@ -619,6 +619,22 @@ class WebReleaseArtifact(unittest.TestCase):
             self.assertEqual(len(raw), row['bytes'])
         self.assertEqual(self.before, {path: WEB.sha256(path.read_bytes()) for path in self.before})
 
+    def test_opening_projection_matches_live_empty_session(self):
+        from remake.browser_runtime import BrowserRuntime
+        m = self.manifest
+        paths = {r['id']: ROOT / r['path'].removeprefix('/tk2/') for r in m['catalogs']}
+        previews = json.loads(gzip.decompress((self.output / m['previews']['url']).read_bytes()))
+        runtime = BrowserRuntime(paths, previews, m['initial_scenario'])
+        live = json.loads(runtime.dispatch_shared_bytes('/api/state', known='scenarios-v1||')['body'])
+        row = m['opening_view']
+        raw = gzip.decompress((self.output / row['url']).read_bytes())
+        self.assertEqual((len(raw), WEB.sha256(raw)), (row['bytes'], row['sha256']))
+        # The worker restores the same rows without a second download.
+        rows = [dict(r['values'], **{k: previews['shared'][i]['value'] for k, i in r['refs'].items()})
+                for r in previews['rows']]
+        self.assertEqual(rows, live.pop('shared_scenarios'))
+        self.assertEqual(json.loads(raw), live)
+
     def test_python_paths_and_previews(self):
         with zipfile.ZipFile(self.output / self.manifest['python_bundle']['url']) as bundle:
             names = set(bundle.namelist())

@@ -311,7 +311,10 @@
    if(pane&&state){state.top=pane.scrollTop;state.left=pane.scrollLeft;}
   };
   const again=message=>{
-   if(api.busy()||!owned(api.view(),origin)||v.game.player!==api.view().game.player)return;
+   const current=api.view();
+   if(api.busy()||!owned(current,origin)||current.game.phase!=='city'||v.game.player!==current.game.player||
+      v.game.turn!==current.game.turn||v.catalog.scenario_id!==current.catalog.scenario_id||
+      v.game.extension?.campaign_id!==current.game.extension?.campaign_id)return;
    return open(api,origin,area,session,message);
   };
   const back=()=>again('');
