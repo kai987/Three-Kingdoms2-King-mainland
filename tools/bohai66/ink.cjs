@@ -27,12 +27,15 @@ function marine(){
   return n.toFixed(5);
  }
  function check(name,ids){
-  const arcs=new Set();
+  const arcs=new Set(),original=[];
   for(const k of ids){
-   const chain=k==='sea425:992,184:west'?refs['992,184:1048,233'].slice(0,2):refs[k];
+   // The new approach joins the shared exploration lane inside an arc.
+   if(k==='sea425:992,184:west'){original.push(...edges(paths[k][1]));continue;}
+   const chain=refs[k];
    if(chain)for(const n of chain)arcs.add(Math.abs(n));
   }
-  const original=[...arcs].flatMap(n=>edges(lanes[n-1])),unique=new Set(original);
+  for(const n of arcs)original.push(...edges(lanes[n-1]));
+  const unique=new Set(original);
   for(const reverse of [false,true]){
    const seen=new Set(),shown=[];
    for(const k of reverse?ids.slice().reverse():ids){

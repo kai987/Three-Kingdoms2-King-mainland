@@ -7,7 +7,7 @@ from copy import copy
 from hashlib import sha256
 from math import ceil
 
-from . import bohai_survey, plateau_march, zhouhu
+from . import bohai_channel, bohai_survey, plateau_march, zhouhu
 from .survey_march_data import BASE, DATED, VERSION
 
 
@@ -30,10 +30,13 @@ PUNJAB = 'taxila:mathura:land'
 PUNJAB_ACCESS = [[*BASE[PUNJAB][0][0][:4], 5, BASE[PUNJAB][0][0][5]]]
 
 
-def identity(original, previous=False, *, punjab=False, prior_bohai=False):
+def identity(original, previous=False, *, punjab=False, prior_bohai=False, prior_south=False):
     if not previous and not prior_bohai:
         old = identity(original, punjab=punjab, prior_bohai=True)
-        return sha256(f'{old}:bohai-1:{bohai_survey.VERSION}'.encode()).hexdigest()
+        forks = sha256(f'{old}:bohai-1:{bohai_survey.VERSION}'.encode()).hexdigest()
+        if prior_south:
+            return forks
+        return sha256(f'{forks}:south-1:{bohai_channel.VERSION}'.encode()).hexdigest()
     if not previous and punjab:
         return sha256(('survey-3:' + VERSION + ':guangxin-1:punjab-1:' + original).encode()).hexdigest()
     if not previous:
@@ -113,7 +116,7 @@ def price(road, access, water, rules):
                        for a in (road['from'], road['to'])})
 
 
-def apply(base, previous=False, *, prior_punjab=False, prior_bohai=False):
+def apply(base, previous=False, *, prior_punjab=False, prior_bohai=False, prior_south=False):
     data = base.data
     if not data['id'].startswith('mainland') or len(data.get('travel_routes', ())) < 400:
         return base
@@ -124,10 +127,13 @@ def apply(base, previous=False, *, prior_punjab=False, prior_bohai=False):
         catalog.__dict__.pop(name, None)
     punjab = bool(data.get('full_world')) and not previous and not prior_punjab
     prior_bohai = previous or prior_punjab or prior_bohai
-    catalog.sha256 = identity(base.sha256, previous, punjab=punjab, prior_bohai=prior_bohai)
+    catalog.sha256 = identity(base.sha256, previous, punjab=punjab, prior_bohai=prior_bohai,
+                              prior_south=prior_south)
     catalog.data = data.copy()
     if not prior_bohai:
         catalog.data['bohai_forks'] = True
+        if prior_south:
+            catalog.data['prior_south'] = True
     if previous:
         catalog.data['prior_guangxin'] = True
     rules = catalog.data['travel_rules'] = dict(data['travel_rules'],
@@ -161,7 +167,9 @@ def apply(base, previous=False, *, prior_punjab=False, prior_bohai=False):
             if key in bohai_survey.ICE:
                 # Replace only the Bohai end. Preserve dated access, the
                 # opposite river stages and all offshore legs beyond West.
-                south = bohai_survey.SOUTH
+                south = bohai_survey.SOUTH if prior_south else bohai_channel.SOUTH
+                if not prior_south:
+                    road['south_channel'] = True
                 water = ([*south, *water[3:]] if original['from'] == 'bohai'
                          else [*water[:-3], *reversed(south)])
                 road['bohai_south'] = True

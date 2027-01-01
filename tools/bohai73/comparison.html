@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渤海南汊與各河口航線核查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#183534;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:32px 4%}h1,h2{font-family:serif;letter-spacing:.04em;margin:0}h1{font-size:clamp(24px,4vw,37px)}h2{font-size:23px}
+p{margin:6px 0 15px}header{border-bottom:1px solid #b3bdae;margin-bottom:18px}
+section{display:grid;grid-template-columns:212px 1fr;gap:18px}nav{display:grid;align-content:start;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:4px;background:transparent;padding:9px 12px;text-align:left}
+button:hover{background:#e5e5d8}button[aria-pressed=true]{background:#164541;color:#fff}
+article{min-width:0}.stat{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+output{font-weight:600;font-variant-numeric:tabular-nums;color:#154843}
+figure{margin:8px 0 12px;background:repeating-linear-gradient(135deg,#e0e2d9 0 5px,#e8eae0 5px 10px);border:1px solid #bbb29d;border-radius:6px;overflow:hidden}
+svg{width:100%;height:clamp(260px,48vh,540px);display:block}
+figcaption{display:flex;align-items:center;flex-wrap:wrap;background:#0e3339;color:#fff;padding:10px 16px;gap:6px 16px;font-size:14px}
+label{cursor:pointer}input{accent-color:#c97e2f;vertical-align:middle}i{display:inline-block;width:23px;vertical-align:middle;border-top:3px solid #8ff4ad;margin-right:5px}i.sea{border-top:3px dashed #96e7fa}i.compare{border-top:3px dashed #ffb36a}
+footer{margin-top:18px;color:#465f5c;font-size:14px;border-top:1px solid #b3bdae;padding-top:12px}
+@media(max-width:720px){main{padding:14px 12px}section{display:block}nav{display:flex;flex-wrap:wrap;margin-bottom:12px}button{padding:5px 8px;font-size:14px}svg{height:36vh}figcaption{padding:8px}}
+</style>
+<main>
+<header><h1>渤海南汊與各河口航線核查</h1><p>選擇口門，對照同一段水路。渤海南汊展示改線前後，其餘口門僅供評估。</p></header>
+<section><nav aria-label="選擇河口"></nav>
+<article><div class="stat"><h2></h2><output></output></div>
+<figure>
+<svg role="img" aria-label="航線與水陸格網對照">
+<rect id="land" fill="#ded6bd"/>
+<path id="water" fill="#225464" fill-rule="evenodd"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path id="river" stroke="#8ff4ad" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+<path id="sea" stroke="#96e7fa" stroke-width="3.5" stroke-dasharray="10 6" vector-effect="non-scaling-stroke"/>
+<path id="compare" stroke="#ffb36a" stroke-width="3.2" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+</g>
+<g stroke="#112f34" stroke-width="1.5" fill="#fff"><circle id="start"/><circle id="gate" fill="#ffe077"/><circle id="end"/></g>
+</svg>
+<figcaption><span><i></i>內河</span><span><i class="sea"></i>外海</span><span style="color:#ffe077">● 口門</span><label><input type="checkbox" checked> <i class="compare"></i><span></span></label></figcaption>
+</figure><p id="note"></p></article></section>
+<footer>以遊戲 GIS 水陸格網計算。白點標示量測起訖，圖面沿用遊戲投影，各圖比例不同。試算固定口門、端點與分段接點，向直線逐步收束。節省至少 1 公里且達 3% 才列為優先複核，未計水深、淺灘、潮汐與共線調整成本。</footer>
+</main>
+<script>
+const cases=__DATA__;
+const q=s=>document.querySelector(s),num=k=>k.toFixed(2);
+function show(i){
+ const d=cases[i],chosen=i===0,unused=d.status==='baseline-dry';
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ q('h2').textContent=d.name;
+ q('output').textContent=unused?'未啟用的引道':chosen?
+  num(d.trial)+' → '+num(d.km)+' 公里 ｜ 縮短 '+num(d.trial-d.km)+' 公里':
+  num(d.km)+' → '+num(d.trial)+' 公里 ｜ 試算可省 '+num(d.km-d.trial)+' 公里';
+ q('svg').setAttribute('viewBox','0 0 '+d.width+' '+d.height);
+ q('#land').setAttribute('width',d.width);q('#land').setAttribute('height',d.height);
+ for(const key of ['water','river','sea','compare'])q('#'+key).setAttribute('d',key==='compare'?d.other:d[key]);
+ for(const key of ['start','gate','end']){
+  const el=q('#'+key);
+  el.setAttribute('cx',d[key][0]);el.setAttribute('cy',d[key][1]);
+  el.setAttribute('r',Math.max(d.width/100,d.height/68)*(key==='gate'?1.2:.9));
+  el.setAttribute('vector-effect','non-scaling-stroke');
+ }
+ q('label').hidden=unused;
+ q('label span').textContent=chosen?'顯示改線前航道':'顯示試算線';
+ q('#note').textContent=chosen?'已採用綠色方案。八條常設航線從渤海原泊位沿南岸出海，北汊和探索泊位保持原狀。平靜海況下，取整前出港約省 5.31 小時，返港約省 14.36 小時。整天結算未變。':
+ unused?'新河口至右北平的預留引道有部分線段落在陸格上，沒有航次使用。兩側現行外海線均在水上，圖中顯示西側海線。':
+ (d.status==='review'?'列入優先複核。':'未達優先複核門檻。')+'橙色虛線為固定接點的試算結果，遊戲仍使用原航線。';
+}
+cases.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.name;b.onclick=()=>show(i);q('nav').append(b)});
+q('input').onchange=e=>q('#compare').style.display=e.target.checked?'':'none';
+show(0);
+</script>
+</html>

@@ -92,10 +92,12 @@ branch = {'941,165:992,184':'zhang:10:15', 'sea425:992,184:west':'coast:bohai'}
 updated = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs']))
 for section in branch:
     graph[section] = updated['paths'][section]
+previous = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs','--previous-south']))
 surfaces={}
 with rasterio.open(old/'water.tif') as src:
-    for path,key in sorted((cold | branch).items()):
-        kind,line,event=graph[path]
+    for path,key in [*sorted((cold | branch).items()), *branch.items()]:
+        chart = previous['paths'] if path in surfaces else graph
+        kind,line,event=chart[path]
         pts=np.round((np.array(line)+[312,300])*8-.5).astype('i4')
         near=key.startswith('coast:')
         radius=146 if near else 28
@@ -130,13 +132,14 @@ with rasterio.open(old/'water.tif') as src:
             pieces.append('M'+'L'.join(f'{(a+.5)/8-312:g} {(b+.5)/8-300:g}' for a,b in xy)+'Z')
         if key=='canal:xin':pieces=[]
         else:assert pieces,path
-        surfaces[path]=[key,''.join(pieces)]
+        # Store a replay-only mask for each of the two superseded segments.
+        surfaces.setdefault(path,[key]).append(''.join(pieces))
         print(path,key,int(mask.sum()))
 publish(Path('game/map-ice-surfaces.js'), '// Generated from the playable water mask by tools/map-555/compile.py\nglobalThis.GameIceSurfaces='+json.dumps(surfaces,separators=(',',':'))+';\n')
 with StringIO() as f:
     writer=csv.writer(f,delimiter='\t',lineterminator='\n')
     writer.writerow(['gis','weather','zone','sensitivity','surface_bytes'])
-    for path,(key,shape) in surfaces.items():
+    for path,(key,shape,*_) in surfaces.items():
         if path in branch:
             continue  # Retain the historical 5.55 inventory.
         writer.writerow([path,key,*(FREEZE|extra)[key],len(shape)])

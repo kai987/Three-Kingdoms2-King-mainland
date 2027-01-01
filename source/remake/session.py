@@ -137,7 +137,7 @@ class CampaignSession:
         self._world_catalog=None
         self._surveyed={}
 
-    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False, prior_bohai=False):
+    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False, prior_bohai=False, prior_south=False):
         """Retain only the last immutable regional and world route graphs.
 
         A changed opening, lab speed, world revision or survey version changes
@@ -148,12 +148,14 @@ class CampaignSession:
         cached=self._surveyed.get(full)
         if cached is not None and cached.sha256==survey_march.identity(
                 base.sha256, previous, punjab=full and not prior_punjab,
-                prior_bohai=prior_punjab or prior_bohai):
+                prior_bohai=prior_punjab or prior_bohai, prior_south=prior_south):
             return cached
         if prior_punjab:
             catalog=survey_march.apply(base, prior_punjab=True)
         elif prior_bohai:
             catalog=survey_march.apply(base, prior_bohai=True)
+        elif prior_south:
+            catalog=survey_march.apply(base, prior_south=True)
         else:
             catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
         if catalog is not base:
@@ -368,6 +370,8 @@ class CampaignSession:
         result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
         if not self.game.catalog.data.get('bohai_forks'):
             result['catalog']['prior_bohai']=True
+        elif self.game.catalog.data.get('prior_south'):
+            result['catalog']['prior_south']=True
         if self.game.catalog.data.get('prior_guangxin'):
             result['catalog']['prior_guangxin']=True
         if result['catalog']['full_world']:
@@ -698,8 +702,8 @@ class CampaignSession:
         from . import historical_women
         for full in (False,True):
             parent = world_campaign.identity(base.sha256) if full else base.sha256
-            for old in (False, True):
-                regular = survey_march.identity(parent, punjab=full, prior_bohai=old)
+            for old, south in ((False, False), (False, True), (True, False)):
+                regular = survey_march.identity(parent, punjab=full, prior_bohai=old, prior_south=south)
                 for roads in (False, True):
                     if roads and not base.data.get('chencang_road'):
                         continue
@@ -707,7 +711,7 @@ class CampaignSession:
                     women = digest == historical_women.identity(key)
                     if women or (roads and digest == key):
                         current = self.surveyed_catalog(self.world_catalog(base) if full else base,
-                                                        prior_bohai=old)
+                                                        prior_bohai=old, prior_south=south)
                         if roads:
                             current = historic_roads.apply(current)
                         return historical_women.apply(current) if women else current
@@ -716,6 +720,8 @@ class CampaignSession:
                 return 'plain'
             if digest == survey_march.identity(key, punjab=full):
                 return 'survey'
+            if digest == survey_march.identity(key, punjab=full, prior_south=True):
+                return 'prior_south'
             if digest == survey_march.identity(key, punjab=full, prior_bohai=True):
                 return 'prior_bohai'
             if full and digest == survey_march.identity(key, prior_bohai=True):
@@ -781,7 +787,8 @@ class CampaignSession:
         if variant == 'plain':
             return catalog
         return self.surveyed_catalog(catalog, previous=variant == 'previous',
-                                     prior_punjab=variant == 'prior_punjab', prior_bohai=variant == 'prior_bohai')
+                                     prior_punjab=variant == 'prior_punjab', prior_bohai=variant == 'prior_bohai',
+                                     prior_south=variant == 'prior_south')
 
     def load_save(self, save, revision):
         with self.lock:

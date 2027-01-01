@@ -1,0 +1,10 @@
+mouth	km	candidate_km	saving_km	percent	dry_intervals	status
+遼水與玄菟支流	195.4938	184.3832	11.1106	5.68	0	review
+渤海北汊	174.6144	166.0047	8.6096	4.93	0	review
+渤海南汊	160.9001	151.3742	9.5259	5.92	0	trial-rejected
+濟南出海	109.3588	106.5108	2.8479	2.6	0	below-threshold
+淮水	167.1619	155.4779	11.684	6.99	0	review
+長江	157.8733	147.3688	10.5046	6.65	0	review
+錢塘江	181.8194	172.5823	9.2371	5.08	0	review
+珠江	38.2719	38.1298	0.142	0.37	0	below-threshold
+新河	103.0835				33	baseline-dry

@@ -1,0 +1,231 @@
+service	type	mouths_or_reason	from	to
+liaodong:donglai:sea	sea	no registered river crossing	liaodong@1188,144	donglai@1112,208
+liaodong:wujun:sea	sea	no registered river crossing	liaodong@1188,144	wujun@1176,428
+beihai:lelang:sea	sea	no registered river crossing	beihai@1048,233	lelang@1248,156
+beihai:daifang:sea	sea	no registered river crossing	beihai@1048,233	daifang@1283,201
+kuaiji:nanhai:sea	sea	珠江	kuaiji@1188,536	nanhai@796,824
+kuaiji:jiaozhi:sea	sea	no registered river crossing	kuaiji@1188,536	jiaozhi@452,876
+kuaiji:yizhou:sea	sea	no registered river crossing	kuaiji@1188,536	yizhou@1120,688
+nanhai:gaoliang:sea	sea	珠江	nanhai@796,824	gaoliang@716,852
+gaoliang:hepu:sea	sea	no registered river crossing	gaoliang@716,852	hepu@532,844
+hepu:jiaozhi:sea	sea	no registered river crossing	hepu@532,844	jiaozhi@452,876
+hepu:zhuya:sea	sea	no registered river crossing	hepu@532,844	zhuya@552,868
+jiaozhi:rinan:sea	sea	no registered river crossing	jiaozhi@452,876	rinan@436,996
+yizhou:luzon:sea	sea	no registered river crossing	yizhou@1120,688	luzon@1134,925
+xindu:liaodong:sea	sea	錢塘江,遼水與玄菟支流	xindu@1058,532	liaodong@1198,83
+xindu:nanhai:sea	sea	錢塘江,珠江	xindu@1058,532	nanhai@796,824
+xindu:hepu:sea	sea	錢塘江	xindu@1058,532	hepu@532,844
+xindu:jiaozhi:sea	sea	錢塘江	xindu@1058,532	jiaozhi@452,876
+liaodong:lelang:sea	sea	遼水與玄菟支流	liaodong@1198,83	lelang@1248,156
+liaodong:daifang:sea	sea	遼水與玄菟支流	liaodong@1198,83	daifang@1283,201
+liaoxi:liaodong:sea	sea	遼水與玄菟支流	liaoxi@1057,141	liaodong@1198,83
+zhangwu:liaoxi:sea	sea	渤海北汊	zhangwu@933,141	liaoxi@1057,141
+zhangwu:liaodong:sea	sea	渤海北汊,遼水與玄菟支流	zhangwu@933,141	liaodong@1198,83
+bohai:liaoxi:sea	sea	渤海北汊	bohai@941,165	liaoxi@1057,141
+bohai:liaodong:sea	sea	渤海北汊,遼水與玄菟支流	bohai@941,165	liaodong@1198,83
+bohai:beihai:sea	sea	渤海南汊	bohai@941,165	beihai@1048,233
+beihai:donglai:sea	sea	no registered river crossing	beihai@1048,233	donglai@1112,208
+lelang:daifang:sea	sea	no registered river crossing	lelang@1248,156	daifang@1283,201
+jinan:liaodong:sea	sea	濟南出海,遼水與玄菟支流	jinan@964,199	liaodong@1198,83
+jinan:donglai:sea	sea	濟南出海	jinan@964,199	donglai@1112,208
+xiapi:liaodong:sea	sea	淮水,遼水與玄菟支流	xiapi@996,379	liaodong@1198,83
+xiapi:wujun:sea	sea	淮水	xiapi@996,379	wujun@1176,428
+danyang:liaodong:sea	sea	長江,遼水與玄菟支流	danyang@1050,401	liaodong@1198,83
+jianan:danyang:sea	sea	長江	jianan@1086,613	danyang@1050,401
+jianan:wujun:sea	sea	no registered river crossing	jianan@1086,613	wujun@1176,428
+jianan:kuaiji:sea	sea	no registered river crossing	jianan@1086,613	kuaiji@1188,536
+jianan:liaodong:sea	sea	遼水與玄菟支流	jianan@1086,613	liaodong@1198,83
+jianan:nanhai:sea	sea	珠江	jianan@1086,613	nanhai@796,824
+jianan:hepu:sea	sea	no registered river crossing	jianan@1086,613	hepu@532,844
+jianan:jiaozhi:sea	sea	no registered river crossing	jianan@1086,613	jiaozhi@452,876
+explore:liaodong:liaoxi:sea	explore	no registered river crossing	liaodong@1188,144	liaoxi@1057,141
+explore:liaodong:bohai:sea	explore	no registered river crossing	liaodong@1188,144	bohai@992,184
+explore:liaodong:donghai:sea	explore	no registered river crossing	liaodong@1188,144	donghai@1056,308
+explore:liaodong:beihai:sea	explore	no registered river crossing	liaodong@1188,144	beihai@1048,233
+explore:liaodong:lelang:sea	explore	no registered river crossing	liaodong@1188,144	lelang@1248,156
+explore:liaodong:daifang:sea	explore	no registered river crossing	liaodong@1188,144	daifang@1283,201
+explore:liaodong:kuaiji:sea	explore	no registered river crossing	liaodong@1188,144	kuaiji@1188,536
+explore:liaodong:linhai:sea	explore	no registered river crossing	liaodong@1188,144	linhai@1148,568
+explore:liaodong:nanhai:sea	explore	珠江探索	liaodong@1188,144	nanhai@796,824
+explore:liaodong:gaoliang:sea	explore	no registered river crossing	liaodong@1188,144	gaoliang@716,852
+explore:liaodong:hepu:sea	explore	no registered river crossing	liaodong@1188,144	hepu@532,844
+explore:liaodong:jiaozhi:sea	explore	no registered river crossing	liaodong@1188,144	jiaozhi@452,876
+explore:liaodong:jiuzhen:sea	explore	no registered river crossing	liaodong@1188,144	jiuzhen@400,908
+explore:liaodong:rinan:sea	explore	no registered river crossing	liaodong@1188,144	rinan@436,996
+explore:liaodong:zhuya:sea	explore	no registered river crossing	liaodong@1188,144	zhuya@552,868
+explore:liaodong:yizhou:sea	explore	no registered river crossing	liaodong@1188,144	yizhou@1120,688
+explore:liaoxi:bohai:sea	explore	no registered river crossing	liaoxi@1057,141	bohai@992,184
+explore:liaoxi:donghai:sea	explore	no registered river crossing	liaoxi@1057,141	donghai@1056,308
+explore:liaoxi:beihai:sea	explore	no registered river crossing	liaoxi@1057,141	beihai@1048,233
+explore:liaoxi:lelang:sea	explore	no registered river crossing	liaoxi@1057,141	lelang@1248,156
+explore:liaoxi:daifang:sea	explore	no registered river crossing	liaoxi@1057,141	daifang@1283,201
+explore:liaoxi:wujun:sea	explore	no registered river crossing	liaoxi@1057,141	wujun@1176,428
+explore:liaoxi:kuaiji:sea	explore	no registered river crossing	liaoxi@1057,141	kuaiji@1188,536
+explore:liaoxi:linhai:sea	explore	no registered river crossing	liaoxi@1057,141	linhai@1148,568
+explore:liaoxi:nanhai:sea	explore	珠江探索	liaoxi@1057,141	nanhai@796,824
+explore:liaoxi:gaoliang:sea	explore	no registered river crossing	liaoxi@1057,141	gaoliang@716,852
+explore:liaoxi:hepu:sea	explore	no registered river crossing	liaoxi@1057,141	hepu@532,844
+explore:liaoxi:jiaozhi:sea	explore	no registered river crossing	liaoxi@1057,141	jiaozhi@452,876
+explore:liaoxi:jiuzhen:sea	explore	no registered river crossing	liaoxi@1057,141	jiuzhen@400,908
+explore:liaoxi:rinan:sea	explore	no registered river crossing	liaoxi@1057,141	rinan@436,996
+explore:liaoxi:zhuya:sea	explore	no registered river crossing	liaoxi@1057,141	zhuya@552,868
+explore:liaoxi:yizhou:sea	explore	no registered river crossing	liaoxi@1057,141	yizhou@1120,688
+explore:bohai:donghai:sea	explore	no registered river crossing	bohai@992,184	donghai@1056,308
+explore:bohai:beihai:sea	explore	no registered river crossing	bohai@992,184	beihai@1048,233
+explore:bohai:lelang:sea	explore	no registered river crossing	bohai@992,184	lelang@1248,156
+explore:bohai:daifang:sea	explore	no registered river crossing	bohai@992,184	daifang@1283,201
+explore:bohai:wujun:sea	explore	no registered river crossing	bohai@992,184	wujun@1176,428
+explore:bohai:kuaiji:sea	explore	no registered river crossing	bohai@992,184	kuaiji@1188,536
+explore:bohai:linhai:sea	explore	no registered river crossing	bohai@992,184	linhai@1148,568
+explore:bohai:nanhai:sea	explore	珠江探索	bohai@992,184	nanhai@796,824
+explore:bohai:gaoliang:sea	explore	no registered river crossing	bohai@992,184	gaoliang@716,852
+explore:bohai:hepu:sea	explore	no registered river crossing	bohai@992,184	hepu@532,844
+explore:bohai:jiaozhi:sea	explore	no registered river crossing	bohai@992,184	jiaozhi@452,876
+explore:bohai:jiuzhen:sea	explore	no registered river crossing	bohai@992,184	jiuzhen@400,908
+explore:bohai:rinan:sea	explore	no registered river crossing	bohai@992,184	rinan@436,996
+explore:bohai:zhuya:sea	explore	no registered river crossing	bohai@992,184	zhuya@552,868
+explore:bohai:yizhou:sea	explore	no registered river crossing	bohai@992,184	yizhou@1120,688
+explore:donghai:beihai:sea	explore	no registered river crossing	donghai@1056,308	beihai@1048,233
+explore:donghai:lelang:sea	explore	no registered river crossing	donghai@1056,308	lelang@1248,156
+explore:donghai:daifang:sea	explore	no registered river crossing	donghai@1056,308	daifang@1283,201
+explore:donghai:wujun:sea	explore	no registered river crossing	donghai@1056,308	wujun@1176,428
+explore:donghai:kuaiji:sea	explore	no registered river crossing	donghai@1056,308	kuaiji@1188,536
+explore:donghai:linhai:sea	explore	no registered river crossing	donghai@1056,308	linhai@1148,568
+explore:donghai:nanhai:sea	explore	珠江探索	donghai@1056,308	nanhai@796,824
+explore:donghai:gaoliang:sea	explore	no registered river crossing	donghai@1056,308	gaoliang@716,852
+explore:donghai:hepu:sea	explore	no registered river crossing	donghai@1056,308	hepu@532,844
+explore:donghai:jiaozhi:sea	explore	no registered river crossing	donghai@1056,308	jiaozhi@452,876
+explore:donghai:jiuzhen:sea	explore	no registered river crossing	donghai@1056,308	jiuzhen@400,908
+explore:donghai:rinan:sea	explore	no registered river crossing	donghai@1056,308	rinan@436,996
+explore:donghai:zhuya:sea	explore	no registered river crossing	donghai@1056,308	zhuya@552,868
+explore:donghai:yizhou:sea	explore	no registered river crossing	donghai@1056,308	yizhou@1120,688
+explore:beihai:wujun:sea	explore	no registered river crossing	beihai@1048,233	wujun@1176,428
+explore:beihai:kuaiji:sea	explore	no registered river crossing	beihai@1048,233	kuaiji@1188,536
+explore:beihai:linhai:sea	explore	no registered river crossing	beihai@1048,233	linhai@1148,568
+explore:beihai:nanhai:sea	explore	珠江探索	beihai@1048,233	nanhai@796,824
+explore:beihai:gaoliang:sea	explore	no registered river crossing	beihai@1048,233	gaoliang@716,852
+explore:beihai:hepu:sea	explore	no registered river crossing	beihai@1048,233	hepu@532,844
+explore:beihai:jiaozhi:sea	explore	no registered river crossing	beihai@1048,233	jiaozhi@452,876
+explore:beihai:jiuzhen:sea	explore	no registered river crossing	beihai@1048,233	jiuzhen@400,908
+explore:beihai:rinan:sea	explore	no registered river crossing	beihai@1048,233	rinan@436,996
+explore:beihai:zhuya:sea	explore	no registered river crossing	beihai@1048,233	zhuya@552,868
+explore:beihai:yizhou:sea	explore	no registered river crossing	beihai@1048,233	yizhou@1120,688
+explore:lelang:daifang:sea	explore	no registered river crossing	lelang@1248,156	daifang@1283,201
+explore:lelang:wujun:sea	explore	no registered river crossing	lelang@1248,156	wujun@1176,428
+explore:lelang:kuaiji:sea	explore	no registered river crossing	lelang@1248,156	kuaiji@1188,536
+explore:lelang:linhai:sea	explore	no registered river crossing	lelang@1248,156	linhai@1148,568
+explore:lelang:nanhai:sea	explore	珠江探索	lelang@1248,156	nanhai@796,824
+explore:lelang:gaoliang:sea	explore	no registered river crossing	lelang@1248,156	gaoliang@716,852
+explore:lelang:hepu:sea	explore	no registered river crossing	lelang@1248,156	hepu@532,844
+explore:lelang:jiaozhi:sea	explore	no registered river crossing	lelang@1248,156	jiaozhi@452,876
+explore:lelang:jiuzhen:sea	explore	no registered river crossing	lelang@1248,156	jiuzhen@400,908
+explore:lelang:rinan:sea	explore	no registered river crossing	lelang@1248,156	rinan@436,996
+explore:lelang:zhuya:sea	explore	no registered river crossing	lelang@1248,156	zhuya@552,868
+explore:lelang:yizhou:sea	explore	no registered river crossing	lelang@1248,156	yizhou@1120,688
+explore:daifang:wujun:sea	explore	no registered river crossing	daifang@1283,201	wujun@1176,428
+explore:daifang:kuaiji:sea	explore	no registered river crossing	daifang@1283,201	kuaiji@1188,536
+explore:daifang:linhai:sea	explore	no registered river crossing	daifang@1283,201	linhai@1148,568
+explore:daifang:nanhai:sea	explore	珠江探索	daifang@1283,201	nanhai@796,824
+explore:daifang:gaoliang:sea	explore	no registered river crossing	daifang@1283,201	gaoliang@716,852
+explore:daifang:hepu:sea	explore	no registered river crossing	daifang@1283,201	hepu@532,844
+explore:daifang:jiaozhi:sea	explore	no registered river crossing	daifang@1283,201	jiaozhi@452,876
+explore:daifang:jiuzhen:sea	explore	no registered river crossing	daifang@1283,201	jiuzhen@400,908
+explore:daifang:rinan:sea	explore	no registered river crossing	daifang@1283,201	rinan@436,996
+explore:daifang:zhuya:sea	explore	no registered river crossing	daifang@1283,201	zhuya@552,868
+explore:daifang:yizhou:sea	explore	no registered river crossing	daifang@1283,201	yizhou@1120,688
+explore:wujun:kuaiji:sea	explore	no registered river crossing	wujun@1176,428	kuaiji@1188,536
+explore:wujun:linhai:sea	explore	no registered river crossing	wujun@1176,428	linhai@1148,568
+explore:wujun:nanhai:sea	explore	珠江探索	wujun@1176,428	nanhai@796,824
+explore:wujun:gaoliang:sea	explore	no registered river crossing	wujun@1176,428	gaoliang@716,852
+explore:wujun:hepu:sea	explore	no registered river crossing	wujun@1176,428	hepu@532,844
+explore:wujun:jiaozhi:sea	explore	no registered river crossing	wujun@1176,428	jiaozhi@452,876
+explore:wujun:jiuzhen:sea	explore	no registered river crossing	wujun@1176,428	jiuzhen@400,908
+explore:wujun:rinan:sea	explore	no registered river crossing	wujun@1176,428	rinan@436,996
+explore:wujun:zhuya:sea	explore	no registered river crossing	wujun@1176,428	zhuya@552,868
+explore:wujun:yizhou:sea	explore	no registered river crossing	wujun@1176,428	yizhou@1120,688
+explore:kuaiji:linhai:sea	explore	no registered river crossing	kuaiji@1188,536	linhai@1148,568
+explore:kuaiji:gaoliang:sea	explore	no registered river crossing	kuaiji@1188,536	gaoliang@716,852
+explore:kuaiji:hepu:sea	explore	no registered river crossing	kuaiji@1188,536	hepu@532,844
+explore:kuaiji:jiuzhen:sea	explore	no registered river crossing	kuaiji@1188,536	jiuzhen@400,908
+explore:kuaiji:rinan:sea	explore	no registered river crossing	kuaiji@1188,536	rinan@436,996
+explore:kuaiji:zhuya:sea	explore	no registered river crossing	kuaiji@1188,536	zhuya@552,868
+explore:linhai:nanhai:sea	explore	珠江探索	linhai@1148,568	nanhai@796,824
+explore:linhai:gaoliang:sea	explore	no registered river crossing	linhai@1148,568	gaoliang@716,852
+explore:linhai:hepu:sea	explore	no registered river crossing	linhai@1148,568	hepu@532,844
+explore:linhai:jiaozhi:sea	explore	no registered river crossing	linhai@1148,568	jiaozhi@452,876
+explore:linhai:jiuzhen:sea	explore	no registered river crossing	linhai@1148,568	jiuzhen@400,908
+explore:linhai:rinan:sea	explore	no registered river crossing	linhai@1148,568	rinan@436,996
+explore:linhai:zhuya:sea	explore	no registered river crossing	linhai@1148,568	zhuya@552,868
+explore:linhai:yizhou:sea	explore	no registered river crossing	linhai@1148,568	yizhou@1120,688
+explore:nanhai:hepu:sea	explore	珠江探索	nanhai@796,824	hepu@532,844
+explore:nanhai:jiaozhi:sea	explore	珠江探索	nanhai@796,824	jiaozhi@452,876
+explore:nanhai:jiuzhen:sea	explore	珠江探索	nanhai@796,824	jiuzhen@400,908
+explore:nanhai:rinan:sea	explore	珠江探索	nanhai@796,824	rinan@436,996
+explore:nanhai:zhuya:sea	explore	珠江探索	nanhai@796,824	zhuya@552,868
+explore:nanhai:yizhou:sea	explore	珠江探索	nanhai@796,824	yizhou@1120,688
+explore:gaoliang:jiaozhi:sea	explore	no registered river crossing	gaoliang@716,852	jiaozhi@452,876
+explore:gaoliang:jiuzhen:sea	explore	no registered river crossing	gaoliang@716,852	jiuzhen@400,908
+explore:gaoliang:rinan:sea	explore	no registered river crossing	gaoliang@716,852	rinan@436,996
+explore:gaoliang:zhuya:sea	explore	no registered river crossing	gaoliang@716,852	zhuya@552,868
+explore:gaoliang:yizhou:sea	explore	no registered river crossing	gaoliang@716,852	yizhou@1120,688
+explore:hepu:jiuzhen:sea	explore	no registered river crossing	hepu@532,844	jiuzhen@400,908
+explore:hepu:rinan:sea	explore	no registered river crossing	hepu@532,844	rinan@436,996
+explore:hepu:yizhou:sea	explore	no registered river crossing	hepu@532,844	yizhou@1120,688
+explore:jiaozhi:jiuzhen:sea	explore	no registered river crossing	jiaozhi@452,876	jiuzhen@400,908
+explore:jiaozhi:zhuya:sea	explore	no registered river crossing	jiaozhi@452,876	zhuya@552,868
+explore:jiaozhi:yizhou:sea	explore	no registered river crossing	jiaozhi@452,876	yizhou@1120,688
+explore:jiuzhen:rinan:sea	explore	no registered river crossing	jiuzhen@400,908	rinan@436,996
+explore:jiuzhen:zhuya:sea	explore	no registered river crossing	jiuzhen@400,908	zhuya@552,868
+explore:jiuzhen:yizhou:sea	explore	no registered river crossing	jiuzhen@400,908	yizhou@1120,688
+explore:rinan:zhuya:sea	explore	no registered river crossing	rinan@436,996	zhuya@552,868
+explore:rinan:yizhou:sea	explore	no registered river crossing	rinan@436,996	yizhou@1120,688
+explore:zhuya:yizhou:sea	explore	no registered river crossing	zhuya@552,868	yizhou@1120,688
+gaya:tsushima:sea	sea	no registered river crossing	gaya@128.82692,35.28333	tsushima@129.32692,34.21667
+tsushima:iki:sea	sea	no registered river crossing	tsushima@129.32692,34.21667	iki@129.78846,33.75
+iki:matsura:sea	sea	no registered river crossing	iki@129.78846,33.75	matsura@129.94231,33.48333
+na:toma:sea	sea	no registered river crossing	na@130.28846,33.68333	toma@134.01923,34.51667
+toma:yamatai:sea	sea	no registered river crossing	toma@134.01923,34.51667	yamatai@135.36538,34.55
+linyi:oceo:sea	sea	no registered river crossing	linyi@108.40385,15.81667	oceo@104.98077,10.11667
+oceo:dunxun:sea	sea	no registered river crossing	oceo@104.98077,10.11667	dunxun@99.25,10.51667
+panpan:langyaxiu:sea	sea	no registered river crossing	panpan@99.25,9.38333	langyaxiu@101.28846,6.88333
+langyaxiu:sidiao:sea	sea	no registered river crossing	langyaxiu@101.32692,6.95	sidiao@104.48077,-1.28333
+sidiao:yediao:sea	sea	no registered river crossing	sidiao@103.78846,-0.98333	yediao@107.17308,-5.98333
+dunxun:ksetra:sea	sea	no registered river crossing	dunxun@98.21154,10.45	ksetra@95.21154,16.01667
+ksetra:tamralipti:sea	sea	no registered river crossing	ksetra@94.28846,15.98333	tamralipti@88.09615,21.58333
+tamralipti:madurai:sea	sea	no registered river crossing	tamralipti@88.09615,21.58333	madurai@79.05769,9.35
+madurai:anuradhapura:sea	sea	no registered river crossing	madurai@79.09615,9.28333	anuradhapura@79.94231,8.95
+anuradhapura:dunxun:sea	sea	no registered river crossing	anuradhapura@81.25,8.58333	dunxun@98.21154,10.45
+xindu:bohai:sea	sea	錢塘江,渤海南汊	xindu@1058,532	bohai@941,165
+xindu:zhangwu:sea	sea	錢塘江,渤海北汊	xindu@1058,532	zhangwu@933,141
+xindu:jinan:sea	sea	錢塘江,濟南出海	xindu@1058,532	jinan@964,199
+xindu:xiapi:sea	sea	錢塘江,長江	xindu@1058,532	xiapi@996,379
+xindu:danyang:sea	sea	錢塘江,長江	xindu@1058,532	danyang@1050,401
+xindu:jianan:sea	sea	錢塘江	xindu@1058,532	jianan@1086,613
+liaodong:nanhai:sea	sea	遼水與玄菟支流,珠江	liaodong@1198,83	nanhai@796,824
+liaodong:jiaozhi:sea	sea	遼水與玄菟支流	liaodong@1198,83	jiaozhi@452,876
+bohai:jinan:sea	sea	渤海南汊,濟南出海	bohai@941,165	jinan@964,199
+bohai:xiapi:sea	sea	渤海南汊,淮水	bohai@941,165	xiapi@996,379
+bohai:danyang:sea	sea	渤海南汊,淮水	bohai@941,165	danyang@1050,401
+bohai:jianan:sea	sea	渤海南汊	bohai@941,165	jianan@1086,613
+bohai:nanhai:sea	sea	渤海南汊,珠江	bohai@941,165	nanhai@796,824
+bohai:jiaozhi:sea	sea	渤海南汊	bohai@941,165	jiaozhi@452,876
+zhangwu:jinan:sea	sea	渤海北汊,濟南出海	zhangwu@933,141	jinan@964,199
+zhangwu:xiapi:sea	sea	渤海北汊,淮水	zhangwu@933,141	xiapi@996,379
+zhangwu:danyang:sea	sea	渤海北汊,淮水	zhangwu@933,141	danyang@1050,401
+zhangwu:jianan:sea	sea	渤海北汊	zhangwu@933,141	jianan@1086,613
+zhangwu:nanhai:sea	sea	渤海北汊,珠江	zhangwu@933,141	nanhai@796,824
+zhangwu:jiaozhi:sea	sea	渤海北汊	zhangwu@933,141	jiaozhi@452,876
+jinan:xiapi:sea	sea	濟南出海,淮水	jinan@964,199	xiapi@996,379
+jinan:danyang:sea	sea	濟南出海,淮水	jinan@964,199	danyang@1050,401
+jinan:jianan:sea	sea	濟南出海	jinan@964,199	jianan@1086,613
+jinan:nanhai:sea	sea	濟南出海,珠江	jinan@964,199	nanhai@796,824
+jinan:jiaozhi:sea	sea	濟南出海	jinan@964,199	jiaozhi@452,876
+xiapi:danyang:sea	sea	no registered river crossing	xiapi@996,379	danyang@1050,401
+xiapi:jianan:sea	sea	長江	xiapi@996,379	jianan@1086,613
+xiapi:nanhai:sea	sea	長江,珠江	xiapi@996,379	nanhai@796,824
+xiapi:jiaozhi:sea	sea	長江	xiapi@996,379	jiaozhi@452,876
+danyang:nanhai:sea	sea	長江,珠江	danyang@1050,401	nanhai@796,824
+danyang:jiaozhi:sea	sea	長江	danyang@1050,401	jiaozhi@452,876
+nanhai:jiaozhi:sea	sea	珠江	nanhai@796,824	jiaozhi@452,876
+gaya:zhouhu:sea	sea	no registered river crossing	gaya@128.82692,35.28333	zhouhu@126.46394,33.52292
+mokji:zhouhu:sea	sea	no registered river crossing	mokji@126.54087,34.31875	zhouhu@126.46394,33.52292

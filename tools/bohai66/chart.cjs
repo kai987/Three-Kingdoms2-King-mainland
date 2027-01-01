@@ -1,6 +1,6 @@
 // Export the same derived chart used by the runtime and the survey page.
 'use strict';
 for(const key of ['gis-data','coasts','survey','survey-view'])require('../../game/map-'+key+'.js');
-const d=GameSurveyView.bohai(GameGISData);
+const d=GameSurveyView.bohai(GameGISData,process.argv.includes('--previous-south'));
 const {roads}=GameSurveyView.shareLandings(d.roads);
 process.stdout.write(JSON.stringify({...d,roads}));

@@ -20,7 +20,7 @@ from remake.ice_routes import SEA
 
 
 def chart():
-    return json.loads(subprocess.check_output(['node', ROOT/'tools/bohai66/chart.cjs'], cwd=ROOT))
+    return json.loads(subprocess.check_output(['node', ROOT/'tools/bohai66/chart.cjs', '--previous-south'], cwd=ROOT))
 
 
 def measure(data):

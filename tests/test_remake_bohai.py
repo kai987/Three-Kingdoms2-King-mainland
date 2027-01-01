@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from remake import (bohai_survey, route_hazards, survey_march, terrain_march,
+from remake import (bohai_channel, bohai_survey, route_hazards, survey_march, terrain_march,
                     winter_travel, winter_weather)
 from remake.campaign import Catalog
 from remake.session import CampaignSession
@@ -57,6 +57,39 @@ class BohaiTests(unittest.TestCase):
                 r = s.game.catalog.climate.routes['bohai:beihai:sea']
                 self.assertEqual(bool(r.get('bohai_south')),save is new)
                 self.assertEqual('canal:hai' in winter_weather.water_keys(r),save is old)
+
+    def test_south_priced_once_and_replayed(self):
+        apply = survey_march.apply
+        for full in (False, True):
+            s = CampaignSession([OPENING], record_journal=False)
+            base = next(iter(s.catalogs.values()))
+            if full:
+                base = s.world_catalog(base)
+            with patch.object(survey_march, 'price', wraps=survey_march.price) as price:
+                current = s.surveyed_catalog(base)
+                self.assertIs(current, s.surveyed_catalog(base))
+                self.assertCountEqual([c.args[0]['id'] for c in price.call_args_list
+                                       if c.args[0].get('south_channel')], bohai_channel.ICE)
+            for extra in (False, True):
+                s = CampaignSession([OPENING], record_journal=False)
+                args = dict(faction='observer', seed=73, full_world=full, terrain_march=True)
+                if extra:
+                    args.update(historic_roads=True, historical_women=True)
+                with patch.object(survey_march, 'apply', side_effect=lambda base:apply(base, prior_south=True)):
+                    s.command('new', args, 0)
+                    old = s.export_save(compact=True)
+                s.command('new', args, s.revision)
+                new = s.export_save(compact=True)
+                self.assertNotEqual(old['catalog_sha256'], new['catalog_sha256'])
+                for save in (old, new):
+                    s.load_save(save, s.revision)
+                    self.assertEqual(s.export_save(compact=True), save)
+                    self.assertEqual(bool(s.view()['catalog'].get('prior_south')), save is old)
+                    r = s.game.catalog.climate.routes['bohai:beihai:sea']
+                    self.assertEqual(r['river_km'], 79.7 if save is old else 67.1)
+                    leg = route_hazards.evaluate_leg(s.game.catalog.data, r, 'bohai', 'beihai', 4)
+                    self.assertEqual(bool(leg.get('south_channel')), save is new)
+                    self.assertIn('zhang:10:15', winter_weather.water_keys(leg))
 
     def test_road_profiles(self):
         for key,samples in bohai_survey.TERRAIN.items():

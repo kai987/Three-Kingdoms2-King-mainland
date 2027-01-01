@@ -105,6 +105,7 @@
  }
  const prior=index(shared?{...data,roads:shared.roads}:data);
  const current=root.GameSurveyView?.bohai?.(data)??data;
+ let earlierForks;
  const updated=current===data?prior:index({...current,roads:root.GameSurveyView.shareLandings(current.roads).roads});
  // Use the local tangent along the wet centreline. The last vertex often
  // turns sharply towards a pier and is a poor guide to sailing direction.
@@ -133,8 +134,14 @@
   }
   return '<g class="sailing-direction" aria-hidden="true">'+html+'</g>';
  }
- function register(base,date,expanded,legacyStation=false,priorGuangxin=false,priorBohai=priorGuangxin){
-  const {data,voyageIndex,byPair}=priorBohai?prior:updated;
+ function register(base,date,expanded,legacyStation=false,priorGuangxin=false,priorBohai=priorGuangxin,priorSouth=false){
+  // The first dual-outlet save materialises its own paths once. The
+  // destinations and landings are identical to the current edition.
+  if(priorSouth&&!earlierForks){
+   const legacy=root.GameSurveyView.bohai(prior.data,true);
+   earlierForks={...updated,data:{...updated.data,paths:legacy.paths}};
+  }
+  const {data,voyageIndex,byPair}=priorBohai?prior:priorSouth?earlierForks:updated;
   const landing=k=>canalLandings[k]??data.ports[k][0];
   // Never change the current chart while drawing an older priced itinerary.
   const paths=priorGuangxin?{...data.paths,...data.priorGuangxin}:data.paths;
@@ -318,6 +325,7 @@
       const sea=medium==='sea'||medium==='explore';
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
+       (priorSouth?' data-prior-south="1"':'')+
        (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
        (directed?directionMarks(points):'');
      }).join(''));
@@ -473,7 +481,7 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,priorBohai,segments,journey,inland,focus,
+  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,priorBohai,priorSouth,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original
