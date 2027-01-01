@@ -732,6 +732,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   resupply-ui:
+    # The controlled fixture uses map-wide. Web, source and full campaign
+    # checkouts keep both zoom tile sets.
     # Leave a runner for the last browser shard during the initial fan-out.
     # A skipped or failed replay must not suppress an independently required test.
     needs: [scope, wasm-parity]
@@ -752,6 +754,8 @@ jobs:
             /tests/
             /game/
             !/game/assets/portraits/white/
+            !/game/assets/map-426/
+            !/game/assets/map-detail/*.webp
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
