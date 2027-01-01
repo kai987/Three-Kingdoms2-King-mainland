@@ -4,17 +4,19 @@ const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {map:{repeats:repeat,zooms}}=require('../../docs/verification/gl61/plan.json');
-const drag={refreshes:36,repeats:repeat};
+const drag={refreshes:process.argv.includes('--sustained')?120:36,repeats:repeat};
 const out=process.argv[2]||'build/gl61/map.json';
 const url=new URL(process.argv[3]==='verify'?'http://127.0.0.1/':process.argv[3]||'http://127.0.0.1:18962/');
 assert.ok(['localhost','127.0.0.1'].includes(url.hostname));
 const quantile=(a,q)=>[...a].sort((x,y)=>x-y)[Math.ceil(a.length*q)-1];
 const errors=[],rows=[];
 const phones=process.argv.includes('--phones')?require('../../docs/verification/lod69/interaction-plan.json').phones:{};
-const widths=[1440,390,...Object.keys(phones).map(Number)];
+const monitors=process.argv.includes('--uhd')?
+ Object.fromEntries(require('../../docs/verification/lod71/plan.json').viewports.slice(0,3).map(([w,h,d])=>[w,[h,d]])):{};
+const widths=Object.keys(monitors).length?Object.keys(monitors).map(Number):[1440,390,...Object.keys(phones).map(Number)];
 async function setup(browser,width,arm){
- const [height,dpr]=phones[width]||(width===390?[844,2]:[920,1]);
- const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:dpr>1,isMobile:dpr>1,deviceScaleFactor:dpr});
+ const [height,dpr]=monitors[width]||phones[width]||(width===390?[844,2]:[920,1]);
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<1000,isMobile:width<1000,deviceScaleFactor:dpr});
  page.on('pageerror',e=>errors.push(e.message));
  const link=arm==='base'?new URL(process.argv[4]||'http://127.0.0.1:18964/'):url;
  assert.ok(['localhost','127.0.0.1'].includes(link.hostname));
@@ -23,7 +25,7 @@ async function setup(browser,width,arm){
  if(await page.locator('#cancel-setup').isVisible())await page.locator('#cancel-setup').click();
  await page.locator('#map-interface').waitFor({timeout:90000});
  await page.locator('#world-map [data-territory]').first().waitFor({state:'attached'});
- if(phones[width]){
+ if(monitors[width]||phones[width]){
   await page.locator('#map-fullscreen').click();
   await page.waitForTimeout(400);
  }

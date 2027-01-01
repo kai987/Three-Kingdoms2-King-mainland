@@ -1,0 +1,79 @@
+{
+  "baseline": "8e1a44f3e54fd83663a1b36363503ea0e42c3f7f",
+  "main": "8e1a44f3e54fd83663a1b36363503ea0e42c3f7f",
+  "branch": "codex/lod71",
+  "version": "v3.7.4",
+  "scope": "Static delivery and cache, adaptive tile selection and gesture compositing only. Preserve GIS, source images, geometry, saves and game rules.",
+  "viewports": [
+    [
+      3840,
+      2160,
+      1,
+      true
+    ],
+    [
+      2560,
+      1440,
+      1.5,
+      true
+    ],
+    [
+      1920,
+      1080,
+      2,
+      true
+    ],
+    [
+      1440,
+      920,
+      1,
+      false
+    ],
+    [
+      390,
+      844,
+      2,
+      false
+    ],
+    [
+      402,
+      874,
+      3,
+      true
+    ],
+    [
+      440,
+      956,
+      3,
+      true
+    ]
+  ],
+  "focus": [
+    1051,
+    470
+  ],
+  "zoom": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    32,
+    24,
+    16,
+    8,
+    1
+  ],
+  "thresholds": "Self-contained static release at least 100,000,000 bytes smaller than 3,254,131,897. All 3952 original GIS levels must resolve with identical SHA-256. No downshift at matched cameras. All three 4K cold ramps must transfer fewer terrain bytes, target >=10% saving. No net increase for phone ramps. Cache revisit target <=10% of cold terrain payload on same version. Report stops with higher transient payloads.",
+  "gesture": "gl61/map --phones, three interleaved paired runs per viewport, exact camera, no extra writes. Aim at sustained 60Hz (>=59.5 FPS and median P95 <=17 ms on desktop); improve 440 touch vs 55.39 last release. Preserve separate release latency and cold-start samples. Report misses.",
+  "gates": "All local map scripts and browser tests of the affected paths, build integrity and cache fallback. Full PR checks and deployment verification. Preserve trials and exclusions."
+}

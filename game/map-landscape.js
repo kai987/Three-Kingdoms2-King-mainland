@@ -13,6 +13,18 @@
  const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
  const gisVersion=root?.document?.currentScript?.getAttribute('data-gis');
  const gisSuffix=/^[a-f0-9]{64}$/.test(gisVersion||'')?'?v='+gisVersion:'';
+ const script=root?.document?.currentScript;
+ const shared=JSON.parse(script?.getAttribute('data-shared-tiles')||'{}');
+ const worker=script?.getAttribute('data-map-cache');
+ // Only generated, versioned Pages builds opt in. The development
+ // server, inspection pages and browsers with storage disabled still
+ // use ordinary same-origin image URLs.
+ if(gisSuffix&&/^[a-f0-9]{64}$/.test(worker||'')&&root.isSecureContext){
+  try{
+   const url=new URL('map-cache-sw.js?v='+worker,script.src);
+   root.navigator.serviceWorker?.register(url.href,{scope:new URL('.',url).href,updateViaCache:'none'}).catch(()=>{});
+  }catch{/* Blocked service workers must not block the map. */}
+ }
  const asset=(file,query=suffix)=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+query;
  // Final flag and territory pigments. The legacy castle-mask swatches still
  // live in the catalog. Subduing them a second time collapsed distinct hues.
@@ -622,7 +634,7 @@
   // canvas would show less than its 3 px of detail, keep these local
   // images on that same SVG plane. Other layers can still use WebGL.
   const direct=local&&pixels<3&&scale*dpr>pixels&&matchLevel(smallWindowLevels,scale*dpr,previous)>=4;
-  return {density:direct?4:tier<4?0:tier,direct};
+  return {density:direct?4:tier<4?0:tier,direct,pixels};
  }
  // The overview is displayed by SVG, so use its device-pixel footprint.
  // Never request a full 6K plate underneath the visible detail tiles.
@@ -658,6 +670,30 @@
   },{once:true});
   base.setAttribute('href',level===3?src:src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
  }
+ // During a sustained inward zoom, spend the next level only on cells
+ // that will still be visible near the focus. A direct jump keeps the
+ // normal density. No adjacent cells are fetched speculatively.
+ function zoomWindow(svg,previous,box,scale,pixels,density,season){
+  const zoom=Number(svg.dataset.zoom),{x,y,width,height}=box;
+  const cx=x+width/2,cy=y+height/2,dpr=root?.devicePixelRatio||1;
+  const last=previous?.zoomWindow;
+  const same=last&&last.season===season&&last.dpr===dpr&&
+   Math.abs(width*scale-last.width)<.1&&Math.abs(height*scale-last.height)<.1;
+  const selected=same?last.selected:new Set();
+  const inward=same&&zoom>last.zoom&&zoom<=last.zoom*1.5&&
+   Math.abs(cx-last.cx)<width*.12&&Math.abs(cy-last.cy)<height*.12;
+  const rising=inward||!!(same&&zoom===last.zoom&&cx===last.cx&&cy===last.cy&&last.rising);
+  if(inward&&last.rising&&previous.density<density&&(density===6||density===12)&&
+     pixels*32/zoom>density*1.15&&!root?.navigator?.connection?.saveData){
+   const factor=zoom/(density===6?Math.min(32,zoom*1.5):32);
+   const x0=Math.floor((cx-width*factor/2)/156),x1=Math.ceil((cx+width*factor/2)/156);
+   const y0=Math.floor((cy-height*factor/2)/150),y1=Math.ceil((cy+height*factor/2)/150);
+   if((x1-x0)*(y1-y0)<=(density===6?6:4)){
+    for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++)selected.add(density+':'+i+':'+j);
+   }
+  }
+  return {zoom,cx,cy,season,dpr,width:width*scale,height:height*scale,rising,selected};
+ }
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
   if(!layer)return;
@@ -671,7 +707,7 @@
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
   const previous=tileWindows.get(layer);
-  const {density,direct}=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):{density:scale>=3.5?8:0};
+  const {density,direct,pixels}=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):{density:scale>=3.5?8:0};
   if(svg.dataset.gis){
    layer.toggleAttribute('data-direct',direct);
    overview(svg,scale,density);
@@ -690,33 +726,40 @@
   const min=svg.dataset.rim?-2:0;
   const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
   const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
-  const directory=svg.dataset.gis?tileFolder[density]+gisDirectory(svg.dataset.mapMonth):'';
-  if(previous&&previous.directory!==directory)layer.replaceChildren();
+  const season=svg.dataset.gis?gisDirectory(svg.dataset.mapMonth):'';
+  const directory=svg.dataset.gis?tileFolder[density]+season:'';
+  const next=svg.dataset.gis?zoomWindow(svg,previous,svg.viewBox.baseVal,scale,pixels,density,season):null;
   // Horizon and overlay updates remain live during a pan. A failed image
   // removes its node, so the next frame must reconcile the window again.
   if(previous&&previous.directory===directory&&previous.projection===projection&&previous.count===count&&
      previous.left===left&&previous.top===top&&previous.right===right&&previous.bottom===bottom&&
-     layer.children.length===previous.size){
+     layer.children.length===previous.size&&previous.zoomWindow?.selected===next?.selected){
+   previous.zoomWindow=next;
    networks.get(svg)?.detail?.(scale);
    return;
   }
   const tiles=new Map();
   for(let j=top;j<bottom;j++){
    for(let i=left;i<right;i++){
-    tiles.set(projection+'-'+i+'-'+j,[i*w,j*h]);
+    const level=next?.selected.has(density+':'+i+':'+j)?(density===6?8:16):density;
+    tiles.set(projection+'-'+i+'-'+j,[i*w,j*h,level,svg.dataset.gis?tileFolder[level]+season:'']);
    }
   }
   for(const image of Array.from(layer.children)){
-   if(!tiles.delete(image.dataset.tile))image.remove();
+   const tile=tiles.get(image.dataset.tile);
+   if(tile&&image.dataset.sourceDirectory===tile[3])tiles.delete(image.dataset.tile);
+   else image.remove();
   }
-  for(const [key,[u,v]] of tiles){
+  for(const [key,[u,v,level,sourceDirectory]] of tiles){
    const image=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
    image.dataset.tile=key;
-   const pad=1/density;
+   image.dataset.sourceDirectory=sourceDirectory;
+   const pad=1/level;
    for(const [attr,value] of Object.entries({x:u-pad,y:v-pad,width:w+2*pad,height:h+2*pad}))image.setAttribute(attr,value);
    // The overview stays underneath until decoding finishes. Retry a
    // transient miss once, only while this tile belongs to the live view.
-   const url=svg.dataset.gis?asset('426/'+directory+key+'.webp',gisSuffix):asset('detail/'+key+'.webp',detailSuffix);
+   const file=sourceDirectory+key+'.webp';
+   const url=svg.dataset.gis?asset('426/'+(shared[file]||file),gisSuffix):asset('detail/'+key+'.webp',detailSuffix);
    image.addEventListener('error',()=>{
     if(image.parentNode!==layer)return;
     image.addEventListener('error',()=>image.remove(),{once:true});
@@ -726,7 +769,7 @@
    image.setAttribute('href',url);
    layer.append(image);
   }
-  tileWindows.set(layer,{density,directory,projection,count,left,right,top,bottom,size:layer.children.length});
+  tileWindows.set(layer,{zoomWindow:next,density,directory,projection,count,left,right,top,bottom,size:layer.children.length});
   networks.get(svg)?.detail?.(scale);
  }
  // A display preference shared by the chooser and the campaign. It must

@@ -288,6 +288,48 @@ def rewrite_html(raw, assets=None):
     return html.encode('utf-8')
 
 
+def publish_map_tiles(assets):
+    """Share identical seasons of a single grid cell after source verification.
+
+    Keep the data-gis stamp over the complete logical set. The cache worker
+    and aliases use the same stamp, including when two seasons diverge again.
+    """
+    prefix = 'assets/map-426/'
+    tile = re.compile(r'((?:d4/|d6/|mid/|d12/)?)(?:spring/|summer/|winter/)?(eqc--?\d+--?\d+\.webp)')
+    files, aliases, grid = {}, {}, {}
+    for path in sorted(assets):
+        if not path.startswith(prefix) or not path.endswith('.webp'):
+            continue
+        name, raw = path[len(prefix):], assets[path]
+        match = tile.fullmatch(name)
+        digest = sha256(raw)
+        if match:
+            same = grid.setdefault((*match.groups(), digest), name)
+            if same != name and assets[prefix + same] == raw:
+                aliases[name] = same
+                continue
+        if match or name.endswith(('/world.webp', '/expanded.webp')) or name in ('world.webp', 'expanded.webp'):
+            files[name] = [digest, len(raw)]
+    if not files:
+        return
+    html = assets['index.html'].decode('utf-8')
+    stamp = re.search(r' data-gis="([a-f0-9]{64})"', html)
+    if not stamp or html.count(' data-gis="') != 1:
+        raise ValueError('GIS asset stamp missing or ambiguous')
+    inventory = json_bytes(dict(version=stamp[1], files=files)).strip()
+    template = safe_read(HERE, 'map-cache-sw.js')
+    token = b'/* MAP_INVENTORY */null'
+    if template.count(token) != 1:
+        raise ValueError('Map cache worker inventory mismatch')
+    worker = template.replace(token, inventory)
+    data = escape(json_bytes(aliases).decode('utf-8').strip())
+    attrs = f' data-shared-tiles="{data}" data-map-cache="{sha256(worker)}"'
+    assets['index.html'] = (html[:stamp.end()] + attrs + html[stamp.end():]).encode('utf-8')
+    assets['map-cache-sw.js'] = worker
+    for key in aliases:
+        del assets[prefix + key]
+
+
 def rewrite_css(raw, name):
     # Styles live next to index.html today; retain the correct relative font URL
     # if a later allowlisted stylesheet is in a subdirectory.
@@ -430,6 +472,7 @@ def build(output):
         verify_extent(assets)
         verify_canal_art(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
+        publish_map_tiles(assets)
         for name, raw in assets.items():
             put(staging, name, raw)
         commit = os.environ.get('GITHUB_SHA') or subprocess.check_output(

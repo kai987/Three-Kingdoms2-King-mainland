@@ -426,6 +426,30 @@ class WebBuildBoundaries(unittest.TestCase):
                 WEB.verify_regional_map(raw, changed)
             self.assertNotEqual(first, WEB.rewrite_html(tag, changed))
 
+    def test_shared_map_tiles_only_collapse_identical_seasons_of_one_cell(self):
+        from html import unescape
+        prefix = 'assets/map-426/'
+        names = ('eqc-0-0', 'winter/eqc-0-0', 'spring/eqc-0-0', 'eqc-0-1',
+                 'd4/eqc-0-0', 'd4/winter/eqc-0-0', 'winter/world', 'world', 'normal')
+        source = {prefix + name + '.webp': b'water' for name in names}
+        source[prefix+'spring/eqc-0-0.webp'] = b'land!'
+        source['index.html'] = b'<script data-gis="' + b'2'*64 + b'"></script>'
+        outputs = []
+        for fixture in (source, dict(reversed(list(source.items())))):
+            published = fixture.copy()
+            WEB.publish_map_tiles(published)
+            tag = unescape(published['index.html'].decode().split('data-shared-tiles="')[1].split('"')[0])
+            aliases = json.loads(tag)
+            self.assertEqual(aliases, {'winter/eqc-0-0.webp': 'eqc-0-0.webp',
+                                       'd4/winter/eqc-0-0.webp': 'd4/eqc-0-0.webp'})
+            self.assertEqual(set(fixture) - set(published), {prefix + k for k in aliases})
+            for k, v in aliases.items():
+                self.assertEqual(fixture[prefix+k], published[prefix+v])
+            self.assertIn(WEB.sha256(published['map-cache-sw.js']).encode(), published['index.html'])
+            self.assertNotIn(b'/* MAP_INVENTORY */', published['map-cache-sw.js'])
+            outputs.append(published)
+        self.assertEqual(*outputs)
+
     def test_gis_cache_key_tracks_world_tiles_and_forts(self):
         tag = b'  <script src="/map-landscape.js" defer></script>'
         assets = {key: b'test' for key in (*WEB.SEASON_MAPS, 'map-landscape.js')}
