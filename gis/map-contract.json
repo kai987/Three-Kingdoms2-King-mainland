@@ -8,10 +8,12 @@
     "tilePixelsPerUnit": [4, 6, 8, 12, 16],
     "upgradeRatio": 1.15,
     "returnRatio": 1.13,
-    "smallWindowMaxTiles": 16,
+    "smallWindowMaxTiles": 64,
+    "expandedWindowMaxTiles": 84,
+    "directBelowPixelsPerUnit": 3,
     "maxPixels": 9000000,
     "maxSide": 6144,
-    "evidence": "docs/verification/lod69"
+    "evidence": "docs/verification/lod70"
   },
   "portWidth": 2.8,
   "shoreTolerance": 0.125,

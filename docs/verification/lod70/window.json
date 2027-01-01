@@ -1,0 +1,7160 @@
+{
+  "version": "156.0.8078.4",
+  "rows": [
+    {
+      "scene": 0,
+      "step": 0,
+      "z": 1,
+      "view": "-1204.251968503937 -300 3968.503937007874 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 0.9676,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 0,
+      "step": 1,
+      "z": 2,
+      "view": "-112.25196850393695 -55 1984.251968503937 1050",
+      "camera": {
+        "x": 879.8740157480315,
+        "y": 470,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 1.9352,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "z": 4,
+      "view": "554.9370078740158 207.5 992.1259842519685 525",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 3.8705,
+      "direct": true,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-3-1.webp",
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-9-1.webp",
+        "d4/winter/eqc-3-2.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-9-2.webp",
+        "d4/winter/eqc-3-3.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-9-3.webp",
+        "d4/winter/eqc-3-4.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp",
+        "d4/winter/eqc-9-4.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 3,
+      "z": 6,
+      "view": "720.2913385826771 295 661.4173228346457 350",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 5.8057,
+      "direct": false,
+      "drawn": 3.4419,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 4,
+      "z": 8,
+      "view": "802.9685039370079 338.75 496.06299212598424 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 7.741,
+      "direct": false,
+      "drawn": 4.5891,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "z": 10,
+      "view": "852.5748031496063 365 396.8503937007874 210",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 9.6762,
+      "direct": false,
+      "drawn": 5.7362,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-8-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-8-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 6,
+      "z": 12,
+      "view": "885.6456692913385 382.5 330.70866141732284 175",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 11.6114,
+      "direct": false,
+      "drawn": 6.8837,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "z": 14,
+      "view": "909.267716535433 395 283.46456692913387 150",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 13.5467,
+      "direct": false,
+      "drawn": 8.031,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 8,
+      "z": 16,
+      "view": "926.9842519685039 404.375 248.03149606299212 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 15.4819,
+      "direct": false,
+      "drawn": 9.1783,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 9,
+      "z": 18,
+      "view": "940.7637795275591 411.6666666666667 220.4724409448819 116.66666666666667",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 17.4171,
+      "direct": false,
+      "drawn": 10.3256,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 10,
+      "z": 20,
+      "view": "951.7874015748032 417.5 198.4251968503937 105",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 19.3524,
+      "direct": false,
+      "drawn": 11.4724,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 11,
+      "z": 22,
+      "view": "960.8067287043665 422.27272727272725 180.386542591267 95.45454545454545",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 21.2876,
+      "direct": false,
+      "drawn": 12.6201,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 12,
+      "z": 24,
+      "view": "968.3228346456693 426.25 165.35433070866142 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 23.2229,
+      "direct": false,
+      "drawn": 13.7674,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 13,
+      "z": 28,
+      "view": "980.1338582677165 432.5 141.73228346456693 75",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 27.0933,
+      "direct": false,
+      "drawn": 16.062,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 14,
+      "z": 32,
+      "view": "988.992125984252 437.1875 124.01574803149606 65.625",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 30.9638,
+      "direct": false,
+      "drawn": 18.3565,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 15,
+      "z": 24,
+      "view": "968.3228346456693 426.25 165.35433070866142 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 23.2229,
+      "direct": false,
+      "drawn": 13.7674,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "z": 16,
+      "view": "926.9842519685039 404.375 248.03149606299212 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 15.4819,
+      "direct": false,
+      "drawn": 9.1783,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "z": 8,
+      "view": "802.9685039370079 338.75 496.06299212598424 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 7.741,
+      "direct": false,
+      "drawn": 4.5891,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 0,
+      "step": 18,
+      "z": 1,
+      "view": "-1204.251968503937 -300 3968.503937007874 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        3840,
+        2032
+      ],
+      "display": 0.9676,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 1,
+      "step": 0,
+      "z": 1,
+      "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 0.9371,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 1,
+      "step": 1,
+      "z": 2,
+      "view": "-176.7804878048778 -55 2048.780487804878 1050",
+      "camera": {
+        "x": 847.6097560975611,
+        "y": 470,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 1.8743,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "z": 4,
+      "view": "538.8048780487806 207.5 1024.390243902439 525",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 3.7486,
+      "direct": true,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-3-1.webp",
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-9-1.webp",
+        "d4/winter/eqc-10-1.webp",
+        "d4/winter/eqc-3-2.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-9-2.webp",
+        "d4/winter/eqc-10-2.webp",
+        "d4/winter/eqc-3-3.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-9-3.webp",
+        "d4/winter/eqc-10-3.webp",
+        "d4/winter/eqc-3-4.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp",
+        "d4/winter/eqc-9-4.webp",
+        "d4/winter/eqc-10-4.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 3,
+      "z": 6,
+      "view": "709.5365853658536 295 682.9268292682926 350",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 5.6229,
+      "direct": false,
+      "drawn": 3.3876,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 4,
+      "z": 8,
+      "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 7.4971,
+      "direct": false,
+      "drawn": 4.5168,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "z": 10,
+      "view": "846.1219512195122 365 409.75609756097555 210",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 9.3714,
+      "direct": false,
+      "drawn": 5.646,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-8-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-8-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 6,
+      "z": 12,
+      "view": "880.2682926829268 382.5 341.4634146341463 175",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 11.2457,
+      "direct": false,
+      "drawn": 6.7752,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "z": 14,
+      "view": "904.6585365853659 395 292.68292682926824 150",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 13.12,
+      "direct": false,
+      "drawn": 7.9045,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 8,
+      "z": 16,
+      "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 14.9943,
+      "direct": false,
+      "drawn": 9.0337,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 9,
+      "z": 18,
+      "view": "937.178861788618 411.6666666666667 227.6422764227642 116.66666666666667",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 16.8686,
+      "direct": false,
+      "drawn": 10.1629,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 10,
+      "z": 20,
+      "view": "948.5609756097562 417.5 204.87804878048777 105",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 18.7429,
+      "direct": false,
+      "drawn": 11.2921,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 11,
+      "z": 22,
+      "view": "957.8736141906874 422.27272727272725 186.25277161862525 95.45454545454545",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 20.6171,
+      "direct": false,
+      "drawn": 12.4213,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 12,
+      "z": 24,
+      "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 22.4914,
+      "direct": false,
+      "drawn": 13.5505,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 13,
+      "z": 28,
+      "view": "977.829268292683 432.5 146.34146341463412 75",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 26.24,
+      "direct": false,
+      "drawn": 15.8089,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 14,
+      "z": 32,
+      "view": "986.9756097560976 437.1875 128.04878048780486 65.625",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 29.9886,
+      "direct": false,
+      "drawn": 18.0673,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 15,
+      "z": 24,
+      "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 22.4914,
+      "direct": false,
+      "drawn": 13.5505,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "z": 16,
+      "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 14.9943,
+      "direct": false,
+      "drawn": 9.0337,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "z": 8,
+      "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 7.4971,
+      "direct": false,
+      "drawn": 4.5168,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 1,
+      "step": 18,
+      "z": 1,
+      "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        2560,
+        1312
+      ],
+      "display": 0.9371,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 2,
+      "step": 0,
+      "z": 1,
+      "view": "-1337.6470588235293 -300 4235.294117647059 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 0.9067,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 2,
+      "step": 1,
+      "z": 2,
+      "view": "-245.64705882352928 -55 2117.6470588235293 1050",
+      "camera": {
+        "x": 813.1764705882354,
+        "y": 470,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 1.8133,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "z": 4,
+      "view": "521.5882352941177 207.5 1058.8235294117646 525",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 3.6267,
+      "direct": true,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-3-1.webp",
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-9-1.webp",
+        "d4/winter/eqc-10-1.webp",
+        "d4/winter/eqc-3-2.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-9-2.webp",
+        "d4/winter/eqc-10-2.webp",
+        "d4/winter/eqc-3-3.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-9-3.webp",
+        "d4/winter/eqc-10-3.webp",
+        "d4/winter/eqc-3-4.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp",
+        "d4/winter/eqc-9-4.webp",
+        "d4/winter/eqc-10-4.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 3,
+      "z": 6,
+      "view": "698.0588235294117 295 705.8823529411765 350",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 5.44,
+      "direct": false,
+      "drawn": 3.3311,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 4,
+      "z": 8,
+      "view": "786.2941176470588 338.75 529.4117647058823 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 7.2533,
+      "direct": false,
+      "drawn": 4.4427,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "z": 10,
+      "view": "839.2352941176471 365 423.52941176470586 210",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 9.0667,
+      "direct": false,
+      "drawn": 5.5533,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-8-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-8-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 6,
+      "z": 12,
+      "view": "874.5294117647059 382.5 352.94117647058823 175",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 10.88,
+      "direct": false,
+      "drawn": 6.6623,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-5-2.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-5-3.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "z": 14,
+      "view": "899.7394957983194 395 302.52100840336135 150",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 12.6933,
+      "direct": false,
+      "drawn": 7.7747,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 8,
+      "z": 16,
+      "view": "918.6470588235294 404.375 264.70588235294116 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 14.5067,
+      "direct": false,
+      "drawn": 8.8853,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "z": 18,
+      "view": "933.3529411764706 411.6666666666667 235.2941176470588 116.66666666666667",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 16.32,
+      "direct": false,
+      "drawn": 9.996,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-5-2.webp",
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-5-3.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 10,
+      "z": 20,
+      "view": "945.1176470588235 417.5 211.76470588235293 105",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 18.1333,
+      "direct": false,
+      "drawn": 11.1067,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 11,
+      "z": 22,
+      "view": "954.7433155080214 422.27272727272725 192.5133689839572 95.45454545454545",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 19.9467,
+      "direct": false,
+      "drawn": 12.2173,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 12,
+      "z": 24,
+      "view": "962.7647058823529 426.25 176.47058823529412 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 21.76,
+      "direct": false,
+      "drawn": 13.3245,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 13,
+      "z": 28,
+      "view": "975.3697478991596 432.5 151.26050420168067 75",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 25.3867,
+      "direct": false,
+      "drawn": 15.5493,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 14,
+      "z": 32,
+      "view": "984.8235294117648 437.1875 132.35294117647058 65.625",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 29.0133,
+      "direct": false,
+      "drawn": 17.7707,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-7-2.webp",
+        "winter/eqc-6-3.webp",
+        "winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 15,
+      "z": 24,
+      "view": "962.7647058823529 426.25 176.47058823529412 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 21.76,
+      "direct": false,
+      "drawn": 13.3245,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "z": 16,
+      "view": "918.6470588235294 404.375 264.70588235294116 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 14.5067,
+      "direct": false,
+      "drawn": 8.8853,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-5-2.webp",
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-5-3.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "z": 8,
+      "view": "786.2941176470588 338.75 529.4117647058823 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 7.2533,
+      "direct": false,
+      "drawn": 4.4427,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp"
+      ]
+    },
+    {
+      "scene": 2,
+      "step": 18,
+      "z": 1,
+      "view": "-1337.6470588235293 -300 4235.294117647059 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        1920,
+        952
+      ],
+      "display": 0.9067,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 3,
+      "step": 0,
+      "z": 1,
+      "view": "-323.1203455466191 -300 2206.240691093238 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 0.2997,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 3,
+      "step": 1,
+      "z": 2,
+      "view": "499.43982722669045 -55 1103.120345546619 1050",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 0.5995,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 3,
+      "step": 2,
+      "z": 4,
+      "view": "775.2199136133452 207.5 551.5601727733095 525",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 1.1989,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 3,
+      "step": 3,
+      "z": 6,
+      "view": "867.1466090755634 295 367.70678184887305 350",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 1.7984,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "z": 8,
+      "view": "913.1099568066726 338.75 275.7800863866548 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 2.3979,
+      "direct": false,
+      "drawn": 2.3973,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 5,
+      "z": 10,
+      "view": "940.6879654453381 365 220.6240691093238 210",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 2.9973,
+      "direct": false,
+      "drawn": 2.9967,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 6,
+      "z": 12,
+      "view": "959.0733045377817 382.5 183.85339092443652 175",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 3.5968,
+      "direct": false,
+      "drawn": 3.596,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 7,
+      "z": 14,
+      "view": "972.205689603813 395 157.58862079237414 150",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 4.1962,
+      "direct": false,
+      "drawn": 4.1954,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 8,
+      "z": 16,
+      "view": "982.0549784033363 404.375 137.8900431933274 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 4.7957,
+      "direct": false,
+      "drawn": 4.7947,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 9,
+      "z": 18,
+      "view": "989.7155363585211 411.6666666666667 122.56892728295767 116.66666666666667",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 5.3952,
+      "direct": false,
+      "drawn": 5.394,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 10,
+      "z": 20,
+      "view": "995.843982722669 417.5 110.3120345546619 105",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 5.9946,
+      "direct": false,
+      "drawn": 5.9934,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 11,
+      "z": 22,
+      "view": "1000.8581661115173 422.27272727272725 100.28366777696537 95.45454545454545",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 6.5941,
+      "direct": false,
+      "drawn": 6.5927,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 12,
+      "z": 24,
+      "view": "1005.0366522688909 426.25 91.92669546221826 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 7.1936,
+      "direct": false,
+      "drawn": 7.192,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 13,
+      "z": 28,
+      "view": "1011.6028448019065 432.5 78.79431039618707 75",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 8.3925,
+      "direct": false,
+      "drawn": 8.3907,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 14,
+      "z": 32,
+      "view": "1016.5274892016681 437.1875 68.9450215966637 65.625",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 9.5914,
+      "direct": false,
+      "drawn": 9.5894,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 15,
+      "z": 24,
+      "view": "1005.0366522688909 426.25 91.92669546221826 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 7.1936,
+      "direct": false,
+      "drawn": 7.192,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 16,
+      "z": 16,
+      "view": "982.0549784033363 404.375 137.8900431933274 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 4.7957,
+      "direct": false,
+      "drawn": 4.7947,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "z": 8,
+      "view": "913.1099568066726 338.75 275.7800863866548 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 2.3979,
+      "direct": false,
+      "drawn": 2.3973,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 3,
+      "step": 18,
+      "z": 1,
+      "view": "-323.1203455466191 -300 2206.240691093238 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        661.28125,
+        629.4375
+      ],
+      "display": 0.2997,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 0,
+      "z": 1,
+      "view": "-606.3988647527563 -300 2772.7977295055125 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 0.2726,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 1,
+      "z": 2,
+      "view": "357.8005676236219 -55 1386.3988647527563 1050",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 0.5453,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 2,
+      "z": 4,
+      "view": "704.4002838118109 207.5 693.1994323763781 525",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 1.0906,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 3,
+      "z": 6,
+      "view": "819.9335225412073 295 462.13295491758544 350",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 1.6359,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 4,
+      "z": 8,
+      "view": "877.7001419059054 338.75 346.59971618818906 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 2.1812,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "z": 10,
+      "view": "912.3601135247244 365 277.27977295055126 210",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 2.7265,
+      "direct": false,
+      "drawn": 2.7265,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 6,
+      "z": 12,
+      "view": "935.4667612706037 382.5 231.06647745879272 175",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 3.2718,
+      "direct": false,
+      "drawn": 3.2718,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 7,
+      "z": 14,
+      "view": "951.9715096605174 395 198.05698067896518 150",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 3.8171,
+      "direct": false,
+      "drawn": 3.8171,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 8,
+      "z": 16,
+      "view": "964.3500709529527 404.375 173.29985809409453 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 4.3624,
+      "direct": false,
+      "drawn": 4.3624,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 9,
+      "z": 18,
+      "view": "973.977840847069 411.6666666666667 154.0443183058618 116.66666666666667",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 4.9077,
+      "direct": false,
+      "drawn": 4.9077,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 10,
+      "z": 20,
+      "view": "981.6800567623621 417.5 138.63988647527563 105",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 5.453,
+      "direct": false,
+      "drawn": 5.453,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 11,
+      "z": 22,
+      "view": "987.9818697839656 422.27272727272725 126.03626043206874 95.45454545454545",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 5.9983,
+      "direct": false,
+      "drawn": 5.9983,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 12,
+      "z": 24,
+      "view": "993.2333806353018 426.25 115.53323872939636 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 6.5436,
+      "direct": false,
+      "drawn": 6.5436,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 13,
+      "z": 28,
+      "view": "1001.4857548302587 432.5 99.02849033948259 75",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 7.6342,
+      "direct": false,
+      "drawn": 7.6342,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 14,
+      "z": 32,
+      "view": "1007.6750354764764 437.1875 86.64992904704727 65.625",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 8.7248,
+      "direct": false,
+      "drawn": 8.7248,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 15,
+      "z": 24,
+      "view": "993.2333806353018 426.25 115.53323872939636 87.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 6.5436,
+      "direct": false,
+      "drawn": 6.5436,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 16,
+      "z": 16,
+      "view": "964.3500709529527 404.375 173.29985809409453 131.25",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 4.3624,
+      "direct": false,
+      "drawn": 4.3624,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 4,
+      "step": 17,
+      "z": 8,
+      "view": "877.7001419059054 338.75 346.59971618818906 262.5",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 2.1812,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 4,
+      "step": 18,
+      "z": 1,
+      "view": "-606.3988647527563 -300 2772.7977295055125 2100",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        378,
+        286.28125
+      ],
+      "display": 0.2726,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 5,
+      "step": 0,
+      "z": 1,
+      "view": "-312 -1276.4477611940297 2184 4052.8955223880594",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 0.5522,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 5,
+      "step": 1,
+      "z": 2,
+      "view": "505 -300 1092 2026.4477611940297",
+      "camera": {
+        "x": 1051,
+        "y": 713.2238805970148,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 1.1044,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 5,
+      "step": 2,
+      "z": 4,
+      "view": "778 -36.61194029850742 546 1013.2238805970148",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 2.2088,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "z": 6,
+      "view": "869 132.25870646766174 364 675.4825870646765",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 3.3132,
+      "direct": false,
+      "drawn": 3.3132,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-0.webp",
+        "d4/winter/eqc-6-0.webp",
+        "d4/winter/eqc-7-0.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-5-5.webp",
+        "d4/winter/eqc-6-5.webp",
+        "d4/winter/eqc-7-5.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 4,
+      "z": 8,
+      "view": "914.5 216.6940298507463 273 506.6119402985074",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 4.4176,
+      "direct": false,
+      "drawn": 4.4176,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "z": 10,
+      "view": "941.8 267.355223880597 218.4 405.2895522388059",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 5.522,
+      "direct": false,
+      "drawn": 5.522,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-1.webp",
+        "d6/winter/eqc-7-1.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-6-4.webp",
+        "d6/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 6,
+      "z": 12,
+      "view": "960 301.1293532338309 182 337.74129353233826",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 6.6264,
+      "direct": false,
+      "drawn": 6.6264,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-6-4.webp",
+        "d6/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "z": 14,
+      "view": "973 325.25373134328356 156 289.4925373134328",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 7.7308,
+      "direct": false,
+      "drawn": 7.7308,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp",
+        "mid/winter/eqc-6-4.webp",
+        "mid/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 8,
+      "z": 16,
+      "view": "982.75 343.3470149253732 136.5 253.3059701492537",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 8.8352,
+      "direct": false,
+      "drawn": 8.8352,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 9,
+      "z": 18,
+      "view": "990.3333333333334 357.4195688225539 121.33333333333333 225.16086235489217",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 9.9396,
+      "direct": false,
+      "drawn": 9.9396,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 10,
+      "z": 20,
+      "view": "996.4 368.6776119402985 109.2 202.64477611940296",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 11.044,
+      "direct": false,
+      "drawn": 11.044,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 11,
+      "z": 22,
+      "view": "1001.3636363636364 377.8887381275441 99.27272727272727 184.2225237449118",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 12.1484,
+      "direct": false,
+      "drawn": 12.1484,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 12,
+      "z": 24,
+      "view": "1005.5 385.56467661691545 91 168.87064676616913",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 13.2527,
+      "direct": false,
+      "drawn": 13.2527,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 13,
+      "z": 28,
+      "view": "1012 397.6268656716418 78 144.7462686567164",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 15.4615,
+      "direct": false,
+      "drawn": 15.4615,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 14,
+      "z": 32,
+      "view": "1016.875 406.6735074626866 68.25 126.65298507462686",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 17.6703,
+      "direct": false,
+      "drawn": 17.6703,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 15,
+      "z": 24,
+      "view": "1005.5 385.56467661691545 91 168.87064676616913",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 13.2527,
+      "direct": false,
+      "drawn": 13.2527,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 16,
+      "z": 16,
+      "view": "982.75 343.3470149253732 136.5 253.3059701492537",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 8.8352,
+      "direct": false,
+      "drawn": 8.8352,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "z": 8,
+      "view": "914.5 216.6940298507463 273 506.6119402985074",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 4.4176,
+      "direct": false,
+      "drawn": 4.4176,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 5,
+      "step": 18,
+      "z": 1,
+      "view": "-312 -1276.4477611940297 2184 4052.8955223880594",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        402,
+        746
+      ],
+      "display": 0.5522,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas1/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 6,
+      "step": 0,
+      "z": 1,
+      "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 0.6044,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 6,
+      "step": 1,
+      "z": 2,
+      "view": "505 -300 1092 2054.9454545454546",
+      "camera": {
+        "x": 1051,
+        "y": 727.4727272727273,
+        "zoom": 2
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 1.2088,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": []
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "z": 4,
+      "view": "778 -43.73636363636365 546 1027.4727272727273",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 4
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 2.4176,
+      "direct": true,
+      "drawn": null,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-4--1.webp",
+        "d4/winter/eqc-5--1.webp",
+        "d4/winter/eqc-6--1.webp",
+        "d4/winter/eqc-7--1.webp",
+        "d4/winter/eqc-8--1.webp",
+        "d4/winter/eqc-4-0.webp",
+        "d4/winter/eqc-5-0.webp",
+        "d4/winter/eqc-6-0.webp",
+        "d4/winter/eqc-7-0.webp",
+        "d4/winter/eqc-8-0.webp",
+        "d4/winter/eqc-4-1.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-8-1.webp",
+        "d4/winter/eqc-4-2.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-8-2.webp",
+        "d4/winter/eqc-4-3.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-8-3.webp",
+        "d4/winter/eqc-4-4.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-8-4.webp",
+        "d4/winter/eqc-4-5.webp",
+        "d4/winter/eqc-5-5.webp",
+        "d4/winter/eqc-6-5.webp",
+        "d4/winter/eqc-7-5.webp",
+        "d4/winter/eqc-8-5.webp",
+        "d4/winter/eqc-4-6.webp",
+        "d4/winter/eqc-5-6.webp",
+        "d4/winter/eqc-6-6.webp",
+        "d4/winter/eqc-7-6.webp",
+        "d4/winter/eqc-8-6.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 3,
+      "z": 6,
+      "view": "869 127.5090909090909 364 684.9818181818182",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 6
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 3.6264,
+      "direct": false,
+      "drawn": 3.3173,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-0.webp",
+        "d4/winter/eqc-6-0.webp",
+        "d4/winter/eqc-7-0.webp",
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp",
+        "d4/winter/eqc-5-5.webp",
+        "d4/winter/eqc-6-5.webp",
+        "d4/winter/eqc-7-5.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 4,
+      "z": 8,
+      "view": "914.5 213.13181818181818 273 513.7363636363636",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 4.8352,
+      "direct": false,
+      "drawn": 4.4231,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "z": 10,
+      "view": "941.8 264.50545454545454 218.4 410.9890909090909",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 10
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 6.044,
+      "direct": false,
+      "drawn": 5.5288,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-1.webp",
+        "d6/winter/eqc-7-1.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-6-4.webp",
+        "d6/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 6,
+      "z": 12,
+      "view": "960 298.75454545454545 182 342.4909090909091",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 12
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 7.2527,
+      "direct": false,
+      "drawn": 6.6346,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d6/winter/eqc-6-1.webp",
+        "d6/winter/eqc-7-1.webp",
+        "d6/winter/eqc-6-2.webp",
+        "d6/winter/eqc-7-2.webp",
+        "d6/winter/eqc-6-3.webp",
+        "d6/winter/eqc-7-3.webp",
+        "d6/winter/eqc-6-4.webp",
+        "d6/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "z": 14,
+      "view": "973 323.21818181818185 156 293.56363636363636",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 14
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 8.4615,
+      "direct": false,
+      "drawn": 7.7377,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp",
+        "mid/winter/eqc-6-4.webp",
+        "mid/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 8,
+      "z": 16,
+      "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 9.6703,
+      "direct": false,
+      "drawn": 8.8462,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 9,
+      "z": 18,
+      "view": "990.3333333333334 355.8363636363636 121.33333333333333 228.32727272727274",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 18
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 10.8791,
+      "direct": false,
+      "drawn": 9.9519,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 10,
+      "z": 20,
+      "view": "996.4 367.25272727272727 109.2 205.49454545454546",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 20
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 12.0879,
+      "direct": false,
+      "drawn": 11.0577,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 11,
+      "z": 22,
+      "view": "1001.3636363636364 376.59338842975205 99.27272727272727 186.81322314049586",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 22
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 13.2967,
+      "direct": false,
+      "drawn": 12.1635,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 12,
+      "z": 24,
+      "view": "1005.5 384.3772727272727 91 171.24545454545455",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 14.5055,
+      "direct": false,
+      "drawn": 13.2692,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 13,
+      "z": 28,
+      "view": "1012 396.6090909090909 78 146.78181818181818",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 28
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 16.9231,
+      "direct": false,
+      "drawn": 15.4755,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 14,
+      "z": 32,
+      "view": "1016.875 405.7829545454546 68.25 128.4340909090909",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 32
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 19.3407,
+      "direct": false,
+      "drawn": 17.6923,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "winter/eqc-6-2.webp",
+        "winter/eqc-6-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 15,
+      "z": 24,
+      "view": "1005.5 384.3772727272727 91 171.24545454545455",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 24
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 14.5055,
+      "direct": false,
+      "drawn": 13.2692,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d12/winter/eqc-6-2.webp",
+        "d12/winter/eqc-7-2.webp",
+        "d12/winter/eqc-6-3.webp",
+        "d12/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 16,
+      "z": 16,
+      "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 16
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 9.6703,
+      "direct": false,
+      "drawn": 8.8462,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "mid/winter/eqc-6-2.webp",
+        "mid/winter/eqc-7-2.webp",
+        "mid/winter/eqc-6-3.webp",
+        "mid/winter/eqc-7-3.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "z": 8,
+      "view": "914.5 213.13181818181818 273 513.7363636363636",
+      "camera": {
+        "x": 1051,
+        "y": 470,
+        "zoom": 8
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 4.8352,
+      "direct": false,
+      "drawn": 4.4231,
+      "overview": "atlas4/winter/expanded.webp",
+      "paths": [
+        "d4/winter/eqc-5-1.webp",
+        "d4/winter/eqc-6-1.webp",
+        "d4/winter/eqc-7-1.webp",
+        "d4/winter/eqc-5-2.webp",
+        "d4/winter/eqc-6-2.webp",
+        "d4/winter/eqc-7-2.webp",
+        "d4/winter/eqc-5-3.webp",
+        "d4/winter/eqc-6-3.webp",
+        "d4/winter/eqc-7-3.webp",
+        "d4/winter/eqc-5-4.webp",
+        "d4/winter/eqc-6-4.webp",
+        "d4/winter/eqc-7-4.webp"
+      ]
+    },
+    {
+      "scene": 6,
+      "step": 18,
+      "z": 1,
+      "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+      "camera": {
+        "x": 780,
+        "y": 750,
+        "zoom": 1
+      },
+      "cities": 130,
+      "viewport": [
+        440,
+        828
+      ],
+      "display": 0.6044,
+      "direct": false,
+      "drawn": null,
+      "overview": "atlas2/winter/expanded.webp",
+      "paths": []
+    }
+  ],
+  "requests": [
+    {
+      "scene": 0,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": -1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 1,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-4-1.webp",
+      "status": 200,
+      "bytes": 92400,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 92210,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-3-1.webp",
+      "status": 200,
+      "bytes": 101078,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 200,
+      "bytes": 87748,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-8-1.webp",
+      "status": 200,
+      "bytes": 124164,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 119556,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-9-1.webp",
+      "status": 200,
+      "bytes": 129384,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-3-2.webp",
+      "status": 200,
+      "bytes": 127726,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-4-2.webp",
+      "status": 200,
+      "bytes": 127140,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 65208,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-9-2.webp",
+      "status": 200,
+      "bytes": 93108,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-4-3.webp",
+      "status": 200,
+      "bytes": 141818,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-3-3.webp",
+      "status": 200,
+      "bytes": 150630,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 51794,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-9-3.webp",
+      "status": 200,
+      "bytes": 69842,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-4-4.webp",
+      "status": 200,
+      "bytes": 147940,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-3-4.webp",
+      "status": 200,
+      "bytes": 157834,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 200,
+      "bytes": 60306,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 2,
+      "file": "d4/winter/eqc-9-4.webp",
+      "status": 200,
+      "bytes": 40046,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 227458,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 132824,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 313168,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 104422,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 5,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 431508,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 574882,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 7,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 9,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 770110,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 9,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 9,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 9,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 871708,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 13,
+      "file": "winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 1704554,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 13,
+      "file": "winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 2106552,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 13,
+      "file": "winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 1901762,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 13,
+      "file": "winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 1945212,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 16,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 0,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": -1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": -1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 1,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-3-1.webp",
+      "status": 200,
+      "bytes": 101078,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-4-1.webp",
+      "status": 200,
+      "bytes": 92400,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 92210,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 200,
+      "bytes": 87748,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 119556,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-9-1.webp",
+      "status": 200,
+      "bytes": 129384,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-8-1.webp",
+      "status": 200,
+      "bytes": 124164,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-10-1.webp",
+      "status": 200,
+      "bytes": 66268,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-3-2.webp",
+      "status": 200,
+      "bytes": 127726,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-4-2.webp",
+      "status": 200,
+      "bytes": 127140,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 65208,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-9-2.webp",
+      "status": 200,
+      "bytes": 93108,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-10-2.webp",
+      "status": 200,
+      "bytes": 66828,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-4-3.webp",
+      "status": 200,
+      "bytes": 141818,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-3-3.webp",
+      "status": 200,
+      "bytes": 150630,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 51794,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-9-3.webp",
+      "status": 200,
+      "bytes": 69842,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-10-3.webp",
+      "status": 200,
+      "bytes": 65200,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 200,
+      "bytes": 60306,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-4-4.webp",
+      "status": 200,
+      "bytes": 147940,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-3-4.webp",
+      "status": 200,
+      "bytes": 157834,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-9-4.webp",
+      "status": 200,
+      "bytes": 40046,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 2,
+      "file": "d4/winter/eqc-10-4.webp",
+      "status": 200,
+      "bytes": 35088,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 227458,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 313168,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 132824,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 104422,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 5,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 431508,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 7,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 574882,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 9,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 871708,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 9,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 770110,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 9,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 9,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 13,
+      "file": "winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 1945212,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 13,
+      "file": "winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 1704554,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 13,
+      "file": "winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 1901762,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 13,
+      "file": "winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 2106552,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 15,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 15,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 15,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 15,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 16,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 1,
+      "step": 17,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": -1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 1,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-4-1.webp",
+      "status": 200,
+      "bytes": 92400,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-3-1.webp",
+      "status": 200,
+      "bytes": 101078,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-8-1.webp",
+      "status": 200,
+      "bytes": 124164,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-10-1.webp",
+      "status": 200,
+      "bytes": 66268,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 92210,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-9-1.webp",
+      "status": 200,
+      "bytes": 129384,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 200,
+      "bytes": 87748,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 119556,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-3-2.webp",
+      "status": 200,
+      "bytes": 127726,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-4-2.webp",
+      "status": 200,
+      "bytes": 127140,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 65208,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-9-2.webp",
+      "status": 200,
+      "bytes": 93108,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-10-2.webp",
+      "status": 200,
+      "bytes": 66828,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-3-3.webp",
+      "status": 200,
+      "bytes": 150630,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-4-3.webp",
+      "status": 200,
+      "bytes": 141818,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 51794,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-9-3.webp",
+      "status": 200,
+      "bytes": 69842,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-10-3.webp",
+      "status": 200,
+      "bytes": 65200,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-4-4.webp",
+      "status": 200,
+      "bytes": 147940,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-3-4.webp",
+      "status": 200,
+      "bytes": 157834,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 200,
+      "bytes": 60306,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-9-4.webp",
+      "status": 200,
+      "bytes": 40046,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 2,
+      "file": "d4/winter/eqc-10-4.webp",
+      "status": 200,
+      "bytes": 35088,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 132824,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 227458,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 313168,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 104422,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 5,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 574882,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 431508,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 7,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 871708,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 770110,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 736988,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 1022104,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 9,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 13,
+      "file": "winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 1704554,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 13,
+      "file": "winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 1945212,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 13,
+      "file": "winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 2106552,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 13,
+      "file": "winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 1901762,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 15,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 15,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 15,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 15,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 16,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 2,
+      "step": 17,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 2,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 4,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 8,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 8,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 8,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 8,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 12,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 12,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 12,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 12,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 14,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 14,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 16,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 16,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 16,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 16,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 3,
+      "step": 18,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 2,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 3,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 5,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 9,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 9,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 9,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 9,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 13,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 13,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 13,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 13,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 15,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 15,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 15,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 15,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 16,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 16,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 16,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 16,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 4,
+      "step": 18,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 2,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-0.webp",
+      "status": 200,
+      "bytes": 92712,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-0.webp",
+      "status": 200,
+      "bytes": 113432,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-0.webp",
+      "status": 200,
+      "bytes": 111780,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 92210,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 200,
+      "bytes": 87748,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 119556,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-5-5.webp",
+      "status": 200,
+      "bytes": 152032,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-6-5.webp",
+      "status": 200,
+      "bytes": 117688,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 3,
+      "file": "d4/winter/eqc-7-5.webp",
+      "status": 200,
+      "bytes": 78198,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 253976,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 187826,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 319012,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 5,
+      "file": "d6/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 315488,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 585616,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 585372,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 7,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 9,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 9,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 9,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 770110,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 9,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 871708,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 13,
+      "file": "winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 2106552,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 13,
+      "file": "winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 1945212,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 15,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 15,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 15,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 15,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 16,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 16,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 16,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 16,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 5,
+      "step": 18,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": -1,
+      "file": "atlas1/winter/expanded.webp",
+      "status": 200,
+      "bytes": 344324,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": -1,
+      "file": "atlas2/winter/expanded.webp",
+      "status": 200,
+      "bytes": 1318008,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 1,
+      "file": "atlas4/winter/expanded.webp",
+      "status": 200,
+      "bytes": 4405412,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4--1.webp",
+      "status": 200,
+      "bytes": 137558,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6--1.webp",
+      "status": 200,
+      "bytes": 146894,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5--1.webp",
+      "status": 200,
+      "bytes": 138146,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7--1.webp",
+      "status": 200,
+      "bytes": 133304,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8--1.webp",
+      "status": 200,
+      "bytes": 157702,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-0.webp",
+      "status": 200,
+      "bytes": 117472,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-0.webp",
+      "status": 200,
+      "bytes": 111780,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-0.webp",
+      "status": 200,
+      "bytes": 113432,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-0.webp",
+      "status": 200,
+      "bytes": 92712,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 200,
+      "bytes": 87748,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-0.webp",
+      "status": 200,
+      "bytes": 117142,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-1.webp",
+      "status": 200,
+      "bytes": 92400,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 92210,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 119556,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-1.webp",
+      "status": 200,
+      "bytes": 124164,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-2.webp",
+      "status": 200,
+      "bytes": 127140,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 131302,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 200,
+      "bytes": 112024,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 116528,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-2.webp",
+      "status": 200,
+      "bytes": 65208,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-3.webp",
+      "status": 200,
+      "bytes": 141818,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 200,
+      "bytes": 146834,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 140928,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 124956,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-3.webp",
+      "status": 200,
+      "bytes": 51794,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 200,
+      "bytes": 146226,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-4.webp",
+      "status": 200,
+      "bytes": 147940,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 149286,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 151140,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-4.webp",
+      "status": 200,
+      "bytes": 60306,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-5.webp",
+      "status": 200,
+      "bytes": 152032,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-5.webp",
+      "status": 200,
+      "bytes": 54300,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-5.webp",
+      "status": 200,
+      "bytes": 157360,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-5.webp",
+      "status": 200,
+      "bytes": 117688,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-5.webp",
+      "status": 200,
+      "bytes": 78198,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-4-6.webp",
+      "status": 200,
+      "bytes": 134472,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-7-6.webp",
+      "status": 200,
+      "bytes": 36192,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-5-6.webp",
+      "status": 200,
+      "bytes": 123994,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-6-6.webp",
+      "status": 200,
+      "bytes": 56748,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 2,
+      "file": "d4/winter/eqc-8-6.webp",
+      "status": 200,
+      "bytes": 66486,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-7-1.webp",
+      "status": 200,
+      "bytes": 253976,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-6-1.webp",
+      "status": 200,
+      "bytes": 187826,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 269908,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 239160,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 264764,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 295026,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 319012,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 5,
+      "file": "d6/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 315488,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 538732,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 501758,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 440522,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 487322,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-6-4.webp",
+      "status": 200,
+      "bytes": 585616,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 7,
+      "file": "mid/winter/eqc-7-4.webp",
+      "status": 200,
+      "bytes": 585372,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 9,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 983200,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 9,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 916328,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 9,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 200,
+      "bytes": 871708,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 9,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 200,
+      "bytes": 770110,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 13,
+      "file": "winter/eqc-6-2.webp",
+      "status": 200,
+      "bytes": 1945212,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 13,
+      "file": "winter/eqc-6-3.webp",
+      "status": 200,
+      "bytes": 2106552,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 15,
+      "file": "d12/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 15,
+      "file": "d12/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 15,
+      "file": "d12/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 15,
+      "file": "d12/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 16,
+      "file": "mid/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 16,
+      "file": "mid/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 16,
+      "file": "mid/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 16,
+      "file": "mid/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-5-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-7-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-6-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-5-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-6-1.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-5-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-7-2.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-6-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-7-3.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-6-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-5-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    },
+    {
+      "scene": 6,
+      "step": 17,
+      "file": "d4/winter/eqc-7-4.webp",
+      "status": 304,
+      "bytes": 0,
+      "complete": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+{
+ "baseline":"5e51698a0bb2e519899c2d49cd4625f748b839bf",
+ "main":"ddcc1543c321f3b4d241e28197220cb702022c65",
+ "branch":"codex/lod69",
+ "version":"v3.7.3",
+ "scope":"Terrain selection, rendering and gesture scheduling only. Original nine source levels and GIS unchanged. Also make the failing upstream asynchronous budget test wait for its initial quote.",
+ "viewports":[[3840,2160,1,true],[2560,1440,1.5,true],[1920,1080,2,true],[1440,920,1,false],[390,844,2,false],[402,874,3,true],[440,956,3,true]],
+ "focus":[1051,470],
+ "zoom":[1,2,4,6,8,10,12,14,16,18,20,22,24,28,32,24,16,8,1],
+ "thresholds":"Equivalent cameras, city counts, projection and 32x native level for 4K. Reduce distinct visible asset bytes by at least 20 percent on all three 4K viewports vs the nine-level branch. Record actual responses separately. No additional mobile distinct bytes. No increase in source pixel error over 1.15 where a larger level is available.",
+ "gesture":"Three interleaved paired runs each at 1440 desktop, 390 touch and 402/440 DPR 3 simulated fullscreen. Use gl61/map with --phones, identical final positions and no extra zoom writes or median drag p95 regression >17ms. Measure settled tile refresh after pan and wheel/pinch on 4K and touch separately. Target lower median time to settled terrain for each, report misses.",
+ "gates":"Map regression and packaging checks, desktop and touch tests, WebKit, WebGL loss, disabled fallback, selective restore, no changes in game state. Retain incomplete measurements. Raw input digests from inputs.txt and lod69/levels.tsv."
+}

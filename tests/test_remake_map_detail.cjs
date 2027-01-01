@@ -1,6 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
+const host=global.window={};
 const {detail,castles}=require('../game/map-landscape.js');
+delete global.window;
 // All four tiers share only the original wall art and its loading fallback.
 assert.doesNotMatch(castles,/fort-ground|fort-foot|shore-brushes|map-riparian/);
 for(const kind of ['normal','large','giant','outpost']){
@@ -14,7 +16,7 @@ assert.deepEqual(receipt.stats.masterPixels,[1872*8,1800*8]);
 assert.deepEqual(receipt.stats.pixels,[1872*3,1800*3]);
 for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  let reads=0,writes=0;
- const layer={children:[],get firstChild(){return this.children[0]},
+ const layer={children:[],toggleAttribute(k,v){this[k]=v},get firstChild(){return this.children[0]},
   replaceChildren(){this.children=[];writes++},append(el){el.parentNode=this;this.children.push(el);writes++}};
  const ships={firstChild:null,set innerHTML(s){this.firstChild=s}};
  const air={transform:'scale(0)',getAttribute(k){return this[k]},setAttribute(k,v){this[k]=v;writes++}};
@@ -106,7 +108,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    detail(svg,18);
    assert.equal(layer.firstChild,native,'native detail at the measured density');
   }
-  box.width=700;box.height=600;
+  box.width=1500;box.height=1100;
   for(const [density,folder] of [[.25,'atlas1/'],[.9,'atlas2/'],[1.7,'atlas4/'],[2.4,'']]){
    detail(svg,density);
    assert.equal(layer.children.length,0);
@@ -116,7 +118,26 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   const held=base;
   detail(svg,1);detail(svg,1.7);
   assert.equal(base,held,'reuse the last small SVG image on reversal');
-  box.width=78;box.height=75;
+  // At most 12 x 7 cells on the expanded map. A pan changes tile IDs
+  // but must never trigger the full overview. Core keeps its lower bound.
+  assert.equal(contract.terrain.expandedWindowMaxTiles,84);
+  assert.equal(contract.terrain.smallWindowMaxTiles,64);
+  box.width=1600;box.height=820;
+  detail(svg,2.4);assert.equal(layer.children.length,0);
+  svg.dataset.rim='510';
+  detail(svg,2.4);assert.ok(layer.children.length>0);
+  const windowBase=base;
+  box.x=100;detail(svg,2.4);assert.equal(base,windowBase);
+  assert.ok(layer.children.length>0);
+  host.GameMapLayers={terrainDensity:()=>2.5};
+  detail(svg,3.9);assert.equal(layer['data-direct'],true);
+  assert.equal(base,windowBase);
+  host.GameMapLayers.terrainDensity=()=>contract.terrain.directBelowPixelsPerUnit;
+  detail(svg,3.9);assert.equal(layer['data-direct'],false);
+  delete host.GameMapLayers;
+  box.width=1750;detail(svg,2.4);assert.equal(layer.children.length,0);
+  delete svg.dataset.rim;
+  box.x=0;box.width=78;box.height=75;
   detail(svg,2.4);
   assert.equal(layer.firstChild.href,'/assets/map-426/d4/eqc-0-0.webp');
   detail(svg,2);

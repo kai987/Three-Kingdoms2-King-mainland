@@ -1,7 +1,7 @@
 /* Dependency-free invariants for the map's presentation-only camera. */
 'use strict';
 const assert=require('node:assert/strict');
-const{Camera,MIN_ZOOM,MAX_ZOOM,attach,nearCities}=require('../game/map-navigation.js');
+const{Camera,MIN_ZOOM,MAX_ZOOM,attach,sceneMotion,nearCities}=require('../game/map-navigation.js');
 const points=[['west',200,150],['east',245,150],['far',400,150]];
 assert.deepEqual(nearCities(points,230,150,.25),['east','west']);
 assert.deepEqual(nearCities(points,230,150,1),['east']);
@@ -209,4 +209,18 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  assert.ok(ratio<1&&ratio*ratio*7680*(2160+2*Math.ceil(2160*.32))<=9000000.01);
  near(terrainDensity(large,1,1,{}),1);
  near(terrainDensity(view(5000,40),1,2),6144/10000);
+}
+
+// Consecutive compositor frames reuse a snapshot, never a live SVGRect.
+{
+ let reads=0,writes=0,dx=10;
+ const svg={dataset:{gpu:'webgl2'},viewBox:{get baseVal(){reads++;return {x:dx,y:0,width:100}}},
+  getBoundingClientRect:()=>({width:100,height:100}),
+  style:{set transform(v){writes++},removeProperty(){}}};
+ const m=sceneMotion(svg,{classList:{add(){},remove(){}}},()=>true);
+ const move=x=>m.move({x,y:0,width:100,height:100},100,100);
+ assert.ok(move(5)&&move(5)&&move(6));
+ assert.equal(reads,1);assert.equal(writes,2);
+ m.reset();dx=15;assert.ok(move(6));assert.equal(reads,2);assert.equal(writes,3);
+ assert.equal(move(70),false);
 }

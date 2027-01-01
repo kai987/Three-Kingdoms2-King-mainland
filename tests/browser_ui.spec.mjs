@@ -5776,7 +5776,11 @@ test('original development commands keep pure quotes, real costs and portable sa
  await page.locator('#world-map .city-hit.action-target').first().press('Enter');
  await page.locator('#continue-map-departure').click();
  await page.locator('input[name=depart-officer]:enabled').first().check();await page.locator('#review-departure').click();
- const budget=page.locator('#departure-battle-grain'),maximum=Number(await budget.getAttribute('max'));
+ const budget=page.locator('#departure-battle-grain');
+ // The routing worker fills the value and max in the same quote callback.
+ // Wait for that quote before recording the light-load limit.
+ await expect(budget).toHaveAttribute('max',/^[1-9]\d*$/);
+ const maximum=Number(await budget.getAttribute('max'));
  expect(Number(await budget.inputValue())).toBeGreaterThan(0);await expect(page.locator('#departure-battle-budget')).toContainText(/戦闘用|戰鬥備糧/,{useInnerText:true});
  // A full load slows the column. The revised march ration comes out of the same city stock.
  await budget.fill('999999999');

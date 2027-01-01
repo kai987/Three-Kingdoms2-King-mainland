@@ -107,7 +107,7 @@
   // screen and filters. Re-fetching that 6K plate from a worker costs a
   // second full decode (and another network request with no-store).
   // The worker composes the near-field GIS tiles and oil relief above it.
-  if(base&&detail&&detail.parentElement===svg&&visible(detail)){
+  if(base&&detail&&detail.parentElement===svg&&!detail.hasAttribute('data-direct')&&visible(detail)){
    const tiles=[...detail.querySelectorAll('image')];
    if(tiles.every(e=>e.dataset.ready==='1')){
     const images=[...tiles],nodes=[detail],oil=detail.nextElementSibling;
@@ -207,8 +207,11 @@
   // Tile nodes can disappear and return in a pinch without changing the
   // authored plate. Compare actual decoded sources and coordinates, never
   // just the zoom level or the number of tiles.
+  const detail=svg.querySelector('#map-detail');
   function tilesKey(){
-   return JSON.stringify([...svg.querySelectorAll('#map-detail image')].map(n=>
+   if(!detail)return '';
+   if(detail.hasAttribute('data-direct'))return 'direct';
+   return JSON.stringify([...detail.querySelectorAll('image')].map(n=>
     ['href','x','y','width','height','data-ready'].map(k=>n.getAttribute(k))));
   }
   function aligned(){
@@ -294,7 +297,12 @@
   }
   function schedule(){
    clearTimeout(timer);
-   if(!dead&&!waiting)timer=setTimeout(render,130);
+   if(dead||waiting||svg.classList.contains('dragging'))return;
+   // The last tile load and pointer release both schedule a fresh pass.
+   // Coalesce the warm path for two frames, retaining a bounded fallback
+   // for incomplete tiles so that other layers never wait on the network.
+   const pending=detail&&!detail.hasAttribute('data-direct')&&detail.querySelector('image:not([data-ready])');
+   timer=setTimeout(render,worker&&!pending?32:130);
   }
   function invalidate(keep=false){
    serial++;
@@ -332,7 +340,7 @@
     }
     // A change of detail tiles within this same GIS plate can be shown
     // atomically. Topic, ownership, season and theme changes cannot.
-    if((r.type==='childList'||['href','data-ready'].includes(r.attributeName))&&
+    if((r.type==='childList'||['href','data-ready','data-direct'].includes(r.attributeName))&&
        r.target.closest?.('#map-detail')){tiles=true;continue;}
     revision++;invalidate();return;
    }
@@ -349,7 +357,7 @@
   }
   for(const el of svg.querySelectorAll('#map-detail,#oil-relief,#oil-symbols,#army-marks,#harbours,.navigation-ink,[data-road-tier],#realm-areas')){
    observer.observe(el,{subtree:true,childList:true,attributes:true,
-    attributeFilter:['href','data-ready','data-ice-state','stroke','d','class','transform','style']});
+    attributeFilter:['href','data-ready','data-direct','data-ice-state','stroke','d','class','transform','style']});
   }
   return {change,destroy,covers};
  }
@@ -468,6 +476,9 @@
    const key=terrain&&JSON.stringify([tw,th,rect,terrain.items]);
    if(plate&&plate.key!==key){gl.deleteTexture(plate.tex);plate=null;}
    if(terrain)budget-=tw*th*4;
+   // Cache native 16 px tiles only when the complete window fits with
+   // one tile of headroom. Otherwise retain the original cropped path.
+   const nativeFits=detail&&limit>=2498&&(terrain.items.length+1)*2498*2402*4<=budget;
    while(bytes>budget){
     const [url,old]=textures.entries().next().value;
     gl.deleteTexture(old.tex);textures.delete(url);bytes-=old.size;
@@ -511,7 +522,8 @@
        flush();
        // All intermediate GIS levels fit the minimum WebGL2 texture size.
        // Share one byte-limited texture cache across scales and seasons.
-       const crop=name==='terrain'&&!/\/map-426\/(?:d4|d6|mid|d12)\//.test(p.url);
+       const crop=name==='terrain'&&!/\/map-426\/(?:d4|d6|mid|d12)\//.test(p.url)&&
+        !(nativeFits&&/\/map-426\/(?:(?:spring|summer|winter)\/)?eqc-/.test(p.url));
        const asset=crop?await sheet(p.url):await texture(p.url);
        let {x,y,width,height}=p;
        if(!p.stretch){

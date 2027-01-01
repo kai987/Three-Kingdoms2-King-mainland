@@ -51,7 +51,7 @@ async function ready(page,arm){
  if(arm==='optimized')await page.waitForFunction(()=>{
   const s=document.querySelector('#world-map');
   return s?.querySelector('[data-gpu-layer=border]')&&
-   (!s.querySelector('#map-detail image')||s.querySelector('[data-gpu-layer=terrain]'));
+   (!s.querySelector('#map-detail image')||s.querySelector('#map-detail[data-direct]:not(:has(image:not([data-ready])))')||s.querySelector('[data-gpu-layer=terrain]'));
  },null,{timeout:15000});
  await page.waitForTimeout(350);
 }

@@ -1,0 +1,56 @@
+diff --git a/game/map-landscape.js b/game/map-landscape.js
+index 844d39d65..08070246f 100644
+--- a/game/map-landscape.js
++++ b/game/map-landscape.js
+@@ -611,13 +611,18 @@
+  function gisTileDensity(svg,scale,previous){
+   const dpr=root?.devicePixelRatio||1;
+   const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr,svg)??scale*dpr;
+-  // A whole 3 px atlas decodes 30–41 MP. For a small window the
+-  // worst-case 4 px tile set decodes at most 6.03 MP. Size the bound
+-  // from the viewport alone so panning never changes the chosen level.
++  // Bound the worst pan position by viewport size, independent of x/y.
++  // A 4 px tile is 626 x 602 including gutters. The window must stay
++  // smaller than the 30/41 MP plate it replaces, even at a grid crossing.
+   const {width,height}=svg.viewBox.baseVal;
+-  const small=(Math.ceil(width/156)+1)*(Math.ceil(height/150)+1)<=16;
+-  const tier=matchLevel(small?smallWindowLevels:detailLevels,pixels,previous);
+-  return tier<4?0:tier;
++  const cells=(Math.ceil(width/156)+1)*(Math.ceil(height/150)+1);
++  const local=cells<=(svg.dataset.rim?84:64);
++  const tier=matchLevel(local?smallWindowLevels:detailLevels,pixels,previous);
++  // The SVG samples the overview at screen resolution. When the padded
++  // canvas would show less than its 3 px of detail, keep these local
++  // images on that same SVG plane. Other layers can still use WebGL.
++  const direct=local&&pixels<3&&scale*dpr>pixels&&matchLevel(smallWindowLevels,scale*dpr,previous)>=4;
++  return {density:direct?4:tier<4?0:tier,direct};
+  }
+  // The overview is displayed by SVG, so use its device-pixel footprint.
+  // Never request a full 6K plate underneath the visible detail tiles.
+@@ -666,8 +671,11 @@
+    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
+   }
+   const previous=tileWindows.get(layer);
+-  const density=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):scale>=3.5?8:0;
+-  if(svg.dataset.gis)overview(svg,scale,density);
++  const {density,direct}=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):{density:scale>=3.5?8:0};
++  if(svg.dataset.gis){
++   layer.toggleAttribute('data-direct',direct);
++   overview(svg,scale,density);
++  }
+   if(!density){
+    networks.get(svg)?.detail?.(scale);
+    tileWindows.delete(layer);
+diff --git a/game/map-layers.js b/game/map-layers.js
+index 56aaa2212..341982a43 100644
+--- a/game/map-layers.js
++++ b/game/map-layers.js
+@@ -107,7 +107,7 @@
+   // screen and filters. Re-fetching that 6K plate from a worker costs a
+   // second full decode (and another network request with no-store).
+   // The worker composes the near-field GIS tiles and oil relief above it.
+-  if(base&&detail&&detail.parentElement===svg&&visible(detail)){
++  if(base&&detail&&detail.parentElement===svg&&!detail.hasAttribute('data-direct')&&visible(detail)){
+    const tiles=[...detail.querySelectorAll('image')];
+    if(tiles.every(e=>e.dataset.ready==='1')){
+     const images=[...tiles],nodes=[detail],oil=detail.nextElementSibling;

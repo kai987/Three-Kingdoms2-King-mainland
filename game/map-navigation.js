@@ -52,13 +52,16 @@
  function sceneMotion(svg,viewport,active,within=()=>true,surface=svg){
   // Transform the complete rendered scene, including its SVG interaction layer.
   // Rebase when we leave the cached margin, and settle before the next hit test.
-  let bounds=null;
+  let bounds=null,anchor,transform;
   return {
    active,
    rect:()=>bounds,
    move(box,w,h){
     if(!within(box))return false;
-    const anchor=svg.viewBox.baseVal;
+    if(!bounds){
+     const {x,y,width}=svg.viewBox.baseVal;
+     anchor={x,y,width};
+    }
     const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
     const over=(svg.dataset.gpu ? .46 : .27)*s;
     const vertical=.27*s;
@@ -67,12 +70,13 @@
      bounds=svg.getBoundingClientRect();
      viewport.classList.add('moving');
     }
-    surface.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    const next='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    if(transform!==next)surface.style.transform=transform=next;
     return true;
    },
    reset(){
     if(!bounds)return;
-    bounds=null;
+    bounds=null;transform=null;
     surface.style.removeProperty('transform');viewport.classList.remove('moving');
    }
   };
@@ -121,25 +125,26 @@
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
-  let frame=null,settle=null,lastWheelFrame=-Infinity;
+  let frame=null,settle=null,lastWheelFrame=-Infinity,wheelEvents=0;
   function cancelFrame(){
    if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
-   motion?.reset();
+   wheelEvents=0;motion?.reset();
   }
   function requestPaint(){
    if(!win.requestAnimationFrame||(!batchZoom&&!motion?.active())){paint();return;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
+   if(batchZoom&&!pointers.size)wheelEvents++;
    if(frame===null)frame=win.requestAnimationFrame(()=>{
     frame=null;
-    // A single wheel step commits immediately. During a sustained gesture
-    // keep the same anchored composite until its coverage limit or release.
+    // Reuse the last complete frame from the first wheel tick. Commit
+    // coalesced jumps immediately unless a gesture is already in progress.
     const wheel=batchZoom&&!pointers.size;
-    const preview=svg.dataset.gpu&&(pinch||wheel&&now()-lastWheelFrame<90);
-    lastWheelFrame=wheel?now():-Infinity;
+    const preview=svg.dataset.gpu&&(pinch||wheel&&(wheelEvents===1||now()-lastWheelFrame<90));
+    wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?90:125);
+     settle=win.setTimeout(paint,batchZoom?64:125);
     }
    });
   }
