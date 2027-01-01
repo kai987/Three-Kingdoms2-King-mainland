@@ -1,0 +1,8 @@
+Running 6 tests using 2 workers
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:5250:1 › published event backdrops decode from the verified web build (15.4s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5250:1 › published event backdrops decode from the verified web build (15.8s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:5294:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (32.8s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:5294:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (34.4s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:5652:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (29.8s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:5652:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (37.8s)
+  6 passed (1.5m)

@@ -87,6 +87,42 @@ function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
 (async()=>{
+ {
+  const birth=(id,father,mother,...children)=>row(id,'child_birth',{person_ids:[],city_ids:[],details:{father,mother,children}});
+  const twins=birth(1,'劉備','甘氏','劉安','劉平'),single=birth(3,'趙雲','張氏','趙英');
+  const away={...single,id:4,factions:['wei']},later={...single,id:5,turn:2};
+  const rows=[twins,row(2),single,away,later],state=view(rows),saved=JSON.stringify(state);
+  for(const bad of [{details:{...twins.details,children:[]}}, {details:{...twins.details,father:42}},
+   {audience:'world'},{factions:[]},{person_ids:['person-a']}])assert(!validEvent({...twins,...bad}));
+  const ui=fixture(rows,{dialogue:require('../game/dialogue.js')});
+  ui.parent.open=true;
+  ui.events.observe(view(rows.slice(0,2)),{newGame:true});ui.drain();
+  ui.events.observe(state);ui.drain();
+  assert.deepEqual(ui.events.snapshot().pending,[[1,3],[2],[5]]);
+  ui.parent.open=false;ui.parent.emit('close');ui.drain();
+  assert.deepEqual(ui.events.snapshot().active,[1,3]);
+  assert.equal(ui.modal.shows,1);
+  assertScene(ui.modal.innerHTML,'child-birth');
+  assert.match(ui.modal.innerHTML,/子女誕生 · 3人[\s\S]*劉備與甘氏的孩子劉安、劉平出生了。[\s\S]*趙雲與張氏的孩子趙英出生了。/);
+  ui.i18n.locale='ja';ui.doc.emit('game-language-change');
+  assert.match(ui.modal.innerHTML,/劉備と甘氏の間に劉安、劉平が生まれました。/);
+  assert.equal(ui.events.snapshot().total,3);
+  assert.equal(JSON.stringify(state),saved);
+  ui.events.observe(state,{baseline:true});ui.drain();ui.events.observe(state);ui.drain();
+  assert(!ui.modal.open);
+  assert.equal(historyRows(state).length,5);
+  ui.events.dispose();
+  const live=fixture();
+  live.events.observe(view([twins]),{newGame:true});live.drain();
+  live.events.observe(view([twins,single]));live.drain();
+  assert.equal(live.modal.shows,1);assert.deepEqual(live.events.snapshot().active,[1,3]);
+  assert.deepEqual(live.events.snapshot().pending,[]);live.events.dispose();
+  const observer=fixture(),watch=view([twins]);watch.game.player='observer';
+  observer.events.observe(watch,{newGame:true});observer.drain();
+  assert.equal(observer.modal.shows,0);observer.events.dispose();
+  assert.deepEqual(groupRows([row(1,'officer_death'),row(2),row(3,'officer_death')]).map(g=>g.map(e=>e.id)),[[1,3],[2]]);
+  assert.equal(groupRows([row(1,'historical_three_visits'),row(2,'historical_three_visits')]).length,2);
+ }
  for(const [kind,details,pattern] of [
   ['officer_unrest',{outcome:'warning',loyalty:12,troops:500},/36.*75/],
   ['court_decision',{op:'promote',bond:82},/扶正.*82/]
@@ -237,7 +273,7 @@ function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,
   }
  }
  const sceneIds=Object.keys(KINDS).filter(k=>k!=='work_completed'&&!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,198);
+ assert.equal(sceneIds.length,199);
  assert.equal(Object.keys(WORK_SCENES).length,40);
  for(const [project,{city,title,gain}] of Object.entries(WORK_SCENES)){
   const event=row(1,'work_completed',{person_ids:[],city_ids:[city],factions:['shu'],audience:'world',details:{project,gain}});
@@ -307,7 +343,7 @@ function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,
   sceneIds.push(sceneForEvent(row(1,'quake_damage',{details:{causes:[cause]}})));
  }
  for(const scene of sceneIds)assert.equal(sceneAsset(scene),'/assets/event-scenes/'+scene+'.webp');
- assert.equal(new Set(sceneIds).size,259,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,260,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -919,7 +955,7 @@ function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,
   html(id,name){portraitCalls.push([id,name]);return `<img data-portrait-person="${id}" src="/assets/portraits/generated/${id}.png" alt="${name}">`;}
  }});
  revolt.setView(revoltView);revolt.events.observe(revoltView,{newGame:true});revolt.drain();
- assert.deepEqual(revolt.events.snapshot().active,[1]);assert.deepEqual(revolt.events.snapshot().pending,[[2],[3],[4]],'World founding results interrupt all players once, including skipped future factions');
+ assert.deepEqual(revolt.events.snapshot().active,[1,3]);assert.deepEqual(revolt.events.snapshot().pending,[[2,4]],'Interleaved world results retain all founding and skipped reports in separate batches');
  assert(revolt.modal.innerHTML.includes('地方勢力起兵'));assert(revolt.modal.innerHTML.includes('原有預備兵編入1200兵'));assert(revolt.modal.innerHTML.includes('每人至多1000兵'));
  assertScene(revolt.modal.innerHTML,'faction-founded');
  assert(revolt.modal.innerHTML.includes('data-portrait-person="historical-beigong-boyu"'));assert(revolt.modal.innerHTML.includes('data-portrait-person="historical-li-wenhou"'));
@@ -927,10 +963,10 @@ function fixture(items=[],{clock,originalUI,portraits:providedPortraits,onVisit,
  assert(revolt.modal.innerHTML.includes('rel="noopener noreferrer"'));const revoltSnapshot=revolt.events.snapshot();
  revolt.i18n.locale='ja';revolt.doc.emit('game-language-change');assert(revolt.modal.innerHTML.includes('地方勢力の挙兵'));assert(revolt.modal.innerHTML.includes('予備兵から1200'));assert(revolt.modal.innerHTML.includes('史実の背景'));assert(revolt.modal.innerHTML.includes('共に将軍'));
  assert.deepEqual(revolt.events.snapshot(),revoltSnapshot);assert.equal(JSON.stringify(revoltView),revoltBefore);
+ assert(revolt.modal.innerHTML.includes('data-event-history="song-jian-184"'));assert(revolt.modal.innerHTML.includes('建国した正確な月は不明'));assert(revolt.modal.innerHTML.includes('別の勢力として処理'));assert(revolt.modal.innerHTML.includes('三國志/卷09'));assert(revolt.modal.innerHTML.includes('data-portrait-person="historical-song-jian"'));
  revolt.modal.querySelector('[data-event-next]').onclick();assert(revolt.modal.innerHTML.includes('挙兵の不成立'));assert(revolt.modal.innerHTML.includes('北宮伯玉は金城'));assert(revolt.modal.innerHTML.includes('登用済み'));assert(!revolt.modal.innerHTML.includes('beigong_boyu'));
- revolt.modal.querySelector('[data-event-next]').onclick();assert(revolt.modal.innerHTML.includes('data-event-history="song-jian-184"'));assert(revolt.modal.innerHTML.includes('建国した正確な月は不明'));assert(revolt.modal.innerHTML.includes('別の勢力として処理'));assert(revolt.modal.innerHTML.includes('三國志/卷09'));assert(revolt.modal.innerHTML.includes('data-portrait-person="historical-song-jian"'));
  revolt.i18n.locale='zh-Hant';revolt.doc.emit('game-language-change');assert(revolt.modal.innerHTML.includes('十一月不是已證的建國月'));
- revolt.modal.querySelector('[data-event-next]').onclick();assert(revolt.modal.innerHTML.includes('宋建原定於隴西起兵'));assert(revolt.modal.innerHTML.includes('城池已易主'));assert(!revolt.modal.innerHTML.includes('song_jian'));
+ assert(revolt.modal.innerHTML.includes('宋建原定於隴西起兵'));assert(revolt.modal.innerHTML.includes('城池已易主'));assert(!revolt.modal.innerHTML.includes('song_jian'));
  revolt.modal.querySelector('[data-event-next]').onclick();revolt.events.observe(revoltView);revolt.drain();assert(!revolt.modal.open,'Acknowledged or skipped founding results do not repeat on ordinary render');
  assert.equal(JSON.stringify(revoltView),revoltBefore,'Revolt display, language changes and acknowledgement never edit troops, ownership, event receipts or RNG');
  assert(revolt.events.history());revolt.drain();assert(revolt.modal.innerHTML.includes('地方勢力起兵'));assert.equal(JSON.stringify(revoltView),revoltBefore);revolt.events.dispose();

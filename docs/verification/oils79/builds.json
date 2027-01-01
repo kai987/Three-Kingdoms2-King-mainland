@@ -1,0 +1,48 @@
+{
+  "site": {
+    "schema": "tk2-static-build-v1",
+    "commit": "41618028dacd797194f9f84a71a13d62dc5c4122",
+    "pyodide_version": "314.0.7",
+    "content_sha256": "7a23a9a77fea956a33d48a33cb6514d839f12e92e32864343bb03dd7a8bd8112",
+    "fileCount": 1332,
+    "bytes": 322184985
+  },
+  "check": {
+    "schema": "tk2-static-build-v1",
+    "commit": "41618028dacd797194f9f84a71a13d62dc5c4122",
+    "pyodide_version": "314.0.7",
+    "content_sha256": "f96d9e03a2821ae6754d12ab877eea4ce2a8633f891a2ce570f72a8e21ee70d1",
+    "fileCount": 8924,
+    "bytes": 3148236274
+  },
+  "art31": {
+    "count": 7592,
+    "retries": [],
+    "failures": [],
+    "groups": {
+      "map-426": "6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8",
+      "event-scenes": "fa979576c1748e19a148c5f69cf70518880c6cd2c2018284dd979e89b0ef870a",
+      "officers": "f330ee3fa800c5fb5f7bf258c497771bc187875374d1499fd802226588c467b6",
+      "frontier": "f3167046f702747dffa558e4f2accfe5182c15ef0b9efe2d3f32426aa930614b",
+      "court/rulers": "32397ea073f6b4880994f89a2c211e43a70527ad9438784433ae57a3fb110176",
+      "map-detail": "90d43bddf19ee81369868bbf6de2445df105abe9f63efbcc647aba99729028a7",
+      "loading/history/4k": "b90c22410cf435ca4fea27038aa13c0848f57a90c3fc17269205cf18fac0544d"
+    },
+    "bytes": 2826463594
+  },
+  "release": {
+    "count": 7593,
+    "retries": [],
+    "failures": [],
+    "groups": {
+      "map-426": "6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8",
+      "event-scenes": "36c178d0dad44206789be54fdf0853c09099acce4ca52cf81d38a11e64a6e349",
+      "officers": "f330ee3fa800c5fb5f7bf258c497771bc187875374d1499fd802226588c467b6",
+      "frontier": "f3167046f702747dffa558e4f2accfe5182c15ef0b9efe2d3f32426aa930614b",
+      "court/rulers": "32397ea073f6b4880994f89a2c211e43a70527ad9438784433ae57a3fb110176",
+      "map-detail": "90d43bddf19ee81369868bbf6de2445df105abe9f63efbcc647aba99729028a7",
+      "loading/history/4k": "b90c22410cf435ca4fea27038aa13c0848f57a90c3fc17269205cf18fac0544d"
+    },
+    "bytes": 2827061942
+  }
+}

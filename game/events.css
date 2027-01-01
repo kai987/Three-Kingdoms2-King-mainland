@@ -121,6 +121,11 @@ dialog .command-dialogue{margin:16px 0}
 .event-description{font-size:20px;line-height:1.6}
 .event-description p{margin:0 0 10px}
 .event-description>:last-child{margin-bottom:0}
+.event-births{padding-inline-start:1.8em;margin:0 0 .5em;overflow-wrap:anywhere}
+.event-births li{padding:.35em 0;border-bottom:1px solid var(--scene-rule)}
+.event-births li::marker{color:var(--scene-gold)}
+.event-births li:only-child{list-style:none}
+.event-births:has(li:only-child){padding-inline-start:0}
 .event-people{flex:none;max-width:32%;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .event-person[hidden],.event-people:not(:has(.event-person:not([hidden]))){display:none}
 .event-person{display:flex;flex-direction:column;align-items:center;margin:0;gap:4px;min-width:0}

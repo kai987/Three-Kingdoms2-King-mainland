@@ -966,6 +966,8 @@ def _commission(game, state, pool, now):
             slots[city.id] -= 1
             if city.owner == state.player:
                 game._note(state, person['name']+'　入仕 · '+game.catalog.map_cities[city.id]['name'])
+    # Enlistment can fill a post, but it cannot change the owner of a city.
+    return homes
 
 
 def birth_count(seed, father, mother, month):
@@ -988,7 +990,7 @@ def _credit_consort(state, couple):
         mother.loyalty = min(100, mother.loyalty + couple.pop('loyalty_due'))
 
 
-def _deliver(game, state, index, couple, now, siblings):
+def _deliver(game, state, index, couple, now, siblings, *, homes=None):
     a, b = couple['parents']
     size = birth_count(state.seed, a, b, now)
     people = state.extension['civil_staff']
@@ -996,6 +998,10 @@ def _deliver(game, state, index, couple, now, siblings):
         return
     children = state.extension[FIELD]['children']
     stats = [_parent_stats(game, state, k) for k in (a,b)]
+    residence = _residence(state, couple, _homes(state) if homes is None else homes)
+    own = (residence is not None and residence.owner == state.player) or any(
+        officer and officer.alive and officer.faction_id == state.player
+        for officer in (state.officers.get(a), state.officers.get(b)))
     names, newborns = [], []
     for order in range(1, size+1):
         key = f"clerk-{people['next_id']:06d}"
@@ -1008,7 +1014,7 @@ def _deliver(game, state, index, couple, now, siblings):
         if size > 1:
             children[key].update(multiple=size, order=order)
         siblings[index,gender] += 1
-        if state.player in (couple['owner'],couple.get('ended',{}).get('owner')):
+        if own:
             names.append(_child_record(game, state, key)['name'])
     officer_bonds.change(state, a, b, BIRTH_AFFINITY * size, 'birth')
     father = state.officers.get(a)
@@ -1016,8 +1022,13 @@ def _deliver(game, state, index, couple, now, siblings):
         couple['loyalty_due'] = min(100, couple.get('loyalty_due', 0) + CONSORT_LOYALTY * size)
         _credit_consort(state, couple)
     if names:
+        # Pending spouses and newborns may have no officer ID. Keep the names
+        # at delivery so the receipt survives later postings and enlistment.
+        father_name, mother_name = _name(game, state, a), _name(game, state, b)
         label = '誕生' if size == 1 else f'{size}胞胎'
-        game._note(state, ' · '.join(_name(game,state,k) for k in (a,b)) + '　' + label + '　' + '、'.join(names))
+        game._note(state, f'{father_name} · {mother_name}　{label}　' + '、'.join(names))
+        game._emit_event(state, 'child_birth', factions=[state.player],
+                         details=dict(father=father_name, mother=mother_name, children=names))
     return newborns
 
 
@@ -1038,8 +1049,7 @@ def settle(game, state):
         if monthly and officer_bonds.graph(state):
             officer_bonds.register_kin(state)
         return
-    if monthly:
-        _commission(game, state, pool, now)
+    homes = _commission(game, state, pool, now) if monthly else None
     children = pool['children']
     expecting, deliveries = set(), []
     for i, couple in enumerate(pool['couples']):
@@ -1065,13 +1075,15 @@ def settle(game, state):
                 game._note(state, _name(game, state, mother) + '　流產')
     newborns = []
     if deliveries:
+        if homes is None:
+            homes = _homes(state)
         siblings = Counter()
         for key, child in children.items():
             i = child['pair']
             a,b = pool['couples'][i]['parents']
             siblings[i,staff._seed(_child_seed(state,key,a,b,child['birth'])) % 2] += 1
         for i, couple in deliveries:
-            newborns.extend(_deliver(game, state, i, couple, now, siblings) or ())
+            newborns.extend(_deliver(game, state, i, couple, now, siblings, homes=homes) or ())
 
     if (monthly or newborns) and officer_bonds.graph(state):
         officer_bonds.register_kin(state, newborns=newborns)

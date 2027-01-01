@@ -1,0 +1,34 @@
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 24.121s
+
+OK
+events
+events: 241 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+dialogue
+dialogue: all 241 events, 75 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+survey_art
+110 paintings including 15 revisions, 99 preserved pairs, 264 hanging strands, Ganlu sweeps, scene links and Cao Rui verified
+loading_cover
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+map_disasters
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+economy_supply_events
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+portraits
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+portrait_eras
+841 roster appearances, 143 later portraits.
+30 opening dates, 42 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+imperial_portraits
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+--check 260 distinct 2172x724 banners, 93 cover pairs
+{
+  native: 78,
+  new: 8,
+  'repaint-cover': 93,
+  'repaint-oils79': 31,
+  'repaint-event': 10,
+  'repaint-works': 40
+} max retained MAE 5.056

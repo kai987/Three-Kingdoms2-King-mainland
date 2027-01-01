@@ -1,0 +1,14 @@
+decoded 260
+tsunami 1440 zh-Hant {"image":[2172,724],"fit":"contain","frame":[1386,462],"overlap":false,"offscreen":false}
+fire 390 ja {"image":[2172,724],"fit":"contain","frame":[370,123],"overlap":false,"offscreen":false}
+flood 844 zh-Hant {"image":[2172,724],"fit":"contain","frame":[438,274],"overlap":false,"offscreen":false}
+earthquake 390 zh-Hant {"image":[2172,724],"fit":"contain","frame":[370,118],"overlap":false,"offscreen":false}
+tsunami 320 zh-Hant {"image":[2172,724],"fit":"contain","frame":[300,100],"overlap":false,"offscreen":false}
+fire 2560 zh-Hant {"image":[2172,724],"fit":"contain","frame":[1494,498],"overlap":false,"offscreen":false}
+historical-arc-zhoumu 1440 zh-Hant {"image":[2172,724],"fit":"contain","frame":[1386,390],"overlap":false,"offscreen":false}
+historical-dong-zhuo-relocation 1280 zh-Hant {"image":[2172,724],"fit":"contain","frame":[1226,288],"overlap":false,"offscreen":false}
+historical-dong-zhuo-relocation 390 ja {"image":[2172,724],"fit":"contain","frame":[370,80],"overlap":false,"offscreen":false}
+works-xuxia 1440 zh-Hant {"image":[2172,724],"fit":"contain","frame":[1386,354],"overlap":false,"offscreen":false}
+works-xuxia 320 zh-Hant {"image":[2172,724],"fit":"contain","frame":[300,100],"overlap":false,"offscreen":false}
+works-xuxia 390 zh-Hant {"image":[2172,724],"fit":"contain","frame":[370,123],"overlap":false,"offscreen":false}
+works-xuxia 844 ja {"image":[2172,724],"fit":"contain","frame":[438,155],"overlap":false,"offscreen":false}

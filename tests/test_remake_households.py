@@ -74,6 +74,51 @@ class Households(unittest.TestCase):
         self.assertEqual(gold-1020,state.cities['jiangxia'].gold)
         self.assertIn(key,self.restore().cities['jiangxia'].roster.officer_ids)
 
+    def test_birth_receipts_use_one_settlement_and_snapshot_all_names(self):
+        self.start()
+        self.order(first=439, second=248)
+        with patch.object(h, '_match_age', return_value=14):
+            state = self.order(first=951, second=None)
+        pool = state.extension[h.FIELD]
+        match, = pool['matches'].values()
+        match['start'] -= 12
+        match['birth'] -= 12
+        pool['month'] -= 1
+        for pair in pool['couples']:
+            pair['start'] -= 12
+            pair['due'] = [pool['month'] + 1, 0]
+        with patch.object(h, 'birth_count', side_effect=[2, 1]) as count, \
+                patch.object(h, '_homes', wraps=h._homes) as homes:
+            h.settle(self.game, state)
+            h.settle(self.game, state)
+            self.assertEqual(count.call_count, 2)
+            homes.assert_called_once()
+        births = [e for e in state.extension['events']['items'] if e['kind'] == 'child_birth']
+        self.assertEqual([len(e['details']['children']) for e in births], [2, 1])
+        for i, event in enumerate(births):
+            self.assertEqual((event['turn'], event['day'], event['factions']), (state.turn, 1, ['shu']))
+            father, mother = pool['couples'][i]['parents']
+            self.assertEqual(event['details'], dict(father=h._name(self.game, state, father),
+                mother=h._name(self.game, state, mother),
+                children=[h._name(self.game, state, k) for k,r in pool['children'].items() if r['pair']==i]))
+        with patch.object(h, 'birth_count', return_value=2):
+            restored = self.restore()
+            h.settle(self.game, restored)
+            self.assertEqual([e for e in restored.extension['events']['items'] if e['kind']=='child_birth'], births)
+            restored.extension['events']['items'][-1]['details']['children'] = []
+            with self.assertRaises(ValueError):
+                self.game.validate(restored)
+
+    def test_foreign_birth_does_not_interrupt_player(self):
+        self.start()
+        state = self.order(first=439, second=248)
+        pool = state.extension[h.FIELD]
+        pool['couples'][0]['due'] = [pool['month'], 1]
+        state.day, state.player = 11, 'wei'
+        h.settle(self.game, state)
+        self.assertTrue(pool['children'])
+        self.assertFalse(any(e['kind']=='child_birth' for e in state.extension['events']['items']))
+
     @patch.object(h, "_miscarried", lambda *args: False)  # Isolate successful deliveries.
     def test_birth_respects_age_spacing_and_death_without_cap(self):
         self.start()

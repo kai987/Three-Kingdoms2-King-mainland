@@ -5277,7 +5277,7 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?259:updates.length);
+ expect(result).toHaveLength(fullInventory?260:updates.length);
  if(fullInventory){
   expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(67);
   const scenes=['historical-arc-xiyu','historical-arc-pallava','historical-arc-southcourt',
