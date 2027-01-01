@@ -1,0 +1,228 @@
+Node 24.18.0
+
+128 passed
+tests/test_remake_audio.cjs
+tests/test_remake_audio_commands.cjs
+tests/test_remake_autosave.cjs
+tests/test_remake_battle_command.cjs
+tests/test_remake_battle_controls.cjs
+tests/test_remake_battle_enhancement.cjs
+tests/test_remake_battle_fit.cjs
+tests/test_remake_battle_markers.cjs
+tests/test_remake_battle_render_cache.cjs
+tests/test_remake_battle_scene.cjs
+tests/test_remake_battle_view.cjs
+tests/test_remake_battlefields.cjs
+tests/test_remake_browser_boot.cjs
+tests/test_remake_browser_client.cjs
+tests/test_remake_browser_scope.cjs
+tests/test_remake_browser_snapshot.cjs
+tests/test_remake_browser_timings.cjs
+tests/test_remake_calendar_ui.cjs
+tests/test_remake_capacity_ui.cjs
+tests/test_remake_ceremonial_strands.cjs
+tests/test_remake_civil_portraits.cjs
+tests/test_remake_civil_staff.cjs
+tests/test_remake_cloud_recovery.cjs
+tests/test_remake_cloud_save.cjs
+tests/test_remake_cloud_ui.cjs
+tests/test_remake_command_books.cjs
+tests/test_remake_company_orders.cjs
+tests/test_remake_court_dress.cjs
+tests/test_remake_delegation_ui.cjs
+tests/test_remake_development_supply_ui.cjs
+tests/test_remake_dialogue.cjs
+tests/test_remake_diplomacy_ui.cjs
+tests/test_remake_duel_appearance.cjs
+tests/test_remake_economy_supply_events.cjs
+tests/test_remake_equipment.cjs
+tests/test_remake_events.cjs
+tests/test_remake_facilities.cjs
+tests/test_remake_i18n_batches.cjs
+tests/test_remake_i18n_runtime.cjs
+tests/test_remake_imperial_portraits.cjs
+tests/test_remake_journal.cjs
+tests/test_remake_library_status.cjs
+tests/test_remake_lineage.cjs
+tests/test_remake_loading_cover.cjs
+tests/test_remake_map_actions.cjs
+tests/test_remake_map_bank_bends.cjs
+tests/test_remake_map_bohai.cjs
+tests/test_remake_map_boundaries.cjs
+tests/test_remake_map_bridge_fit.cjs
+tests/test_remake_map_bridges.cjs
+tests/test_remake_map_cache.cjs
+tests/test_remake_map_canal_art.cjs
+tests/test_remake_map_canal_beds.cjs
+tests/test_remake_map_chibi.cjs
+tests/test_remake_map_chronology.cjs
+tests/test_remake_map_coasts.cjs
+tests/test_remake_map_corridors.cjs
+tests/test_remake_map_delivery.cjs
+tests/test_remake_map_detail.cjs
+tests/test_remake_map_diannong.cjs
+tests/test_remake_map_disasters.cjs
+tests/test_remake_map_extent.cjs
+tests/test_remake_map_fork_banks.cjs
+tests/test_remake_map_fort_sites.cjs
+tests/test_remake_map_geography.cjs
+tests/test_remake_map_grain.cjs
+tests/test_remake_map_harbours.cjs
+tests/test_remake_map_history.cjs
+tests/test_remake_map_ice.cjs
+tests/test_remake_map_junctions.cjs
+tests/test_remake_map_military.cjs
+tests/test_remake_map_navigation.cjs
+tests/test_remake_map_people.cjs
+tests/test_remake_map_ramps.cjs
+tests/test_remake_map_realms.cjs
+tests/test_remake_map_render_cache.cjs
+tests/test_remake_map_river_curves.cjs
+tests/test_remake_map_road_fit.cjs
+tests/test_remake_map_road_merges.cjs
+tests/test_remake_map_road_sharing.cjs
+tests/test_remake_map_round_bends.cjs
+tests/test_remake_map_sailing.cjs
+tests/test_remake_map_shared_ferries.cjs
+tests/test_remake_map_shore.cjs
+tests/test_remake_map_surface.cjs
+tests/test_remake_map_survey.cjs
+tests/test_remake_map_terrain.cjs
+tests/test_remake_map_texture.cjs
+tests/test_remake_map_title_centres.cjs
+tests/test_remake_map_topics.cjs
+tests/test_remake_map_trails.cjs
+tests/test_remake_march_supply.cjs
+tests/test_remake_march_worker.cjs
+tests/test_remake_mian.cjs
+tests/test_remake_observer_rss.cjs
+tests/test_remake_officer_choices.cjs
+tests/test_remake_officer_controls.cjs
+tests/test_remake_officer_paintings.cjs
+tests/test_remake_officer_selection.cjs
+tests/test_remake_order_confirm.cjs
+tests/test_remake_original_ui.cjs
+tests/test_remake_placement_ui.cjs
+tests/test_remake_portrait_eras.cjs
+tests/test_remake_portraits.cjs
+tests/test_remake_preview_factions.cjs
+tests/test_remake_realm_management.cjs
+tests/test_remake_resupply_ui.cjs
+tests/test_remake_rim.cjs
+tests/test_remake_road_paths.cjs
+tests/test_remake_route_controls.cjs
+tests/test_remake_route_geometry.cjs
+tests/test_remake_route_options.cjs
+tests/test_remake_ruler_oils.cjs
+tests/test_remake_save_transfer.cjs
+tests/test_remake_siege_ui.cjs
+tests/test_remake_soldier_assets.cjs
+tests/test_remake_soldier_combat_actions.cjs
+tests/test_remake_soldier_combat_assets.cjs
+tests/test_remake_soldier_scene.cjs
+tests/test_remake_strategy.cjs
+tests/test_remake_survey_art.cjs
+tests/test_remake_tactic_boundaries.cjs
+tests/test_remake_tactic_effects_ui.cjs
+tests/test_remake_treasure_transport_ui.cjs
+tests/test_remake_treasury.cjs
+tests/test_remake_tutorial.cjs
+tests/test_remake_view_cache.cjs
+tests/test_remake_world_chart.cjs
+
+gate.log
+test_current_projection_matches_exact_frozen_compiler_selection (test_remake_route_render_source.RouteRenderSourceTests.test_current_projection_matches_exact_frozen_compiler_selection) ... ok
+test_current_passage_sources_match (test_remake_route_render_source.RouteRenderSourceTests.test_current_passage_sources_match) ... ok
+test_all_runtime_game_errors_have_a_japanese_translation (test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation) ... ok
+test_compact_header_round_trip_and_corrupt_body_are_atomic (test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic) ... ok
+test_opt_in_validation_and_old_format (test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format) ... ok
+test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry (test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.331s
+
+OK
+
+
+unit.log
+.........................................................................
+----------------------------------------------------------------------
+Ran 73 tests in 108.559s
+
+OK
+
+
+stat-check.log
+{"check": true, "scenarios": 29, "cities": 4115, "serving": 9164, "rulers": 360, "ordinary_serving": 8804, "free": 2670, "waiting": 53, "total_instantiated": 11887, "initial_health_changed": 2937, "health_cap_increased": 1237, "ordinary_loyalty_changed": 1699, "source_context_applied": 1564, "source_context_mismatch_defaults": 992, "source_ruler_marker_nonruler_defaults": 17, "no_source_loyalty_defaults": 6231, "relationship_matches": 406, "relationship_exceptions": 15, "relationship_loyalty_increased": 310, "preview_cities_checked": 4115, "preview_officers_checked": 9164}
+
+
+final/menus.log
+{"width":1440,"errors":[],"cursors":["image 2 2, auto","image 2 2, pointer"],"selected":"jingzhao","orders":2,"council":true}
+{"width":390,"errors":[],"cursors":["auto","default"],"selected":"jingzhao","orders":2,"council":true}
+
+
+controls.log
+[WebServer] (node:13620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:13621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1439:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (22.9s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4897:1 › command-book confirmations and one paid city allocation flow preserve cancellation and save recovery (1.7m)
+(node:16425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1439:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (21.0s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:4897:1 › command-book confirmations and one paid city allocation flow preserve cancellation and save recovery (2.1m)
+
+  4 passed (4.5m)
+
+
+final/controls.log
+[WebServer] (node:27389) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:27390) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1439:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (19.8s)
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:2000:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (16.6s)
+(node:28058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1439:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (23.7s)
+
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:2000:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (17.0s)
+
+  4 passed (1.3m)
+
+
+full-trace.log
+0 ThreadControllerImpl::RunTask 234 Layerize 94 HitTest 39 FireAnimationFrame 20 Paint 19 FunctionCall 15 EventDispatch 8 PrePaint 7 UpdateLayoutTree 3
+1 ThreadControllerImpl::RunTask 35 Layout 15 Layerize 10 Paint 2 UpdateLayoutTree 2 PrePaint 2 FireAnimationFrame 1 FunctionCall 1 EventDispatch 0
+2 ThreadControllerImpl::RunTask 34 Layout 18 Layerize 11 Paint 3 UpdateLayoutTree 2 PrePaint 1 FireAnimationFrame 1 FunctionCall 1 EventDispatch 1
+3 Layout 17 Layerize 11 Paint 2 UpdateLayoutTree 2 PrePaint 1 ThreadControllerImpl::RunTask 1 FunctionCall 0 TimerFire 0 FireAnimationFrame 0
+Metrics {
+  LayoutDuration: 8,
+  RecalcStyleDuration: 53,
+  DevToolsCommandDuration: 1,
+  ScriptDuration: 13,
+  V8CompileDuration: 0,
+  TaskDuration: 308,
+  TaskOtherDuration: 234
+}
+402 optimized 0 ms 308.4 writes 1 transforms 119 p95 16.7
+
+
+passages.log
+{
+  "output": "build/motion77/bridges.json",
+  "legs": 653,
+  "bridges": 287
+}
