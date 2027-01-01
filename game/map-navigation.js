@@ -52,13 +52,16 @@
  function sceneMotion(svg,viewport,active,within=()=>true,surface=svg){
   // Transform the complete rendered scene, including its SVG interaction layer.
   // Rebase when we leave the cached margin, and settle before the next hit test.
-  let bounds=null;
+  let bounds=null,anchor,transform;
   return {
    active,
    rect:()=>bounds,
    move(box,w,h){
     if(!within(box))return false;
-    const anchor=svg.viewBox.baseVal;
+    if(!bounds){
+     const {x,y,width}=svg.viewBox.baseVal;
+     anchor={x,y,width};
+    }
     const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
     const over=(svg.dataset.gpu ? .46 : .27)*s;
     const vertical=.27*s;
@@ -67,12 +70,13 @@
      bounds=svg.getBoundingClientRect();
      viewport.classList.add('moving');
     }
-    surface.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    const next='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    if(transform!==next)surface.style.transform=transform=next;
     return true;
    },
    reset(){
     if(!bounds)return;
-    bounds=null;
+    bounds=null;transform=null;
     surface.style.removeProperty('transform');viewport.classList.remove('moving');
    }
   };
@@ -100,7 +104,9 @@
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
-  const layers=batchZoom?root?.GameMapLayers?.mount(svg):null;
+  const layers=batchZoom?root?.GameMapLayers?.mount(svg,()=>{
+   if(!destroyed&&lastScale)root.GameMapLandscape?.detail(svg,lastScale);
+  }):null;
   let lastBox,lastZoom,lastScale,lastDensity;
   function paint(){
    if(destroyed)return;
@@ -119,25 +125,26 @@
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
-  let frame=null,settle=null,lastWheelFrame=-Infinity;
+  let frame=null,settle=null,lastWheelFrame=-Infinity,wheelEvents=0;
   function cancelFrame(){
    if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
-   motion?.reset();
+   wheelEvents=0;motion?.reset();
   }
   function requestPaint(){
    if(!win.requestAnimationFrame||(!batchZoom&&!motion?.active())){paint();return;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
+   if(batchZoom&&!pointers.size)wheelEvents++;
    if(frame===null)frame=win.requestAnimationFrame(()=>{
     frame=null;
-    // A single wheel step commits immediately. During a sustained gesture
-    // keep the same anchored composite until its coverage limit or release.
+    // Reuse the last complete frame from the first wheel tick. Commit
+    // coalesced jumps immediately unless a gesture is already in progress.
     const wheel=batchZoom&&!pointers.size;
-    const preview=svg.dataset.gpu&&(pinch||wheel&&now()-lastWheelFrame<90);
-    lastWheelFrame=wheel?now():-Infinity;
+    const preview=svg.dataset.gpu&&(pinch||wheel&&(wheelEvents===1||now()-lastWheelFrame<90));
+    wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?90:125);
+     settle=win.setTimeout(paint,batchZoom?64:125);
     }
    });
   }
@@ -222,7 +229,19 @@
   listen(svg,'pointerdown',down);listen(win,'pointermove',move,{passive:false});listen(win,'pointerup',finish);listen(win,'pointercancel',finish);listen(svg,'lostpointercapture',finish);
   listen(svg,'wheel',wheel,{passive:false});listen(svg,'click',click,true);
   const observer=typeof win.ResizeObserver==='function'?new win.ResizeObserver(resize):null;
-  if(observer)observer.observe(svg);else listen(win,'resize',resize);
+  if(observer)observer.observe(svg);
+  // A DPR change can leave the CSS viewport untouched (e.g. moving
+  // the same window between two monitors).
+  listen(win,'resize',resize);
+  let media;
+  function watchDensity(){
+   media?.removeEventListener?.('change',densityChanged);
+   media=win.matchMedia?.('(resolution: '+win.devicePixelRatio+'dppx)');
+   media?.addEventListener?.('change',densityChanged);
+  }
+  function densityChanged(){if(!destroyed){watchDensity();resize();}}
+  watchDensity();
+  listeners.push(()=>media?.removeEventListener?.('change',densityChanged));
   paint();
   return {
    actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,

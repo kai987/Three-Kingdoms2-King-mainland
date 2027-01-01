@@ -1,0 +1,6 @@
+{
+  "order": "Stage C after the B2 CSS and rounding corrections. Same inputs, camera plan, quality and interaction gates.",
+  "observed": "Summing the distinct filenames once per page, B2 needs 316868004 bytes vs 279488602 at release. Small windows can fetch a complete 6K atlas just before switching to local tiles. At no-store, the UI test also requested one atlas twice on rapid fullscreen changes.",
+  "rule": "Above the 2 px density band, prefer 4 px tiles over a 3 px atlas for windows needing at most 16 tiles, independent of pan. This bounds decoded pixels per such window to 6030k. Retain one previous small atlas across immediate reversals. No new files.",
+  "checks": "Sum of distinct filenames per page below release and B2, all nine levels used, no lost matching camera rows, no duplicate seasonal atlas response in the topic-switch test with cache disabled. Keep the earlier area, frame and drag thresholds."
+}

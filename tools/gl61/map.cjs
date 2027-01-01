@@ -10,8 +10,11 @@ const url=new URL(process.argv[3]==='verify'?'http://127.0.0.1/':process.argv[3]
 assert.ok(['localhost','127.0.0.1'].includes(url.hostname));
 const quantile=(a,q)=>[...a].sort((x,y)=>x-y)[Math.ceil(a.length*q)-1];
 const errors=[],rows=[];
+const phones=process.argv.includes('--phones')?require('../../docs/verification/lod69/interaction-plan.json').phones:{};
+const widths=[1440,390,...Object.keys(phones).map(Number)];
 async function setup(browser,width,arm){
- const page=await browser.newPage({viewport:{width,height:width===390?844:920},reducedMotion:'reduce',hasTouch:width===390,isMobile:width===390,deviceScaleFactor:width===390?2:1});
+ const [height,dpr]=phones[width]||(width===390?[844,2]:[920,1]);
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:dpr>1,isMobile:dpr>1,deviceScaleFactor:dpr});
  page.on('pageerror',e=>errors.push(e.message));
  const link=arm==='base'?new URL(process.argv[4]||'http://127.0.0.1:18964/'):url;
  assert.ok(['localhost','127.0.0.1'].includes(link.hostname));
@@ -20,6 +23,10 @@ async function setup(browser,width,arm){
  if(await page.locator('#cancel-setup').isVisible())await page.locator('#cancel-setup').click();
  await page.locator('#map-interface').waitFor({timeout:90000});
  await page.locator('#world-map [data-territory]').first().waitFor({state:'attached'});
+ if(phones[width]){
+  await page.locator('#map-fullscreen').click();
+  await page.waitForTimeout(400);
+ }
  await page.evaluate(async()=>{await document.fonts.ready;mapNavigation.focus(1051,470,19);});
  await ready(page,arm);
  const checks=[];
@@ -44,7 +51,7 @@ async function ready(page,arm){
  if(arm==='optimized')await page.waitForFunction(()=>{
   const s=document.querySelector('#world-map');
   return s?.querySelector('[data-gpu-layer=border]')&&
-   (Number(s.dataset.zoom)<12||s.querySelector('[data-gpu-layer=terrain]'));
+   (!s.querySelector('#map-detail image')||s.querySelector('#map-detail[data-direct]:not(:has(image:not([data-ready])))')||s.querySelector('[data-gpu-layer=terrain]'));
  },null,{timeout:15000});
  await page.waitForTimeout(350);
 }
@@ -56,7 +63,7 @@ async function measure({page,arm,sample,checks},width,round){
   const {x,y,width:w,height:h}=svg.getBoundingClientRect();
   const marks=svg.querySelectorAll('use.fort-walls,use[data-landing],use[data-port-kind]').length;
   const start=mapNavigation.snapshot(),origin=svg.getAttribute('viewBox');
-  const type=width===390?'touch':'mouse';
+  const type=width<1000?'touch':'mouse';
   const fire=(kind,u,v)=>svg.dispatchEvent(new PointerEvent(kind,{pointerType:type,pointerId:13,
    bubbles:true,cancelable:true,button:0,buttons:kind==='pointerup'?0:1,
    clientX:x+w*(.37+u),clientY:y+h*(.4+v)}));
@@ -114,7 +121,7 @@ async function measure({page,arm,sample,checks},width,round){
 }
 function verify(rows){
  const results=[];
- for(const width of [1440,390]){
+ for(const width of widths){
   const data=rows.filter(r=>r.width===width);
   const groups=['base','optimized'].map(k=>data.filter(r=>r.arm===k));
   const median=field=>groups.map(group=>quantile(group.map(r=>r[field]),.5));
@@ -146,7 +153,7 @@ function verify(rows){
  const other=await chromium.launch({channel:'chromium'});
  const doc={version:browser.version(),rows,errors};
  try{
-  for(const width of [1440,390]){
+  for(const width of widths){
    const pages=[await setup(browser,width,'base'),await setup(other,width,'optimized')];
    for(let i=0;i<drag.repeats;i++){
     for(const scene of (i%2?[...pages].reverse():pages)){

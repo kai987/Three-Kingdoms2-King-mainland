@@ -1,0 +1,96 @@
+--- a/game/map-landscape.js
++++ b/game/map-landscape.js
+@@ -596,5 +596,5 @@
+  // original 16 px/unit. A small return band prevents repeated swaps at
+  // a boundary without skipping a required upgrade.
+- const detailLevels=[3,4,6,8,12,16],smallWindowLevels=[2,4,6,8,12,16],atlasLevels=[.5,1,2,3];
++ const detailLevels=[3,4,6,8,12,16],atlasLevels=[.5,1,2,3];
+  const tileFolder={4:'d4/',6:'d6/',8:'mid/',12:'d12/',16:''};
+  const atlasStates=new WeakMap();
+@@ -612,11 +612,6 @@
+   const dpr=root?.devicePixelRatio||1;
+   const pixels=root?.GameMapLayers?.terrainDensity?.(svg.viewBox.baseVal,scale,dpr,svg)??scale*dpr;
+-  // A whole 3 px atlas decodes 30–41 MP. For a small window the
+-  // worst-case 4 px tile set decodes at most 6.03 MP. Size the bound
+-  // from the viewport alone so panning never changes the chosen level.
+-  const {width,height}=svg.viewBox.baseVal;
+-  const small=(Math.ceil(width/156)+1)*(Math.ceil(height/150)+1)<=16;
+-  const tier=matchLevel(small?smallWindowLevels:detailLevels,pixels,previous);
+-  return tier<4?0:tier;
++  const tier=matchLevel(detailLevels,pixels,previous);
++  return tier===3?0:tier;
+  }
+  // The overview is displayed by SVG, so use its device-pixel footprint.
+@@ -627,30 +622,19 @@
+    const base=svg.querySelector(':scope > image[data-atlas]');
+    if(!base?.dataset?.atlas)return;
+-   state={base,level:0,template:base.cloneNode(false)};
++   state={base,level:0};
+    atlasStates.set(svg,state);
++   base.addEventListener('error',()=>{
++    if(state.level===3)return;
++    state.failed=true;
++    state.level=3;
++    base.setAttribute('href',base.dataset.atlas);
++   });
+   }
+   if((tiled&&state.level)||state.failed)return;
+   const level=tiled?1:matchLevel(atlasLevels,scale*(root?.devicePixelRatio||1),state.level);
+   if(level===state.level)return;
+-  // Retain one small SVG image for a quick fullscreen/zoom reversal.
+-  // Rewriting href downloads it again under no-store. Never pin a 6K atlas.
+-  const cached=state.previous?.level===level;
+-  const base=cached?state.previous.base:state.level?state.template.cloneNode(false):state.base;
+-  if(state.level){
+-   state.previous=state.level<3?{level:state.level,base:state.base}:null;
+-   state.base.replaceWith(base);
+-  }
+-  state.base=base;
+   state.level=level;
+-  if(cached)return;
+-  const src=base.dataset.atlas;
+-  if(level<3)base.addEventListener('error',()=>{
+-   if(state.previous?.base===base)state.previous=null;
+-   if(state.base!==base)return;
+-   state.failed=true;
+-   state.level=3;
+-   base.setAttribute('href',src);
+-  },{once:true});
+-  base.setAttribute('href',level===3?src:src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
++  const src=state.base.dataset.atlas;
++  state.base.setAttribute('href',level===3?src:src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
+  }
+  function detail(svg,scale){
+--- a/tests/test_remake_map_detail.cjs
++++ b/tests/test_remake_map_detail.cjs
+@@ -97,6 +97,5 @@
+   assert.deepEqual(tilePixelsPerUnit,[4,6,8,12,16]);
+   assert.deepEqual(overviewPixelsPerUnit,[.5,1,2,3]);
+-  let base={cloneNode(){return {...this,href:undefined,error:undefined}},replaceWith(node){base=node},
+-   dataset:{atlas:'/app/assets/map-426/winter/expanded.webp?v=abc'},
++  const base={dataset:{atlas:'/app/assets/map-426/winter/expanded.webp?v=abc'},
+    setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}};
+   const select=svg.querySelector;
+@@ -107,5 +106,4 @@
+    assert.equal(layer.firstChild,native,'native detail at the measured density');
+   }
+-  box.width=700;box.height=600;
+   for(const [density,folder] of [[.25,'atlas1/'],[.9,'atlas2/'],[1.7,'atlas4/'],[2.4,'']]){
+    detail(svg,density);
+@@ -113,15 +111,7 @@
+    assert.equal(base.href,'/app/assets/map-426/'+folder+'winter/expanded.webp?v=abc');
+   }
+-  detail(svg,1);detail(svg,1.7);
+-  const held=base;
+-  detail(svg,1);detail(svg,1.7);
+-  assert.equal(base,held,'reuse the last small SVG image on reversal');
+-  box.width=78;box.height=75;
+-  detail(svg,2.4);
+-  assert.equal(layer.firstChild.href,'/assets/map-426/d4/eqc-0-0.webp');
+-  detail(svg,2);
+   const dirs=['d4/','d6/','mid/','d12/',''];
+   for(const [i,level] of tilePixelsPerUnit.entries()){
+-   const prior=tilePixelsPerUnit[i-1]||2;
++   const prior=tilePixelsPerUnit[i-1]||3;
+    const boundary=prior*upgradeRatio;
+    detail(svg,boundary);

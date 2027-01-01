@@ -11,15 +11,24 @@
  // worker canvas. The viewport alone omits the compositor's pan margins.
  function density(rect,scale,dpr,limit,terrain){
   const mobile=Math.min(rect.width,rect.height)*scale<850;
-  // Only the detailed terrain merits a larger surface on a high-DPI desktop.
-  // Avoid multiplying this allocation by every road, border and port layer.
-  const large=terrain&&!mobile;
-  const area=mobile?2300000:large?9000000:4500000;
+  // A padded phone viewport can cross 850 CSS px on rotation or on
+  // entering fullscreen. Keep terrain continuous across this breakpoint.
+  // Retain the smaller overlay budgets for roads, borders and ports.
+  const area=terrain?9000000:mobile?2300000:4500000;
   return Math.min(scale*dpr,Math.sqrt(area/(rect.width*rect.height)),
-   Math.min(limit,large?6144:4096)/Math.max(rect.width,rect.height));
+   Math.min(limit,terrain?6144:4096)/Math.max(rect.width,rect.height));
  }
- function terrainDensity(box,scale,dpr){
-  return density(frame(box),scale,dpr,6144,true);
+ const limits=new WeakMap();
+ function rasterFrame(view,scale,dpr){
+  // Preserve multiplication order at integer edges, including DPR 3.
+  return expand(view,Math.ceil(view.width*pad*scale*dpr)/(scale*dpr),
+   Math.ceil(view.height*.32*scale*dpr)/(scale*dpr));
+ }
+ function terrainDensity(box,scale,dpr,svg){
+  // SVG fallback samples directly at device density. Only a mounted
+  // compositor needs to budget its offscreen drag margin.
+  if(svg&&!limits.has(svg))return scale*dpr;
+  return density(rasterFrame(box,scale,dpr),scale,dpr,limits.get(svg)??6144,true);
  }
  const contains=(a,b)=>a.x<=b.x&&a.y<=b.y&&a.x+a.width>=b.x+b.width&&a.y+a.height>=b.y+b.height;
 
@@ -98,7 +107,7 @@
   // screen and filters. Re-fetching that 6K plate from a worker costs a
   // second full decode (and another network request with no-store).
   // The worker composes the near-field GIS tiles and oil relief above it.
-  if(base&&detail&&detail.parentElement===svg&&visible(detail)){
+  if(base&&detail&&detail.parentElement===svg&&!detail.hasAttribute('data-direct')&&visible(detail)){
    const tiles=[...detail.querySelectorAll('image')];
    if(tiles.every(e=>e.dataset.ready==='1')){
     const images=[...tiles],nodes=[detail],oil=detail.nextElementSibling;
@@ -172,9 +181,10 @@
   worker.onmessage=worker.onerror=worker.onmessageerror=drop;
   expiry=setTimeout(drop,12000);
  }
- function mount(svg){
+ function mount(svg,refresh){
   if(!svg.dataset.gis||!source||!root.Worker||!root.OffscreenCanvas||!root.WebGL2RenderingContext||
      !document.createElement('canvas').getContext('bitmaprenderer')||svg.hasAttribute('data-port-review'))return;
+  limits.set(svg,6144);
   const cull=cityIndex(svg);
   let worker,dead=false,serial=0,timer,view,scale,dpr,current,waiting=false;
   const slots=[];
@@ -197,8 +207,11 @@
   // Tile nodes can disappear and return in a pinch without changing the
   // authored plate. Compare actual decoded sources and coordinates, never
   // just the zoom level or the number of tiles.
+  const detail=svg.querySelector('#map-detail');
   function tilesKey(){
-   return JSON.stringify([...svg.querySelectorAll('#map-detail image')].map(n=>
+   if(!detail)return '';
+   if(detail.hasAttribute('data-direct'))return 'direct';
+   return JSON.stringify([...detail.querySelectorAll('image')].map(n=>
     ['href','x','y','width','height','data-ready'].map(k=>n.getAttribute(k))));
   }
   function aligned(){
@@ -209,7 +222,7 @@
   }
   function destroy(){
    if(dead)return;
-   dead=true;observer.disconnect();clearTimeout(timer);
+   dead=true;limits.delete(svg);observer.disconnect();clearTimeout(timer);
    if(worker){
     if(waiting||!svg.dataset.gpu)worker.terminate();
     else park(worker);
@@ -217,7 +230,7 @@
    release();cull(null);
   }
   function failure(){
-   waiting=true;destroy();
+   waiting=true;destroy();refresh?.();
   }
   function receive({data}){
    if(data.error){failure();return;}
@@ -249,6 +262,10 @@
     }
     presented=current={rect,scale,dpr,revision,tiles:current.tiles};
     if(!svg.dataset.gpu)svg.dataset.gpu='webgl2';
+    if(data.limit<limits.get(svg)){
+     limits.set(svg,data.limit);
+     refresh?.();
+    }
    }catch{destroy();}
    finally{for(const im of images)im.close();}
   }
@@ -273,15 +290,19 @@
     }
     // Align the overscan to physical pixels so high-contrast edges
     // don't blur when the compositor positions a ready layer.
-    const rect=terrainOnly?presented.rect:expand(view,Math.ceil(view.width*pad*scale*dpr)/(scale*dpr),
-     Math.ceil(view.height*.32*scale*dpr)/(scale*dpr));
+    const rect=terrainOnly?presented.rect:rasterFrame(view,scale,dpr);
     current={jobs,rect,terrainOnly,revision,tiles:tilesKey()};waiting=true;
     worker.postMessage({id:serial,rect,scale,dpr,layers:jobs.map(j=>({name:j.name,items:j.items}))});
    }catch{destroy();}
   }
   function schedule(){
    clearTimeout(timer);
-   if(!dead&&!waiting)timer=setTimeout(render,130);
+   if(dead||waiting||svg.classList.contains('dragging'))return;
+   // The last tile load and pointer release both schedule a fresh pass.
+   // Coalesce the warm path for two frames, retaining a bounded fallback
+   // for incomplete tiles so that other layers never wait on the network.
+   const pending=detail&&!detail.hasAttribute('data-direct')&&detail.querySelector('image:not([data-ready])');
+   timer=setTimeout(render,worker&&!pending?32:130);
   }
   function invalidate(keep=false){
    serial++;
@@ -319,7 +340,7 @@
     }
     // A change of detail tiles within this same GIS plate can be shown
     // atomically. Topic, ownership, season and theme changes cannot.
-    if((r.type==='childList'||['href','data-ready'].includes(r.attributeName))&&
+    if((r.type==='childList'||['href','data-ready','data-direct'].includes(r.attributeName))&&
        r.target.closest?.('#map-detail')){tiles=true;continue;}
     revision++;invalidate();return;
    }
@@ -336,7 +357,7 @@
   }
   for(const el of svg.querySelectorAll('#map-detail,#oil-relief,#oil-symbols,#army-marks,#harbours,.navigation-ink,[data-road-tier],#realm-areas')){
    observer.observe(el,{subtree:true,childList:true,attributes:true,
-    attributeFilter:['href','data-ready','data-ice-state','stroke','d','class','transform','style']});
+    attributeFilter:['href','data-ready','data-direct','data-ice-state','stroke','d','class','transform','style']});
   }
   return {change,destroy,covers};
  }
@@ -455,6 +476,9 @@
    const key=terrain&&JSON.stringify([tw,th,rect,terrain.items]);
    if(plate&&plate.key!==key){gl.deleteTexture(plate.tex);plate=null;}
    if(terrain)budget-=tw*th*4;
+   // Cache native 16 px tiles only when the complete window fits with
+   // one tile of headroom. Otherwise retain the original cropped path.
+   const nativeFits=detail&&limit>=2498&&(terrain.items.length+1)*2498*2402*4<=budget;
    while(bytes>budget){
     const [url,old]=textures.entries().next().value;
     gl.deleteTexture(old.tex);textures.delete(url);bytes-=old.size;
@@ -496,9 +520,10 @@
      for(const p of item.parts||[item]){
       if(p.url){
        flush();
-       // Medium tiles fit even the WebGL2 minimum texture size. Keep them
-       // in the bounded LRU across pans, avoiding a second full canvas per tile.
-       const crop=name==='terrain'&&!p.url.includes('/map-426/mid/');
+       // All intermediate GIS levels fit the minimum WebGL2 texture size.
+       // Share one byte-limited texture cache across scales and seasons.
+       const crop=name==='terrain'&&!/\/map-426\/(?:d4|d6|mid|d12)\//.test(p.url)&&
+        !(nativeFits&&/\/map-426\/(?:(?:spring|summer|winter)\/)?eqc-/.test(p.url));
        const asset=crop?await sheet(p.url):await texture(p.url);
        let {x,y,width,height}=p;
        if(!p.stretch){
@@ -551,7 +576,7 @@
     if(gl.getError()!==gl.NO_ERROR||gl.isContextLost())throw Error('Lost map context');
     images.push(target.transferToImageBitmap());
    }
-   root.postMessage({id,rect,images},images);
+   root.postMessage({id,rect,images,limit},images);
   };
  }
  let render;

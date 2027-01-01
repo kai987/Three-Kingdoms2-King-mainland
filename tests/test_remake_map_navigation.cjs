@@ -1,7 +1,7 @@
 /* Dependency-free invariants for the map's presentation-only camera. */
 'use strict';
 const assert=require('node:assert/strict');
-const{Camera,MIN_ZOOM,MAX_ZOOM,attach,nearCities}=require('../game/map-navigation.js');
+const{Camera,MIN_ZOOM,MAX_ZOOM,attach,sceneMotion,nearCities}=require('../game/map-navigation.js');
 const points=[['west',200,150],['east',245,150],['far',400,150]];
 assert.deepEqual(nearCities(points,230,150,.25),['east','west']);
 assert.deepEqual(nearCities(points,230,150,1),['east']);
@@ -169,4 +169,58 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  cull({...box,x:425,y:215},4);
  assert.equal(hidden,false);assert.equal(changes,2);
  cull(null);assert.equal(changes,2);
+}
+
+// DPR can change in a fixed-size window. A media notification followed by a
+// resize needs a single paint, no camera rewrite, and a fresh listener.
+{
+ const screen=new Surface(),surface=new Surface(),queries=[];
+ screen.devicePixelRatio=1;
+ screen.matchMedia=query=>{
+  const monitor=new Surface();
+  monitor.query=query;
+  queries.push(monitor);
+  return monitor;
+ };
+ surface.ownerDocument={defaultView:screen};
+ let paints=0;
+ const navigation=attach(surface,{world,onChange:()=>paints++});
+ const before=navigation.snapshot();
+ assert.equal(paints,1);
+ screen.devicePixelRatio=3;
+ queries[0].fire('change');screen.fire('resize');
+ assert.equal(paints,2);
+ assert.equal(queries[1].query,'(resolution: 3dppx)');
+ assert.equal(queries[0].listeners.get('change').size,0);
+ assert.deepEqual(navigation.snapshot(),before);
+ navigation.destroy();
+ assert.equal(queries[1].listeners.get('change').size,0);
+ assert.equal(screen.listeners.get('resize').size,0);
+}
+{
+ const {terrainDensity}=require('../game/map-layers.js');
+ const view=(width,height)=>({x:0,y:0,width,height});
+ // No quality step when the padded width crosses 850 CSS px.
+ for(const width of [402,424,425,440]){
+  near(terrainDensity(view(width,650),1,3),3);
+ }
+ const large=view(3840,2160);
+ const ratio=terrainDensity(large,1,1);
+ assert.ok(ratio<1&&ratio*ratio*7680*(2160+2*Math.ceil(2160*.32))<=9000000.01);
+ near(terrainDensity(large,1,1,{}),1);
+ near(terrainDensity(view(5000,40),1,2),6144/10000);
+}
+
+// Consecutive compositor frames reuse a snapshot, never a live SVGRect.
+{
+ let reads=0,writes=0,dx=10;
+ const svg={dataset:{gpu:'webgl2'},viewBox:{get baseVal(){reads++;return {x:dx,y:0,width:100}}},
+  getBoundingClientRect:()=>({width:100,height:100}),
+  style:{set transform(v){writes++},removeProperty(){}}};
+ const m=sceneMotion(svg,{classList:{add(){},remove(){}}},()=>true);
+ const move=x=>m.move({x,y:0,width:100,height:100},100,100);
+ assert.ok(move(5)&&move(5)&&move(6));
+ assert.equal(reads,1);assert.equal(writes,2);
+ m.reset();dx=15;assert.ok(move(6));assert.equal(reads,2);assert.equal(writes,3);
+ assert.equal(move(70),false);
 }

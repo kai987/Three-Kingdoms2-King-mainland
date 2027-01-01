@@ -1,0 +1,7 @@
+{
+ "scope": "Extra stage after level matching. The original 850 CSS-pixel breakpoint in padded coordinates made two similar portrait screens diverge. Let only terrain use the common 9 megapixel ceiling and keep overlay and texture budgets unchanged.",
+ "views": "Repeat plan.json with extra phones in tools/lod69/probe.cjs for the unchanged release, matched levels, then matched levels with the common terrain ceiling. Simulated screen rectangle, chrome and safe area excluded.",
+ "reference": "https://www.apple.com/iphone-18-pro/specs/",
+ "assumptions": "DPR 3, Chromium. 402x874 and 440x956 CSS px in portrait, ordinary window and in-game fullscreen. Landscape fullscreen in 874x402 and 956x440. Also DPR 3 small window, DPR 2 landscape and full 390px-wide phone.",
+ "checks": "No change in camera or counts. Rendered density cannot drop at matched tile views. At 32x both simulated flagship portrait fullscreen surfaces should resolve at least 16 pixels/unit, and both regular portrait surfaces should reach within 1 percent of the available screen density. Verify zoom, gesture and camera recovery under the original plan. Record performance and content costs separately."
+}

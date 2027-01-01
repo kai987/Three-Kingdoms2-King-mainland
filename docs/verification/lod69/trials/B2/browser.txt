@@ -1,0 +1,10 @@
+✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:338:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (26.5s)
+✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1063:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (21.4s)
+✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1411:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.6s)
+✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1797:1 › Map 2.0 switches live topics without resetting the camera or changing saves (18.2s)
+✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:338:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (26.9s)
+✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:1063:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (21.3s)
+✓  7 [touch-chromium] › tests/browser_ui.spec.mjs:1411:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (29.9s)
+✘  8 [touch-chromium] › tests/browser_ui.spec.mjs:1797:1 › Map 2.0 switches live topics without resetting the camera or changing saves (20.6s)
+Expected: 4
+Received: 3

@@ -1,0 +1,5 @@
+{
+ "scope": "Use the same gl61 camera stops, 19x pan and pinch and 3 paired repetitions at each width. Include both simulated portrait phones in fullscreen in addition to 1440x920 DPR 1 and 390x844 DPR 2.",
+ "phones": {"402":[874,3],"440":[956,3]},
+ "gates":"Same camera and hit counts, no errors, no increase over 17 ms in median drag p95 or in median zoom writes. No physical iPhone."
+}

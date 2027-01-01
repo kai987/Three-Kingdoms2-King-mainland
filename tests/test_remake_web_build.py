@@ -431,6 +431,8 @@ class WebBuildBoundaries(unittest.TestCase):
         assets = {key: b'test' for key in (*WEB.SEASON_MAPS, 'map-landscape.js')}
         keys = ['assets/map-426/' + name + '.webp' for name in
                 ('world', 'eqc-0-0', 'normal', 'winter/eqc--2--2', 'spring/expanded', 'summer/world',
+                 'atlas1/world', 'atlas2/spring/expanded', 'atlas4/winter/world',
+                 'd4/eqc--2--2', 'd6/winter/eqc-1-1', 'd12/summer/eqc-11-11',
                  'mid/eqc-0-0', 'mid/winter/eqc--2--2', 'mid/spring/eqc-11-11', 'mid/summer/eqc-3-8')]
         self.assertTrue(set(keys) <= WEB.static_allowlist().keys())
         assets.update(dict.fromkeys(keys, b'v1'))
