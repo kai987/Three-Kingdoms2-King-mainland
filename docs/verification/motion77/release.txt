@@ -1,0 +1,191 @@
+{"isDraft": false, "isPrerelease": false, "publishedAt": "2027-01-01T12:54:25Z", "tagName": "v3.7.6", "targetCommitish": "acd27f0cd24091e7b1e06c92305900ce8134afe5", "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/releases/tag/v3.7.6"}
+Pages build 6e9f8d7e04723b2d383ef78d10f898cba4cddebc87f7d8b69c14e0fd5eb76e9b
+
+ https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53134965124 605400522a32584fc3bfc5cf3a770b42040552f6 Web campaign checks failure
+{'success': 33, 'skipped': 6, 'failure': 5}
+164539843159 verify / scope success
+164539972619 verify / native-rules success
+164539972639 verify / web-build success
+164539972652 verify / source-and-browser success
+164539974220 verify / offline-evidence skipped
+164539974590 verify / docs-check skipped
+164540435445 verify / campaign-soak-replay (middle, 3, python) success
+164540435453 verify / campaign-soak-replay (late, 3, both) success
+164540435467 verify / campaign-soak-replay (middle, 2026, python) success
+164540435473 verify / campaign-soak-replay (early, 3, both) success
+164540435475 verify / campaign-soak-replay (late, 2026, both) success
+164540435478 verify / campaign-soak-replay (early, 2026, both) success
+164540435485 verify / campaign-rules (python, 1) failure
+164540435490 verify / campaign-soak-replay (middle, 2026, rust) success
+164540435500 verify / campaign-soak-replay (middle, 3, rust) success
+164540435510 verify / campaign-rules (rust, 4) failure
+164540435524 verify / campaign-rules (rust, 1) failure
+164540435539 verify / campaign-rules (rust, 2) success
+164540435558 verify / campaign-rules (rust, 3) success
+164540435585 verify / campaign-rules (rust, 5) success
+164540435609 verify / campaign-rules (python, 6) success
+164540435629 verify / campaign-rules (python, 2) failure
+164540435637 verify / campaign-rules (python, 3) success
+164540435649 verify / campaign-rules (python, 4) success
+164540435653 verify / campaign-rules (python, 5) success
+164540435654 verify / campaign-rules (rust, 6) success
+164540437394 verify / scoped-tests skipped
+164540437604 verify / sample-rules skipped
+164541048425 verify / wasm-parity success
+164541048551 verify / browser-ui (desktop-chromium, 1) success
+164541048567 verify / browser-ui (touch-chromium, 3) success
+164541048574 verify / browser-ui (touch-chromium, 2) success
+164541048596 verify / browser-ui (touch-chromium, 5) success
+164541048603 verify / browser-ui (desktop-chromium, 2) success
+164541048610 verify / browser-ui (touch-chromium, 4) success
+164541048617 verify / browser-ui (desktop-chromium, 5) success
+164541048634 verify / browser-ui (touch-chromium, 1) success
+164541048656 verify / browser-ui (desktop-chromium, 3) success
+164541048673 verify / browser-ui (desktop-chromium, 4) success
+164541050310 verify / sample-ui skipped
+164542033333 verify / resupply-ui success
+164546651344 verify / campaign-soak success
+164547113754 verify / gate failure
+164547115135 verify / sample-report skipped
+
+ https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53137526802 5462594e52378d5de2a55fbf0b28bc8ebbd9da0f Web campaign checks success
+{'success': 38, 'skipped': 6}
+164547668818 verify / scope success
+164547786199 verify / web-build success
+164547786221 verify / source-and-browser success
+164547786284 verify / native-rules success
+164547788072 verify / docs-check skipped
+164547788372 verify / offline-evidence skipped
+164548385353 verify / campaign-soak-replay (middle, 2026, rust) success
+164548385379 verify / campaign-soak-replay (early, 3, both) success
+164548385397 verify / campaign-soak-replay (middle, 3, rust) success
+164548385407 verify / campaign-soak-replay (early, 2026, both) success
+164548385422 verify / campaign-soak-replay (middle, 3, python) success
+164548385442 verify / campaign-soak-replay (late, 2026, both) success
+164548385467 verify / campaign-rules (python, 1) success
+164548385477 verify / campaign-rules (rust, 1) success
+164548385494 verify / campaign-rules (rust, 4) success
+164548385496 verify / campaign-rules (rust, 2) success
+164548385516 verify / campaign-rules (python, 3) success
+164548385519 verify / campaign-soak-replay (late, 3, both) success
+164548385612 verify / campaign-rules (python, 4) success
+164548385625 verify / campaign-rules (python, 5) success
+164548385642 verify / campaign-rules (python, 6) success
+164548385643 verify / campaign-rules (rust, 6) success
+164548385654 verify / campaign-rules (rust, 5) success
+164548385664 verify / campaign-rules (rust, 3) success
+164548385668 verify / campaign-rules (python, 2) success
+164548385989 verify / campaign-soak-replay (middle, 2026, python) success
+164548386706 verify / sample-rules skipped
+164548387245 verify / scoped-tests skipped
+164548791205 verify / wasm-parity success
+164548791308 verify / browser-ui (desktop-chromium, 1) success
+164548791310 verify / browser-ui (touch-chromium, 1) success
+164548791324 verify / browser-ui (touch-chromium, 2) success
+164548791327 verify / browser-ui (touch-chromium, 3) success
+164548791332 verify / browser-ui (desktop-chromium, 4) success
+164548791333 verify / browser-ui (desktop-chromium, 3) success
+164548791345 verify / browser-ui (desktop-chromium, 2) success
+164548791372 verify / browser-ui (desktop-chromium, 5) success
+164548791381 verify / browser-ui (touch-chromium, 4) success
+164548791389 verify / browser-ui (touch-chromium, 5) success
+164548792963 verify / sample-ui skipped
+164550209384 verify / resupply-ui success
+164555239629 verify / campaign-soak success
+164555865286 verify / sample-report skipped
+164555943221 verify / gate success
+
+ https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53140314894 acd27f0cd24091e7b1e06c92305900ce8134afe5 Web campaign checks success
+{'success': 3, 'skipped': 14}
+164556360292 verify / scope success
+164556456579 verify / web-build success
+164556458591 verify / native-rules skipped
+164556458764 verify / offline-evidence skipped
+164556459104 verify / docs-check skipped
+164556459222 verify / source-and-browser skipped
+164556459419 verify / campaign-rules skipped
+164556459492 verify / scoped-tests skipped
+164556459515 verify / campaign-soak-replay skipped
+164556459932 verify / sample-rules skipped
+164556460063 verify / campaign-soak skipped
+164558338966 verify / gate success
+164558339165 verify / wasm-parity skipped
+164558339475 verify / sample-ui skipped
+164558339781 verify / browser-ui skipped
+164558340357 verify / resupply-ui skipped
+164558341782 verify / sample-report skipped
+
+ https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53141012380 acd27f0cd24091e7b1e06c92305900ce8134afe5 Deploy playable Web campaign success
+{'success': 2, 'skipped': 1}
+164558535147 prepare success
+164558535897 verify-manual skipped
+164558694954 deploy success
+
+live-python.log
+Deployed revision acd27f0cd24091e7b1e06c92305900ce8134afe5
+Manifest 1332 differences []
+OK index.html 57761
+OK map-cache-sw.js 340845
+OK map-navigation.js 17786
+OK map-landscape.js 40857
+OK map-layers.js 28962
+OK map-terrain.js 5232
+OK paths.js 2372
+OK app.js 491685
+OK style.css 106908
+OK assets/map-426/atlas1/winter/expanded.webp 344324
+OK runtime/art.json 1009531
+OK assets/map-426/d4/winter/eqc-6-2.webp 131302
+OK assets/map-426/d6/winter/eqc-6-2.webp 269908
+OK assets/map-426/mid/winter/eqc-6-2.webp 501758
+OK assets/map-426/d12/winter/eqc-6-2.webp 916328
+OK assets/map-426/winter/eqc-6-2.webp 1945212
+OK assets/event-scenes/ai-campaign.webp 573570
+OK assets/officers/historical-beigong-boyu.webp 52556
+OK assets/frontier/bust/kin-01.webp 12154
+OK assets/court/rulers/ceremony/historical-han-ling.webp 489776
+OK assets/map-detail/eqc-0-0.webp 2883560
+OK assets/loading/history/4k/184-02.webp 1525520
+
+live-menus.log
+browser-engine-worker.js 12341 b9544c1af8f4a4008dc05554e19995d1e1479dc73a03176cc38aac571796a9b8
+court.css 106345 ca10aadaa9127665f3a8755b103637549d90f5442858e4e1c87045408259d63c
+strategy.js 201718 2dff2c9bcfb29dd32a0d3eb7a01b64e33fe79a6bb5aeedbe09fda871bff546fe
+realm-management.js 33278 f2351156236a103e1789d1232c39b37f3382717c721229e0954a7bc1e4695183
+dialogue.js 78606 ec9b8e9b5ea2dd7cbf3b791e3ac777d901ffaaa5f02fec518645510736146587
+runtime/engine-manifest.json 7033 0bcdc90e71e704340a82b0073dfd4bb48c7c11710b97374710d35b9d51f5721e
+runtime/opening-view.json.gz 418050 bb7ceacd46e92a939acea7eedef82994fb08638466d4a93aa70fb5188faa130a
+{"width":1440,"errors":[],"cursors":["image 2 2, auto","image 2 2, pointer"],"selected":"jingzhao","orders":2,"council":true}
+{"width":390,"errors":[],"cursors":["auto","default"],"selected":"jingzhao","orders":2,"council":true}
+
+live-js.log
+2560 https://kai987.github.io/Three-Kingdoms2-King-mainland/map-cache-sw.js?v=ab59a7261df0a6a325554f59358ebdc8a4f32c22fb428defa89cc03e060cc5a0
+2560 {"zoom":"4","count":32,"cities":130,"direct":true,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-3-1.webp"}
+2560 {"zoom":"6","count":20,"cities":130,"direct":false,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-4-1.webp"}
+2560 {"zoom":"32","count":4,"cities":130,"direct":false,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/winter/eqc-6-2.webp"}
+2560 {"zoom":"4","count":32,"cities":130,"direct":true,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-3-1.webp"}
+2560 {"zoom":"1","count":0,"cities":130,"direct":false}
+2560 [
+  'paths.js',
+  'map-navigation.js',
+  'map-layers.js',
+  'map-terrain.js',
+  'map-landscape.js',
+  'map-layers.js'
+] [ true, true, true, true, true, true ] []
+cached files 38
+440 https://kai987.github.io/Three-Kingdoms2-King-mainland/map-cache-sw.js?v=ab59a7261df0a6a325554f59358ebdc8a4f32c22fb428defa89cc03e060cc5a0
+440 {"zoom":"4","count":40,"cities":130,"direct":true,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-4--1.webp"}
+440 {"zoom":"6","count":18,"cities":130,"direct":false,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-5-0.webp"}
+440 {"zoom":"32","count":2,"cities":130,"direct":false,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/winter/eqc-6-2.webp"}
+440 {"zoom":"4","count":40,"cities":130,"direct":true,"src":"https://tk2-art-cdn-v1.kai987.workers.dev/v1/6a234ef30ea19b44e27ad3070157457df5c5dab10c56b95523f5a82b8f3db7b8/assets/map-426/d4/winter/eqc-4--1.webp"}
+440 {"zoom":"1","count":0,"cities":130,"direct":false}
+440 [
+  'paths.js',
+  'map-terrain.js',
+  'map-landscape.js',
+  'map-layers.js',
+  'map-navigation.js',
+  'map-layers.js'
+] [ true, true, true, true, true, true ] []
+cached files 44

@@ -2,6 +2,22 @@
 
 [開發計畫](plan.md) · [PR 172](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/172) · [版本檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53137526802)
 
+## [正式版 v3.7.6](https://github.com/kai987/Three-Kingdoms2-King-mainland/releases/tag/v3.7.6)
+
+[合併前檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53137526802) 38 項成功，6 項按條件略過。[主分支檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53140314894) 及 [Pages 部署](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53141012380) 均成功。合併提交與標籤均指向 acd27f0cd24091e7b1e06c92305900ce8134afe5。
+
+[線上與工作流原始記錄](release.txt) 包含 1,332 個檔案的清單比對結果及主程式、開場資料與 CDN 抽樣校驗。與效能受測站相較，發布包清單中僅引擎清單的 build_commit 欄位有差異。線上以 1440 和模擬 390 寬度確認兩次命令、返回原選單及游標。2560 和模擬 440 寬度從 400%、600%、3200% 返回 400% 和 100%，各步均有 130 個城市標記，程式校驗一致。線上為功能複驗，效能數字取自本機配對測試。
+
+在 v3.7.6 工作樹根目錄執行以下命令，online.py 取自本驗收分支，設定 PROBE 為該檔案的絕對路徑。線上結果只適用於仍供應本版時。
+
+```sh
+sha=$(git rev-parse HEAD)
+python3 -I -S -B game/build_web.py --cdn --output build/motion77/live
+python3 tools/cdn72/live.py build/motion77/live "$sha"
+python3 "$PROBE" "$sha" build/motion77/live build/motion77/released
+node tools/cdn72/live.cjs "$sha" build/motion77/live
+```
+
 ## 版本檢查與重跑
 
 - 首次檢查發現兩個追蹤檔未更新。40a19b2ed 以既有編譯器刷新通行資料的來源指紋，605400522 以種子 37 重新產生 29 個開局存檔指紋。
