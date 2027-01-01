@@ -96,8 +96,26 @@ assert(get(631).down.has(pid(634))&&!get(631).down.has(pid(635)));
 assert.equal(get(431).up.get(pid(440))[0].kind,'a');
 assert.equal(get(431).father,pid(432));
 const ang=[...index.people.values()].find(p=>p.name==='曹昂');
-assert.equal(ang.mother,'@劉夫人'); // Ding raised him.
+assert.equal(ang.mother,'historical-lady-liu'); // Ding raised him.
 assert.notEqual(ang.mother,'historical-lady-ding');
+assert.equal(get(533).mother,'historical-lady-qiu');
+assert.equal(index.people.get('historical-lady-qinghe').mother,ang.mother);
+assert.equal(index.people.get('@曹鑠').mother,ang.mother);
+assert(get(510).up.get('historical-lady-ding').some(t=>t.kind==='f'));
+const cai=index.people.get('historical-lady-cai');
+assert.equal(cai.father,pid(327));
+assert(cai.mates.has('@羊衜（泰山）'));
+assert(cai.kin.has(pid(318)));
+assert.equal(get(858).mother,cai.key);
+assert.equal(get(860).mother,cai.key);
+for(const [key,father,husband] of [['yuan',32,pid(553)],['zhou',379,pid(570)],['donggui',734,'historical-han-xian']]){
+ const lady=index.people.get('historical-lady-'+key);
+ assert.equal(lady.father,pid(father));
+ assert(lady.mates.has(husband));
+ assert(!index.people.has('@'+lady.name));
+}
+assert(!index.people.get('historical-lady-zhou').mother);
+assert(index.people.has('@虞氏'));
 assert.equal(get(431).up.get(pid(432))[0].kind,'p');
 assert(!index.sides(get(431)).siblings.has(pid(437)));
 assert(index.sides(get(526)).siblings.has(pid(523)));

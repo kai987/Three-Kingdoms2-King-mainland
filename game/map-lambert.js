@@ -20,7 +20,7 @@
   }
   let image;
   if(worker){
-   const r=await fetch(url);
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});
    if(!r.ok)throw Error('Map source '+r.status);
    image=await createImageBitmap(await r.blob());
   }else{

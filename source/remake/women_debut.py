@@ -54,7 +54,7 @@ def _placement(catalog, state, ident, person, parents):
     return plan.get('city') or catalog.data['appearance_locations'].get(pid), plan.get('faction')
 
 
-def advance(game, state, parents):
+def advance(game, state, parents, placements=None):
     """Opening and month start. Recheck capacity for outstanding posts each month."""
     waiting = state.extension[FIELD]
     catalog = game.catalog
@@ -67,7 +67,8 @@ def advance(game, state, parents):
             # Normal adult entries remain under the authored placement rules.
             if age < DEBUT or (age >= SERVICE and state.year >= person.service_year):
                 continue
-            city, owner = _placement(catalog, state, ident, person, parents)
+            place = placements and placements.get(person.person_id)
+            city, owner = place or _placement(catalog, state, ident, person, parents)
             if city not in state.cities or catalog.profiles[ident].missing:
                 continue
             officer = state.officers[ident] = initialize_officer(

@@ -277,3 +277,9 @@ body .portrait-frame:has(img:is([src*="/assets/officers/"],[src*="/assets/court/
 }
 body .portrait-frame img:is([src*="/assets/officers/"],[src*="/assets/court/rulers/"],[src*="/frontier/world-zhouhu-"]){object-fit:contain}
 body .court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:1}
+
+.portrait-frame .portrait-monogram{
+ display:grid;place-items:center;width:100%;height:100%;background:#e7d1a5;color:#6a4525;
+ font:22px/1 var(--court-title,serif);text-shadow:none
+}
+:is(.portrait-detail,.portrait-duel) .portrait-monogram{font-size:44px}

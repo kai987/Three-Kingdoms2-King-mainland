@@ -123,7 +123,7 @@ class LocalCivilianTests(TestCase):
     def test_fixed_ids_family_and_age_boundaries(self):
         t=self.state
         cat=self.game.catalog
-        self.assertEqual(len(cat.women),79)
+        self.assertEqual(len(cat.women),85)
         for pid in historical_women.IDS:
             i=cat.ids[pid]
             birth=cat.women[i].birth_year

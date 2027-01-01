@@ -7,7 +7,7 @@ from hashlib import sha256
 # Stable key, display, residence, years, leadership/martial/intellect/politics/charm,
 # primary source, distinguishing facts and search names. Never infer surnames
 # from the husband's title or conflate two women sharing an honorific.
-ROWS = (
+LEGACY_ROWS = (
  ('dong','董太后','henan','130?','189',68,26,76,77,74,'後漢書10下','漢靈帝生母，撫養皇子劉協，居永樂宮。','董太后 孝仁皇后 永樂太后'),
  ('fu','伏壽','henan','180?','214',52,19,84,79,82,'後漢書10下','漢獻帝皇后，曾致書父親伏完，後遭曹操廢黜。','伏寿 伏皇后'),
  ('tang','唐姬','yingchuan','173?','214?',34,16,71,63,83,'後漢書10下','弘農王劉辯妃，王死後返鄉，後由獻帝迎還。','弘農王妃'),
@@ -33,17 +33,88 @@ ROWS = (
  ('he','何姬','danyang','225?','280?',55,21,79,75,80,'三國志50','丹陽句容人，孫和妾，孫皓生母，後被尊為皇太后。','何太后 昭獻皇后'),
  ('teng','滕皇后','danyang','245?','290?',45,17,75,68,78,'三國志50','滕牧之女，孫皓皇后。吳亡後隨孫皓遷往洛陽。','滕夫人 滕氏'),
 )
+# Append only. IDs 1248..1271 and their original save digest remain addressable.
+ADDITIONS = (
+ ('qiu','仇昭儀','wei','189?','243?',47,18,71,66,76,'三國志20','魏文帝曹丕昭儀，生東海定王曹霖。生卒年推定。','仇昭仪 仇氏'),
+ ('liu','劉夫人','qiao','158?','188?',49,22,73,71,79,'三國志05','曹操妾，生曹昂、曹鑠與清河公主。早卒，丁夫人撫養曹昂。生卒年推定。','刘夫人 曹操劉夫人'),
+ ('yuan','袁夫人','wujun','185?','253?',56,21,82,79,86,'三國志50','袁術女，孫權夫人。步夫人卒後自辭后位，所養子皆夭。生卒年推定。','袁氏 袁術女 袁术女'),
+ ('zhou','周氏','danyang','207?','256?',52,24,75,72,81,'三國志53','周瑜之女，黃武四年孫登入聘為太子妃。生母未詳，生卒年推定。','周妃 周瑜女'),
+ ('donggui','董貴人','yingchuan','180?','200',41,16,68,63,78,'後漢書10下','董承女，漢獻帝貴人。建安五年董承遇害後亦被殺。生年推定。','董贵人 董承女'),
+ ('cai','蔡氏（羊衜妻）','taishan','189?','250?',51,20,81,77,79,'晉書34','蔡邕女，與蔡琰為姊妹。適泰山羊衜，生羊徽瑜、羊祜。夏侯霸降蜀後羊祜居母喪，生卒年推定。','蔡氏 蔡邕女 羊祜母 羊徽瑜母 羊衜妻 羊道妻'),
+)
+ADDITION_KEYS = tuple(row[0] for row in ADDITIONS)
+ROWS = LEGACY_ROWS + ADDITIONS
 PREFIX='historical-lady-'
 IDS=frozenset(PREFIX+r[0] for r in ROWS)
 SURNAMES={PREFIX+k:v for k,v in dict(qinghe='曹',mao='毛',guo='郭',langya='王',nanyang='王',
                                       huangfu=PREFIX+'huangfu',jiang=PREFIX+'jiang',wang=PREFIX+'wang').items()}
-KIN=(
+LEGACY_KIN=(
  ('parent_child','dong','historical-han-ling'),('parent_child',401,'xuncai'),('parent_child','jiang',205),
  ('parent_child',521,'qinghe'),('parent_child','wang',49),('parent_child',122,'hui'),
  ('sibling',241,'mu'),('parent_child',656,'zhang'),('sibling',622,'zhang'),
  ('parent_child','wu',557),('parent_child','wu',553),('parent_child','wu',576),
  ('parent_child','langya',542),('parent_child','nanyang',548),('parent_child',495,'quan'),
  ('parent_child',382,'zhu'),('parent_child',580,'zhu'),('parent_child','he',554))
+
+
+KIN = LEGACY_KIN + (
+    ('parent_child','qiu',533), ('parent_child','liu',510), ('parent_child','liu','qinghe'),
+    ('parent_child',32,'yuan'), ('parent_child',379,'zhou'), ('parent_child',734,'donggui'),
+    ('parent_child',327,'cai'), ('sibling',318,'cai'),
+    ('parent_child','cai',858), ('parent_child','cai',860),
+)
+
+
+def posting(key, year, month):
+    # The court in exile is not a retainer of its occupying warlord.
+    if key == 'cai':
+        return ('chenliu' if year < 213 else 'taishan'), 'wei'
+    if key == 'donggui':
+        date = year * 100 + month
+        if date < 19512:
+            return 'jingzhao', 'han'
+        if date < 19607:
+            return 'hedong', 'han'
+        return ('henan' if date < 19609 else 'yingchuan'), 'han'
+    if key == 'yuan' and year < 199:
+        return 'jiujiang', 'yuan_shu'
+    if key in ('yuan', 'zhou'):
+        return ('wujun' if year < 211 else 'danyang'), 'wu'
+    if key == 'liu':
+        return 'henan', 'han'
+    return ('yingchuan' if year < 204 else 'wei'), 'wei'
+
+
+def arrivals(catalog, state):
+    # Compute once per entry pass, shared by minor and adult arrivals. Rebuild
+    # after month changes, captures or deaths. Never infer a sponsor from the
+    # occupier of a historical home, or carry the opening's owner into later years.
+    from .women_debut import DEBUT
+    result = {}
+    homes = None
+    for key in ADDITION_KEYS:
+        pid = PREFIX + key
+        ident = catalog.ids.get(pid)
+        if ident is None or ident in state.officers:
+            continue
+        person = catalog.definitions[pid]
+        if not person.birth_year + DEBUT <= state.year < person.death_year:
+            continue
+        if homes is None:
+            homes = {}
+            leaders = state.extension['leaders']
+            for place in state.cities.values():
+                # Prefer the current ruler's city if a scenario changes hands.
+                rank = (leaders.get(place.owner) not in place.roster.officer_ids, place.id)
+                if place.owner not in homes or rank < homes[place.owner]:
+                    homes[place.owner] = rank
+        city, owner = posting(key, state.year, state.month)
+        if owner not in homes:
+            owner = None
+        elif state.cities[city].owner != owner:
+            city = homes[owner][1]
+        result[pid] = (city, owner)
+    return result
 
 
 def present(state):
@@ -60,27 +131,30 @@ def family():
         yield kind,pid(a),pid(b)
 
 
-def identity(parent):
-    return sha256(f'{parent}:historical-women-1:{ROWS}:{KIN}'.encode()).hexdigest()
+def identity(parent, *, legacy=False):
+    if legacy:
+        return sha256(f'{parent}:historical-women-1:{LEGACY_ROWS}:{LEGACY_KIN}'.encode()).hexdigest()
+    return sha256(f'{parent}:historical-women-2:{ROWS}:{KIN}'.encode()).hexdigest()
 
 
-def apply(parent):
+def apply(parent, *, legacy=False):
+    rows = LEGACY_ROWS if legacy else ROWS
     catalog=copy(parent)
     for k,desc in vars(type(parent)).items():
         if isinstance(desc,cached_property):
             catalog.__dict__.pop(k,None)
     catalog.__dict__.pop('_wire_person_templates',None)
     data=catalog.data=dict(parent.data,historical_women=True)
-    catalog.sha256=identity(parent.sha256)
-    catalog.rules=replace(parent.rules,runtime_capacity=max(1272,parent.rules.runtime_capacity))
+    catalog.sha256=identity(parent.sha256, legacy=legacy)
+    catalog.rules=replace(parent.rules,runtime_capacity=max(1248+len(rows),parent.rules.runtime_capacity))
     data['rules']=dict(data['rules'],runtime_capacity=catalog.rules.runtime_capacity)
     data['people']=list(data['people'])
     locations=data['appearance_locations']=dict(data['appearance_locations'])
     coverage=data['coverage']=dict(data['coverage'])
     for k in ('library','configured_profiles','health_configured','affinity_configured','new_history_profiles'):
-        coverage[k]=coverage.get(k,0)+len(ROWS)
-    data['officer_count']+=len(ROWS)
-    for i,(key,name,city,b,d,lead,force,intel,gov,charm,book,note,aliases) in enumerate(ROWS):
+        coverage[k]=coverage.get(k,0)+len(rows)
+    data['officer_count']+=len(rows)
+    for i,(key,name,city,b,d,lead,force,intel,gov,charm,book,note,aliases) in enumerate(rows):
         pid=PREFIX+key
         birth,death=int(b.rstrip('?')),int(d.rstrip('?'))
         stats=dict(leadership=lead,martial_strength=force,intellect=intel,politics=gov,charisma=charm)
@@ -91,6 +165,19 @@ def apply(parent):
         title=book.rstrip('0123456789下')
         link=f'https://zh.wikisource.org/wiki/{title}/卷{book[len(title):]}'
         links=[link]
+        if key=='yuan':
+            links.append('https://zh.wikisource.org/wiki/三國志/卷06')
+        if key=='zhou':
+            links.append('https://zh.wikisource.org/wiki/三國志/卷59')
+        if key=='cai':
+            links=['https://zh.wikisource.org/wiki/晉書/卷034',
+                   'https://zh.wikisource.org/wiki/晉書/卷031',
+                   'https://zh.wikisource.org/wiki/後漢書/卷84']
+        if key=='liu':
+            links.append('https://zh.wikisource.org/wiki/三國志/卷20')
+        if key=='donggui':
+            links=['https://zh.wikisource.org/wiki/後漢書_(四庫全書本)/卷102',
+                   'https://zh.wikisource.org/wiki/後漢書/卷9']
         if key=='wang':
             links.append('https://zh.wikisource.org/wiki/世說新語/賢媛')
             note+=' 勸止一事見《世說新語·賢媛》。'
@@ -101,7 +188,7 @@ def apply(parent):
             birth_year=birth,service_year=birth+15,death_year=death,aliases=aliases.split(),
             chronology_basis='historical_estimates',politics_source='estimated',ability_source=reference,configuration=dict(history=record)))
     from .equipment import build_initials
-    data['equipment_initial']=dict(data['equipment_initial'],**build_initials(data['people'][-len(ROWS):],[]))
+    data['equipment_initial']=dict(data['equipment_initial'],**build_initials(data['people'][-len(rows):],[]))
     catalog.index_people()
     catalog.index_geography()
     return catalog

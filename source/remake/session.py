@@ -712,12 +712,13 @@ class CampaignSession:
                         continue
                     key = historic_roads.identity(regular) if roads else regular
                     women = digest == historical_women.identity(key)
-                    if women or (roads and digest == key):
+                    legacy = not women and digest == historical_women.identity(key, legacy=True)
+                    if women or legacy or (roads and digest == key):
                         current = self.surveyed_catalog(self.world_catalog(base) if full else base,
                                                         prior_bohai=old, prior_south=south, prior_outlets=outlets)
                         if roads:
                             current = historic_roads.apply(current)
-                        return historical_women.apply(current) if women else current
+                        return historical_women.apply(current, legacy=legacy) if women or legacy else current
         def routes(key, full=False):
             if digest == key:
                 return 'plain'

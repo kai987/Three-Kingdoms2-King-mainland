@@ -95,8 +95,12 @@ class ExpandedCampaign:
         from . import dated_events
 
         ruler_children = self._ruler_child_appearance_cities(state)
+        placements = {}
+        if self.catalog.data.get('historical_women'):
+            from . import historical_women
+            placements = historical_women.arrivals(self.catalog, state)
         if women_debut.FIELD in state.extension:
-            women_debut.advance(self, state, ruler_children)
+            women_debut.advance(self, state, ruler_children, placements)
         foundings = state.extension.get('dated_events', {}).get('foundings', {})
         founding_members = {person_id for rule in dated_events.foundings(self.catalog)
                             if rule['id'] not in foundings for person_id in rule['members']}
@@ -127,6 +131,8 @@ class ExpandedCampaign:
                 city = current['city']
                 resolve_death_year = current.get('resolve_death_year') is True
                 faction = current.get('faction')
+            if person.person_id in placements:
+                city, faction = placements[person.person_id]
             ys = year_state(person, state.year)
             if ys != YearState.AVAILABLE and not (ys == YearState.DEATH_YEAR_REVIEW and resolve_death_year):
                 continue
