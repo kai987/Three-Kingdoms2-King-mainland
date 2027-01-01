@@ -10,7 +10,7 @@ const pending=new Map();
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 
 async function store(cache,key,copy,hash,size){
- if(copy.status!==200||copy.type!=='basic'||copy.redirected||
+ if(copy.status!==200||!['basic','cors'].includes(copy.type)||copy.redirected||
     !/^image\/webp\b/i.test(copy.headers.get('Content-Type')||'')||
     /(?:no-store|private)/i.test(copy.headers.get('Cache-Control')||''))return;
  const bytes=await copy.arrayBuffer();
@@ -41,16 +41,22 @@ async function locate(request,hash,size){
   const hit=await cache.match(key);
   if(hit)return {response:hit};
  }catch{cache=null;}
- const response=await fetch(request);
+ // Anonymous CORS also gives the cache a readable response for SVG
+ // images, whose default cross-origin requests would be opaque.
+ const response=inventory.remote&&request.url.startsWith(inventory.remote)?
+  await fetch(request.url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:request.cache}):
+  await fetch(request);
  return {response,saved:cache&&store(cache,key,response.clone(),hash,size).catch(()=>{})};
 }
 
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(!inventory||req.method!=='GET'||req.mode==='navigate'||(req.destination&&req.destination!=='image')||
-    !req.url.startsWith(directory)||req.headers.has('Range')||
+    req.headers.has('Range')||
     req.headers.has('Authorization')||['reload','no-store','no-cache'].includes(req.cache))return;
- const file=req.url.slice(directory.length),stamp='?v='+inventory.version;
+ const source=req.url.startsWith(directory)?directory:inventory.remote;
+ if(!source||!req.url.startsWith(source))return;
+ const file=req.url.slice(source.length),stamp='?v='+inventory.version;
  if(!file.endsWith(stamp))return;
  const entry=inventory.files[file.slice(0,-stamp.length)];
  if(!Array.isArray(entry))return;

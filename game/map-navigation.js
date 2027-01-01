@@ -144,7 +144,7 @@
     wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?48:125);
+     settle=win.setTimeout(paint,batchZoom?36:125);
     }
    });
   }

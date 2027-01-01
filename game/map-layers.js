@@ -80,7 +80,7 @@
    const href=e?.getAttribute('href');
    if(!href||!visible(e)||e.hasAttribute('transform')||style(e).filter!=='none')return null;
    const url=new URL(href,document.baseURI);
-   if(url.origin!==location.origin)return null;
+   if(url.origin!==location.origin&&!root.GamePaths?.isMapArt?.(url))return null;
    const r=box(e);
    if(!(r.width>0&&r.height>0)||!['xMidYMid meet','xMidYMid','none',null].includes(e.getAttribute('preserveAspectRatio')))return null;
    return {...r,url:url.href,stretch:e.getAttribute('preserveAspectRatio')==='none',alpha:+style(e).opacity};
@@ -304,10 +304,10 @@
    clearTimeout(timer);
    if(dead||held||waiting||svg.classList.contains('dragging'))return;
    // The last tile load and pointer release both schedule a fresh pass.
-   // Coalesce the warm path for a frame, retaining a bounded fallback
+   // Coalesce synchronous changes and observer notifications, with a bounded fallback
    // for incomplete tiles so that other layers never wait on the network.
    const pending=detail&&!detail.hasAttribute('data-direct')&&detail.querySelector('image:not([data-ready])');
-   timer=setTimeout(render,worker&&!pending?16:130);
+   timer=setTimeout(render,worker&&!pending?0:130);
   }
   function invalidate(keep=false){
    serial++;
@@ -411,7 +411,7 @@
   async function sheet(url){
    let blob=sheets.get(url);
    if(!blob){
-    const response=await fetch(url,{mode:'same-origin',cache:'force-cache'});
+    const response=await fetch(url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache'});
     if(!response.ok)throw Error('Map sheet unavailable');
     blob=await response.blob();
     while(sheets.size&&compressed+blob.size>24*1024*1024){
@@ -419,6 +419,8 @@
      sheets.delete(key);compressed-=old.size;
     }
     if(blob.size<=24*1024*1024){sheets.set(url,blob);compressed+=blob.size;}
+   }else{
+    sheets.delete(url);sheets.set(url,blob);
    }
    return createImageBitmap(blob,{premultiplyAlpha:'premultiply'});
   }
@@ -437,9 +439,9 @@
    upcoming?.delete(url);
    let asset=textures.get(url);
    if(asset){textures.delete(url);textures.set(url,asset);return asset;}
-   const response=await fetch(url,{mode:'same-origin',cache:'force-cache'});
-   if(!response.ok)throw Error('Map texture unavailable');
-   const bmp=await createImageBitmap(await response.blob(),{premultiplyAlpha:'premultiply'});
+   // Evicting a decoded texture should not force another round trip
+   // through the network or service worker during a zoom reversal.
+   const bmp=await sheet(url);
    try{
     const {width,height}=bmp,size=width*height*4;
     if(Math.max(width,height)>limit||size>budget)throw Error('Map texture too large');

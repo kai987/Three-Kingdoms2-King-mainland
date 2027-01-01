@@ -3,7 +3,7 @@
 // framebuffer leaves room for two of the four 12 px tiles at a time.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const decoded=[],drawn=[],live=new Set(),messages=[];
-let bound,peak=0;
+let bound,peak=0,fetches=0;
 const gl=new Proxy({
  NO_ERROR:0,getError:()=>0,isContextLost:()=>false,getParameter:()=>8192,
  getShaderParameter:()=>true,getProgramParameter:()=>true,
@@ -21,8 +21,13 @@ class OffscreenCanvas{
  transferToImageBitmap(){return {};}
 }
 const worker={OffscreenCanvas,postMessage:result=>messages.push(result),
- fetch:async url=>({ok:true,blob:async()=>url}),
- createImageBitmap:async url=>{
+ fetch:async (url,opts)=>{
+  assert.equal(opts.referrerPolicy,'no-referrer');
+  assert.equal(opts.credentials,'omit');
+  fetches++;
+  return {ok:true,blob:async()=>({url,size:1024*1024})};
+ },
+ createImageBitmap:async ({url})=>{
   decoded.push(url);return {url,width:1874,height:1802,close(){}};
  }};
 vm.runInNewContext(fs.readFileSync(__dirname+'/../game/map-layers.js','utf8'),worker);
@@ -39,7 +44,9 @@ async function pass(id,season){
 (async()=>{
  assert.equal(await pass(1,'winter'),4);
  assert.equal(await pass(2,'winter'),3,'do not evict all upcoming hits during zoom');
+ assert.equal(fetches,4,'evicted textures reuse the original compressed payload');
  assert.equal(await pass(3,'spring'),4,'no stale winter images');
+ assert.equal(fetches,8);
  assert.equal(peak,2);
  console.log('Terrain textures: bounded decoded set, next tile reused, order and season preserved');
 })().catch(e=>{console.error(e);process.exitCode=1});

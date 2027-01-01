@@ -668,7 +668,7 @@
    state.level=3;
    base.setAttribute('href',src);
   },{once:true});
-  base.setAttribute('href',level===3?src:src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
+  base.setAttribute('href',level===3?src:root?.GamePaths?.overview?.(src,level)??src.replace('/map-426/','/map-426/atlas'+(2*level)+'/'));
  }
  // During a sustained inward zoom, spend the next level only on cells
  // that will still be visible near the focus. A direct jump keeps the
@@ -766,6 +766,8 @@
     image.setAttribute('href',url+(url.includes('?')?'&':'?')+'retry=1');
    },{once:true});
    image.addEventListener('load',()=>{image.dataset.ready='1'},{once:true});
+   // Roadside overlays sample source pixels on a canvas.
+   if(url.startsWith('https://'))image.setAttribute('crossorigin','anonymous');
    image.setAttribute('href',url);
    layer.append(image);
   }

@@ -1,0 +1,8 @@
+{
+ "baseline":"67bee6e7df3626be30ede427606b2d5be9e6cec1",
+ "branch":"codex/cdn72", "version":"v3.7.5",
+ "scope":"Pages static delivery, verified original WebP files, first load, map interaction. No GIS, image encoding, state or rules edits.",
+ "limits":"Pages physical files below 1 GB, all remote WebP bodies equal by SHA-256, closed publication list, anonymous CORS, same hit counts and camera. Compare first load bytes, start enabled and map ready in fresh Chromium contexts; keep slow samples. Target lower cold transfer and median startup on both devices.",
+ "gesture":"Reuse lod71/plan.json, gl61/map --phones and --uhd --sustained, three interleaved pairs each. Aim for median >=59.5 FPS and P95 <=17 ms; compare final terrain latency after release and zoom via lod70/settle. Report misses.",
+ "checks":"Map scripts, web build, desktop and touch browsers, disabled storage/worker, real CDN, CI, live deployment hashes. Archive raw measurements and scripts."
+}
