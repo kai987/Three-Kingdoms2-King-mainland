@@ -91,6 +91,40 @@ class BohaiTests(unittest.TestCase):
                     self.assertEqual(bool(leg.get('south_channel')), save is new)
                     self.assertIn('zhang:10:15', winter_weather.water_keys(leg))
 
+    def test_estuary_replay_and_ice_weights(self):
+        from remake import outlet_ice
+        apply = survey_march.apply
+        for full in (False, True):
+            s = CampaignSession([OPENING], record_journal=False)
+            args = dict(faction='observer', seed=75, full_world=full, terrain_march=True,
+                        historic_roads=True, historical_women=True, weather_rules_version=23,
+                        weather_forecast_version=231, weather_options={'coastal_ice': True})
+            with patch.object(survey_march, 'apply', side_effect=lambda base: apply(base, prior_outlets=True)):
+                s.command('new', args, 0)
+                old = s.export_save(compact=True)
+            s.command('new', args, s.revision)
+            new = s.export_save(compact=True)
+            self.assertNotEqual(old['catalog_sha256'], new['catalog_sha256'])
+            distances = []
+            for save in (old, new, old):
+                s.load_save(save, s.revision)
+                self.assertEqual(s.export_save(compact=True), save)
+                self.assertEqual(bool(s.view()['catalog'].get('prior_outlets')), save is old)
+                game = s.game
+                key = 'xiapi:liaodong:sea'
+                raw = game.catalog.climate.routes[key]
+                distances.append(raw['distance_km'])
+                for a,b in [('xiapi','liaodong'),('liaodong','xiapi')]:
+                    leg = route_hazards.evaluate_leg(game.catalog.data, raw, a,b,1)
+                    self.assertEqual(bool(leg.get('revised_outlets')), save is new)
+                    ice = game.state.extension[winter_weather.POOL]['ice']
+                    parts = winter_travel.plan(game,game._quote([a,b],[leg]),game.state)
+                    self.assertEqual(sum(p.work for p in parts), leg['days']*winter_travel.QUANTA)
+                    self.assertEqual({p.reach for p in parts if p.reach in ice},set(winter_weather.water_keys(raw)))
+                    self.assertIn(key, outlet_ice.SEA)
+            self.assertEqual(distances[0],distances[2])
+            self.assertGreater(distances[0],distances[1])
+
     def test_road_profiles(self):
         for key,samples in bohai_survey.TERRAIN.items():
             for rev in (False,True):

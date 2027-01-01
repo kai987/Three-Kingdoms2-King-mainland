@@ -4,6 +4,13 @@
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sum=values=>values.reduce((a,b)=>a+b,0);
  const chance=(paid,score)=>score>0?100:Math.max(0,Math.floor(200*paid/(paid-score+1))-100);
+ // Both white-on-colour and colour-on-parchment remain legible near 50%.
+ function rateColor(rate){
+  if(!Number.isFinite(rate)||rate===50)return 'rgb(112, 78, 37)';
+  const d=Math.min(50,Math.abs(Math.round(rate)-50));
+  return rate>50?`rgb(${52-d}, ${112-d}, ${77-Math.round(d/2)})`:
+   `rgb(${171-d}, ${74-d}, ${56-Math.round(d/2)})`;
+ }
  const labels={
   none:['互換條件','交換のみ'],alliance:['締結同盟','同盟締結'],marriage:['宗室聯姻','外交婚'],
   marriage_alliance:['聯姻結盟','婚姻同盟'],expedition:['請盟軍立即出兵','援軍の即時出撃'],
@@ -374,7 +381,7 @@
    data.risk=rate>0&&rate<100&&first('risk').checked;
    ready=valid&&(rate===100||data.risk);
    scoreOut.textContent=t('成功率 ','成功率 ')+rate+'% · '+(message||t('我方 ','自勢力 ')+amounts[0]+t(' ／ 對方 ',' ／ 相手 ')+amounts[1]+t(' · 淨分 ',' · 評価 ')+score);
-   scoreOut.classList.toggle('positive',ready);
+   scoreOut.style.backgroundColor=rateColor(rate);
    first('guide').textContent=(politics?politics.line+' ／ '+politics.fronts:t('實力差 ','戦力差 ')+signed(-strength)+
     t(' · 交涉阻力 ',' · 交渉抵抗 ')+other.resistance)+' · '+(valid?guide(t,1-score,{...q.units,treasure_points:q.treasure_points},own.cities,data.give.cities):message);
    onChange();
@@ -424,7 +431,7 @@
    p.attack_city?city(p.attack_city):'',detail('give',view.game.player,p.city),detail('take',p.target,p.partner_city),
    p.risk?riskText(t):''].filter(Boolean).join(' ／ ');
  }
- const api={mount,territories,confirm,chance,guide,riskText,political,releaseText,maxima,poolText,available,weddingCost};
+ const api={mount,territories,confirm,chance,rateColor,guide,riskText,political,releaseText,maxima,poolText,available,weddingCost};
  root.GameExchange=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

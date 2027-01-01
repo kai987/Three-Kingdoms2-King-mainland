@@ -7,9 +7,13 @@ BASE = 1000
 REGULAR = 80
 
 
-def rating(officer):
-    value = getattr(officer.profile, 'leadership', None)
+def profile_rating(profile):
+    value = getattr(profile, 'leadership', None)
     return NEUTRAL if value is None else value
+
+
+def rating(officer):
+    return profile_rating(officer.profile)
 
 
 def scale(leadership):

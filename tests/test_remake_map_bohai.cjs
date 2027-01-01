@@ -139,3 +139,40 @@ for(const legacy of [false,true,false]){
  assert.equal(GameMapRegistration,chart);
 }
 console.log('Bohai: both outlets, no overdraw, shared approaches, port and legacy verified',views,journeys);
+
+// The new seven sections retain their gates, both voyage directions, and
+// the common offshore tail even if the exploration layer was painted first.
+{
+ const latest=GameSurveyView.outlets(edited);
+ const changes=Object.keys(edited.paths).filter(k=>latest.paths[k]!==edited.paths[k]);
+ assert.equal(changes.length,7);
+ const voyages=latest.voyages.filter(v=>v.parts.some(([k])=>changes.includes(k)));
+ assert.equal(voyages.length,34);
+ const ids=Object.keys(latest.paths).filter(k=>['sea','explore'].includes(latest.paths[k][0]));
+ const expected=new Set();
+ function paint(k,seen,rev){
+  const [mode,ps]=latest.paths[k];
+  return GameSurveyView.visibleReaches(seen,k,mode,ps,rev)
+   .filter(([m])=>m!=='river').flatMap(([,path])=>edges(path));
+ }
+ for(const k of ids)for(const edge of paint(k,new Set(),false))expected.add(edge);
+ for(const rev of [false,true]){
+  const seen=new Set(),shown=(rev?ids.slice().reverse():ids).flatMap(k=>paint(k,seen,rev));
+  assert.equal(shown.length,expected.size);
+  assert.deepEqual(new Set(shown),expected);
+ }
+ let checked=0;
+ for(const date of Object.keys(d.dates))for(const full of [false,true]){
+  const current=GameGIS.register(GameMapRegistration,date,full).gis;
+  const legacy=GameGIS.register(GameMapRegistration,date,full,false,false,false,false,true).gis;
+  for(const v of voyages){
+   if(![v.from,v.to].every(k=>d.dates[date].sites[k]))continue;
+   const journey=(api,a,b)=>api.journey(v.id,a,b)[1].d.slice(1).split('L');
+   const points=journey(current,v.from,v.to);
+   assert.deepEqual(points,journey(current,v.to,v.from).reverse());
+   assert.notDeepEqual(points,journey(legacy,v.from,v.to));
+   checked++;
+  }
+ }
+ console.log('Revised mouths, independent replay lines and shared sea ink:',checked,'paired map services');
+}

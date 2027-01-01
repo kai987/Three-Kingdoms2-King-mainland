@@ -3,7 +3,7 @@ from copy import deepcopy
 from threading import RLock
 from .view_transport import copy_json, encoding
 from . import women_debut, agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
-from . import historic_roads
+from . import battle_command, historic_roads
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -137,7 +137,7 @@ class CampaignSession:
         self._world_catalog=None
         self._surveyed={}
 
-    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False, prior_bohai=False, prior_south=False):
+    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False, prior_bohai=False, prior_south=False, prior_outlets=False):
         """Retain only the last immutable regional and world route graphs.
 
         A changed opening, lab speed, world revision or survey version changes
@@ -148,7 +148,7 @@ class CampaignSession:
         cached=self._surveyed.get(full)
         if cached is not None and cached.sha256==survey_march.identity(
                 base.sha256, previous, punjab=full and not prior_punjab,
-                prior_bohai=prior_punjab or prior_bohai, prior_south=prior_south):
+                prior_bohai=prior_punjab or prior_bohai, prior_south=prior_south, prior_outlets=prior_outlets):
             return cached
         if prior_punjab:
             catalog=survey_march.apply(base, prior_punjab=True)
@@ -156,6 +156,8 @@ class CampaignSession:
             catalog=survey_march.apply(base, prior_bohai=True)
         elif prior_south:
             catalog=survey_march.apply(base, prior_south=True)
+        elif prior_outlets:
+            catalog=survey_march.apply(base, prior_outlets=True)
         else:
             catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
         if catalog is not base:
@@ -372,6 +374,8 @@ class CampaignSession:
             result['catalog']['prior_bohai']=True
         elif self.game.catalog.data.get('prior_south'):
             result['catalog']['prior_south']=True
+        elif self.game.catalog.data.get('prior_outlets'):
+            result['catalog']['prior_outlets']=True
         if self.game.catalog.data.get('prior_guangxin'):
             result['catalog']['prior_guangxin']=True
         if result['catalog']['full_world']:
@@ -502,7 +506,7 @@ class CampaignSession:
                     continue
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
-                                     leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
+                                     leadership=battle_command.profile_rating(profile),intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
                                      age=d['start_year']-person['birth_year'] if person.get('birth_year') else None,
                                      experience=0,tier=0,
                                      **opening_values(c,ident,
@@ -702,8 +706,8 @@ class CampaignSession:
         from . import historical_women
         for full in (False,True):
             parent = world_campaign.identity(base.sha256) if full else base.sha256
-            for old, south in ((False, False), (False, True), (True, False)):
-                regular = survey_march.identity(parent, punjab=full, prior_bohai=old, prior_south=south)
+            for old, south, outlets in ((False, False, False), (False, False, True), (False, True, False), (True, False, False)):
+                regular = survey_march.identity(parent, punjab=full, prior_bohai=old, prior_south=south, prior_outlets=outlets)
                 for roads in (False, True):
                     if roads and not base.data.get('chencang_road'):
                         continue
@@ -711,7 +715,7 @@ class CampaignSession:
                     women = digest == historical_women.identity(key)
                     if women or (roads and digest == key):
                         current = self.surveyed_catalog(self.world_catalog(base) if full else base,
-                                                        prior_bohai=old, prior_south=south)
+                                                        prior_bohai=old, prior_south=south, prior_outlets=outlets)
                         if roads:
                             current = historic_roads.apply(current)
                         return historical_women.apply(current) if women else current
@@ -720,6 +724,8 @@ class CampaignSession:
                 return 'plain'
             if digest == survey_march.identity(key, punjab=full):
                 return 'survey'
+            if digest == survey_march.identity(key, punjab=full, prior_outlets=True):
+                return 'prior_outlets'
             if digest == survey_march.identity(key, punjab=full, prior_south=True):
                 return 'prior_south'
             if digest == survey_march.identity(key, punjab=full, prior_bohai=True):
@@ -788,7 +794,7 @@ class CampaignSession:
             return catalog
         return self.surveyed_catalog(catalog, previous=variant == 'previous',
                                      prior_punjab=variant == 'prior_punjab', prior_bohai=variant == 'prior_bohai',
-                                     prior_south=variant == 'prior_south')
+                                     prior_south=variant == 'prior_south', prior_outlets=variant == 'prior_outlets')
 
     def load_save(self, save, revision):
         with self.lock:

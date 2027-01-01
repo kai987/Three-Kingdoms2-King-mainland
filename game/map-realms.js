@@ -1010,7 +1010,7 @@
     domain=ownership;
    }
    const names=anchors.map(({i})=>labels[i]);
-   const key=JSON.stringify([ownership,colours,names,[...targets],!!context.opening]);
+   const key=JSON.stringify([ownership,colours,names,[...targets],!!context.opening,!!context.observeRealm]);
    const activeRivers=globalThis.GameMapRegistration?.gis?.riverSections;
    if(mesh!==shape||key!==signature||sections!==activeRivers){
     sections=activeRivers;
@@ -1021,14 +1021,24 @@
      const label=names[j];
      return `<text class="realm-title"${vertical?' writing-mode="vertical-rl" text-orientation="upright"':''} data-realm-area="${area}" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
-    paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening,sections);
+    paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening||context.observeRealm,sections);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
      const base=seats.get(owners[i])===id;
      return (base?`<g data-headquarters="${escape(id)}" transform="translate(${x-11} ${y-11}) scale(.6)">${crown}</g>`:'')+
       (targets.has(id)?`<g data-contested="${escape(id)}" transform="translate(${x+16} ${y-7})">${conflict}</g>`:'');
     }).join('');
+    if(context.observeRealm){
+     layer.querySelectorAll(shape.hitPaths?'[data-realm-hit]':'[data-territory]').forEach(n=>n.classList.add('selectable-realm'));
+     marks.querySelectorAll('[data-realm-title]').forEach(n=>n.classList.add('selectable-realm'));
+    }
     mesh=shape;signature=key;
    }
+   // Rebind on each snapshot. Picking a territory must not issue an order.
+   if(context.observeRealm)layer.onclick=marks.onclick=e=>{
+    if(context.suppress?.(e))return;
+    const row=e.target.closest('.selectable-realm')?.dataset;
+    if(row)context.observeRealm(row.realmHit||row.territory,row.realmTitle);
+   };
    if(host!==layer)host.replaceWith(layer);
    if(pins!==marks)pins.replaceWith(marks);
    stage.dataset.realms='on';

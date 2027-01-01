@@ -167,6 +167,10 @@ class DiplomacyTests(unittest.TestCase):
         self.assertEqual(next(row for row in game.view()['catalog']['library'] if row['id']==prisoner)['prisoner'], captive)
         game._complete_turn(game.state)
         self.assertIn(prisoner, [row['id'] for row in self.target(game, 'wei')['captives']])
+        preview = diplomacy.view(game,game.state)
+        envoy = next(c for c in preview['cities'] if c['id']=='jiangxia')['envoys'][0]
+        score = diplomacy.relation(game.state, 'shu','wei')
+        self.assertEqual(envoy['chances'][str(score)]['return_captives'],100)
         self.order(game, 'return_captives', city='jiangxia', prisoner=prisoner)
         self.assertIn(prisoner, game.state.cities['jiangxia'].roster.officer_ids)
         self.assertEqual(game.state.officers[prisoner].faction_id, 'shu')
@@ -212,6 +216,8 @@ class DiplomacyTests(unittest.TestCase):
                 actor = state.extension['leaders'][sender]
                 payload = dict(action='surrender', envoy=actor, city='yingchuan', target=receiver)
                 if seat == 'wei':
+                    self.assertEqual(self.target(game, receiver)['rates']['surrender'],0)
+                    self.assertEqual(state.rng.draws,rng)
                     game.command('diplomacy', payload, game.revision)
                     state = game.state
                 else:
@@ -689,6 +695,50 @@ class CurrentDiplomacyTests(unittest.TestCase):
         return game.command('diplomacy', dict(action=action, city=city, envoy=actor, target=target, **extra),
                             game.revision)
 
+    def test_sources_display_real_stock_and_keep_gift_caps(self):
+        game = self.start()
+        state = game.state
+        first = diplomacy.view(game, state)['cities'][0]
+        city = state.cities[first['id']]
+        city.gold = 5321
+        city.grain = 30001
+        with patch.object(treasures, 'count', return_value=12):
+            row = diplomacy.view(game, state)['cities'][0]
+        self.assertEqual(row['available'], dict(gold=5321, grain=30001, treasure=12))
+        self.assertEqual(row['limits']['gold'], 5000)
+        self.assertEqual(row['limits']['treasure'], 9)
+        city.gold = 0
+        self.assertEqual(diplomacy.view(game, state)['cities'][0]['available']['gold'], 0)
+        self.assertNotIn('available', diplomacy.command_options(game, state, state.player)['cities'][0])
+
+    def test_read_only_rates_refresh_within_turn(self):
+        from unittest.mock import patch
+        from remake import grain_relief
+        game = self.start()
+        state = game.state
+        diplomacy.reconcile_treaty(state,'shu','wu',duration=20)
+        diplomacy._change_relation(state,'shu','wu',30)
+        state.cities['nanjun'].grain=0
+        before = deepcopy(state.extension), state.rng.draws
+        with patch.object(grain_relief,'aid_cities',return_value={
+                k:dict(id=k,amount=n) for k,n in [('xiangyang',100),('jiangxia',300)]}), \
+             patch.object(grain_relief,'allied_stocks',return_value=[(200,state.cities['nanjun'])]) as stocks, \
+             patch.object(diplomacy,'_attack_requests',wraps=diplomacy._attack_requests) as plans:
+            def read():
+                board = diplomacy.view(game,state)
+                return next(t for t in board['targets'] if t['id']=='wu')['rates']
+            forecast = read()
+            self.assertEqual(forecast['request_grain'],{'xiangyang':100,'jiangxia':0})
+            self.assertEqual(forecast['request_attack']['nanyang'],0)
+            self.assertEqual((sum(c.args[2]=='wu' for c in stocks.call_args_list),plans.call_count),(1,1))
+            self.assertEqual((state.extension,state.rng.draws),before)
+            stocks.return_value=[]
+            diplomacy._change_relation(state,'shu','wu',20)
+            changed = read()
+            self.assertEqual(changed['request_grain']['xiangyang'],0)
+            self.assertEqual(changed['request_attack']['nanyang'],100)
+            self.assertEqual((sum(c.args[2]=='wu' for c in stocks.call_args_list),plans.call_count),(2,2))
+
     def test_paid_truce_blocks_attack_but_does_not_grant_transit(self):
         from remake import march_preview, strategic_ai
         game = self.start()
@@ -932,6 +982,8 @@ class CurrentDiplomacyTests(unittest.TestCase):
                 diplomacy.reconcile_treaty(state, 'shu', 'wu', duration=20)
                 diplomacy._change_relation(state, 'shu', 'wu', initial-50)
                 state.cities['nanjun'].grain = 0
+                preview = next(t for t in diplomacy.view(game,state)['targets'] if t['id']=='wu')
+                self.assertEqual(preview['rates']['request_attack']['nanyang'],100 if success else 0)
                 self.order(game, 'request_attack', target='wu', attack_city='nanyang')
                 result = game.state.extension['events']['items'][-1]['details']
                 self.assertEqual((result['success'], result['score']), (success, initial+(10 if success else -10)))

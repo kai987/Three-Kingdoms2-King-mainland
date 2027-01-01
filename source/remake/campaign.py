@@ -544,7 +544,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             candidates = self._free_candidates(state, city) if city.owner == state.player else []
             row['searchable_staff'] = available
             row['search_targets'] = [dict(id=i, name=self.person_name(state, i),
-                leadership=state.officers[i].profile.leadership,
+                leadership=battle_command.rating(state.officers[i]),
                 politics=state.officers[i].profile.politics,
                 martial_strength=state.officers[i].profile.martial_strength,
                 intellect=state.officers[i].profile.intellect,
@@ -664,7 +664,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     profile = officer.profile
                     game_view['officers'][str(key)]['age'] = civil_staff.person_age(self, state, key, month)
                     game_view['officers'][str(key)]['profile'].update(
-                        leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
+                        leadership=battle_command.profile_rating(profile), politics=profile.politics, charisma=profile.charisma)
             # One production quote per city for this immutable view only.
             # Keep the wire key order and never carry estimates across commands.
             development = city_development.view(self, state, cost_cache=cost_cache)

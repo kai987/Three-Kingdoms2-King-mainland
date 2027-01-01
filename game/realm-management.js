@@ -104,7 +104,7 @@
    const item=slot=>gear?.[slot]?.[ja()?'name_ja':'name_tc'];
    return {...base,key:JSON.stringify([base.city,key]),person:key,role,name:name(key),age:p?.age,hp:p?.health,
     alias:c.names?.[key],
-    leadership:attr.leadership,power:attr.martial_strength,intellect:attr.intellect,politics:attr.politics,charisma:attr.charisma??attr.virtue,
+    leadership:attr.leadership??50,power:attr.martial_strength,intellect:attr.intellect,politics:attr.politics,charisma:attr.charisma??attr.virtue,
     loyalty:api.loyalty?api.loyalty(key):p?.loyalty,troops:p?.troops,exp:p?.experience,weapon:item('weapon'),armor:item('armor')};
   }
   for(const city of Object.values(g.cities)){

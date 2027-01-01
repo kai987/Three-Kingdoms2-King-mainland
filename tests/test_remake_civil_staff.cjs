@@ -13,6 +13,8 @@ assert.equal(staff.month(2280),'190年1月');assert.equal(staff.month(2291,'ja')
 assert.equal(staff.count(view,'home'),0);assert.equal(staff.occupancy(view,'home'),0);assert.equal(staff.occupancy(view,view.game.cities.away),2);
 assert(staff.attributes({...person,experience:49999}).includes('經999'));assert(staff.attributes({...person,experience:50},'ja').includes('経1'));
 for(const locale of ['zh-Hant','ja']){
+ assert.match(staff.attributes(person,locale),/統50.*忠未(入仕|仕官)/);
+ assert.match(staff.attributes({...person,loyalty:0,profile:{...person.profile,leadership:0}},locale),/統0.*忠0/);
  assert(staff.attributes({...person,loyalty:100,is_ruler:true},locale).includes('忠--'));
  assert(staff.attributes({...person,loyalty:100},locale).includes('忠100'));
  assert(staff.attributes({...person,loyalty:100,is_ruler:true},locale,false).includes('忠100'),'Current role overrides a stale record flag');

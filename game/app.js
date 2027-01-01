@@ -1849,6 +1849,12 @@ function bindDistrictPreview(preview,active,world){
 }
 
 let exchangeMap;
+function pickObservedFaction(city,owner){
+ const picker=$('#observer-faction');
+ if(!picker||!isObserver()||busy)return;
+ const id=city?view.game.cities[city]?.owner:owner;
+ if(id&&id!=='neutral'&&Array.from(picker.options).some(o=>o.value===id))picker.value=id;
+}
 function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
@@ -1868,7 +1874,7 @@ function renderMap(){
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld,!preview&&fullWorld&&view.catalog.xiyu_station==='legacy',
-  !preview&&!!view.catalog.prior_guangxin,!preview&&!!view.catalog.prior_bohai,!preview&&!!view.catalog.prior_south);
+  !preview&&!!view.catalog.prior_guangxin,!preview&&!!view.catalog.prior_bohai,!preview&&!!view.catalog.prior_south,!preview&&!!view.catalog.prior_outlets);
  const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
  const baseWorld=extent?.world(campaignWorld)??campaignWorld;
  const world=rim?{...baseWorld,...rim.bounds}:baseWorld;
@@ -2205,7 +2211,7 @@ function renderMap(){
    return finishMapAction(id,inspect);
   }
   if(preview){preview.focus=id;setPreviewFaction(owners[id],id,true);}
-  else if(isObserver()){selectedCity=id;renderObserver();}
+  else if(isObserver()){selectedCity=id;renderObserver();pickObservedFaction(id);}
   else{
    selectedCity=id;
    const marketCity=$('#commerce-key [name=trade-city]');
@@ -2318,6 +2324,7 @@ function renderMap(){
   // commands refresh the readout against the new snapshot without reattaching it.
   mapTopics.refresh({
    stage:$('#stage'),game,catalog:view.catalog,revision:view.revision,active,language:GameI18n.locale,
+   observeRealm:!preview&&isObserver()&&!mapAction?pickObservedFaction:null,
    selected:()=>selectedCity,suppress:e=>mapNavigation?.shouldSuppressClick(e),
    market:!preview&&game?.phase==='city'&&!isObserver()&&!mapAction&&!game.extension?.pending_succession?.[game.player]?
     (id,direction,good,order={})=>{
@@ -2350,7 +2357,10 @@ function renderMap(){
   let initialCameraUpdate=true;
   mapNavigation=MapNavigation.attach($('#world-map'),{world:{...world,maxZoom},motion:canvas?.motion,initial:canvas?.initial||mapCamera||chart?.gis?.focus||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();
- if(mapNavigation.actions)mapNavigation.actions.district=districts?id=>{if(!busy)districts.select(id);}:null;
+ if(mapNavigation.actions){
+  mapNavigation.actions.district=districts?id=>{if(!busy)districts.select(id);}:null;
+  mapNavigation.actions.realm=!preview&&isObserver()&&!mapAction?pickObservedFaction:null;
+ }
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
  $('#map-closeup').onclick=()=>{
@@ -2571,7 +2581,7 @@ async function showCityInformation(id,{local=false}={}){
   const authorityLabel=mapAuthority(preview||view.catalog,id,c.owner);
   const administration=history?.administrative_names?.findLast(({from_date:[year,month]})=>
    year<data.year||year===data.year&&month<=data.month);
-  const rows=c.officers.map(o=>`<tr><td><button type="button" class="officer-identity person-detail city-information-officer" data-city-information-officer="${escapeHtml(o.id)}" aria-label="${escapeHtml(o.name)}">${portraitHtml(o.id,'roster',false,o.person_id,o.name)}<span>${escapeHtml(o.name)}</span></button> ${ageLabel(o.age)}${typeof GameEquipment!=='undefined'?GameEquipment.render(o.equipment,{id:o.id,locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.leadership??'—'}</td><td>${o.martial_strength}</td><td>${o.intellect}</td><td>${o.politics??'—'}</td><td>${o.virtue}</td><td data-stat="loyalty">${GameOfficerChoices.loyalty(o,{isRuler:o.is_ruler===true})}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td data-stat="health">${o.health??'—'}</td></tr>`).join('');
+  const rows=c.officers.map(o=>`<tr><td><button type="button" class="officer-identity person-detail city-information-officer" data-city-information-officer="${escapeHtml(o.id)}" aria-label="${escapeHtml(o.name)}">${portraitHtml(o.id,'roster',false,o.person_id,o.name)}<span>${escapeHtml(o.name)}</span></button> ${ageLabel(o.age)}${typeof GameEquipment!=='undefined'?GameEquipment.render(o.equipment,{id:o.id,locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.leadership??50}</td><td>${o.martial_strength}</td><td>${o.intellect}</td><td>${o.politics??'—'}</td><td>${o.virtue}</td><td data-stat="loyalty">${GameOfficerChoices.loyalty(o,{isRuler:o.is_ruler===true})}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td data-stat="health">${o.health??'—'}</td></tr>`).join('');
   const garrisonLabels={attested_yanmen_post_227:'史料任职',attested_expansion_post:'史料任职',reviewed_SAN14_source_city_to_board:'攻略驻城参考',retained_faction_ruler_seat:'君主营地'};
   const garrisons=history?.garrisons;
   let garrisonHistory='';
@@ -3333,7 +3343,7 @@ function openRegionalMarket(initialCity,back){
 // Keep every officer choice comparable without opening a separate profile.
 function officerAttributes(id){
  const o=view.game.officers[id],p=o.profile;
- return `統${p.leadership??'—'} · 武${p.martial_strength} · 知${p.intellect} · 政${p.politics??'—'} · 德${p.virtue} · 经验${GameOfficerChoices.experience(o.experience)}`;
+ return `統${p.leadership??50} · 武${p.martial_strength} · 知${p.intellect} · 政${p.politics??'—'} · 德${p.virtue} · 经验${GameOfficerChoices.experience(o.experience)}`;
 }
 function hasCommandBook(kind){return typeof GameCommandBooks!=='undefined'&&GameCommandBooks.can(view,kind);}
 function commandBookHint(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.html(view,{kind,locale:GameI18n.locale}):'';}
@@ -4479,7 +4489,7 @@ function showLibrary({search='',filter='all',page=0,focus=null,scroll=0,tableScr
   }
   const yearText=(p,k)=>p.chronology_basis==='historical_estimates'
    ?escapeHtml(p.configuration.history[k].replace('?', '＊')):p[k]??'—';
-  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button>${view.game?.officers?.[p.id]?.alive?ageLabel(view.game.officers[p.id].age):''}</span></td><td>${yearText(p,'birth')}</td><td>${p.service??'—'}</td><td>${yearText(p,'death')}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.leadership??'—'}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td title="${p.politics_source==='estimated'?battlePlain('本作估算','本作の推定値'):'政治'}">${p.politics??'—'}${p.politics_source==='estimated'?'*':''}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${GameOfficerChoices.experience(view.game?.officers?.[p.id]?.experience)}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
+  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button>${view.game?.officers?.[p.id]?.alive?ageLabel(view.game.officers[p.id].age):''}</span></td><td>${yearText(p,'birth')}</td><td>${p.service??'—'}</td><td>${yearText(p,'death')}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.leadership??50}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td title="${p.politics_source==='estimated'?battlePlain('本作估算','本作の推定値'):'政治'}">${p.politics??'—'}${p.politics_source==='estimated'?'*':''}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${view.game?.officers?.[p.id]?GameOfficerChoices.experience(view.game.officers[p.id].experience):battleText('無紀錄','記録なし')}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
   body.querySelectorAll('[data-person]').forEach(el=>el.onclick=()=>{
    const selection={search:searchInput.value,filter:filterInput.value,page,focus:el.dataset.person,scroll:dialog.scrollTop,tableScroll:results.scrollLeft,order};
    showPerson(Number(el.dataset.person),{back:()=>showLibrary(selection)});
@@ -4546,7 +4556,7 @@ function virtueDescription(p){
 }
 function initialStatDescription(p,runtime){
  const initial=p.initialization,source=initial?.source_loyalty;
- const health=Number.isInteger(initial?.health)?initial.health:'—',maximum=p.health_max??'—';
+ const maximum=p.health_max??'—',health=Number.isInteger(initial?.health)?initial.health:maximum;
  const sourceLoyalty=source?String(source.display??source.value??'—'):'—';
  const currentLoyalty=runtime?GameOfficerChoices.loyalty(runtime,{isRuler:isRuler(p.id)}):null;
  const affinity={0:['平地','平地'],1:['山地','山地'],2:['水地','水地']}[p.affinity]||['待配置','未設定'];
@@ -4556,7 +4566,7 @@ function initialStatDescription(p,runtime){
  return ['zh-Hant','ja'].map((language,index)=>{
   const ja=index===1,sourceFaction=source?.source_faction_label;
   const armyLine=`<p class="small" data-officer-affinity-source="${escapeHtml(armySource)}" data-officer-affinity-code="${p.affinity??''}" data-person-id="${escapeHtml(p.person_id)}">軍種：${armyName[index]} · ${armyEvidence[index]}。</p>`;
-  return `<section class="person-initial-stats" data-initial-stat-source="${escapeHtml(p.person_id)}" data-locale-only="${language}" data-l10n-native="${language}">${armyLine}<p>${ja?'初期体力':'初始體力'} <strong data-initial-health="${health}">${health}</strong> · ${ja?'体力上限':'體力上限'} <strong data-health-maximum="${maximum}">${maximum}</strong> · ${ja?'適性':'適性'} ${affinity[index]}。</p>${runtime?`<p>${ja?'現在の体力':'目前體力'} <span data-current-health>${runtime.health}</span> · ${ja?'現在の忠誠':'目前忠誠'} <span data-current-loyalty>${currentLoyalty}</span>。</p>`:''}<p class="small">${source?(ja?'初期体力は原作の公開能力表を転記した値です。':'初始體力採公開原版能力表的轉寫值。'):(ja?'体力の資料が未対応のため、本作の初期値80を使います。':'體力資料尚未對應，採本作初始值80。')}${ja?'上限は従来の設定と初期体力の大きい方を使う本作の設定で、原作の最大体力を表す値ではありません。':'上限採原有上限與初始體力的較大值，是本作設定，不代表原版最大體力。'}</p>${source?`<p>${ja?'原作資料の忠誠':'原版來源表的忠'} <strong data-source-loyalty>${escapeHtml(sourceLoyalty)}</strong>${sourceFaction?` · ${ja?'資料の所属':'來源勢力'} ${escapeHtml(GameI18n.t(sourceFaction,language))}`:''}。</p>`:''}<p class="small">${ja?'初登場時の忠誠は、原作資料で数値と対応勢力が確認でき、同じ勢力に属する場合だけその値を使います。他勢力や資料の「--」の基準値は80、在野は0、現在の君主は「--」です。確認済みの親族・信頼関係があれば、本作の任用時の忠誠基準を別途適用します。登用・勧誘・捕虜の所属変更は人事ルールで計算し、同勢力内の移動とロードでは体力・忠誠を初期化しません。':'首次登場時，只有來源表的忠為數值且明確對應本局同一勢力時才採該值。其他勢力或來源表「--」的基準值採80，在野為0；目前君主顯示「--」。如有已核實的親緣或信任關係，再依本作任用忠誠基準處理。登用、勸誘與俘虜轉屬依人事規則計算；同勢力移動及讀檔不會重置體力與忠誠。'}</p></section>`;
+  return `<section class="person-initial-stats" data-initial-stat-source="${escapeHtml(p.person_id)}" data-locale-only="${language}" data-l10n-native="${language}">${armyLine}<p>${ja?'初期体力':'初始體力'} <strong data-initial-health="${health}">${health}</strong> · ${ja?'体力上限':'體力上限'} <strong data-health-maximum="${maximum}">${maximum}</strong> · ${ja?'適性':'適性'} ${affinity[index]}。</p>${runtime?`<p>${ja?'現在の体力':'目前體力'} <span data-current-health>${runtime.health}</span> · ${ja?'現在の忠誠':'目前忠誠'} <span data-current-loyalty>${currentLoyalty}</span>。</p>`:''}<p class="small">${source?(ja?'初期体力は原作の公開能力表を転記した値です。':'初始體力採公開原版能力表的轉寫值。'):(ja?`体力の資料が未対応のため、本作の初期値${health}を使います。`:`體力資料尚未對應，採本作初始值${health}。`)}${ja?'上限は従来の設定と初期体力の大きい方を使う本作の設定で、原作の最大体力を表す値ではありません。':'上限採原有上限與初始體力的較大值，是本作設定，不代表原版最大體力。'}</p>${source?`<p>${ja?'原作資料の忠誠':'原版來源表的忠'} <strong data-source-loyalty>${escapeHtml(sourceLoyalty)}</strong>${sourceFaction?` · ${ja?'資料の所属':'來源勢力'} ${escapeHtml(GameI18n.t(sourceFaction,language))}`:''}。</p>`:''}<p class="small">${ja?'初登場時の忠誠は、原作資料で数値と対応勢力が確認でき、同じ勢力に属する場合だけその値を使います。他勢力や資料の「--」の基準値は80、在野は0、現在の君主は「--」です。確認済みの親族・信頼関係があれば、本作の任用時の忠誠基準を別途適用します。登用・勧誘・捕虜の所属変更は人事ルールで計算し、同勢力内の移動とロードでは体力・忠誠を初期化しません。':'首次登場時，只有來源表的忠為數值且明確對應本局同一勢力時才採該值。其他勢力或來源表「--」的基準值採80，在野為0；目前君主顯示「--」。如有已核實的親緣或信任關係，再依本作任用忠誠基準處理。登用、勸誘與俘虜轉屬依人事規則計算；同勢力移動及讀檔不會重置體力與忠誠。'}</p></section>`;
  }).join('');
 }
 function showPerson(id,{back=showLibrary,fromCity=false,fromList=false,fromTree=false}={}){
@@ -4661,14 +4671,14 @@ async function loadOfficerBiography(section){
 }
 function ageLabel(age){
  const valid=Number.isInteger(age)&&age>=0;
- return `<small data-person-age="${valid?age:''}">${valid?battleText(age+'歲',age+'歳'):'—'}</small>`;
+ return `<small data-person-age="${valid?age:''}">${valid?battleText(age+'歲',age+'歳'):age<0?battleText('尚未出生','未出生'):battleText('未載','不詳')}</small>`;
 }
 function personProfileHead(id,p,mode,record){
  const age=record?.age??(p.birth&&view.game?view.game.year-p.birth:null);
  const short=mode==='pending'||mode==='reference';
- const experience=GameOfficerChoices.experience(record?.experience);
+ const experience=record?GameOfficerChoices.experience(record.experience):battleText('無紀錄','記録なし');
  const abilities=[
-  ['leadership','統率',p.leadership],['martial','武力',p.martial],
+  ['leadership','統率',p.leadership??50],['martial','武力',p.martial],
   ['intellect',battleText('智力','知力'),p.intellect],['politics','政治',p.politics],['charisma','魅力',p.virtue]
  ];
  const ratings=abilities.map(([key,title,value])=>{

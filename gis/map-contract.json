@@ -30,6 +30,7 @@
     "guangxin": "docs/verification/map-564/guangxin.tif",
     "estuary": "docs/verification/estuary",
     "hebei": "docs/verification/river64",
+    "outletTransport": "docs/verification/outlets75/transport.geojson",
     "bohaiChannel": "docs/verification/bohai73/transport.geojson",
     "bohaiTransport": "docs/verification/bohai66/transport.geojson",
     "punjab": "docs/verification/punjab",

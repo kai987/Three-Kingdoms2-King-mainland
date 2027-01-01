@@ -81,6 +81,9 @@ def _parts_for_leg(game, leg, state=None):
     key = (leg['id'], source, target, leg['days'], leg.get('water_days'), leg.get('embark_days'))
     chart = bohai_channel if leg.get('south_channel') else bohai_survey
     coast = (chart.ICE if leg.get('bohai_south') else ice_routes.SEA).get(leg['id'])
+    if leg.get('revised_outlets'):
+        from . import outlet_ice
+        coast = outlet_ice.SEA.get(leg['id'], coast)
     if coast:
         campaign = state if state is not None else getattr(game, 'state', None)
         pool = getattr(campaign, 'extension', {}).get(weather.POOL, {})

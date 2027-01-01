@@ -32,6 +32,7 @@ footer{font-size:14px;border-top:1px solid #c29f58}#key{color:#a3eeee}
 'use strict';
 const $=id=>document.getElementById(id);
 const boxes={'渤海雙汊':[1155,316,57,44],'常山共渡':[1095,344,32,25],'山陽共渡':[1145,426,34,30],'河間港':[1130,344,34,31],'馬韓與州胡':[1394,383,104,125],'目支西南':[1396,437,54,43],'國內城':[1335,251,99,71],
+ '淮水口':[1201,469,44,46],'長江口':[1258,535,44,35],'錢塘江口':[1258,583,59,27],'遼水口':[1276,256,50,54],
  '睢水與淮水':[1127,466,104,60],'廣陵與吳':[1212,515,89,46],'山陰北岸':[1244,568,75,49],'洛陽':[978,412,100,75],
  '遼東灣':[1290,252,100,73],'東萊':[1250,343,99,58],'利漕渠':[1092,392,38,25],'梓潼共渡':[838,535,29,19],'秦嶺與米倉':[856,448,130,116],'武關道':[952,452,132,74],
  '巢湖與濡須口':[1165,522,64,60],'太行與燕山':[1020,291,175,200],
@@ -39,7 +40,7 @@ const boxes={'渤海雙汊':[1155,316,57,44],'常山共渡':[1095,344,32,25],'�
 for(const place of Object.keys(boxes))$('place').add(new Option(place));
 for(const stamp of Object.keys(ShoreOwners))$('epoch').add(new Option(stamp.slice(0,3)+' 年 '+stamp.slice(3)+' 月',stamp));
 $('epoch').value='20810';
-const data=GameSurveyView.bohai(GameGISData);
+const data=GameSurveyView.outlets(GameSurveyView.bohai(GameGISData));
 const shared=GameSurveyView.shareLandings(data.roads,HistoricSurvey.roads);
 const path=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
 const colours=['#c78356','#9c8734','#896abb','#62a952','#689dd2','#b67694'];

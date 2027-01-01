@@ -2,7 +2,8 @@
 'use strict';
 (function(root){
  const cache=new WeakMap();
- const stats=p=>p&&[p.leadership,p.martial_strength??p.martial,p.intellect,p.politics,p.virtue];
+ const stats=p=>p&&[p.leadership??50,p.martial_strength??p.martial,p.intellect,p.politics,p.virtue];
+ const ratingsFor=raw=>raw&&raw[0]==null?[50,...raw.slice(1)]:raw;
  const own=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 
  function graph(data,catalog,game,pending={}){
@@ -46,10 +47,12 @@
    // Born children and generated spouses can exist before receiving an officer slot.
    for(const [id,p] of Object.entries(pending)){
     if(!own(book?.children,id)&&!own(book?.matches,id))continue;
-    if(!slots.has(id))slots.set(id,person(id,{...p,pending:true}));
+    if(!slots.has(id))slots.set(id,person(id,{...p,stats:ratingsFor(p.stats),pending:true}));
    }
   }
-  const fixed=data.people.map(([key,name,gender,ratings,birth])=>{
+  const fixed=data.people.map(([key,name,gender,raw,birth])=>{
+   // A historical entry may not have a matching slot in this scenario.
+   const ratings=ratingsFor(raw);
    if(!game)return person(key,{name,gender,stats:ratings,birth,reference:true,external:key.startsWith('@')});
    const node=people.get(key);
    if(node){node.name??=name;node.gender??=gender;node.stats??=ratings;node.birth=birth;}

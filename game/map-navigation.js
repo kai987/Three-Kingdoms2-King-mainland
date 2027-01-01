@@ -102,7 +102,7 @@
   }
   const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
-  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
+  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict,touchedRealm;
   const now=()=>win.performance.now();
   const layers=batchZoom?root?.GameMapLayers?.mount(svg,()=>{
    if(!destroyed&&lastScale)root.GameMapLandscape?.detail(svg,lastScale);
@@ -174,9 +174,10 @@
    if(e.pointerType!=='touch'&&e.button!==0)return;
    // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
    // the district below the fingertip, but commit only after gesture checks.
-   const pick=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
-    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset:null;
-   touchedDistrict=pick?.districtHit||pick?.district;
+   const pick=e.pointerType==='touch'&&(actions.realm||svg.hasAttribute?.('data-districts'))?
+    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY):null;
+   touchedDistrict=pick?.dataset?.districtHit||pick?.dataset?.district;
+   touchedRealm=actions.realm&&pick?.closest?.('.selectable-realm')?.dataset;
    if(!pointers.size){gestured=false;suppressUntil=0;}
    const current={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,{origin:current,current,last:current,dragging:false});
    if(pointers.size>=2){startPinch();e.preventDefault();}
@@ -212,8 +213,13 @@
   function click(e){
    if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();return;}
    if(e.detail&&e.pointerType==='touch'){
-    const id=touchedDistrict;
-    touchedDistrict=null;
+    const id=touchedDistrict,realm=touchedRealm;
+    touchedDistrict=touchedRealm=null;
+    if(realm&&actions.realm){
+     e.preventDefault();e.stopImmediatePropagation();
+     actions.realm(realm.realmHit||realm.territory,realm.realmTitle);
+     return;
+    }
     if(id&&actions.district&&svg.hasAttribute('data-districts')){
      e.preventDefault();e.stopImmediatePropagation();actions.district(id);
     }else actions.tap?.(e);

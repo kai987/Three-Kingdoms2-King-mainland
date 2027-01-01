@@ -651,11 +651,10 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #stage:has(#district-layer) #realm-areas .realm-rim{stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
 #stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.23}
 #stage:has(#district-layer) .realm-title{font-family:var(--ui);fill:#ffecca;opacity:1;stroke-width:.11em}
-/* Only the opening map accepts taps on land. Leave routes, castle targets
-   and the campaign's separate thematic overlays in their own layers. */
+/* Opening picks and spectator control share the surveyed hit outlines. */
+#world-map:not([data-districts]) .selectable-realm{pointer-events:visiblePainted;cursor:pointer}
+#world-map.dragging .selectable-realm{cursor:grabbing}
 #world-map:has(#district-layer):not([data-districts]){
- & .selectable-realm{pointer-events:visiblePainted;cursor:pointer}
- &.dragging .selectable-realm{cursor:grabbing}
  & #realm-areas .realm-tints :is(.selected-realm,.selected-realm+.realm-bank){
   stroke:#ffeb96;stroke-opacity:1;stroke-width:2.4;filter:brightness(1.45) saturate(1.3)
  }

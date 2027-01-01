@@ -5,6 +5,13 @@ const {graph,layout,load,role}=require('../game/lineage');
 const pid=n=>'san14-candidate-'+String(n).padStart(4,'0');
 const data=GameLineageData;
 const index=graph(data,{},null);
+for(const [key,,,ratings] of data.people){
+ if(!ratings)continue;
+ const stats=index.people.get(key).stats;
+ assert.equal(stats[0],ratings[0]??50);
+ assert.equal(stats.length,5);
+ assert(stats.every(Number.isInteger),key);
+}
 const get=n=>index.people.get(pid(n));
 // Wives retain the same rank label with and without shared children.
 globalThis.GameI18n={locale:'zh-Hant'};

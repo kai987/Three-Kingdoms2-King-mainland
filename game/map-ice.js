@@ -61,7 +61,8 @@
   const active=new Set(),fields=[],drawn=new Set();
   for(const lane of svg.querySelectorAll('[data-water-section],[data-river-reach]')){
    const [key,current,legacy]=surfaces[lane.dataset.waterSection]||[lane.dataset.riverReach,null];
-   const shape=lane.dataset.priorSouth&&legacy?legacy:current;
+   const replay=key==='coast:liao'?lane.dataset.priorOutlets:lane.dataset.priorSouth;
+   const shape=replay&&legacy?legacy:current;
    const grade=weather.ice[key]?.state;
    if(!grade){delete lane.dataset.iceState;continue;}
    lane.dataset.iceState=String(grade);

@@ -335,9 +335,13 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
                        intellect=o.profile.intellect, politics=o.profile.politics, virtue=o.profile.virtue)
                   for o in _envoys(state, city, travelling)]
         if envoys:
-            limits = {key: min(limit, treasures.count(state, city.id) if key=='treasure' else getattr(city, key))
-                      for key in LIMITS for limit, _ in (gift_limits(key, state=state),)}
-            result['cities'].append(dict(id=city.id, envoys=envoys, limits=limits))
+            stock = {key: treasures.count(state, city.id) if key == 'treasure' else getattr(city, key)
+                     for key in LIMITS}
+            limits = {key: min(gift_limits(key, state=state)[0], amount) for key, amount in stock.items()}
+            row = dict(id=city.id, envoys=envoys, limits=limits)
+            if exchange and owner == state.player:
+                row['available'] = stock
+            result['cities'].append(row)
     if council is None:
         by_owner = {}
         for city in state.cities.values():
@@ -379,13 +383,17 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
             target['gift_minimums'] = {key: gift_minimum(key, factor, score, state) for key in LIMITS}
             target['gift_factor'] = factor
         roads = diplomacy_envoys.quotes(game, state, [city['id'] for city in result['cities']], result['targets'])
+    aid_stocks = {} if exchange else None
     if owner == state.player and result['cities']:
         from . import friendly_trade
-        trades = friendly_trade.offers(game, state, owner, [row['id'] for row in result['cities']], by_owner, roads=roads, hostile=hostile)
+        trades = friendly_trade.offers(game, state, owner, [row['id'] for row in result['cities']], by_owner, roads=roads, hostile=hostile,
+                                       aid_stocks=aid_stocks)
         for target in result['targets']:
             if target['id'] in trades:
                 target['trade'] = trades[target['id']]
                 target['actions']['trade'] = True
+    if exchange and result['cities'] and owner == state.player:
+        _forecasts(game, state, owner, result, by_owner, aid_stocks)
     if exchange and result['cities']:
         from . import diplomatic_exchange
         if hostile is None:
@@ -635,21 +643,71 @@ def _request_result(state, owner, target, success):
     return _change_relation(state, owner, target, change if success else -change)
 
 
-def _attack_request_accepted(game, state, ally, target, score):
-    if score >= 100:
-        return True
+def _attack_requests(game, state, ally, targets, score):
+    """One immutable tactical read for all eligible objectives of this ally."""
+    if score >= 100 or not modern(state):
+        return dict.fromkeys(targets, True)
     from .strategic_ai import StrategicAI
 
     strategy = StrategicAI(game, state)
     if not strategy.budget or not command_books.can_spend(state, ally, 'depart'):
-        return False
-    target_city = state.cities[target]
-    required = strategy.attack_requirement(target_city)
-    for source in strategy.attack_approaches(ally).get(target, ()):
-        option = strategy.attack_option(source, target_city)
-        if option and option['survivors'] >= required:
-            return True
-    return False
+        return dict.fromkeys(targets, False)
+    approaches = strategy.attack_approaches(ally)
+    accepted = {}
+    for target in targets:
+        city = state.cities[target]
+        required = strategy.attack_requirement(city)
+        accepted[target] = any(option and option['survivors'] >= required
+                               for option in (strategy.attack_option(s, city) for s in approaches.get(target, ())))
+    return accepted
+
+
+def _attack_request_accepted(game, state, ally, target, score):
+    return _attack_requests(game, state, ally, [target], score)[target]
+
+
+def _forecasts(game, state, owner, result, holdings, aid_stocks):
+    """Player view only. Discard on every command, including same-turn changes."""
+    from . import diplomacy_envoys
+
+    current = modern(state)
+    scores = {r['score'] for r in result['targets'] if r['actions']['return_captives']}
+    for city in result['cities']:
+        if current:
+            city['can_pay_truce'] = state.cities[city['id']].gold >= dynamic.COMPENSATION
+        for envoy in city['envoys']:
+            for score in scores:
+                chances = envoy.setdefault('chances', {}).setdefault(str(score), {})
+                chances['return_captives'] = 100 if can_recover(
+                    score, envoy['intellect'], envoy['virtue'], state=state) else 0
+    aid = {k: r['amount'] for k,r in result['grain_relief'].items() if r['amount']}
+    space = {k: public_granary.room(game, state, state.cities[k]) for k in aid}
+    for row in result['targets']:
+        target, actions = row['id'], row['actions']
+        other = holdings[target]
+        rates = row['rates'] = {k: 100 for k in ('passage','commerce','renounce','truce','trade') if actions.get(k)}
+        if actions.get('truce') and dynamic.truce_receiver(other) is None:
+            rates['truce'] = 0
+        if not current:
+            rates.update(goodwill=100, alliance=100)
+        if actions['goodwill']:
+            if current:
+                row['gift_room'] = {k: sum(diplomacy_envoys._space(state,c,k,game=game) for c in other)
+                                    for k in LIMITS}
+            else:
+                row['gift_room'] = {k: max(100-treasures.count(state,c.id) if k=='treasure'
+                                           else gift_space(game,state,c,k) for c in other) for k in LIMITS}
+        if actions['surrender']:
+            rates['surrender'] = 0 if succession.refuses_diplomatic_surrender(state, target) else 100
+        if actions['request_grain']:
+            stocks = aid_stocks.get(target)
+            if stocks is None:
+                stocks = grain_relief.allied_stocks(game, state, target)
+            rates['request_grain'] = {k: 100 if space[k] >= n and
+                _grain_aid_reason(state, owner, target, n, stocks) == 'accepted' else 0 for k,n in aid.items()}
+        if actions['request_attack']:
+            accepted = _attack_requests(game, state, target, row['attack_cities'], row['score'])
+            rates['request_attack'] = {k: 100 if v else 0 for k,v in accepted.items()}
 
 
 def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=None, intercede=False):

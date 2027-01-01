@@ -320,6 +320,7 @@ def officer_profile(person):
 
 
 def runtime_view(state, person):
+    from . import battle_command
     result = dict(person) if view_transport.encoding() else deepcopy(person)
     result['age'] = age_at(person, month_index(state))
     status = state.extension.get('civil_staff', {}).get('discharges', {}).get(person['id'])
@@ -337,11 +338,12 @@ def runtime_view(state, person):
             weapon_id=officer.weapon_id, armor_id=officer.armor_id,
             chronology=dict(birth_year=chronology.birth_year,
                 service_year=chronology.service_year, death_year=chronology.death_year))
-        if 'leadership' in person['profile']:
-            result['profile']['leadership'] = officer.profile.leadership
+        result['profile']['leadership'] = battle_command.rating(officer)
     else:
+        profile = officer_profile(person)
         result.update(loyalty=None, alive=True, faction_id=None,
-                      profile=dict(person['profile'], politics=officer_profile(person).politics))
+                      profile=dict(person['profile'], politics=profile.politics,
+                                   leadership=battle_command.profile_rating(profile)))
     return result
 
 

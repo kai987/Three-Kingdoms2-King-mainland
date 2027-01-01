@@ -150,8 +150,7 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy [data-negotiation] [data-terms] { display:grid; gap:.65em; margin-block:.7em; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); }
 #strategy .family-arrange :is(label,input,select) { min-width:0; max-width:100%; }
 #strategy [data-terms] small { grid-column:1/-1; }
-#strategy [data-score] { display:block; font-weight:bold; color:#ffbd99; }
-#strategy [data-score].accepted { color:#abebbd; }
+#strategy [data-score] { display:block; font-weight:bold; color:#fff6dc; }
 #strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
 #strategy [data-social] { padding:.55em; border:1px solid #987337; margin-block:.5em; }
 #strategy .bond-arrange { display:flex; flex-wrap:wrap; gap:.65em; align-items:center; margin-block:.5em; }
@@ -244,7 +243,6 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #dialog .exchange-land button.take { background:#abedfa; }
 .exchange-chart output,#deal-guide { display:block; padding:7px 0; line-height:1.5; }
 #exchange-rate { flex:1 1 260px; padding:9px; background:#6d3822; color:#fff6dc; font-variant-numeric:tabular-nums; }
-#exchange-rate.positive { background:#133f34; }
 #dialog .exchange-risk:not([hidden]) { display:flex; align-items:center; gap:8px; padding:9px; color:#73230e; background:#ffe4ba; }
 @media(max-width:600px){
  .exchange-duo { grid-template-columns:minmax(0,1fr); }
@@ -267,3 +265,9 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #dialog .deal-amount button { flex:none; font-size:15px; min-width:60px; min-height:42px; }
 #dialog .exchange-risk.exchange-pool { color:#163b33; background:#efe0bc; }
 #dialog .exchange-duo select { max-width:100%; }
+
+#dialog #diplomacy-chance {
+ margin:.65em 0;padding:.4em .7em;color:#203b30;background:#f8ebc8;
+ border-inline-start:4px solid #84602c;line-height:1.5
+}
+#dialog #diplomacy-chance strong {font-size:1.2em;color:#753218;font-variant-numeric:tabular-nums}

@@ -73,6 +73,16 @@ svg.fire('click',touch(6,400,250));assert.deepEqual(districts,['changsha'],'Pan 
 svg.ownerDocument.elementFromPoint=()=>({dataset:{districtHit:'xinggu'}});
 svg.fire('pointerdown',touch(7,350,250));win.fire('pointerup',touch(7,350,250));
 svg.fire('click',touch(7,346,254));assert.deepEqual(districts,['changsha','xinggu']);
+svg.hasAttribute=()=>false;
+const realms=[];
+nav.actions.realm=(id,title)=>realms.push([id,title]);
+svg.ownerDocument.elementFromPoint=()=>({closest:()=>({dataset:{realmHit:'lujiang'}})});
+svg.fire('pointerdown',touch(8,350,250));win.fire('pointerup',touch(8,350,250));
+svg.fire('click',touch(8,346,254));
+assert.deepEqual(realms,[['lujiang',undefined]]);
+svg.fire('pointerdown',touch(9,350,250));win.fire('pointermove',touch(9,400,250));
+win.fire('pointerup',touch(9,400,250));svg.fire('click',touch(9,400,250));
+assert.equal(realms.length,1);
 nav.zoomBy(1e6);near(nav.snapshot().zoom,4);nav.zoomBy(1e-6);near(nav.snapshot().zoom,1);const final=changes;nav.destroy();svg.fire('wheel',{deltaY:-100});win.fire('pointermove',{clientX:600});assert.equal(changes,final);assert(!svg.captured.size);
 console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed');
 

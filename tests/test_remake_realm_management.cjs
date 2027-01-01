@@ -27,7 +27,7 @@ const api={name:k=>c.names[k],city:id=>id};
 const data=model(v,report,api);
 assert.deepEqual(data.works.map(r=>r.city),['a','c']);
 assert.deepEqual(data.officers.map(r=>r.person),people);
-assert.equal(data.officers[0].leadership,null);
+assert.equal(data.officers[0].leadership,50);
 assert.equal(data.officers[0].appoint,false);
 assert.equal(data.officers[2].appoint,true);
 assert.equal(data.finance[0].arrears,2);assert.equal(data.finance[0].owed,9);

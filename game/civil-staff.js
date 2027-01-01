@@ -24,8 +24,8 @@
  function stat(value){return Number.isInteger(value)&&value>=0?value:'—';}
  function attributes(record,locale='zh-Hant',isRuler=record?.is_ruler===true){
   const p=record?.profile||{},experience=Number.isInteger(record?.experience)&&record.experience>=0&&record.experience<=49999?Math.floor(record.experience/50):'—';
-  const loyalty=isRuler?'--':stat(record?.loyalty);
-  return choose(locale,`${p.leadership==null?'':'統'+stat(p.leadership)+' · '}兵${stat(record?.troops??0)} · 武${stat(p.martial_strength)} · 知${stat(p.intellect)} · ${p.politics==null?'':'政'+stat(p.politics)+' · '}德${stat(p.virtue)} · 忠${loyalty} · 體${stat(record?.health??p.health_max)} · 經${experience}`,`${p.leadership==null?'':'統'+stat(p.leadership)+'・'}兵${stat(record?.troops??0)}・武${stat(p.martial_strength)}・知${stat(p.intellect)}・${p.politics==null?'':'政'+stat(p.politics)+'・'}徳${stat(p.virtue)}・忠${loyalty}・体力${stat(record?.health??p.health_max)}・経${experience}`);
+  const loyalty=isRuler?'--':record?.loyalty==null?choose(locale,'未入仕','未仕官'):stat(record.loyalty);
+  return choose(locale,`統${stat(p.leadership??50)} · 兵${stat(record?.troops??0)} · 武${stat(p.martial_strength)} · 知${stat(p.intellect)} · ${p.politics==null?'':'政'+stat(p.politics)+' · '}德${stat(p.virtue)} · 忠${loyalty} · 體${stat(record?.health??p.health_max)} · 經${experience}`,`統${stat(p.leadership??50)}・兵${stat(record?.troops??0)}・武${stat(p.martial_strength)}・知${stat(p.intellect)}・${p.politics==null?'':'政'+stat(p.politics)+'・'}徳${stat(p.virtue)}・忠${loyalty}・体力${stat(record?.health??p.health_max)}・経${experience}`);
  }
  function summary(view,id,{locale='zh-Hant',cityName=value=>value,bilingual=false}={}){
   if(bilingual)return ['zh-Hant','ja'].map(language=>`<div data-locale-only="${language}" data-l10n-native="${language}">${summary(view,id,{locale:language,cityName})}</div>`).join('');

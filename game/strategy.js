@@ -715,7 +715,7 @@
    status.textContent=t('成功率 ','成功率 ')+(valid?rate:0)+'% · '+lines.join('　')+'　'+(valid?
     t('總分 ','評価 ')+signed(score)+' · '+guide:
      t('請按標示單位輸入可用數量。','利用可能な数量を指定の単位で入力してください。'));
-   status.classList.toggle('accepted',!submit.disabled);
+   status.style.backgroundColor=root.GameExchange.rateColor(valid?rate:0);
   }
   function rebuild(){
    const mode=input(panel,'offer-direction');
@@ -821,7 +821,7 @@
  const matchTitles=['統','武','知','政','魅'];
  function matchValues(game,p){
   const profile=game.officers[p.key]?.profile??p.profile;
-  return matchStats.map(k=>profile?.[k]??null);
+  return matchStats.map(k=>profile?.[k]??(k==='leadership'&&profile?50:null));
  }
  // Match households.abilities: 100 aptitude outcomes × 17 independent offsets.
  // Keep the numerator for sorting. Round only the displayed expectation.
