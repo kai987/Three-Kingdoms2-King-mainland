@@ -42,21 +42,32 @@ class SupplyRouteBatchTests(TestCase):
                    and route_hazards.route_allowed(game.catalog.data, r, r['to'], r['from']))
         a, b = raw['from'], raw['to']
         policy = dict(allow_sea=False, allow_special=True)
-        with patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as price:
+        with (patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as price,
+              patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as native):
+            def count():
+                # Count priced directions on both backends. A full-atlas call
+                # for one sparse query is never allowed.
+                for call in native.call_args_list:
+                    self.assertEqual(call.args[0], 'restore_route_legs')
+                    self.assertEqual(len(call.kwargs['checks']), 1)
+                    self.assertEqual(call.kwargs['routes'], [raw])
+                return price.call_count + native.call_count
             with game._strategy_routes():
                 reference = game._python_route_graph(state)[2](raw, a, b)
+                self.assertEqual(reference[0],route_hazards._python_evaluate_leg(
+                    game.catalog.data, raw, a, b, state.month))
                 inland = logistics._safe_engine(game, policy)
                 roads, _, prepared = inland._python_route_graph(state)
                 self.assertFalse(any(r['mode'] == 'sea' for r in roads))
                 self.assertEqual(prepared(raw, a, b), reference)
-                self.assertEqual(price.call_count, 1)
+                self.assertEqual(count(), 1)
                 self.assertEqual(prepared(raw, b, a)[0]['from'], b)
                 state.month = state.month % 12 + 1
                 inland._python_route_graph(state)[2](raw, a, b)
-                self.assertEqual(price.call_count, 3)
+                self.assertEqual(count(), 3)
             with game._strategy_routes():
                 game._python_route_graph(state)[2](raw, a, b)
-                self.assertEqual(price.call_count, 4)
+                self.assertEqual(count(), 4)
 
     def test_direct_queries_share_adjacency_and_keep_parallel_link_order(self):
         from remake.campaign import Catalog
@@ -218,8 +229,13 @@ class SupplyRouteBatchTests(TestCase):
         pairs = [(SOURCE, TARGET), (TARGET, SOURCE)]
         expected = logistics._safe_engine(game, policy)._python_supply_paths(state, OWNER, pairs)
         with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as batch:
-            game._python_supply_paths(state, OWNER, [(SOURCE, TARGET)])
-            batch.assert_not_called()
+            single = game._python_supply_paths(state, OWNER, [(SOURCE, TARGET)])
+            self.assertEqual(single, {k:v for k,v in expected.items() if k.startswith(SOURCE+':')})
+            batch.assert_called_once()
+            self.assertEqual(batch.call_args.args[0], 'restore_route_legs')
+            self.assertEqual(len(batch.call_args.kwargs['checks']), 1)
+            self.assertEqual(len(batch.call_args.kwargs['routes']), 1)
+            batch.reset_mock()
             game._python_supply_paths(state, OWNER, pairs)
             safe = logistics._safe_engine(game, policy)
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))

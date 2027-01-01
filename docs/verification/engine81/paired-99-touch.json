@@ -1,0 +1,180 @@
+{
+ "mode": "touch",
+ "save": "bdfd4a42103fd7774b80a453792751e708ba8b7f0e3b11a4003351d3e464b7b2",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 99,
+    "ms": 2314.7999999821186,
+    "drawMs": 353.2000000178814,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "6d84e8c2051c62b37aa0d0b872ad8687955320e9775c5370b8583b31b06ac790",
+    "ai": 1346.2000000000032,
+    "viewMs": 180.79999999999785
+   },
+   "candidate": {
+    "turn": 99,
+    "ms": 2068.0999999940395,
+    "drawMs": 150.19999998807907,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "6d84e8c2051c62b37aa0d0b872ad8687955320e9775c5370b8583b31b06ac790",
+    "ai": 1328.800000000001,
+    "viewMs": 178.50000000000142
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 1,
+   "candidate": {
+    "turn": 100,
+    "ms": 1893.5999999940395,
+    "drawMs": 139.69999998807907,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "03b5579cdf9b2c7515ecd7788fb13bc8d39100df34ea1e46950466e3cb6dfe2f",
+    "ai": 1140.8000000000004,
+    "viewMs": 181.89999999999884
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 100,
+    "ms": 2092.699999988079,
+    "drawMs": 315.19999998807907,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "03b5579cdf9b2c7515ecd7788fb13bc8d39100df34ea1e46950466e3cb6dfe2f",
+    "ai": 1083.2000000000014,
+    "viewMs": 207.49999999999957
+   }
+  },
+  {
+   "index": 2,
+   "control": {
+    "turn": 101,
+    "ms": 1785.5999999940395,
+    "drawMs": 286.2000000178814,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "590203932e6871fa1c6e721151d0decef744c0740cf6a9d79fb3c88f001845d1",
+    "ai": 959.8999999999976,
+    "viewMs": 185.5000000000011
+   },
+   "candidate": {
+    "turn": 101,
+    "ms": 1395.0999999940395,
+    "drawMs": 120.09999999403954,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "590203932e6871fa1c6e721151d0decef744c0740cf6a9d79fb3c88f001845d1",
+    "ai": 807.3000000000014,
+    "viewMs": 178.89999999999873
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 3,
+   "candidate": {
+    "turn": 102,
+    "ms": 1717.300000011921,
+    "drawMs": 214.39999997615814,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "64d22c850d2045e07a24ed648b51623107a931af709b14e9fb99c0714925fd20",
+    "ai": 927.900000000001,
+    "viewMs": 179.50000000000088
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 102,
+    "ms": 2043.7999999821186,
+    "drawMs": 426.7000000178814,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "64d22c850d2045e07a24ed648b51623107a931af709b14e9fb99c0714925fd20",
+    "ai": 986.1000000000004,
+    "viewMs": 177.0000000000067
+   }
+  },
+  {
+   "index": 4,
+   "control": {
+    "turn": 103,
+    "ms": 1809.2000000178814,
+    "drawMs": 304,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "44cb39c7dc95ea589d7c8c9f4d73a78e979e0f5b9ab75667a18178cb5d822c53",
+    "ai": 966.8000000000063,
+    "viewMs": 177.29999999999535
+   },
+   "candidate": {
+    "turn": 103,
+    "ms": 1606.4000000059605,
+    "drawMs": 151.40000000596046,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "44cb39c7dc95ea589d7c8c9f4d73a78e979e0f5b9ab75667a18178cb5d822c53",
+    "ai": 957.1000000000005,
+    "viewMs": 178.6999999999992
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 5,
+   "candidate": {
+    "turn": 104,
+    "ms": 1589.300000011921,
+    "drawMs": 176.59999999403954,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "690872a92dd51217ea6a4212d9360b4cc777b2ff1eb8055d046fcc26486b10ba",
+    "ai": 844.4000000000003,
+    "viewMs": 177.49999999999488
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 104,
+    "ms": 1849.2999999821186,
+    "drawMs": 333.80000001192093,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "690872a92dd51217ea6a4212d9360b4cc777b2ff1eb8055d046fcc26486b10ba",
+    "ai": 856.6000000000003,
+    "viewMs": 179.49999999999733
+   }
+  }
+ ],
+ "options": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "isMobile": true,
+  "hasTouch": true,
+  "deviceScaleFactor": 2
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}

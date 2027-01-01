@@ -80,3 +80,24 @@ class EngineBatches(TestCase):
                 self.assertEqual(terrain_march.physical(key, reverse, month),
                                  terrain_march._physical.__wrapped__(key, reverse, month))
         self.assertEqual(terrain_march.physical.cache_info().misses, 6)
+
+    def test_freight_indexes_price_only_visited_inbound_legs(self):
+        base = [roads.Leg(str(i), 'a', k, 'sea' if i else 'land',
+                          Fraction(3), Fraction(2), 0) for i,k in enumerate('bcd')]
+        data = {e.key:dict(land_km=15,sea_km=70,**{'from':'a'}) for e in base}
+        raw = {(e.source,e.key):e for e in base}
+        incoming = {e.target:[e] for e in base}
+        with patch.object(merchandise, 'adjusted', wraps=merchandise.adjusted) as charge:
+            edges = merchandise._FreightEdges(raw, data, 'sea', 5)
+            by_city = merchandise._Inbound(incoming, edges)
+            self.assertIsNone(by_city.get('b'))
+            self.assertIsNone(edges.get(('a','0')))
+            self.assertEqual(charge.call_count, 0)
+            self.assertIs(by_city['c'][0], edges['a','1'])
+            self.assertEqual(charge.call_count, 1)
+            self.assertEqual(list(by_city), ['c','d'])
+            self.assertEqual(list(edges), [('a','1'),('a','2')])
+            self.assertEqual(list(edges.values()), [by_city['c'][0], by_city['d'][0]])
+            self.assertEqual(charge.call_count, 2)
+            winter = merchandise._FreightEdges(raw, data, 'sea', 1)
+            self.assertGreater(winter['a','1'].days, edges['a','1'].days)

@@ -291,10 +291,21 @@ class ReliefTests(TestCase):
         self.assertEqual(control.scans,3)
 
     def test_phase_shared_directed_cost_does_not_share_permissions_or_months(self):
-        from remake import route_hazards
+        from remake import ai_core, route_hazards
         game,s = self.game,self.s
-        with game._strategy_routes(), patch.object(route_hazards,'evaluate_leg',
-                                                   wraps=route_hazards.evaluate_leg) as price:
+        with (game._strategy_routes(),
+              patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as price,
+              patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as native):
+            def check_price(leg, calls):
+                self.assertEqual(leg,route_hazards._python_evaluate_leg(game.catalog.data,*args,s.month))
+                if ai_core.enabled():
+                    self.assertEqual(native.call_count, calls)
+                    self.assertEqual(native.call_args.args[0], 'restore_route_legs')
+                    self.assertEqual(native.call_args.kwargs['checks'], [(0, r['from'], r['to'], s.month)])
+                    price.assert_not_called()
+                else:
+                    self.assertEqual(price.call_count, calls)
+                    native.assert_not_called()
             routes,_,first = game._python_route_graph(s)
             r = next(r for r in routes if not r.get('special') and not r.get('one_way'))
             other = next(t['id'] for t in routes if t is not r)
@@ -307,10 +318,9 @@ class ReliefTests(TestCase):
             self.assertNotIn(other,[t['id'] for t in filtered])
             self.assertIn(r,filtered)
             self.assertEqual(initial,second(*args))
-            self.assertEqual(price.call_count,1)
+            check_price(initial[0], 1)
             s.month=s.month%12+1
-            graph(other)[2](*args)
-            self.assertEqual(price.call_count,2)
+            check_price(graph(other)[2](*args)[0], 2)
 
 
 class PhysicalLegTests(TestCase):

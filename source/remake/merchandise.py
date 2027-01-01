@@ -1,6 +1,7 @@
 """City-to-city shipments. The two halves of a swap settle atomically."""
 from . import grain_rotation
 from collections import defaultdict
+from collections.abc import Mapping
 from fractions import Fraction as F
 from functools import lru_cache
 from math import ceil
@@ -104,6 +105,52 @@ def adjusted(edge,kind,land,sea,wind):
     return edge._replace(days=days)
 
 
+class _FreightEdges(Mapping):
+    def __init__(self, edges, data, kind, month):
+        self.base, self.data, self.kind = edges, data, kind
+        self.wind = 1 if 5 <= month <= 9 else -1
+        self.water = kind in ('both', 'river', 'sea')
+        self.priced = {}
+
+    def allows(self, edge):
+        return not self.water or edge.mode != 'land' and self.kind in ('both', edge.mode)
+
+    def __getitem__(self, key):
+        if key not in self.priced:
+            edge = self.base[key]
+            if not self.allows(edge):
+                raise KeyError(key)
+            raw = self.data[edge.key]
+            wind = self.wind if raw['from'] == edge.source else -self.wind
+            self.priced[key] = adjusted(edge, self.kind, raw['land_km'], raw['sea_km'], wind)
+        return self.priced[key]
+
+    def __iter__(self):
+        return (k for k, e in self.base.items() if self.allows(e))
+
+    def __len__(self):
+        return sum(1 for _ in self) if self.water else len(self.base)
+
+
+class _Inbound(Mapping):
+    def __init__(self, incoming, edges):
+        self.base, self.edges, self.rows = incoming, edges, {}
+
+    def __getitem__(self, target):
+        if target not in self.rows:
+            self.rows[target] = [self.edges[e.source, e.key] for e in self.base.get(target, ())
+                                 if self.edges.allows(e)]
+        if not self.rows[target]:
+            raise KeyError(target)
+        return self.rows[target]
+
+    def __iter__(self):
+        return (k for k, row in self.base.items() if any(self.edges.allows(e) for e in row))
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
 def graph(game,state,owner,good):
     """Within a read pass, reuse rights and directed distances by transport class."""
     kind = profile(good)
@@ -122,16 +169,10 @@ def graph(game,state,owner,good):
     data = memo.get('route_data')
     if data is None:
         data = {e['id']:e for e in game._known_routes(state)}
-    incoming,edges = defaultdict(list),{}
-    for pair,e in base.edges.items():
-        if kind in ('both','sea','river') and (e.mode=='land' or kind not in ('both',e.mode)):
-            continue
-        r = data[e.key]
-        # Seasonal wind changes only sea time, never chart distance.
-        wind = (1 if state.month in (5,6,7,8,9) else -1)*(1 if r['from']==e.source else -1)
-        leg = adjusted(e,kind,r['land_km'],r['sea_km'],wind)
-        incoming[e.target].append(leg)
-        edges[pair]=leg
+    # A reverse search usually visits only a small part of the atlas.
+    # Resolve the very same edge for direct lookups and inbound paths.
+    edges = _FreightEdges(base.edges, data, kind, state.month)
+    incoming = _Inbound(base.inbound, edges)
     memo[physical] = incoming, edges
     memo[key] = roads.Network(owner,incoming,edges,base.transit,base.conflicts,base.refusals,kind)
     return memo[key]

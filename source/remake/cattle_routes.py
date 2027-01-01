@@ -77,26 +77,21 @@ def network(game,state,buyer):
             unsafe.add(state.battle['target'])
             conflicts.add((state.battle['attacker'],state.battle['defender']))
         ports = {route for _,route in blocked_ports(state)}
-        hits = regional_hazards.current(state)
-        routes,closed = [],{}
-        memo['route_data'] = {}
-        trial=game.catalog.data.get('historic_roads')
-        for r in game._known_routes(state):
-            if trial and r['id']=='yinping:shujun:land':
-                closed[r['id']]='passage'
-                continue
-            a,b = r['from'],r['to']
-            if a not in state.cities or b not in state.cities:
-                continue
-            reason = ('battle' if a in unsafe or b in unsafe else 'blockade' if r['id'] in ports
-                      else 'storm' if r['mode']!='land' and any(hits.get(k,{}).get('typhoon') for k in (a,b)) else '')
-            if reason:
-                closed[r['id']] = reason
-                continue
-            memo['route_data'][r['id']] = r
-            for x,y in ((a,b),(b,a)):
-                if route_hazards._python_route_allowed(game.catalog.data,r,x,y):
-                    routes.append(leg(game,r,x,y))
+        storms = frozenset(k for k, hit in regional_hazards.current(state).items() if hit.get('typhoon'))
+        known = game._known_routes(state)
+        phase = getattr(game, '_ai_routes', None)
+        # Same immutable dated atlas during one AI transaction. A battle,
+        # port closure, storm, city change or new route invalidates the map.
+        # Never put conflicts, customs privileges or buyer rights here.
+        cache = phase[1] if phase and phase[0] is game.catalog.data else {}
+        signature = (frozenset(unsafe), frozenset(ports), storms, frozenset(state.cities))
+        physical = cache.get('commercial_routes')
+        if physical is None or physical[0] is not known or physical[1] != signature:
+            routes, closed, data = _physical_routes(game, state, known, unsafe, ports, storms)
+            cache['commercial_routes'] = known, signature, routes, closed, data
+        else:
+            _, _, routes, closed, data = physical
+        memo['route_data'] = data
         memo['physical'] = (routes,closed,conflicts)
     routes,closed,conflicts = memo['physical']
     transit = {buyer}
@@ -116,6 +111,29 @@ def network(game,state,buyer):
     result = Network(buyer,incoming,edges,transit,conflicts,refusals)
     memo['graph',buyer] = result
     return result
+
+
+def _physical_routes(game, state, known, unsafe, ports, storms):
+    routes,closed = [],{}
+    data = {}
+    trial=game.catalog.data.get('historic_roads')
+    for r in known:
+        if trial and r['id']=='yinping:shujun:land':
+            closed[r['id']]='passage'
+            continue
+        a,b = r['from'],r['to']
+        if a not in state.cities or b not in state.cities:
+            continue
+        reason = ('battle' if a in unsafe or b in unsafe else 'blockade' if r['id'] in ports
+                  else 'storm' if r['mode']!='land' and (a in storms or b in storms) else '')
+        if reason:
+            closed[r['id']] = reason
+            continue
+        data[r['id']] = r
+        for x,y in ((a,b),(b,a)):
+            if route_hazards._python_route_allowed(game.catalog.data,r,x,y):
+                routes.append(leg(game,r,x,y))
+    return routes, closed, data
 
 
 def _filter_graph(routes, closed, denied):

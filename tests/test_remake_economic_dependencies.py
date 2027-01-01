@@ -78,6 +78,56 @@ class PlanningTests(TestCase):
                 self.assertEqual(repr(actual), repr(expected))
                 self.assertEqual(actual['wei'].budgets[self.city.id]['stock'], amount)
 
+    def test_compact_report_batches_all_realms_and_preserves_shortage_order(self):
+        from remake import city_economy, military_budget, public_granary
+        game, state = self.game, self.state
+        with patch.object(game, '_ai_routes', None):
+            for amount in (0, 2000):
+                self.city.grain = amount
+                absent = city_economy.absent_troops(game, state)
+                stationed = city_economy.stationed_troops(game, state, absent)
+                batch = military_budget.ReportInputs(game, state, absent, public_granary.headquarters(game,state))
+                with patch.object(economy.ai_core, 'enabled', return_value=False):
+                    reference = {k: economy.plan(game, state, k, stationed=stationed)
+                                 for k in batch.holdings}
+                with patch.object(economy, '_forecast_batch', wraps=economy._forecast_batch) as calls, \
+                     patch.object(economy.ai_core, 'invoke', wraps=economy.ai_core.invoke) as invoke:
+                    actual = economy.report_plans(game, state, batch, stationed, None)
+                self.assertEqual(calls.call_count, 1)
+                size = sum(map(len,batch.holdings.values()))
+                self.assertEqual(len(calls.call_args.args[2]), size)
+                if economy.ai_core.enabled():
+                    requests = [c for c in invoke.call_args_list if c.args[0]=='city_grain_forecasts']
+                    self.assertEqual(len(requests), 1)
+                    self.assertTrue(requests[0].kwargs['report'])
+                    self.assertEqual(len(requests[0].kwargs['cities']), size)
+                for owner, prior in reference.items():
+                    current = actual[owner]
+                    self.assertEqual(current.budgets, prior.budgets)
+                    self.assertEqual(current.summary(state), prior.summary(state))
+                    for key, row in current.cities.items():
+                        nonzero = lambda f: [(d,n) for d,n in f.receipts.items() if n]
+                        self.assertEqual(nonzero(row), nonzero(prior.cities[key]))
+
+    def test_buyer_batch_rechecks_merchant_closures(self):
+        from remake import agriculture, cattle_routes as roads, strategy
+        game, state = self.game, self.state
+        def graph():
+            with agriculture.reading_duty(game,state):
+                return roads.network(game,state,'wei')
+        with patch.object(roads, '_physical_routes', wraps=roads._physical_routes) as builds, \
+             patch.object(strategy, 'blocked_ports', return_value=[]) as ports:
+            first = graph()
+            edge = next(iter(first.edges))
+            self.assertIn(edge, graph().edges)
+            self.assertEqual(builds.call_count, 1)
+            ports.return_value = [('wei',edge[1])]
+            self.assertNotIn(edge, graph().edges)
+            self.assertEqual(builds.call_count, 2)
+            ports.return_value = []
+            self.assertIn(edge, graph().edges)
+            self.assertEqual(builds.call_count, 3)
+
     def test_phase_prices_are_borrowed_until_enrichment_and_results_are_private(self):
         from remake import military_budget
         budgets = military_budget.budgets
