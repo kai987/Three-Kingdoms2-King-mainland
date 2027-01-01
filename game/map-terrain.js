@@ -80,13 +80,25 @@
    };
    candidate.src=asset;
   }
+  let demanded=!root?.GameMapChronology;
   function reconnect(){
+   if(!demanded)return;
    retryCount=0;
    load();
   }
   // The renderers resolve before inserting SVG markup. Setting the fallback
   // href first would initiate a request even if it were replaced before paint.
-  const controller={ready,refresh,resolve:background=>background===source?(active?asset:fallback):background,
+  // The active GIS board never uses the legacy 4x plate. Load it on
+  // first request from a legacy map, event or explicit readiness check.
+  function demand(){
+   if(!demanded){demanded=true;load();}
+  }
+  const controller={get ready(){demand();return ready;},refresh,
+   resolve(background){
+    if(background!==source)return background;
+    demand();
+    return active?asset:fallback;
+   },
    get active(){return active;},destroy(){
    if(destroyed)return;
    destroyed=true;active=false;
@@ -99,7 +111,7 @@
   // Until decoding succeeds the original map and recolor stay together. A
   // missing/corrupt asset therefore retains a complete, usable old map.
   network?.addEventListener('online',reconnect);
-  load();
+  if(demanded)load();
   return controller;
  }
  const api={version:VERSION,SOURCE,ASSET,install};

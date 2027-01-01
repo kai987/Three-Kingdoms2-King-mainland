@@ -80,6 +80,15 @@ async function closeDialog(page){
  if(await tooltip.isVisible()){await page.keyboard.press('Escape');await expect(tooltip).toBeHidden();}
  await page.keyboard.press('Escape');await expect(page.locator('#dialog')).not.toBeVisible();
 }
+async function deliveredArt(page,key){
+ const data=await page.evaluate(()=>document.querySelector('script[data-art]')?.dataset.art);
+ if(!data)return new URL(key,page.url());
+ const {origin,groups}=JSON.parse(data);
+ const group=Object.keys(groups).find(group=>key.startsWith('assets/'+group+'/'));
+ expect(origin).toBe('https://tk2-art-cdn-v1.kai987.workers.dev');
+ expect(groups[group]).toMatch(/^[0-9a-f]{64}$/);
+ return new URL('/v1/'+groups[group]+'/'+key,origin);
+}
 async function assertEventScene(page,modal,id){
  const scene=modal.locator(`img.event-scene[data-event-scene="${id}"]`);
  await expect(scene).toBeVisible();await expect(modal.locator('.event-map')).toHaveCount(0);
@@ -87,7 +96,7 @@ async function assertEventScene(page,modal,id){
  const size=[2172,724];
  await expect.poll(()=>scene.evaluate(node=>node.complete?[node.naturalWidth,node.naturalHeight]:[])).toEqual(size);
  const actual=new URL(await scene.getAttribute('src'),page.url());
- const expected=new URL(`assets/event-scenes/${id}.webp`,page.url());
+ const expected=await deliveredArt(page,`assets/event-scenes/${id}.webp`);
  expect(actual.origin).toBe(expected.origin);expect(actual.pathname).toBe(expected.pathname);
  return actual.pathname;
 }
@@ -478,6 +487,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
     coordinates:[...city.querySelectorAll('use')].map(sprite=>({x:sprite.getAttribute('x'),y:sprite.getAttribute('y')}))
    })).sort((a,b)=>a.id.localeCompare(b.id))
   });
+  await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.ready)).toBe(true);
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
   const painted=actualGeography.terrain.map(row=>row.href);
@@ -564,7 +574,7 @@ test('recovery callback waits for title Start',async({page},testInfo)=>{
  // A three-character callback is invalid in the real local parser (<8).
  // It fails before creating a recovery SDK client; no provider is mocked,
  // no valid authorization code is supplied, and no account write is attempted.
- const requests=[];page.on('request',request=>requests.push({url:request.url(),method:request.method()}));
+ const requests=[];page.on('request',request=>requests.push({url:request.url(),method:request.method(),request}));
  await page.goto('./?code=bad');await expect(page).toHaveTitle('三國·大陸戰役');
  await waitForEnabled(page,'#begin',180_000);
  await expect.poll(()=>page.evaluate(()=>typeof appInitialized!=='undefined'&&appInitialized)).toBe(true);
@@ -586,7 +596,21 @@ test('recovery callback waits for title Start',async({page},testInfo)=>{
  await expect(page.locator('#allocate')).toHaveCount(0);expect(await readOpening()).toEqual(before);
  const origin=new URL(page.url()).origin;
  expect(requests.filter(request=>{const url=new URL(request.url);return url.hostname.endsWith('.supabase.co')&&url.pathname.startsWith('/auth/v1/');})).toEqual([]);
- expect(requests.filter(request=>new URL(request.url).origin!==origin)).toEqual([]);
+ // The CDN may serve an opening cover or ruler, never a callback URL,
+ // auth request, arbitrary path, referrer, query parameter or session.
+ const external=requests.filter(r=>new URL(r.url).origin!==origin);
+ if(external.length){
+  const inventory=await page.evaluate(async()=>await (await fetch('./runtime/art.json')).json());
+  for(const {url,method,request} of external){
+   const key=new URL(url).pathname.split('/').slice(3).join('/');
+   expect(method).toBe('GET');
+   expect(key).toMatch(/^assets\/(?:court\/rulers|loading\/history\/4k)\/[\w-]+\.webp$/);
+   expect(Object.hasOwn(inventory.files,key)).toBe(true);
+   expect(url).toBe((await deliveredArt(page,key)).href);
+   const headers=await request.allHeaders();
+   for(const name of ['authorization','cookie','referer'])expect(headers[name]).toBeUndefined();
+  }
+ }
  expect(requests.filter(request=>!['GET','HEAD'].includes(request.method))).toEqual([]);
  expect(errors.get(page)).toEqual([]);
 });
@@ -3636,7 +3660,7 @@ async function expectPortraitVariant(page,image,personId,thumbnail=false){
  const [side,native]=await page.evaluate(id=>[window.CourtRulers[id],window.OfficerPaintings[id]],personId);
  if(side)expect(side).toBe(1080);
  const relative=(side?'assets/court/rulers/':'assets/officers/')+personId+'.webp';
- const path=new URL(relative,page.url()).pathname;
+ const path=(await deliveredArt(page,relative)).pathname;
  const size=[side||native,side||native];
  expect(size[0]).toBeGreaterThanOrEqual(160);
  expect(await image.evaluate(node=>node.hasAttribute('data-face-crop'))).toBe(thumbnail);
@@ -5204,13 +5228,21 @@ test('published event backdrops decode from the verified web build',async({page}
  const result=await page.evaluate(async({all,updates})=>{
   const response=await fetch('./runtime/build.json');
   if(!response.ok)throw Error('Missing release manifest');
-  const {files}=await response.json();
+  let {files}=await response.json(),base=location.href;
+  if(files['runtime/art.json']){
+   const data=await (await fetch('./runtime/art.json')).arrayBuffer();
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+   if(digest!==files['runtime/art.json'].sha256)throw Error('Invalid artwork inventory');
+   const art=JSON.parse(new TextDecoder().decode(data)),stamp=art.groups['event-scenes'];
+   if(art.origin!=='https://tk2-art-cdn-v1.kai987.workers.dev'||!/^[a-f0-9]{64}$/.test(stamp))throw Error('Invalid scene origin');
+   files=art.files;base=art.origin+'/v1/'+stamp+'/';
+  }
   const paths=all||!updates.length?Object.keys(files).filter(path=>path.startsWith('assets/event-scenes/')):updates;
   const sizes=[];
   for(let start=0;start<paths.length;start+=8){
    sizes.push(...await Promise.all(paths.slice(start,start+8).map(async path=>{
     if(!Object.hasOwn(files,path))throw Error('Event backdrop absent from manifest '+path);
-    const image=new Image();image.src=new URL(path,location.href).href;
+    const image=new Image();image.crossOrigin="anonymous";image.src=new URL(path,base).href;
     await image.decode();
     return [path,image.naturalWidth,image.naturalHeight];
    })));

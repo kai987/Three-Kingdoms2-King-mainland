@@ -1,0 +1,31 @@
+map-426 3370 2047216698
+event-scenes 259 170238060
+officers 1183 93868408
+frontier 2368 65787102
+court/rulers 155 71978606
+map-detail 52 126230072
+loading/history/4k 205 250468288
+Pages 3146486404 321712256 reduction % 89.776
+CDN 7592 2825787234 retries 2
+cold 2560 base 68663904 4645.3 4936.7
+cold 2560 optimized 57297368 4605.5 4944.7
+cold 440 base 67345896 4601.8 4853.5
+cold 440 optimized 55979360 4612.5 4873.3
+limited 2560 base 51641929 12986.2 13334.7
+limited 2560 optimized 40281770 11343.8 11622
+limited 440 base 51634453 12917.5 13171.6
+limited 440 optimized 40267946 11288 11526.3
+Drag 1440 60.0 16.7 task delta % -0.87
+Drag 390 60.0 16.7 task delta % -1.4
+Drag 402 60.01 16.7 task delta % 0.45
+Drag 440 60.0 16.7 task delta % -0.84
+Drag 1920 60.0 16.7 task delta % 6.33
+Drag 2560 60.0 16.8 task delta % -0.93
+Drag 3840 60.0 16.7 task delta % -1.22
+Settle 1 pan 85.2 84.3
+Settle 1 wheel 186.9 154.4
+Settle 5 pan 182.9 182.8
+Settle 5 pinch 272.3 272.8
+Cache 2560 74 entries
+Cache 440 71 entries
+Cache 402 0 entries

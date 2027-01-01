@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a self-contained GitHub Pages game without rebuilding its catalogs.
+"""Build a self-contained or CDN-backed GitHub Pages game without rebuilding its catalogs.
 
 Install the pinned core first: npm ci --prefix tools/web-runtime --ignore-scripts
 Then: python3 -B game/build_web.py [--output build/web]
@@ -288,7 +288,7 @@ def rewrite_html(raw, assets=None):
     return html.encode('utf-8')
 
 
-def publish_map_tiles(assets):
+def publish_map_tiles(assets, delivery=None):
     """Share identical seasons of a single grid cell after source verification.
 
     Keep the data-gis stamp over the complete logical set. The cache worker
@@ -316,7 +316,10 @@ def publish_map_tiles(assets):
     stamp = re.search(r' data-gis="([a-f0-9]{64})"', html)
     if not stamp or html.count(' data-gis="') != 1:
         raise ValueError('GIS asset stamp missing or ambiguous')
-    inventory = json_bytes(dict(version=stamp[1], files=files)).strip()
+    routing = {}
+    if delivery:
+        routing['remote'] = delivery['origin'] + '/v1/' + delivery['groups']['map-426'] + '/' + prefix
+    inventory = json_bytes(dict(version=stamp[1], files=files, **routing)).strip()
     template = safe_read(HERE, 'map-cache-sw.js')
     token = b'/* MAP_INVENTORY */null'
     if template.count(token) != 1:
@@ -328,6 +331,54 @@ def publish_map_tiles(assets):
     assets['map-cache-sw.js'] = worker
     for key in aliases:
         del assets[prefix + key]
+
+
+ART_GROUPS = ('map-426', 'event-scenes', 'officers', 'frontier', 'court/rulers',
+              'map-detail', 'loading/history/4k')
+
+
+def publish_art(assets, delivery):
+    """Fail closed if an asset group differs from the reviewed R2 publication."""
+    origin = delivery['origin']
+    if origin != 'https://tk2-art-cdn-v1.kai987.workers.dev' or set(delivery['groups']) != set(ART_GROUPS):
+        raise ValueError('Unexpected artwork endpoint or collection')
+    files = {}
+    for group in ART_GROUPS:
+        prefix = 'assets/' + group + '/'
+        rows = []
+        for key in sorted(name for name in assets if name.startswith(prefix)):
+            if group == 'map-426' and not re.fullmatch(
+                    r'(?:d4/|d6/|mid/|d12/)?(?:spring/|summer/|winter/)?(?:eqc--?\d+--?\d+|world|expanded)\.webp',
+                    key[len(prefix):]):
+                continue  # keep the small opening atlases and city sprites on Pages
+            if not re.fullmatch(r'assets/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.webp', key):
+                raise ValueError('Unexpected artwork file: ' + key)
+            raw = assets[key]
+            digest = sha256(raw)
+            files[key] = dict(sha256=digest, bytes=len(raw))
+            rows.append(f'{key} {digest}\n')
+        if not rows or sha256(''.join(rows).encode()) != delivery['groups'][group]:
+            raise ValueError('Upload and verify updated CDN artwork before publishing: ' + group)
+    data = escape(json_bytes(delivery).decode().strip(), quote=True)
+    page = assets['index.html'].decode()
+    if page.count('<script src="paths.js?') != 1:
+        raise ValueError('Missing artwork router')
+    page = page.replace('<script src="paths.js?', f'<script data-art="{data}" src="paths.js?', 1)
+    page = page.replace('<head>', '<head>\n  <meta name="referrer" content="no-referrer">', 1)
+    # Start the game Worker in parallel with styles and the remaining
+    # deferred scripts. Preserve the order and integrity of both entries.
+    bootstrap = re.findall(r'<script [^>]*src="(?:paths|browser-engine)\.js\?[^>]+></script>', page)
+    if (len(bootstrap) != 2 or 'src="paths.js?' not in bootstrap[0]
+            or '  <link ' not in page or '<head>' not in page):
+        raise ValueError('Missing browser engine bootstrap')
+    for tag in bootstrap:
+        page = page.replace(tag, '', 1)
+    tags = '\n  '.join(tag.replace(' defer>', '>') for tag in bootstrap)
+    page = page.replace('  <link ', '  ' + tags + '\n  <link ', 1)
+    assets['index.html'] = page.encode()
+    assets['runtime/art.json'] = json_bytes(dict(**delivery, files=files))
+    for key in files:
+        del assets[key]
 
 
 def rewrite_css(raw, name):
@@ -434,7 +485,7 @@ def write_cloud_config(output):
     put(output, 'cloud-config.json', json_bytes(config))
 
 
-def build(output):
+def build(output, *, cdn=False):
     output = Path(output)
     if output.is_symlink():
         raise ValueError('Output cannot be a symlink')
@@ -472,7 +523,10 @@ def build(output):
         verify_extent(assets)
         verify_canal_art(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
-        publish_map_tiles(assets)
+        delivery = json.loads(safe_read(HERE, 'config/art-delivery.json')) if cdn else None
+        publish_map_tiles(assets, delivery)
+        if delivery:
+            publish_art(assets, delivery)
         for name, raw in assets.items():
             put(staging, name, raw)
         commit = os.environ.get('GITHUB_SHA') or subprocess.check_output(
@@ -507,8 +561,9 @@ def build(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', '--out', type=Path, default=ROOT / 'build/web')
+    parser.add_argument('--cdn', action='store_true', help='use the verified public artwork release')
     args = parser.parse_args()
-    result = build(args.output)
+    result = build(args.output, cdn=args.cdn)
     print(json.dumps({'output': str(args.output.resolve()), 'files': len(result['files']),
                       'bytes': sum(row['bytes'] for row in result['files'].values()),
                       'commit': result['commit'], 'content_sha256': result['content_sha256']}))

@@ -561,6 +561,7 @@ jobs:
             /art/map-400-forts/
             /art/map-western-range-*/
             /tools/ci/
+            /tools/cdn72/
             /tools/web-runtime/
             /tests/browser_engine_smoke.mjs
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -575,7 +576,9 @@ jobs:
       - name: Build the candidate once and retain its identity
         id: identity
         run: |
-          python -B game/build_web.py --output build/web
+          python -B game/build_web.py --cdn --output build/web
+          node tools/cdn72/check-routes.cjs build/web
+          node tools/cdn72/test-edge.mjs
           content=$(python -B tools/ci/gate.py artifact --root build/web --head "$GITHUB_SHA")
           printf 'content_sha256=%s\n' "$content" >> "$GITHUB_OUTPUT"
       # Check parity directly on each fresh build when reusing a full matrix.

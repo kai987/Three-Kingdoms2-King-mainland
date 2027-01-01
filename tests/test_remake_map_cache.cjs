@@ -5,7 +5,8 @@ const {webcrypto,createHash}=require('node:crypto');
 const scope='https://example.org/game/',prefix=scope+'assets/map-426/';
 const file='d4/spring/eqc--2-0.webp',version='a'.repeat(64),url=prefix+file+'?v='+version;
 const digest=createHash('sha256').update('plate').digest('hex');
-const inventory={version,files:{[file]:[digest,5]}};
+const remote='https://cdn.example.org/v1/'+digest+'/assets/map-426/';
+const inventory={version,remote,files:{[file]:[digest,5]}};
 const source=fs.readFileSync('game/map-cache-sw.js','utf8').replace('/* MAP_INVENTORY */null',JSON.stringify(inventory));
 const listeners={},storage=new Map();
 let body='plate',fetches=0,unavailable=false,full=false,policy='public';
@@ -19,10 +20,14 @@ vm.runInNewContext(source,{
  self:{registration:{scope},addEventListener:(name,f)=>{listeners[name]=f}},
  URL,Response,crypto:webcrypto,
  caches:{open:async name=>{assert.ok(name.endsWith(scope));if(unavailable)throw Error('No storage');return cache}},
- fetch:async req=>{
+ fetch:async (req,opts)=>{
+  if(typeof req==='string'){
+   assert.equal(req,remote+file+'?v='+version);
+   assert.equal(opts.mode,'cors');assert.equal(opts.credentials,'omit');assert.equal(opts.referrerPolicy,'no-referrer');
+  }
   fetches++;const response=new Response(body,{headers:{'Content-Type':'image/webp','Cache-Control':policy}});
   const clone=response.clone.bind(response);
-  response.clone=()=>Object.defineProperty(clone(),'type',{value:'basic'});
+  response.clone=()=>Object.defineProperty(clone(),'type',{value:opts?'cors':'basic'});
   return response;
  }
 });
@@ -53,5 +58,11 @@ function load(at=url,props={}){
  storage.clear();
  for(let i=0;i<160;i++)storage.set(prefix+i+'?bytes=2',new Response('x'));
  await load();assert.equal(storage.size,160);assert.ok(!storage.has(prefix+'0?bytes=2'));
+ storage.clear();
+ const cdn=remote+file+'?v='+version,n=fetches;
+ assert.equal(load(cdn.replace(digest,version)),null);
+ assert.equal(load(cdn.replace('cdn.example','other.example')),null);
+ assert.equal(await load(cdn),'plate');assert.equal(storage.size,1);
+ assert.equal(await load(),'plate');assert.equal(fetches,n+1,'same content from both hosts shares one digest');
  console.log('Map storage: scoped GET, shared fetch, independent streams, digest validation, quotas, private responses and eviction passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

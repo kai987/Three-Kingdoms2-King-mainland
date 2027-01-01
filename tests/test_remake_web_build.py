@@ -346,6 +346,32 @@ class SoldierCombatStaticBoundaries(unittest.TestCase):
 
 
 class WebBuildBoundaries(unittest.TestCase):
+    def test_independent_art_inventory_is_closed_and_reproducible(self):
+        origin = 'https://tk2-art-cdn-v1.kai987.workers.dev'
+        delivery = dict(origin=origin, groups={})
+        assets = {'index.html': b'<head>  <link rel="stylesheet"><script src="paths.js?v=x" defer></script>'
+                                b'<script src="browser-engine.js?v=y" defer></script></head>',
+                  'assets/map-426/atlas1/world.webp': b'preview'}
+        for group in WEB.ART_GROUPS:
+            key = f'assets/{group}/world.webp'
+            assets[key] = group.encode()
+            delivery['groups'][group] = WEB.sha256(f'{key} {WEB.sha256(assets[key])}\n'.encode())
+        changed = dict(assets, **{'assets/officers/world.webp': b'changed'})
+        with self.assertRaisesRegex(ValueError, 'Upload'):
+            WEB.publish_art(changed, delivery)
+        self.assertEqual(set(assets), set(changed))
+        with self.assertRaisesRegex(ValueError, 'endpoint'):
+            WEB.publish_art(assets, dict(delivery, origin='https://example.org'))
+        WEB.publish_art(assets, delivery)
+        files = json.loads(assets['runtime/art.json'])['files']
+        self.assertEqual(len(files), len(WEB.ART_GROUPS))
+        self.assertEqual(set(assets), {'assets/map-426/atlas1/world.webp', 'index.html', 'runtime/art.json'})
+        self.assertEqual(files['assets/officers/world.webp']['sha256'], WEB.sha256(b'officers'))
+        html = assets['index.html']
+        self.assertLess(html.index(b'paths.js'), html.index(b'browser-engine.js'))
+        self.assertLess(html.index(b'browser-engine.js'), html.index(b'<link'))
+        self.assertIn(b'no-referrer', html)
+
     def test_project_paths_are_relative_without_changing_external_urls(self):
         html = WEB.rewrite_html(b'<link href="/style.css">\n  <script src="/app.js" defer></script><a href="https://example.com/">link</a>')
         self.assertIn(b'href="style.css?v=', html)
