@@ -1,0 +1,20 @@
+{
+  "before": {
+    "files": 8923,
+    "bytes": 3146955576,
+    "commit": "acd27f0cd24091e7b1e06c92305900ce8134afe5",
+    "content_sha256": "97bba5ba23e8761be8a8707c783e08741f1109e15656c5d0ff24bad34f35b85f"
+  },
+  "first": {
+    "files": 8923,
+    "bytes": 3146958579,
+    "commit": "acd27f0cd24091e7b1e06c92305900ce8134afe5",
+    "content_sha256": "574f4cf6ce60f5a3ff2528a74ff0ee1b74806728441e4f8d15dae46b02af7198"
+  },
+  "after": {
+    "files": 8923,
+    "bytes": 3146959030,
+    "commit": "acd27f0cd24091e7b1e06c92305900ce8134afe5",
+    "content_sha256": "2c5f774f1d99cda63ac838ea8df878603475571e30c3b9b3921821c791e46fef"
+  }
+}

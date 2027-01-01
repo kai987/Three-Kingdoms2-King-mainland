@@ -99,6 +99,10 @@
       "source": "af59e0875ff80cf51df578c0b72a9c944e350a5be18a54cb2e835b561ce338b3",
       "output": "d744e91c6cb9281b0bcb99dcefc010e033cd69059c5b0479560f2d5268946e52"
     },
+    "child-birth": {
+      "source": "9cf7de7a24e8ed37b46db80266b69c92164a2b91cc7105a849ba5913f292a152",
+      "output": "53fbc993436b49001c4e8e6dfab77a62f80d822c9290014a0cde7cea3dcb7d31"
+    },
     "chronicle-chibi": {
       "source": "30faaea6f62842b225e0ce55a5c161fd7fffaa16999c3bbc1beb626df6ce5c78",
       "output": "34e80c7c7f294096a17ea2043c1427003959be257bed78104b7ac8f7eadc5615",
@@ -132,32 +136,32 @@
       "coverSHA256": "1a6a04c5c327218745102d6c1dac98c6e0eef49f74a514c396560a9684c9b537"
     },
     "city-captured": {
-      "source": "82a974906807d207fba008623c973cd1b6666202321901c5ccbfce28f8d303d1",
-      "output": "c0d1aff6bf7052094644c3ef71630a6f9061c80a8437b3da39d77e6d71308e72"
+      "source": "c8dfcef8f6cc544dc7e8e979d9a475878c3c2a0d6366406b97d9778b8ce2b332",
+      "output": "d7a6dc00844d02dc0b6cab94ae4abc202dbceec858a7e3f5be0e2ab66cd6993a"
     },
     "city-developed": {
-      "source": "e0210795417a7bec1db8cec76194b3761c93fe3e7e37f596a85cde0e10291aa4",
-      "output": "48dade3b007fb9adae3a9af0e931825c5513a2db403e71d4799f5965601f816f"
+      "source": "b0a445eaa3b77ac3a64c3b2a83b6f599ecbcbdd6aeb613cb2c54165bb241a207",
+      "output": "cc48959970e4b2c403336a955f92b8e4b455080201856c1d5250cd12c1fb77ec"
     },
     "city-founded": {
       "source": "02d69ff5fbcb79620256983e1bfa88662743e9d3a1c68b647092bff8351a1e57",
       "output": "b065de7ee708554e4f77b9758a9a9c6cbda188a907402faeb0fc7a5dc3853821"
     },
     "city-harvest": {
-      "source": "53cab8f5024cc7e594e29f0c518a1a08a8ecea984a4ac75b5a598729c3954cf2",
-      "output": "d1faba5f51f13fe2acf7fc757f93c1167a9455aac4c822923570a9be978b3697"
+      "source": "5545b3b30a70caf8e0b37246a63369c7cfa2bd64f9decd2b8e55575a15310af7",
+      "output": "5ad4d2d3ec7a904efe08d0936f55bcf74f183f91c437ee0b633d9c94bebacd0c"
     },
     "city-renamed": {
-      "source": "2358abaf262986eb2b236ea3f10f16a61bec0b29ecf43e79a94c765f90bad990",
-      "output": "13c6f3b21900938f0504a85f1fa3226fd7fcefa944f15ed932c2d4c13cfeacc9"
+      "source": "97d765690207ade5af6734684552cb850f685f24f90e7c7d5b66acea656163a8",
+      "output": "47da535f8bff375c490323641defbc84e3b794018015ac1dac81ec31f246ef42"
     },
     "city-upgraded": {
-      "source": "aa3f0a1a837cffd58eef1dc5a85cc9252f1f0d8aedb6dd9d800c76d111cc26d5",
-      "output": "ed925e2d931a2aec2d18fe73e558325c698f1703ff0ddb5ba35aadf19423a5a6"
+      "source": "71e59aa6c07c9a21e8b20b64c9ab00540233893fe9dea3725c33ef2fbe45ba42",
+      "output": "99194ca4568b5f2ba44772ed871ddfce8667f4af41ce018740c4918fa2901548"
     },
     "civil-unrest": {
-      "source": "1556e1d38436ff67f346a3899d17956ecbb46a61d9a88c1b453fb30dd561ecf0",
-      "output": "1305e974a019880550c4575fda49d28edfe11f2c6c96613df75922b6e77114d0"
+      "source": "575b3de07944d69abc96a02a409f9fcb4e5af0157beb53f2f0e645acccb51bd8",
+      "output": "02c0b9963a3fb704905b631d07d679c67a58fb684fbb903b15356c811a1b6484"
     },
     "court-decision": {
       "source": "531df859328fdde2170c5d727875840b791623ca6162f453a013018636589d9a",
@@ -176,8 +180,8 @@
       "output": "6bf0068e05361d2eb3c337ca0f16b97a0af6aa0dc88091fd999c099f3edbe602"
     },
     "domestic-report": {
-      "source": "0aabeed12d1a00f5eb8c169d12a4dc3fef4f64a103a3f518f32cb6491d49af90",
-      "output": "87f87c647cea277cc9aa88ed15203d11efe0449fb85ba23cbb2e5b1f818b96e1"
+      "source": "f0d47b2fbe82e647a8d0513959e992424484de1bccd6fcc3752c1b88bc5631e3",
+      "output": "1971dba96d7fa681f833d168f5240c5c388153dfdcf5107642c10351b8e577f6"
     },
     "drought": {
       "source": "9cd01016b649520b65dba530ea7bb9dc444be64c28348ff46f9f71237771003e",
@@ -200,28 +204,28 @@
       "output": "3c92d17582fbddd35652dc22f0acbcb13a366dabd41f1dd2cf420624cbe846ac"
     },
     "equipment-acquired": {
-      "source": "e5655ef17faa53d90135cd72eea3845fb3be80816a5ffcde5131a7913de62b0e",
-      "output": "3ebd30145e8ddb8d22f117402a67ea714fab9e730db5984aa882439a89e59326"
+      "source": "a4a49b4845b3ffa880eaa92050bfdcd12d5db8911d3ce9e77fceb1b43d96af0d",
+      "output": "82b75ec724d63beb8e84349d9b5f1db8b804515dafff014d26ede9c06a3e3e4d"
     },
     "equipment-bought": {
-      "source": "0824e9973be957b43301c97925f9cc1c8a4487b592180938091dfd35250d5d30",
-      "output": "36298666611b089deda49a94b58cbdde5971e3c6c59b3ce7579e938d6509c034"
+      "source": "692fa19824fb32291d7e6ea39c2230cc606d9744e7bf458ee5dc04a115c80224",
+      "output": "ad645bd050f8143f69b4a24ca9d1fc707eeacc454eb4b4f2f8df30448ce15902"
     },
     "faction-coup": {
       "source": "e339d813cff4196f3902a94e52c795aaa734ad4d5852bb7b9e13159a6eda792b",
       "output": "b48b5b63e28202f04dfb8cea3076945a6caab8aeefd093ea9542b79d3314d211"
     },
     "faction-coup-skipped": {
-      "source": "abf3bcac8e1aac9f91e029a8ee18b229ebe173bd29a4cc29ff7339ad034fe772",
-      "output": "5695a2694af928e5dd1c49ddb1321396e6f66b96ea95c50b9ec10916bda4d611"
+      "source": "a3f9b418196be05ceac2bedc3b0689d86738809f69bf61ecbbaa04f13b0a09e9",
+      "output": "10763d04e19cbafb75fd56c657069ef596a6bbff412b417c2e1951b85935c7e7"
     },
     "faction-ended": {
-      "source": "2047beef384f3d245d1b8de9e782d784478473721c2729dafb4791cf32ced07e",
-      "output": "b558d9d9a5234e8047d22b7b42360dd28b8d3e1ca134e341c55dec3631b16ccd"
+      "source": "9e77dd717c7e668c613c5a89bbe1ea99169cccfeb537e5aa568a4a8b4ca6d604",
+      "output": "e7f9cf6f2be1f2127b14f28843b25cc6dc264efcd3063ebdd1143c78fcb57cf6"
     },
     "faction-founded": {
-      "source": "62026565a70aaa39d270bc1b5cdcf4a02d1d543a4efbbf212e4b79ce51de3679",
-      "output": "2182f69057126f9de04c9b230e499f08d7da11942bb5f6a0b280fab95ee4120e"
+      "source": "71e7f01c58f79e4ca1466e29b507fc09bc5d758855892c0f2eba70021065845f",
+      "output": "d2d18b06bc1e647a78b79e8015c881a6a9317589d57bd35b536f87e43dc51076"
     },
     "faction-founding-skipped": {
       "source": "13007cf1ca0f51eac1608ea7e7855d7ca1bd51add5644459acbbc232e9a13a4b",
@@ -236,12 +240,12 @@
       "output": "6404dac6405f179cb28da0ce19e5cd13d5a407d957e1d35c7c1afec7fbc8abc7"
     },
     "governor-assigned": {
-      "source": "fb2bc052c17217da0f9d041d4888b0ee66dbc9a61c93d0655ac75f92d6be5b52",
-      "output": "6a77761d87f149d1942f760e7e29f8836053867272e26637ff8dd6a55acb3c5c"
+      "source": "e7afdc37b413b858ef70834adf35999229b67bcf0b7544c3e9c9308a89c03101",
+      "output": "4454b732ff6923b99d2c8a1d589ffcb0cc961f7a9ca94a004b95cd902b246217"
     },
     "grain-traded": {
-      "source": "ba22db15f671966b8a671dab6dfdc57ae04eb405405ff402b03c2e2c7362a2d7",
-      "output": "6f2bde5231525dc143e617e9cbe1dcc87829806112636bb1b58c98038be0ec14"
+      "source": "44e45b4553239ddb165b18c677796b3af6d03c986d3984e8f6773baf9b5046b4",
+      "output": "ba45490dbfbf825f11e42ea007c8a81f19fc4982bb8ff8726bd388a848037662"
     },
     "guandu": {
       "source": "4042ac1b00828bfc3639935ccd07d0cf5c526a92f2c3e71a31bf62ccc2ca1218",
@@ -916,32 +920,32 @@
       "output": "f72fd8eafe99a4df251c1abcbfab85bcae92ffc69a6007f537f1b5f129f9cd3e"
     },
     "new-year": {
-      "source": "fa9cb4f24f492dcddb3f70b926f557cfeb2c3ff8ab92c6818217b6fb5e84e5e9",
-      "output": "b66258de5a4268c7b927b82351c98fb7ba3ba67c633ce5946c6ea9565fbfc693"
+      "source": "d40a1e6cc3e04e964b48bf47c9130248ed4bd1eb80e3b182c512e2a205e03a16",
+      "output": "31e65ad0d0d3bf9eae3d52ff07fa714d3bb9c47c07258ea2955c5f073808e8d8"
     },
     "officer-appeared": {
       "source": "0409f8e43356f734d9d879f5a00091d93197b6a9df6b0169e6123057805e722f",
       "output": "887a96be27967d1456ab570cb9796044f5a5a2c2c632cbaf1cc9341839ba031a"
     },
     "officer-rewarded": {
-      "source": "91ef21b6a5c6c5c6ae0d836e0c9cedd028814d0c5cc7d5fefde710d446d26434",
-      "output": "0d8b4545e1521ad32eebc091419e7ea749fd559593b4dd093073b34db5fc71ca"
+      "source": "3672c4d253f1f812d475187c6b749f4402bc12897e55d80bb077b2585fbb3430",
+      "output": "c2131ce0e20a6b2c968597a5a49300bd7309989db1a6e026b89ef5b829c16a91"
     },
     "officer-studied": {
-      "source": "9ba68ece43ef7a77fb8ef3288d3adbf3d6292e28f702169c51438166cad2f8f6",
-      "output": "0c1f75eac63500d16efc43fe0ce3fd4a2ac922cbe42a5134aa3cc7cd68ad6e72"
+      "source": "cf041d0edc6a20ebc7bc2a273941c446ce89337b89622fb43aa355965eb73e0c",
+      "output": "5d2643c2405762e83afc31442c8460515f856a21dc8effd2241441b371493967"
     },
     "officer-treated": {
-      "source": "45611f36b6e5271c5ee438467b573831e08b765a7ef2272d0c651c1114c0c1cc",
-      "output": "78614de766ca41b840ea44b8ef164f46445d57c46e4c918142d36970f2517238"
+      "source": "aac3fae746c1626cf7717f6aafc8861efa4efe4a672ffda0654c483072dc71ad",
+      "output": "964cc11447666ce25a117b8d1febbc132a746569913400f61333ce2e2d899ff4"
     },
     "officer-unrest": {
       "source": "9dfbde0671e157d779eb2652f1460fb2decb693cff79b53471acba00cb16c783",
       "output": "4dbcd29971aec39a217cc7deeb5a5393a6cdc4b5c63aced181f281faf9a10336"
     },
     "prevention-improved": {
-      "source": "3f20aae8de07da90a0b1f4e6803865ca01c070494971f06c2740826c4d9d0ae4",
-      "output": "d1f63ad0398d87b4f34f74d9219d49d51dd58e152ede353645cae4a831b2764b"
+      "source": "dd5dcd70fba009f55393d6f06b841cfcda5c95d8f51ee099893963727112f524",
+      "output": "d179704045c46b3899b99e9274c624ccbadfc0044e5439a1b9fc13bcaf65f47c"
     },
     "quake-lake": {
       "source": "42b5249d2743c3e310bb92b3004ff1998d7d0e14537b114d77f540cba3fcf2c3",
@@ -952,8 +956,8 @@
       "output": "3ac0a4dce47d2303454c0687700a5c6e3378b46a92dfef0d3c0625d37c2a8b7b"
     },
     "recruit-success": {
-      "source": "1f7fe2b04d8ce37ac2b79f2ba30c5b64abdd282492bbe2ee50c9f5c8300796d3",
-      "output": "b9d94f6b003bfe40f84aa57daa950a8cae26c25ccc28490c7727700cee90c349"
+      "source": "7b55760bf658e2226e0d0cdeca5f7491d862ae333e4cf1267bd5c0839f4b5862",
+      "output": "123996d36f22271a636c7fc1d6bb9830b44046052c9f5e06ecc37f475b4771e4"
     },
     "red-cliffs": {
       "source": "c7434c7779598bb2ba624b20b186b9f9d4b4d149101e87bc21e87b05b249c884",
@@ -962,20 +966,20 @@
       "coverSHA256": "6ce1733848a3c55801354361ee6ab8f9a363f8cb3c01d60c32598885afe52925"
     },
     "road-interrupted": {
-      "source": "f4f29b99c5126919e3a0736a318d913a639f3fa996da85dc2d9d6d9c6e1323b8",
-      "output": "e832e214db14556d36810f557e4b79c824c7386c3f4f49e5970391f8874c2df7"
+      "source": "ea61174086bebea58ccaf3b2c97cd04fc5e0ab7d62c887d1d7277021d761ac93",
+      "output": "b980bfa53e9430829260067547dd459d583d4c7057c6222f6fc04ff8b9d03f6b"
     },
     "road-restored": {
-      "source": "8da207fe418a6a2f048408758f7956b86c64c623ece580a4f8c3061e5b0fc584",
-      "output": "060dbd78020349417b91e370accb1fa52982e54b0cbe3b78865a7d10f51a342a"
+      "source": "db07bd489c8633831d8fd9e7c69d6c2eae08f5b5ed49b58a699a6816b55c426b",
+      "output": "57d9191477ecad7fabfcce9108d8af3dc0e476782455bf7fe888b7156beb9ead"
     },
     "route-discovered": {
       "source": "2553640d494d39961849b056f840adf480c88458b82fd89737743f9d14fdf5b3",
       "output": "e974dd4260ddbc4c2369a380c1559ece561eeeab811568f1e2896d5a51e8b79e"
     },
     "staff-allegiance": {
-      "source": "98310725694af785731d1125a43abb0cde8f30dc0253cd8fdc67cb4166109272",
-      "output": "f86739777e0bb4ef497e096704c4b63876ecfd50eada186681c7a4c89d6a96ad"
+      "source": "77d9f974f32fc69da2a984ee6245b9b3869b7f7a3e896151e7cbb49efa47e91a",
+      "output": "b972e9e1ae544371165492e5d508b818fe6021e9fe5fd82b73f3d261a8427e32"
     },
     "staff-candidate": {
       "source": "ff007169dbe12be88aebd6d898296b25c99094617ef237558b4217e459d10a34",
@@ -986,8 +990,8 @@
       "output": "9a9612ed64c79c2ec8ac86eeb24340f81bfa8b6daf611f9fe1e971224364719d"
     },
     "staff-expired": {
-      "source": "40735468bb77d4fa6d7fccb358a502a9107cd551692d6bf74551bd0b0240ff41",
-      "output": "c76a4709ccdee3398e50d82e2572e96c35a32caf6cba6135664787283415a42d"
+      "source": "ffd70563e8463fb43d10ad0478f939e7414f4afcf53401f43424c96064a16282",
+      "output": "17ec79ef7019b48bc0c5498b5af8a8a371720e5629b6caefb62880c135313f67"
     },
     "staff-hired": {
       "source": "7986fd79ab229405cca92012f4a47cddf6d56f3098ac8a07aa8aefae970032bb",
@@ -1026,16 +1030,16 @@
       "output": "8026992e1e7a490c0fd5d03e76f439ed28ebf8eeda5b1272189e092f10f5013c"
     },
     "treasure-found": {
-      "source": "cd0fa7bb14c1df66b08fdf9663b0337c6c5eb98080a7f0a3e4f1bb4ca00e17fe",
-      "output": "f186761cecd7d171d21b84e06f5e742894aae1aa7f85f58a449d716d16798adc"
+      "source": "16c6e7b9e9061fe9413674b13e6b9da3b559abcede7eee53a142431cd7bff1e3",
+      "output": "158a4b6dba1a758062937d3f27e265ee4198b81138256add5adc8ec4d1a3d893"
     },
     "treasure-search-failed": {
-      "source": "64450a7854615705c61735755d9056a11ea829740c359e0ed2e463b2714597bb",
-      "output": "873d39d4e37121c45c03a114181d0b847b1e6adfcb081650564fa05426f18282"
+      "source": "23de11dbe5ffcb4c1f84c82648342930d73005585869a14f2204923c1938e0d2",
+      "output": "048912f3bfad206186e13962b396cfbda0b72b7f8979234a01e753a96b80bee9"
     },
     "treasure-sold": {
-      "source": "a12de29cb44ef4d9f0c2ee3153cd35993590534cb2be7c1a30596a6dfad4a2e6",
-      "output": "138ad51285f167190df297f768c4644af57d68c9b23869802901dee994946cc7"
+      "source": "56fe6cbdfc7f034569799e8a101b40f983f4559add8521284344757d97e556f0",
+      "output": "6629ab795c45fbefec76e985ff4a855418fcbccd29e1cda565c73ee5cd7ffd61"
     },
     "tsunami": {
       "source": "53fe79944b23c90166be7b5c0b0062e96969473ff436d424e2ced661bee5a874",
@@ -1050,16 +1054,16 @@
       "output": "c8de9d22673613b00c5decdfa49f5839696ab2ea804e3bc0d0651edbd6c733d3"
     },
     "weather-frost": {
-      "source": "d4f307062488623f4c58b82fedd6e0df14fa81176179ed8e086fabc97d863f36",
-      "output": "4dafd4825dc6fa9f20c897aacb9887f22758ba1ba6b1bae076f31ff2a35a5561"
+      "source": "c53e0b05133c6fae0d7d487d29f0d0b2f4aaaadc3e86a2405da87bfb4bcb2d79",
+      "output": "061533768eeacce1e3af4210d8714d29348f8b40d4f9ba1635d92169229ac3b6"
     },
     "weather-hail": {
-      "source": "4f42451cf56dbf5c7aed005c5b9b58b3414fc21107013c136965c90f441fa8dd",
-      "output": "64c3f42f1f197ef51325f2194468b4774d7c2cc4d981110d642ff6282f24b4d1"
+      "source": "844c8710d2d6de1381d7479deae2af7c744930f7bb821aea443b3c16f2a7d54d",
+      "output": "621d4fa01aff91d5146c04288970d75f18d76279c7a4e596b45b6d9bb862b322"
     },
     "weather-locust": {
-      "source": "64b0674dc43e267249419711296e2956d11f9286103a1f0c898d8d0cfe96dc2b",
-      "output": "eff278cd8fbcbfb2ff36bfec1165ca1ad883763eddc227715649f94740ce4e59"
+      "source": "e91a831ffeaf2b612f89ba168d43ee27d3ca158271874452d38906c646bf71ae",
+      "output": "371c08e28521b8f1979fd4d4137e64a1ac140a3cf0aab0db9dc5f3c53cbbaa10"
     },
     "weather-snow": {
       "source": "29a97eaeceb590489be674d40a056fb577326ad4669e310415559e879c3cb1db",
@@ -1070,8 +1074,8 @@
       "output": "abdb62adcec8ce20afaaf2b04cb5054362cdec7dd8d8845ada76233b45c45ae0"
     },
     "wedding": {
-      "source": "edc3e8999fe8a48f94d1966a1a07d9792af42e96e2c574e87cab8acb4941346f",
-      "output": "db9bf9f6fd63bdf65f3739da50aca8033b36a8ee2d289dfe887c4f3fd6a8bf39"
+      "source": "a19b686b9a2dd28071ed75b7446d679b571c72b7bed2ff6d5abc0bf1a068a083",
+      "output": "c0d15b80725b05e88c57ea13f1477a6eaa7a92f7cf944c1575e3d3abaea3d0bd"
     },
     "works-baidi": {
       "source": "4a3545aa3905059c994bcc9e8051d95a5155c7b753a1ff55c21819fa1a7d990f",

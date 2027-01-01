@@ -1,0 +1,388 @@
+{
+  "no_match": [
+    {
+      "width": 1440,
+      "locale": "ja",
+      "phase": "before",
+      "errors": [],
+      "failure": "locator.selectOption: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#strategy [name=\"second\"]')\u001b[22m\n\u001b[2m    - locator resolved to <select hidden=\"\" name=\"second\" aria-label=\"相手の候補\"></select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    40 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "width": 1440,
+      "locale": "ja",
+      "phase": "after",
+      "errors": [],
+      "failure": "locator.selectOption: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#strategy [name=\"second\"]')\u001b[22m\n\u001b[2m    - locator resolved to <select hidden=\"\" name=\"second\" aria-label=\"相手の候補\"></select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    39 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    }
+  ],
+  "first": [
+    {
+      "width": 1440,
+      "locale": "ja",
+      "phase": "after",
+      "errors": [],
+      "sizes": {
+        "marriage": [
+          [
+            74.796875,
+            74.796875
+          ],
+          [
+            74.796875,
+            74.796875
+          ]
+        ],
+        "dialogue": [
+          [
+            48,
+            48
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            48,
+            48
+          ]
+        ],
+        "compact": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        "event": [
+          [
+            52,
+            52
+          ],
+          [
+            52,
+            52
+          ]
+        ],
+        "lineage": [
+          [
+            58,
+            58
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            58,
+            58
+          ]
+        ]
+      },
+      "overflow": [],
+      "before": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "30",
+            "count": 15,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000042",
+            "count": 9,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 1,
+        "books": 0,
+        "marriages": 16,
+        "scroll": 482,
+        "union": "primary",
+        "method": "internal"
+      },
+      "cancelled": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "30",
+            "count": 15,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000042",
+            "count": 9,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 1,
+        "books": 0,
+        "marriages": 16,
+        "scroll": 482,
+        "union": "primary",
+        "method": "internal"
+      },
+      "after": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "316",
+            "count": 14,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000041",
+            "count": 7,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 2,
+        "books": 1,
+        "marriages": 17,
+        "scroll": 482,
+        "union": "primary",
+        "method": "internal"
+      },
+      "visit": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "316",
+            "count": 14,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000041",
+            "count": 7,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 3,
+        "books": 2,
+        "marriages": 17,
+        "scroll": 1077,
+        "union": "primary",
+        "method": "internal"
+      },
+      "localeChanged": true
+    },
+    {
+      "width": 390,
+      "locale": "zh-Hant",
+      "phase": "after",
+      "errors": [],
+      "sizes": {
+        "marriage": [
+          [
+            70.390625,
+            70.390625
+          ],
+          [
+            70.390625,
+            70.390625
+          ]
+        ],
+        "dialogue": [
+          [
+            48,
+            48
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            48,
+            48
+          ]
+        ],
+        "compact": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        "event": [
+          [
+            32,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        "lineage": [
+          [
+            58,
+            58
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            58,
+            58
+          ]
+        ]
+      },
+      "overflow": [],
+      "before": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "30",
+            "count": 15,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000042",
+            "count": 9,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 1,
+        "books": 0,
+        "marriages": 16,
+        "scroll": 981,
+        "union": "primary",
+        "method": "internal"
+      },
+      "cancelled": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "30",
+            "count": 15,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000042",
+            "count": 9,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 1,
+        "books": 0,
+        "marriages": 16,
+        "scroll": 981,
+        "union": "primary",
+        "method": "internal"
+      },
+      "after": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "316",
+            "count": 14,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000041",
+            "count": 7,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 2,
+        "books": 1,
+        "marriages": 17,
+        "scroll": 981,
+        "union": "primary",
+        "method": "internal"
+      },
+      "visit": {
+        "lists": [
+          {
+            "text": "安",
+            "sort": "1",
+            "top": 38,
+            "value": "316",
+            "count": 14,
+            "synced": true,
+            "ordered": true
+          },
+          {
+            "text": "子",
+            "sort": "2",
+            "top": 38,
+            "value": "clerk-000041",
+            "count": 7,
+            "synced": true,
+            "ordered": true
+          }
+        ],
+        "rev": 3,
+        "books": 2,
+        "marriages": 17,
+        "scroll": 1734,
+        "union": "primary",
+        "method": "internal"
+      },
+      "localeChanged": true
+    }
+  ]
+}

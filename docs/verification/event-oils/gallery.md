@@ -194,6 +194,7 @@
 |  | <a href="../../../game/assets/event-scenes/campaign-victory.webp"><img width="486" src="../../../game/assets/event-scenes/campaign-victory.webp" alt="campaign-victory"></a><br>campaign-victory |
 |  | <a href="../../../game/assets/event-scenes/chronicle-luoyang.webp"><img width="486" src="../../../game/assets/event-scenes/chronicle-luoyang.webp" alt="chronicle-luoyang"></a><br>chronicle-luoyang |
 |  | <a href="../../../game/assets/event-scenes/chronicle-sanfu.webp"><img width="486" src="../../../game/assets/event-scenes/chronicle-sanfu.webp" alt="chronicle-sanfu"></a><br>chronicle-sanfu |
+|  | <a href="../../../game/assets/event-scenes/child-birth.webp"><img width="486" src="../../../game/assets/event-scenes/child-birth.webp" alt="child-birth"></a><br>child-birth |
 |  | <a href="../../../game/assets/event-scenes/city-captured.webp"><img width="486" src="../../../game/assets/event-scenes/city-captured.webp" alt="city-captured"></a><br>city-captured |
 |  | <a href="../../../game/assets/event-scenes/city-developed.webp"><img width="486" src="../../../game/assets/event-scenes/city-developed.webp" alt="city-developed"></a><br>city-developed |
 |  | <a href="../../../game/assets/event-scenes/city-founded.webp"><img width="486" src="../../../game/assets/event-scenes/city-founded.webp" alt="city-founded"></a><br>city-founded |

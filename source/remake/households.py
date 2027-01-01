@@ -1,7 +1,9 @@
 """Opt-in families. No campaign or clerk RNG is consumed by a household."""
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
+from itertools import accumulate
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, consort_limits, diplomacy,
                family_portraits as art, diplomatic_terms as prices, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
@@ -18,7 +20,12 @@ RATES = (
     (13, 225, 1580), (16, 225, 1100), (20, 225, 1100), (25, 225, 985),
     (30, 175, 1300), (35, 125, 2085), (40, 50, 3320), (45, 15, 5525),
 )
-LOSS_MONTH = 3
+# Relative weights of losses, not 12 independent risks. The supplied
+# percentages round to 100.02%. Use all 10002 units without truncating the tail.
+LOSS_WEIGHTS = (3143, 2843, 2025, 1074, 337, 142, 117, 93, 92, 46, 45, 45)
+LOSS_CUMULATIVE = tuple(accumulate(LOSS_WEIGHTS))
+FIRST_LOSS_TURN = 3  # settle (20, 30] days on the third ten-day turn
+LAST_LOSS_TURN = FIRST_LOSS_TURN + len(LOSS_WEIGHTS) - 1
 TURNS_PER_MONTH = 3
 INTERVAL = 28  # ten-day turns from conception
 RECOVERY = 2 * TURNS_PER_MONTH
@@ -492,6 +499,14 @@ def _pregnancy_risk(game, state, row):
     return loss_rate(_age_at(game, state, row['parents'][1], (_deadline(row) - INTERVAL) // TURNS_PER_MONTH))
 
 
+@lru_cache(maxsize=4096)
+def _loss_turn(seed, father, mother, conceived):
+    # Independent timing, reproducible across reloads without saving a future
+    # outcome. Only immutable pregnancy identifiers enter this bounded cache.
+    draw = staff._seed(f'pregnancy-window:{seed}:{father}:{mother}:{conceived}')
+    return FIRST_LOSS_TURN + bisect_right(LOSS_CUMULATIVE, draw % LOSS_CUMULATIVE[-1])
+
+
 def _miscarried(game, state, row):
     # A separate deterministic draw per pregnancy, even after a load. Never
     # sample per fetus or consume the shared campaign RNG.
@@ -951,6 +966,8 @@ def _commission(game, state, pool, now):
             slots[city.id] -= 1
             if city.owner == state.player:
                 game._note(state, person['name']+'　入仕 · '+game.catalog.map_cities[city.id]['name'])
+    # Enlistment can fill a post, but it cannot change the owner of a city.
+    return homes
 
 
 def birth_count(seed, father, mother, month):
@@ -973,7 +990,7 @@ def _credit_consort(state, couple):
         mother.loyalty = min(100, mother.loyalty + couple.pop('loyalty_due'))
 
 
-def _deliver(game, state, index, couple, now, siblings):
+def _deliver(game, state, index, couple, now, siblings, *, homes=None):
     a, b = couple['parents']
     size = birth_count(state.seed, a, b, now)
     people = state.extension['civil_staff']
@@ -981,6 +998,10 @@ def _deliver(game, state, index, couple, now, siblings):
         return
     children = state.extension[FIELD]['children']
     stats = [_parent_stats(game, state, k) for k in (a,b)]
+    residence = _residence(state, couple, _homes(state) if homes is None else homes)
+    own = (residence is not None and residence.owner == state.player) or any(
+        officer and officer.alive and officer.faction_id == state.player
+        for officer in (state.officers.get(a), state.officers.get(b)))
     names, newborns = [], []
     for order in range(1, size+1):
         key = f"clerk-{people['next_id']:06d}"
@@ -993,7 +1014,7 @@ def _deliver(game, state, index, couple, now, siblings):
         if size > 1:
             children[key].update(multiple=size, order=order)
         siblings[index,gender] += 1
-        if state.player in (couple['owner'],couple.get('ended',{}).get('owner')):
+        if own:
             names.append(_child_record(game, state, key)['name'])
     officer_bonds.change(state, a, b, BIRTH_AFFINITY * size, 'birth')
     father = state.officers.get(a)
@@ -1001,8 +1022,13 @@ def _deliver(game, state, index, couple, now, siblings):
         couple['loyalty_due'] = min(100, couple.get('loyalty_due', 0) + CONSORT_LOYALTY * size)
         _credit_consort(state, couple)
     if names:
+        # Pending spouses and newborns may have no officer ID. Keep the names
+        # at delivery so the receipt survives later postings and enlistment.
+        father_name, mother_name = _name(game, state, a), _name(game, state, b)
         label = '誕生' if size == 1 else f'{size}胞胎'
-        game._note(state, ' · '.join(_name(game,state,k) for k in (a,b)) + '　' + label + '　' + '、'.join(names))
+        game._note(state, f'{father_name} · {mother_name}　{label}　' + '、'.join(names))
+        game._emit_event(state, 'child_birth', factions=[state.player],
+                         details=dict(father=father_name, mother=mother_name, children=names))
     return newborns
 
 
@@ -1023,8 +1049,7 @@ def settle(game, state):
         if monthly and officer_bonds.graph(state):
             officer_bonds.register_kin(state)
         return
-    if monthly:
-        _commission(game, state, pool, now)
+    homes = _commission(game, state, pool, now) if monthly else None
     children = pool['children']
     expecting, deliveries = set(), []
     for i, couple in enumerate(pool['couples']):
@@ -1035,24 +1060,30 @@ def settle(game, state):
         mother = couple['parents'][1]
         expecting.add(mother)
         deadline = _deadline(couple)
+        conceived = deadline - INTERVAL
+        elapsed = tick - conceived
         if not _alive(state, mother):
             del couple['due']
         elif deadline <= tick:
             del couple['due']
             deliveries.append((i,couple))
-        elif tick == deadline - INTERVAL + LOSS_MONTH * TURNS_PER_MONTH and _miscarried(game, state, couple):
+        elif (FIRST_LOSS_TURN <= elapsed <= LAST_LOSS_TURN
+              and elapsed == _loss_turn(state.seed, *couple['parents'], conceived)
+              and _miscarried(game, state, couple)):
             del couple['due']
             if state.player in (couple['owner'], couple.get('partner'), couple.get('ended', {}).get('owner')):
                 game._note(state, _name(game, state, mother) + '　流產')
     newborns = []
     if deliveries:
+        if homes is None:
+            homes = _homes(state)
         siblings = Counter()
         for key, child in children.items():
             i = child['pair']
             a,b = pool['couples'][i]['parents']
             siblings[i,staff._seed(_child_seed(state,key,a,b,child['birth'])) % 2] += 1
         for i, couple in deliveries:
-            newborns.extend(_deliver(game, state, i, couple, now, siblings) or ())
+            newborns.extend(_deliver(game, state, i, couple, now, siblings, homes=homes) or ())
 
     if (monthly or newborns) and officer_bonds.graph(state):
         officer_bonds.register_kin(state, newborns=newborns)
@@ -1107,7 +1138,7 @@ def view(game, state):
         if 'due' in row:
             deadline = _deadline(row)
             entry['due'], entry['due_phase'] = divmod(deadline, TURNS_PER_MONTH)
-            if tick < deadline - INTERVAL + LOSS_MONTH * TURNS_PER_MONTH:
+            if tick < deadline - INTERVAL + LAST_LOSS_TURN:
                 entry['loss_rate'] = _pregnancy_risk(game, state, row)
         elif ready.get(mother, 0) > tick and _active(state, row):
             entry['recovery_until'] = divmod(ready[mother], TURNS_PER_MONTH)
@@ -1149,7 +1180,8 @@ def view(game, state):
     proposals = family_ai.clerk_orders(game, state, candidates=candidates, stock=terms['land'])
     return dict(**social, candidates=candidates, families=families, members=members,
                 negotiation=terms, proposals=proposals,
-                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, recovery=RECOVERY, loss_month=LOSS_MONTH,
+                rate=female_rate(state), rates=list(RATES), interval=INTERVAL, recovery=RECOVERY,
+                loss_weights=list(LOSS_WEIGHTS), first_loss_turn=FIRST_LOSS_TURN,
                 multiple_denominator=MULTIPLE_DENOMINATOR, birth_affinity=BIRTH_AFFINITY,
                 consort_loyalty=CONSORT_LOYALTY)
 

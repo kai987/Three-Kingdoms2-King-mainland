@@ -99,6 +99,7 @@ DETAILS = {
     'route_discovered': {'from', 'to'},
     'march_arrived': {'march_id', 'officers'},
     'march_returned': {'march_id', 'reason'}, 'new_year': {'year'},
+    'child_birth': {'father', 'mother', 'children'},
     'campaign_victory': set(), 'campaign_defeat': set(),
     'ai_campaign': {'target', 'sources', 'arrival_turn', 'coordinated'},
     **{kind: set(STAFF_DETAILS) for kind in STAFF_KINDS},
@@ -748,6 +749,15 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
+        if row['kind'] == 'child_birth':
+            children = event_details.get('children')
+            if ('households' not in state.extension or row['audience'] != 'player'
+                    or row['person_ids'] or row['city_ids'] or len(row['factions']) != 1
+                    or row['factions'][0] == 'neutral' or set(event_details) != DETAILS['child_birth']
+                    or not isinstance(children, list) or not children
+                    or any(not isinstance(name, str) or not name.strip() or len(name) > 64
+                           for name in (event_details['father'], event_details['mother'], *children))):
+                raise ValueError('Household birth receipt')
         if row['kind'] == 'work_completed':
             from . import public_works
             project = event_details.get('project')

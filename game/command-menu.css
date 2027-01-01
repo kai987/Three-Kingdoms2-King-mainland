@@ -164,6 +164,8 @@ dialog[open]:has(.disaster-advice) { display:flex; flex-direction:column; paddin
 #strategy [data-terms] small { grid-column:1/-1; }
 #strategy [data-score] { display:block; font-weight:bold; color:#fff6dc; }
 #strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
+#strategy [data-family-preview] .match-stat { white-space:nowrap; }
+#strategy [data-family-preview] .family-child { flex:1 1 19em; min-width:0; }
 #strategy [data-social] { padding:.55em; border:1px solid #987337; margin-block:.5em; }
 #strategy .bond-arrange { display:flex; flex-wrap:wrap; gap:.65em; align-items:center; margin-block:.5em; }
 #strategy .bond-arrange output { flex-basis:100%; }
@@ -175,7 +177,10 @@ dialog[open]:has(.disaster-advice) { display:flex; flex-direction:column; paddin
 #strategy .family-changes { display:flex; flex-wrap:wrap; gap:.55em; padding:.5em 0; }
 #strategy .family-changes button { white-space:normal; max-width:100%; }
 #strategy .family-child { display:flex; align-items:center; gap:.7em; padding:.45em 0; overflow-wrap:anywhere; }
-#strategy .family-child .civil-staff-portrait { width:4.4em; height:4.4em; flex:none; object-fit:cover; }
+#strategy .family-child :is(.portrait-frame,.civil-staff-portrait) {
+ box-sizing:border-box; font-size:inherit; width:clamp(52px,4.4em,76px); height:clamp(52px,4.4em,76px);
+ flex:none; align-self:center; object-fit:contain; border:2px solid #493621; background:#102723;
+}
 
 #strategy .office-row { display:grid; grid-template-columns:minmax(8em,1fr) minmax(9em,1.2fr) auto; align-items:center; gap:.55em; border-bottom:1px solid #926b3d70; padding:.45em 0; }
 #strategy .office-row small { display:block; font-size:.8em; }

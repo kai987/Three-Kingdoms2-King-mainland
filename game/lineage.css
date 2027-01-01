@@ -48,11 +48,11 @@ body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:n
  box-shadow:0 3px 9px #4f321c32,inset 0 0 0 2px #173d36,inset 0 0 0 3px #cba567}
 #kin-tree button[data-kin-group]:hover{background:#773820;color:#fff4d9;box-shadow:0 2px 8px #54301544}
 #kin-tree .portrait-frame,#kin-tree .civil-staff-portrait,#kin-tree .kin-monogram{
- display:grid;place-items:center;align-self:center;width:58px;height:58px;object-fit:cover;border:1px solid #87663a;
+ display:grid;place-items:center;align-self:center;box-sizing:border-box;width:58px;height:58px;object-fit:contain;border:1px solid #87663a;
  background:#e7d1a5;color:#6a4525;font:29px var(--court-title,serif)
 }
 #kin-tree .kin-monogram.kin-title{font-size:22px;line-height:1.1;white-space:nowrap}
-#kin-tree :is(.kin-id,[aria-current]) :is(.portrait-frame,.civil-staff-portrait,.kin-monogram){width:76px;height:76px}
+#kin-tree .kin-id :is(.portrait-frame,.civil-staff-portrait,.kin-monogram){width:76px;height:76px}
 #kin-tree strong{font-family:var(--court-title,serif);font-size:16px;max-width:100%;overflow-wrap:anywhere}
 #kin-tree small{font-size:12px;color:inherit}
 #kin-tree .kin-empty{position:absolute;width:280px;transform:translateX(-50%);text-align:center;color:#634b31;margin:0}

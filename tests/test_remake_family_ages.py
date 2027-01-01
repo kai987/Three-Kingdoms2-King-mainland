@@ -544,6 +544,37 @@ class FamilyAges(unittest.TestCase):
                 with patch.object(staff, '_seed', return_value=risk):
                     self.assertFalse(h._miscarried(self.game, self.s, row))
 
+    def test_weighted_loss_windows_preserve_every_age_band(self):
+        weights = (3143, 2843, 2025, 1074, 337, 142, 117, 93, 92, 46, 45, 45)
+        h._loss_turn.cache_clear()
+        self.addCleanup(h._loss_turn.cache_clear)
+        with patch.object(staff, '_seed', side_effect=range(10002)) as draw:
+            windows = Counter(h._loss_turn(i, 520, 321, 7500) for i in range(10002))
+            self.assertEqual(windows, dict(enumerate(weights, 3)))
+            self.assertEqual(h._loss_turn(10001, 520, 321, 7500), 14)
+            self.assertEqual(draw.call_count, 10002)
+        for age, _, risk in h.RATES:
+            self.assertEqual(sum(h.loss_rate(age) * n for n in windows.values()), risk * 10002)
+
+    def test_loss_is_settled_once_at_the_end_of_each_window(self):
+        for turn in range(3, 15):
+            with self.subTest(day=turn*10), patch.object(h, '_conceive'), \
+                    patch.object(h, '_loss_turn', return_value=turn), \
+                    patch.object(h, '_miscarried', return_value=True) as check:
+                self.setUp()
+                self.marry(second=321)
+                row = self.pool['couples'][0]
+                row['due'] = list(divmod(staff._tick(self.s) + 28, 3))
+                self.turns(turn - 1)
+                check.assert_not_called()
+                self.assertIn('due', row)
+                self.turns(1)
+                self.assertNotIn('due', row)
+                self.turns(28 - turn)
+                check.assert_called_once()
+                self.assertFalse(self.pool['children'])
+                self.assertEqual(sum('流產' in line for line in self.s.log), 1)
+
     def test_older_mother_can_deliver_and_save(self):
         with patch.object(h, '_match_age', return_value=49), patch.object(h, '_conceive'):
             self.marry(second=None)
@@ -650,15 +681,16 @@ class CalendarDelivery(unittest.TestCase):
         with patch.object(h, '_conceive'):
             game.command('strategy', dict(action='marry',city='xiangyang',first=951,second=None), game.revision)
         pool()['couples'][0]['due'] = pool()['month'] + 8
-        for _ in range(6):
+        turn = h._loss_turn(game.state.seed, *pool()['couples'][0]['parents'], staff._tick(game.state))
+        for _ in range(turn - 1):
             step(game)
         saved = game.export_save()
         for _ in range(2):
+            h._loss_turn.cache_clear()
             game.load_save(saved, game.revision)
             with patch.object(h, '_miscarried', return_value=True) as check, \
                     patch.object(h, '_conceive') as try_again:
-                for _ in range(3):
-                    step(game)
+                step(game)
                 h.settle(game, game.state)
                 check.assert_called_once()
                 try_again.assert_not_called()

@@ -32,7 +32,7 @@ let submitted;
 const equipmentCalls=[];
 globalThis.GameEquipment={summary(current,id,options){equipmentCalls.push({current,id,options});return `<div data-staff-equipment="${id}">引擎裝備摘要</div>`;}};
 const ui=staff.create({document:doc,dialog,i18n,getView:()=>view,cityName:id=>id==='home'?'成都':'江州',isBusy:()=>busy,isPreview:()=>preview,openDialog(title,body,actions){
- currentDialog={title,body,actions};dialog.open=true;elements.clear();
+ currentDialog={title,body,actions};dialog.open=true;dialog.scrollTop=0;elements.clear();
  const html=body+actions;
  for(const [,id,attrs]of html.matchAll(/<(?:button|input|select)[^>]*?id="([^"]+)"([^>]*)>/g))elements.set('#'+id,{disabled:attrs.includes('disabled'),value:attrs.match(/value="([^"]*)"/)?.[1]||'',focus(){},setSelectionRange(){}});
  for(const [,id,options]of html.matchAll(/<select[^>]*id="([^"]+)"[^>]*>(.*?)<\/select>/gs)){
@@ -62,6 +62,7 @@ const ui=staff.create({document:doc,dialog,i18n,getView:()=>view,cityName:id=>id
  const nextCandidate={...person,id:'clerk-000003'};row.candidate=nextCandidate;equipmentCalls.length=0;const beforeCard=JSON.stringify(view);ui.open('home');assert.deepEqual(equipmentCalls.map(call=>call.id),['clerk-000001'],'Only hired employees receive the shared equipment card, even alongside a new candidate');assert.equal(JSON.stringify(view),beforeCard,'Equipment card inspection never changes employee/candidate state or RNG');row.candidate=null;
  assert.equal(elements.get('#staff-search-actor').value,'clerk-000002','Purpose sorting prefers intellect when civil virtue ties');
  elements.get('#staff-search-actor').value='clerk-000001';elements.get('#staff-search-actor').onchange();
+ dialog.scrollTop=27;
  i18n.locale='ja';listeners.get('game-language-change')();assert(currentDialog.body.includes('雇用費は資金60、一人の月額俸給は資金5。'));assert.equal(elements.get('#staff-search-actor').value,'clerk-000001');assert(currentDialog.title.includes('成都'));assert(currentDialog.body.includes('架空の文吏'));assert(currentDialog.body.includes('原作')===false);assert(currentDialog.body.includes('既存の成功判定'));assert.equal(dialog.scrollTop,27);
  for(const [reason,tc,ja]of [['no_available_staff','本城沒有可行動且正常履職的文吏。','この都市に行動可能で勤務中の文吏がいません。'],['no_historical_candidate','本城與可訪問的鄰城目前沒有可登用的歷史武將。','現在、この都市と訪問可能な隣接都市には登用できる歴史武将がいません。']]){
   row.can_search=false;row.search_blocked_reason=reason;
@@ -70,6 +71,8 @@ const ui=staff.create({document:doc,dialog,i18n,getView:()=>view,cityName:id=>id
  }
  row.can_search=true;row.search_blocked_reason='';listeners.get('game-language-change')();
  nextResult=true;await elements.get('#staff-search-confirm').onclick();assert.deepEqual(submitted,{kind:'staff_recruit',payload:{city:'home',actor:'clerk-000001',officer:7}},'The civil actor stays a string; only the historical target uses its original number');
+ assert.equal(dialog.scrollTop,27);
+ assert.equal(elements.get('#staff-search-actor').value,'clerk-000001');
  view.catalog.library=[{id:1},{id:2},{id:3}];
  equipmentCalls.length=0;const beforeRegistry=JSON.stringify(view);ui.openRegistry();assert(currentDialog.body.includes('歴史人物3人とは別'));assert(currentDialog.body.includes('data-staff-equipment="clerk-000001"'));assert.deepEqual(equipmentCalls.map(call=>call.id),['clerk-000001']);assert.equal(equipmentCalls[0].options.locale,'ja');assert.equal(JSON.stringify(view),beforeRegistry);const input=elements.get('#staff-search');input.value='陳';input.selectionStart=1;input.oninput();i18n.locale='zh-Hant';listeners.get('game-language-change')();assert.equal(elements.get('#staff-search').value,'陳');assert(currentDialog.body.includes('陳文'));assert(currentDialog.body.includes('與3名歷史人物分開登記'));
  // A generated successor is masked by the live ruler map, in cards, registry

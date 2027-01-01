@@ -44,6 +44,20 @@
   const query=selector=>dialog?.querySelector?.(selector);
   const currentRuler=person=>root.GameOfficerChoices?.isRuler?.(person?.id,getView()?.game?.extension?.leaders)===true;
   function showing(){return !!active&&dialog?.open!==false&&!!query('[data-civil-staff-dialog]');}
+  // Capture the list before a confirmation replaces it with a shorter body.
+  // The active session owns search text and the actor/target IDs, never rows.
+  function returnToList(){
+   const token=active,scroll=dialog.scrollTop,expanded=query('.civil-staff-rules')?.open;
+   return ()=>{
+    if(active!==token||!showing())return;
+    if(token.kind==='city')renderCity();
+    else if(token.kind==='pool')renderPool();
+    else renderRegistry();
+    const rules=query('.civil-staff-rules');
+    if(rules)rules.open=!!expanded;
+    dialog.scrollTop=scroll;
+   };
+  }
   function card(person,{candidate=false}={}){
    const kind=specialtyLabels[person.specialty]||['內政','内政'];
    const row=city(getView(),person.city),rehire=person.discharge==='local',away=person.discharge==='returning';
@@ -65,7 +79,7 @@
      const view=getView(),id=button.dataset.staffService,people=data(view)?.people;
      const person=Object.values(people||{}).find(p=>p.id===id);
      if(!person||person.discharge==='returning')return;
-     const back=()=>{if(active===token)(token.kind==='city'?renderCity:renderRegistry)();};
+     const back=returnToList();
      if(person.discharge==='local'){
       pending=true;button.disabled=true;
       try{await command('rehire_staff',{city:person.city,staff:id});}
@@ -149,19 +163,13 @@
      const {key:candidate,poolAction:action}=button.dataset,pool=data(view).candidates;
      const person=[...pool.main,...pool.waiting].find(p=>p.id===candidate);
      if(!person)return;
+     const back=returnToList();
      const run=async(kind,payload)=>{
       if(!ready())return;
-      const scroll=dialog.scrollTop;
       pending=true;button.disabled=true;token.error=false;
-      try{await command(kind,payload);}
+      try{token.error=await command(kind,payload)===false;}
       catch{token.error=true;}
-      finally{
-       pending=false;
-       if(active===token&&showing()){
-        (token.kind==='city'?renderCity:renderPool)();
-        dialog.scrollTop=scroll;
-       }
-      }
+      finally{pending=false;back();}
      };
      if(action==='hire')return run('hire_staff',{city,candidate,from_pool:true});
      if(action==='refresh')return run('refresh_staff',{city,candidate});
@@ -174,7 +182,7 @@
       catch{token.error=true;}
       finally{pending=false;button.disabled=false;}
       if(!ready()||!button.isConnected)return;
-      if(!choices?.get(candidate)?.pool_only){token.error=true;renderPool();return;}
+      if(!choices?.get(candidate)?.pool_only){token.error=true;back();return;}
      }
      const match=choices?.get(candidate);
      const mates=marry?[...choices.values()].filter(p=>!p.pool_only&&p.owner===view.game.player&&
@@ -186,7 +194,7 @@
      const hint=marry?picker:text('清退後無法找回這位候選人。','除外した候補は戻りません。');
      if(openDialog(title,`<div data-civil-staff-dialog="confirm" data-l10n-native="${locale()}"><strong>${name}</strong><p>${hint}</p></div>`,
        `<button id="staff-pool-cancel">${text('取消','取消')}</button><button id="staff-pool-confirm" ${marry&&!mates.length?'disabled':''}>${title}</button>`)===undefined)return;
-     query('#staff-pool-cancel').onclick=renderPool;
+     query('#staff-pool-cancel').onclick=back;
      const confirm=query('#staff-pool-confirm');
      confirm.onclick=()=>{
       if(!confirm.isConnected||!ready())return;
@@ -214,10 +222,10 @@
     button.onclick=async()=>{
      const current=city(getView(),active.city);
      if(pending||isBusy()||isPreview()||!bookReady(kind)||!candidate||current?.candidate?.id!==candidate.id||!(kind==='hire_staff'?current.can_hire:current.can_reject))return;
-     const token=active;pending=true;button.disabled=true;
+     const token=active,back=returnToList();pending=true;button.disabled=true;
      const other=query(selector==='#hire-civil-staff'?'#reject-civil-staff':'#hire-civil-staff');if(other)other.disabled=true;
      try{token.error=await command(kind,{city:token.city,candidate:candidate.id})===false;}catch{token.error=true;}
-     finally{pending=false;if(active===token&&showing())renderCity();}
+     finally{pending=false;back();}
     };
    }
    const searchActor=query('#staff-search-actor'),searchTarget=query('#staff-search-target'),search=query('#staff-search-confirm');
@@ -225,9 +233,9 @@
    if(searchTarget)searchTarget.onchange=()=>{active.target=searchTarget.value;};
    if(search)search.onclick=async()=>{
     if(pending||isBusy()||isPreview()||!bookReady('staff_recruit')||!row.can_search||!active.actor||active.target==='')return;
-    const token=active;pending=true;search.disabled=true;
+    const token=active,back=returnToList();pending=true;search.disabled=true;
     try{token.error=await command('staff_recruit',{city:token.city,actor:token.actor,officer:root.GameOfficerChoices?.ref?root.GameOfficerChoices.ref(token.target):(/^clerk-[0-9]{6,12}$/.test(String(token.target))?token.target:Number(token.target))})===false;}catch{token.error=true;}
-    finally{pending=false;if(active===token&&showing())renderCity();}
+    finally{pending=false;back();}
    };
    i18n?.apply?.();
   }
@@ -241,7 +249,11 @@
    const input=query('#staff-search');input.oninput=()=>{active.search=input.value;const start=input.selectionStart;renderRegistry();const next=query('#staff-search');next.focus?.();next.setSelectionRange?.(start,start);};
    i18n?.apply?.();
   }
-  function refresh(){if(!disposed&&showing()){const scroll=dialog.scrollTop;active.kind==='city'?renderCity():active.kind==='pool'?renderPool():renderRegistry();dialog.scrollTop=scroll;}}
+  function refresh(){
+   if(disposed||!showing())return;
+   const restore=returnToList();
+   restore();
+  }
   function open(id){if(disposed||isBusy()||!city(getView(),id))return false;active={kind:'city',city:id};renderCity();return true;}
   function openRegistry(){if(disposed||isBusy()||!getView()?.game)return false;active={kind:'registry',search:''};renderRegistry();return true;}
   doc?.addEventListener?.('game-language-change',refresh);

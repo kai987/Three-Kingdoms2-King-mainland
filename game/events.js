@@ -435,6 +435,7 @@
   march_returned:['部隊折返','部隊の帰還'],new_year:['新年更始','新年の到来'],
   campaign_victory:['天下歸一','天下統一'],campaign_defeat:['戰役結束','戦役の終了'],
   ai_campaign:['敵軍動向','敵軍の動向'],
+  child_birth:['子女誕生','子の誕生'],
   equipment_acquired:['武具取得','武具の獲得'],
   town_developed:['城町發展','町の発展'],officer_treated:['醫館療傷','医館での治療'],officer_studied:['學問進修','学問所での学習'],grain_traded:['市場交易','市場での取引'],equipment_bought:['武具購置','武具の購入'],prevention_improved:['防災整備','防災整備'],city_disaster:['城池災情','都市の災害'],
   treasure_found:['尋得寶物','宝の発見'],treasure_search_failed:['尋寶未果','宝の探索結果'],treasure_sold:['寶物出售','宝の売却'],officer_rewarded:['賞賜武將','武将への褒美'],governor_assigned:['太守任命','太守の任命'],
@@ -500,11 +501,13 @@
   'historical-longyou-response':['祁山前線向諸葛亮呈遞竹簡的隴右使者','祁山の陣で諸葛亮に竹簡を差し出す隴右の使者'],
   'historical-wuhuan-expedition':['白狼山間進擊的騎隊','白狼山で突撃する騎兵隊'],
   'historical-goguryeo-expedition':['丸都山城下舉著赭黃紅邊「魏」字軍旗的魏軍','丸都山城のふもとで赤縁の黄土色の「魏」旗を掲げる魏軍'],
-  wedding:['婚禮堂上的紅幔與燈火','婚礼の広間を飾る赤い幕と灯り'],
+  wedding:['劉備與孫夫人在紅幔下相對行禮','赤い幕の下で向かい合い、礼を交わす劉備と孫夫人'],
+  'child-birth':['家人圍坐，迎接襁褓中的新生兒','産着に包まれた赤子を囲む家族'],
+  'prevention-improved':['役夫打樁、砌石，加固水閘旁的河堤','水門脇の堤で杭を打ち、石を積んで補強する人々'],
   memorial:['供奉牌位的廳堂','位牌を安置した広間'],
   flood:['遭洪水淹沒的城郊','洪水に見舞われた町外れ'],
   drought:['乾旱開裂的田地','干ばつでひび割れた農地'],
-  'city-harvest':['農人收割金黃稻穀並用牛車運往糧倉','農民が黄金色の稲を刈り、牛車で倉へ運ぶ様子']
+  'city-harvest':['農人將收割的稻穀紮成束，合力搬上牛車','刈り取った稲を束ね、力を合わせて牛車に積む農民たち']
  });
  function sceneAsset(id){
   return '/assets/event-scenes/'+id+'.webp';
@@ -542,7 +545,6 @@
  const TREASURY=new Set(['treasure_found','treasure_search_failed','treasure_sold','officer_rewarded','governor_assigned']);
  const SUPPLY=new Set(['march_resupplied','march_starvation','march_retreat']);
  const SUPPLY_REASONS=new Set(['city','convoy','cargo','shortage','route_blocked','no_friendly_city','origin_changed','target_changed','completed','node_wait_return','node_wait_received','node_wait_rescue','node_wait_no_exit']);
- const BATCH=new Set(['officer_appeared','officer_death','recruit_success','recruit_failure','march_arrived','march_returned']);
  const FOUNDINGS=new Set(['faction_founded','faction_founding_skipped']);
  const COUPS=new Set(['faction_coup','faction_coup_skipped']);
  // Fixed snapshot sizes for factions, people and cities where specified.
@@ -675,8 +677,16 @@
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
    ['person_ids','city_ids','factions'].every(key=>Array.isArray(row[key])&&row[key].every(id=>typeof id==='string'&&id.length<=128))&&
    !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&
+   (row.kind!=='child_birth'||validBirth(row))&&
    (row.kind!=='work_completed'||validCompletion(row))&&
    (!['officer_unrest','court_decision'].includes(row.kind)||validCivic(row))&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row,individual))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
+ }
+ function validBirth(row){
+  const {father,mother,children}=row.details;
+  return row.audience==='player'&&!row.person_ids.length&&!row.city_ids.length&&
+   row.factions.length===1&&!!row.factions[0]&&row.factions[0]!=='neutral'&&
+   Object.keys(row.details).length===3&&Array.isArray(children)&&children.length>0&&children.length<=100&&
+   [father,mother,...children].every(name=>typeof name==='string'&&name.trim()&&[...name].length<=64);
  }
  function validHarvest(row,cityCount){
   const {details,city_ids:cities,person_ids:people,factions}=row;
@@ -1023,22 +1033,25 @@
  function automatic(row,player,inlineBattle=false){
   if(row.kind==='disaster_chronicle'||row.kind==='historical_wu_southern_mission'||Object.hasOwn(embassy,row.kind))return true;
   if(player==='observer')return Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||['campaign_victory','campaign_defeat'].includes(row.kind);
-  if(row.kind==='city_harvest')return row.factions.includes(player);
+  if(row.kind==='city_harvest'||row.kind==='child_birth')return row.factions.includes(player);
   if(row.kind==='tactic'&&inlineBattle)return false;
   return STAFF.has(row.kind)||OPERATIONS.has(row.kind)||SUPPLY.has(row.kind)||TREASURY.has(row.kind)||FACILITIES.has(row.kind)||CITY_OPERATIONS.has(row.kind)||EQUIPMENT.has(row.kind)?row.factions.includes(player):row.audience==='player'||WORLD.has(row.kind)||row.factions.includes(player);
  }
- function groupRows(rows){
-  const groups=[],staffGroups=new Map();
+ // Scene distinguishes hazards and completed projects. Keep independent choices separate.
+ function batchKey(row){
+  if(row.kind==='historical_three_visits'||row.kind==='luzon_landing'||CHAPTER_TEXT[row.kind]?.alternative)return row.id;
+  return row.turn+':'+row.kind+':'+sceneForEvent(row);
+ }
+ function groupRows(rows,groups=[]){
+  const batches=new Map(groups.map(group=>[batchKey(group[0]),group]));
   for(const row of rows){
-   if(STAFF.has(row.kind)||OPERATIONS.has(row.kind)||SUPPLY.has(row.kind)||TREASURY.has(row.kind)||FACILITIES.has(row.kind)||CITY_OPERATIONS.has(row.kind)||EQUIPMENT.has(row.kind)){
-    const key=row.turn+':'+row.kind+(row.kind==='city_disaster'?':'+sceneForEvent(row):'');
-    if(!staffGroups.has(key)){
-     const group=[];groups.push(group);staffGroups.set(key,group);
-    }
-    staffGroups.get(key).push(row);
-    continue;
+   const key=batchKey(row);
+   if(!batches.has(key)){
+    const group=[];
+    groups.push(group);
+    batches.set(key,group);
    }
-   const last=groups.at(-1);if(last&&BATCH.has(row.kind)&&last[0].kind===row.kind&&last[0].turn===row.turn)last.push(row);else groups.push([row]);
+   batches.get(key).push(row);
   }
   return groups;
  }
@@ -1068,6 +1081,13 @@
     factions:row.factions.map(id=>{const faction=catalog.factions?.find(f=>f.id===id)||catalog.scheduled_factions?.find(f=>f.id===id);return label(faction?.display_name||faction?.name||(id==='neutral'?text('無主','空白都市'):text('未具名勢力','名前未設定の勢力')));})};
   }
   function description(row){
+   if(row.kind==='child_birth'){
+    const {father,mother,children}=row.details;
+    if(!validBirth(row))return '';
+    const names=children.map(label).join('、');
+    return text(`${label(father)}與${label(mother)}的孩子${names}出生了。`,
+     `${label(father)}と${label(mother)}の間に${names}が生まれました。`);
+   }
    if(row.kind==='work_completed'){
     const {project:key,gain}=row.details;
     const strategy=typeof module==='object'&&module.exports?require('./strategy.js'):root.GameStrategy;
@@ -1686,7 +1706,9 @@
   }
   function render(rows=active){
    if(!rows||!modal||disposed)return;
-   const row=rows[0],count=rows.length>1?text(` · 共${rows.length}項`,` · ${rows.length}件`):'';
+   const row=rows[0],birth=row.kind==='child_birth';
+   const infants=birth?rows.reduce((n,e)=>n+e.details.children.length,0):0;
+   const count=infants>1?` · ${infants}人`:rows.length>1?text(` · 共${rows.length}項`,` · ${rows.length}件`):'';
    const cities=row.kind==='city_harvest'?'':[...new Set(rows.flatMap(e=>names(e,false).cities))].join(text('、','・'));
    const dialogue=options.dialogue||root.GameDialogue,progress=view?.catalog?.three_visits;
    const visit=options.onVisit&&!historyMode&&row.kind==='historical_three_visits'&&progress?.can_visit&&progress.next_visit===1
@@ -1707,7 +1729,8 @@
     for(const line of lines)if(line.personId)speakers.add(line.personId);
     return dialogue.html(lines,{language:locale(),portraits});
    }
-   const content=rows.map(e=>`${relocationEffects(e)}${exchange(e)}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('');
+   const content=birth?'<ol class="event-births">'+rows.map(e=>`<li>${escape(description(e))}</li>`).join('')+'</ol>'+exchange(row):
+    rows.map(e=>`${relocationEffects(e)}${exchange(e)}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('');
    const {backdrop,people,archive,caption,estimate=''}=illustration(rows,speakers);
    const title=escape(eventTitle(row))+escape(count);
    modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}">
@@ -1782,7 +1805,7 @@
    const entries=rows.map(row=>{
     const {cities,factions}=names(row,false);
     const locations=row.kind==='city_harvest'?text(`${cities.length} 座都市`,`${cities.length} 都市`):cities.join(' → ');
-    const context=[locations,factions.join(text('、','・'))].filter(Boolean).join(' · ');
+    const context=row.kind==='child_birth'?description(row):[locations,factions.join(text('、','・'))].filter(Boolean).join(' · ');
     return `<li><button type="button" data-event-history-entry="${row.id}"><span class="event-history-entry-title">${escape(eventTitle(row))}</span><span class="event-history-entry-context">${eventDate(row)}${context?` · ${escape(context)}`:''}</span></button></li>`;
    }).join('');
    modal.innerHTML=`<div data-event-root data-event-history-list data-l10n-native="${locale()}"><div class="event-heading"><h2 id="event-title">${text('事件回顧','出来事の記録')}</h2>${languagePicker()}</div><div class="event-history-tools"><label class="event-history-filter">${text('篩選','絞り込み')}<select data-event-history-filter>${filters.map(([id,caption])=>`<option value="${id}"${id===historyFilter?' selected':''}>${text(...caption)}</option>`).join('')}</select></label><button type="button" data-event-history-close>${text('返回戰役','戦役に戻る')}</button></div>${entries?`<ul class="event-history-entries">${entries}</ul>`:`<p class="event-history-empty" role="status">${text('沒有符合條件的事件。','該当する出来事はありません。')}</p>`}</div>`;
@@ -1822,7 +1845,15 @@
    if(!nextKey||baseline)return;
    const fresh=rows.filter(row=>row.id>cursor);cursor=Math.max(cursor,latest);
    const visible=fresh.filter(row=>automatic(row,next.game.player,!!(options.dialogue||root.GameDialogue)));
-   if(visible.length){const batches=groupRows(clone(visible));queue.push(...batches);if(!active&&shown===total){shown=0;total=0;}total+=batches.length;}
+   if(visible.length){
+    if(!active&&shown===total){shown=0;total=0;}
+    // Several commands can complete while a parent menu is still open.
+    const previousSize=active?.length;
+    const batches=groupRows(clone(visible),active?[active,...queue]:queue);
+    queue=active?batches.slice(1):batches;
+    total=shown+queue.length;
+    if(active&&active.length!==previousSize)render();
+   }
    // The city dialog may stay open through hiring and immediate dismissal.
    // Keep the historical receipt but don't announce a stale hire on close.
    if(queue.some(batch=>batch[0]?.kind==='staff_hired')){
