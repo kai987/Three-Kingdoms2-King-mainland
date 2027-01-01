@@ -2,7 +2,8 @@
 'use strict';
 (function(root){
  const cache=new WeakMap();
- const stats=p=>p&&[p.leadership,p.martial_strength??p.martial,p.intellect,p.politics,p.virtue];
+ const stats=p=>p&&[p.leadership??50,p.martial_strength??p.martial,p.intellect,p.politics,p.virtue];
+ const ratingsFor=raw=>raw&&raw[0]==null?[50,...raw.slice(1)]:raw;
  const own=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 
  function graph(data,catalog,game,pending={}){
@@ -46,10 +47,12 @@
    // Born children and generated spouses can exist before receiving an officer slot.
    for(const [id,p] of Object.entries(pending)){
     if(!own(book?.children,id)&&!own(book?.matches,id))continue;
-    if(!slots.has(id))slots.set(id,person(id,{...p,pending:true}));
+    if(!slots.has(id))slots.set(id,person(id,{...p,stats:ratingsFor(p.stats),pending:true}));
    }
   }
-  const fixed=data.people.map(([key,name,gender,ratings,birth])=>{
+  const fixed=data.people.map(([key,name,gender,raw,birth])=>{
+   // A historical entry may not have a matching slot in this scenario.
+   const ratings=ratingsFor(raw);
    if(!game)return person(key,{name,gender,stats:ratings,birth,reference:true,external:key.startsWith('@')});
    const node=people.get(key);
    if(node){node.name??=name;node.gender??=gender;node.stats??=ratings;node.birth=birth;}
@@ -157,15 +160,32 @@
 
  // Keep each sibling set in its own interval, including descendants' space.
  function marriageDate(ties){
-  return ties?.at(-1)?.start??Infinity;
+  const tie=ties?.at(-1),month=tie?.row?.start;
+  // The register uses YYYYMM, live marriages use a zero-based month.
+  return tie?.start??(month==null?Infinity:Math.floor(month/12)*100+month%12+1);
  }
  function spouseOrder(ties){
   const tie=ties.at(-1);
   if(tie.row?.ended)return 2;
   return tie.row?.secondary||tie.rank==='side'?1:0;
  }
+ // A father and each of his children must see the same maternal branches.
+ // Keep the separate marriage record chronological.
+ function orderBranches(people,row){
+  const birth=n=>{
+   const p=people.get(n.id);
+   if(p.child?.birth!=null)return 3*p.child.birth+(p.child.birth_phase??0);
+   return p.birth?36*p.birth:Infinity;
+  };
+  const older=(a,b)=>birth(a)-birth(b)||
+   (people.get(a.id).child?.order??0)-(people.get(b.id).child?.order??0)||
+   (a.id<b.id?-1:a.id>b.id?1:0);
+  for(const g of row)g.children.sort(older);
+  return row.sort((a,b)=>a.order-b.order||marriageDate(a.marriage)-marriageDate(b.marriage)||
+   (a.children.length&&b.children.length?older(a.children[0],b.children[0]):b.children.length-a.children.length));
+ }
  // A common child alone never establishes a marriage between the adults.
- function childBranches(index,center,children,width){
+ function childBranches(index,center,children,width,byId){
   const groups=new Map(),other=center.gender==='female'?'father':'mother';
   for(const n of children){
    const child=index.people.get(n.id);
@@ -173,18 +193,27 @@
    const parent=kind==='p'?index.people.get(child[other]):null;
    const id=parent?.key??kind;
    const marriage=parent&&center.mates.get(id);
-   const order=marriage?spouseOrder(marriage):parent?3:kind==='p'?4:5;
+   const order=marriage?(other==='mother'?spouseOrder(marriage):0):parent?3:kind==='p'?4:5;
    if(!groups.has(id))groups.set(id,{kind,parent,marriage,order,children:[],width:0});
    const group=groups.get(id);
    group.children.push(n);
    group.width+=width.get(n);
   }
-  const sorted=[...groups.values()].sort((a,b)=>marriageDate(a.marriage)-marriageDate(b.marriage)||a.order-b.order);
-  if(!sorted.some(g=>g.parent))return [];
+  if(![...groups.values()].some(g=>g.parent))return [];
+  // Reserve a card, but no child band or mother shortcut, for spouses
+  // without children. Otherwise a childless wife sits beyond every branch.
+  if(other==='mother'&&center.mates.size>1){
+   for(const [id,marriage] of center.mates){
+    if(!groups.has(id)&&!byId.has(id))groups.set(id,{kind:'w',parent:index.people.get(id),
+     marriage,order:spouseOrder(marriage),children:[],width:104});
+   }
+  }
+  const sorted=orderBranches(index.people,[...groups.values()]);
   let x=-sorted.reduce((sum,g)=>sum+g.width+26,0)/2;
   for(const [i,g] of sorted.entries()){
    g.x=x+(g.width+26)/2;
    x+=13;
+   if(!g.children.length)x+=g.width;
    for(const n of g.children){
     n.branch=i;
     n.x=x+width.get(n)/2;
@@ -205,28 +234,15 @@
    // Separate unknown mothers even when the children have the same surname.
    const key=mother?.key??n;
    if(!groups.has(key)){
-    const ties=mother&&father?.mates.get(mother.key);
-    const tie=ties?.at(-1);
-    const rank=!mother?3:!tie?2:(tie.row?.secondary||tie.rank==='side')?1:0;
-    const date=tie?.start??(tie?.row?.start!=null?
-     Math.floor(tie.row.start/12)*100+tie.row.start%12+1:Infinity);
-    groups.set(key,{mother,rank,date,children:[],own:false});
+    const marriage=mother&&father?.mates.get(mother.key);
+    const order=marriage?spouseOrder(marriage):mother?3:4;
+    groups.set(key,{mother,marriage,order,children:[],own:false});
    }
    const g=groups.get(key);
    g.children.push(n);
    if(n===origin)g.own=true;
   }
-  const birth=n=>{
-   const p=people.get(n.id);
-   if(p.child?.birth!=null)return 3*p.child.birth+(p.child.birth_phase??0);
-   return p.birth?36*p.birth:Infinity;
-  };
-  const older=(a,b)=>birth(a)-birth(b)||
-   (people.get(a.id).child?.order??0)-(people.get(b.id).child?.order??0)||
-   (a.id<b.id?-1:a.id>b.id?1:0);
-  const row=[...groups.values()];
-  for(const g of row)g.children.sort(older);
-  row.sort((a,b)=>a.rank-b.rank||a.date-b.date||older(a.children[0],b.children[0]));
+  const row=orderBranches(people,[...groups.values()]);
   let x=0;
   for(const g of row){
    for(const n of g.children){
@@ -277,7 +293,7 @@
     const children=branches.get(todo[i]);
     width.set(todo[i],children?children.reduce((sum,n)=>sum+width.get(n),0):104);
    }
-   if(direction==='down')groups=childBranches(index,center,branches.get(origin)||[],width);
+   if(direction==='down')groups=childBranches(index,center,branches.get(origin)||[],width,byId);
    for(const from of todo){
     if(groups.length&&from===origin)continue;
     let left=from.x-width.get(from)/2;
@@ -332,8 +348,9 @@
    for(const parent of parents)if(!own.parents.includes(parent))links.push({from:origin,to:parent,ties:[]});
   }
   let right=(siblingGroups.at(-1)?.children.at(-1).x??0)+118;
-  for(const [id,ties] of center.mates){
-   if(byId.has(id))continue;
+  const remaining=[...center.mates].filter(([id])=>!byId.has(id));
+  if(center.gender!=='female')remaining.sort((a,b)=>spouseOrder(a[1])-spouseOrder(b[1]));
+  for(const [id,ties] of remaining){
    const n=add(id,0,'mates',ties);
    n.x=right;right+=104;
    links.push({from:origin,to:n,ties});
@@ -426,10 +443,10 @@
   return parentTitle(center)+t('未載','不詳');
  }
  function branchNav(tree,center){
-  if(tree.groups.length<2)return '';
+  if(tree.groups.filter(g=>g.children.length).length<2)return '';
   const title=center.gender==='female'?t('按生父定位','実父別'):t('按生母定位','実母別');
   return '<div class="kin-branches"><span>'+title+'</span><div>'+
-   tree.groups.map((g,i)=>'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
+   tree.groups.map((g,i)=>!g.children.length?'':'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
     ' <b>'+g.children.length+'</b></button>').join('')+'</div></div>';
  }
  function siblingNav(tree){
@@ -523,7 +540,7 @@
    const kind=along||b.parentBranch&&b.group==='mates'?b.group:ties.some(e=>e.kind==='a'||e.kind==='f')?'adopt':'line';
    return '<path class="kin-'+kind+'" d="'+path+'"/>';
   });
-  const bands=tree.groups.map((g,i)=>{
+  const bands=tree.groups.filter(g=>g.children.length).map((g,i)=>{
    const x=tree.origin.x+g.x;
    return '<rect class="kin-band kin-band-'+(i%2)+'" x="'+(x-g.width/2-7)+'" y="'+(tree.origin.y+95)+
     '" width="'+(g.width+14)+'" height="296" rx="10"/>';

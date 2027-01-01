@@ -453,6 +453,26 @@ def runtime_catalogs(output):
                   'encoding': 'gzip', 'bytes': len(previews)}
 
 
+def opening_view(output, manifest):
+    """Freeze only the empty session response. No campaign or RNG exists yet."""
+    from remake.browser_runtime import BrowserRuntime
+    paths = {row['id']: ROOT / row['path'].removeprefix('/tk2/') for row in manifest['catalogs']}
+    packed = gzip.decompress((output / manifest['previews']['url']).read_bytes())
+    runtime = BrowserRuntime(paths, json.loads(packed), manifest['initial_scenario'])
+    reply = runtime.dispatch_shared_bytes('/api/state', known='scenarios-v1||')
+    value = json.loads(reply['body'])
+    if reply['status'] != 200 or value['view']['game'] is not None or value['view']['revision'] != 0:
+        raise ValueError('Unexpected opening state')
+    # The engine already receives these rows in a smaller, verified form.
+    del value['shared_scenarios']
+    raw = json_bytes(value)
+    if len(raw) > 8 * 1024 * 1024:
+        raise ValueError('Opening view exceeds the browser limit')
+    url = 'runtime/opening-view.json.gz'
+    put(output, url, gzip.compress(raw, compresslevel=9, mtime=0))
+    return dict(url=url, encoding='gzip', bytes=len(raw), sha256=sha256(raw))
+
+
 def copy_pyodide(output):
     base = ROOT / 'tools/web-runtime'
     package = base / 'node_modules/pyodide'
@@ -541,6 +561,7 @@ def build(output, *, cdn=False):
                     'build_commit': commit, 'ai_wasm_sha256': sha256(assets['wasm/march_core.wasm']),
                     'python_bundle': python_bundle(staging), 'previews': previews,
                     'catalogs': catalogs, 'initial_scenario': initial_scenario}
+        manifest['opening_view'] = opening_view(staging, manifest)
         put(staging, 'runtime/engine-manifest.json', json_bytes(manifest))
         put(staging, '.nojekyll', b'')
         files = {path.relative_to(staging).as_posix(): {'sha256': sha256(path.read_bytes()),

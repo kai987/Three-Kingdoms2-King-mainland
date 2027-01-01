@@ -118,7 +118,7 @@ const values=html=>[...html.matchAll(/<option value="(\d+)"/g)].map(m=>Number(m[
  assert(source.includes('Math.min(trade.max_batches,Math.max(1,Math.trunc(Number(input.value)||1)))'));
  assert(source.includes('bindNumberInput($(\'#seed\'))'));assert(source.includes('bindNumberInput(input,preview)'));
  assert(source.includes('<th>经</th>'));assert(source.includes('<th>統</th>'));assert(source.includes('<th>魅</th>'));
- assert(source.includes("<td>${o.leadership??'—'}</td>"));assert(source.includes("<td>${o.politics??'—'}</td>"));assert(source.includes('<td>${o.virtue}</td>'));assert(source.includes('<td>${o.profile.virtue}</td>'));
+ assert(source.includes("<td>${o.leadership??50}</td>"));assert(source.includes("<td>${o.politics??'—'}</td>"));assert(source.includes('<td>${o.virtue}</td>'));assert(source.includes('<td>${o.profile.virtue}</td>'));
  commandBookFixture.exhaust(context.view);context.allocate(city,1);input.value='45';input.oninput();assert(element('#confirm-allocation').disabled);const exhaustedRequests=requests;await element('#allocation-next').onclick();assert.equal(requests,exhaustedRequests,'Navigation remains free with no books');
  context.allocate(city,1,paidFlow);input.value='45';input.oninput();assert(!element('#confirm-allocation').disabled);await element('#confirm-allocation').onclick();assert.equal(officers[1].troops,45);assert.equal(commandBookFixture.api.row(context.view).remaining,0);assert(lastDialog.body.includes('data-command-book-cost="0"'));
  // Declining payment or failing submission preserves the complete draft;

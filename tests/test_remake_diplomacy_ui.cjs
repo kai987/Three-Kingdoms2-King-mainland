@@ -3,6 +3,17 @@ const assert=require('node:assert/strict');
 const diplomacy=require('../game/diplomacy.js');
 const orders=require('../game/order-confirm.js');
 const exchange=require('../game/diplomatic-exchange.js');
+function luminance(rgb){
+ return .05+rgb.reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*(v<=10?v/3294.6:((v/255+.055)/1.055)**2.4),0);
+}
+const rgb=n=>exchange.rateColor(n).match(/\d+/g).map(Number);
+for(let n=0;n<=100;n++){
+ const color=rgb(n);
+ assert(luminance([248,235,200])/luminance(color)>=4.5);
+ if(n<50)assert(color[0]>color[1]);
+ if(n>50)assert(color[1]>color[0]);
+ if(n<49||n>51)assert(luminance(color)<luminance(rgb(n<50?n+1:n-1)));
+}
 
 assert.deepEqual([0,10,15,19,20].map(n=>exchange.chance(n,n-19)),[0,0,50,90,100]);
 assert.equal(exchange.chance(10,-5),25);
@@ -56,7 +67,21 @@ async function test(){
   release(true);
   assert.equal(await request,true);
  };
+ const sources=view.catalog.diplomacy.cities;
+ const other={...sources[0],id:'xiangyang',available:{gold:6000,grain:100,treasure:7}};
+ sources.push(other);
  assert(ui.canOpen());assert(ui.open());
+ const stockOrder=()=>current.body.match(/id="diplomacy-city"[^>]*>(.*?)<\/select>/)[1];
+ assert.match(stockOrder(),/襄陽 · 資金 6,000.*成都 · 資金 80/);
+ select('resource','grain');
+ assert.match(stockOrder(),/成都 · 兵糧 200.*襄陽 · 兵糧 100/);
+ select('resource','treasure');
+ assert.match(stockOrder(),/襄陽 · 寶物 7.*成都 · 寶物 3/);
+ select('action','alliance');
+ assert(!stockOrder().includes(' · '));
+ assert.strictEqual(sources.pop(),other);
+ select('action','goodwill');
+ select('resource','gold');
  assert.match(current.body,/親善/);assert.match(current.body,/友好/);assert.match(current.body,/剩餘 8 旬/);
  assert.match(current.body,/諸葛亮 · 知 100 · 德 97/);assert.match(current.body,/交涉勢力/);
  select('resource','treasure');assert.equal(input('amount','999').value,'3');
@@ -67,17 +92,22 @@ async function test(){
  view.catalog.cities=[{id:'chengdu',position:[22,33]},{id:'xiangyang',position:[87,46]}];
  view.game.cities.chengdu.owner='shu';
  view.game.cities.xiangyang={owner:'wu'};
+ target.rates={surrender:0,commerce:100,passage:100,renounce:100,truce:100,trade:100,
+  request_grain:{xiangyang:0},request_attack:{xiangyang:100}};
+ view.catalog.diplomacy.cities[0].envoys[0].chances={50:{alliance:86,return_captives:100,goodwill:67}};
  target.score=50;target.stage='normal';target.agreements={passage:5};
  for(const action of ['passage','truce','commerce','renounce']){
   target.actions[action]=true;
   select('action',action);
+  assert.match(current.body,/預計成功率 <strong>100%/);
   assert.match(current.body,/普通 50/);
   assert.match(current.body,/借道 5 旬/);
   assert.equal(current.body.match(/<circle [^>]*><title>/g).length,2);
   assert.equal(current.body.match(/<svg width="12"/g).length,6);
   await command({action});
  }
- select('action','alliance');assert.equal(input('duration','200').value,'72');
+ select('action','alliance');assert.match(current.body,/預計成功率 <strong>86%/);
+ assert.equal(input('duration','200').value,'72');
  await command({action:'alliance',duration:72});
  select('action','return_captives');assert.match(current.body,/丁卓/);
  await command({action:'return_captives',prisoner:'clerk-000001'});
@@ -89,6 +119,7 @@ async function test(){
  target.grain_request_friendly=false;
  assert(ui.open({aidCity:'xiangyang'}));
  assert.match(current.body,/襄陽 · 糧 2400/);
+ assert.match(current.body,/預計成功率 <strong>0%.*遭拒絕/);
  assert.match(current.body,/第 4 次求援.*低於友好/);
  await command({action:'request_grain',aid_city:'xiangyang'});
  target.actions.trade=true;
@@ -100,6 +131,7 @@ async function test(){
   assert(element('submit').disabled);
  }
  input('lots','3');
+ assert.match(element('chance').innerHTML,/100%/);
  assert.match(nodes.get('trade-total').textContent,/3,000 ／ 33 金/);
  const purchase={action:'trade',resource:'grain',direction:'buy',batches:3,partner_city:'xiangyang',rate:11};
  assert.match(orders.quote(view,'diplomacy',{...purchase,city:'chengdu',target:'wu'},{
@@ -111,7 +143,7 @@ async function test(){
  select('action','trade');
  assert(element('submit').disabled);
  assert.match(current.body,/目前沒有可成交的報價/);
- select('action','surrender');await command({action:'surrender'});
+ select('action','surrender');assert.match(current.body,/預計成功率 <strong>0%.*遭拒絕/);await command({action:'surrender'});
  target.actions.surrender=false;
  const submitted=submissions.length;
  assert.equal(await element('submit').onclick(),false,'Recheck target eligibility before writing');

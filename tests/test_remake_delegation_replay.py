@@ -73,8 +73,11 @@ class DelegationReplayTests(unittest.TestCase):
         for ident, officer in state.officers.items():
             expected['officers'][str(ident)]['age'] = civil_staff.person_age(game, state, ident, month)
             profile = officer.profile
+            # The UI shows the neutral command rating only for missing values.
+            # Preserve explicit zeroes and keep the raw save checks below.
             expected['officers'][str(ident)]['profile'].update(
-                leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
+                leadership=50 if profile.leadership is None else profile.leadership,
+                politics=profile.politics, charisma=profile.charisma)
         self.assertEqual(full['game'], expected)
         self.assertEqual(len(full['catalog']['library']), 1083)
         self.assertEqual(full['catalog']['command_books'], command_books.view(game, state))

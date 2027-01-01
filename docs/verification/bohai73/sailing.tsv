@@ -1,0 +1,7 @@
+flow	river_speed	sea_speed	old_hours	new_hours	saved_hours
+downstream	50	7.5	331.538	332.247	-0.709
+downstream	50	70	69.683	64.374	5.309
+downstream	50	120	56.59	50.981	5.61
+upstream	20	7.5	388.929	380.591	8.338
+upstream	20	70	127.074	112.718	14.356
+upstream	20	120	113.981	99.325	14.657

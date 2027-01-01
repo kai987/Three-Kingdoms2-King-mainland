@@ -104,7 +104,7 @@
    const item=slot=>gear?.[slot]?.[ja()?'name_ja':'name_tc'];
    return {...base,key:JSON.stringify([base.city,key]),person:key,role,name:name(key),age:p?.age,hp:p?.health,
     alias:c.names?.[key],
-    leadership:attr.leadership,power:attr.martial_strength,intellect:attr.intellect,politics:attr.politics,charisma:attr.charisma??attr.virtue,
+    leadership:attr.leadership??50,power:attr.martial_strength,intellect:attr.intellect,politics:attr.politics,charisma:attr.charisma??attr.virtue,
     loyalty:api.loyalty?api.loyalty(key):p?.loyalty,troops:p?.troops,exp:p?.experience,weapon:item('weapon'),armor:item('armor')};
   }
   for(const city of Object.values(g.cities)){
@@ -311,7 +311,10 @@
    if(pane&&state){state.top=pane.scrollTop;state.left=pane.scrollLeft;}
   };
   const again=message=>{
-   if(api.busy()||!owned(api.view(),origin)||v.game.player!==api.view().game.player)return;
+   const current=api.view();
+   if(api.busy()||!owned(current,origin)||current.game.phase!=='city'||v.game.player!==current.game.player||
+      v.game.turn!==current.game.turn||v.catalog.scenario_id!==current.catalog.scenario_id||
+      v.game.extension?.campaign_id!==current.game.extension?.campaign_id)return;
    return open(api,origin,area,session,message);
   };
   const back=()=>again('');

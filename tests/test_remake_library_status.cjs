@@ -67,6 +67,8 @@ for(const value of ['data-locale-only="zh-Hant"','data-locale-only="ja"','data-i
 assert(initial.includes('不代表原版最大體力'));assert(initial.includes('原作の最大体力を表す値ではありません'));
 assert(initial.includes('同勢力移動及讀檔不會重置'));assert(initial.includes('同勢力内の移動とロードでは体力・忠誠を初期化しません'));
 assert(context.initialStatDescription({...person,id:8},{health:52,loyalty:100}).includes('data-current-loyalty>100<'),'Ordinary loyalty100 must stay numeric');
+const legacy=context.initialStatDescription({...person,health_max:93,initialization:null},null);
+assert(legacy.includes('data-initial-health="93"')&&legacy.includes('採本作初始值93'));
 const defaultInitial=context.initialStatDescription({...person,initialization:{health:80,default_loyalty:80,source_loyalty:null}},null);
 assert(defaultInitial.includes('採本作初始值80'));assert(defaultInitial.includes('本作の初期値80'));assert(!defaultInitial.includes('data-current-health'));assert(!defaultInitial.includes('data-source-loyalty'));
 const escaped=context.initialStatDescription({...person,person_id:'"><img src=x>',initialization:{...person.initialization,source_loyalty:{...person.initialization.source_loyalty,display:'<script>bad</script>',source_faction_label:'"><img src=x>'}}},null);

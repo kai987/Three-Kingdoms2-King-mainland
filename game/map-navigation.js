@@ -52,7 +52,13 @@
  function sceneMotion(svg,viewport,active,within=()=>true,surface=svg){
   // Transform the complete rendered scene, including its SVG interaction layer.
   // Rebase when we leave the cached margin, and settle before the next hit test.
-  let bounds=null,anchor,transform;
+  let bounds=null,anchor,transform,scrolling=false;
+  function endScroll(){
+   if(!scrolling)return;
+   viewport.scrollTo({left:0,top:0,behavior:'instant'});
+   viewport.removeAttribute('data-scroll-drag');
+   scrolling=false;
+  }
   return {
    active,
    rect:()=>bounds,
@@ -70,12 +76,28 @@
      bounds=svg.getBoundingClientRect();
      if(!svg.dataset.gpu)viewport.classList.add('moving');
     }
+    // Moving the transform on every frame makes Blink re-layerize the
+    // foreignObject canvases. At a fixed zoom, translate once to make room
+    // in both directions, then scroll the clipped viewport over that plate.
+    // The logical camera stays unrounded and is committed on pointer-up.
+    if(surface!==svg&&svg.dataset.gpu&&active()&&Math.abs(s-1)<1e-6&&viewport.scrollTo){
+     const x=Math.ceil(w*.5),y=Math.ceil(h*.32);
+     if(!scrolling){
+      viewport.setAttribute('data-scroll-drag','');
+      surface.style.transform=transform='translate3d('+x+'px,'+y+'px,0)';
+      scrolling=true;
+     }
+     viewport.scrollTo({left:x-dx,top:y-dy,behavior:'instant'});
+     return true;
+    }
+    endScroll();
     const next='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
     if(transform!==next)surface.style.transform=transform=next;
     return true;
    },
    reset(){
     if(!bounds)return;
+    endScroll();
     bounds=null;transform=null;
     surface.style.removeProperty('transform');viewport.classList.remove('moving');
    }
@@ -102,7 +124,7 @@
   }
   const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
-  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
+  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict,touchedRealm;
   const now=()=>win.performance.now();
   const layers=batchZoom?root?.GameMapLayers?.mount(svg,()=>{
    if(!destroyed&&lastScale)root.GameMapLandscape?.detail(svg,lastScale);
@@ -144,7 +166,7 @@
     wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?36:125);
+     settle=win.setTimeout(paint,batchZoom?24:125);
     }
    });
   }
@@ -174,9 +196,10 @@
    if(e.pointerType!=='touch'&&e.button!==0)return;
    // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
    // the district below the fingertip, but commit only after gesture checks.
-   const pick=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
-    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset:null;
-   touchedDistrict=pick?.districtHit||pick?.district;
+   const pick=e.pointerType==='touch'&&(actions.realm||svg.hasAttribute?.('data-districts'))?
+    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY):null;
+   touchedDistrict=pick?.dataset?.districtHit||pick?.dataset?.district;
+   touchedRealm=actions.realm&&pick?.closest?.('.selectable-realm')?.dataset;
    if(!pointers.size){gestured=false;suppressUntil=0;}
    const current={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,{origin:current,current,last:current,dragging:false});
    if(pointers.size>=2){startPinch();e.preventDefault();}
@@ -212,8 +235,13 @@
   function click(e){
    if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();return;}
    if(e.detail&&e.pointerType==='touch'){
-    const id=touchedDistrict;
-    touchedDistrict=null;
+    const id=touchedDistrict,realm=touchedRealm;
+    touchedDistrict=touchedRealm=null;
+    if(realm&&actions.realm){
+     e.preventDefault();e.stopImmediatePropagation();
+     actions.realm(realm.realmHit||realm.territory,realm.realmTitle);
+     return;
+    }
     if(id&&actions.district&&svg.hasAttribute('data-districts')){
      e.preventDefault();e.stopImmediatePropagation();actions.district(id);
     }else actions.tap?.(e);

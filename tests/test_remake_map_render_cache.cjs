@@ -263,8 +263,15 @@ assert.match(crowded.markup(),/class="city-outline" x="86" y="33" width="40" hei
 const observing=environment();
 observing.context.view.game.player='observer';
 observing.render();
+const picker={value:'wei',options:[{value:'wei'},{value:'wu'}]};
+observing.elements.set('observer-faction',picker);
+observing.context.view.game.cities.b.owner='wu';
 observing.cities().find(city=>city.dataset.city==='b').onclick({detail:1});
 assert.equal(observing.context.selectedCity,'b');
+assert.equal(picker.value,'wu');
+observing.context.pickObservedFaction(null,'neutral');
+assert.equal(picker.value,'wu');
+assert.equal(observing.context.view.game.player,'observer');
 assert.equal(observing.counts.observer,1);
 assert.equal(observing.counts.city,0,'Observation selects cities without opening faction orders');
 assert.deepEqual(observing.counts.information,['b']);

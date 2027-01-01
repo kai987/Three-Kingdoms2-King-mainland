@@ -33,7 +33,10 @@ def check(points,expected):
 
 
 raw = json.loads(Path('game/map-gis-data.js').read_text().split('=',1)[1].strip(' ;\n'))
-d = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs']))
+# Compare the archived geometry against its own edition. Also run the
+# exact cell and continuity checks on the new fork when requested.
+current = '--current' in sys.argv
+d = json.loads(subprocess.check_output(['node','tools/bohai66/chart.cjs'] + ([] if current else ['--previous-south'])))
 with rasterio.open('docs/verification/map-554/water.tif') as src:
     mask = src.read(1)
     with rasterio.open('docs/verification/river64/rivers.tif') as patch:
@@ -95,7 +98,13 @@ for k in ('941,165:992,184','sea425:992,184:west'):
     feature(k,mode,ps,services=[v['id'] for v in d['voyages'] if any(t==k for t,r in v['parts'])])
 payload=json.dumps(dict(type='FeatureCollection',features=features),separators=(',',':'),ensure_ascii=False)+'\n'
 target=Path('docs/verification/bohai66/transport.geojson')
-if '--write' in sys.argv:
+if current:
+    live = json.loads(Path('docs/verification/bohai73/transport.geojson').read_bytes())
+    for feature, entry in zip(features[-2:],live['features'][1:],strict=True):
+        assert feature['properties']['name'] == entry['properties']['section']
+        assert all(dist(a,b)<1e-8 for a,b in zip(feature['geometry']['coordinates'],
+                   entry['geometry']['coordinates'],strict=True))
+elif '--write' in sys.argv:
     target.write_text(payload)
 else:
     assert target.read_text()==payload

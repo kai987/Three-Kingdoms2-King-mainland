@@ -22,6 +22,18 @@
   return source?.schema===SCHEMA&&source.allocation_batch==='confirm-v1'&&source.costs?.allocate===1&&source.costs.allocation_close===0&&(!view?.game||!!row(view));
  }
  function cost(view,kind,options={}){
+  if(kind==='disaster_batch'){
+   const ids=options.ids,rows=view?.catalog?.disaster_advice?.items;
+   if(!Array.isArray(ids)||!ids.length||!Array.isArray(rows))return null;
+   const wanted=new Set(ids);
+   if(wanted.size!==ids.length)return null;
+   let sum=0;
+   for(const r of rows)if(wanted.delete(r.id)){
+    if(!integer(r.books)||!r.books)return null;
+    sum+=r.books;
+   }
+   return wanted.size||sum>(row(view)?.remaining??0)?null:sum;
+  }
   if(kind==='grain_policy')return 0;
   if(kind==='strategy'&&options.action==='edict'&&options.adopt===false)return 0;
   if(kind==='strategy'&&options.action==='industry'&&(

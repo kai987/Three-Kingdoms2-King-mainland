@@ -145,7 +145,14 @@ def measure(gis):
     for k in ['941,165:992,184','941,165:956,135','956,135:993,155','831,198:879,168','863,224:941,165','879,168:956,135']:
         reaches[k]=sh.LineString(gis['paths'][k][1])
     south=reaches['941,165:992,184']
-    reaches['south-sea']=sh.LineString([south.coords[-1],(1188,336.1875)])
+    bay=gis['paths'].get('sea425:992,184:west')
+    if bay:
+        points=bay[1]
+        assert tuple(points[0])==south.coords[-1]
+        end=next(i for i,p in enumerate(points) if p[0]>=1188)
+        reaches['south-sea']=sh.LineString(points[:end+1])
+    else:
+        reaches['south-sea']=sh.LineString([south.coords[-1],(1188,336.1875)])
     rows=[]
     widths=[]
     local=[]

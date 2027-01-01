@@ -121,7 +121,7 @@
   return game?.player==='observer'&&(game.turn===turn||game.turn===turn+1)
    &&(game.phase==='city'||game.phase==='finished');
  }
- async function recoverObserver(failure,active,request,turn){
+ async function recoverTurn(failure,active,request,turn,ai){
   if(!ready||failed||!version||recovering||pending.size||worker!==active)return failure;
   recovering=true;
   const controller=new AbortController();
@@ -131,12 +131,15 @@
   let replacement;
   try{
    const command=JSON.parse(request.body);
-   if(command?.kind!=='observe_turn')return failure;
+   if(ai?command?.kind!=='ai'||command.payload?.turn!==turn:command?.kind!=='observe_turn')return failure;
+   const checkpoint=game=>ai?root.SaveTransfer.aiCheckpoint(game,ai):
+    !observerCheckpoint(game,turn)?null:game.turn===turn&&game.phase==='city'?'pending':'done';
    const snapshot=await sendRequest(active,pending,{path:'/api/save?compact=1',method:'GET',body:null},signal);
    if(!snapshot.ok)return failure;
    const raw=await snapshot.text();
    const save=JSON.parse(raw);
-   if(!observerCheckpoint(save.state,turn))return failure;
+   const stage=checkpoint(save.state);
+   if(!stage)return failure;
 
    // Keep the current Worker alive until the same build has verified the save and the outcome.
    replacement=newWorker();
@@ -150,16 +153,16 @@
    const state=await restored.clone().json();
    const view=state.view??state;
    if(view.game?.turn!==save.state.turn||view.game.phase!==save.state.phase||
-      view.game.player!=='observer'||!Number.isSafeInteger(view.revision))return failure;
+      checkpoint(view.game)!==stage||!Number.isSafeInteger(view.revision))return failure;
 
    let result=restored;
-   if(save.state.turn===turn&&save.state.phase==='city'){
+   if(stage==='pending'){
     result=await sendRequest(replacement,requests,{...request,
      body:JSON.stringify({...command,revision:view.revision})},signal);
     if(!result.ok)return failure;
     const data=await result.clone().json();
     const game=(data.view??data).game;
-    if(!observerCheckpoint(game,turn)||(game.turn===turn&&game.phase!=='finished'))return failure;
+    if(checkpoint(game)!=='done')return failure;
    }
    if(signal.aborted||worker!==active||failed)return failure;
    listenActive(replacement,++generation);
@@ -192,9 +195,9 @@
    const request={path,method,body,...(typeof settings.tk2ViewCache==='string'?{view_cache:settings.tk2ViewCache,...(settings.tk2SharedRows===true?{shared_rows:true}:{})}:{})};
    const active=worker;
    const response=sendRequest(active,pending,request);
-   const turn=settings.tk2ObserverTurn;
+   const ai=settings.tk2AiTurn,turn=ai?.turn??settings.tk2ObserverTurn;
    if(path==='/api/command'&&method==='POST'&&Number.isSafeInteger(turn)&&turn>=1)
-    return response.then(reply=>reply.status===500?recoverObserver(reply,active,request,turn):reply);
+    return response.then(reply=>reply.status===500?recoverTurn(reply,active,request,turn,ai):reply);
    return response;
   }
   return network(typeof input==='string'?root.GamePaths.asset(input):input,settings);

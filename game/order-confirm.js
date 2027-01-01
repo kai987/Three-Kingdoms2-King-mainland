@@ -8,6 +8,7 @@
   recruit_officer:['登用武將','武将の登用'],persuade_officer:['勸誘武將','武将の勧誘'],
   staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],refresh_staff:['刷新文吏候選','文吏候補の入替'],rehire_staff:['復聘文吏','文吏の再雇用'],
   depart:['出陣','出陣'],transfer:['調動武將','武将の移動'],dispatch_transport:['派遣運輸隊','輸送隊の派遣'],
+  disaster_batch:['採納救災提案','救災案の採用'],
   field_response:['派員搶修道路','道路の応急復旧'],
   dispatch_road_relief:['派出援糧隊','救援隊の派遣'],
   resupply_march:['補給在途部隊','行軍中の部隊への補給'],transport_treasure:['運送寶物','宝の輸送'],
@@ -39,7 +40,7 @@
    if(ACTIONS[kind])throw Error(choose(options.locale,'命令書費用尚未就緒，請重新載入後再試。','命令書の必要枚数を読み込めません。再読込してください。'));
    return null;
   }
-  if(!Number.isSafeInteger(amount)||amount<0||amount>13)throw Error('Invalid command-book confirmation price');
+  if(!Number.isSafeInteger(amount)||amount<0||amount>(kind==='disaster_batch'?view.catalog.command_books.maximum:13))throw Error('Invalid command-book confirmation price');
   const locale=options.locale||'zh-Hant',labels=ACTIONS[kind];
   if(amount>0&&!labels)throw Error('Unknown command-book confirmation action');
   const destination=kind==='field_response'?view?.catalog?.map_field?.units?.find(u=>u.kind===payload.kind&&u.unit===payload.unit)?.depot:
@@ -49,6 +50,10 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='disaster_batch'){
+   const n=payload.ids.length;
+   action=choose(locale,`採納 ${n} 項救災提案`,`救災案を ${n} 件採用`);
+  }
   if(kind==='expand_granary'&&payload.work){
    const plan=view.catalog?.facilities?.cities?.[id]?.granary?.safety;
    action=payload.work==='repair'?choose(locale,'修繕官倉','官倉の修繕'):choose(locale,'加固官倉','官倉の補強');

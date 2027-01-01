@@ -40,14 +40,14 @@ def _prices(game, state, city):
             'sell': {'grain': min(buy, sell), 'treasure': treasure + 5}}
 
 
-def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
+def offers(game, state, owner, origins, targets, *, roads=None, hostile=None, aid_stocks=None):
     if grain_delivery.FIELD in state.extension:
         with agriculture.reading_duty(game,state), strategic_granary.quote_commitments(state):
-            return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile)
-    return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile)
+            return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile,aid_stocks=aid_stocks)
+    return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile,aid_stocks=aid_stocks)
 
 
-def _offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
+def _offers(game, state, owner, origins, targets, *, roads=None, hostile=None, aid_stocks=None):
     """Read-only. Share routes, stock and headquarters only inside this snapshot."""
     if not origins or not targets:
         return {}
@@ -110,7 +110,10 @@ def _offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
         markets = [c for c in by_owner.get(partner, ()) if c.id in reachable_ids]
         if not markets:
             continue
-        surplus = {c.id: n for n, c in grain_relief.allied_stocks(game, state, partner)}
+        stocks = grain_relief.allied_stocks(game, state, partner)
+        if aid_stocks is not None:
+            aid_stocks[partner] = stocks
+        surplus = {c.id: n for n, c in stocks}
         needs = grain_relief.forecasts(game, state, partner)
         compact = dynamic_diplomacy.remaining(state, 'commerce', owner, partner)
         rows = []

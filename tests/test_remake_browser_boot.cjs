@@ -12,8 +12,11 @@ async function until(test){
   await new Promise(resolve=>setTimeout(resolve,1));
  }
 }
-function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respond,compressedPreviews=false}={}){
- const bundle=Buffer.from('verified-python-archive'),preview=Buffer.from('[]'),assets=new Map(),rows=['first','second','third'].map(id=>{
+function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respond,packed=false,crypto=webcrypto,compressedPreviews=false}={}){
+ const bundle=Buffer.from('verified-python-archive'),preview=Buffer.from(packed?JSON.stringify({
+  schema:'tk2-scenario-previews-v1',shared:[{field:'world',value:[7]}],
+  rows:[{values:{id:'first'},refs:{world:0}}]
+ }):'[]'),assets=new Map(),rows=['first','second','third'].map(id=>{
   const raw=Buffer.from(JSON.stringify({id,exact_bytes:'save identity stays unchanged'}));assets.set(`runtime/catalogs/${id}.json.gz`,gzipSync(raw));return{id,url:`runtime/catalogs/${id}.json.gz`,path:`/tk2/game/data/campaigns/${id}.json`,sha256:sha(raw),bytes:raw.length};
  });
  const wasm=fs.readFileSync(path.join(__dirname,'../game/wasm/march_core.wasm'));assets.set('wasm/march_core.wasm',wasm);
@@ -37,12 +40,37 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
   if((failures[name]||0)>=attempt)return new Response('temporarily unavailable',{status:503});
   if(!assets.has(name))return new Response('missing',{status:404});return new Response(assets.get(name));
  };
- const context={self,loadPyodide,fetch,TextEncoder,TextDecoder,URL,Response,Blob,DecompressionStream,AbortController,Uint8Array,crypto:webcrypto,console,
+ const context={self,loadPyodide,fetch,TextEncoder,TextDecoder,URL,Response,Blob,DecompressionStream,AbortController,Uint8Array,crypto,console,
   setTimeout(fn,ms){const timer={fn,ms,active:true};timers.push(timer);if(ms<30000)queueMicrotask(()=>{if(timer.active){timer.active=false;fn();}});return timer;},clearTimeout(timer){timer.active=false;}};
  vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../game/march-abi.js'),'utf8'),context);vm.runInContext(source+'\nglobalThis.workerTest={boot,catalog,loaded,assetUrl};',context);
  return{...context.workerTest,self,messages,requests,writes,removed,dispatches,compactDispatches,timers,unpacked,manifest,assets,globals,get runCount(){return runCount;},releaseRuntime:()=>releaseRuntime()};
 }
 (async()=>{
+ const projection=Buffer.from(JSON.stringify({transport:'tk2-view-v1',view:{revision:0,game:null},static_catalog:{}}));
+ const state={type:'request',path:'/api/state',method:'GET',body:null,view_cache:'scenarios-v1||',accept_utf8:true,shared_rows:true};
+ for(const mode of ['first','load','corrupt']){
+  const url='runtime/opening-view.json.gz';
+  let hashed=false;
+  const crypto={subtle:{async digest(algorithm,data){
+   const result=await webcrypto.subtle.digest(algorithm,data);
+   if(projection.equals(Buffer.from(data)))hashed=true;
+   return result;
+  }}};
+  const f=fixture({packed:true,compressedPreviews:true,gateRuntime:true,crypto,
+   mutateManifest:m=>m.opening_view={url,bytes:projection.length,encoding:'gzip',sha256:mode==='corrupt'?'a'.repeat(64):sha(projection)},
+   changeAsset:a=>a.set(url,gzipSync(projection))});
+  await until(()=>f.requests.length===6&&hashed);await flush();
+  f.releaseRuntime();await f.boot;
+  if(mode==='load')f.self.onmessage({data:{...state,id:1,path:'/api/load',method:'POST',body:'{}'}});
+  for(const id of [2,3])f.self.onmessage({data:{...state,id}});
+  await until(()=>f.messages.some(row=>row.id===3));
+  const read=id=>JSON.parse(new TextDecoder().decode(f.messages.find(row=>row.id===id).body));
+  if(mode==='first'){
+   assert.deepEqual(read(2).shared_scenarios,[{id:'first',world:[7]}]);
+   assert.equal(f.compactDispatches.length,1);
+  }else assert.equal(read(2).revision,mode==='load'?2:1);
+  assert.equal(read(3).revision,f.compactDispatches.length);
+ }
  const concurrent=fixture({gateRuntime:true});await until(()=>concurrent.requests.length===5);
  assert.deepEqual(concurrent.requests.map(row=>row.name).sort(),['wasm/march_core.wasm','runtime/engine-manifest.json','runtime/python.zip','runtime/scenario-previews.json','runtime/catalogs/first.json.gz'].sort(),'all verified startup assets download before Pyodide resolves');
  const manifestRequest=concurrent.requests.find(row=>row.name==='runtime/engine-manifest.json');

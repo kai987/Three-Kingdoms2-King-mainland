@@ -30,7 +30,7 @@ const world=process.argv[5]==='full';
  const shot=async (name,full)=>{
   // The first frame may still be using the SVG fallback while the
   // worker builds its atlas. Compare only like-for-like presentations.
-  if(name==='off')await page.waitForTimeout(1200);
+  if(name==='off'||name.startsWith('off-'))await page.waitForTimeout(1200);
   else await page.waitForFunction(()=>document.querySelector('#world-map [data-gpu-layer="terrain"]'),null,{timeout:12000});
   await page.waitForTimeout(350);
   await page.waitForFunction(()=>[...document.querySelectorAll('#map-detail image')].every(i=>i.dataset.ready));
@@ -45,6 +45,41 @@ const world=process.argv[5]==='full';
  // A running loopback campaign can preselect a different world size.
  // Pin the preview only. Never start, save or alter the running campaign.
  await page.locator('#full-world').evaluate((el,full)=>{if(el.checked!==full)el.click()},world);
+ if(stage==='outlets'){
+  const mouths=[['淮水口','huai',1223,492,'996,379:1101,359'],
+    ['長江口','yangtze',1279,553,'1155,425:1183,415'],
+    ['錢塘江口','qian',1287,595,'sea425:1147,483:bay'],
+    ['遼水口','liao',1300,284,'1111,131:1147,101']];
+  await select('208-10');
+  assert.equal(await page.evaluate(()=>!!setupPreview.full_world),world);
+  await page.evaluate(()=>{cityLabels='none';renderMap()});
+  for(const [width,height] of [[1580,910],[844,390]]){
+   await page.setViewportSize({width,height});
+   for(const [,name,x,y,key] of mouths){
+    const cuts=await page.locator('[data-water-section="'+key+'"]').evaluateAll(els=>els.map(e=>e.classList[0]));
+    assert(cuts.includes('river-lane')&&cuts.includes('coastal-lane'),name+': '+cuts);
+    await page.evaluate(v=>mapNavigation.focus(...v),[x,y,19]);
+    await shot(name+'-'+width,false);
+    console.log(world,name,width,cuts);
+   }
+  }
+  await page.evaluate(()=>{
+   document.querySelector('#stage').dataset.network='true';
+   for(const q of ['#world-map','#stage .map-frame'])document.querySelector(q).dataset.layersOff='land';
+  });
+  for(const [,name,x,y] of mouths){
+   await page.evaluate(v=>mapNavigation.focus(...v),[x,y,19]);
+   await shot('off-'+name,false);
+   assert(await page.evaluate(()=>getComputedStyle(document.querySelector('#world-map .road-line')).display==='none'));
+  }
+  await page.goto(require('node:url').pathToFileURL(require('node:path').resolve('tools/shore/index.html')).href);
+  for(const [place,name] of mouths){
+   await page.locator('#place').selectOption(place);
+   await page.locator('#map').screenshot({path:out+'/survey-'+name+'.jpg',quality:94});
+  }
+  assert.deepEqual(errors,[]);
+  return;
+ }
  await select('184-02');
  for (const [id,x,y,z] of [['port',1143,366,24],['changshan',1107,356,24],['shanyang',1160,440,24],['bohai',1180,340,21],['north',1171,340,24]]){
   if(id==='north')await select('279-11');

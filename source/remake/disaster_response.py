@@ -8,6 +8,7 @@ from . import (city_development, city_economy, command_books, disaster_costs, fa
                historical_disasters, public_granary, regional_hazards,
                seismic_belts, seismic_damage, seismic_recovery, strategic_granary)
 from .officers import ref_sort_key
+from .errors import GameError
 
 
 def enabled(state):
@@ -186,16 +187,26 @@ def _rank(item):
             item.get('health', 0), -item.get('damage', 0), item['city'], item['kind'])
 
 
-def player_view(game, state, catalog):
+def player_view(game, state, catalog=None):
     owner = state.player
     if owner == 'observer' or not facilities._ready(state, owner):
         return None
-    post = catalog['domestic']['factions'].get(owner)
-    if not post or not post['civil_active'] or not command_books.can_spend(state, owner):
+    if not command_books.can_spend(state, owner):
         return None
+    if catalog is None:
+        from . import domestic, seismic_field
+        post = state.extension.get('domestic', {}).get('factions', {}).get(owner)
+        if not post or post['civil'] not in domestic._available(
+                state, owner, domestic._owned_ids(state, owner), domestic._away_officers(game, state)):
+            return None
+        field = seismic_field.view(game, state)
+    else:
+        post = catalog['domestic']['factions'].get(owner)
+        if not post or not post['civil_active']:
+            return None
+        field = catalog['map_field']
     items = _plans(game, state, {owner}, catalog)
     # Only one offer per blocked road even when several units are queued.
-    field = catalog['map_field']
     seen = set()
     for unit in field['units']:
         block = unit['block']
@@ -208,8 +219,39 @@ def player_view(game, state, catalog):
                           origin=unit['origin'], target=unit['target'], turns=block['turns'],
                           payload=dict(kind=unit['kind'], unit=unit['unit'], action='repair')))
     if items:
+        for row in items:
+            # Identify the offer across refreshes without accepting client order payloads.
+            p = row['payload']
+            row['id'] = '/'.join(str(x) for x in (row['city'], row['kind'], p.get('action', ''),
+                                  p.get('kind', ''), p.get('unit', ''), p.get('actor', ''), p.get('officer', '')))
         return dict(civil=post['civil'], remaining=command_books.remaining(state, owner),
                     items=sorted(items, key=_rank))
+
+
+def adopt(game, state, payload):
+    """One city-phase transaction. Campaign.command discards the candidate on any failed order."""
+    ids = payload.get('ids')
+    if (not enabled(state) or set(payload) != {'ids'} or not isinstance(ids, list)
+            or not 1 <= len(ids) <= command_books.MAXIMUM or not all(isinstance(i, str) for i in ids)
+            or len(set(ids)) != len(ids)):
+        raise GameError('無法執行此救災命令。')
+    # Rebuild once per command under the campaign lock. Never reuse the previous
+    # command's roster, stocks, routes, treatment targets or disaster quotes.
+    current = player_view(game, state)
+    wanted = set(ids)
+    orders = [r for r in current['items'] if r['id'] in wanted] if current else []
+    if len(orders) != len(ids):
+        raise GameError('道路、隊伍或命令書已變動，請重新查看災情。')
+    command_books.require(state, state.player, sum(o['books'] for o in orders))
+    for order in orders:
+        kind, params = order['kind'], order['payload']
+        if kind == 'field_response':
+            from . import seismic_field
+            seismic_field.execute(game, state, params)
+        elif kind in city_development.ACTIONS:
+            game._development_command(kind)(state, params)
+        else:
+            game._facility_command(kind)(state, params)
 
 
 def run_ai(game, state):

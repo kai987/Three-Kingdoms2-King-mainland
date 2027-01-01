@@ -115,8 +115,9 @@ class MarchPreviewTests(unittest.TestCase):
                          [('anding', 'shuofang'), ('shuofang', 'wuyuan')])
         exploration = preview(session, 'bohai', 'liaodong')
         self.assertEqual(exploration['status'], 'available')
+        # January, 839.4 km via the adjusted outlets (outlets75/timing.tsv).
         self.assertEqual([(item['mode'], item['days']) for item in exploration['options']],
-                         [('sea', 109)])
+                         [('sea', 107)])
         self.assertEqual([row['mode'] for row in exploration['options'][0]['segments']],
                          ['land', 'river', 'river', 'sea', 'sea', 'sea', 'sea', 'river', 'river', 'land'])
 

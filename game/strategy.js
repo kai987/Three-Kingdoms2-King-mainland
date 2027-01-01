@@ -715,7 +715,7 @@
    status.textContent=t('成功率 ','成功率 ')+(valid?rate:0)+'% · '+lines.join('　')+'　'+(valid?
     t('總分 ','評価 ')+signed(score)+' · '+guide:
      t('請按標示單位輸入可用數量。','利用可能な数量を指定の単位で入力してください。'));
-   status.classList.toggle('accepted',!submit.disabled);
+   status.style.backgroundColor=root.GameExchange.rateColor(valid?rate:0);
   }
   function rebuild(){
    const mode=input(panel,'offer-direction');
@@ -821,7 +821,7 @@
  const matchTitles=['統','武','知','政','魅'];
  function matchValues(game,p){
   const profile=game.officers[p.key]?.profile??p.profile;
-  return matchStats.map(k=>profile?.[k]??null);
+  return matchStats.map(k=>profile?.[k]??(k==='leadership'&&profile?50:null));
  }
  // Match households.abilities: 100 aptitude outcomes × 17 independent offsets.
  // Keep the numerator for sorting. Round only the displayed expectation.
@@ -2357,13 +2357,30 @@
       api.openCity(el.dataset.shortage);return;
      }
      const position=host.querySelector('.council-content').scrollTop;
-     const back=()=>open(api,id,tab,position);
+     // Child forms can replace their entire footer after a command. Watch
+     // this visit only and let the form's own cancel/cleanup run first.
+     const back=()=>{
+      const current=api.view();
+      if(serial===token&&current.game?.phase==='city'&&current.game.turn===game.turn&&
+         current.game.player===game.player&&current.game.cities[id]?.owner===game.player&&
+         current.catalog.scenario_id===catalog.scenario_id&&
+         current.game.extension?.campaign_id===game.extension?.campaign_id)return open(api,id,tab,position);
+     };
      ctx.links[el.dataset.jump]?.(back);
-     // Keep the original cancel handlers (including form cleanup) intact.
-     const cancel=dialog.querySelector('.dialog-actions [data-cancel]');
-     if(!host.isConnected&&cancel)cancel.addEventListener('click',()=>{
-      if(!dialog.open&&serial===token&&api.view()===v)back();
-     },{once:true});
+     if(!host.isConnected&&dialog.open&&serial===token){
+      function detach(){
+       dialog.removeEventListener('click',cancel);
+       dialog.removeEventListener('close',detach);
+      }
+      function cancel(e){
+       if(serial!==token){detach();return;}
+       if(!dialog.open&&e.target.closest('.dialog-actions [data-cancel]')){
+        detach();back();
+       }
+      }
+      dialog.addEventListener('click',cancel);
+      dialog.addEventListener('close',detach);
+     }
    });
    function render(key) {
     if(!fresh())return;
@@ -2400,12 +2417,13 @@
      const payload=panels[tab].order?.(ctx,key,host,el);
      if(!payload)return;
      const position=body.scrollTop;
-     dialog.close();
      const ok=await api.command('strategy',{city:id,...payload});
-     if(!ok&&(tab==='family'||payload.offer||payload.bid)&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
-      dialog.showModal();
-      el.focus();
-     }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab,position);
+     if(serial!==token||!host.isConnected||!dialog.open)return;
+     if(!ok&&api.view()===v){el.focus({preventScroll:true});return;}
+     const current=api.view().game;
+     if(current?.phase==='city'&&current.turn===game.turn&&current.player===game.player&&
+        current.cities[id]?.owner===game.player)open(api,id,tab,position);
+     else dialog.close();
     });
     panels[tab].bind?.(ctx,host);
     if(tab==='exchange'&&ctx.mapMarket){

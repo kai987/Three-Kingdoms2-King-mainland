@@ -1458,7 +1458,7 @@ class ExpandedCampaign:
             if ident not in templates:
                 templates[ident] = dict(id=ident, person_id=person.person_id, name=person.name,
                     birth=person.birth_year, service=person.service_year, death=person.death_year,
-                    missing=list(profile.missing), leadership=profile.leadership, martial=profile.martial_strength,
+                    missing=list(profile.missing), leadership=battle_command.profile_rating(profile), martial=profile.martial_strength,
                     virtue=profile.virtue, charisma=profile.charisma,
                     base_intellect=profile.intellect, health_max=profile.health_max,
                     politics_source=row.get('politics_source',

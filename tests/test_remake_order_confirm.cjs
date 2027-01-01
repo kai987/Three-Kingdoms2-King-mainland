@@ -1,6 +1,16 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const confirmation=require('../game/order-confirm.js'),{api:books,attach}=require('./fixtures/command-books.cjs');
+{
+ const batch=attach({game:{turn:56,player:'wei'}},35);
+ batch.catalog.command_books.maximum=40;
+ const ids=Array.from({length:36},(_,i)=>'city'+i);
+ batch.catalog.disaster_advice={items:ids.map(id=>({id,books:1}))};
+ const quote=ids=>confirmation.quote(batch,'disaster_batch',{ids},{books,locale:'ja'});
+ assert.equal(quote(ids.slice(0,25)).amount,25);
+ assert(quote(ids.slice(0,2)).action.includes('2 件'));
+ for(const bad of [[],['invalid'],[ids[0],ids[0]],ids])assert.throws(()=>quote(bad));
+}
 function fixture(){
  let view=attach({revision:7,catalog:{scenario_id:'test'},game:{turn:2,player:'shu',rng:{state:99,draws:3},officers:{1:{troops:80},2:{troops:30}},cities:{chengdu:{owner:'shu'},other:{owner:'shu'}}}},3);
  const listeners=new Map(),buttons=new Map(),sounds=[];

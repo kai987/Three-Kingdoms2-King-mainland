@@ -544,7 +544,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             candidates = self._free_candidates(state, city) if city.owner == state.player else []
             row['searchable_staff'] = available
             row['search_targets'] = [dict(id=i, name=self.person_name(state, i),
-                leadership=state.officers[i].profile.leadership,
+                leadership=battle_command.rating(state.officers[i]),
                 politics=state.officers[i].profile.politics,
                 martial_strength=state.officers[i].profile.martial_strength,
                 intellect=state.officers[i].profile.intellect,
@@ -664,7 +664,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     profile = officer.profile
                     game_view['officers'][str(key)]['age'] = civil_staff.person_age(self, state, key, month)
                     game_view['officers'][str(key)]['profile'].update(
-                        leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
+                        leadership=battle_command.profile_rating(profile), politics=profile.politics, charisma=profile.charisma)
             # One production quote per city for this immutable view only.
             # Keep the wire key order and never carry estimates across commands.
             development = city_development.view(self, state, cost_cache=cost_cache)
@@ -950,7 +950,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     else:
                         candidate = deepcopy(self.state)
                     self._supply_event_floor=candidate.extension['events']['next_id']
-                    methods = {'grain_policy': lambda state, data: grain_rotation.choose(self, state, data),
+                    from . import disaster_response
+                    methods = {'disaster_batch': lambda state, data: disaster_response.adopt(self, state, data),
+                               'grain_policy': lambda state, data: grain_rotation.choose(self, state, data),
                                'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,
                                'allocate': self._allocate, 'allocation_close':self._allocation_close,

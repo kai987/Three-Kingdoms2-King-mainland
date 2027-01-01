@@ -1,0 +1,55 @@
+Python 3.13.16
+v23.7.0
+1.64.1
+--- Baseline single command 446435b18 (private input) ---
+55 yuan_shao ai 0 0 4311
+56 yuan_shao arrivals 0 0 4398
+56 yuan_shao city 0 0 4398
+done 6
+--- Candidate private-input Rust ---
+source sha256 5393e3d4334e7b4dd2291ef2ccf5d8ca05876a3a7144e9433d7a94c0f3d3415d
+continuation sha256 1440a6faeb769ea490264045bf6b17f1473281507b5c33ae0fc499e4f2fa607b
+canonical state sha256 36a17ae3f714ec87275542225c738f1de26d9c84c44b82d8e1e17fb3718a3ccb
+ai 55 -> arrivals 56, RNG draws 4311 -> 4398, completed once, reload and duplicate OK
+copy only: arrivals -> city, 6 proposals, 35 books
+copy only: observer -> player, AI 56, live and reload saves equal at arrivals 57
+--- Candidate private-input Python ---
+source sha256 5393e3d4334e7b4dd2291ef2ccf5d8ca05876a3a7144e9433d7a94c0f3d3415d
+continuation sha256 48ee4098df33cffd4f0b99b52525daa7b672750fcb8750551bf3fdc02f3bce96
+canonical state sha256 36a17ae3f714ec87275542225c738f1de26d9c84c44b82d8e1e17fb3718a3ccb
+ai 55 -> arrivals 56, RNG draws 4311 -> 4398, completed once, reload and duplicate OK
+copy only: arrivals -> city, 6 proposals, 35 books
+copy only: observer -> player, AI 56, live and reload saves equal at arrivals 57
+--- Unit suites ---
+...........................................................................................................
+----------------------------------------------------------------------
+Ran 107 tests in 154.867s
+
+OK
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and guarded observer and player AI recovery passed
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+--- Static build, relative path ---
+{"output": "build/relief76/site", "files": 8922, "bytes": 3146529920, "commit": "446435b18a09b56c01ed6a3220346b86c6be93d7", "content_sha256": "c2b39871436d8aa6a8c91e5264ca97078b28d0adda67f959879868a261ae5905"}
+--- Local server ---
+HTTP normal 1440 AI executions 1 errors injected 0
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 6 revision +1
+HTTP before 1440 AI executions 1 errors injected 1
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 6 revision +1
+HTTP after 390 AI executions 1 errors injected 1
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 5 revision +1
+--- Static Worker: continuation, original, before and after ---
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 5 revision +1
+Worker normal 1440 AI executions 1 errors injected 0
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 6 revision +1
+Worker before 1440 AI executions 1 errors injected 1
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 6 revision +1
+Worker after 390 AI executions 1 errors injected 1
+turn 56: 6/6, clear, manual, switch language, cancel 0, batch spent 5 revision +1
+--- Static Worker, budget ---
+6 proposals, 4 books: all blocked, clear, spend 2, revision +1
+--- Single advice and confirmation ---
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:2000:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (18.3s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:2000:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (16.6s)
+  2 passed (37.6s)
