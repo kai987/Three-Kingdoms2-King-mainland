@@ -41,6 +41,11 @@ def _union(husband, wife, start, end, primary, basis):
 _LING, _SHAO, _XIAN = ('historical-han-' + k for k in ('ling', 'shao', 'xian'))
 _U = 'historical-goguryeo-queen-u'
 DATED = (
+    _union(521, 'liu', 17401, 18801, SIDE, 'S5 魏略、S20 劉夫人早終，據曹昂及清河公主遊戲生年推定'),
+    _union(526, 'qiu', 20601, 22605, SIDE, 'S20 仇昭儀生曹霖，據曹霖遊戲生年估'),
+    _union(553, 'yuan', 20101, 25205, SIDE, 'S6、S50 袁術女入吳後婚期估，未受后位'),
+    _union(570, 'zhou', 22501, 24105, WIFE, 'S53、S59 黃武四年迎周瑜女，月估，止於孫登卒'),
+    _union(_XIAN, 'donggui', 19701, 20001, SIDE, 'H10下 董貴人入宮年估，建安五年正月以案後為界'),
     _union(_LING, 129, 17601, 18905, 18012, 'H10下 何氏，據少帝生年估入宮，光和三年立后'),
     _union(_SHAO, 'tang', 18904, 19002, WIFE, 'H10下 唐姬為弘農王妃，婚期以即位年估'),
     _union(_XIAN, 'fu', 19001, 21411, 19504, 'H10下 伏壽，西遷為貴人，興平二年立后'),

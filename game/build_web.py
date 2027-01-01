@@ -446,7 +446,7 @@ def runtime_catalogs(output):
     sys.path.insert(0, str(ROOT / 'source'))
     from remake.session import CampaignSession
     from remake.preview_transport import pack
-    previews = json_bytes(pack(CampaignSession(paths)._scenario_previews()))
+    previews = json_bytes(pack(CampaignSession(paths, preview_historical_women=True)._scenario_previews()))
     url = 'runtime/scenario-previews.json.gz'
     put(output, url, gzip.compress(previews, compresslevel=9, mtime=0))
     return rows, {'url': url, 'sha256': sha256(previews),

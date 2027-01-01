@@ -1,0 +1,34 @@
+Passed 612 root traversals, 608 links, separate history and campaign records, cache and preview isolation.
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+30 campaigns, 1267 distinct officers, 5 views each, 4 enthroned variants, 69 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+.............................................................................................................................
+----------------------------------------------------------------------
+Ran 125 tests in 201.974s
+
+OK
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1091:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (19.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1448:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (23.8s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1091:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (22.4s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1448:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.4s)
+  4 passed (1.6m)
+old chromium { bad: 83, final: [ 5, 5, 684 ] } { bad: 0, final: [ 3, 0, 167 ] } { bad: 0, final: [ 3, 0, 167 ] }
+old touch { bad: 82, final: [ 5, 5, 250 ] } { bad: 0, final: [ 3, 0, 6 ] } { bad: 0, final: [ 3, 0, 167 ] }
+new chromium { bad: 0, final: [ 5, 0, 684 ] } { bad: 0, final: [ 4, 0, 249 ] } { bad: 0, final: [ 3, 0, 167 ] }
+new touch { bad: 0, final: [ 5, 0, 250 ] } { bad: 0, final: [ 4, 0, 168 ] } { bad: 0, final: [ 3, 0, 167 ] }
+JavaScript syntax checks passed for all 121 game scripts. All 129 frontend test scripts passed.
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+
+Preview revision. Python lineage, Han autonomy, city preview, faction counts, browser runtime, static build and Bohai.
+...................................................................................................
+----------------------------------------------------------------------
+Ran 99 tests in 126.234s
+
+OK
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:906:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (19.4s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4037:1 › first batch of real Worker openings keeps preview and live initial stats aligned (1.4m)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:4041:1 › second batch of real Worker openings keeps preview and live initial stats aligned (1.1m)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:906:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (19.3s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:4037:1 › first batch of real Worker openings keeps preview and live initial stats aligned (1.6m)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:4041:1 › second batch of real Worker openings keeps preview and live initial stats aligned (1.2m)
+  6 passed (5.9m)

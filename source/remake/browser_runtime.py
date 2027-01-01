@@ -102,7 +102,7 @@ class BrowserRuntime:
         self.catalog_paths = paths
         with using_backend('python'):
             self.session = _BrowserSession([paths[initial_scenario]],
-                                           initial_scenario=initial_scenario, record_journal=False)
+                                           initial_scenario=initial_scenario, record_journal=False, preview_historical_women=True)
         if self.session.game.catalog.data['id'] != initial_scenario:
             raise ValueError('Initial catalog identity does not match its index')
         self.session.catalogs = OrderedDict(self.session.catalogs)

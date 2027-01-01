@@ -1134,7 +1134,7 @@ def main():
     cloud_config = dict(enabled=False, slots=5) if args.test_lab else public_config(HERE / 'config/cloud-save-public.json')
     cloud_csp = content_security_policy(cloud_config)
     game = CampaignSession([HERE / 'data' / name for name in playable_catalogs()],
-                           record_journal=bool(args.audit_log))
+                           record_journal=bool(args.audit_log), preview_historical_women=True)
     static = {'/': ('index.html', 'text/html; charset=utf-8'),
               '/favicon.ico': ('favicon.ico', 'image/x-icon'),
               '/favicon.svg': ('favicon.svg', 'image/svg+xml'),
@@ -1232,6 +1232,7 @@ def main():
               '/assets/map-estuaries.webp': ('assets/map-estuaries.webp', 'image/webp'),
               '/map-canvas.js': ('map-canvas.js', 'text/javascript; charset=utf-8'),
               '/assets/map-d22.png': ('assets/map-d22.png', 'image/png'),
+              '/map-lambert.js': ('map-lambert.js', 'text/javascript; charset=utf-8'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),

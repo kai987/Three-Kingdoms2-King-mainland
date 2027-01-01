@@ -180,7 +180,8 @@
 
  // A replaced scene can immediately reclaim an idle renderer. No game
  // state or scene DOM crosses this hand-off, only immutable asset caches.
- let spare=null,expiry;
+ // Parked workers can serve successive SVG roots. Never recycle a request ID.
+ let spare=null,expiry,sequence=0;
  function park(worker){
   spare?.terminate();clearTimeout(expiry);
   spare=worker;
@@ -189,7 +190,7 @@
   expiry=setTimeout(drop,12000);
  }
  function mount(svg,refresh){
-  if(!svg.dataset.gis||!source||!root.Worker||!root.OffscreenCanvas||!root.WebGL2RenderingContext||
+  if(!svg.dataset.gis||svg.dataset.projection==='laea'||!source||!root.Worker||!root.OffscreenCanvas||!root.WebGL2RenderingContext||
      !document.createElement('canvas').getContext('bitmaprenderer')||svg.hasAttribute('data-port-review'))return;
   limits.set(svg,6144);
   const cull=cityIndex(svg);
@@ -227,7 +228,7 @@
    return presented&&dpr===presented.dpr&&scale===presented.scale&&covers(view);
   }
   function restore(){
-   clearTimeout(timer);serial++;current=presented;
+   clearTimeout(timer);current=presented;
   }
   function destroy(){
    if(dead)return;
@@ -244,12 +245,30 @@
   function receive({data}){
    if(data.error){failure();return;}
    const {id,rect,images}=data;
-   waiting=false;
-   if(dead||!svg.isConnected||serial!==id){
+   // A late or duplicate reply must not clear the new request's busy flag.
+   if(!waiting||serial!==id||dead||!svg.isConnected){
     for(const im of images)im.close();
-    if(!dead&&svg.isConnected&&!current)schedule();
     return;
    }
+   waiting=false;
+   if(!current?.jobs||current.id!==id||held||svg.classList.contains('dragging')){
+    for(const im of images)im.close();
+    if(current?.id===id)current=null;
+    if(!current)schedule();
+    return;
+   }
+   // Validate the complete composition before hiding any SVG sources. An
+   // interrupted transfer must never mix an old terrain with new boundaries.
+   const match=images.length===current.jobs.length&&rect&&
+    ['x','y','width','height'].every(k=>rect[k]===current.rect[k])&&contains(rect,view)&&
+    current.revision===revision&&current.tiles===tilesKey()&&
+    images.every((im,i)=>im.width>0&&im.height>0&&svg.contains(current.jobs[i].nodes[0]));
+   if(!match){
+    for(const im of images)im.close();
+    if(retrying){failure();return;}
+    retrying=true;vectors=null;invalidate(covers(view));return;
+   }
+   retrying=false;
    try{
     const batch=images.map((im,i)=>{
      const {nodes,name}=current.jobs[i];
@@ -278,9 +297,12 @@
    }catch{destroy();}
    finally{for(const im of images)im.close();}
   }
-  let held=false;
+  let held=false,retrying=false;
   function hold(value){
+   // During a compositor-only move, view still describes the previous
+   // camera. Only the presented frame has passed the pan coverage test.
    held=value;
+   if(held&&current?.jobs)current=null;
    if(!held&&!current)schedule();
   }
   function render(){
@@ -289,6 +311,10 @@
     // Non-tile scene changes release the whole frame in the observer.
     // For a pan on the same grid only the new terrain needs CSS or GPU work.
     const terrainOnly=!!aligned();
+    // Retain a complete, aligned plate while its replacements decode.
+    // Tile load, failure and removal each notify the observer below.
+    if(terrainOnly&&slots.some(s=>s.el.dataset.gpuLayer==='terrain')&&
+       detail?.querySelector('image:not([data-ready])'))return;
     const reuseVectors=!terrainOnly&&vectors!==null;
     const changed=terrainOnly||reuseVectors?slots.filter(s=>s.el.dataset.gpuLayer==='terrain'):slots;
     for(const {nodes} of changed)for(const n of nodes)n.removeAttribute('data-gpu-source');
@@ -308,7 +334,8 @@
     // Align the overscan to physical pixels so high-contrast edges
     // don't blur when the compositor positions a ready layer.
     const rect=terrainOnly?presented.rect:rasterFrame(view,scale,dpr);
-    current={jobs,rect,terrainOnly,revision,tiles:tilesKey()};waiting=true;
+    serial=++sequence;
+    current={id:serial,jobs,rect,terrainOnly,revision,tiles:tilesKey()};waiting=true;
     worker.postMessage({id:serial,rect,scale,dpr,layers,terrainOnly,reuseVectors});
     if(!terrainOnly&&!reuseVectors)vectors=jobs.filter(j=>j.name!=='terrain');
    }catch{destroy();}
@@ -323,7 +350,6 @@
    timer=setTimeout(render,worker&&!pending?0:130);
   }
   function invalidate(keep=false){
-   serial++;
    if(!keep)release();
    current=null;schedule();
   }
@@ -337,7 +363,11 @@
       Math.abs(view.height*scale-box.height*ratio)>.5))vectors=null;
    view=box;scale=ratio;dpr=density;
    cull(box,scale);
-   if(reusable)return;
+   if(reusable){
+    // The pending camera can cover a pan while the previous bitmap does not.
+    if(!covers(box))release();
+    return;
+   }
    const covered=presented&&density===presented.dpr&&covers(box);
    if(covered&&revision===presented.revision&&ratio===presented.scale){
     // A wheel/pinch burst ended back inside the committed frame. Cancel
@@ -368,7 +398,10 @@
     revision++;
     if(aligned()&&presented.tiles===tilesKey()){
      presented.revision=revision;restore();
-    }else invalidate(true);
+    }else{
+     if(detail.hasAttribute('data-direct')||!detail.childElementCount)release(true);
+     invalidate(true);
+    }
    }
   });
   for(const el of [svg,svg.closest('#stage'),svg.closest('.map-frame'),document.documentElement,document.body]){

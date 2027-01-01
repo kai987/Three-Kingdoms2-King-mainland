@@ -32,7 +32,7 @@
  const palette=Object.freeze({
   wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0',
   bao_xin:'#441d5f',bian_zhang:'#9c6a9d',cao_zhang:'#0d5734',ding_yuan:'#238a41',
-  dong_zhuo:'#0b95e8',gao_gan:'#0ba7a3',goguryeo:'#1211a0',gongsun:'#9eace2',
+  dong_zhuo:'#0b95e8',gao_gan:'#0ba7a3',goguryeo:'#1211a0',gongsun:'#190005',
   gongsun_zan:'#770b0b',han:'#9c0b84',han_fu:'#cf180b',han_sui:'#9114f8',
   han_xuan:'#9a73f7',hua_xin:'#2198ab',jin_xuan:'#14a7a2',kong_rong:'#b9c30b',
   kong_zhou:'#946553',li_jue:'#f80b76',liu_biao:'#d7f70e',liu_dai:'#59510b',
@@ -610,6 +610,15 @@
  const detailLevels=[3,4,6,8,12,16],smallWindowLevels=[2,4,6,8,12,16],atlasLevels=[.5,1,2,3];
  const tileFolder={4:'d4/',6:'d6/',8:'mid/',12:'d12/',16:''};
  const atlasStates=new WeakMap();
+ function surveySource(month,level,i,j){
+  const season=gisDirectory(month);
+  if(level<=3){
+   const url=asset('426/'+season+'world.webp',gisSuffix);
+   return level===3?url:root.GamePaths.overview(url,level);
+  }
+  const file=tileFolder[level]+season+'eqc-'+i+'-'+j+'.webp';
+  return asset('426/'+(shared[file]||file),gisSuffix);
+ }
  function matchLevel(levels,pixels,current){
   for(let i=0;i<levels.length-1;i++){
    const level=levels[i];
@@ -646,24 +655,41 @@
    state={base,level:0,template:base.cloneNode(false)};
    atlasStates.set(svg,state);
   }
-  if((tiled&&state.level)||state.failed)return;
-  const level=tiled?1:matchLevel(atlasLevels,scale*(root?.devicePixelRatio||1),state.level);
-  if(level===state.level)return;
-  // Retain one small SVG image for a quick fullscreen/zoom reversal.
-  // Rewriting href downloads it again under no-store. Never pin a 6K atlas.
-  const cached=state.previous?.level===level;
-  const base=cached?state.previous.base:state.level?state.template.cloneNode(false):state.base;
-  if(state.level){
-   state.previous=state.level<3?{level:state.level,base:state.base}:null;
-   state.base.replaceWith(base);
+  if(state.failed)return;
+  const level=tiled?(state.level||1):matchLevel(atlasLevels,scale*(root?.devicePixelRatio||1),state.level);
+  if(level===state.pending?.level)return;
+  if(state.pending){
+   state.pending.base.remove();
+   state.pending=null;
   }
-  state.base=base;
-  state.level=level;
-  if(cached)return;
+  if(level===state.level)return;
+  // Never detach a visible overview while its replacement is loading.
+  // A reversal, a failed fetch or a late event must leave the live plate intact.
+  function commit(base){
+   state.previous=state.level<3?{level:state.level,base:state.base}:null;
+   if(state.pending)state.base.remove();
+   else state.base.replaceWith(base);
+   state.base=base;
+   state.level=level;
+   state.pending=null;
+  }
+  if(state.previous?.level===level)return commit(state.previous.base);
+  const base=state.level?state.template.cloneNode(false):state.base;
   const src=base.dataset.atlas;
-  if(level<3)base.addEventListener('error',()=>{
-   if(state.previous?.base===base)state.previous=null;
-   if(state.base!==base)return;
+  if(state.level){
+   state.pending={base,level};
+   base.addEventListener('load',()=>{
+    if(state.pending?.base===base)commit(base);
+   },{once:true});
+   state.base.after(base);
+  }else state.level=level;
+  base.addEventListener('error',()=>{
+   if(state.pending?.base===base){
+    state.pending=null;
+    base.remove();
+    return;
+   }
+   if(state.base!==base||level===3)return;
    state.failed=true;
    state.level=3;
    base.setAttribute('href',src);
@@ -705,6 +731,12 @@
    const depth=Math.min(1,Math.max(0,(scale-3.5)/4));
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
+  }
+  if(svg.dataset.gis&&svg.dataset.projection==='laea'&&root.GameLambert){
+   const ships=svg.querySelector('#merchant-shipping');
+   if(scale>=3.5&&ships&&!ships.firstChild)paintShipping(svg,ships);
+   root.GameLambert.paint(svg,layer,scale);
+   return;
   }
   const previous=tileWindows.get(layer);
   const {density,direct,pixels}=svg.dataset.gis?gisTileDensity(svg,scale,previous?.density):{density:scale>=3.5?8:0};
@@ -817,7 +849,7 @@
  const localTowns=root?.RegionalArt?.townSymbols()||'';
  const castles=earth+paintings()+localTowns+standards;
  const gisCastles=earth+paintings(true)+localTowns+standards;
- const api={paintShipping,gisSuffix,gisDirectory,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={surveySource,paintShipping,gisSuffix,gisDirectory,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

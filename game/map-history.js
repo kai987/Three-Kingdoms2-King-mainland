@@ -105,8 +105,12 @@
  // used on the campaign board. Reproject the two rasters only on request.
  const extent=()=>root.GameMapExtent;
  let equalAtlas;
+ // The historical overlays and their land stencil remain independent of owners.
+ const chartAsset=file=>file||!root.GameMapLandscape?.surveySource?extent().asset(file):
+  root.GameMapLandscape.surveySource(document.querySelector('#world-map')?.dataset.mapMonth,1);
  async function reproject(){
-  const {asset,equalArea,fromBase,inverse}=extent();
+  const {equalArea,fromBase,inverse}=extent();
+  const sourceUrl=chartAsset();
   const corners=[];
   for(let lat=-10;lat<=50;lat++)for(let lon=72;lon<=144;lon++)corners.push(equalArea(lon,lat));
   const bounds=i=>[Math.floor(Math.min(...corners.map(p=>p[i]))),Math.ceil(Math.max(...corners.map(p=>p[i])))];
@@ -125,7 +129,8 @@
   }
   async function image(file){
    const img=new Image();
-   img.src=asset(file);
+   img.crossOrigin='anonymous';
+   img.src=file?chartAsset(file):sourceUrl;
    await img.decode();
    canvas.width=1872;canvas.height=1800;
    ctx.drawImage(img,0,0,1872,1800);
@@ -137,11 +142,12 @@
    return canvas.toDataURL(file?'image/png':'image/webp',.94);
   }
   const map=await image(),land=await image('land.png');
-  return {width,height,project,path,asset:file=>file?land:map};
+  return {sourceUrl,width,height,project,path,asset:file=>file?land:map};
  }
  function open(t,initialSite,view=null,region='core',theoryId='K',showSeats=false,stops=gulfStops){
   if(document.getElementById('history-map'))return;
-  const {project,asset,width,height,path=d=>d}=view||extent();
+  const {project,width,height,path=d=>d}=view||extent();
+  const asset=view?.asset||chartAsset;
   const dialog=document.createElement('dialog');
   dialog.id='history-map';
   // Preserve historical proper names such as 吉野里 through OpenCC.
@@ -349,7 +355,7 @@
   switcher.onclick=async()=>{
    switcher.disabled=true;
    try{
-    if(!view)equalAtlas??=await reproject();
+    if(!view&&equalAtlas?.sourceUrl!==chartAsset())equalAtlas=await reproject();
     if(!dialog.open)return;
     const id=selected?.id,zone=area.value||'core',variant=theory.value;
     dialog.onclose=null;

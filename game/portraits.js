@@ -199,7 +199,14 @@
    if(row?.fictional)return text('架空武將・共用繪像','架空の武将・共通肖像');
    return text('肖像待補','肖像は未設定です');
   }
+  // These six register entries deliberately share the genealogy's surname plate.
+  const lettered=new Set(['qiu','liu','yuan','zhou','donggui','cai'].map(key=>'historical-lady-'+key));
+  const monogram=id=>lettered.has(id);
   function contents(id,rawName,source,size,enthroned,year){
+   if(monogram(id)){
+    const name=labelName(rawName);
+    return '<span class="portrait-frame"><span class="portrait-monogram" role="img" aria-label="'+escape(name)+'" data-l10n-literal>'+escape(Array.from(name)[0])+'</span></span>';
+   }
    const row=entry(id),asset=selectedAsset(row,size,enthroned,year),available=!!asset,name=labelName(rawName),width=asset?.width,height=asset?.height;
    const missing=row&&!available?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
@@ -267,7 +274,7 @@
    }
    return loading;
   }
-  return Object.freeze({load,html,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,imperial,mayWearMian,ceremonyAvailable,registerReigns,refresh,imageError,get status(){return loading?'ready':'idle';}});
+  return Object.freeze({load,html,monogram,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,imperial,mayWearMian,ceremonyAvailable,registerReigns,refresh,imageError,get status(){return loading?'ready':'idle';}});
  }
  if(typeof module==='object'&&module.exports)module.exports={create,civilEntry};else root.GamePortraits=create();
 })(typeof window==='object'?window:globalThis);

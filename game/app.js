@@ -1099,7 +1099,7 @@ function selectFaction(){
 
   </div><div class="setup-content">
   ${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
-  <button type="button" id="court-choose" aria-controls="faction-search">${battleText('切換勢力','勢力を変更')} <span aria-hidden="true">⌄</span></button>
+  <button type="button" id="court-choose" aria-controls="faction-search"><span>${battleText('切換勢力','勢力を変更')}</span><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M2 2L8 8L14 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="setup-search"><label for="faction-search">${battleText('選擇勢力','勢力を選択')}</label>
    <input id="faction-search" type="search" autocomplete="off" placeholder="${battlePlain('查找勢力、君主或城池','勢力・君主・都市を検索')}">
    <output id="faction-count" for="faction-search">${option.factions.length}</output></div>
@@ -1891,7 +1891,7 @@ function renderMap(){
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld,!preview&&fullWorld&&view.catalog.xiyu_station==='legacy',
   !preview&&!!view.catalog.prior_guangxin,!preview&&!!view.catalog.prior_bohai,!preview&&!!view.catalog.prior_south,!preview&&!!view.catalog.prior_outlets);
- const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
+ const rim=extent?.active&&globalThis.GameMapRegistration?.gis?globalThis.GameMapRim:null;
  const baseWorld=extent?.world(campaignWorld)??campaignWorld;
  const world=rim?{...baseWorld,...rim.bounds}:baseWorld;
  const maxZoom=32;
@@ -2401,6 +2401,9 @@ function renderMap(){
   String(date.year*100+date.month):'';
  landscape?.bindColour?.($('#world-map'),$('.projection-tools'));
  if($('#map-projection')){
+  if(!fullWorld&&globalThis.GameMapRegistration?.gis&&globalThis.GameLambert){
+   GameLambert.bind($('#map-projection'),date.month,()=>busy||!!mapAction,()=>renderMap(),locationText);
+  }
   $('#map-projection').hidden=fullWorld;
   $('#map-projection').disabled=fullWorld;
  }

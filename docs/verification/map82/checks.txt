@@ -1,0 +1,27 @@
+Passed 612 root traversals, 608 links, separate history and campaign records, cache and preview isolation.
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 40.077s
+
+OK
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 42.299s
+
+OK
+
+Running 4 tests using 1 worker
+
+(node:84288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1091:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (21.9s)
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1448:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (23.1s)
+(node:84988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1091:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (22.3s)
+
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1448:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (27.1s)
+
+  4 passed (1.6m)

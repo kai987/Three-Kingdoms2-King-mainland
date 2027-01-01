@@ -152,11 +152,12 @@
   // Accumulate every input delta in world space. Commit only the last
   // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
-  let frame=null,settle=null,lastWheelFrame=-Infinity,wheelEvents=0;
+  let wheelHeld=false,frame=null,settle=null,lastWheelFrame=-Infinity,wheelEvents=0;
   function cancelFrame(){
    if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
    if(settle!==null){win.clearTimeout(settle);settle=null;}
    frameBounds=null;wheelEvents=0;motion?.reset();
+   if(wheelHeld){wheelHeld=false;if(!held)layers?.hold(false);}
   }
   function requestPaint(){
    if(!win.requestAnimationFrame||(!batchZoom&&!motion?.active())){paint();return;}
@@ -171,6 +172,7 @@
     wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
+     if(!wheelHeld&&layers){wheelHeld=true;layers.hold(true);}
      settle=win.setTimeout(paint,batchZoom?24:125);
     }
    });

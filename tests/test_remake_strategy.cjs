@@ -143,7 +143,14 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  const {historicalPartners,comparePartners}=require('../game/strategy.js');
  const data=globalThis.GameLineageData,index=historicalPartners(data);
  const dated=data.edges.filter(([kind,,,,,start])=>kind==='w'&&start);
- assert.equal(dated.length,58);
+ assert.equal(dated.length,63);
+ for(const [key,husband,start] of [
+  ['qiu','san14-candidate-0526',20601],['liu','san14-candidate-0521',17401],
+  ['yuan','san14-candidate-0553',20101],['zhou','san14-candidate-0570',22501],
+  ['donggui','historical-han-xian',19701]
+ ])assert.equal(index.get('historical-lady-'+key).get(husband),start);
+ // Yang Dao remains a historical reference without an active campaign slot.
+ assert(!dated.some(([,a,b])=>[a,b].some(i=>data.people[i][0]==='historical-lady-cai')));
  for(const [,a,b,source,,date] of dated){
   assert.notEqual(source,'L');
   const x=data.people[a][0],y=data.people[b][0];
