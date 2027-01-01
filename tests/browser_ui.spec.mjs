@@ -4344,15 +4344,28 @@ test('facility visits, trade, study, equipment, prevention and town development 
  await page.locator('#city-command-tab-town').scrollIntoViewIfNeeded();
  await page.locator('#city-command-tab-town').click();
  await historyScreenshot(page,testInfo,'original-command-groups',{fullPage:false});
+ // Check the opening quotes against a fresh state once. Each paid action
+ // must then supply a newer view to the player. Re-querying the full state
+ // to choose every action would hide stale quotes in the actual UI.
+ let lastRevision=null;
  const read=async()=>{
   const save=await tacticalSave(page);
-  const cities=await page.evaluate(async()=>{
-   const shown=await fetch('/api/state');
-   if(!shown.ok)throw new Error('Read-only facility view failed');
-   const value=await shown.json(),rows=(value.view||value).catalog.facilities.cities;
-   return JSON.stringify(Object.fromEntries(Object.entries(rows).filter(([,row])=>row.owner==='shu'&&row.can_act)));
-  });
-  return {save,facilities:{cities:JSON.parse(cities)}};
+  const snapshot=await page.evaluate(async first=>{
+   const quotes=v=>Object.fromEntries(Object.entries(v.catalog.facilities.cities).filter(([,row])=>row.owner==='shu'&&row.can_act));
+   const current={revision:view.revision,cities:quotes(view)};
+   if(first){
+    const shown=await fetch('/api/state');
+    if(!shown.ok)throw new Error('Read-only facility view failed');
+    const value=await shown.json(),full=value.view||value;
+    current.check={revision:full.revision,cities:quotes(full)};
+   }
+   return JSON.stringify(current);
+  },lastRevision===null);
+  const {revision,cities,check}=JSON.parse(snapshot);
+  if(lastRevision===null)expect({revision,cities}).toEqual(check);
+  else expect(revision).toBeGreaterThan(lastRevision);
+  lastRevision=revision;
+  return {save,facilities:{cities}};
  };
  const chooseCity=(snapshot,predicate)=>Object.entries(snapshot.facilities.cities).find(([id,row])=>row.owner==='shu'&&row.can_act&&predicate(row,snapshot.save.state.cities[id]));
  const open=async id=>{await page.locator('#city-jump').selectOption(id);await clickCityCommand(page,'city-facilities');await expect(page.locator(`[data-facilities-dialog][data-facilities-city="${id}"]`)).toBeVisible();};

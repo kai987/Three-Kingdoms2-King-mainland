@@ -1,0 +1,36 @@
+{
+ "mode": "desktop",
+ "save": "3ec4ac35263d8da328e6e22f6a22a28edbcb1a996c031ad88e60dd869597b266",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 180,
+    "ms": 2722.9000000059605,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "95be3baf30a63327696abe08da74a425b04f9b692d0dab671ed2025c5cf48c09"
+   },
+   "candidate": {
+    "turn": 180,
+    "ms": 2511.5,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "95be3baf30a63327696abe08da74a425b04f9b692d0dab671ed2025c5cf48c09"
+   }
+  }
+ ],
+ "options": {
+  "viewport": {
+   "width": 1440,
+   "height": 920
+  }
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}

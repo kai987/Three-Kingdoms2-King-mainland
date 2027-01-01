@@ -59,6 +59,10 @@ const {createJsonClient}=require('../game/march-worker.js');
   [100000,[[322000,644,125000,50000],[115000,460,110000,20000]]]
  ]}),[[117500,35000,[35000]],[115000,30000,[30000]]]);
  assert.throws(()=>call({op:'supply_weather',routes:[[1,[[1,0,10,20]]]]}),/speed/);
+ const grid={op:'survey_paths',board:{width:31,tiles:Array(589).fill(2),points:2,contact:false,camp:1},
+  blocked:[0,3],actors:[[0,[1,1,1,1,1,1]],[3,[2,2,2,2,2,2]]],goals:[1,2,3]};
+ assert.deepEqual(call(grid),[[[1,1,1],[4,32,2],null],[[4,2,2],[2,2,2],[0,3,0]]]);
+ assert.throws(()=>call({...grid,goals:[589]}),/Invalid survey field/);
  assert.deepEqual(call({op:'supply_fronts',cities:{a:'a',b:'b',c:'c',d:'neutral'},
   graph:{a:['b','d'],b:['a'],c:['a'],d:['c'],x:['b']},allies:[['b','a']]}),['c']);
  const excess={...forecast.cities[0],limit:4,grain:20};

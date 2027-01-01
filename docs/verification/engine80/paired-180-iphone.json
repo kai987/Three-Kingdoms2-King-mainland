@@ -1,0 +1,137 @@
+{
+ "mode": "iphone",
+ "save": "3ec4ac35263d8da328e6e22f6a22a28edbcb1a996c031ad88e60dd869597b266",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 180,
+    "ms": 2708,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "95be3baf30a63327696abe08da74a425b04f9b692d0dab671ed2025c5cf48c09",
+    "ai": 1352.6999999999987
+   },
+   "candidate": {
+    "turn": 180,
+    "ms": 2537.7000000178814,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "95be3baf30a63327696abe08da74a425b04f9b692d0dab671ed2025c5cf48c09",
+    "ai": 1315.4000000000003
+   },
+   "batches": []
+  },
+  {
+   "index": 1,
+   "candidate": {
+    "turn": 181,
+    "ms": 1815.300000011921,
+    "save": "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "view": "2124d2e8bf44772f3de07577bcbadeea1fc14cc7163de4f112259f3b91d9ca09",
+    "ai": 933.5000000000005
+   },
+   "batches": [],
+   "control": {
+    "turn": 181,
+    "ms": 1836.199999988079,
+    "save": "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "view": "2124d2e8bf44772f3de07577bcbadeea1fc14cc7163de4f112259f3b91d9ca09",
+    "ai": 938.0999999999985
+   }
+  },
+  {
+   "index": 2,
+   "control": {
+    "turn": 182,
+    "ms": 1864.5999999940395,
+    "save": "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf",
+    "view": "274c01f0553930923d8ee842aa55dac6f486ae8f0470cd15c8b9a3e81e00aade",
+    "ai": 904.9000000000013
+   },
+   "candidate": {
+    "turn": 182,
+    "ms": 2009,
+    "save": "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf",
+    "view": "274c01f0553930923d8ee842aa55dac6f486ae8f0470cd15c8b9a3e81e00aade",
+    "ai": 932.699999999997
+   },
+   "batches": []
+  },
+  {
+   "index": 3,
+   "candidate": {
+    "turn": 183,
+    "ms": 2024,
+    "save": "bbce330e79d845ce9c931a8aea91693bf0481d8448e34d3adc2346e8df5dcfaf",
+    "view": "bf2f6ff8561ab6b944f5fa2c055e61f6f720e64d8b2b5710c3ae67e159c2ce4c",
+    "ai": 980.1999999999999
+   },
+   "batches": [],
+   "control": {
+    "turn": 183,
+    "ms": 2201.199999988079,
+    "save": "bbce330e79d845ce9c931a8aea91693bf0481d8448e34d3adc2346e8df5dcfaf",
+    "view": "bf2f6ff8561ab6b944f5fa2c055e61f6f720e64d8b2b5710c3ae67e159c2ce4c",
+    "ai": 1035.0000000000036
+   }
+  },
+  {
+   "index": 4,
+   "control": {
+    "turn": 184,
+    "ms": 1788,
+    "save": "3a47e90b7747c6dcdce8854a68f925b3b7ebebd36cbb3aebef6d0144e85b0f8e",
+    "view": "7022c6965cb51c4d5d379503b1953680a01df603a4a9a07d9056fd922b5c95fb",
+    "ai": 912.1000000000024
+   },
+   "candidate": {
+    "turn": 184,
+    "ms": 1793.0999999940395,
+    "save": "3a47e90b7747c6dcdce8854a68f925b3b7ebebd36cbb3aebef6d0144e85b0f8e",
+    "view": "7022c6965cb51c4d5d379503b1953680a01df603a4a9a07d9056fd922b5c95fb",
+    "ai": 902.4000000000001
+   },
+   "batches": []
+  },
+  {
+   "index": 5,
+   "candidate": {
+    "turn": 185,
+    "ms": 1649.1000000238419,
+    "save": "7242d59e3bf0598d3a1641e5a13dc5f552035cd90e88c4bb49d46a710f7b0531",
+    "view": "eda450e5600868b7a6ad1be92f2b99ec791aa8325a607bf97857a67aa8d3e39b",
+    "ai": 822.8999999999971
+   },
+   "batches": [],
+   "control": {
+    "turn": 185,
+    "ms": 1726.8999999761581,
+    "save": "7242d59e3bf0598d3a1641e5a13dc5f552035cd90e88c4bb49d46a710f7b0531",
+    "view": "eda450e5600868b7a6ad1be92f2b99ec791aa8325a607bf97857a67aa8d3e39b",
+    "ai": 866.800000000005
+   }
+  }
+ ],
+ "options": {
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "screen": {
+   "width": 390,
+   "height": 844
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "hasTouch": true
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}

@@ -204,10 +204,7 @@ class TravelCampaign:
             dated = batch['legs'].setdefault(state.month, {})
             missing = [r for r in routes if id(r) not in dated]
             if missing:
-                legs = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=missing,
-                                      both_directions_month=state.month)
-                for i, raw in enumerate(missing):
-                    dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
+                ai_core.price_roads(batch, missing, state.month, dated)
             adjoining['dated_legs'] = dated
             return dated
 

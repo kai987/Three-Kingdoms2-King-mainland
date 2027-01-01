@@ -516,6 +516,16 @@
         "audio"
       ]
     },
+    "tests/test_remake_engine_batches.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_equipment.py": {
       "tier": "related",
       "groups": [

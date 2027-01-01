@@ -270,15 +270,25 @@ def duty_scope(func):
     return scoped
 
 
+def absent_for_duty(game, state):
+    from . import city_economy
+    memo = batch_cache(game, state)
+    if 'absent' not in memo:
+        memo['absent'] = city_economy.absent_troops(game, state)
+    return memo['absent']
+
+
 def rotation(game, state, city, stationed=None):
     """Use the ration ledger's active troops. Neither reliefs nor reserves are extra troops."""
     from . import city_economy
     memo = batch_cache(game, state)
     if stationed is None:
-        if 'absent' not in memo:
-            memo['absent'] = city_economy.absent_troops(game, state)
-        stationed = city_economy.stationed_troops(
-            game, state, memo['absent'], cities={city.id:city}).get(city.id, 0)
+        active = memo.get('duty_garrisons', {})
+        if city.id in active:
+            stationed = active[city.id]
+        else:
+            stationed = city_economy.stationed_troops(
+                game, state, absent_for_duty(game, state), cities={city.id:city}).get(city.id, 0)
     if 'targets' not in memo:
         targets = {r['target'] for r in state.extension.get('travel', {}).get('marches', ())
                    if r['kind'] == 'attack' and r['target'] in state.cities

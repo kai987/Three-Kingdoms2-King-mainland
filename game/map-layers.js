@@ -73,7 +73,14 @@
   const jobs=[],defs=new Map(),styles=new Map();
   const style=e=>{if(!styles.has(e))styles.set(e,getComputedStyle(e));return styles.get(e);};
   const visible=e=>e&&style(e).display!=='none'&&style(e).visibility==='visible'&&+style(e).opacity>0;
-  const ref=e=>{const id=e.getAttribute('href');return id?.startsWith('#')?svg.querySelector(id):null;};
+  // Symbols repeat for every harbour and army. Scope to this SVG snapshot.
+  const symbols=new Map();
+  function ref(e){
+   const id=e.getAttribute('href');
+   if(!id?.startsWith('#'))return null;
+   if(!symbols.has(id))symbols.set(id,svg.querySelector(id));
+   return symbols.get(id);
+  }
   const number=(e,k)=>Number(e.getAttribute(k)||0);
   const box=e=>({x:number(e,'x'),y:number(e,'y'),width:number(e,'width'),height:number(e,'height')});
   function picture(e){
@@ -392,10 +399,11 @@
    gl.attachShader(program,s);gl.deleteShader(s);
   }
   shader(gl.VERTEX_SHADER,`
-   uniform vec4 quad;
+   uniform vec4 quads[64];
    out vec2 uv;
    void main(){
     uv=vec2(gl_VertexID & 1, gl_VertexID >> 1);
+    vec4 quad=quads[gl_InstanceID];
     vec2 p=quad.xy+uv*quad.zw;
     gl_Position=vec4(p.x*2.-1.,1.-2.*p.y,0.,1.);
    }`);
@@ -408,25 +416,31 @@
    void main(){color=texture(tex,uv)*alpha;}`);
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Map shader link');
-  const quad=gl.getUniformLocation(program,'quad'),alpha=gl.getUniformLocation(program,'alpha');
+  const quad=gl.getUniformLocation(program,'quads[0]'),alpha=gl.getUniformLocation(program,'alpha');
   const limit=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
   const ink=new OffscreenCanvas(1,1),ctx=ink.getContext('2d');
   const textures=new Map(),paths=new Map(),sheets=new Map();
   // Creating an ImageBitmap from an SVGImageElement can synchronously
   // rasterise the entire atlas on the UI thread. Decode cached same-origin
   // files here. Keep compressed sheets, never an unbounded decoded atlas.
-  let compressed=0;
+  // Account for compressed sources separately from GPU textures. Trim
+  // on resize as well as on insertion (including desktop to mobile).
+  let compressed=0,sheetBudget=0;
+  function trimSheets(reserve){
+   while(sheets.size&&compressed+reserve>sheetBudget){
+    const [key,old]=sheets.entries().next().value;
+    sheets.delete(key);compressed-=old.size;
+   }
+  }
   async function sheet(url){
    let blob=sheets.get(url);
    if(!blob){
     const response=await fetch(url,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache'});
     if(!response.ok)throw Error('Map sheet unavailable');
     blob=await response.blob();
-    while(sheets.size&&compressed+blob.size>24*1024*1024){
-     const [key,old]=sheets.entries().next().value;
-     sheets.delete(key);compressed-=old.size;
+    if(blob.size<=sheetBudget){
+     trimSheets(blob.size);sheets.set(url,blob);compressed+=blob.size;
     }
-    if(blob.size<=24*1024*1024){sheets.set(url,blob);compressed+=blob.size;}
    }else{
     sheets.delete(url);sheets.set(url,blob);
    }
@@ -474,6 +488,9 @@
    gl.uniform4f(quad,x,y,w,h);gl.uniform1f(alpha,opacity);
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
+  // Only adjacent identical sprites may share a draw. Keep transparency
+  // order, and submit before any upload could evict the current texture.
+  const quads=new Float32Array(64*4);
   function geometry(d){
    let parts=paths.get(d);
    if(!parts){
@@ -491,6 +508,8 @@
    else if(!terrainOnly)overlays=layers.filter(layer=>layer.name!=='terrain');
    const mobile=Math.min(rect.width,rect.height)*scale<850;
    budget=(mobile?72:144)*1024*1024;
+   sheetBudget=(mobile?12:24)*1024*1024;
+   trimSheets(0);
    const ratio=density(rect,scale,dpr,limit,false);
    // Retain exactly one composition of the static plate between turns.
    // The key includes every tile, seasonal URL, overlay, alpha and crop.
@@ -539,6 +558,15 @@
      if(!painted)return;
      const tex=upload(ink);draw(tex,0,0,1,1,1);gl.deleteTexture(tex);painted=false;
     }
+    let sprite=null,opacity,count=0;
+    function submit(){
+     if(!count)return;
+     gl.bindTexture(gl.TEXTURE_2D,sprite.tex);
+     gl.uniform4fv(quad,quads,0,count*4);
+     gl.uniform1f(alpha,opacity);
+     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,count);
+     count=0;sprite=null;
+    }
     const visible=new Map();
     const upcoming=name==='terrain'?new Set(items.map(p=>p.url)):null;
     for(const item of items){
@@ -550,7 +578,8 @@
        // Share one byte-limited texture cache across scales and seasons.
        const crop=name==='terrain'&&!/\/map-426\/(?:d4|d6|mid|d12)\//.test(p.url)&&
         !(nativeFits&&/\/map-426\/(?:(?:spring|summer|winter)\/)?eqc-/.test(p.url));
-       const asset=crop?await sheet(p.url):await texture(p.url,upcoming);
+       if(count&&(sprite!==textures.get(p.url)||opacity!==p.alpha||crop))submit();
+       const asset=sprite||(crop?await sheet(p.url):await texture(p.url,upcoming));
        let {x,y,width,height}=p;
        if(!p.stretch){
         const size=Math.min(width/asset.width,height/asset.height);
@@ -564,9 +593,18 @@
         // before upload; the GPU still composes each tile at its native alpha.
         beginInk();ctx.globalAlpha=1;ctx.drawImage(asset,x,y,width,height);asset.close();
         const tex=upload(ink);draw(tex,0,0,1,1,p.alpha);gl.deleteTexture(tex);
-       }else draw(asset.tex,(x-rect.x)/rect.width,(y-rect.y)/rect.height,width/rect.width,height/rect.height,p.alpha);
+       }else if(name==='terrain'){
+        draw(asset.tex,(x-rect.x)/rect.width,(y-rect.y)/rect.height,width/rect.width,height/rect.height,p.alpha);
+       }else{
+        sprite=asset;opacity=p.alpha;
+        const i=count*4;
+        quads[i]=(x-rect.x)/rect.width;quads[i+1]=(y-rect.y)/rect.height;
+        quads[i+2]=width/rect.width;quads[i+3]=height/rect.height;
+        if(++count===64)submit();
+       }
        continue;
       }
+      submit();
       if(!painted){beginInk();painted=true;}
       ctx.globalAlpha=p.alpha;
       if(p.d){
@@ -590,7 +628,7 @@
       }
      }
     }
-    flush();
+    submit();flush();
     if(name==='terrain'){
      plate={key,tex:gl.createTexture()};
      gl.bindTexture(gl.TEXTURE_2D,plate.tex);

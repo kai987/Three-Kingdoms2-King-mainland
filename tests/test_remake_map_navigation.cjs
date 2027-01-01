@@ -136,12 +136,17 @@ console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-clic
  surface.before=()=>{};
  surface.parentElement={classList:{contains:name=>name==='map-frame'}};
  const n=attach(surface,{world,onChange:()=>paints++}), reference=new Camera(world,1000,500);
+ const geometry=surface.getBoundingClientRect.bind(surface);
+ let layouts=0;
+ surface.getBoundingClientRect=()=>{layouts++;return geometry();};
  function burst(){
+  const before=layouts;
   for(const x of [600,350,500]){
    surface.fire('wheel',{deltaY:-25,clientX:x});
    reference.zoomAt(reference.zoom*Math.exp(.0625),x/1000,.5);
   }
   assert.equal(frames.size,1);
+  assert.equal(layouts-before,1,'a wheel burst measures once at its first sample');
   near(n.snapshot().x,reference.x);near(n.snapshot().zoom,reference.zoom);
  }
  burst();assert.equal(paints,1);

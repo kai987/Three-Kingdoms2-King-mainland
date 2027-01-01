@@ -3,6 +3,42 @@ import {loadPyodide} from './vendor/pyodide/pyodide.mjs';
 import './march-abi.js';
 const base=new URL('.',self.location.href),decoder=new TextDecoder('utf-8',{fatal:true});
 let py,bridge,manifest,booting=true,stage='manifest',receivedBytes=0,runtimeReady=false;const loaded=new Set();
+// The campaign queue is serial. Only one stateless suffix can be in flight.
+// Clone the verified module, never the game's memory, credentials or RNG.
+function canSplitBatches(nav){
+ // Match the bundled Pyodide 314.0.7 getPyEMTrampolinePtr guard. On
+ // iOS it calls Python through JS frames, which cannot suspend even
+ // when JSPI exists and can_run_sync() returns true. Stay in this Worker.
+ return nav?.hardwareConcurrency>=4&&!/iPad|iPhone|iPod/.test(nav.userAgent)
+  &&!(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+}
+const parallel=typeof Worker==='function'&&typeof WebAssembly.Suspending==='function'
+ &&canSplitBatches(self.navigator);
+function batchHelper(module){
+ let worker=null,serial=0,failed=false;
+ return raw=>{
+  if(failed)return null;
+  return new Promise(resolve=>{
+   const id=++serial;
+   const done=value=>{
+    clearTimeout(timer);
+    if(!value){
+     failed=true;worker?.terminate();worker=null;
+    }else worker.onmessage=worker.onerror=worker.onmessageerror=null;
+    resolve(value||'');
+   };
+   const timer=setTimeout(()=>done(''),2000);
+   try{
+    const fresh=!worker;
+    worker??=new Worker(new URL('march-worker.js?v='+manifest.ai_wasm_sha256,base),{name:'campaign-quotes'});
+    worker.onerror=e=>{e.preventDefault();done('');};
+    worker.onmessageerror=()=>done('');
+    worker.onmessage=e=>done(e.data?.id===id&&typeof e.data.raw==='string'?e.data.raw:'');
+    worker.postMessage({id,raw,module:fresh?module:null});
+   }catch{done('');}
+  });
+ };
+}
 function progress(extra={}){if(booting)self.postMessage({type:'progress',phase:stage,receivedBytes,runtimeReady,...extra});}
 function assetUrl(value,expected=null){
  if(value==='wasm/march_core.wasm' && /^[a-f0-9]{64}$/.test(expected||'')){
@@ -13,12 +49,18 @@ function assetUrl(value,expected=null){
  const url=new URL(value,base);if(url.origin!==base.origin||!url.pathname.startsWith(base.pathname+'runtime/'))throw Error('Invalid runtime asset');
  if(expected!==null){if(!/^[a-f0-9]{64}$/.test(expected))throw Error('Invalid runtime integrity');url.searchParams.set('v',expected);}return url;
 }
-async function boundedBytes(response,limit,count=false){
+async function boundedBytes(response,limit,count=false,expectedSize=0){
  const size=Number(response.headers?.get('content-length'));if(size>limit)throw Error('Runtime asset too large');
  if(!response.body?.getReader){const raw=new Uint8Array(await response.arrayBuffer());if(raw.length>limit)throw Error('Runtime asset too large');if(count){receivedBytes+=raw.length;progress();}return raw;}
+ // For a size-checked gzip manifest write directly into the destination.
+ // Never trust Content-Length to allocate space or to relax the absolute cap.
+ const output=expectedSize?new Uint8Array(Math.min(limit,expectedSize)):null;
  const reader=response.body.getReader(),chunks=[];let length=0,lastProgress=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>limit){await reader.cancel();throw Error('Runtime asset too large');}chunks.push(value);if(count){receivedBytes+=value.byteLength;if(receivedBytes-lastProgress>=65536){lastProgress=receivedBytes;progress();}}}}
+ try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>limit||output&&length>output.length){await reader.cancel();throw Error('Runtime asset too large');}
+  if(output)output.set(value,length-value.byteLength);else chunks.push(value);
+  if(count){receivedBytes+=value.byteLength;if(receivedBytes-lastProgress>=65536){lastProgress=receivedBytes;progress();}}}}
  finally{reader.releaseLock();}
+ if(output)return output.subarray(0,length);
  const raw=new Uint8Array(length);let offset=0;for(const chunk of chunks){raw.set(chunk,offset);offset+=chunk.byteLength;}if(count)progress();return raw;
 }
 async function bytes(url,limit,expected=null,fresh=false){
@@ -47,7 +89,7 @@ function filePath(value){return typeof value==='string'&&/^\/tk2\/game\/data\/(?
 async function catalogData(row){
  const zipped=await bytes(row.url,4*1024*1024,row.sha256);
  const stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
- const raw=await boundedBytes(new Response(stream),16*1024*1024);
+ const raw=await boundedBytes(new Response(stream),16*1024*1024,false,row.bytes);
  if(raw.length!==row.bytes)throw Error('Catalog size mismatch');await verified(raw,row.sha256);return raw;
 }
 async function previewData(row){
@@ -56,7 +98,7 @@ async function previewData(row){
  if(row.encoding!==undefined){
   if(row.encoding!=='gzip'||!Number.isSafeInteger(row.bytes)||row.bytes<1||row.bytes>8*1024*1024)throw Error('Invalid preview encoding');
   const stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
-  raw=await boundedBytes(new Response(stream),8*1024*1024);
+  raw=await boundedBytes(new Response(stream),8*1024*1024,false,row.bytes);
   if(raw.length!==row.bytes)throw Error('Preview size mismatch');
  }
  return verified(raw,row.sha256);
@@ -85,10 +127,19 @@ function requestedScenario(path,body){
 // Optional, one-shot projection for the very first empty view. It must
 // never mask a load, a command or a later refresh, even on a failed POST.
 let opening;
-function openingResponse(raw,previews){
+function openingResponse(raw,previews,compact){
  const value=JSON.parse(decoder.decode(raw));
  if(value.transport!=='tk2-view-v1'||value.view?.revision!==0||value.view.game!==null||!value.static_catalog)return;
  // BrowserRuntime has already validated all row indices, IDs and size limits.
+ // Send each shared route table just once. Both inputs are verified,
+ // compact JSON objects. Older clients still receive expanded rows.
+ if(compact&&raw[raw.length-1]===125){
+  const field=new TextEncoder().encode(',"packed_scenarios":');
+  const out=new Uint8Array(raw.length+field.length+previews.length);
+  out.set(raw.subarray(0,-1));out.set(field,raw.length-1);
+  out.set(previews,raw.length-1+field.length);out[out.length-1]=125;
+  return out.buffer;
+ }
  const packed=JSON.parse(decoder.decode(previews));
  if(packed.schema!=='tk2-scenario-previews-v1')return;
  value.shared_scenarios=packed.rows.map(({values,refs})=>{
@@ -120,22 +171,25 @@ const boot=(async()=>{
   catalogData(initial),
   bytes('wasm/march_core.wasm',4*1024*1024,manifest.ai_wasm_sha256)
    .then(data=>verified(data,manifest.ai_wasm_sha256)).then(data=>WebAssembly.instantiate(data,{}))
-   .then(({instance})=>globalThis.Tk2MarchABI.createRawClient(instance))
+   .then(({instance,module})=>({call:globalThis.Tk2MarchABI.createRawClient(instance),module}))
  ]);
  py=runtime;stage='initializing';progress();py.unpackArchive(bundle,'zip',{extractDir:'/tk2'});installCatalog(initial,initialData);
- py.globals.set('_tk2_ai_call',aiCore);
+ py.globals.set('_tk2_ai_call',aiCore.call);
+ py.globals.set('_tk2_ai_batch',parallel?batchHelper(aiCore.module):false);
  py.globals.set('_tk2_paths',JSON.stringify(Object.fromEntries(manifest.catalogs.map(row=>[row.id,row.path]))));
  py.globals.set('_tk2_previews',decoder.decode(previews));py.globals.set('_tk2_initial',manifest.initial_scenario);
  bridge=py.runPython(`import sys, json, os
 sys.path.insert(0, '/tk2/source')
 os.environ['MARCH_CORE_BACKEND'] = 'python'
 from remake.ai_core import install_web
-install_web(_tk2_ai_call)
+install_web(_tk2_ai_call, _tk2_ai_batch)
 from remake.browser_runtime import BrowserRuntime
 from remake.session import configure_game_process
 configure_game_process()
 BrowserRuntime(json.loads(_tk2_paths), json.loads(_tk2_previews), _tk2_initial)`);
- if(snapshot)opening=()=>openingResponse(snapshot,previews);
+ // The Python runtime owns its validated objects now.
+ py.globals.delete?.('_tk2_previews');
+ if(snapshot)opening=compact=>openingResponse(snapshot,previews,compact);
  booting=false;self.postMessage({type:'ready',build_commit:manifest.build_commit||null,shared_scenarios:true});
 })();
 boot.catch(()=>{booting=false;self.postMessage({type:'fatal'});});
@@ -150,7 +204,7 @@ self.onmessage=event=>{
    if(first&&message.method==='GET'&&message.path==='/api/state'&&message.body===null&&
       message.view_cache==='scenarios-v1||'&&message.accept_utf8===true&&message.shared_rows===true){
     try{
-     const buffer=first();
+     const buffer=first(message.packed_previews===true);
      if(buffer){self.postMessage({type:'response',id:message.id,status:200,body:buffer},[buffer]);return;}
     }catch{ /* A missing projection falls back to the live engine. */ }
    }
@@ -158,13 +212,17 @@ self.onmessage=event=>{
    const scenario=requestedScenario(message.path,message.body);if(scenario)await catalog(scenario);
    // Pyodide314 preserves JS null as JsNull; omit the optional Python body
    // argument for GET rather than accidentally submitting a nonempty body.
-   const result=typeof message.view_cache==='string'
-    ?(message.accept_utf8===true&&typeof bridge.dispatch_compact_bytes==='function'
-      ?(message.shared_rows===true&&typeof bridge.dispatch_shared_bytes==='function'
-        ?bridge.dispatch_shared_bytes(message.path,message.method,message.body??'',message.view_cache)
-        :bridge.dispatch_compact_bytes(message.path,message.method,message.body??'',message.view_cache))
-      :bridge.dispatch_compact_json(message.path,message.method,message.body??'',message.view_cache))
-    :message.body===null?bridge.dispatch_json(message.path,message.method):bridge.dispatch_json(message.path,message.method,message.body);
+   let result;
+   if(typeof message.view_cache==='string'){
+    const bytes=message.accept_utf8===true&&typeof bridge.dispatch_compact_bytes==='function';
+    const dispatch=bytes?(message.shared_rows===true&&typeof bridge.dispatch_shared_bytes==='function'
+     ?bridge.dispatch_shared_bytes:bridge.dispatch_compact_bytes):bridge.dispatch_compact_json;
+    const args=[message.path,message.method,message.body??'',message.view_cache];
+    // No command is retried. The optional switch lets Python wait for its
+    // read-only sibling while the normal Worker event loop receives replies.
+    result=parallel&&message.path==='/api/command'&&typeof dispatch.callPromising==='function'
+     ?await dispatch.callPromising(...args):dispatch.apply(bridge,args);
+   }else result=message.body===null?bridge.dispatch_json(message.path,message.method):bridge.dispatch_json(message.path,message.method,message.body);
    try{
     const value=result.toJs({dict_converter:Object.fromEntries});
     if(ArrayBuffer.isView(value.body)){

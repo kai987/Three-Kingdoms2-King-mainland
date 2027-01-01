@@ -133,10 +133,7 @@ pub(crate) fn batch(request: &Value) -> Result<Value> {
     if batch.opening > 2 {
         return Err("Invalid opening installment".into());
     }
-    batch
-        .cities
-        .into_iter()
-        .map(|city| forecast(city, batch.opening, batch.limit.into()))
-        .collect::<Result<Vec<_>>>()
-        .map(Value::Array)
+    crate::parallel::ordered(batch.cities, 32, move |city| {
+        forecast(city, batch.opening, batch.limit.into())
+    })
 }

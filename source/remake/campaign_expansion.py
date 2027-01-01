@@ -1433,7 +1433,8 @@ class ExpandedCampaign:
         # Every faction scans the same road network many times in one AI phase.
         # Keep it local to this transaction, including on rejected commands.
         self._ai_routes = (self.catalog.data, {})
-        self._supply_search = dict(catalog=self.catalog.data, legs={}, trees={})
+        self._supply_search = dict(catalog=self.catalog.data, legs={}, trees={},
+                                   road_book=self.__dict__.setdefault('_road_book', {}))
         try:
             yield
         finally:

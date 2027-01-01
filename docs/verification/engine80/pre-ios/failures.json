@@ -1,0 +1,24 @@
+{
+  "job": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53161067428/job/164623179640",
+  "artifact": 18410528453,
+  "results": [
+    {
+      "case": "browser_ui-command-book-co-07698-cellation-and-save-recovery-touch-chromium",
+      "trace_sha256": "0c6f10b68bd8ed7a80188778e12204b95d6037d6c2311683659ddc2911766218",
+      "suspend_error": true,
+      "pyodide_fatal": true
+    },
+    {
+      "case": "browser_ui-facility-visits-ad502-nded-real-actions-and-saves-touch-chromium",
+      "trace_sha256": "ab1e3bb2e2c1f6c3dae9ccf8b44c7647230ccddd3e8c75c3221bca2def12d46d",
+      "suspend_error": true,
+      "pyodide_fatal": true
+    },
+    {
+      "case": "browser_ui-faction-command-19896-ity-and-survive-save-reload-touch-chromium",
+      "trace_sha256": "68cc29732278f8c102590c30f10da54f96fd1987ccdf4e6ac49ffe168e5bdb27",
+      "suspend_error": true,
+      "pyodide_fatal": true
+    }
+  ]
+}

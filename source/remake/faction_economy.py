@@ -468,7 +468,10 @@ class _PlanInputs:
         from . import grain_market, grain_units, market_pricing
         self.game, self.state = game, state
         self.prices, self.plans = game._ai_routes[1].setdefault('priced_city_rows', ({}, {}))
-        self.absent = city_economy.absent_troops(game, state)
+        self.absent = agriculture.absent_for_duty(game, state)
+        # City, roster and active troop totals share this read with farm
+        # rotation. Discard before any order, battle or roster change.
+        self.garrisons = agriculture.batch_cache(game, state).setdefault('duty_garrisons', {})
         # A new plan always sees orders placed since the previous read.
         self.convoys = []
         self.away = set()

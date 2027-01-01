@@ -557,6 +557,48 @@ def choose_action(state, battle, own, foe, terrain, tactics, *, settings=None,
     return ordinary
 
 
+def _survey_paths(state, battle, picture, movers, enemies, points):
+    """One immutable grid per choice, including units not permitted to move."""
+    from . import battle_grid as grid
+    width = grid.COLUMNS
+    field = picture.field
+    def cell(p):
+        return p[1] * width + p[0]
+    goals = {picture.camp}
+    for site in field.get('services', ()):
+        goals.add((site['x'], site['y']))
+    for enemy in enemies:
+        for index in grid._NEIGHBORS[cell(picture.xy[str(enemy['id'])])]:
+            goals.add(grid._CELLS[index])
+    goals = sorted(goals, key=cell)
+    blocked = grid._blockers(battle)
+    quotes = ai_core.invoke('survey_paths',
+        board=dict(width=width, tiles=[v for row in field['classes'] for v in row],
+                   camp=None if picture.defending else cell(picture.camp), points=points, contact=False),
+        blocked=[i for i, used in enumerate(blocked) if used],
+        actors=[(cell(picture.xy[str(a['id'])]), grid.movement_costs(state, a)) for a in movers],
+        goals=list(map(cell, goals)))
+    paths = {}
+    for actor, results in zip(movers, quotes, strict=True):
+        source = picture.xy[str(actor['id'])]
+        distances, steps = {}, {}
+        for goal, quote in zip(goals, results, strict=True):
+            if quote is not None:
+                distance, stop, cost = quote
+                distances[goal] = distance
+                if cost:
+                    steps[goal] = (*grid._CELLS[stop], cost)
+        paths[actor['id']] = source, distances, steps
+    return paths
+
+
+def _step(source, destination, distances, previous, points):
+    while distances[destination] > points:
+        destination = previous[destination]
+    if destination != source:
+        return (*destination, distances[destination])
+
+
 def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percent, depth, responding,
                      game=None, allowed_actors=None):
     """Same legal effects, plus deterministic paths to contact; no RNG lookahead."""
@@ -586,6 +628,11 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
             averages[pair] = expected_attack(battle, a, t, damage_percent, command=bonus)
         return averages[pair]
 
+    from . import battle_conditions
+    points = row['points'][own]
+    movers = [a for a in friends if points > 0 and (allowed_actors is None or a['id'] in allowed_actors)
+              and not battle_conditions.movement_blocked(battle, a['id'])] if picture and ai_core.enabled() else []
+    batch = _survey_paths(state, battle, picture, movers, enemies, points) if movers else {}
     rows = []
     for actor in friends:
         if allowed_actors is not None and actor['id'] not in allowed_actors:
@@ -620,10 +667,15 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
         if rust:
             rows.extend(moves[actor['id']])
             continue
-        from . import battle_conditions
-        if row['points'][own] <= 0 or battle_conditions.movement_blocked(battle,actor['id']):
-            continue
-        source, distances, previous = grid._paths(state, battle, actor)
+        steps = None
+        if batch:
+            if actor['id'] not in batch:
+                continue
+            source, distances, steps = batch[actor['id']]
+        else:
+            if points <= 0 or battle_conditions.movement_blocked(battle, actor['id']):
+                continue
+            source, distances, previous = grid._paths(state, battle, actor)
         camp=grid._field(battle)['camp']
         if own=='attackers' and camp!=source and camp in distances and distances[camp]<=row['points'][own]:
             rows.append(dict(kind='move',actor=actor['id'],target=enemies[0]['id'],tactic=None,
@@ -633,14 +685,11 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
                 destination=(site['x'],site['y'])
                 if destination not in distances or destination==source:
                     continue
-                path=[destination]
-                while path[-1]!=source:path.append(previous[path[-1]])
-                path.reverse()
-                affordable=[point for point in path[1:]if distances[point]<=row['points'][own]]
-                if affordable:
-                    x,y=affordable[-1]
+                step = steps.get(destination) if steps is not None else _step(source, destination, distances, previous, points)
+                if step:
+                    x, y, cost = step
                     rows.append(dict(kind='move',actor=actor['id'],target=enemies[0]['id'],tactic=None,
-                        x=x,y=y,cost=distances[(x,y)],score=max(1,site['score']-distances[destination]*.25),
+                        x=x,y=y,cost=cost,score=max(1,site['score']-distances[destination]*.25),
                         service_goal=dict(kind=site['kind'],x=site['x'],y=site['y'])))
         if (picture and picture.urgent and camp not in picture.friendly and camp in distances
                 and 0<distances[camp]<=row['points'][own]):
@@ -665,15 +714,10 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
             distance, _, _, _, target, destination = min(goals, key=lambda item: item[:4])
         if distance == 0:
             continue
-        path = [destination]
-        while path[-1] != source:
-            path.append(previous[path[-1]])
-        path.reverse()
-        affordable = [point for point in path[1:] if distances[point] <= row['points'][own]]
-        if not affordable:
+        step = steps.get(destination) if steps is not None else _step(source, destination, distances, previous, points)
+        if not step:
             continue
-        x, y = affordable[-1]
-        cost = distances[(x, y)]
+        x, y, cost = step
         rows.append(dict(kind='move', actor=actor['id'], target=target['id'], tactic=None,
             x=x, y=y, cost=cost, score=attack(actor, target)*.4 + cost*.1))
     if picture:picture.rank(rows)

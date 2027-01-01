@@ -47,6 +47,30 @@ def position(battle, ident, x, y):
 
 
 class BattleGridTests(unittest.TestCase):
+    def test_survey_path_batch_matches_ordered_grid_choices_and_rebuilds_after_move(self):
+        from remake import march_core
+        if not march_core.enabled():
+            self.skipTest("native comparison")
+        _, state, battle = fixture(8, 6)
+        row = battle['extended']['tactical']
+        row['map_id'] = 'gis-0'
+        for own, foe in (grid.SIDES, grid.SIDES[::-1]):
+            row['side'] = own
+            for points in (1, 13, 30):
+                row['points'][own] = points
+                position(battle, 101, 15 + points % 3, 10)
+                battle['attackers'][1]['troops'] = 599 + int(points > 1)
+                args = state, battle, own, foe, 'water', TACTICS
+                with march_core.using_backend('python'):
+                    expected = candidates(*args, depth=0)
+                with patch.object(tactical_ai.ai_core, 'invoke', wraps=tactical_ai.ai_core.invoke) as call, \
+                        patch.object(grid, '_blockers', wraps=grid._blockers) as blockers:
+                    self.assertEqual(candidates(*args, depth=0), expected)
+                    self.assertEqual(blockers.call_count, 1)
+                    self.assertEqual(call.call_count, 1)
+                    self.assertEqual(call.call_args.args, ('survey_paths',))
+                    self.assertEqual(len(call.call_args.kwargs['actors']), len(battle[own]))
+
     def test_tactic_preview_batches_only_one_read_and_matches_each_action(self):
         from remake import battle_allegiance
         game, state, battle = fixture(3, 4)

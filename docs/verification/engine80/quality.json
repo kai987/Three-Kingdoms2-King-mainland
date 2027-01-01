@@ -1,0 +1,646 @@
+[
+  {
+    "width": 402,
+    "arm": 0,
+    "errors": [],
+    "snapshots": [
+      {
+        "box": "993.5263157894736 363.34485467399844 114.94736842105263 213.31029065200312",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            2412,
+            3672,
+            "d5660688abc781f5a92c88e9057f27dfd7b50abd7e34342a3ea8fab36dcb12e7"
+          ],
+          [
+            "border",
+            1229,
+            1871,
+            "c3d5d494c996635eaa4820c15bd8e3a37e1745539d32bc684c5ac412541dc0b4"
+          ],
+          [
+            "road-trunk",
+            1229,
+            1871,
+            "cc0315c5d33cd81cf7f6c6195913b4f1a566d73dc376e343a1547e7c34a12e24"
+          ],
+          [
+            "water",
+            1229,
+            1871,
+            "165f35751d3067f9aae8143692bdb6e979d0a58d9b9145bf843470b5c707aacb"
+          ],
+          [
+            "ports",
+            1229,
+            1871,
+            "43cbbf6313ba2d702c14b32b04316304e173bf0ca847f726be425094b3059550"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/d12/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      },
+      {
+        "box": "996.4 368.6776119402985 109.2 202.64477611940296",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            2412,
+            3672,
+            "793654e7bb3d2a5691071ef2cd1800bf7884169365408a5020981a3b2354ca29"
+          ],
+          [
+            "border",
+            1229,
+            1871,
+            "3064b867c3de53165a6f247f691258bc5f0e2aec526c47798f25912090da073d"
+          ],
+          [
+            "road-trunk",
+            1229,
+            1871,
+            "63c85012f5fa4fa3545dc7e853e9a18e5158589eece8569eee94ac17bf83ef0f"
+          ],
+          [
+            "water",
+            1229,
+            1871,
+            "f495876ea5d6ea1e1577f42a09962811c260f7c9bff39fb0e72a350f0ccc2f03"
+          ],
+          [
+            "ports",
+            1229,
+            1871,
+            "08d2de911ca43eecbcec1a0cd3c9a0596c234a0c86576cac33b7afc8b0245e1b"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/d12/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      }
+    ],
+    "positions": [
+      [
+        161,
+        172,
+        161,
+        172,
+        true
+      ],
+      [
+        -161,
+        -172,
+        -161,
+        -172,
+        true
+      ],
+      [
+        40,
+        75,
+        40,
+        75,
+        true
+      ]
+    ],
+    "scroll": [
+      0,
+      0
+    ],
+    "batches": [
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "terrain",
+          "border",
+          "road-trunk",
+          "water",
+          "ports"
+        ]
+      ],
+      [
+        true,
+        false,
+        [
+          "terrain"
+        ]
+      ]
+    ],
+    "final": {
+      "x": 1040.1343283582091,
+      "y": 449.62686567164184,
+      "zoom": 20
+    }
+  },
+  {
+    "width": 402,
+    "arm": 1,
+    "errors": [],
+    "snapshots": [
+      {
+        "box": "993.5263157894736 363.34485467399844 114.94736842105263 213.31029065200312",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            2412,
+            3672,
+            "d5660688abc781f5a92c88e9057f27dfd7b50abd7e34342a3ea8fab36dcb12e7"
+          ],
+          [
+            "border",
+            1229,
+            1871,
+            "c3d5d494c996635eaa4820c15bd8e3a37e1745539d32bc684c5ac412541dc0b4"
+          ],
+          [
+            "road-trunk",
+            1229,
+            1871,
+            "cc0315c5d33cd81cf7f6c6195913b4f1a566d73dc376e343a1547e7c34a12e24"
+          ],
+          [
+            "water",
+            1229,
+            1871,
+            "165f35751d3067f9aae8143692bdb6e979d0a58d9b9145bf843470b5c707aacb"
+          ],
+          [
+            "ports",
+            1229,
+            1871,
+            "43cbbf6313ba2d702c14b32b04316304e173bf0ca847f726be425094b3059550"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/d12/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      },
+      {
+        "box": "996.4 368.6776119402985 109.2 202.64477611940296",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            2412,
+            3672,
+            "793654e7bb3d2a5691071ef2cd1800bf7884169365408a5020981a3b2354ca29"
+          ],
+          [
+            "border",
+            1229,
+            1871,
+            "3064b867c3de53165a6f247f691258bc5f0e2aec526c47798f25912090da073d"
+          ],
+          [
+            "road-trunk",
+            1229,
+            1871,
+            "63c85012f5fa4fa3545dc7e853e9a18e5158589eece8569eee94ac17bf83ef0f"
+          ],
+          [
+            "water",
+            1229,
+            1871,
+            "f495876ea5d6ea1e1577f42a09962811c260f7c9bff39fb0e72a350f0ccc2f03"
+          ],
+          [
+            "ports",
+            1229,
+            1871,
+            "08d2de911ca43eecbcec1a0cd3c9a0596c234a0c86576cac33b7afc8b0245e1b"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/d12/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/d12/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      }
+    ],
+    "positions": [
+      [
+        161,
+        172,
+        161,
+        172,
+        true
+      ],
+      [
+        -161,
+        -172,
+        -161,
+        -172,
+        true
+      ],
+      [
+        40,
+        75,
+        40,
+        75,
+        true
+      ]
+    ],
+    "scroll": [
+      0,
+      0
+    ],
+    "batches": [
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "terrain",
+          "border",
+          "road-trunk",
+          "water",
+          "ports"
+        ]
+      ],
+      [
+        true,
+        false,
+        [
+          "terrain"
+        ]
+      ]
+    ],
+    "final": {
+      "x": 1040.1343283582091,
+      "y": 449.62686567164184,
+      "zoom": 20
+    }
+  },
+  {
+    "width": 1920,
+    "arm": 0,
+    "errors": [],
+    "snapshots": [
+      {
+        "box": "939.5448916408669 414.7368421052632 222.91021671826624 110.52631578947368",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            3840,
+            1562,
+            "b26b4b74996243c84b1e55c5a30d24b5587838fea51d4a916c0168a1debcb5a6"
+          ],
+          [
+            "border",
+            3326,
+            1353,
+            "f31b2e8429330bb83f58017e3ac5cb8c3ef917f8c92eb9ab10cb99b87336dc83"
+          ],
+          [
+            "road-trunk",
+            3326,
+            1353,
+            "b14224256509d20b318453f7a6fbe09e6d2d5cee677fb741d5ec4b53f13512c0"
+          ],
+          [
+            "water",
+            3326,
+            1353,
+            "3b446208222c1efa715005eb52ec8efeb734ac6144c9ef35c5220b15fe84d60d"
+          ],
+          [
+            "ports",
+            3326,
+            1353,
+            "62d12938157b008fb420f2dc6d6f3f403eb24ad7f21334c947d03db55302283a"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/mid/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      },
+      {
+        "box": "945.1176470588235 417.5 211.76470588235293 105",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            3840,
+            1562,
+            "3f29fe0260bfddf810a079adccad55acb02421bb51a32abf0b09d2c93414b5cb"
+          ],
+          [
+            "border",
+            3326,
+            1353,
+            "bd4d3847eba2eeaeab1403bf50c79447a6232d5d4753b61b81d8bf9d17f1f787"
+          ],
+          [
+            "road-trunk",
+            3326,
+            1353,
+            "d2fb92929723fcfcb19fee44027604d654051022628f67e6809c78493dd60d2b"
+          ],
+          [
+            "water",
+            3326,
+            1353,
+            "910e455109b968ade445454dc75bd49c47ef243060f5aa1048e36f78db8cda53"
+          ],
+          [
+            "ports",
+            3326,
+            1353,
+            "7553c93bd8b2e144a9ef6f6e33fa5518b17cf301c5c0fb1ecac19698063d6b43"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/mid/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      }
+    ],
+    "positions": [
+      [
+        768,
+        219,
+        768,
+        219,
+        true
+      ],
+      [
+        -768,
+        -219,
+        -768,
+        -219,
+        true
+      ],
+      [
+        192,
+        95,
+        192,
+        95,
+        true
+      ]
+    ],
+    "scroll": [
+      0,
+      0
+    ],
+    "batches": [
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "terrain",
+          "border",
+          "road-trunk",
+          "water",
+          "ports"
+        ]
+      ],
+      [
+        true,
+        false,
+        [
+          "terrain"
+        ]
+      ]
+    ],
+    "final": {
+      "x": 1029.8235294117646,
+      "y": 459.52205882352945,
+      "zoom": 20
+    }
+  },
+  {
+    "width": 1920,
+    "arm": 1,
+    "errors": [],
+    "snapshots": [
+      {
+        "box": "939.5448916408669 414.7368421052632 222.91021671826624 110.52631578947368",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            3840,
+            1562,
+            "b26b4b74996243c84b1e55c5a30d24b5587838fea51d4a916c0168a1debcb5a6"
+          ],
+          [
+            "border",
+            3326,
+            1353,
+            "f31b2e8429330bb83f58017e3ac5cb8c3ef917f8c92eb9ab10cb99b87336dc83"
+          ],
+          [
+            "road-trunk",
+            3326,
+            1353,
+            "b14224256509d20b318453f7a6fbe09e6d2d5cee677fb741d5ec4b53f13512c0"
+          ],
+          [
+            "water",
+            3326,
+            1353,
+            "3b446208222c1efa715005eb52ec8efeb734ac6144c9ef35c5220b15fe84d60d"
+          ],
+          [
+            "ports",
+            3326,
+            1353,
+            "62d12938157b008fb420f2dc6d6f3f403eb24ad7f21334c947d03db55302283a"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/mid/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      },
+      {
+        "box": "945.1176470588235 417.5 211.76470588235293 105",
+        "hits": 130,
+        "layers": [
+          [
+            "terrain",
+            3840,
+            1562,
+            "3f29fe0260bfddf810a079adccad55acb02421bb51a32abf0b09d2c93414b5cb"
+          ],
+          [
+            "border",
+            3326,
+            1353,
+            "bd4d3847eba2eeaeab1403bf50c79447a6232d5d4753b61b81d8bf9d17f1f787"
+          ],
+          [
+            "road-trunk",
+            3326,
+            1353,
+            "d2fb92929723fcfcb19fee44027604d654051022628f67e6809c78493dd60d2b"
+          ],
+          [
+            "water",
+            3326,
+            1353,
+            "910e455109b968ade445454dc75bd49c47ef243060f5aa1048e36f78db8cda53"
+          ],
+          [
+            "ports",
+            3326,
+            1353,
+            "7553c93bd8b2e144a9ef6f6e33fa5518b17cf301c5c0fb1ecac19698063d6b43"
+          ]
+        ],
+        "tiles": [
+          "/assets/map-426/mid/winter/eqc-6-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-6-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-2.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9",
+          "/assets/map-426/mid/winter/eqc-7-3.webp?v=6f3821e4a2afecde577b8d249676795b149caf3a4057c80331cd7fe77eb7abe9"
+        ]
+      }
+    ],
+    "positions": [
+      [
+        768,
+        219,
+        768,
+        219,
+        true
+      ],
+      [
+        -768,
+        -219,
+        -768,
+        -219,
+        true
+      ],
+      [
+        192,
+        95,
+        192,
+        95,
+        true
+      ]
+    ],
+    "scroll": [
+      0,
+      0
+    ],
+    "batches": [
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "border",
+          "road-trunk",
+          "water"
+        ]
+      ],
+      [
+        false,
+        false,
+        [
+          "terrain",
+          "border",
+          "road-trunk",
+          "water",
+          "ports"
+        ]
+      ],
+      [
+        true,
+        false,
+        [
+          "terrain"
+        ]
+      ]
+    ],
+    "final": {
+      "x": 1029.8235294117646,
+      "y": 459.52205882352945,
+      "zoom": 20
+    }
+  }
+]
