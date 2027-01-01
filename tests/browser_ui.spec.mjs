@@ -1118,6 +1118,15 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await wash.click();
  await expect(page.locator('#realm-areas .realm-tints')).toHaveCSS('opacity','0');
  await page.locator('#map-projection').click();
+ await expect(page.locator('#world-map[data-projection=laea][data-gis] > image[data-atlas]')).toHaveAttribute('data-projected','ready');
+ await expect(page.locator('#world-map #gis-roads')).toHaveCount(1);
+ await expect(wash).toHaveAttribute('aria-pressed','false');
+ await page.locator('#map-projection').click();
+ await expect(page.locator('#world-map')).toHaveAttribute('data-projection','eqc');
+ // The fixed 4x pixel samples and old road beds below are specifically the
+ // compatibility renderer, used when the projection module is unavailable.
+ await page.evaluate(()=>{delete globalThis.GameLambert;});
+ await page.locator('#map-projection').click();
  await expect(wash).toHaveAttribute('aria-pressed','false');
  await expect(page.locator('#realm-areas .realm-tints')).toHaveCSS('opacity','0');
  await wash.click();
@@ -1502,13 +1511,13 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await expect(map).toHaveAttribute('data-ink',testInfo.project.use.hasTouch?'small':'normal');
  await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCSS('stroke-width',testInfo.project.use.hasTouch?'1px':'1.25px');
  await page.locator('#map-projection').click();
- const lines=await map.evaluate(svg=>['[data-road-tier=trunk]','[data-regional-road]','[data-access-road]','[data-road]'].map(group=>{
-  const path=svg.querySelector(group+' .road-line');
-  return path&&[getComputedStyle(path).strokeWidth,getComputedStyle(path).vectorEffect];
- }));
+ await expect(map).toHaveAttribute('data-projection','laea');
+ await expect(map.locator('image[data-projected=ready]')).toHaveCount(1);
+ await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCount(1);
+ await expect(map.locator('#gis-roads')).toHaveAttribute('vector-effect','non-scaling-stroke');
  const stroke=await map.evaluate(svg=>getComputedStyle(svg).getPropertyValue('--road-ink').trim());
  expect(parseFloat(stroke)).toBeGreaterThanOrEqual(1);
- expect(lines).toEqual(Array(4).fill([stroke+'px','non-scaling-stroke']));
+ await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCSS('stroke-width',stroke+'px');
  await page.locator('#map-projection').click();
  await expect(map).toHaveAttribute('data-gis','426');
  await page.locator('#region').click();

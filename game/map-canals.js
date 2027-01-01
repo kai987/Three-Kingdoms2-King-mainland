@@ -41,6 +41,8 @@
  const seasons=['spring','summer','autumn','winter'];
  function texture(reg,id,route,month){
   if(!reg.gis)return root.GameCanalArt?.[route]?.[root.GameMapExtent?.active?'eqc':'laea'];
+  // The rectangular cutting cannot be placed on a curved grid. Use the surveyed bank path.
+  if(reg.gis.lambert)return null;
   const bed=root.GameCanalBeds?.[id];
   if(!bed)return null;
   const i=root.GameMapLandscape.season(month);

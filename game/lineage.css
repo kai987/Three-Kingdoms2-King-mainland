@@ -127,6 +127,11 @@ body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:n
  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px 3px;line-height:1.18;
  border:1px solid #4f7567;background:#f8eed4;color:#214638;font-size:14px;text-align:center
 }
-#kin-tree .kin-canvas .kin-sib-mother strong{font-size:14px}
+#kin-tree .kin-canvas button.kin-sib-mother{flex-direction:row;gap:4px;width:116px}
+#kin-tree .kin-sib-mother :is(.portrait-frame,.civil-staff-portrait,.kin-monogram){
+ flex:none;width:35px;height:35px;font-size:21px
+}
+#kin-tree .kin-sib-mother .kin-monogram.kin-title{font-size:14px}
+#kin-tree .kin-canvas .kin-sib-mother strong{display:block;font-size:13px;line-height:1.1;letter-spacing:0}
 #kin-tree .kin-canvas span.kin-sib-mother{border-style:dashed;color:#735f41}
 #kin-tree .kin-canvas button.kin-sib-mother:hover{background:#214638;color:#ffedc4}

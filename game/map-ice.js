@@ -4,6 +4,17 @@
 (function(root){
  const surfaces=root.GameIceSurfaces;
  const coastal=new Map();
+ // Frozen water is sampled in the source atlas, just like the shipping tracks.
+ const projected=new Map();
+ function surfacePath(shape,svg){
+  if(!shape||svg.dataset?.projection!=='laea')return shape;
+  if(!projected.has(shape)){
+   const extent=root.GameMapExtent;
+   projected.set(shape,shape.replace(/([\d.]+) ([\d.]+)/g,(_,x,y)=>
+    extent.equalArea(...extent.inverse([+x,+y])).map(n=>+n.toFixed(3)).join(' ')));
+  }
+  return projected.get(shape);
+ }
  for(const v of root.GameGISData.voyages){
   if(v.group!=='sea')continue;
   for(const [city,parts] of [[v.from,v.parts],[v.to,v.parts.slice().reverse()]]){
@@ -72,7 +83,7 @@
    const style=shape?'fill-rule="evenodd" fill="url(#water-ice-'+grade+')"':
     'fill="none" stroke="url(#water-ice-'+grade+')" stroke-width="1.8" stroke-linecap="round"';
    fields.push('<path data-ice-reach="'+key+'" data-grade="'+grade+'" '+style+' d="'+
-      (shape||lane.getAttribute('d'))+'"/>');
+      (surfacePath(shape,svg)||lane.getAttribute('d'))+'"/>');
   }
   group.innerHTML=fields.length?'<defs>'+[...active].map(i=>texture[i-1]).join('')+'</defs>'+fields.join(''):'';
   const ships=svg.querySelector('#merchant-shipping');

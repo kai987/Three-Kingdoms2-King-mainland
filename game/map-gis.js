@@ -87,7 +87,7 @@
   ['luan',{x:1213,y:305,zoom:24}],
   ['ziwu',{x:932,y:497,zoom:24}]
  ]).get(landmark)||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
- const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
+ const polyline=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();
  function index(chart){
   const voyageIndex=new Map(chart.voyages.map(v=>[v.id,v]));
@@ -149,10 +149,15 @@
   const original=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
   const farm=root.GameSurveyView?.farms;
   const e=farm&&original?{...original,sites:{...original.sites,...farm.sites}}:original;
-  if(!extent.active||!e)return;
+  if(!e||(!extent.active&&!root.GameLambert))return;
+  // Topology, identities and transport costs stay in the source survey.
+  // Transform only display coordinates, including both ends of every crossing.
+  const lambert=!extent.active;
+  const point=lambert?xy=>extent.equalArea(...extent.inverse(xy)).map(n=>+n.toFixed(3)):xy=>xy;
+  const line=lambert?ps=>polyline(ps.map(point)):polyline;
   const positions={},regional={...root.GameMapGeography.cities},legacy=new Map(),arcs=new Map(),ports=new Map();
   for(const [id,[xy,,old]] of Object.entries(e.sites)){
-   positions[id]=xy;
+   positions[id]=point(xy);
    regional[id]=extent.equalArea(...extent.inverse(xy));
    legacy.set(String(old),id);
    legacy.set(String(base.sourcePosition({id,position:old})),id);
@@ -195,7 +200,7 @@
    if(pier.length){
     points.push(...pier);
     const node=b.split('@')[1];
-    ports.set(b,{id:a,key:b,position:data.ports[b][0],points,d:line(points)});
+    ports.set(b,{id:a,key:b,position:point(data.ports[b][0]),points,d:line(points)});
     add(a,node,points);
    }else add(a,b,points);
    return {a,b,pier,parts};
@@ -329,7 +334,7 @@
        (priorBohai||priorSouth||priorOutlets?' data-prior-outlets="1"':'')+
        (priorSouth?' data-prior-south="1"':'')+
        (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
-       (directed?directionMarks(points):'');
+       (directed?directionMarks(lambert?points.map(point):points):'');
      }).join(''));
    }
    function crossing(ps){
@@ -344,8 +349,10 @@
     // Keep the dashed water span at its exact GIS endpoints. Set the pier's
     // timber deck just inside the land side, facing the opposite bank.
     for(const [bank,other] of [[a,b],[b,a]]){
-     const dx=(bank[0]-other[0])/distance,dy=(bank[1]-other[1])/distance;
-     const x=bank[0]+dx*.48,y=bank[1]+dy*.48;
+     const [u,v]=point(bank),[a,b]=point(other);
+     const span=lambert?Math.hypot(u-a,v-b)||1:distance;
+     const dx=(u-a)/span,dy=(v-b)/span;
+     const x=u+dx*.48,y=v+dy*.48;
      const token=bank.join(',');
      if(!landings.has(token))landings.set(token,
       `<use data-ferry-bank="${token}" href="#quay-ferry" transform="translate(${x} ${y}) scale(${dx<0?-.017:.017} .017)"/>`);
@@ -373,7 +380,7 @@
    function approach(id){
     if(!centres||approaches.has(id))return;
     const p=centres.get(id),q=positions[id];
-    if(p&&q&&(p[0]!==q[0]||p[1]!==q[1]))approaches.set(id,line([q,p]));
+    if(p&&q&&(p[0]!==q[0]||p[1]!==q[1]))approaches.set(id,polyline([q,p]));
    }
    // Highlight the very same dry strokes. A selection must never paint
    // a solid road across water, nor duplicate the ferry or its approaches.
@@ -412,7 +419,7 @@
    const icons=[];
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
-    const [x,y]=landing(k);
+    const [x,y]=point(landing(k));
     const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp,court);
     const island=root.GameCoasts?.islets[k];
     if(island)icons.push(`<path data-islet="${k}" d="${line(island)}Z" fill="#76873e" stroke="#ecc993" stroke-width=".12"/>`);
@@ -425,7 +432,7 @@
    const historic=book?itineraries(book,dry,epoch,used,activeIds):null;
    const trails=historic?.paths??Object.entries(named).filter(([k,rows])=>rows.length===sections[k].length)
     .map(([k,rows])=>'<path data-shu-road="'+k+'" vector-effect="non-scaling-stroke" d="'+rows.join('')+'"/>').join('');
-   return {lines,shuRoads:trails,chapters:historic?.chapters,riverSections,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
+   return {lines,shuRoads:trails,chapters:historic?.chapters,riverSections,labelObstacles:Array.from(used,k=>({position:point(landing(k)),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
     icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
   function itineraries(book,dry,epoch,used,activeIds){
@@ -464,7 +471,7 @@
      }));
      let left=f*runs.reduce((n,r)=>n+r[4],0);
      for(const [x,y,dx,dy,length] of runs){
-      if(length>0&&left<=length)return [name,x+dx*left/length,y+dy*left/length];
+      if(length>0&&left<=length)return [name,...point([x+dx*left/length,y+dy*left/length])];
       left-=length;
      }
     }).filter(Boolean);
@@ -483,7 +490,7 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,priorBohai,priorSouth,priorOutlets,segments,journey,inland,focus,
+  const gis={scene,lambert,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,priorBohai,priorSouth,priorOutlets,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original
@@ -494,7 +501,7 @@
    point:p=>positions[legacy.get(String(p))]??base.point(p),
    wharf(n){
     const entry=harbourRoad(n.anchor+'@'+n.position);
-    return entry?{...n,position:landing(entry.key),berth:entry.points.at(-1),harbour:entry.key}:base.wharf(n);
+    return entry?{...n,position:point(landing(entry.key)),berth:point(entry.points.at(-1)),harbour:entry.key}:base.wharf(n);
    }
   });
  }

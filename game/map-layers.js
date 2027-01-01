@@ -189,7 +189,7 @@
   expiry=setTimeout(drop,12000);
  }
  function mount(svg,refresh){
-  if(!svg.dataset.gis||!source||!root.Worker||!root.OffscreenCanvas||!root.WebGL2RenderingContext||
+  if(!svg.dataset.gis||svg.dataset.projection==='laea'||!source||!root.Worker||!root.OffscreenCanvas||!root.WebGL2RenderingContext||
      !document.createElement('canvas').getContext('bitmaprenderer')||svg.hasAttribute('data-port-review'))return;
   limits.set(svg,6144);
   const cull=cityIndex(svg);
@@ -337,7 +337,11 @@
       Math.abs(view.height*scale-box.height*ratio)>.5))vectors=null;
    view=box;scale=ratio;dpr=density;
    cull(box,scale);
-   if(reusable)return;
+   if(reusable){
+    // The pending camera can cover a pan while the previous bitmap does not.
+    if(!covers(box))release();
+    return;
+   }
    const covered=presented&&density===presented.dpr&&covers(box);
    if(covered&&revision===presented.revision&&ratio===presented.scale){
     // A wheel/pinch burst ended back inside the committed frame. Cancel
@@ -368,7 +372,10 @@
     revision++;
     if(aligned()&&presented.tiles===tilesKey()){
      presented.revision=revision;restore();
-    }else invalidate(true);
+    }else{
+     if(detail.hasAttribute('data-direct')||!detail.childElementCount)release(true);
+     invalidate(true);
+    }
    }
   });
   for(const el of [svg,svg.closest('#stage'),svg.closest('.map-frame'),document.documentElement,document.body]){

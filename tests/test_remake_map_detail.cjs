@@ -98,9 +98,10 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   const {tilePixelsPerUnit,overviewPixelsPerUnit,upgradeRatio,returnRatio}=contract.terrain;
   assert.deepEqual(tilePixelsPerUnit,[4,6,8,12,16]);
   assert.deepEqual(overviewPixelsPerUnit,[.5,1,2,3]);
-  let base={cloneNode(){return {...this,href:undefined,error:undefined}},replaceWith(node){base=node},
+  let pending,hold=false;
+  let base={after(node){pending=node},remove(){if(base===this)base=pending;pending=null},cloneNode(){return {...this,href:undefined,error:undefined}},replaceWith(node){base=node},
    dataset:{atlas:'/app/assets/map-426/winter/expanded.webp?v=abc'},
-   setAttribute(k,v){this[k]=v},addEventListener(k,fn){this[k]=fn}};
+   setAttribute(k,v){this[k]=v;if(!hold&&k==='href')this.load?.()},addEventListener(k,fn){this[k]=fn}};
   const select=svg.querySelector;
   svg.querySelector=s=>s.includes('[data-atlas]')?base:select(s);
   for(const zoom of ['32','24','20','12','8']){
@@ -114,6 +115,18 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    assert.equal(layer.children.length,0);
    assert.equal(base.href,'/app/assets/map-426/'+folder+'winter/expanded.webp?v=abc');
   }
+  hold=true;
+  const previous=base;
+  detail(svg,.4);
+  const stale=pending;
+  assert.equal(base,previous,'keep the working plate while downloading a new one');
+  detail(svg,2.4);
+  stale.load();
+  assert.equal(base,previous,'a reversed request cannot win a late load');
+  detail(svg,.4);
+  pending.error();
+  assert.equal(base,previous,'a failed upgrade keeps the last displayed plate');
+  hold=false;
   detail(svg,1);detail(svg,1.7);
   const held=base;
   detail(svg,1);detail(svg,1.7);

@@ -568,7 +568,7 @@
    labels.push(g);
    const tag=mother?'button':'span';
    return '<'+tag+' class="kin-sib-mother"'+(mother?' type="button" data-kin-mother="'+escape(mother.key)+'"':'')+'>'+
-    (mother?'<small>'+t('生母','実母')+'</small><strong>'+label(mother)+'</strong>':
+    (mother?portrait(mother,opt)+'<span><small>'+t('生母','実母')+'</small><strong>'+label(mother)+'</strong></span>':
      t('生母未載','実母不詳'))+'</'+tag+'>';
   });
   canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+bands.join('')+strokes.join('')+'</svg>'+

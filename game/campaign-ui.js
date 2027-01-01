@@ -55,6 +55,10 @@
   for(const image of scope.querySelectorAll('image[data-oil]')){
    const original=image.dataset.court;
    if(theme!=='oil'&&!original)continue; // Keep already loaded optional art cached.
+   if(image.dataset.oil==='lambert'&&image.ownerSVGElement?.dataset.gis&&root.GameLambert){
+    root.GameLambert.relief(image,artPath('relief'));
+    continue;
+   }
    const href=theme==='oil'?artPath(image.dataset.oil):original;
    if(image.getAttribute('href')===href)continue;
    if(original)image.onerror=()=>{

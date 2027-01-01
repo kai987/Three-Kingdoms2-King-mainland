@@ -1232,6 +1232,7 @@ def main():
               '/assets/map-estuaries.webp': ('assets/map-estuaries.webp', 'image/webp'),
               '/map-canvas.js': ('map-canvas.js', 'text/javascript; charset=utf-8'),
               '/assets/map-d22.png': ('assets/map-d22.png', 'image/png'),
+              '/map-lambert.js': ('map-lambert.js', 'text/javascript; charset=utf-8'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),
