@@ -22,3 +22,7 @@
   ✓  4 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:487:1 › castle combat renders four attack frames for both palettes with exact losses and RNG (47.6s)
   ✓  1 [desktop-chromium] › tests/browser_soldier_ui.spec.mjs:394:1 › field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage (41.1s)
   ✓  2 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:394:1 › field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage (47.8s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:573:1 › recovery callback waits for title Start (11.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:573:1 › recovery callback waits for title Start (11.9s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:573:1 › recovery callback waits for title Start (12.4s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:573:1 › recovery callback waits for title Start (12.3s)

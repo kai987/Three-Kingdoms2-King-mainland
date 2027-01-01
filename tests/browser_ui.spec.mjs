@@ -601,10 +601,14 @@ test('recovery callback waits for title Start',async({page},testInfo)=>{
  const external=requests.filter(r=>new URL(r.url).origin!==origin);
  if(external.length){
   const inventory=await page.evaluate(async()=>await (await fetch('./runtime/art.json')).json());
+  // Opening rulers have dress and age variants. Exercise every registered
+  // portrait even when this particular run only selected a base portrait.
+  const openingArt=/^assets\/(?:court\/rulers(?:\/(?:ceremony|daily|imperial))?(?:\/later)?|loading\/history\/4k)\/[\w-]+\.webp$/;
+  for(const key of Object.keys(inventory.files).filter(key=>key.startsWith('assets/court/rulers/')))expect(key).toMatch(openingArt);
   for(const {url,method,request} of external){
    const key=new URL(url).pathname.split('/').slice(3).join('/');
    expect(method).toBe('GET');
-   expect(key).toMatch(/^assets\/(?:court\/rulers|loading\/history\/4k)\/[\w-]+\.webp$/);
+   expect(key).toMatch(openingArt);
    expect(Object.hasOwn(inventory.files,key)).toBe(true);
    expect(url).toBe((await deliveredArt(page,key)).href);
    const headers=await request.allHeaders();
