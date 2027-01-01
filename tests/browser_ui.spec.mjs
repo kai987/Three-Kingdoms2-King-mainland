@@ -5668,6 +5668,10 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  await copy.evaluate(node=>Promise.all(node.getAnimations().map(animation=>animation.finished)));
  const imageBounds=await art.boundingBox(),reading=await copy.boundingBox();
  if(page.viewportSize().height>520)expect(imageBounds.width).toBeGreaterThan(page.viewportSize().width*.9);
+ if(page.viewportSize().height>520&&page.viewportSize().width>760){
+  expect(Math.abs(imageBounds.width-3*imageBounds.height)).toBeLessThan(1);
+  expect((await event.boundingBox()).width-imageBounds.width).toBeLessThanOrEqual(6);
+ }
  // Stacked on tall displays and side-by-side on landscape phones.
  const stage=await event.locator('.event-art').boundingBox();
  expect(reading.y+reading.height).toBeLessThanOrEqual(stage.y+stage.height+1);

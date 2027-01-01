@@ -20,6 +20,12 @@
 
 同一輪收到的通知和仍在等待的通知，依回合、事件類別和專屬插圖合併，保留首見順序。同一事件已打開時可接收新項目。不同災種、不同工程及需要分別操作的抉擇保留各自畫面。玩家已讀完後另下的新命令仍回報結果。逐條回顧沿用既有記錄上限。觀戰不會自動收到其他家庭的出生通知。載入舊檔不補發已經過去的事件。
 
+## 電腦版彈窗寬度
+
+原本長文會壓低畫框，等比顯示時就在兩側露出底色。現在寬度依 3:1 畫幅與視口決定，遇到史料、出生名單、收成明細或工程預算會多留讀取文字的高度，長文可單獨捲動。1920 × 1080 下，防災整備的圖寬 1494 px，出生與婚禮圖寬 1320 px。另加左右各 3 px 邊框。原寸查看、手機直屏和矮橫屏沿用原設定。
+
+[調整前](base-widths.jsonl)與[調整後](new-widths.jsonl)各有 160 筆，無缺對。使用兩套介面、中日文、防災、出生、婚禮、屯田工程與內政報告。每次開窗後連續切換八種視口，從 1024 × 540 到 3840 × 2160。單側空隙取（畫框寬 − 3 × 畫框高）÷ 2，負值記零。至少半個 CSS 像素的樣本由 122 降到 0，最大寬高換算誤差 0.015625 px。圖文無重疊，頁尾均可見。初測工程用錯事件欄位，未出現預期圖片，改用既有工程測試資料重跑。
+
 ## 原稿與驗收
 
 - 以[諸葛恪圍新城](../../../game/assets/loading/history/record-183.webp)為準，檢視現有 259 幅。保留 228 幅，重繪 31 幅，另繪子女誕生。共 260 幅，含 93 組史事封面對照。防災整備等通用事件採匿名人物。孫劉聯姻參照劉備常服像及孫尚香武將像。當初婚禮試稿的人物過於年輕，另起一稿。政變未成的首次生成未取得圖片，改用閉門與未開簡冊的靜物構圖。
@@ -47,12 +53,20 @@ for t in events dialogue survey_art loading_cover map_disasters economy_supply_e
 do
   node tests/test_remake_$t.cjs
 done
-python3 -I -S -B game/build_web.py --output build/oils79/check
-python3 -I -S -B game/build_web.py --cdn --output build/oils79/site
-node tools/cdn72/check-routes.cjs build/oils79/site
-node --use-system-ca tools/cdn72/audit.cjs build/oils79/site/runtime/art.json build/oils79/remote.json
+python3 -I -S -B game/build_web.py --output build/oils79/checkfit
+python3 -I -S -B game/build_web.py --cdn --output build/oils79/fit
+node tools/cdn72/check-routes.cjs build/oils79/fit
+node --use-system-ca tools/cdn72/audit.cjs build/oils79/fit/runtime/art.json build/oils79/remote.json
 tools/browser-tests/node_modules/.bin/playwright test --config docs/verification/oils79/playwright.config.mjs -g 'published event backdrops|dialogue exchanges and dated|Dong Zhuo relocation' --workers 2
 (cd docs/verification/oils79 && shasum -a 256 -c SHA256SUMS)
 ~~~
 
-以 TK2_STATIC_TEST_PORT=19183 node tests/browser_static_server.mjs build/oils79/site 啟動，另開終端執行 node tools/oils79/browser.cjs。自包含版以 19185 埠服務 build/oils79/check，執行 node tools/event-oils/browser.cjs http://127.0.0.1:19185/Three-Kingdoms2-King-mainland/ build/oils79/fixture。
+以 TK2_STATIC_TEST_PORT=19183 node tests/browser_static_server.mjs build/oils79/fit 啟動，另開終端執行 node tools/oils79/browser.cjs。自包含版以 19185 埠服務 build/oils79/checkfit，執行 node tools/event-oils/browser.cjs http://127.0.0.1:19185/Three-Kingdoms2-King-mainland/ build/oils79/fixture。
+
+
+桌面量測使用同一版測試腳本。以 55413ce75 的 CDN 建置作對照，另開 19186 埠。下列兩次輸出分別對應 base-widths.jsonl 和 new-widths.jsonl。
+
+~~~sh
+node tools/oils79/browser.cjs http://127.0.0.1:19186/Three-Kingdoms2-King-mainland/ --baseline
+node tools/oils79/browser.cjs http://127.0.0.1:19183/Three-Kingdoms2-King-mainland/ --measure
+~~~

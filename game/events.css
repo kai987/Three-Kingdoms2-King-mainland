@@ -287,3 +287,20 @@ dialog .command-dialogue{margin:16px 0}
 .works-estimate dl{display:grid;grid-template-columns:repeat(4,1fr);margin-block:6px;gap:6px}
 .works-estimate dt{font-size:15px;color:#e2c694}
 .works-estimate dd{font:600 clamp(16px,1.6vw,22px)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+
+/* In a stacked desktop dialog, size the frame from the 3:1 canvas. The
+   caption can scroll, but must never squeeze the painting vertically. */
+@media (min-width:761px) and (min-height:521px){
+ #event-dialog:has([data-event-kind]:not([data-scene-mode],.event-no-art)){
+  --painting-height:50dvh;
+  /* Allow more reading space for long reports and construction budgets. */
+  &:has(.event-history,.works-estimate,.event-births,.event-harvest-cities){
+   --painting-height:min(42dvh,440px)
+  }
+  width:min(1500px,calc(100vw - 48px),calc(3 * var(--painting-height) + 6px));
+ }
+ #event-dialog [data-event-kind]:not([data-scene-mode],.event-no-art) .event-art{
+  & .event-panorama{flex:none;width:100%;aspect-ratio:3}
+  &:has(.works-estimate){grid-template-rows:auto minmax(0,1fr)}
+ }
+}

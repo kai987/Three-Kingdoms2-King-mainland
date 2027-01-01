@@ -304,7 +304,8 @@ html[data-interface=oil]{
    flex-direction:column;align-items:stretch;height:auto;max-height:70dvh;background:var(--jade-panel)
   }
   & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-panorama{
-   flex:1 1 auto;position:static;container-type:normal;mask-image:none;z-index:0
+   position:static;container-type:normal;mask-image:none;z-index:0;
+   @media(max-width:760px){flex:1 1 auto}
   }
   & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-scene{
    height:auto;max-height:51dvh;object-fit:contain;object-position:center

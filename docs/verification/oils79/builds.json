@@ -44,5 +44,21 @@
       "loading/history/4k": "b90c22410cf435ca4fea27038aa13c0848f57a90c3fc17269205cf18fac0544d"
     },
     "bytes": 2827061942
+  },
+  "fit": {
+    "schema": "tk2-static-build-v1",
+    "commit": "55413ce754c122904f9a53f3655e277deb1775e1",
+    "pyodide_version": "314.0.7",
+    "content_sha256": "3484f43f4fa4beaa080daf0cf2c288ae63a3edbf1209902d8c0baa526f0ca660",
+    "fileCount": 1332,
+    "bytes": 322185798
+  },
+  "checkfit": {
+    "schema": "tk2-static-build-v1",
+    "commit": "55413ce754c122904f9a53f3655e277deb1775e1",
+    "pyodide_version": "314.0.7",
+    "content_sha256": "6f9760e1ac545e9060a3856f455e3eb03cc6d9e381b72bddd5e1e26099c0b530",
+    "fileCount": 8924,
+    "bytes": 3148237087
   }
 }
