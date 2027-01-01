@@ -28,6 +28,45 @@ def submit(session, item):
 
 
 class DisasterResponse(TestCase):
+    def test_batch_quotes_once_in_priority_order_and_pays_like_two_single_orders(self):
+        case = opening()
+        s = case.session
+        orders = proposals(s)
+        ids = [i['id'] for i in orders[:2]]
+        self.assertEqual(len({r['id'] for r in orders}), len(orders))
+        before = s.game.state.cities['wuwei']
+        revision = s.revision
+        with patch.object(response, '_plans', wraps=response._plans) as plans:
+            s.command('disaster_batch', dict(ids=ids[::-1]), revision)
+        self.assertEqual(sum(call.args[3] is None for call in plans.call_args_list), 1)
+        self.assertEqual(s.revision, revision+1)
+        t = s.game.state
+        self.assertEqual([r['kind'] for r in books(t)['orders']], ['relieve_city', 'rebuild_city'])
+        self.assertEqual((books(t)['used'], before.grain-t.cities['wuwei'].grain,
+                          before.gold-t.cities['wuwei'].gold), (2, 100, 120))
+        self.assertEqual(t.extension['road_disasters']['aftermath']['wuwei']['wall'], 0)
+        self.assertFalse(set(ids).intersection(i['id'] for i in proposals(s)))
+        case.reload(True)
+        saved = s.export_save()
+        with self.assertRaises(GameError):
+            s.command('disaster_batch', dict(ids=ids), s.revision)
+        self.assertEqual(s.export_save(), saved)
+
+    def test_batch_rejects_over_budget_forged_or_duplicate_offers_and_rolls_back(self):
+        s = opening().session
+        ids = [i['id'] for i in proposals(s)]
+        saved, rev = s.export_save(), s.revision
+        self.assertGreater(len(ids), command_books.remaining(s.game.state, 'ma_teng'))
+        for bad in (None, [], [{}], ids, ids[:1]*2, [ids[0], 'forged']):
+            with self.assertRaises(GameError):
+                s.command('disaster_batch', dict(ids=bad), rev)
+        with patch.object(facilities, 'relieve_city', wraps=facilities.relieve_city) as first, \
+                patch.object(facilities, 'rebuild_city', side_effect=GameError('insufficient funds')) as second:
+            with self.assertRaises(GameError):
+                s.command('disaster_batch', dict(ids=ids[:2]), rev)
+            self.assertEqual((first.call_count, second.call_count), (1, 1))
+        self.assertEqual((s.revision, s.export_save()), (rev, saved))
+
     def test_read_only_reuse_same_turn_two_decisions_stale_resubmit_and_load(self):
         r = opening()
         s = r.session

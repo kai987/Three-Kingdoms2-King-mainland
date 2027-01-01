@@ -167,6 +167,19 @@ class BrowserRuntimeTests(unittest.TestCase):
         self.assertEqual(openings.call_count, 1)
         self.assertEqual(list(runtime.session.catalogs), [self.identities[0]])
 
+    def test_disaster_batch_reaches_campaign_and_preserves_receipts_on_stale_retry(self):
+        from test_remake_disaster_response import opening, proposals
+        session = opening().session
+        self.runtime.session = session
+        ids = [i['id'] for i in proposals(session)[:2]]
+        order = dict(kind='disaster_batch', revision=session.revision, payload=dict(ids=ids))
+        status, view = self.request('/api/command', order)
+        self.assertEqual(status, 200, view.get('error'))
+        self.assertEqual(view['catalog']['command_books']['factions']['ma_teng']['used'], 2)
+        saved = session.export_save(compact=True)
+        self.assertEqual(self.request('/api/command', order)[0], 409)
+        self.assertEqual(session.export_save(compact=True), saved)
+
     def test_council_worker_order_once_and_compact_roundtrip(self):
         view = self.start()
         order = dict(kind='strategy', revision=view['revision'],

@@ -11,6 +11,19 @@
   if(new TextEncoder().encode(body).length>2*1024*1024)throw new Error('存档无效，当前进度未改变。');
   return body;
  }
- const api={loadBody};
+ // Only resume the exact player's requested AI turn. A battle can interrupt
+ // that turn before the calendar advances and must be returned to the player.
+ function aiCheckpoint(game,expected){
+  if(!expected||!game||!expected.player||expected.player==='observer'||game.player!==expected.player||
+     game.seed!==expected.seed||game.extension?.campaign_id!==expected.campaign||
+     !Number.isSafeInteger(expected.turn)||expected.turn<1)return null;
+  if(game.turn===expected.turn){
+   if(game.phase==='ai')return 'pending';
+   if(['battle','result','finished'].includes(game.phase))return 'done';
+  }
+  if(game.turn===expected.turn+1&&['city','arrivals','finished'].includes(game.phase))return 'done';
+  return null;
+ }
+ const api={loadBody,aiCheckpoint};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.SaveTransfer=api;
 })(typeof window==='object'?window:globalThis);

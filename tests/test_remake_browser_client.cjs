@@ -107,7 +107,53 @@ async function exerciseObserverRecovery({savedTurn=observerTurn,phase='city',mod
  reply(candidate,200,accepted);
  assert.equal((await read).status,200);
 }
+async function exerciseAIRecovery(phase,mode='ok'){
+ const e=fixture(),ai={turn:55,player:'yuan_shao',seed:2026,campaign:'guandu'};
+ const cmd={kind:'ai',payload:{turn:55},revision:45};
+ const settings={method:'POST',body:JSON.stringify(cmd),tk2ViewCache:'active',tk2AiTurn:ai};
+ const checkpoint={player:ai.player,seed:ai.seed,extension:{campaign_id:ai.campaign},phase,turn:phase==='arrivals'?56:55};
+ e.worker.respond(observerHello);
+ const result=e.window.fetch('/api/command',settings);
+ reply(e.worker,500,'{"error":"AI failure"}');
+ await waitFor(()=>e.worker.messages.length===2);
+ if(mode==='foreign')checkpoint.player='cao_cao';
+ if(mode==='different-save')checkpoint.extension.campaign_id='other';
+ reply(e.worker,200,JSON.stringify({state:checkpoint}));
+ if(['foreign','different-save'].includes(mode)){
+  assert.equal((await result).status,500);
+  assert.equal(e.workers.length,1);
+  assert(!e.worker.stopped);
+  return;
+ }
+ const replacement=await waitFor(()=>e.workers[1]);
+ replacement.respond(observerHello);
+ const load=await waitFor(()=>replacement.messages[0]);
+ assert.equal(load.path,'/api/load');
+ const outcome={...checkpoint,phase:'arrivals',turn:56};
+ reply(replacement,200,JSON.stringify({view:{revision:1,game:checkpoint}}));
+ if(phase==='ai'){
+  const retry=await waitFor(()=>replacement.messages[1]);
+  assert.deepEqual(JSON.parse(retry.body),{...cmd,revision:1});
+  if(mode==='twice')reply(replacement,500,'{}');
+  else reply(replacement,200,JSON.stringify({revision:2,game:mode==='stuck'?checkpoint:outcome}));
+ }
+ const response=await result;
+ assert.equal(replacement.messages.length,phase==='ai'?2:1);
+ assert.equal(e.workers.length,2);
+ assert.equal(e.requests.length,0);
+ if(mode==='ok'){
+  assert.equal(response.status,200);
+  const data=await response.json();
+  assert.deepEqual((data.view??data).game,phase==='ai'?outcome:checkpoint);
+  assert(e.worker.stopped&&!replacement.stopped);
+ }else{
+  assert.equal(response.status,500);
+  assert(replacement.stopped&&!e.worker.stopped);
+ }
+}
 (async()=>{
+ for(const phase of ['ai','battle','arrivals'])await exerciseAIRecovery(phase);
+ for(const mode of ['foreign','different-save','twice','stuck'])await exerciseAIRecovery('ai',mode);
  const versioned=fixture('/nested-game/',{workerHash:'a'.repeat(64)});
  assert.equal(new URL(versioned.worker.url).searchParams.get('v'),'a'.repeat(64),'the actual worker source version separates cached entry points');
  versioned.worker.respond({type:'ready',build_commit:'b'.repeat(40),shared_scenarios:true});
@@ -180,5 +226,5 @@ async function exerciseObserverRecovery({savedTurn=observerTurn,phase='city',mod
  assert.equal((await playerCommand).status,500);
  assert.equal(playerFailure.workers.length,1,'ordinary commands are not replayed');
  const isolated=fixture();assert.equal(isolated.worker.messages.length,0,'Each window owns a separate campaign Worker');
- console.log('Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and one safe observer recovery passed');
+ console.log('Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and guarded observer and player AI recovery passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});

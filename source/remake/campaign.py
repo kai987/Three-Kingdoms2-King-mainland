@@ -950,7 +950,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     else:
                         candidate = deepcopy(self.state)
                     self._supply_event_floor=candidate.extension['events']['next_id']
-                    methods = {'grain_policy': lambda state, data: grain_rotation.choose(self, state, data),
+                    from . import disaster_response
+                    methods = {'disaster_batch': lambda state, data: disaster_response.adopt(self, state, data),
+                               'grain_policy': lambda state, data: grain_rotation.choose(self, state, data),
                                'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,
                                'allocate': self._allocate, 'allocation_close':self._allocation_close,

@@ -530,7 +530,23 @@ async function request(path,body,{raw=false,text=false,refreshOnConflict=true}={
   settings.headers['X-TK2-Observer-View']=settings.tk2ViewCache;
  }
  if(path==='/api/command'&&body?.kind==='observe_turn')settings.tk2ObserverTurn=view.game.turn;
- const response=await fetch(path,settings);
+ if(path==='/api/command'&&body?.kind==='ai'&&view.game?.phase==='ai'&&body.payload?.turn===view.game.turn){
+  const {turn,player,seed,extension}=view.game;
+  settings.tk2AiTurn={turn,player,seed,campaign:extension?.campaign_id};
+ }
+ let response=await fetch(path,settings);
+ if(settings.tk2AiTurn&&response.status===500&&typeof GameBrowserEngine==='undefined'){
+  // Local HTTP sessions can be shared by tabs. A changed revision must never
+  // be resubmitted. If the command already committed, use the new view.
+  try{
+   const check=await fetch('/api/state',{cache:'no-store'});
+   if(check.ok){
+    const state=await check.clone().json(),stage=SaveTransfer.aiCheckpoint(state.game,settings.tk2AiTurn);
+    if(stage==='done'&&state.revision===body.revision+1)response=check;
+    if(stage==='pending'&&state.revision===body.revision)response=await fetch(path,settings);
+   }
+  }catch{ /* Preserve the original error if recovery is unavailable. */ }
+ }
  let value;
  try{
   if(text&&response.ok)return await response.text();
@@ -3453,26 +3469,63 @@ function showDisasterAdvice(){
     `${item.gold_min&&item.gold_min!==item.gold?item.gold_min+'–':''}${item.gold} 金`;
   const actor=item.payload.actor;
   return `<li data-advice-kind="${item.kind}" data-advice-city="${escapeHtml(item.city)}">
-   <div><strong>${escapeHtml(cityName(item.city))} · ${title}</strong><p>${reason}</p>
+   <div><strong id="advice-item-${index}">${escapeHtml(cityName(item.city))} · ${title}</strong><p>${reason}</p>
    <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small>${item.cost_basis?GameFacilities.disasterCost(item.cost_basis,GameI18n.locale):''}</div>
+   <label class="advice-pick"><input type="checkbox" data-advice-pick="${index}" aria-labelledby="advice-item-${index}"></label>
    <button type="button" data-adopt="${index}">${t(`採納 · ${item.books} 張命令書`,`採用・命令書 ${item.books} 枚`)}</button>
   </li>`;
  }).join('');
  const body=`<section class="disaster-advice"><div class="advice-heading">${portraitHtml(advice.civil,'roster')}
   <div><strong>民政官 ${escapeHtml(name(advice.civil))}</strong>
-  <p>${t(`尚有 ${advice.remaining} 張命令書。請逐案決定，確認後才扣除。`,`命令書は残り ${advice.remaining} 枚。提案ごとに確認後、消費します。`)}</p></div></div>
+  <p>${t(`尚有 ${advice.remaining} 張命令書。可勾選多項，確認採納後才扣除。`,`命令書は残り ${advice.remaining} 枚。複数選択できます。採用を確定すると消費します。`)}</p></div></div>
   <ol>${rows}</ol></section>`;
  const title=['救災提案','救災の提案'];
- const generation=openDialog(battlePlain(...title),body,`<button data-cancel>${t('暫緩決定','保留する')}</button>`);
+ const generation=openDialog(battlePlain(...title),body,`
+  <div class="advice-total" role="status"></div>
+  <button type="button" data-advice-all></button>
+  <button type="button" class="primary" data-advice-apply disabled>${t('採納所選','選択を採用')}</button>
+  <button data-cancel>${t('暫緩決定','保留する')}</button>`);
  if(generation===undefined)return;
  dialog.scrollTop=0;
+ const checks=[...dialog.querySelectorAll('[data-advice-pick]')];
+ const apply=dialog.querySelector('[data-advice-apply]'),all=dialog.querySelector('[data-advice-all]');
+ const total=dialog.querySelector('.advice-total');
+ const current=()=>view===snapshot&&generation===dialogGeneration&&dialog.open;
+ const selected=()=>checks.filter(c=>c.checked).map(c=>advice.items[Number(c.dataset.advicePick)]);
+ let sending=false;
+ function refresh(){
+  const items=selected(),n=items.length,books=items.reduce((sum,r)=>sum+r.books,0);
+  const extra=books-advice.remaining;
+  all.innerHTML=n===checks.length?t('取消全選','全解除'):t('全選','全選択');
+  total.innerHTML=t(`已選 ${n} 項 · 命令書 ${books}/${advice.remaining}`,`${n} 件選択 · 命令書 ${books}/${advice.remaining} 枚`)+
+   (extra>0?t(`（尚缺 ${extra} 張）`,`（${extra} 枚不足）`):'');
+  total.classList.toggle('over-budget',extra>0);
+  apply.disabled=sending||!n||extra>0;
+ }
+ all.onclick=()=>{
+  const value=checks.some(c=>!c.checked);
+  for(const c of checks)c.checked=value;
+  refresh();
+ };
+ for(const c of checks)c.onchange=refresh;
+ refresh();
  $('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>{
-  if(generation===dialogGeneration&&dialog.open)$('#dialog-title').textContent=battlePlain(...title);
+  if(current()){$('#dialog-title').textContent=battlePlain(...title);refresh();}
  }));
- dialog.querySelectorAll('[data-adopt]').forEach(button=>button.onclick=async()=>{
-  if(view!==snapshot||generation!==dialogGeneration||!dialog.open)return;
+ async function adopt(kind,payload){
+  if(!current()||sending||busy)return;
+  sending=true;
+  try{
+   const ok=await command(kind,payload);
+   if(generation!==dialogGeneration||!dialog.open)return;
+   if(ok){dialog.close();return;}
+   if($('#notice').classList.contains('error'))total.textContent=$('#notice').textContent;
+  }finally{sending=false;}
+ }
+ apply.onclick=()=>adopt('disaster_batch',{ids:selected().map(i=>i.id)});
+ dialog.querySelectorAll('[data-adopt]').forEach(button=>button.onclick=()=>{
   const item=advice.items[Number(button.dataset.adopt)];
-  if(await command(item.kind,item.payload)&&dialog.open&&generation===dialogGeneration)dialog.close();
+  return adopt(item.kind,item.payload);
  });
 }
 
