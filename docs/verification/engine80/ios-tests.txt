@@ -5,3 +5,8 @@
   Slow test file: [touch-chromium] › tests/browser_ui.spec.mjs (6.6m)
   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
   3 passed (6.7m)
+
+Focused facility replay with current view and revision checks
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:4334:1 › facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves (1.8m)
+
+  1 passed (1.8m)

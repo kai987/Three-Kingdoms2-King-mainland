@@ -52,6 +52,8 @@
 
 [打包紀錄](builds.json)中 new 為[修正前量測](pre-ios/)，ios 為此次重測。兩者僅戰役 Worker、版本標識及相依清單有變，原生程式、WASM、地圖程式與圖像一致。地圖與啟動量測沿用 new，不推算實體 iOS 效能。修正後重新量測前述三個瀏覽器設定的整旬時間，iPhone 這一組預期不會建立輔助 Worker。
 
+[修正後的第一次執行](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53164425583/job/164633639959)及[重試](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/53164425583/job/164639883197)中，兩項命令書檢查都通過。設施綜合檢查兩次超過 240 秒。第一次的 Playwright 記錄未見 SuspendError，已進入最後一次讀檔核對。六次設施查詢共用去 35,312 ms。保留全部操作、獨立存檔及限時，改用開局時的完整查詢核對介面報價，每次操作後使用新回傳的介面選人選城，檢查版本是否前進。[本機針對性重測](ios-tests.txt)另列。這一項只改驗收，不影響發布包。
+
 ## 反例與調整
 
 - 開發伺服器的原始場景驗收通過。靜態站的 WebKit 場景在[第一次](scenes-retry-input.json)和[重試](scenes-retry2.json)都未通過「同路徑只回報一次 response」的既有斷言。獨立對照[基準](atlas-control.json)和[候選](atlas-new.json)也都重現。兩次 atlas2 回應都經過 Service Worker，對照及候選的[伺服器紀錄](trace-atlas.txt)各只有一次 atlas2 GET，未見重複下載。原有斷言不變，另用 bash tools/engine80/scenes.sh 可在靜態站單獨重現。
@@ -71,7 +73,7 @@ bash tools/engine80/replay.sh
 bash tools/engine80/local.sh
 # Reproduce the three touch cases on the standard static build
 python3 -I -S -B game/build_web.py --output build/web
-node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs tests/browser_ui.spec.mjs:4334 tests/browser_ui.spec.mjs:4833 tests/browser_ui.spec.mjs:4897 --project=touch-chromium
+node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs tests/browser_ui.spec.mjs:4334 tests/browser_ui.spec.mjs:4846 tests/browser_ui.spec.mjs:4910 --project=touch-chromium
 ```
 
 [重放腳本](../../../tools/engine80/replay.sh)載入保存的兩個原版輸入。需從零產生時，在獨立基準工作副本用基準的原生庫、PYTHONHASHSEED=0 和基準 source，複製本輪的 inputs.py 及 options.json 至相同相對路徑，再分別執行 python3 tools/engine80/inputs.py 0 和 1。分批紀錄欄位依序是操作、批量、呼叫次數和累計奈秒，追蹤命令為 python3 tools/engine80/batches.py 4。開發中間資料與正式配對分開，所有配對須逐旬核對。
