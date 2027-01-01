@@ -1,0 +1,2942 @@
+{
+  "version": "156.0.8078.4",
+  "visits": [
+    {
+      "scene": 1,
+      "mode": "cold",
+      "origin": [
+        {
+          "file": "atlas1/winter/expanded.webp",
+          "status": 200,
+          "bytes": 344324,
+          "complete": true
+        },
+        {
+          "file": "atlas2/winter/expanded.webp",
+          "status": 200,
+          "bytes": 1318008,
+          "complete": true
+        },
+        {
+          "file": "atlas4/winter/expanded.webp",
+          "status": 200,
+          "bytes": 4405412,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-1.webp",
+          "status": 200,
+          "bytes": 92400,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-1.webp",
+          "status": 200,
+          "bytes": 101078,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-1.webp",
+          "status": 200,
+          "bytes": 87748,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-1.webp",
+          "status": 200,
+          "bytes": 119556,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-1.webp",
+          "status": 200,
+          "bytes": 92210,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-1.webp",
+          "status": 200,
+          "bytes": 124164,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-1.webp",
+          "status": 200,
+          "bytes": 129384,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-1.webp",
+          "status": 200,
+          "bytes": 66268,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-2.webp",
+          "status": 200,
+          "bytes": 127140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-2.webp",
+          "status": 200,
+          "bytes": 127726,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-2.webp",
+          "status": 200,
+          "bytes": 112024,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 131302,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-2.webp",
+          "status": 200,
+          "bytes": 65208,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 116528,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-3.webp",
+          "status": 200,
+          "bytes": 150630,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-2.webp",
+          "status": 200,
+          "bytes": 93108,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-2.webp",
+          "status": 200,
+          "bytes": 66828,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 140928,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-3.webp",
+          "status": 200,
+          "bytes": 146834,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-3.webp",
+          "status": 200,
+          "bytes": 141818,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-3.webp",
+          "status": 200,
+          "bytes": 51794,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-3.webp",
+          "status": 200,
+          "bytes": 69842,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 124956,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-3.webp",
+          "status": 200,
+          "bytes": 65200,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-4.webp",
+          "status": 200,
+          "bytes": 157834,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-4.webp",
+          "status": 200,
+          "bytes": 147940,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-4.webp",
+          "status": 200,
+          "bytes": 146226,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-4.webp",
+          "status": 200,
+          "bytes": 149286,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-4.webp",
+          "status": 200,
+          "bytes": 151140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-4.webp",
+          "status": 200,
+          "bytes": 60306,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-4.webp",
+          "status": 200,
+          "bytes": 40046,
+          "complete": true
+        },
+        {
+          "file": "d4/eqc-10-4.webp",
+          "status": 200,
+          "bytes": 35088,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-8-2.webp",
+          "status": 200,
+          "bytes": 132824,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 501758,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-5-2.webp",
+          "status": 200,
+          "bytes": 431508,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-5-3.webp",
+          "status": 200,
+          "bytes": 574882,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 440522,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 538732,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-8-3.webp",
+          "status": 200,
+          "bytes": 104422,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 487322,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 1704554,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 1945212,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 2106552,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 1901762,
+          "complete": true
+        }
+      ],
+      "rows": [
+        {
+          "z": 1,
+          "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 2,
+          "view": "-176.7804878048778 -55 2048.780487804878 1050",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 4,
+          "view": "538.8048780487806 207.5 1024.390243902439 525",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/eqc-10-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-4.webp"
+          ]
+        },
+        {
+          "z": 6,
+          "view": "709.5365853658536 295 682.9268292682926 350",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 10,
+          "view": "846.1219512195122 365 409.75609756097555 210",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 12,
+          "view": "880.2682926829268 382.5 341.4634146341463 175",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 14,
+          "view": "904.6585365853659 395 292.68292682926824 150",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 18,
+          "view": "937.178861788618 411.6666666666667 227.6422764227642 116.66666666666667",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 20,
+          "view": "948.5609756097562 417.5 204.87804878048777 105",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 22,
+          "view": "957.8736141906874 422.27272727272725 186.25277161862525 95.45454545454545",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 28,
+          "view": "977.829268292683 432.5 146.34146341463412 75",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 32,
+          "view": "986.9756097560976 437.1875 128.04878048780486 65.625",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 1,
+          "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+          "cities": 130,
+          "tiles": []
+        }
+      ],
+      "workerHits": 97,
+      "stored": [
+        [
+          "5b5c7487de8309019b5a30084b28d0e3f3a45b70e2cb3e5306d1e1a56480fc15",
+          344324
+        ],
+        [
+          "13f9e7a0661cac6b89ed1948f4307437b628ea35ecf3e143646d617c16f7faeb",
+          1318008
+        ],
+        [
+          "99e3e1dc3057b1e1b52e192f4710fdb8c247fbcb9747e0e6620e694a43c88f72",
+          4405412
+        ],
+        [
+          "23d9862115ff237a4c2b6c1480e5cab49039fbf2ffd9e76ab55cf9d3049016b7",
+          92400
+        ],
+        [
+          "f72fc612581e725439234ecf3e97a2c140e2d9c65a8e433d7ddf6cb076b447d4",
+          101078
+        ],
+        [
+          "89d3493e7de2e7a425ca7c7635999e667ca003ba87ca33214e7a9a09082cf795",
+          87748
+        ],
+        [
+          "06f55730ea79394d95c35fa8922dab57552adb8aa61d9281f4ae9a39272fb284",
+          119556
+        ],
+        [
+          "89110d3180116564d048b0c3b313c86f9fd0c629b20abbb11be79afacb1b656f",
+          92210
+        ],
+        [
+          "38d66ff7d8c94a35585be020463ea8f20ac0150a0f2428f20d4a58e49f2715d3",
+          124164
+        ],
+        [
+          "620daeff2639d098750189eff33c369d9aca939c5815fa6fffb844d17f70b687",
+          129384
+        ],
+        [
+          "1559fc4dba023fd22a7ec492fc5d53ad2fda0f23627b68a44922f9c1bb7b1112",
+          66268
+        ],
+        [
+          "087a74acd52cc1d2a884282ad44f3581b5c5d8011824ab90ee38fac5eef38c9e",
+          127140
+        ],
+        [
+          "dfe98959d7367d0e610742f2f04fc49a438d977c1db7d0561fd8bedab1fba179",
+          127726
+        ],
+        [
+          "4693a72e21bf1f98c34d1a8f31fcb00943850aad10e43ca56ce5113ac741a8ba",
+          112024
+        ],
+        [
+          "a7de2918bd7855cb5301998c8fa076cc21072620d2186b0c8ba0cd4db319578d",
+          131302
+        ],
+        [
+          "290539aa51254dde222754213e220ad7457413b76f3e3361b552de27b9a21b55",
+          65208
+        ],
+        [
+          "10f244e9f5aa46ff49404e76e3ce0b7b4915d2dad858230125d06816cfa1de2e",
+          116528
+        ],
+        [
+          "a01113612fe4183f5bc538b38b90342c1d0adca1b1f779213c5687e6513b6378",
+          150630
+        ],
+        [
+          "27ecc8daf2d492829e7d0674297f0997d90733827f8122c8df1952b0e375d87a",
+          93108
+        ],
+        [
+          "d453d23b4233ea4b94f1fcf0f5a571f4610b8466abb324f1ee682f174175cab1",
+          66828
+        ],
+        [
+          "0c853f30864383d7b5cbe8a361bd9edc92ff40cdbf8ae9639013f288a1058fbf",
+          140928
+        ],
+        [
+          "18dd69d50d069fe0add44265e271e192ad8f35d44a8c4ce3c5189b9223697837",
+          146834
+        ],
+        [
+          "89229e7c63e4221edde550ed1693fa756022d9eb97dc49af30b5cfc391e726a3",
+          141818
+        ],
+        [
+          "71fe667bdc1e5da2db2e990c2acc1185bf02c401dfba4fbe7ed7963a0babee80",
+          51794
+        ],
+        [
+          "91990b4cd0181093ccbc51c4f835040d98d57f6469ab10a1db5da76cf70511f0",
+          69842
+        ],
+        [
+          "6a5128c7bf0d0730f54d398834b23667f8d9c9540023228b9a48dfc11c81f712",
+          124956
+        ],
+        [
+          "9c0b41e8b699e2a4fab2aa50dc9a3228f9fd94d663fd6695c49638d2152eae75",
+          65200
+        ],
+        [
+          "5c13db47c54dc74136c05ef85d836aecd83ddf6173e0833ff1b0b180570d64d1",
+          157834
+        ],
+        [
+          "995477efc1533a8b20cecba558e897949f91f259cab10872d808853373629bb0",
+          147940
+        ],
+        [
+          "f27319a61e608073a0d406cc472e911c7ddb740aa61346b03ec8784cd4418b8c",
+          146226
+        ],
+        [
+          "ae3315b954cbb752a46362947335e1f22598f0e62a0668c333585691583078e1",
+          149286
+        ],
+        [
+          "fcfd7cb466f42bc1bcccb033f4d88726979ba73895ad3d34816f0b94abacb1fb",
+          151140
+        ],
+        [
+          "d6c53574a6e400060a427c2d50f9f0ae18d629837b2c15a4bd389f4d5551b752",
+          60306
+        ],
+        [
+          "f0d49f5ddd6f8b3559831916a05fe8f4e9040496e846e47df59f0aea0161bd81",
+          40046
+        ],
+        [
+          "fee081702d13e0eb89abf19f5186682093c69585b9cdf8ad5950db3b83dfeae0",
+          35088
+        ],
+        [
+          "6244dd27acdf47327fd89ec6e852eac934485896dca90e0133cd4f60719a7acf",
+          431508
+        ],
+        [
+          "f69caffb2d248e63c4f3b8c0f3c47be12d1cfdc019d5a2ebf4e5a09c5a4e9856",
+          574882
+        ],
+        [
+          "f674b635415bd24cce65e7a81282ba4b2ce0f17705f3c6c5741e3be2306d1924",
+          132824
+        ],
+        [
+          "04b49284cd8b6b94ee12ed0ad4a163c1201fa275c83b35e2dd2c609c73461358",
+          538732
+        ],
+        [
+          "c8e44b246045221db88394d984709caca0a86d1e664034f74e4d9a63fb88e63f",
+          501758
+        ],
+        [
+          "3594564ff592df591143c0aff4a33f686b2c2be1d32693b46095d0d037209176",
+          440522
+        ],
+        [
+          "8563986798bf8d641b8626509ab7f78d13bec33ecc1a0a61a7dd964d095f0fad",
+          104422
+        ],
+        [
+          "a6a724101c08038c2a3b9cac4fa37664ff510c017a6d2a30355b3a0a06143e51",
+          487322
+        ],
+        [
+          "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a",
+          2106552
+        ],
+        [
+          "8b85c2ffbbbeb5363887df181e5040b79afa3430d5bbff34a4bb2589156c5097",
+          1704554
+        ],
+        [
+          "92b8d87f3ba4eb1bd0ba236835dbcf844f0e72b2cd1958ae604539219a2b0c77",
+          1901762
+        ],
+        [
+          "f07675764d8344bfe3009697f4130771d24520de8d6e29e905082ffeaa3d0f37",
+          1945212
+        ]
+      ],
+      "bytes": 20370334
+    },
+    {
+      "scene": 1,
+      "mode": "warm",
+      "origin": [],
+      "rows": [
+        {
+          "z": 1,
+          "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 2,
+          "view": "-176.7804878048778 -55 2048.780487804878 1050",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 4,
+          "view": "538.8048780487806 207.5 1024.390243902439 525",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/eqc-10-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-4.webp"
+          ]
+        },
+        {
+          "z": 6,
+          "view": "709.5365853658536 295 682.9268292682926 350",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 10,
+          "view": "846.1219512195122 365 409.75609756097555 210",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 12,
+          "view": "880.2682926829268 382.5 341.4634146341463 175",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 14,
+          "view": "904.6585365853659 395 292.68292682926824 150",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 18,
+          "view": "937.178861788618 411.6666666666667 227.6422764227642 116.66666666666667",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 20,
+          "view": "948.5609756097562 417.5 204.87804878048777 105",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 22,
+          "view": "957.8736141906874 422.27272727272725 186.25277161862525 95.45454545454545",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 28,
+          "view": "977.829268292683 432.5 146.34146341463412 75",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 32,
+          "view": "986.9756097560976 437.1875 128.04878048780486 65.625",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "922.9512195121952 404.375 256.0975609756097 131.25",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 1,
+          "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+          "cities": 130,
+          "tiles": []
+        }
+      ],
+      "workerHits": 97,
+      "stored": [
+        [
+          "5b5c7487de8309019b5a30084b28d0e3f3a45b70e2cb3e5306d1e1a56480fc15",
+          344324
+        ],
+        [
+          "13f9e7a0661cac6b89ed1948f4307437b628ea35ecf3e143646d617c16f7faeb",
+          1318008
+        ],
+        [
+          "99e3e1dc3057b1e1b52e192f4710fdb8c247fbcb9747e0e6620e694a43c88f72",
+          4405412
+        ],
+        [
+          "23d9862115ff237a4c2b6c1480e5cab49039fbf2ffd9e76ab55cf9d3049016b7",
+          92400
+        ],
+        [
+          "f72fc612581e725439234ecf3e97a2c140e2d9c65a8e433d7ddf6cb076b447d4",
+          101078
+        ],
+        [
+          "89d3493e7de2e7a425ca7c7635999e667ca003ba87ca33214e7a9a09082cf795",
+          87748
+        ],
+        [
+          "06f55730ea79394d95c35fa8922dab57552adb8aa61d9281f4ae9a39272fb284",
+          119556
+        ],
+        [
+          "89110d3180116564d048b0c3b313c86f9fd0c629b20abbb11be79afacb1b656f",
+          92210
+        ],
+        [
+          "38d66ff7d8c94a35585be020463ea8f20ac0150a0f2428f20d4a58e49f2715d3",
+          124164
+        ],
+        [
+          "620daeff2639d098750189eff33c369d9aca939c5815fa6fffb844d17f70b687",
+          129384
+        ],
+        [
+          "1559fc4dba023fd22a7ec492fc5d53ad2fda0f23627b68a44922f9c1bb7b1112",
+          66268
+        ],
+        [
+          "087a74acd52cc1d2a884282ad44f3581b5c5d8011824ab90ee38fac5eef38c9e",
+          127140
+        ],
+        [
+          "dfe98959d7367d0e610742f2f04fc49a438d977c1db7d0561fd8bedab1fba179",
+          127726
+        ],
+        [
+          "4693a72e21bf1f98c34d1a8f31fcb00943850aad10e43ca56ce5113ac741a8ba",
+          112024
+        ],
+        [
+          "a7de2918bd7855cb5301998c8fa076cc21072620d2186b0c8ba0cd4db319578d",
+          131302
+        ],
+        [
+          "290539aa51254dde222754213e220ad7457413b76f3e3361b552de27b9a21b55",
+          65208
+        ],
+        [
+          "10f244e9f5aa46ff49404e76e3ce0b7b4915d2dad858230125d06816cfa1de2e",
+          116528
+        ],
+        [
+          "a01113612fe4183f5bc538b38b90342c1d0adca1b1f779213c5687e6513b6378",
+          150630
+        ],
+        [
+          "27ecc8daf2d492829e7d0674297f0997d90733827f8122c8df1952b0e375d87a",
+          93108
+        ],
+        [
+          "d453d23b4233ea4b94f1fcf0f5a571f4610b8466abb324f1ee682f174175cab1",
+          66828
+        ],
+        [
+          "0c853f30864383d7b5cbe8a361bd9edc92ff40cdbf8ae9639013f288a1058fbf",
+          140928
+        ],
+        [
+          "18dd69d50d069fe0add44265e271e192ad8f35d44a8c4ce3c5189b9223697837",
+          146834
+        ],
+        [
+          "89229e7c63e4221edde550ed1693fa756022d9eb97dc49af30b5cfc391e726a3",
+          141818
+        ],
+        [
+          "71fe667bdc1e5da2db2e990c2acc1185bf02c401dfba4fbe7ed7963a0babee80",
+          51794
+        ],
+        [
+          "91990b4cd0181093ccbc51c4f835040d98d57f6469ab10a1db5da76cf70511f0",
+          69842
+        ],
+        [
+          "6a5128c7bf0d0730f54d398834b23667f8d9c9540023228b9a48dfc11c81f712",
+          124956
+        ],
+        [
+          "9c0b41e8b699e2a4fab2aa50dc9a3228f9fd94d663fd6695c49638d2152eae75",
+          65200
+        ],
+        [
+          "5c13db47c54dc74136c05ef85d836aecd83ddf6173e0833ff1b0b180570d64d1",
+          157834
+        ],
+        [
+          "995477efc1533a8b20cecba558e897949f91f259cab10872d808853373629bb0",
+          147940
+        ],
+        [
+          "f27319a61e608073a0d406cc472e911c7ddb740aa61346b03ec8784cd4418b8c",
+          146226
+        ],
+        [
+          "ae3315b954cbb752a46362947335e1f22598f0e62a0668c333585691583078e1",
+          149286
+        ],
+        [
+          "fcfd7cb466f42bc1bcccb033f4d88726979ba73895ad3d34816f0b94abacb1fb",
+          151140
+        ],
+        [
+          "d6c53574a6e400060a427c2d50f9f0ae18d629837b2c15a4bd389f4d5551b752",
+          60306
+        ],
+        [
+          "f0d49f5ddd6f8b3559831916a05fe8f4e9040496e846e47df59f0aea0161bd81",
+          40046
+        ],
+        [
+          "fee081702d13e0eb89abf19f5186682093c69585b9cdf8ad5950db3b83dfeae0",
+          35088
+        ],
+        [
+          "6244dd27acdf47327fd89ec6e852eac934485896dca90e0133cd4f60719a7acf",
+          431508
+        ],
+        [
+          "f69caffb2d248e63c4f3b8c0f3c47be12d1cfdc019d5a2ebf4e5a09c5a4e9856",
+          574882
+        ],
+        [
+          "f674b635415bd24cce65e7a81282ba4b2ce0f17705f3c6c5741e3be2306d1924",
+          132824
+        ],
+        [
+          "04b49284cd8b6b94ee12ed0ad4a163c1201fa275c83b35e2dd2c609c73461358",
+          538732
+        ],
+        [
+          "c8e44b246045221db88394d984709caca0a86d1e664034f74e4d9a63fb88e63f",
+          501758
+        ],
+        [
+          "3594564ff592df591143c0aff4a33f686b2c2be1d32693b46095d0d037209176",
+          440522
+        ],
+        [
+          "8563986798bf8d641b8626509ab7f78d13bec33ecc1a0a61a7dd964d095f0fad",
+          104422
+        ],
+        [
+          "a6a724101c08038c2a3b9cac4fa37664ff510c017a6d2a30355b3a0a06143e51",
+          487322
+        ],
+        [
+          "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a",
+          2106552
+        ],
+        [
+          "8b85c2ffbbbeb5363887df181e5040b79afa3430d5bbff34a4bb2589156c5097",
+          1704554
+        ],
+        [
+          "92b8d87f3ba4eb1bd0ba236835dbcf844f0e72b2cd1958ae604539219a2b0c77",
+          1901762
+        ],
+        [
+          "f07675764d8344bfe3009697f4130771d24520de8d6e29e905082ffeaa3d0f37",
+          1945212
+        ]
+      ],
+      "bytes": 0
+    },
+    {
+      "scene": 6,
+      "mode": "cold",
+      "origin": [
+        {
+          "file": "atlas1/winter/expanded.webp",
+          "status": 200,
+          "bytes": 344324,
+          "complete": true
+        },
+        {
+          "file": "atlas2/winter/expanded.webp",
+          "status": 200,
+          "bytes": 1318008,
+          "complete": true
+        },
+        {
+          "file": "atlas4/winter/expanded.webp",
+          "status": 200,
+          "bytes": 4405412,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4--1.webp",
+          "status": 200,
+          "bytes": 137558,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6--1.webp",
+          "status": 200,
+          "bytes": 146894,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5--1.webp",
+          "status": 200,
+          "bytes": 138146,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8--1.webp",
+          "status": 200,
+          "bytes": 157702,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-0.webp",
+          "status": 200,
+          "bytes": 117472,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7--1.webp",
+          "status": 200,
+          "bytes": 133304,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-0.webp",
+          "status": 200,
+          "bytes": 113432,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-0.webp",
+          "status": 200,
+          "bytes": 92712,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-0.webp",
+          "status": 200,
+          "bytes": 111780,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-1.webp",
+          "status": 200,
+          "bytes": 92400,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-1.webp",
+          "status": 200,
+          "bytes": 87748,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-0.webp",
+          "status": 200,
+          "bytes": 117142,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-1.webp",
+          "status": 200,
+          "bytes": 92210,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-1.webp",
+          "status": 200,
+          "bytes": 119556,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-1.webp",
+          "status": 200,
+          "bytes": 124164,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-2.webp",
+          "status": 200,
+          "bytes": 127140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 131302,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-2.webp",
+          "status": 200,
+          "bytes": 112024,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 116528,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-2.webp",
+          "status": 200,
+          "bytes": 65208,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-3.webp",
+          "status": 200,
+          "bytes": 141818,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 140928,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-3.webp",
+          "status": 200,
+          "bytes": 146834,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 124956,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-4.webp",
+          "status": 200,
+          "bytes": 147940,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-3.webp",
+          "status": 200,
+          "bytes": 51794,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-4.webp",
+          "status": 200,
+          "bytes": 146226,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-4.webp",
+          "status": 200,
+          "bytes": 149286,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-4.webp",
+          "status": 200,
+          "bytes": 151140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-4.webp",
+          "status": 200,
+          "bytes": 60306,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-5.webp",
+          "status": 200,
+          "bytes": 152032,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-5.webp",
+          "status": 200,
+          "bytes": 157360,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-5.webp",
+          "status": 200,
+          "bytes": 117688,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-5.webp",
+          "status": 200,
+          "bytes": 78198,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-5.webp",
+          "status": 200,
+          "bytes": 54300,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-6.webp",
+          "status": 200,
+          "bytes": 134472,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-6.webp",
+          "status": 200,
+          "bytes": 123994,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-6.webp",
+          "status": 200,
+          "bytes": 56748,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-6.webp",
+          "status": 200,
+          "bytes": 66486,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-6.webp",
+          "status": 200,
+          "bytes": 36192,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 501758,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 440522,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 538732,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 487322,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-7-1.webp",
+          "status": 200,
+          "bytes": 253976,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-6-1.webp",
+          "status": 200,
+          "bytes": 187826,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-6-4.webp",
+          "status": 200,
+          "bytes": 585616,
+          "complete": true
+        },
+        {
+          "file": "mid/winter/eqc-7-4.webp",
+          "status": 200,
+          "bytes": 585372,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 1945212,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 2106552,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 770110,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 871708,
+          "complete": true
+        }
+      ],
+      "rows": [
+        {
+          "z": 1,
+          "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 2,
+          "view": "505 -300 1092 2054.9454545454546",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 4,
+          "view": "778 -43.73636363636365 546 1027.4727272727273",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-6.webp"
+          ]
+        },
+        {
+          "z": 6,
+          "view": "869 127.5090909090909 364 684.9818181818182",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-5.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "914.5 213.13181818181818 273 513.7363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 10,
+          "view": "941.8 264.50545454545454 218.4 410.9890909090909",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 12,
+          "view": "960 298.75454545454545 182 342.4909090909091",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 14,
+          "view": "973 323.21818181818185 156 293.56363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 18,
+          "view": "990.3333333333334 355.8363636363636 121.33333333333333 228.32727272727274",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 20,
+          "view": "996.4 367.25272727272727 109.2 205.49454545454546",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 22,
+          "view": "1001.3636363636364 376.59338842975205 99.27272727272727 186.81322314049586",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "1005.5 384.3772727272727 91 171.24545454545455",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 28,
+          "view": "1012 396.6090909090909 78 146.78181818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 32,
+          "view": "1016.875 405.7829545454546 68.25 128.4340909090909",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "1005.5 384.3772727272727 91 171.24545454545455",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "914.5 213.13181818181818 273 513.7363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 1,
+          "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+          "cities": 130,
+          "tiles": []
+        }
+      ],
+      "workerHits": 117,
+      "stored": [
+        [
+          "5b5c7487de8309019b5a30084b28d0e3f3a45b70e2cb3e5306d1e1a56480fc15",
+          344324
+        ],
+        [
+          "13f9e7a0661cac6b89ed1948f4307437b628ea35ecf3e143646d617c16f7faeb",
+          1318008
+        ],
+        [
+          "99e3e1dc3057b1e1b52e192f4710fdb8c247fbcb9747e0e6620e694a43c88f72",
+          4405412
+        ],
+        [
+          "b96e978726ce39cfcee1bcd746554718fdec378e0fe31d7ad1e453c0bc19cabd",
+          157702
+        ],
+        [
+          "96db31d6e4ef42d60c045234e5d657b40b4ce83a9e682fe2ccf2bae8d305a5cb",
+          117472
+        ],
+        [
+          "4b7e653142f6e2a237532568e4d5c7d150fccfe39e6d9542b1765021f480971c",
+          133304
+        ],
+        [
+          "ad989eb35df77c8b2dccaf93ee62ccb5aa52b144f28dba69b77d89e9a5a6039c",
+          137558
+        ],
+        [
+          "4add415245bb32a8d24376bace6e1041c0ef6e83381f7740e4e49bb562145544",
+          146894
+        ],
+        [
+          "e13297f8d7bdbdd7bd866b5dacb5598d081428756158491c74dcd916caf70b1b",
+          138146
+        ],
+        [
+          "ca53fc8674f5a0d7386bbdfb2558ee4d25749b5da6a391af96c162456d25b86e",
+          113432
+        ],
+        [
+          "5d99e525cdaba301f8cb53ffc4c5ab5873924647e137d59ba1a589139e3942f3",
+          92712
+        ],
+        [
+          "1a93c3cc04902bbf63aa5ae5cbe206d5a0e856d8cf15ffb7ecf593d1d52e3234",
+          111780
+        ],
+        [
+          "23d9862115ff237a4c2b6c1480e5cab49039fbf2ffd9e76ab55cf9d3049016b7",
+          92400
+        ],
+        [
+          "89d3493e7de2e7a425ca7c7635999e667ca003ba87ca33214e7a9a09082cf795",
+          87748
+        ],
+        [
+          "6a1f567cc245b0c64408990c5868deedcc337601a2c32d6d09af17021c6314ee",
+          117142
+        ],
+        [
+          "89110d3180116564d048b0c3b313c86f9fd0c629b20abbb11be79afacb1b656f",
+          92210
+        ],
+        [
+          "06f55730ea79394d95c35fa8922dab57552adb8aa61d9281f4ae9a39272fb284",
+          119556
+        ],
+        [
+          "38d66ff7d8c94a35585be020463ea8f20ac0150a0f2428f20d4a58e49f2715d3",
+          124164
+        ],
+        [
+          "087a74acd52cc1d2a884282ad44f3581b5c5d8011824ab90ee38fac5eef38c9e",
+          127140
+        ],
+        [
+          "a7de2918bd7855cb5301998c8fa076cc21072620d2186b0c8ba0cd4db319578d",
+          131302
+        ],
+        [
+          "4693a72e21bf1f98c34d1a8f31fcb00943850aad10e43ca56ce5113ac741a8ba",
+          112024
+        ],
+        [
+          "10f244e9f5aa46ff49404e76e3ce0b7b4915d2dad858230125d06816cfa1de2e",
+          116528
+        ],
+        [
+          "290539aa51254dde222754213e220ad7457413b76f3e3361b552de27b9a21b55",
+          65208
+        ],
+        [
+          "89229e7c63e4221edde550ed1693fa756022d9eb97dc49af30b5cfc391e726a3",
+          141818
+        ],
+        [
+          "0c853f30864383d7b5cbe8a361bd9edc92ff40cdbf8ae9639013f288a1058fbf",
+          140928
+        ],
+        [
+          "18dd69d50d069fe0add44265e271e192ad8f35d44a8c4ce3c5189b9223697837",
+          146834
+        ],
+        [
+          "6a5128c7bf0d0730f54d398834b23667f8d9c9540023228b9a48dfc11c81f712",
+          124956
+        ],
+        [
+          "995477efc1533a8b20cecba558e897949f91f259cab10872d808853373629bb0",
+          147940
+        ],
+        [
+          "71fe667bdc1e5da2db2e990c2acc1185bf02c401dfba4fbe7ed7963a0babee80",
+          51794
+        ],
+        [
+          "f27319a61e608073a0d406cc472e911c7ddb740aa61346b03ec8784cd4418b8c",
+          146226
+        ],
+        [
+          "ae3315b954cbb752a46362947335e1f22598f0e62a0668c333585691583078e1",
+          149286
+        ],
+        [
+          "fcfd7cb466f42bc1bcccb033f4d88726979ba73895ad3d34816f0b94abacb1fb",
+          151140
+        ],
+        [
+          "d6c53574a6e400060a427c2d50f9f0ae18d629837b2c15a4bd389f4d5551b752",
+          60306
+        ],
+        [
+          "7faaad030402d74087ef0de39c5e73c44860331499f437ddd921e30e438aee9f",
+          152032
+        ],
+        [
+          "d2be097d504242897b1ab189e9d9a51af93bc7fd312bed46d188fe832b4756e3",
+          157360
+        ],
+        [
+          "b02e0af49c921592cfab3139720fbc2f3929dbb6365095c5cc60a9776da68eb3",
+          117688
+        ],
+        [
+          "21bda472cd0aaa206694b32cf26b6590a27b8c85b586909e0692246892a690ec",
+          78198
+        ],
+        [
+          "82bd940e6bd8efd7326dd582a7ff9f21ab3089004e3391f85850bb339775eed3",
+          54300
+        ],
+        [
+          "3e8d2c3fc48b035719e0e64535c0c2e24856d1fd4adc62ae4e0a68e6d9486c02",
+          134472
+        ],
+        [
+          "0de80f8657363b7a885eab059b6cbbb04b5c31688069ec0e6205e972fcbd3c7a",
+          123994
+        ],
+        [
+          "8396db3324879bc31d17aac0cf09a274a95498323341819d50bb298c9a01cd0f",
+          56748
+        ],
+        [
+          "25b1692042902a843bd6f58fc16d0c4992694d9fd5fabe205a786a0bc3503f57",
+          66486
+        ],
+        [
+          "2ea0cfee21158ac1bbfa7b2705bd00ebcb33f1ed4c9ad190ddcc5c6137c54480",
+          36192
+        ],
+        [
+          "3594564ff592df591143c0aff4a33f686b2c2be1d32693b46095d0d037209176",
+          440522
+        ],
+        [
+          "c8e44b246045221db88394d984709caca0a86d1e664034f74e4d9a63fb88e63f",
+          501758
+        ],
+        [
+          "04b49284cd8b6b94ee12ed0ad4a163c1201fa275c83b35e2dd2c609c73461358",
+          538732
+        ],
+        [
+          "a6a724101c08038c2a3b9cac4fa37664ff510c017a6d2a30355b3a0a06143e51",
+          487322
+        ],
+        [
+          "86fb232399d87700b21e42575e32eb83f5c555b1977ec8ae53b7cdd7bde1a049",
+          253976
+        ],
+        [
+          "0f73446eb2afceb2d5617789feee5d8efb1ea10e81379a32d94ede2d3b8b97ab",
+          187826
+        ],
+        [
+          "d60be1b5653194562b1d07f1736e55ca2120d11e203e6aa775327f916c11617a",
+          585616
+        ],
+        [
+          "2c787c76217be9a7799d6913b8d0b276f50a79483c3bacb2334aee8c4949b677",
+          585372
+        ],
+        [
+          "e122d3049505a6b40bf9833f65e4cc136104bb74296ccaf94fe29f9e801b4375",
+          871708
+        ],
+        [
+          "041c99e85293d17222c5b86e4913df16eb8fbdd5a7410f3ec44afce1e0f3c8e5",
+          770110
+        ],
+        [
+          "f07675764d8344bfe3009697f4130771d24520de8d6e29e905082ffeaa3d0f37",
+          1945212
+        ],
+        [
+          "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a",
+          2106552
+        ]
+      ],
+      "bytes": 19915570
+    },
+    {
+      "scene": 6,
+      "mode": "warm",
+      "origin": [],
+      "rows": [
+        {
+          "z": 1,
+          "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 2,
+          "view": "505 -300 1092 2054.9454545454546",
+          "cities": 130,
+          "tiles": []
+        },
+        {
+          "z": 4,
+          "view": "778 -43.73636363636365 546 1027.4727272727273",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-6.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8--1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-6.webp"
+          ]
+        },
+        {
+          "z": 6,
+          "view": "869 127.5090909090909 364 684.9818181818182",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-5.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-0.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-5.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "914.5 213.13181818181818 273 513.7363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 10,
+          "view": "941.8 264.50545454545454 218.4 410.9890909090909",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 12,
+          "view": "960 298.75454545454545 182 342.4909090909091",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 14,
+          "view": "973 323.21818181818185 156 293.56363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 18,
+          "view": "990.3333333333334 355.8363636363636 121.33333333333333 228.32727272727274",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 20,
+          "view": "996.4 367.25272727272727 109.2 205.49454545454546",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 22,
+          "view": "1001.3636363636364 376.59338842975205 99.27272727272727 186.81322314049586",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "1005.5 384.3772727272727 91 171.24545454545455",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 28,
+          "view": "1012 396.6090909090909 78 146.78181818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 32,
+          "view": "1016.875 405.7829545454546 68.25 128.4340909090909",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "1005.5 384.3772727272727 91 171.24545454545455",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp"
+          ]
+        },
+        {
+          "z": 16,
+          "view": "982.75 341.5659090909091 136.5 256.8681818181818",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/mid/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "914.5 213.13181818181818 273 513.7363636363636",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp"
+          ]
+        },
+        {
+          "z": 1,
+          "view": "-312 -1304.9454545454546 2184 4109.890909090909",
+          "cities": 130,
+          "tiles": []
+        }
+      ],
+      "workerHits": 117,
+      "stored": [
+        [
+          "5b5c7487de8309019b5a30084b28d0e3f3a45b70e2cb3e5306d1e1a56480fc15",
+          344324
+        ],
+        [
+          "13f9e7a0661cac6b89ed1948f4307437b628ea35ecf3e143646d617c16f7faeb",
+          1318008
+        ],
+        [
+          "99e3e1dc3057b1e1b52e192f4710fdb8c247fbcb9747e0e6620e694a43c88f72",
+          4405412
+        ],
+        [
+          "b96e978726ce39cfcee1bcd746554718fdec378e0fe31d7ad1e453c0bc19cabd",
+          157702
+        ],
+        [
+          "96db31d6e4ef42d60c045234e5d657b40b4ce83a9e682fe2ccf2bae8d305a5cb",
+          117472
+        ],
+        [
+          "4b7e653142f6e2a237532568e4d5c7d150fccfe39e6d9542b1765021f480971c",
+          133304
+        ],
+        [
+          "ad989eb35df77c8b2dccaf93ee62ccb5aa52b144f28dba69b77d89e9a5a6039c",
+          137558
+        ],
+        [
+          "4add415245bb32a8d24376bace6e1041c0ef6e83381f7740e4e49bb562145544",
+          146894
+        ],
+        [
+          "e13297f8d7bdbdd7bd866b5dacb5598d081428756158491c74dcd916caf70b1b",
+          138146
+        ],
+        [
+          "ca53fc8674f5a0d7386bbdfb2558ee4d25749b5da6a391af96c162456d25b86e",
+          113432
+        ],
+        [
+          "5d99e525cdaba301f8cb53ffc4c5ab5873924647e137d59ba1a589139e3942f3",
+          92712
+        ],
+        [
+          "1a93c3cc04902bbf63aa5ae5cbe206d5a0e856d8cf15ffb7ecf593d1d52e3234",
+          111780
+        ],
+        [
+          "23d9862115ff237a4c2b6c1480e5cab49039fbf2ffd9e76ab55cf9d3049016b7",
+          92400
+        ],
+        [
+          "89d3493e7de2e7a425ca7c7635999e667ca003ba87ca33214e7a9a09082cf795",
+          87748
+        ],
+        [
+          "6a1f567cc245b0c64408990c5868deedcc337601a2c32d6d09af17021c6314ee",
+          117142
+        ],
+        [
+          "89110d3180116564d048b0c3b313c86f9fd0c629b20abbb11be79afacb1b656f",
+          92210
+        ],
+        [
+          "06f55730ea79394d95c35fa8922dab57552adb8aa61d9281f4ae9a39272fb284",
+          119556
+        ],
+        [
+          "38d66ff7d8c94a35585be020463ea8f20ac0150a0f2428f20d4a58e49f2715d3",
+          124164
+        ],
+        [
+          "087a74acd52cc1d2a884282ad44f3581b5c5d8011824ab90ee38fac5eef38c9e",
+          127140
+        ],
+        [
+          "a7de2918bd7855cb5301998c8fa076cc21072620d2186b0c8ba0cd4db319578d",
+          131302
+        ],
+        [
+          "4693a72e21bf1f98c34d1a8f31fcb00943850aad10e43ca56ce5113ac741a8ba",
+          112024
+        ],
+        [
+          "10f244e9f5aa46ff49404e76e3ce0b7b4915d2dad858230125d06816cfa1de2e",
+          116528
+        ],
+        [
+          "290539aa51254dde222754213e220ad7457413b76f3e3361b552de27b9a21b55",
+          65208
+        ],
+        [
+          "89229e7c63e4221edde550ed1693fa756022d9eb97dc49af30b5cfc391e726a3",
+          141818
+        ],
+        [
+          "0c853f30864383d7b5cbe8a361bd9edc92ff40cdbf8ae9639013f288a1058fbf",
+          140928
+        ],
+        [
+          "18dd69d50d069fe0add44265e271e192ad8f35d44a8c4ce3c5189b9223697837",
+          146834
+        ],
+        [
+          "6a5128c7bf0d0730f54d398834b23667f8d9c9540023228b9a48dfc11c81f712",
+          124956
+        ],
+        [
+          "995477efc1533a8b20cecba558e897949f91f259cab10872d808853373629bb0",
+          147940
+        ],
+        [
+          "71fe667bdc1e5da2db2e990c2acc1185bf02c401dfba4fbe7ed7963a0babee80",
+          51794
+        ],
+        [
+          "f27319a61e608073a0d406cc472e911c7ddb740aa61346b03ec8784cd4418b8c",
+          146226
+        ],
+        [
+          "ae3315b954cbb752a46362947335e1f22598f0e62a0668c333585691583078e1",
+          149286
+        ],
+        [
+          "fcfd7cb466f42bc1bcccb033f4d88726979ba73895ad3d34816f0b94abacb1fb",
+          151140
+        ],
+        [
+          "d6c53574a6e400060a427c2d50f9f0ae18d629837b2c15a4bd389f4d5551b752",
+          60306
+        ],
+        [
+          "7faaad030402d74087ef0de39c5e73c44860331499f437ddd921e30e438aee9f",
+          152032
+        ],
+        [
+          "d2be097d504242897b1ab189e9d9a51af93bc7fd312bed46d188fe832b4756e3",
+          157360
+        ],
+        [
+          "b02e0af49c921592cfab3139720fbc2f3929dbb6365095c5cc60a9776da68eb3",
+          117688
+        ],
+        [
+          "21bda472cd0aaa206694b32cf26b6590a27b8c85b586909e0692246892a690ec",
+          78198
+        ],
+        [
+          "82bd940e6bd8efd7326dd582a7ff9f21ab3089004e3391f85850bb339775eed3",
+          54300
+        ],
+        [
+          "3e8d2c3fc48b035719e0e64535c0c2e24856d1fd4adc62ae4e0a68e6d9486c02",
+          134472
+        ],
+        [
+          "0de80f8657363b7a885eab059b6cbbb04b5c31688069ec0e6205e972fcbd3c7a",
+          123994
+        ],
+        [
+          "8396db3324879bc31d17aac0cf09a274a95498323341819d50bb298c9a01cd0f",
+          56748
+        ],
+        [
+          "25b1692042902a843bd6f58fc16d0c4992694d9fd5fabe205a786a0bc3503f57",
+          66486
+        ],
+        [
+          "2ea0cfee21158ac1bbfa7b2705bd00ebcb33f1ed4c9ad190ddcc5c6137c54480",
+          36192
+        ],
+        [
+          "3594564ff592df591143c0aff4a33f686b2c2be1d32693b46095d0d037209176",
+          440522
+        ],
+        [
+          "c8e44b246045221db88394d984709caca0a86d1e664034f74e4d9a63fb88e63f",
+          501758
+        ],
+        [
+          "04b49284cd8b6b94ee12ed0ad4a163c1201fa275c83b35e2dd2c609c73461358",
+          538732
+        ],
+        [
+          "a6a724101c08038c2a3b9cac4fa37664ff510c017a6d2a30355b3a0a06143e51",
+          487322
+        ],
+        [
+          "86fb232399d87700b21e42575e32eb83f5c555b1977ec8ae53b7cdd7bde1a049",
+          253976
+        ],
+        [
+          "0f73446eb2afceb2d5617789feee5d8efb1ea10e81379a32d94ede2d3b8b97ab",
+          187826
+        ],
+        [
+          "d60be1b5653194562b1d07f1736e55ca2120d11e203e6aa775327f916c11617a",
+          585616
+        ],
+        [
+          "2c787c76217be9a7799d6913b8d0b276f50a79483c3bacb2334aee8c4949b677",
+          585372
+        ],
+        [
+          "e122d3049505a6b40bf9833f65e4cc136104bb74296ccaf94fe29f9e801b4375",
+          871708
+        ],
+        [
+          "041c99e85293d17222c5b86e4913df16eb8fbdd5a7410f3ec44afce1e0f3c8e5",
+          770110
+        ],
+        [
+          "f07675764d8344bfe3009697f4130771d24520de8d6e29e905082ffeaa3d0f37",
+          1945212
+        ],
+        [
+          "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a",
+          2106552
+        ]
+      ],
+      "bytes": 0
+    },
+    {
+      "scene": 1,
+      "mode": "disabled",
+      "origin": [
+        {
+          "file": "atlas2/winter/expanded.webp",
+          "status": 200,
+          "bytes": 1318008,
+          "complete": true
+        },
+        {
+          "file": "atlas1/winter/expanded.webp",
+          "status": 200,
+          "bytes": 344324,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-1.webp",
+          "status": 200,
+          "bytes": 101078,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-1.webp",
+          "status": 200,
+          "bytes": 92400,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-1.webp",
+          "status": 200,
+          "bytes": 87748,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-1.webp",
+          "status": 200,
+          "bytes": 92210,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-1.webp",
+          "status": 200,
+          "bytes": 124164,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-1.webp",
+          "status": 200,
+          "bytes": 129384,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-1.webp",
+          "status": 200,
+          "bytes": 119556,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-1.webp",
+          "status": 200,
+          "bytes": 66268,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-2.webp",
+          "status": 200,
+          "bytes": 127726,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-2.webp",
+          "status": 200,
+          "bytes": 127140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-2.webp",
+          "status": 200,
+          "bytes": 112024,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 116528,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 131302,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-2.webp",
+          "status": 200,
+          "bytes": 65208,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-2.webp",
+          "status": 200,
+          "bytes": 93108,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-2.webp",
+          "status": 200,
+          "bytes": 66828,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-3.webp",
+          "status": 200,
+          "bytes": 150630,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-3.webp",
+          "status": 200,
+          "bytes": 141818,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-3.webp",
+          "status": 200,
+          "bytes": 146834,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 140928,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 124956,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-3.webp",
+          "status": 200,
+          "bytes": 51794,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-3.webp",
+          "status": 200,
+          "bytes": 69842,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-10-3.webp",
+          "status": 200,
+          "bytes": 65200,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-3-4.webp",
+          "status": 200,
+          "bytes": 157834,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-4-4.webp",
+          "status": 200,
+          "bytes": 147940,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-7-4.webp",
+          "status": 200,
+          "bytes": 151140,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-5-4.webp",
+          "status": 200,
+          "bytes": 146226,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-6-4.webp",
+          "status": 200,
+          "bytes": 149286,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-8-4.webp",
+          "status": 200,
+          "bytes": 60306,
+          "complete": true
+        },
+        {
+          "file": "d4/winter/eqc-9-4.webp",
+          "status": 200,
+          "bytes": 40046,
+          "complete": true
+        },
+        {
+          "file": "d4/eqc-10-4.webp",
+          "status": 200,
+          "bytes": 35088,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-5-2.webp",
+          "status": 200,
+          "bytes": 227458,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 239160,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 269908,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-5-3.webp",
+          "status": 200,
+          "bytes": 313168,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 264764,
+          "complete": true
+        },
+        {
+          "file": "d6/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 295026,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 770110,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 871708,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 916328,
+          "complete": true
+        },
+        {
+          "file": "d12/winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 983200,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-7-2.webp",
+          "status": 200,
+          "bytes": 1704554,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-2.webp",
+          "status": 200,
+          "bytes": 1945212,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-6-3.webp",
+          "status": 200,
+          "bytes": 2106552,
+          "complete": true
+        },
+        {
+          "file": "winter/eqc-7-3.webp",
+          "status": 200,
+          "bytes": 1901762,
+          "complete": true
+        }
+      ],
+      "rows": [
+        {
+          "z": 4,
+          "view": "538.8048780487806 207.5 1024.390243902439 525",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/eqc-10-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-10-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-3-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-4-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-1.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-9-4.webp"
+          ]
+        },
+        {
+          "z": 8,
+          "view": "794.9024390243903 338.75 512.1951219512194 262.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-5-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-6-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-7-4.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d4/winter/eqc-8-4.webp"
+          ]
+        },
+        {
+          "z": 12,
+          "view": "880.2682926829268 382.5 341.4634146341463 175",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-5-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-5-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d6/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 24,
+          "view": "965.6341463414634 426.25 170.73170731707316 87.5",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/d12/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 32,
+          "view": "986.9756097560976 437.1875 128.04878048780486 65.625",
+          "cities": 130,
+          "tiles": [
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-6-3.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-2.webp",
+            "/Three-Kingdoms2-King-mainland/assets/map-426/winter/eqc-7-3.webp"
+          ]
+        },
+        {
+          "z": 1,
+          "view": "-1268.7804878048778 -300 4097.560975609756 2100",
+          "cities": 130,
+          "tiles": []
+        }
+      ],
+      "workerHits": 0,
+      "stored": [],
+      "bytes": 17903782
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,2 @@
+Isolate WebGL eviction only, against the first candidate. Retain the same decoded byte limit.
+Compare tools/lod70/settle.cjs with 18992 (candidate one) and 18995 (trial). Require >=10% lower median touch pinch time with identical end camera and rendered width. Check for desktop pan and wheel regressions (>1 frame) and mobile pan (>1 frame). If admitted, rerun final static, gesture, and browser checks.

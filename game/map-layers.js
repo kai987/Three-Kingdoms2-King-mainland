@@ -269,8 +269,13 @@
    }catch{destroy();}
    finally{for(const im of images)im.close();}
   }
+  let held=false;
+  function hold(value){
+   held=value;
+   if(!held&&!current)schedule();
+  }
   function render(){
-   if(dead||waiting||!svg.isConnected||!view||svg.classList.contains('dragging'))return;
+   if(dead||held||waiting||!svg.isConnected||!view||svg.classList.contains('dragging'))return;
    try{
     // Non-tile scene changes release the whole frame in the observer.
     // For a pan on the same grid only the new terrain needs CSS or GPU work.
@@ -297,12 +302,12 @@
   }
   function schedule(){
    clearTimeout(timer);
-   if(dead||waiting||svg.classList.contains('dragging'))return;
+   if(dead||held||waiting||svg.classList.contains('dragging'))return;
    // The last tile load and pointer release both schedule a fresh pass.
-   // Coalesce the warm path for two frames, retaining a bounded fallback
+   // Coalesce the warm path for a frame, retaining a bounded fallback
    // for incomplete tiles so that other layers never wait on the network.
    const pending=detail&&!detail.hasAttribute('data-direct')&&detail.querySelector('image:not([data-ready])');
-   timer=setTimeout(render,worker&&!pending?32:130);
+   timer=setTimeout(render,worker&&!pending?16:130);
   }
   function invalidate(keep=false){
    serial++;
@@ -359,7 +364,7 @@
    observer.observe(el,{subtree:true,childList:true,attributes:true,
     attributeFilter:['href','data-ready','data-direct','data-ice-state','stroke','d','class','transform','style']});
   }
-  return {change,destroy,covers};
+  return {change,destroy,covers,hold};
  }
 
  if(source){root.GameMapLayers={mount,terrainDensity};return;}
@@ -428,7 +433,8 @@
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap);
    return tex;
   }
-  async function texture(url){
+  async function texture(url,upcoming){
+   upcoming?.delete(url);
    let asset=textures.get(url);
    if(asset){textures.delete(url);textures.set(url,asset);return asset;}
    const response=await fetch(url,{mode:'same-origin',cache:'force-cache'});
@@ -438,7 +444,14 @@
     const {width,height}=bmp,size=width*height*4;
     if(Math.max(width,height)>limit||size>budget)throw Error('Map texture too large');
     while(bytes+size>budget){
-     const [key,old]=textures.entries().next().value;
+     // A phone can hold fewer decoded tiles than one viewport. Evict
+     // an already drawn item before a hit needed later in this pass.
+     // Otherwise each miss can evict the next tile in drawing order.
+     let key=textures.keys().next().value;
+     if(upcoming?.has(key)){
+      for(const other of textures.keys())if(!upcoming.has(other)){key=other;break;}
+     }
+     const old=textures.get(key);
      gl.deleteTexture(old.tex);textures.delete(key);bytes-=old.size;
     }
     asset={width,height,tex:upload(bmp),size};
@@ -515,6 +528,7 @@
      const tex=upload(ink);draw(tex,0,0,1,1,1);gl.deleteTexture(tex);painted=false;
     }
     const visible=new Map();
+    const upcoming=name==='terrain'?new Set(items.map(p=>p.url)):null;
     for(const item of items){
      if(item.x!==undefined&&!overlaps(item,rect))continue;
      for(const p of item.parts||[item]){
@@ -524,7 +538,7 @@
        // Share one byte-limited texture cache across scales and seasons.
        const crop=name==='terrain'&&!/\/map-426\/(?:d4|d6|mid|d12)\//.test(p.url)&&
         !(nativeFits&&/\/map-426\/(?:(?:spring|summer|winter)\/)?eqc-/.test(p.url));
-       const asset=crop?await sheet(p.url):await texture(p.url);
+       const asset=crop?await sheet(p.url):await texture(p.url,upcoming);
        let {x,y,width,height}=p;
        if(!p.stretch){
         const size=Math.min(width/asset.width,height/asset.height);

@@ -182,6 +182,35 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   detail(svg,.4);base.error();
   assert.equal(base.href,base.dataset.atlas,'a missing preview falls back to the original');
 
+  // An inward sequence may skip one intermediate image at the focus.
+  // Direct jumps, data saver and moves to another season stay literal.
+  function focus(zoom,cx=78){
+   svg.dataset.zoom=String(zoom);
+   const width=600/zoom,height=400/zoom;
+   Object.assign(box,{x:cx-width/2,y:75-height/2,width,height});
+   detail(svg,zoom/2);
+   assert.equal(layer.children.length,1);
+   return layer.firstChild;
+  }
+  assert.match(focus(10).href,/\/d6\//);
+  detail(svg,.4);
+  focus(6);focus(8);
+  const promoted=focus(10);
+  assert.match(promoted.href,/\/mid\//);
+  assert.equal(promoted.width,156+2/8);
+  assert.equal(focus(14),promoted);
+  focus(16);
+  const high=focus(20);
+  assert.equal(high.href,native.href);
+  assert.equal(focus(28),high);
+  svg.dataset.mapMonth='1';
+  assert.match(focus(20).href,/\/d12\/winter\//);
+  host.navigator={connection:{saveData:true}};
+  focus(6);focus(8);
+  assert.match(focus(10).href,/\/d6\/winter\//);
+  delete host.navigator;
+  focus(6);focus(8);
+  assert.match(focus(10,234).href,/\/d6\/winter\//);
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

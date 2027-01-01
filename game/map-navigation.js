@@ -68,7 +68,7 @@
     if(s>1.34||dx>w*over||dy>h*vertical||dx+w*(s+over)<w||dy+h*(s+vertical)<h)return false;
     if(!bounds){
      bounds=svg.getBoundingClientRect();
-     viewport.classList.add('moving');
+     if(!svg.dataset.gpu)viewport.classList.add('moving');
     }
     const next='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
     if(transform!==next)surface.style.transform=transform=next;
@@ -144,17 +144,30 @@
     wheelEvents=0;lastWheelFrame=wheel?now():-Infinity;
     if(!(motion.active()||preview)||!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
     else if(!pointers.size){
-     settle=win.setTimeout(paint,batchZoom?64:125);
+     settle=win.setTimeout(paint,batchZoom?48:125);
     }
    });
   }
   function local(point,r=rect()){return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
   function capture(id){try{svg.setPointerCapture(id);}catch{}}
   function release(id){try{if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}catch{}}
+  // Changing inherited style on the SVG invalidates thousands of
+  // descendants on the first drag frame. GPU pans only move the wrapper.
+  let held=false;
+  function beginDrag(){
+   gestured=true;
+   if(held)return;
+   if(svg.dataset.gpu&&layers){layers.hold(true);held=true;}
+   else svg.classList.add('dragging');
+  }
+  function endDrag(){
+   if(held){layers.hold(false);held=false;}
+   else svg.classList.remove('dragging');
+  }
   function startPinch(){
    const [a,b]=[...pointers.values()],center={x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2},p=local(center);
    pinch={distance:Math.max(1,Math.hypot(a.current.x-b.current.x,a.current.y-b.current.y)),zoom:camera.zoom,anchor:camera.point(p.x,p.y)};
-   gestured=true;svg.classList.add('dragging');for(const id of pointers.keys())capture(id);
+   beginDrag();for(const id of pointers.keys())capture(id);
   }
   function down(e){
    if(settle!==null||(frame!==null&&!pointers.size))paint();
@@ -178,7 +191,7 @@
    }
    if(!p.dragging&&Math.hypot(p.current.x-p.origin.x,p.current.y-p.origin.y)<DRAG_THRESHOLD)return;
    if(!p.dragging){
-    p.dragging=true;gestured=true;capture(e.pointerId);svg.classList.add('dragging');
+    p.dragging=true;capture(e.pointerId);beginDrag();
    }
    e.preventDefault();
    camera.panPixels(p.current.x-p.last.x,p.current.y-p.last.y);p.last=p.current;requestPaint();
@@ -192,7 +205,7 @@
    pointers.delete(e.pointerId);release(e.pointerId);pinch=null;
    if(pointers.size>=2)startPinch();
    else if(pointers.size===1){const p=[...pointers.values()][0];p.origin=p.last=p.current;p.dragging=gestured;}
-   else{svg.classList.remove('dragging');if(gestured)suppressUntil=now()+700;}
+   else{endDrag();if(gestured)suppressUntil=now()+700;}
   }
   function shouldSuppressClick(e){return e.detail!==0&&(gestured&&pointers.size>0||now()<suppressUntil);}
   const actions={};

@@ -4,4 +4,4 @@
 
 [日本語のメインREADME](README.md) · [繁體中文](README.zh-TW.md) · [オンラインで遊ぶ](https://kai987.github.io/Three-Kingdoms2-King-mainland/) · [武将の肖像比較](https://tk2-female-portrait-comparison.huamengdiqidiguo.chatgpt.site/)
 
-[V3.7.3 4K 全画面での地図表示](README.md) · [文吏と子供の新旧比較](docs/verification/art56/README.md)
+[V3.7.4 地図の配信と操作](README.md) · [文吏と子供の新旧比較](docs/verification/art56/README.md)
