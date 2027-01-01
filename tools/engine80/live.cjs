@@ -28,11 +28,16 @@ assert.match(sha,/^[a-f0-9]{40}$/);
    await page.locator('#observer-speed').selectOption('instant');
    const result=await page.evaluate(async()=>{
     if(!await command('observe_turn'))throw Error('Observer command rejected');
-    const exported=await request('/api/save');
-    if(!await loadSave(JSON.stringify(exported)))throw Error('Reload failed');
-    return {turn:view.game.turn,save:(await request('/api/save')).checksum};
+    const before=(await request('/api/save')).checksum;
+    // Match the file export and import limit in game/app.js. The expanded
+    // diagnostic representation can be larger than the upload limit.
+    const exported=await request('/api/save?compact=1',undefined,{text:true});
+    if(new Blob([exported]).size>2*1024*1024)throw Error('Export exceeds import limit');
+    if(!await loadSave(exported))throw Error('Reload failed');
+    return {turn:view.game.turn,before,save:(await request('/api/save')).checksum};
    });
    assert.equal(result.turn,100);
+   assert.equal(result.before,sample.rows[0].control.save);
    assert.equal(result.save,sample.rows[0].control.save);
    assert.deepEqual(errors,[]);
    console.log(mode,sha,result,errors);
