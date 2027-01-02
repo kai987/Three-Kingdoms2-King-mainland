@@ -272,7 +272,8 @@ class CampaignSession:
                 movement = 0
                 if menu and tax_index and city.owner!='neutral':
                     q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
-                                         upkeep[key],result['catalog']['city_labor'].get(key,{}))
+                                         upkeep[key],result['catalog']['city_labor'].get(key,{}),
+                                         prevention=result['catalog']['facilities']['cities'][key]['prevention_quotes'])
                     withheld = q['rebate']+q.get('outside',0)
                     movement = q['loan']-q['paid']
                 harvest = dict(income[key],grain=menu['grain']-withheld) if menu else income[key]

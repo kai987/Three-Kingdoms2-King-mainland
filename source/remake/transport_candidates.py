@@ -55,6 +55,7 @@ class Pass:
         self.next_plan()
 
     def next_plan(self):
+        self.attempted = False
         self.route_facts = None
         self.sources = None
         self.network = self.regional = None
@@ -91,9 +92,10 @@ class Pass:
         # demand and free transport slots are checked by the current offer.
         directed = batch.directed if batch else supply_batch.direction
         key = directed(quote), directed(back), march_supply.ration_units(state, ids), march_supply.denominator(), strict
-        if key in self.trips:
+        trips = batch.trips if batch and self.route_facts is not None else self.trips
+        if key in trips:
             self.work['trip_cache_hits'] += 1
-            return self.trips[key]
+            return trips[key]
         seasonal = winter_climate.forecast_enabled(state)
         if not seasonal or not self.route_query:
             days, return_days = (winter_travel.quote_days(game, state, leg) for leg in (quote, back))
@@ -106,7 +108,7 @@ class Pass:
                 facts = winter_forecast.estimate(game, state, quote)
                 returning = winter_forecast.estimate(game, state, back, start_in=facts['expected_arrival_days'])
             if any(result['bounded'] or result['currently_blocked'] for result in (facts, returning)):
-                self.trips[key] = None
+                trips[key] = None
                 return None
             days, return_days = facts['expected_arrival_days'], returning['expected_arrival_days']
             if strict:
@@ -120,7 +122,7 @@ class Pass:
                     conservative_back = winter_forecast.estimate(game, state, back, start_in=conservative_days,
                                                                 conservative=True)
                 if conservative['bounded'] or conservative_back['bounded']:
-                    self.trips[key] = None
+                    trips[key] = None
                     return None
                 returning = dict(returning, total_ration_weight=max(returning['total_ration_weight'],
                                                     conservative_back['total_ration_weight']))
@@ -134,7 +136,7 @@ class Pass:
             conservative_days = days
             protected = logistics.escort_rations(game, state, ids, quote, back)
         result = days, return_days, conservative_days, protected, facts, conservative
-        self.trips[key] = result
+        trips[key] = result
         self.work['measured_trips'] += 1
         return result
 

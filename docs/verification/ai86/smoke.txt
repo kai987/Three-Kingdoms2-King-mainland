@@ -1,0 +1,4 @@
+browser engine smoke: loading real Pyodide 314.0.7 WebAssembly from local pinned assets
+browser view cache: real WASM full/cached hydration matches legacy state and exact save bytes
+browser engine smoke: 81 real requests, one AI turn, 0 battle settlements; replaying identical trace on CPU Python
+{"ok":true,"pyodide":"314.0.7","previews":30,"catalogs":4,"requests":81,"ai_turns":1,"battle_settlements":0,"logistics_route_parity":true,"save_sha256":"7c7b22f61dcb9ef5224ac8698155ecf3dfdffbee1e085a6ee60f1b2f29578a13","rng":{"state":994403501,"draws":141},"cpu_save_bytes_equal":true,"v212_observer_turns":0,"weather_observer_turns":3,"weather_save_sha256":"afe9aedb5867ae0308cb34df04936e5a221d01fc981dc9e47b485be3b98d61d3","regional_market_roundtrip":null,"granary_convoy_roundtrip":null,"transport_capacity_roundtrip":0,"transshipment_batch_roundtrip":null,"wharf_partial_custody":8724,"wharf_compact_bytes":85458,"node_max_rss_bytes":2701688832}

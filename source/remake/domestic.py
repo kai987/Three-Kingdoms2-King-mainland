@@ -1315,8 +1315,11 @@ def view(game, state, *, development=None):
     residents, away = _office_rosters(state), _away_officers(game, state)
     eligible_by_owner = {}
     seats = public_granary.headquarters(game, state)
+    holdings = {}
+    for key, city in state.cities.items():
+        holdings.setdefault(city.owner, []).append(key)
     for owner, post in pool['factions'].items():
-        city_ids = sorted(key for key, city in state.cities.items() if city.owner == owner)
+        city_ids = sorted(holdings.get(owner, ()))
         available = _available(state, owner, residents.get(owner, ()), away)
         eligible_by_owner[owner] = available
         row = copy_json(post)

@@ -1,0 +1,66 @@
+tools/ai86/quality.sh
+
+24832c0513e31189d024812977abb6e5c5a55af422efd7c01c062675a7409631
+    Finished `release` profile [optimized] target(s) in 0.06s
+    Finished `release` profile [optimized] target(s) in 0.01s
+{"native": "./build/march-core/libmarch_core.dylib", "wasm_bytes": 601517, "sha256": "ff9cb56c502fed4468c62c4d354acf78aa1cfb6b29fb963e737b65aaaa49d566"}
+test_fresh_single_source_reuses_only_verified_physics (test_remake_transport_coordination.CoordinationTests.test_fresh_single_source_reuses_only_verified_physics) ... ok
+test_only_the_final_read_without_an_attempt_can_feed_the_next_decision (test_remake_transport_coordination.CoordinationTests.test_only_the_final_read_without_an_attempt_can_feed_the_next_decision) ... ok
+test_empty_rescue_pass_and_repeated_unshipped_requirements (test_remake_transport_coordination.CoordinationTests.test_empty_rescue_pass_and_repeated_unshipped_requirements) ... ok
+test_diplomatic_order_is_one_physical_delivery (test_remake_grain_delivery.Delivery.test_diplomatic_order_is_one_physical_delivery) ... ok
+test_cached_equipment_stats_have_private_items_and_track_health (test_remake_equipment.EquipmentTests.test_cached_equipment_stats_have_private_items_and_track_health) ... ok
+test_real_damage_triggers_only_when_enabled_no_double_reduction (test_remake_tax_stages.TaxStages.test_real_damage_triggers_only_when_enabled_no_double_reduction) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.756s
+
+OK
+.........................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 217 tests in 105.953s
+
+OK
+.................................................................................................
+----------------------------------------------------------------------
+Ran 97 tests in 124.459s
+
+OK
+..........................................sss.s....s..........................s.........................................s...........
+----------------------------------------------------------------------
+Ran 132 tests in 47.870s
+
+OK (skipped=7)
+.................................................................
+----------------------------------------------------------------------
+Ran 65 tests in 12.111s
+
+OK
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+
+Python fallback exclusions
+test_fractional_days (test_remake_supply_route_batch.PlanningBatchTests.test_fractional_days) ... skipped 'requires the compiled core'
+test_one_front_read_per_policy_pass (test_remake_supply_route_batch.PlanningBatchTests.test_one_front_read_per_policy_pass) ... skipped 'requires the compiled core'
+test_weather_projection_owns_only_one_read_window (test_remake_supply_route_batch.PlanningBatchTests.test_weather_projection_owns_only_one_read_window) ... skipped 'requires the compiled core'
+test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes (test_remake_supply_route_batch.SupplyRouteBatchTests.test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes) ... skipped 'native reference required'
+test_native_winter_legs_are_batched_across_filtered_graphs (test_remake_supply_route_batch.SupplyRouteBatchTests.test_native_winter_legs_are_batched_across_filtered_graphs) ... skipped 'native route batch required'
+test_city_batch_matches_independent_cities_after_a_regional_outlook_changes (test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes) ... skipped 'Native batch uses Rust'
+test_same_phase_rust_batch_invalidates_only_changed_city_inputs (test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs) ... skipped 'Native batch uses Rust'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK (skipped=7)
+
+Same seven tests with the Rust core
+test_fractional_days (test_remake_supply_route_batch.PlanningBatchTests.test_fractional_days) ... ok
+test_one_front_read_per_policy_pass (test_remake_supply_route_batch.PlanningBatchTests.test_one_front_read_per_policy_pass) ... ok
+test_weather_projection_owns_only_one_read_window (test_remake_supply_route_batch.PlanningBatchTests.test_weather_projection_owns_only_one_read_window) ... ok
+test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes (test_remake_supply_route_batch.SupplyRouteBatchTests.test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes) ... ok
+test_native_winter_legs_are_batched_across_filtered_graphs (test_remake_supply_route_batch.SupplyRouteBatchTests.test_native_winter_legs_are_batched_across_filtered_graphs) ... ok
+test_city_batch_matches_independent_cities_after_a_regional_outlook_changes (test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes) ... ok
+test_same_phase_rust_batch_invalidates_only_changed_city_inputs (test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.554s
+
+OK

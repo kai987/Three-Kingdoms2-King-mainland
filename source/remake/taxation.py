@@ -199,7 +199,7 @@ def batch(game, state, seats=None, *, posting=False):
                 month=pool['month']+1, hazards=regional_hazards.current(state))
 
 
-def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=None,draft=None,free_workers=0):
+def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=None,draft=None,free_workers=0, district=None):
     key = city.id
     pool = state.extension[FIELD]
     row = pool['cities'][key]
@@ -213,7 +213,7 @@ def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=
     mouths = city_economy.civilian_grain(population,town,state=state)
     room = public_granary.room(game,state,city,index['seats'])
     incoming = min(room,grain)
-    danger = disaster_costs.district(game,state,key) if pool['stage']>=2 else None
+    danger = (district or disaster_costs.district(game,state,key)) if pool['stage']>=2 else None
     level = danger['level'] if danger else max(index['hazards'].get(key,{}).values(),default=0)
     front = frontline(game,state,city,index['fighting'])
     if garrison is None:
@@ -332,13 +332,16 @@ def help_residents(state,city,missing,residents,served):
     return aid
 
 
-def preview(game,state,city,index,entry,menu,factors,upkeep,labor):
+def preview(game,state,city,index,entry,menu,factors,upkeep,labor, *, prevention=None):
     """Reuse the caller's food, labor and town reports; no settlement or stock reservation."""
     draft = {} if city.owner==state.player else None
+    # Every officer quote includes the same district level. A town with
+    # no eligible officer still needs an independent damage assessment.
+    district = next(iter(prevention.values())).get('cost_basis') if prevention else None
     q = quote(game,state,city,index,menu['grain'],entry['revenue'],
               entry.get('farm_output',{}).get('public',0),menu.get('weavers',0),
               area=factors['fields']['crop_worked'],garrison=upkeep,draft=draft,
-              free_workers=labor.get('free',0))
+              free_workers=labor.get('free',0), district=district)
     if draft is not None:
         entry['levy_choices'] = draft
     entry['assessment'] = q

@@ -180,6 +180,13 @@ class Delivery(unittest.TestCase):
         self.assertEqual((b.gold, b.grain), (buyer[0]-41, buyer[1]))
         timeline = defaultdict(Counter)
         grain_delivery.forecast(self.g, self.s, 'shu', timeline)
+        with agriculture.reading_duty(self.g, self.s), patch.object(
+                grain_delivery, 'remaining_turns', wraps=grain_delivery.remaining_turns) as travel:
+            for owner in (a.owner, b.owner, b.owner):
+                arrivals = defaultdict(Counter)
+                grain_delivery.forecast(self.g, self.s, owner, arrivals, single_owner=True)
+                self.assertEqual(arrivals, timeline if owner == b.owner else {})
+                self.assertEqual(travel.call_count, int(owner == b.owner))
         self.assertEqual(timeline[b.id], {19:100})
         with patch.object(dynamic_diplomacy, 'record_trade', wraps=dynamic_diplomacy.record_trade) as deals:
             for _ in range(18):

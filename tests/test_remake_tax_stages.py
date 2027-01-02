@@ -292,7 +292,10 @@ class TaxStages(unittest.TestCase):
         # Web openings enable residual damage pricing in addition to regional hits.
         self.command('new',dict(self.opts,taxation=2,disaster_cost_version=1))
         self.s.extension['facilities']['cities']['shujun']['damage'] = 24
-        before = self.ss.view()['catalog']['city_development']['cities']['shujun']['assessment']
+        from remake import disaster_costs
+        with patch.object(disaster_costs, '_district', wraps=disaster_costs._district) as price:
+            before = self.ss.view()['catalog']['city_development']['cities']['shujun']['assessment']
+            self.assertEqual(sum(c.args[2] == 'shujun' for c in price.call_args_list), 1)
         self.assertEqual((before['level'],before['land']),(3,100))
         after = self.levy(relief=True)['catalog']['city_development']['cities']['shujun']['assessment']
         self.assertEqual((after['level'],after['land'],after['household']),(3,0,75))

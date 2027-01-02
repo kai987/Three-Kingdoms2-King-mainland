@@ -364,6 +364,7 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
                 local, front, crew, mode = alternative
                 city = state.cities[local.target]
                 before = city.grain
+                operation.attempted = True
                 paid, spent, _ = _commit(game, state, local)
                 if paid:
                     if city.grain - before != local.load:
@@ -380,6 +381,7 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
                     if operation.city_offers is not None:
                         operation.city_offers.clear()
                     return True
+        operation.attempted = True
         success, spent, failure = _commit(game, state, row)
         work['committed' if success else 'failed'] += 1
         if failure:
@@ -502,10 +504,10 @@ def _run_recovery(game, state, owner, phase, idle_plans=None):
         if not changed:
             work['pruned_demands'] += len(actionable) - len(checked)
             break
-    # Hand the unmodified quote directly to the next reader only if we
-    # never entered candidate selection. Even a refused order can reprice
-    # the market. Instrumented schedulers keep their independent reads.
-    if idle_plans is not None and not actionable and not work['committed'] and recorder is None:
+    # Each successful debit starts a fresh iteration. The final read
+    # can feed the next decision even if it found unmet demand but no
+    # executable offer. A refused compound order can still change stock.
+    if idle_plans is not None and not operation.attempted and recorder is None:
         idle_plans[owner] = plan
     previous = ledger['summaries'].get(owner, {})
     ledger['summaries'][owner] = dict(

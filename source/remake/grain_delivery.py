@@ -100,13 +100,20 @@ def remaining_turns(game, state, cargo, buyer, seller, assemble):
         for i, leg in enumerate(cargo)))
 
 
-def forecast(game, state, owner, shipments):
+def forecast(game, state, owner, shipments, *, single_owner=False):
     """Only project reachable, non-delayed orders. In swaps both legs must arrive."""
     from . import industry
     memo = agriculture.batch_cache(game, state)
-    if 'delivery_dates' not in memo:
+    # A report shares one arrival board. A single AI decision discards
+    # its board on every action, so price only its own incoming legs.
+    dates = 'delivery_dates'
+    if single_owner and dates not in memo:
+        dates = (dates, owner)
+    if dates not in memo:
         arrivals = defaultdict(list)
         for key, amount, order in cargo(state, industry.pool(state)):
+            if single_owner and state.cities[key].owner != owner:
+                continue
             if (order['reason'] or state.cities[order['source']].owner != order['seller']
                     or state.cities[order['target']].owner != order['buyer']):
                 continue
@@ -116,8 +123,8 @@ def forecast(game, state, owner, shipments):
         for key, amount, eta in escorts(state):
             if eta:
                 arrivals[state.cities[key].owner].append((key, eta, amount))
-        memo['delivery_dates'] = arrivals
-    for key, eta, amount in memo['delivery_dates'].get(owner, ()):
+        memo[dates] = arrivals
+    for key, eta, amount in memo[dates].get(owner, ()):
         shipments[key][eta] += amount
 
 

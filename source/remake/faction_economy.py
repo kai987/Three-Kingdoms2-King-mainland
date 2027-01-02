@@ -572,7 +572,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     shipments, due = defaultdict(lambda: defaultdict(int)), defaultdict(int)
     if 'grain_delivery' in state.extension:
         from . import grain_delivery
-        grain_delivery.forecast(game, state, owner, shipments)
+        grain_delivery.forecast(game, state, owner, shipments, single_owner=dependencies is not None)
         for key, timeline in shipments.items():
             due[key] += sum(timeline.values())
     uncertain = defaultdict(lambda: defaultdict(int)) if granary or coordinated else None

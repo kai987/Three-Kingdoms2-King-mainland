@@ -15,6 +15,8 @@ class RouteFacts:
     Object keys retain their immutable routes so identities cannot be recycled.
     """
     def __init__(self):
+        self.options = {}
+        self.trips = {}
         self.outlooks = {}
         self.capacity = {}
         self.legs = {}
@@ -39,7 +41,11 @@ class RouteBatch:
         facts = getattr(operation, 'route_facts', None) or RouteFacts()
         self.outlooks = facts.outlooks
         self.clear_prices = facts.clear_prices
-        self.options = {}
+        # One dated book owns the completed direction pairs. Its
+        # territory, transit, weather and road identity are revalidated
+        # on every page. Never move crew or affordability into the book.
+        self.options = facts.options
+        self.trips = facts.trips
         self.capacity = facts.capacity
         self.legs = facts.legs
         self.journeys = {}

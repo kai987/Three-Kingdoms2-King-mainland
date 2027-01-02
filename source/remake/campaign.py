@@ -643,7 +643,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return pickle.loads(pickle.dumps(_wire_state(state), protocol=5))
 
     def view(self):
-        with self.lock, grain_units.using(self.state), reading_marches(self, self.state), agriculture.reading_duty(self, self.state):
+        with (self.lock, grain_units.using(self.state), reading_marches(self, self.state),
+              agriculture.reading_duty(self, self.state), strategic_granary.quote_commitments(self.state)):
             from . import dated_events
             from . import battle_experience, troop_types
             state = self.state

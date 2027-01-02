@@ -538,6 +538,7 @@ def view(game, state):
     result['ledger'] = dict(pool['ledger'])
     result['factions'] = {owner: dict(policy=dict(policy)) for owner, policy in pool['factions'].items()}
     away = game._march_ids(state) | _battle_ids(state)
+    leaders = set(state.extension['leaders'].values())
     for key, city in state.cities.items():
         saved = pool['cities'][key]
         governor = _governor(game, state, city, saved, away=away)
@@ -550,7 +551,7 @@ def view(game, state):
         targets = []
         for ident in candidates:
             target = state.officers[ident]
-            if ident in state.extension['leaders'].values() or target.loyalty >= 100:
+            if ident in leaders or target.loyalty >= 100:
                 continue
             intervals = []
             virtue = state.officers[governor].profile.virtue if governor is not None else 0

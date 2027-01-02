@@ -69,13 +69,26 @@ def purchase_funds(game, state, plan, demand, inbound):
 
 def city_shortage(game, state, plan, key):
     city, forecast, budget = state.cities[key], plan.cities[key], plan.budgets[key]
-    gaps = tuple((ahead, missing) for ahead, missing in forecast.gaps if missing)
+    # The scheduler can revisit a city in all three phases. Reuse only
+    # its immutable, undated draft inputs. Conditional deliveries, escort
+    # health, passage rights and the episode clock stay live below.
+    gaps = tuple(pair for pair in forecast.gaps if pair[1])
     stock = max(0, city.grain - budget['reserved_grain'])
     limit = getattr(forecast, 'storage_limit', logistics.LIMIT)
     docks = getattr(forecast, 'wharf_receipts', None)
     if docks or any(receipt for _, _, receipt in forecast.timeline):
-        undispatched = ((income, due, 0) for income, due, _ in forecast.timeline)
-        baseline = tuple((t, n) for t, n in faction_economy.balance(stock, undispatched, limit=limit)[0] if n)
+        phase = getattr(game, '_ai_routes', None)
+        cache = (phase[1].setdefault('undispatched_gaps', {})
+                 if phase and phase[0] is game.catalog.data else None)
+        inputs = (stock, limit, forecast.timeline)
+        prior = cache.get(key) if cache is not None else None
+        if prior is not None and prior[0] == inputs:
+            baseline = prior[1]
+        else:
+            undispatched = ((income, due, 0) for income, due, _ in forecast.timeline)
+            baseline = tuple((t, n) for t, n in faction_economy.balance(stock, undispatched, limit=limit)[0] if n)
+            if cache is not None:
+                cache[key] = inputs, baseline
     else:
         baseline = gaps
     if not baseline:

@@ -1,0 +1,38 @@
+{
+ "control": {
+  "schema": "tk2-static-build-v1",
+  "commit": "8fc58257e924026dc4022058fef12532dd3f4176",
+  "pyodide_version": "314.0.7",
+  "content_sha256": "6157fcc5f9afe3fe3a674af93f1da12a98779279e912236eceb62bab6c585171",
+  "art_count": 8736,
+  "art_sha256": "04843ed4e9b2daa5967ae708fc80532dec3643b7b9407702879a2fbeca167a45",
+  "files": {
+   "runtime/engine-manifest.json": {
+    "sha256": "47d0c7c36c79f26cc9e99846c3cf0315bb0f53607480a658447a12d8f9647c11",
+    "bytes": 7033
+   },
+   "runtime/python.zip": {
+    "sha256": "9ac0314a603849257b65b10e9e87cdb8f46d50d25948f78bedcdead868436359",
+    "bytes": 1976146
+   }
+  }
+ },
+ "new": {
+  "schema": "tk2-static-build-v1",
+  "commit": "8fc58257e924026dc4022058fef12532dd3f4176",
+  "pyodide_version": "314.0.7",
+  "content_sha256": "e2148a59f9111c1fb466f4cb821c6f52c8b108fe5c15971f8e62c26075bf3818",
+  "art_count": 8736,
+  "art_sha256": "04843ed4e9b2daa5967ae708fc80532dec3643b7b9407702879a2fbeca167a45",
+  "files": {
+   "runtime/engine-manifest.json": {
+    "sha256": "1ef6df6dee34b676606786ae3a4c917c1e00f9f378a9c13182fcd8a30db10272",
+    "bytes": 7033
+   },
+   "runtime/python.zip": {
+    "sha256": "017f82cec0f9ca15128a7b081669eed3c59ed317241598055004d058a13c4a5c",
+    "bytes": 1977418
+   }
+  }
+ }
+}

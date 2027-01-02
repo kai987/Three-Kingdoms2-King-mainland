@@ -202,6 +202,23 @@ class EquipmentTests(unittest.TestCase):
         equipment.validate(game,state)
         command_books.validate(game,state)
 
+    def test_cached_equipment_stats_have_private_items_and_track_health(self):
+        _, state = fixture()
+        person = state.officers[2]
+        equipment._combat_stats.cache_clear()
+        stats = equipment.combat_stats(person)
+        expected = deepcopy(stats)
+        stats['weapon'].clear()
+        stats['armor'].clear()
+        stats['base_martial'] = 0
+        self.assertEqual(equipment.combat_stats(person), expected)
+        self.assertEqual(equipment._combat_stats.cache_info().hits, 1)
+        injured = replace(person, health=1)
+        self.assertEqual(equipment.combat_stats(injured)['retreat_health_max'], 0)
+        self.assertEqual(equipment._combat_stats.cache_info().misses, 2)
+        with self.assertRaises(ValueError):
+            equipment.combat_stats(replace(person, weapon_id=bool(person.weapon_id)))
+
     def test_gear_projections_match_shop_preview_and_do_not_change_base_attributes(self):
         game,state=fixture();city=state.cities['capital'];person=state.officers[2]
         before=deepcopy(state)

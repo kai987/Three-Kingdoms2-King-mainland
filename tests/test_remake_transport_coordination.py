@@ -153,6 +153,19 @@ class CoordinationTests(TestCase):
                 self.assertEqual(scans.call_count, 2)
                 self.assertIs(op.route_facts, facts)
 
+            # Another phase has a new budget and lane cache but the same
+            # dated routes. Rebuild the offers without repricing the legs.
+            other = transport_candidates.Pass(game, state, 'wei', efficient=False,
+                                               features=op.features)
+            other.city_offers = CityOfferCache()
+            self.assertTrue(facts.options and facts.trips)
+            with patch.object(logistics, '_safe_options', wraps=logistics._safe_options) as choices:
+                self.assertEqual(other.build([demand], plan, None, None, set()), first)
+                choices.assert_not_called()
+            self.assertIs(other.route_facts, facts)
+            self.assertEqual(other.work['measured_trips'], 0)
+            self.assertGreater(other.work['trip_cache_hits'], 0)
+
             for ident in state.cities[donor.source].roster.officer_ids:
                 state.extension['officer_actions'][str(ident)] = state.turn
             cache.dirty.add(donor.source)
@@ -172,6 +185,62 @@ class CoordinationTests(TestCase):
             op.next_plan()
             op.build([], plan, None, None, set())
             self.assertIsNot(op.route_facts, frozen)
+
+    def test_only_the_final_read_without_an_attempt_can_feed_the_next_decision(self):
+        game = self.game(version=coordination.CONSUMPTION, capacity=True,
+                         regional_market_rules_version=301, strategic_granary_rules_version=3021,
+                         weather_rules_version=23, weather_forecast_version=231)
+        state = game.state
+        state.phase = 'ai'
+        target, source = [c for c in state.cities.values() if c.owner == 'wei'][:2]
+        need = Demand('wei', 'city', target.id, 1, 100, 500, 500, installments=((20, 500),), channels=('ordinary',))
+        candidate = offer(need, source.id)
+        def attempt(success):
+            # Even the refused branch can have paid for a partial purchase.
+            source.grain -= 500
+            return success, success, None if success else 'rejected'
+
+        with game._strategy_routes(), grain_units.using(state), patch.object(
+                coordination, '_discover', return_value=([need], None, None)):
+            for accepted in (True, False):
+                handoff = {}
+                with (patch.object(transport_candidates.Pass, 'build', side_effect=[[candidate], []]),
+                      patch.object(coordination, '_commit', side_effect=lambda *_: attempt(accepted)) as order,
+                      patch.object(faction_economy, 'plan', wraps=faction_economy.plan) as reads):
+                    self.assertEqual(coordination._run_recovery(game, state, 'wei', 'followup', handoff), accepted)
+                    self.assertEqual(reads.call_count, 2 if accepted else 1)
+                    self.assertEqual(order.call_count, 1)
+                if accepted:
+                    self.assertEqual(handoff['wei'].budgets[source.id]['stock'], source.grain)
+                    self.assertEqual(handoff['wei'], faction_economy.plan(
+                        game, state, 'wei', granary=True, coordinated=True))
+                else:
+                    self.assertEqual(handoff, {})
+
+    def test_empty_rescue_pass_and_repeated_unshipped_requirements(self):
+        from remake import convoy_relief
+        game = self.game()
+        state = game.state
+        state.phase = 'ai'
+        with game._strategy_routes(), grain_units.using(state):
+            with patch.object(convoy_relief.emergency, 'Review') as review:
+                convoy_relief.Planner(game, state, 'wei', coordinated=True)
+                review.assert_not_called()
+            plan = faction_economy.plan(game, state, 'wei', coordinated=True)
+            key = next(iter(plan.budgets))
+            city, row = state.cities[key], plan.cities[key]
+            city.grain = 0
+            row.timeline = ((0, 100, 1),)
+            row.gaps = [(1, 100)]
+            with patch.object(faction_economy, 'balance', wraps=faction_economy.balance) as priced:
+                self.assertEqual(city_shortage(game, state, plan, key).requested, 100)
+                self.assertEqual(city_shortage(game, state, plan, key).requested, 100)
+                self.assertEqual(priced.call_count, 1)
+                row.timeline = ((0, 120, 1),)
+                self.assertEqual(city_shortage(game, state, plan, key).requested, 120)
+                city.grain = plan.budgets[key]['reserved_grain'] + 200
+                self.assertIsNone(city_shortage(game, state, plan, key))
+                self.assertEqual(priced.call_count, 3)
 
     def test_fresh_procurement_index_tracks_pending_and_same_turn_purchases(self):
         from remake.transport_offer_cache import CityOfferCache

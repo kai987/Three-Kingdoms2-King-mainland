@@ -7,6 +7,7 @@ services; viewing an offer never advances campaign RNG.
 from bisect import bisect_left
 from copy import deepcopy
 from dataclasses import replace
+from functools import lru_cache
 from types import SimpleNamespace
 
 from . import facility_equipment
@@ -153,19 +154,26 @@ def synchronize(game, state):
 
 
 def combat_stats(officer):
-    weapon,armor=item('weapon',officer.weapon_id),item('armor',officer.armor_id)
-    martial=officer.profile.martial_strength
+    # No roster, person or campaign is retained. The item tables are
+    # immutable. Never expose a cached record through a mutable preview.
+    stats = _combat_stats(officer.weapon_id, officer.armor_id, officer.profile.martial_strength, officer.health)
+    return dict(stats, weapon=stats['weapon'].copy(), armor=stats['armor'].copy())
+
+
+@lru_cache(maxsize=4096, typed=True)
+def _combat_stats(weapon_id, armor_id, martial, health):
+    weapon, armor = item('weapon', weapon_id), item('armor', armor_id)
     if type(martial) is not int or not 1<=martial<=100:
         raise ValueError('Equipment martial bound')
     total=weapon['weight']+armor['weight']
     burden=max(0,total-martial//10)
-    attack_penalty=max(0,(weapon['weight']*8-martial+9)//10) if officer.weapon_id else 0
-    bonus=duel_adjustment(officer.weapon_id,officer.armor_id,martial)
-    loss=min(max(0,officer.health-1),1+max(0,total-8)//4)
+    attack_penalty=max(0,(weapon['weight']*8-martial+9)//10) if weapon_id else 0
+    bonus=duel_adjustment(weapon_id,armor_id,martial)
+    loss=min(max(0,health-1),1+max(0,total-8)//4)
     return dict(base_martial=martial,weapon=weapon,armor=armor,
         attack_bonus=bonus['attack'],defense_bonus=bonus['defense'],
         total_weight=total,weight_penalty=attack_penalty,burden=burden,
-        initiative_base=(officer.health+martial)//10-total,
+        initiative_base=(health+martial)//10-total,
         hit_penalty=burden*3,evasion_penalty=burden*2,
         retreat_health_min=0,retreat_health_max=loss,
         retreat_chance=min(100,total*5))

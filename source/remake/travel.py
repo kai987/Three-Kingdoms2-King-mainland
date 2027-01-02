@@ -406,13 +406,24 @@ class TravelCampaign:
                         continue
                     key = source, city, mode
                     if key not in quotes:
+                        # Both modes can select the same physical path.
+                        # Share only identical directed edges all the way to
+                        # the origin, preserving ties and parallel waterways.
+                        land = parents[source][0]
+                        same = index == 1 and (source, city, 'land') in quotes
                         here, reverse = city, []
                         while here != source:
-                            leg = legs[pred[indices[here]]]
+                            node = indices[here]
+                            edge = pred[node]
+                            same = same and land.get(node) == edge
+                            leg = legs[edge]
                             reverse.append(leg)
                             here = leg['from']
-                        path_legs = reverse[::-1]
-                        quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
+                        if same:
+                            quotes[key] = quotes[source, city, 'land']
+                        else:
+                            path_legs = reverse[::-1]
+                            quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
                     row = quotes[key]
                     selected[city] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(), modes=row['modes'].copy())
         return answers

@@ -129,6 +129,11 @@ def production_quote(func):
     """One read-only faction plan. Never share a farm snapshot across orders."""
     @wraps(func)
     def quoted(game, state, *args, **kwargs):
+        # report_plans collects every owner's first month, then prices
+        # the remaining months together. Keep one read through both steps.
+        current = _QUOTE.get()
+        if current is not None and game is current[0] and state is current[1]:
+            return func(game, state, *args, **kwargs)
         token = _QUOTE.set((game, state, {}, {}))
         try:
             return func(game, state, *args, **kwargs)
@@ -208,8 +213,11 @@ def _normal_income(game, city_id, state, date, town):
         # their subordinate seat's base income at a dated administrative split.
         season = farmland.season(date[1]) if city_id in farmland.GRAZING and 'cropland' in row else None
         year = date[0] if city_id in ('yingchuan', 'wujun') else None
-        key = ('income', city_id, workers, season, year, tier_at(game.catalog.data, city_id, *date),
-               production_basis(game, state, city_id, row, town, farming=farming))
+        # The report's private table ends before any action. Only a
+        # strategic table can outlive an order and needs the full basis.
+        physical = (production_basis(game, state, city_id, row, town, farming=farming)
+                    if phase and cache is phase[1] else (town, farming))
+        key = ('income', city_id, workers, season, year, tier_at(game.catalog.data, city_id, *date), physical)
         if key in cache:
             return cache[key].copy()
     from . import city_development, facilities

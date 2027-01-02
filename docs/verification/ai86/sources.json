@@ -1,0 +1,62 @@
+{
+ "source/remake/campaign.py": [
+  "d8edf7a78c0285f4cb193d18da336714a4c691174544ca10c72179758755539d",
+  "04ab8345cee29e0f0d6b99dc6940f03f827b9bf543578aef723e22987c2a3066"
+ ],
+ "source/remake/city_economy.py": [
+  "48abff7ff4ea2e34a1342af2731ef790b56940e40dee3ef32c5e3f96b6e7853f",
+  "aafa88773dfd68f2bd85e44d1b417b7856e950194aaed25000a5dd22712da838"
+ ],
+ "source/remake/convoy_relief.py": [
+  "ae347d38a93c5fc9deb5e0ecbb2e5c7ec8b0cea2d0e2c42214d2cc9ca3c73ae9",
+  "1568f055e3a2c6bef13a0af480cb5dc720762227d58e32dd5e604cb4233fe21f"
+ ],
+ "source/remake/domestic.py": [
+  "2c9bf97da5c2ddc54815621b60fc4fdb4c46a9475e5f5e64f667c5b36ee66d46",
+  "b80d8223abde03abdd0d679ab384ebeeb56e2c5e8db2ad1ea7da33367fb134f8"
+ ],
+ "source/remake/equipment.py": [
+  "d18a80400c154ae2a09f40a1fe91ba14cff64232b1afae63a33e1497ec3d6270",
+  "7ae6d7c5d121471456d8c9773f650504d72fb3a959e46306c18e3bbdbf81d7c6"
+ ],
+ "source/remake/faction_economy.py": [
+  "377f52a322a4a93639132047817889e0df68c24db4e42992d510163683c7a18f",
+  "4b00319a32dfd8cabb926a92f6d5915613f210c0e54ec971c4cf2fd46e3b6a17"
+ ],
+ "source/remake/grain_delivery.py": [
+  "72ed3b9af6122b847ded79ad83636a8aecf3e0a0111a69b28b9a3bb274ccd4ae",
+  "6bc593e57b9084b638bfea581dd40632b5ab59481e88a49667bf9589c849bbc2"
+ ],
+ "source/remake/session.py": [
+  "1ff07f130eb4496c8388873dd5918135e0c3e348d75bfe6a0fae8c55e5a767c0",
+  "c21d3e5a06b29a1c030b26523549879e53c06dca2ed5e596d0125a3b7bde5c34"
+ ],
+ "source/remake/supply_batch.py": [
+  "091d77227c821966383bc081fdd21f0161cf98bdd4d75e2e30b37d28171475a9",
+  "1f808ee147a1a1d18dae60a6be728abd4ff67ce1b894d7e3210c2321851c302c"
+ ],
+ "source/remake/taxation.py": [
+  "dc4cb15f815d55aefd78186be5651c59410f27cecf560d3d480e443d1c6cb47d",
+  "6c1c91ef47e894f041f8649524aa3172b567f6f73d2ad40ac9da05afafe25fcb"
+ ],
+ "source/remake/transport_candidates.py": [
+  "dccdee71157c2a550c4cef1a2f165b64ec0ed27f8db29514ad27d923980899be",
+  "e513a38d2c7c15e752da8209774c4440f507b688ed1fc34759f61a495ccdfc92"
+ ],
+ "source/remake/transport_coordination.py": [
+  "f892ca735155770d83a6afa8a33e572e6205097e306f821ae39b330740cd1ab2",
+  "894da4741db3114722d46c472f964d38671fa706d00ac1002dfa35ce466be503"
+ ],
+ "source/remake/transport_demands.py": [
+  "79972c895e16b9619069fc2f2687e831104ec783ad65970230ddf5a474c9d880",
+  "807ae3228ce66436f17afcc1a0eea91b5727c6148b3145d9b9b2d3a5bba27973"
+ ],
+ "source/remake/travel.py": [
+  "471affe4761b2f9bafc36950e6077cf9c483916dff996806155165c8301cd48f",
+  "4a61dc6b2eac316979c54adaa9202b293e3b6616569c4fd364e090dd29cee546"
+ ],
+ "source/remake/treasures.py": [
+  "ffcabbcec16d91d59e4cbbe4f56ba7d78d98994ee7b59b9b3382b33df3b12103",
+  "71326638e928925c333737207e054b7b2659365b49402e964e293628f6e5d1bf"
+ ]
+}

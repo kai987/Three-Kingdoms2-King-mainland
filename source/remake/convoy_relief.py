@@ -1,6 +1,7 @@
 """Physical grain handoffs to stranded ordinary convoys, using army relief quotes."""
 from . import grain_rotation
 from dataclasses import dataclass
+from functools import cached_property
 
 from . import army_relief, historical_campaigns, logistics, march_supply
 from . import transport_emergency as emergency
@@ -101,11 +102,19 @@ class Planner:
     def __init__(self, game, state, owner, *, coordinated=False):
         self.game, self.state, self.owner = game, state, owner
         self.coordinated = coordinated
-        self.review = emergency.Review(game, state)
         self.targets = {row['id']:row for row in logistics._pool(state)['convoys']
                         if row['owner']==owner and row.get('emergency',{}).get('status') in
                         ('waiting_for_supply','no_feasible_exit') and 'convoy_relief' not in row}
-        self.active = transport_capacity.activity(state)
+
+    # Most scheduling passes have no stranded convoy. Do not build a
+    # world-wide ownership, weather or dispatch index for an empty queue.
+    @cached_property
+    def review(self):
+        return emergency.Review(self.game, self.state)
+
+    @cached_property
+    def active(self):
+        return transport_capacity.activity(self.state)
 
     def quote(self, source, target, *, budget=None, selected=None, cargo=None):
         game,state = self.game,self.state

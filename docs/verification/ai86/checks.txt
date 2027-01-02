@@ -1,0 +1,54 @@
+phase1.jsonl 99 ai 447.0 → 452.8 (+1.28%) turn 707.3 → 727.3 (+2.82%) view 117.8 → 125.7 (+6.77%)
+phase1.jsonl 180 ai 443.7 → 432.2 (-2.58%) turn 710.5 → 695.9 (-2.06%) view 131.9 → 129.3 (-1.98%)
+phase1.jsonl mean ai 445.4 → 442.5 (-0.64%) turn 708.9 → 711.6 (+0.37%) view 124.8 → 127.5 (+2.14%)
+phase2.jsonl 99 ai 505.2 → 451.9 (-10.53%) turn 793.9 → 723.8 (-8.83%) view 133.7 → 123.8 (-7.36%)
+phase2.jsonl 180 ai 465.5 → 435.3 (-6.49%) turn 748.0 → 709.4 (-5.16%) view 141.1 → 136.4 (-3.35%)
+phase2.jsonl mean ai 485.3 → 443.6 (-8.60%) turn 771.0 → 716.6 (-7.05%) view 137.4 → 130.1 (-5.30%)
+phase3.jsonl 99 ai 451.6 → 438.5 (-2.89%) turn 719.3 → 701.1 (-2.53%) view 121.6 → 114.6 (-5.74%)
+phase3.jsonl 180 ai 484.7 → 432.8 (-10.71%) turn 759.3 → 699.2 (-7.92%) view 134.3 → 127.8 (-4.85%)
+phase3.jsonl mean ai 468.2 → 435.7 (-6.94%) turn 739.3 → 700.2 (-5.30%) view 127.9 → 121.2 (-5.27%)
+page urgent, followup, elective 16 88 25
+demands urgent, followup, elective 21 120 25
+offers urgent, followup, elective 14 217 11
+ordered candidate pages 6e93b361822367c9db9e95f48c9030ae16f6f7c19df60018f3f5b54dfc0c8899
+ai_counts faction_economy.plan 1834 → 1781
+ai_counts travel._quote 3115 → 2292
+ai_counts grain_delivery.remaining_turns 22876 → 430
+ai_counts logistics._safe_options 1571 → 1393
+ai_counts winter_transport.seasonal_meals 1247 → 1246
+ai_counts transport_emergency.__init__ 1219 → 0
+ai_counts faction_economy.balance 1542 → 1381
+view_counts faction_economy.pending 2385 → 1169
+view_counts city_development.adjust_income 7088 → 5496
+view_counts disaster_costs._district 3360 → 1724
+view_counts facility_equipment.item 72549 → 26841
+view_counts agriculture.rates 8816 → 7092
+identical art files 8736
+changed runtime sources verified against Python bundle 15
+native.jsonl 99 ai 469.0 → 465.1 (-0.84%) turn 744.0 → 731.5 (-1.68%) view 123.6 → 118.4 (-4.20%)
+native.jsonl 180 ai 447.0 → 427.7 (-4.32%) turn 712.3 → 687.9 (-3.41%) view 130.4 → 123.3 (-5.46%)
+native.jsonl mean ai 458.0 → 446.4 (-2.54%) turn 728.1 → 709.7 (-2.53%) view 127.0 → 120.9 (-4.85%)
+30% target 509.69 ms, gap 200.01 ms
+desktop 99 ai 931.7 → 918.3 (-1.44%) turn 1649.1 → 1646.4 (-0.16%) view 187.2 → 176.8 (-5.55%) render 157.3 → 161.4 (+2.61%)
+desktop 180 ai 860.2 → 813.1 (-5.48%) turn 1626.9 → 1554.2 (-4.47%) view 189.0 → 173.3 (-8.30%) render 162.9 → 161.3 (-0.95%)
+desktop mean ai 896.0 → 865.7 (-3.38%) turn 1638.0 → 1600.3 (-2.30%) view 188.1 → 175.0 (-6.93%) render 160.1 → 161.3 (+0.80%)
+30% target 1146.6 ms, gap 453.74 ms
+desktop ms faster pairs 9 / 12
+desktop ai faster pairs 10 / 12
+desktop viewMs faster pairs 11 / 12
+touch 99 ai 887.4 → 852.8 (-3.91%) turn 1586.8 → 1532.9 (-3.40%) view 178.8 → 162.6 (-9.07%) render 152.3 → 153.2 (+0.62%)
+touch 180 ai 845.2 → 793.6 (-6.10%) turn 1602.2 → 1530.1 (-4.51%) view 188.9 → 173.7 (-8.05%) render 156.4 → 155.3 (-0.68%)
+touch mean ai 866.3 → 823.2 (-4.98%) turn 1594.5 → 1531.5 (-3.95%) view 183.8 → 168.1 (-8.55%) render 154.3 → 154.3 (-0.04%)
+30% target 1116.16 ms, gap 415.31 ms
+touch ms faster pairs 12 / 12
+touch ai faster pairs 12 / 12
+touch viewMs faster pairs 12 / 12
+iphone 99 ai 936.8 → 905.7 (-3.32%) turn 1655.8 → 1617.5 (-2.31%) view 188.3 → 185.2 (-1.69%) render 149.9 → 148.0 (-1.27%)
+iphone 180 ai 882.9 → 826.8 (-6.35%) turn 1651.7 → 1574.8 (-4.65%) view 195.6 → 177.9 (-9.02%) render 153.9 → 150.7 (-2.09%)
+iphone mean ai 909.8 → 866.2 (-4.79%) turn 1653.8 → 1596.2 (-3.48%) view 192.0 → 181.5 (-5.42%) render 151.9 → 149.3 (-1.68%)
+30% target 1157.64 ms, gap 438.56 ms
+iphone ms faster pairs 11 / 12
+iphone ai faster pairs 11 / 12
+iphone viewMs faster pairs 10 / 12
+smoke 81 requests, save 7c7b22f61dcb9ef5224ac8698155ecf3dfdffbee1e085a6ee60f1b2f29578a13
+PASS

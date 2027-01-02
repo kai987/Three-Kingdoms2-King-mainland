@@ -1,0 +1,180 @@
+{
+ "mode": "touch",
+ "save": "bdfd4a42103fd7774b80a453792751e708ba8b7f0e3b11a4003351d3e464b7b2",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 99,
+    "ms": 1924.800000011921,
+    "drawMs": 148.40000000596046,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "77b5f369f927c6ed243d0745f9d542990bfacd9a99ce4a32f0ba83ea3c782a02",
+    "ai": 1178.799999999999,
+    "viewMs": 208.2000000000015
+   },
+   "candidate": {
+    "turn": 99,
+    "ms": 1857.4000000059605,
+    "drawMs": 163.69999998807907,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "77b5f369f927c6ed243d0745f9d542990bfacd9a99ce4a32f0ba83ea3c782a02",
+    "ai": 1133.5999999999995,
+    "viewMs": 188.79999999999876
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 1,
+   "candidate": {
+    "turn": 100,
+    "ms": 1610.5,
+    "drawMs": 125,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "0aef919adfa4fd0016482bc1c5d522822c9bee4b11b42bfe45d039604ff88667",
+    "ai": 907.5999999999987,
+    "viewMs": 168.00000000000102
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 100,
+    "ms": 1680.300000011921,
+    "drawMs": 147.19999998807907,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "0aef919adfa4fd0016482bc1c5d522822c9bee4b11b42bfe45d039604ff88667",
+    "ai": 936.0999999999997,
+    "viewMs": 187.59999999999621
+   }
+  },
+  {
+   "index": 2,
+   "control": {
+    "turn": 101,
+    "ms": 1403.300000011921,
+    "drawMs": 110,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "fa7d39cb470f8c41b3a3c7ff1832d5d14553ee3ded462122e64d18202ba19684",
+    "ai": 759.3999999999994,
+    "viewMs": 168.39999999999833
+   },
+   "candidate": {
+    "turn": 101,
+    "ms": 1392.6000000238419,
+    "drawMs": 141.30000001192093,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "fa7d39cb470f8c41b3a3c7ff1832d5d14553ee3ded462122e64d18202ba19684",
+    "ai": 727.0999999999965,
+    "viewMs": 154.5000000000023
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 3,
+   "candidate": {
+    "turn": 102,
+    "ms": 1541.4000000059605,
+    "drawMs": 206.2999999821186,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "98a7a786931b2ca7110cce1fece9f80cb4006d1fd63f15936026d2273c4c3f04",
+    "ai": 800.7999999999988,
+    "viewMs": 155.20000000000067
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 102,
+    "ms": 1625.5,
+    "drawMs": 228.60000002384186,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "98a7a786931b2ca7110cce1fece9f80cb4006d1fd63f15936026d2273c4c3f04",
+    "ai": 843.0999999999997,
+    "viewMs": 170.09999999999792
+   }
+  },
+  {
+   "index": 4,
+   "control": {
+    "turn": 103,
+    "ms": 1441.699999988079,
+    "drawMs": 122.60000002384186,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "b92c9afed9da580ea85e20be6baae3bf27e96c99969131235e9fc2fd8777acbc",
+    "ai": 858.5999999999956,
+    "viewMs": 171.1999999999989
+   },
+   "candidate": {
+    "turn": 103,
+    "ms": 1395.8999999761581,
+    "drawMs": 124.80000001192093,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "b92c9afed9da580ea85e20be6baae3bf27e96c99969131235e9fc2fd8777acbc",
+    "ai": 825.7000000000012,
+    "viewMs": 156.39999999999787
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "index": 5,
+   "candidate": {
+    "turn": 104,
+    "ms": 1399.4000000059605,
+    "drawMs": 158.19999998807907,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "4f4f41f880f8f675fc492cb733629476979dbadcb721c52dfc55d5ab68026d93",
+    "ai": 721.8000000000018,
+    "viewMs": 152.4000000000001
+   },
+   "batches": [
+    true,
+    true,
+    true
+   ],
+   "control": {
+    "turn": 104,
+    "ms": 1445,
+    "drawMs": 156.80000001192093,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "4f4f41f880f8f675fc492cb733629476979dbadcb721c52dfc55d5ab68026d93",
+    "ai": 748.6999999999995,
+    "viewMs": 167.0999999999978
+   }
+  }
+ ],
+ "options": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "isMobile": true,
+  "hasTouch": true,
+  "deviceScaleFactor": 2
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}
