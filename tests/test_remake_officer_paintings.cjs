@@ -14,8 +14,12 @@ const ids=new Set([...roster,...rulers]);
 const ladies=require('../docs/verification/han-autonomy/art.json');
 const poses=require('../docs/verification/han-autonomy/angles.json');
 assert.equal(ladies.length,24);
-assert.deepEqual(roster.filter(k=>k.startsWith('historical-lady-')).sort(),ladies.map(r=>r.id).sort());
-assert.deepEqual([roster.length-ladies.length,rulers.length,ids.size-ladies.length],[1121,122,1243]);
+const additions=require('../docs/verification/art84/angles.json');
+const addedIds=['cai','donggui','liu','qiu','yuan','zhou'].map(k=>'historical-lady-'+k);
+assert.deepEqual(Object.keys(additions).sort(),addedIds);
+const women=ladies.map(r=>r.id).concat(addedIds);
+assert.deepEqual(roster.filter(k=>k.startsWith('historical-lady-')).sort(),women.sort());
+assert.deepEqual([roster.length-women.length,rulers.length,ids.size-women.length],[1121,122,1243]);
 for(const name of ['ling','shao','xian']){
  const id='historical-han-'+name;
  assert.equal(OfficerPaintings[id],officers.installed['/assets/officers/'+id+'.webp']?.side??622);
@@ -91,6 +95,23 @@ for(const row of ladies){
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',file))).digest('hex'),webp);
  extra[file]=true;
 }
+for(const [id,audit] of Object.entries(additions)){
+ const key=id.slice('historical-lady-'.length);
+ const source=fs.readFileSync(path.resolve(__dirname,'../docs/verification/art84/raw/'+key+'.png'));
+ assert.equal(crypto.createHash('sha256').update(source).digest('hex'),audit.original);
+ assert.deepEqual([source.readUInt32BE(16),source.readUInt32BE(20)],[1024,1536]);
+ const file='game/assets/officers/'+id+'.webp';
+ const raw=fs.readFileSync(path.resolve(__dirname,'..',file));
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),audit.sha256);
+ assert(accepted(audit.yaw,audit.pitch)&&(Math.abs(audit.yaw)>=10||audit.pitch<=0),id);
+ assert.equal(OfficerPaintings[id],1024);
+ assert.deepEqual(PortraitFraming[id],[500,500,1000,0]);
+ extra[file]=true;
+}
+const offline=create();
+assert(offline.failAsset('historical-lady-qiu','/assets/officers/historical-lady-qiu.webp'));
+assert.match(offline.html('historical-lady-qiu','仇昭儀'),/portrait-monogram[^>]*>仇</);
+assert.match(offline.html('historical-lady-cai','蔡氏'),/data-portrait-image/);
 assert.equal(Object.keys(original).length,2609);
 assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
 for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){

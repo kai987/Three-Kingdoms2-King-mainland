@@ -421,7 +421,7 @@
   return d+t('代','代')+(up?t('祖','祖'):t('孫','孫'));
  }
  function portrait(p,opt,large=false){
-  if(p.external||root.GamePortraits?.monogram?.(p.key)){
+  if(p.external){
    // Localize the full name once. A standalone 金 would be relabelled as currency.
    const name=root.GameI18n.t(p.name);
    const title=/^(.{2})公主$/u.exec(name);

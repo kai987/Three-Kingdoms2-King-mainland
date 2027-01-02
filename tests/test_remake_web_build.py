@@ -356,6 +356,8 @@ class WebBuildBoundaries(unittest.TestCase):
             key = f'assets/{group}/world.webp'
             assets[key] = group.encode()
             delivery['groups'][group] = WEB.sha256(f'{key} {WEB.sha256(assets[key])}\n'.encode())
+        local = 'assets/officers/historical-lady-qiu.webp'
+        assets[local] = b'local portrait'
         changed = dict(assets, **{'assets/officers/world.webp': b'changed'})
         with self.assertRaisesRegex(ValueError, 'Upload'):
             WEB.publish_art(changed, delivery)
@@ -365,7 +367,10 @@ class WebBuildBoundaries(unittest.TestCase):
         WEB.publish_art(assets, delivery)
         files = json.loads(assets['runtime/art.json'])['files']
         self.assertEqual(len(files), len(WEB.ART_GROUPS))
-        self.assertEqual(set(assets), {'assets/map-426/atlas1/world.webp', 'index.html', 'runtime/art.json'})
+        self.assertEqual(set(assets), {'assets/map-426/atlas1/world.webp', 'index.html', 'runtime/art.json', local})
+        self.assertEqual(assets[local], b'local portrait')
+        self.assertNotIn(local, files)
+        self.assertIn(local.encode(), assets['index.html'])
         self.assertEqual(files['assets/officers/world.webp']['sha256'], WEB.sha256(b'officers'))
         html = assets['index.html']
         self.assertLess(html.index(b'paths.js'), html.index(b'browser-engine.js'))
