@@ -4,6 +4,7 @@ const {createHash}=require('node:crypto')
 const root='docs/verification/art56/'
 const read=f=>JSON.parse(fs.readFileSync(root+f+'.json'))
 function proof(){
+ const poses=require('../faces90/proof.cjs')
  const base=read('base'),chosen=read('chosen'),sheets={...read('first'),...read('extra')},family=new Map()
  const masters=read('sheets'),inputs=new Map(fs.readFileSync(root+'inputs.sha256','utf8').trim().split('\n').map(line=>{
   const [sha,path]=line.split(/\s+/)
@@ -40,7 +41,9 @@ function proof(){
   const zone=(x,y)=>(x<=-10?'L':x>=10?'R':'F')+(y>=10?'U':'')
   assert.equal(zone(x,y),zone(r.x,r.y),id)
   const buf=fs.readFileSync(r.path)
-  assert.equal(createHash('sha256').update(buf).digest('hex'),sha,id)
+  const next=poses.get(r.path.slice(4))
+  if(next)assert.equal(next.before,sha,id)
+  assert.equal(createHash('sha256').update(buf).digest('hex'),next?.after??sha,id)
   assert.equal(buf.toString('ascii',8,16),'WEBPVP8 ')
   assert.equal(buf.readUInt16LE(26)&16383,274)
   assert.equal(buf.readUInt16LE(28)&16383,274)

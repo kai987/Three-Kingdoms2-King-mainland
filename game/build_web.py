@@ -355,7 +355,13 @@ def publish_art(assets, delivery, *, revisions=None):
     # Removed files participate in the old digest but never enter the download list.
     previous = {}
     for key, row in (revisions or {}).items():
-        if not re.fullmatch(r'assets/(?:(?:officers|frontier)/[a-z0-9_-]+|frontier/bust/kin-[0-9]{2,3}|court/rulers/world-[a-z_]+-chief)\.webp', key):
+        # Only registered clerk busts enter the static allowlist. Retired
+        # regional portraits have a different path and must stay retired.
+        clerk = key in assets and re.fullmatch(
+            r'assets/frontier/bust/local-[a-z_]{2,24}-(?:[1-9]|1[0-9]|2[0-5])\.webp', key)
+        if not clerk and not re.fullmatch(
+                r'assets/(?:(?:officers|frontier)/[a-z0-9_-]+|frontier/bust/kin-[0-9]{2,3}'
+                r'|court/rulers/world-[a-z_]+-chief)\.webp', key):
             raise ValueError('Invalid portrait revision: ' + key)
         if row['after'] is None:
             if key in assets or not key.startswith('assets/frontier/local-'):

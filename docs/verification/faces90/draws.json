@@ -1,0 +1,56 @@
+{
+  "officers": {
+    "before": {
+      "front": 29.09804,
+      "left": 26.82353,
+      "leftUp": 4.70588,
+      "right": 33.64706,
+      "rightUp": 5.72549,
+      "total": 1275
+    },
+    "after": {
+      "front": 29.09804,
+      "left": 27.21569,
+      "leftUp": 4.31373,
+      "right": 33.80392,
+      "rightUp": 5.56863,
+      "total": 1275
+    }
+  },
+  "male": {
+    "before": {
+      "front": 43.66066,
+      "left": 22.64361,
+      "leftUp": 5.88393,
+      "right": 22.08508,
+      "rightUp": 5.72672,
+      "total": 610000
+    },
+    "after": {
+      "front": 43.66066,
+      "left": 22.64361,
+      "leftUp": 5.88393,
+      "right": 22.08508,
+      "rightUp": 5.72672,
+      "total": 610000
+    }
+  },
+  "female": {
+    "before": {
+      "front": 44.24246,
+      "left": 21.45082,
+      "leftUp": 4.56836,
+      "right": 23.32885,
+      "rightUp": 6.40951,
+      "total": 610000
+    },
+    "after": {
+      "front": 44.24246,
+      "left": 21.45082,
+      "leftUp": 4.56836,
+      "right": 24.32656,
+      "rightUp": 5.4118,
+      "total": 610000
+    }
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "key": "A071",
+    "name": "董白",
+    "k": "san14-candidate-0741",
+    "file": "game/assets/officers/san14-candidate-0741.webp",
+    "mirrored": true,
+    "sha": "804ce7faa9dc979db7106860de7db1aaf10b6c66369b191b6f2d7cd65a675042"
+  },
+  {
+    "key": "A050",
+    "name": "崔氏",
+    "k": "san14-candidate-0322",
+    "file": "game/assets/officers/san14-candidate-0322.webp",
+    "mirrored": true,
+    "sha": "a52662832f37c3a0f08fbaa2184cc443151d8f5ea1b912f62786d2a8fc56fbe4"
+  },
+  {
+    "key": "M0323",
+    "name": "崔州平",
+    "k": "san14-candidate-0323",
+    "file": "game/assets/officers/san14-candidate-0323.webp",
+    "mirrored": false,
+    "sha": "00e07b874f57cf2dd221db7e2a926144b468f49c5b0745aadb7ab1b0d2e7149a"
+  },
+  {
+    "key": "M0774",
+    "name": "马良",
+    "k": "san14-candidate-0774",
+    "file": "game/assets/officers/san14-candidate-0774.webp",
+    "mirrored": true,
+    "sha": "1c0eae472f968fa715c13e8a37009213779212d4816c193f1f2e9368bd7ea84d"
+  },
+  {
+    "key": "M0405",
+    "name": "蒋琬",
+    "k": "san14-candidate-0405",
+    "file": "game/assets/officers/san14-candidate-0405.webp",
+    "mirrored": false,
+    "sha": "539fd4d30efad5f8b0a8b9268269c8764ee6caffc87ae0791386e29b959b4ddd"
+  },
+  {
+    "key": "C784",
+    "name": "米婭",
+    "k": "local-dayuan-25",
+    "file": "game/assets/frontier/bust/local-dayuan-25.webp",
+    "mirrored": false,
+    "sha": "910099efc58a30aa4cfe05a72fdd5e0ccbc174fb73f059ea700f1fbf6a626416"
+  },
+  {
+    "key": "C848",
+    "name": "伽蘭",
+    "k": "local-vijayapuri-19",
+    "file": "game/assets/frontier/bust/local-vijayapuri-19.webp",
+    "mirrored": false,
+    "sha": "9b760950d56ce07d624135225d35d30aa347e8c6bdd5519f7f6974b13d7e9a35"
+  },
+  {
+    "key": "C738",
+    "name": "羅莎",
+    "k": "local-sasan-21",
+    "file": "game/assets/frontier/bust/local-sasan-21.webp",
+    "mirrored": false,
+    "sha": "bcdfbbc74375619421c8a43070bff91d2acf198a0baa61de6a33dd61217c3830"
+  },
+  {
+    "key": "D040",
+    "name": "女儿 80",
+    "k": "kin-80",
+    "file": "game/assets/frontier/kin-80.webp",
+    "mirrored": false,
+    "sha": "1e56367812950cc38430a6119371b81af5fde4f71c664e41ff0536c96444b417"
+  },
+  {
+    "key": "C082",
+    "name": "梁蓉",
+    "k": "local-liangshao-23",
+    "file": "game/assets/frontier/bust/local-liangshao-23.webp",
+    "mirrored": false,
+    "sha": "9071de80af350c4f1ef4704c2d95c74e6c91ccc76c354bcba9764fbe6b8afb8f"
+  },
+  {
+    "key": "C106",
+    "name": "白蘿",
+    "k": "local-yueban-19",
+    "file": "game/assets/frontier/bust/local-yueban-19.webp",
+    "mirrored": false,
+    "sha": "310b1d5e2cc242ae8d0acae0ac8847e2d4901fce98aaaf44bce3e3718a950272"
+  },
+  {
+    "key": "C021",
+    "name": "海蘭",
+    "k": "local-selenga-18",
+    "file": "game/assets/frontier/bust/local-selenga-18.webp",
+    "mirrored": false,
+    "sha": "db83c7f67d683becdd14502528ca4dd2de3f6a35c5c91d0078b77dd66d9033b9"
+  },
+  {
+    "key": "C734",
+    "name": "薩拉",
+    "k": "local-sasan-12",
+    "file": "game/assets/frontier/bust/local-sasan-12.webp",
+    "mirrored": false,
+    "sha": "0842a0ab111ccdb26bfde4be41518aca2d5d645c6015ac90ce1be39d8df70c6a"
+  },
+  {
+    "key": "C833",
+    "name": "娑羅妮",
+    "k": "local-paithan-18",
+    "file": "game/assets/frontier/bust/local-paithan-18.webp",
+    "mirrored": false,
+    "sha": "29fcf3572dd25d2c3d28258ab106e9fcd2338bde8c52b973c6a8ee8567724a4d"
+  },
+  {
+    "key": "D137",
+    "name": "女儿 274",
+    "k": "kin-274",
+    "file": "game/assets/frontier/kin-274.webp",
+    "mirrored": false,
+    "sha": "ed01297930f4728167071ce7c95c64301eff1f8cb7e9f7d24b284f51a4c54b1b"
+  },
+  {
+    "key": "C050",
+    "name": "妮伽",
+    "k": "local-balkh-19",
+    "file": "game/assets/frontier/bust/local-balkh-19.webp",
+    "mirrored": false,
+    "sha": "e109b6de4544aa6d9f9d1f6cec58a238d1ff37787688f1210b175bdf4211f44e"
+  },
+  {
+    "key": "C497",
+    "name": "夜麻乃",
+    "k": "local-yamatai-18",
+    "file": "game/assets/frontier/bust/local-yamatai-18.webp",
+    "mirrored": false,
+    "sha": "d789c90b9fcf54cc33e7549f714f9908f9290f951da3dfd19449eee0d2ca1c00"
+  },
+  {
+    "key": "D108",
+    "name": "女儿 216",
+    "k": "kin-216",
+    "file": "game/assets/frontier/kin-216.webp",
+    "mirrored": false,
+    "sha": "be0125874b1ead84d38c3eb05a64dda9b234e76980b3b9a29acfbc86816371f0"
+  },
+  {
+    "key": "M0454",
+    "name": "审荣",
+    "k": "san14-candidate-0454",
+    "file": "game/assets/officers/san14-candidate-0454.webp",
+    "mirrored": false,
+    "sha": "0f01edc6673db8a9018618475ffc9be395e23f94aecc35e976d2479ee610c49b"
+  },
+  {
+    "key": "M0513",
+    "name": "仓慈",
+    "k": "san14-candidate-0513",
+    "file": "game/assets/officers/san14-candidate-0513.webp",
+    "mirrored": true,
+    "sha": "93a435ee59b6027d8e10865dfe11dc9cf8eb630bc3aa4e36cf40ac2abd0dc326"
+  }
+]

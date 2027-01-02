@@ -156,7 +156,7 @@ for(const [p,row] of Object.entries(likeness.installed)){
 }
 for(const [p,edit] of edition87.changes){
  if(!installed[p]){
-  if(p.startsWith('/assets/frontier/bust/kin-')){
+  if(p.startsWith('/assets/frontier/bust/kin-')||p.startsWith('/assets/frontier/bust/local-')){
    installed[p]={old:edit.before,sha:edit.after,side:edit.side}
   }
   continue

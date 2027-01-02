@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二十人画像 · 姿态校订</title>
+<style>
+*{box-sizing:border-box}
+:root{--size:274px;--ink:#21312c;--jade:#113932;--gold:#eac17d}
+body{margin:0;background:#f3ead7;color:var(--ink);font:15px/1.5 "PingFang SC",sans-serif}
+header,nav,main,footer{padding-inline:clamp(12px,3vw,50px)}
+header{padding-block:23px 22px;background:var(--jade);color:#ffefcb;border-bottom:3px double var(--gold);display:flex;align-items:center;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+h1,h2,summary{font-family:"Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:clamp(23px,3vw,36px);letter-spacing:.09em;margin:0 0 5px}
+header p,footer p{margin:0}
+header p{color:#e8d4ae}
+#summary{display:flex;gap:clamp(15px,2vw,38px);font-size:13px;flex-wrap:wrap}
+#summary b{display:block;font-weight:500;color:var(--gold);font-size:clamp(16px,2vw,23px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;background:#fcf6e9;padding-block:12px;border-bottom:1px solid #cbba99}
+nav div{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button,dialog button{border:1px solid #bfae90;border-radius:4px;padding:5px 11px;background:transparent}
+nav [aria-pressed=true],dialog button:hover{background:var(--jade);color:#ffefcb;border-color:var(--jade)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--size) * 2 + 6px)),1fr));gap:22px 20px;padding-block:20px}
+article{min-width:0;margin:auto;width:min(100%,calc(var(--size)*2 + 6px));scroll-margin-top:10px}
+h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 7px;line-height:1.4;font-size:21px}
+h2 small{font:13px system-ui;letter-spacing:1px;color:#7d6042}
+.pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;border:none;background:none;cursor:zoom-in}
+figure{margin:0;background:#fffaf0;position:relative}
+img{width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.mirror img{transform:scaleX(-1)}
+figcaption{padding:6px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+figcaption b{display:block;background:#554f42;color:#fff8e6;padding:2px 6px;letter-spacing:.1em;margin:-6px -6px 4px}
+figure+figure b{background:var(--jade);color:#ffe2a0}
+figcaption span{display:inline-block;white-space:nowrap;margin:0 3px}
+footer{padding-block:20px;background:#e8dcc2;color:#493f31}
+dialog{padding:18px;width:min(1290px,98vw,170vh);background:#fcf6e9;border:1px solid #a68c5e;color:var(--ink)}
+dialog::backdrop{background:#071513db}
+dialog .pair{cursor:default;text-align:center}
+.actions{display:flex;justify-content:space-between;margin-top:14px}
+body.small main{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.small main article{width:130px}.small main h2{font-size:15px}.small main .pair{width:86px;margin:auto}
+.small main figcaption{font-size:11px;padding:0}.small main figcaption span{display:none}.small main figcaption b{margin:0;padding:1px}
+@media(max-width:650px){header{gap:10px}nav button{padding:5px 9px;font-size:14px}figcaption{font-size:12px}header p{font-size:13px}dialog{padding:10px}}
+body.print nav,body.print footer,body.print figcaption span,body.print #summary{display:none}
+body.print header{padding:16px 25px}body.print h1{font-size:28px}body.print header p{font-size:16px}
+body.print main{padding:15px 20px 24px;gap:14px 22px;grid-template-columns:repeat(4,1fr)}
+body.print h2{font-size:18px;margin-bottom:4px}body.print figcaption{padding:0}body.print figcaption b{margin:0}
+</style>
+<header><div><h1>二十人画像 · 姿态校订</h1><p>每组左为旧版，右为重绘。均按游戏内朝向展示。</p></div><div id="summary"></div></header>
+<nav aria-label="对照设置"><div id="kind"><button data-v="" aria-pressed="true">全部 20</button><button data-v="AM">名册 7</button><button data-v="C">文吏 10</button><button data-v="D">女儿 3</button></div><div id="size"><button data-v="40">40 px</button><button data-v="160">160 px</button><button data-v="274" aria-pressed="true">274 px</button></div></nav>
+<main></main>
+<footer><p>点击画像可放大并排查看，用左右方向键切换人物。手机上会自动适应屏幕宽度。</p><p>俯仰为正表示抬头，为负表示低头。侧倾和眼中点至下巴的偏角均取绝对值。角度为模型估计，头颈姿态请结合肩线和领口判断。</p></footer>
+<dialog aria-labelledby="name"><div id="focus"></div><div class="actions"><button id="back">‹ 上一组</button><button id="exit">关闭</button><button id="next">下一组 ›</button></div></dialog>
+<script>
+const rows=/*DATA*/;
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog');
+const labels=['俯仰','侧倾','下巴偏角'],fields=['pitch','roll','chin'];
+const format=n=>(Math.abs(n)<.05?0:n).toFixed(1)+'°';
+const mean=(side,field)=>format(rows.reduce((a,t)=>a+Math.abs(t[side][field]),0)/rows.length);
+$('#summary').innerHTML=fields.map((k,i)=>'<div>'+labels[i]+'平均幅度<b>'+mean('before',k)+' → '+mean('after',k)+'</b></div>').join('');
+const title=t=>'<h2>'+t.name+'<small>'+t.key+'</small></h2>';
+const pair=t=>['before','after'].map((s,i)=>'<figure class="'+(t.mirrored?'mirror':'')+'"><img src="'+t[s].src+'" alt="'+t.name+(i?'重绘':'原图')+'"><figcaption><b>'+(i?'重绘':'原图')+'</b>'+fields.map((k,j)=>'<span>'+labels[j]+' '+format(j?Math.abs(t[s][k]):t[s][k])+'</span>').join('')+'</figcaption></figure>').join('');
+let selected=0,visible=rows;
+function focusRow(n){
+ selected=(n+visible.length)%visible.length;
+ const t=visible[selected];
+ $('#focus').innerHTML=title(t).replace('<h2>','<h2 id="name">')+'<div class="pair">'+pair(t)+'</div>';
+ if(!dialog.open)dialog.showModal();
+}
+function render(){
+ main.replaceChildren();
+ visible.forEach((t,i)=>{
+  let a=document.createElement('article');a.id=t.key;
+  a.innerHTML=title(t)+'<button class="pair" aria-label="放大'+t.name+'的新旧画像">'+pair(t)+'</button>';
+  a.querySelector('button').onclick=()=>focusRow(i);main.append(a);
+ });
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ const group=b.parentElement,v=b.dataset.v;
+ group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+ if(group.id==='kind'){visible=rows.filter(t=>!v||v.includes(t.key[0]));render()}
+ else{document.body.style.setProperty('--size',v+'px');document.body.classList.toggle('small',v==='40')}
+});
+$('#back').onclick=()=>focusRow(selected-1);$('#next').onclick=()=>focusRow(selected+1);
+$('#exit').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();focusRow(selected+(e.key==='ArrowRight'?1:-1))}};
+render();
+</script>
+</html>

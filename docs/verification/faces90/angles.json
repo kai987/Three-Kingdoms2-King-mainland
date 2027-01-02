@@ -1,0 +1,1236 @@
+{
+  "C784": {
+    "before": {
+      "yaw": 15.98947,
+      "pitch": 12.1683,
+      "roll": -14.314245,
+      "chin": -20.666933,
+      "sha": "910099efc58a30aa4cfe05a72fdd5e0ccbc174fb73f059ea700f1fbf6a626416",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 15.568445,
+      "pitch": -1.88915,
+      "roll": -1.97757,
+      "chin": -2.96777,
+      "sha": "a715d74c8fe05f19be8677707ef4ea215367e972bc45535fb1f639fa00c33338",
+      "passes": 2,
+      "likeness": 0.761667,
+      "gap": 19,
+      "source": "8fa85c5d6b47609f8554cfdb75c50bf1d0a600ed11c983b8e164c585b405d12b"
+    },
+    "option": "C784-13",
+    "nearest": [
+      [
+        0.791344,
+        "game/assets/frontier/bust/local-vijayapuri-19.webp"
+      ],
+      [
+        0.789047,
+        "game/assets/frontier/bust/local-liangshao-23.webp"
+      ],
+      [
+        0.784391,
+        "game/assets/frontier/kin-164.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C050": {
+    "before": {
+      "yaw": 16.253205,
+      "pitch": 12.60481,
+      "roll": -10.656635,
+      "chin": -17.445431,
+      "sha": "e109b6de4544aa6d9f9d1f6cec58a238d1ff37787688f1210b175bdf4211f44e",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 17.55249,
+      "pitch": 0.609345,
+      "roll": -3.351405,
+      "chin": -5.017501,
+      "sha": "18b9a83c9a308ceadc37f5943e08b33aefd234c2af30d70bce8748fcded50532",
+      "passes": 2,
+      "likeness": 0.817152,
+      "gap": 20,
+      "source": "39fbfb9fa168385bf8525439f00b496daf27f7b1b3786aad6e511ce6e077ddef"
+    },
+    "option": "C050-21",
+    "nearest": [
+      [
+        0.74882,
+        "game/assets/frontier/bust/local-vijayapuri-19.webp"
+      ],
+      [
+        0.740103,
+        "game/assets/frontier/bust/local-liangshao-23.webp"
+      ],
+      [
+        0.735772,
+        "game/assets/frontier/bust/local-dayuan-25.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C082": {
+    "before": {
+      "yaw": 21.93193,
+      "pitch": 15.84545,
+      "roll": -7.91329,
+      "chin": -18.920767,
+      "sha": "9071de80af350c4f1ef4704c2d95c74e6c91ccc76c354bcba9764fbe6b8afb8f",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 21.69782,
+      "pitch": 1.622325,
+      "roll": -1.456755,
+      "chin": -5.449465,
+      "sha": "d63ddad38779c5b4fcd389f57ade3200c57b6c41aef926950269481d8fc4a908",
+      "passes": 2,
+      "likeness": 0.763945,
+      "gap": 20,
+      "source": "39fbfb9fa168385bf8525439f00b496daf27f7b1b3786aad6e511ce6e077ddef"
+    },
+    "option": "C082-21",
+    "nearest": [
+      [
+        0.789047,
+        "game/assets/frontier/bust/local-dayuan-25.webp"
+      ],
+      [
+        0.758584,
+        "game/assets/frontier/bust/local-xiongnu-21.webp"
+      ],
+      [
+        0.75472,
+        "game/assets/frontier/kin-60.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C738": {
+    "before": {
+      "yaw": 15.340005,
+      "pitch": 15.92264,
+      "roll": -11.304665,
+      "chin": -19.661083,
+      "sha": "bcdfbbc74375619421c8a43070bff91d2acf198a0baa61de6a33dd61217c3830",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 18.36385,
+      "pitch": 1.396985,
+      "roll": -2.02082,
+      "chin": -5.178345,
+      "sha": "45bec79ef066e50f8661ba126b253754c7acb1b541b897e4aa2f01b51a1af3c6",
+      "passes": 2,
+      "likeness": 0.849124,
+      "gap": 20,
+      "source": "39fbfb9fa168385bf8525439f00b496daf27f7b1b3786aad6e511ce6e077ddef"
+    },
+    "option": "C738-21",
+    "nearest": [
+      [
+        0.807835,
+        "game/assets/frontier/bust/local-arsacid-21.webp"
+      ],
+      [
+        0.754638,
+        "game/assets/frontier/bust/local-sasan-12.webp"
+      ],
+      [
+        0.753611,
+        "game/assets/frontier/kin-212.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.807835,
+        "game/assets/frontier/bust/local-arsacid-21.webp"
+      ]
+    ]
+  },
+  "D040": {
+    "before": {
+      "yaw": 17.208315,
+      "pitch": 14.110315,
+      "roll": -10.002185,
+      "chin": -17.731669,
+      "sha": "1e56367812950cc38430a6119371b81af5fde4f71c664e41ff0536c96444b417",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 15.52736,
+      "pitch": 0.681285,
+      "roll": -1.738775,
+      "chin": -3.882093,
+      "sha": "e810216448e7cf987d1d1c15fc9d50a53bea1b57ce8653a0134a340d9ce0d7ca",
+      "passes": 2,
+      "likeness": 0.774574,
+      "gap": 20,
+      "source": "b6ca31a19ae11cb26e87a49486dc44646ea7f43c0e7923162b946ec2b946bea9"
+    },
+    "option": "D040-31",
+    "nearest": [
+      [
+        0.726584,
+        "game/assets/frontier/bust/local-sidiao-11.webp"
+      ],
+      [
+        0.713587,
+        "game/assets/frontier/kin-274.webp"
+      ],
+      [
+        0.709399,
+        "game/assets/frontier/bust/local-shan-22.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C833": {
+    "before": {
+      "yaw": 15.32245,
+      "pitch": 15.45129,
+      "roll": -9.504385,
+      "chin": -17.596861,
+      "sha": "29fcf3572dd25d2c3d28258ab106e9fcd2338bde8c52b973c6a8ee8567724a4d",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 15.607435,
+      "pitch": -0.479545,
+      "roll": -2.315025,
+      "chin": -3.828151,
+      "sha": "16bbaf5baf6c934bd06e344405039473156266ec44ad8cc9c632af45e8ff61d9",
+      "passes": 2,
+      "likeness": 0.737905,
+      "gap": 19,
+      "source": "b6ca31a19ae11cb26e87a49486dc44646ea7f43c0e7923162b946ec2b946bea9"
+    },
+    "option": "C833-31",
+    "nearest": [
+      [
+        0.734114,
+        "game/assets/frontier/bust/local-yamatai-18.webp"
+      ],
+      [
+        0.714553,
+        "game/assets/frontier/bust/local-saro-22.webp"
+      ],
+      [
+        0.705096,
+        "game/assets/frontier/bust/local-liangshao-23.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C106": {
+    "before": {
+      "yaw": 16.394725,
+      "pitch": 11.83258,
+      "roll": -14.075155,
+      "chin": -20.120347,
+      "sha": "310b1d5e2cc242ae8d0acae0ac8847e2d4901fce98aaaf44bce3e3718a950272",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 16.27927,
+      "pitch": -0.055025,
+      "roll": -0.516825,
+      "chin": -2.475165,
+      "sha": "d611de6c4a052b455413aa0ea18f3a5beb51b04abbf5e391c969b6eb28920914",
+      "passes": 2,
+      "likeness": 0.817371,
+      "gap": 19,
+      "source": "7e5c4e096a5db9bcf73a6009fb7832c6a205f883c1b414a5fc13c8a06f01f2a5"
+    },
+    "option": "C106-41",
+    "nearest": [
+      [
+        0.778531,
+        "game/assets/frontier/kin-96.webp"
+      ],
+      [
+        0.769571,
+        "game/assets/frontier/bust/local-yamatai-18.webp"
+      ],
+      [
+        0.757567,
+        "game/assets/frontier/kin-36.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C497": {
+    "before": {
+      "yaw": 18.5162,
+      "pitch": 14.684625,
+      "roll": -7.615385,
+      "chin": -16.636175,
+      "sha": "d789c90b9fcf54cc33e7549f714f9908f9290f951da3dfd19449eee0d2ca1c00",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 15.112085,
+      "pitch": -1.83554,
+      "roll": -0.75245,
+      "chin": -2.3989,
+      "sha": "f892c2d18c22e38cd29be0dfe767577bf37b8e582ca687e1458be49cacc142bc",
+      "passes": 2,
+      "likeness": 0.753014,
+      "gap": 20,
+      "source": "7e5c4e096a5db9bcf73a6009fb7832c6a205f883c1b414a5fc13c8a06f01f2a5"
+    },
+    "option": "C497-41",
+    "nearest": [
+      [
+        0.769571,
+        "game/assets/frontier/bust/local-yueban-19.webp"
+      ],
+      [
+        0.769562,
+        "game/assets/frontier/bust/local-selenga-18.webp"
+      ],
+      [
+        0.734114,
+        "game/assets/frontier/bust/local-paithan-18.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C848": {
+    "before": {
+      "yaw": 18.7809,
+      "pitch": 13.1879,
+      "roll": -12.03706,
+      "chin": -19.537496,
+      "sha": "9b760950d56ce07d624135225d35d30aa347e8c6bdd5519f7f6974b13d7e9a35",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 16.16014,
+      "pitch": 0.437145,
+      "roll": -0.567135,
+      "chin": -2.480483,
+      "sha": "f50cf0fd9607096c93565cfc17d7e6a30935569c5285528d0ff454930594fac8",
+      "passes": 2,
+      "likeness": 0.770727,
+      "gap": 20,
+      "source": "7e5c4e096a5db9bcf73a6009fb7832c6a205f883c1b414a5fc13c8a06f01f2a5"
+    },
+    "option": "C848-41",
+    "nearest": [
+      [
+        0.791344,
+        "game/assets/frontier/bust/local-dayuan-25.webp"
+      ],
+      [
+        0.772612,
+        "game/assets/frontier/kin-96.webp"
+      ],
+      [
+        0.749828,
+        "game/assets/frontier/kin-242.webp"
+      ]
+    ],
+    "review": []
+  },
+  "M0454": {
+    "before": {
+      "yaw": 16.790825,
+      "pitch": 12.85766,
+      "roll": -8.69682,
+      "chin": -14.83524,
+      "sha": "0f01edc6673db8a9018618475ffc9be395e23f94aecc35e976d2479ee610c49b",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 19.676255,
+      "pitch": 0.48818,
+      "roll": -0.93666,
+      "chin": -3.929783,
+      "sha": "afb695b5e7207da4e812476c18975735ec515af1c1e795bc1a1385fba756bb7d",
+      "passes": 2,
+      "likeness": 0.899598,
+      "gap": 112,
+      "source": "6508a7a198ab2cc6ab8d37ff114d269f7c9bc9b175773715b1f78655ba95465f"
+    },
+    "option": "M0454-b",
+    "nearest": [
+      [
+        0.847284,
+        "game/assets/officers/san14-candidate-0844.webp"
+      ],
+      [
+        0.842576,
+        "game/assets/officers/san14-candidate-0455.webp"
+      ],
+      [
+        0.838476,
+        "game/assets/officers/san14-candidate-0241.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.847284,
+        "game/assets/officers/san14-candidate-0844.webp"
+      ],
+      [
+        0.842576,
+        "game/assets/officers/san14-candidate-0455.webp"
+      ],
+      [
+        0.838476,
+        "game/assets/officers/san14-candidate-0241.webp"
+      ],
+      [
+        0.832911,
+        "game/assets/officers/san14-candidate-0766.webp"
+      ],
+      [
+        0.832789,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.831871,
+        "game/assets/officers/san14-candidate-0051.webp"
+      ],
+      [
+        0.825839,
+        "game/assets/court/rulers/san14-candidate-0525.webp"
+      ],
+      [
+        0.825373,
+        "game/assets/officers/san14-candidate-0784.webp"
+      ],
+      [
+        0.824058,
+        "game/assets/officers/san14-candidate-0450.webp"
+      ],
+      [
+        0.8233,
+        "game/assets/officers/san14-candidate-0917.webp"
+      ],
+      [
+        0.822478,
+        "game/assets/officers/san14-candidate-0837.webp"
+      ],
+      [
+        0.819386,
+        "game/assets/officers/san14-candidate-0513.webp"
+      ],
+      [
+        0.817494,
+        "game/assets/officers/san14-candidate-0007.webp"
+      ],
+      [
+        0.817428,
+        "game/assets/officers/san14-candidate-0048.webp"
+      ],
+      [
+        0.816684,
+        "game/assets/court/rulers/world-yutian-chief.webp"
+      ],
+      [
+        0.815114,
+        "game/assets/officers/san14-candidate-0323.webp"
+      ],
+      [
+        0.813752,
+        "game/assets/officers/san14-candidate-0559.webp"
+      ],
+      [
+        0.81083,
+        "game/assets/officers/san14-candidate-0762.webp"
+      ],
+      [
+        0.809762,
+        "game/assets/officers/san14-candidate-0139.webp"
+      ],
+      [
+        0.809421,
+        "game/assets/officers/san14-candidate-0824.webp"
+      ],
+      [
+        0.807103,
+        "game/assets/officers/san14-candidate-0399.webp"
+      ],
+      [
+        0.80665,
+        "game/assets/officers/san14-candidate-0006.webp"
+      ],
+      [
+        0.806542,
+        "game/assets/officers/san14-candidate-0312.webp"
+      ],
+      [
+        0.806349,
+        "game/assets/officers/san14-candidate-0467.webp"
+      ],
+      [
+        0.805994,
+        "game/assets/officers/san14-candidate-0354.webp"
+      ],
+      [
+        0.805652,
+        "game/assets/officers/san14-candidate-0539.webp"
+      ],
+      [
+        0.803442,
+        "game/assets/officers/san14-candidate-0591.webp"
+      ],
+      [
+        0.802064,
+        "game/assets/officers/san14-candidate-0421.webp"
+      ],
+      [
+        0.801596,
+        "game/assets/court/rulers/historical-song-jian.webp"
+      ],
+      [
+        0.801192,
+        "game/assets/officers/later/san14-candidate-0332.webp"
+      ],
+      [
+        0.801101,
+        "game/assets/officers/san14-candidate-0434.webp"
+      ],
+      [
+        0.800348,
+        "game/assets/officers/san14-candidate-0738.webp"
+      ]
+    ]
+  },
+  "A071": {
+    "before": {
+      "yaw": -17.511655,
+      "pitch": 12.681505,
+      "roll": 9.967215,
+      "chin": 18.423388,
+      "sha": "804ce7faa9dc979db7106860de7db1aaf10b6c66369b191b6f2d7cd65a675042",
+      "passes": 2
+    },
+    "after": {
+      "yaw": -17.01414,
+      "pitch": -2.742635,
+      "roll": 3.588205,
+      "chin": 4.595186,
+      "sha": "30a41ecf2e0bad911af798897c823678155996c0b0ed7597886628fd9547601d",
+      "passes": 2,
+      "likeness": 0.853878,
+      "gap": 88,
+      "source": "e7a9c16c2a8cfc79475f3b05ac99bbc84005c1207c115de66161ad1200eb5896"
+    },
+    "option": "A071",
+    "nearest": [
+      [
+        0.731559,
+        "game/assets/officers/san14-candidate-0322.webp"
+      ],
+      [
+        0.704986,
+        "game/assets/officers/san14-candidate-0163.webp"
+      ],
+      [
+        0.685496,
+        "game/assets/court/people/bust/clerk-15.webp"
+      ]
+    ],
+    "review": []
+  },
+  "A050": {
+    "before": {
+      "yaw": -16.594625,
+      "pitch": 12.083725,
+      "roll": 12.7114,
+      "chin": 18.9833,
+      "sha": "a52662832f37c3a0f08fbaa2184cc443151d8f5ea1b912f62786d2a8fc56fbe4",
+      "passes": 2
+    },
+    "after": {
+      "yaw": -19.19347,
+      "pitch": 0.72886,
+      "roll": 2.380515,
+      "chin": 3.935374,
+      "sha": "92d601b3150c0245400e3bf659305b39c444893413360189f5fa23ccb549b8c6",
+      "passes": 2,
+      "likeness": 0.8024,
+      "gap": 76,
+      "source": "f4f93f991289934b7f698c1a210d54b1a862700afae0c7297bd5c6e01f9cfc57"
+    },
+    "option": "A050",
+    "nearest": [
+      [
+        0.731559,
+        "game/assets/officers/san14-candidate-0741.webp"
+      ],
+      [
+        0.701669,
+        "game/assets/frontier/bust/local-okjeo-25.webp"
+      ],
+      [
+        0.694763,
+        "game/assets/officers/san14-candidate-0580.webp"
+      ]
+    ],
+    "review": []
+  },
+  "M0405": {
+    "before": {
+      "yaw": -19.410895,
+      "pitch": 12.681815,
+      "roll": 9.065485,
+      "chin": 13.57813,
+      "sha": "539fd4d30efad5f8b0a8b9268269c8764ee6caffc87ae0791386e29b959b4ddd",
+      "passes": 2
+    },
+    "after": {
+      "yaw": -18.148365,
+      "pitch": -3.899695,
+      "roll": 0.259415,
+      "chin": 0.083158,
+      "sha": "5f4d1c1989e0373f6af71e9dc041bcc9cebaa53471176a696696e6628dfbc802",
+      "passes": 2,
+      "likeness": 0.893751,
+      "gap": 76,
+      "source": "5b94b4516cef55c53372045641e336f87f07b8e89bd1fdfa842a6b415d25ee3b"
+    },
+    "option": "M0405",
+    "nearest": [
+      [
+        0.8517,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.842731,
+        "game/assets/court/rulers/world-yutian-chief.webp"
+      ],
+      [
+        0.829162,
+        "game/assets/officers/san14-candidate-0172.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.8517,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.842731,
+        "game/assets/court/rulers/world-yutian-chief.webp"
+      ],
+      [
+        0.829162,
+        "game/assets/officers/san14-candidate-0172.webp"
+      ],
+      [
+        0.826998,
+        "game/assets/officers/san14-candidate-0988.webp"
+      ],
+      [
+        0.825926,
+        "game/assets/officers/historical-expansion-0011.webp"
+      ],
+      [
+        0.823193,
+        "game/assets/court/rulers/world-xiyu-chief.webp"
+      ],
+      [
+        0.821878,
+        "game/assets/officers/san14-candidate-0699.webp"
+      ],
+      [
+        0.820871,
+        "game/assets/officers/san14-candidate-0303.webp"
+      ],
+      [
+        0.820106,
+        "game/assets/officers/san14-candidate-0241.webp"
+      ],
+      [
+        0.817998,
+        "game/assets/court/rulers/san14-candidate-0091.webp"
+      ],
+      [
+        0.816323,
+        "game/assets/officers/san14-candidate-0006.webp"
+      ],
+      [
+        0.815759,
+        "game/assets/officers/san14-candidate-0837.webp"
+      ],
+      [
+        0.814899,
+        "game/assets/court/rulers/thumb/world-xiyu-chief.webp"
+      ],
+      [
+        0.813152,
+        "game/assets/court/rulers/san14-candidate-0647.webp"
+      ],
+      [
+        0.813074,
+        "game/assets/officers/world-huangzhong-guard.webp"
+      ],
+      [
+        0.812312,
+        "game/assets/officers/san14-candidate-0455.webp"
+      ],
+      [
+        0.810889,
+        "game/assets/officers/san14-candidate-0673.webp"
+      ],
+      [
+        0.809764,
+        "game/assets/officers/san14-candidate-0218.webp"
+      ],
+      [
+        0.809543,
+        "game/assets/officers/san14-candidate-0659.webp"
+      ],
+      [
+        0.808749,
+        "game/assets/officers/san14-candidate-0691.webp"
+      ],
+      [
+        0.808334,
+        "game/assets/officers/san14-candidate-0738.webp"
+      ],
+      [
+        0.808327,
+        "game/assets/officers/san14-candidate-0765.webp"
+      ],
+      [
+        0.808124,
+        "game/assets/officers/san14-candidate-0312.webp"
+      ],
+      [
+        0.807925,
+        "game/assets/officers/san14-candidate-0354.webp"
+      ],
+      [
+        0.807401,
+        "game/assets/officers/historical-expansion-0010.webp"
+      ],
+      [
+        0.807088,
+        "game/assets/court/rulers/thumb/san14-candidate-0091.webp"
+      ],
+      [
+        0.806781,
+        "game/assets/officers/san14-candidate-0440.webp"
+      ],
+      [
+        0.803517,
+        "game/assets/officers/san14-candidate-0476.webp"
+      ],
+      [
+        0.803486,
+        "game/assets/court/rulers/san14-candidate-0280.webp"
+      ],
+      [
+        0.803054,
+        "game/assets/court/rulers/historical-goguryeo-dongcheon.webp"
+      ],
+      [
+        0.801701,
+        "game/assets/officers/san14-candidate-0415.webp"
+      ],
+      [
+        0.801343,
+        "game/assets/officers/san14-candidate-0107.webp"
+      ],
+      [
+        0.801121,
+        "game/assets/officers/san14-candidate-0407.webp"
+      ],
+      [
+        0.800631,
+        "game/assets/officers/san14-candidate-0288.webp"
+      ],
+      [
+        0.800445,
+        "game/assets/court/rulers/san14-candidate-0525.webp"
+      ]
+    ]
+  },
+  "M0323": {
+    "before": {
+      "yaw": 21.316315,
+      "pitch": 14.011755,
+      "roll": -13.04186,
+      "chin": -20.59751,
+      "sha": "00e07b874f57cf2dd221db7e2a926144b468f49c5b0745aadb7ab1b0d2e7149a",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 20.427135,
+      "pitch": -1.47769,
+      "roll": -0.71693,
+      "chin": -3.161374,
+      "sha": "7d0c87d1d7ac4319a5c85203b580d554fe189816406e9dd1728460303961450a",
+      "passes": 2,
+      "likeness": 0.885127,
+      "gap": 59,
+      "source": "19b56eb76478041863e49470d931f9a9b52991eb764428a7eb4a8ed7e5e3f01a"
+    },
+    "option": "M0323",
+    "nearest": [
+      [
+        0.849823,
+        "game/assets/officers/san14-candidate-0467.webp"
+      ],
+      [
+        0.841945,
+        "game/assets/officers/san14-candidate-0917.webp"
+      ],
+      [
+        0.834987,
+        "game/assets/officers/san14-candidate-0436.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.849823,
+        "game/assets/officers/san14-candidate-0467.webp"
+      ],
+      [
+        0.841945,
+        "game/assets/officers/san14-candidate-0917.webp"
+      ],
+      [
+        0.834987,
+        "game/assets/officers/san14-candidate-0436.webp"
+      ],
+      [
+        0.83255,
+        "game/assets/officers/san14-candidate-0915.webp"
+      ],
+      [
+        0.829373,
+        "game/assets/officers/san14-candidate-0930.webp"
+      ],
+      [
+        0.828106,
+        "game/assets/officers/san14-candidate-0455.webp"
+      ],
+      [
+        0.815488,
+        "game/assets/court/rulers/san14-candidate-0280.webp"
+      ],
+      [
+        0.815114,
+        "game/assets/officers/san14-candidate-0454.webp"
+      ],
+      [
+        0.814594,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.814067,
+        "game/assets/officers/san14-candidate-0354.webp"
+      ],
+      [
+        0.812635,
+        "game/assets/officers/san14-candidate-0617.webp"
+      ],
+      [
+        0.810368,
+        "game/assets/officers/san14-candidate-0006.webp"
+      ],
+      [
+        0.810085,
+        "game/assets/officers/san14-candidate-0646.webp"
+      ],
+      [
+        0.808092,
+        "game/assets/officers/san14-candidate-0476.webp"
+      ],
+      [
+        0.804874,
+        "game/assets/officers/historical-yuan-chen.webp"
+      ],
+      [
+        0.804468,
+        "game/assets/officers/san14-candidate-0241.webp"
+      ],
+      [
+        0.804271,
+        "game/assets/officers/san14-candidate-0673.webp"
+      ],
+      [
+        0.804099,
+        "game/assets/court/rulers/san14-candidate-0525.webp"
+      ],
+      [
+        0.802731,
+        "game/assets/officers/san14-candidate-0765.webp"
+      ],
+      [
+        0.801907,
+        "game/assets/officers/san14-candidate-0712.webp"
+      ],
+      [
+        0.800165,
+        "game/assets/officers/san14-candidate-0627.webp"
+      ]
+    ]
+  },
+  "M0513": {
+    "before": {
+      "yaw": -15.78252,
+      "pitch": 10.056585,
+      "roll": 10.273495,
+      "chin": 14.932362,
+      "sha": "93a435ee59b6027d8e10865dfe11dc9cf8eb630bc3aa4e36cf40ac2abd0dc326",
+      "passes": 2
+    },
+    "after": {
+      "yaw": -16.59961,
+      "pitch": -1.89888,
+      "roll": 2.058785,
+      "chin": 3.534452,
+      "sha": "38e94ae5903690e0d30194ac9196e503e8632a097bc5c69568a2a0df7b742eb6",
+      "passes": 2,
+      "likeness": 0.938958,
+      "gap": 72,
+      "source": "bff003a11813fa66e7acc2680d60abeb97f223103ed8f0e784618133ec2963ca"
+    },
+    "option": "M0513",
+    "nearest": [
+      [
+        0.846112,
+        "game/assets/officers/san14-candidate-0450.webp"
+      ],
+      [
+        0.836403,
+        "game/assets/officers/san14-candidate-0072.webp"
+      ],
+      [
+        0.832112,
+        "game/assets/officers/san14-candidate-0904.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.846112,
+        "game/assets/officers/san14-candidate-0450.webp"
+      ],
+      [
+        0.836403,
+        "game/assets/officers/san14-candidate-0072.webp"
+      ],
+      [
+        0.832112,
+        "game/assets/officers/san14-candidate-0904.webp"
+      ],
+      [
+        0.828583,
+        "game/assets/officers/san14-candidate-0782.webp"
+      ],
+      [
+        0.82789,
+        "game/assets/officers/san14-candidate-0273.webp"
+      ],
+      [
+        0.826012,
+        "game/assets/officers/san14-candidate-0312.webp"
+      ],
+      [
+        0.82511,
+        "game/assets/officers/san14-candidate-0004.webp"
+      ],
+      [
+        0.821563,
+        "game/assets/court/rulers/san14-candidate-0525.webp"
+      ],
+      [
+        0.82068,
+        "game/assets/court/rulers/world-yutian-chief.webp"
+      ],
+      [
+        0.820353,
+        "game/assets/officers/san14-candidate-0139.webp"
+      ],
+      [
+        0.819386,
+        "game/assets/officers/san14-candidate-0454.webp"
+      ],
+      [
+        0.816502,
+        "game/assets/officers/san14-candidate-0635.webp"
+      ],
+      [
+        0.810831,
+        "game/assets/court/rulers/historical-song-jian.webp"
+      ],
+      [
+        0.808233,
+        "game/assets/officers/san14-candidate-0185.webp"
+      ],
+      [
+        0.807369,
+        "game/assets/officers/san14-candidate-0241.webp"
+      ],
+      [
+        0.805904,
+        "game/assets/court/rulers/imperial/thumb/san14-candidate-0952.webp"
+      ],
+      [
+        0.805248,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.804977,
+        "game/assets/officers/san14-candidate-0559.webp"
+      ],
+      [
+        0.802654,
+        "game/assets/court/rulers/imperial/san14-candidate-0952.webp"
+      ],
+      [
+        0.802591,
+        "game/assets/officers/world-xiongnu-chief.webp"
+      ],
+      [
+        0.801778,
+        "game/assets/officers/san14-candidate-0058.webp"
+      ]
+    ]
+  },
+  "M0774": {
+    "before": {
+      "yaw": -22.701915,
+      "pitch": 10.71189,
+      "roll": 9.46415,
+      "chin": 16.264821,
+      "sha": "1c0eae472f968fa715c13e8a37009213779212d4816c193f1f2e9368bd7ea84d",
+      "passes": 2
+    },
+    "after": {
+      "yaw": -20.1151,
+      "pitch": 0.06984,
+      "roll": -0.08923,
+      "chin": 3.351239,
+      "sha": "2fc114c187d25e7bb19b8550e221368ef3bb60de856f648474c1f49caa511046",
+      "passes": 2,
+      "likeness": 0.909994,
+      "gap": 54,
+      "source": "e313c2b068498c1115ee632d0096f77867c56a5fdb39dae6265da04c283d17bf"
+    },
+    "option": "M0774",
+    "nearest": [
+      [
+        0.825192,
+        "game/assets/officers/san14-candidate-0838.webp"
+      ],
+      [
+        0.822268,
+        "game/assets/officers/san14-candidate-0670.webp"
+      ],
+      [
+        0.817837,
+        "game/assets/officers/san14-candidate-0610.webp"
+      ]
+    ],
+    "review": [
+      [
+        0.825192,
+        "game/assets/officers/san14-candidate-0838.webp"
+      ],
+      [
+        0.822268,
+        "game/assets/officers/san14-candidate-0670.webp"
+      ],
+      [
+        0.817837,
+        "game/assets/officers/san14-candidate-0610.webp"
+      ],
+      [
+        0.813782,
+        "game/assets/officers/san14-candidate-0861.webp"
+      ],
+      [
+        0.813184,
+        "game/assets/officers/san14-candidate-0332.webp"
+      ],
+      [
+        0.812549,
+        "game/assets/officers/san14-candidate-0846.webp"
+      ],
+      [
+        0.806341,
+        "game/assets/officers/san14-candidate-0648.webp"
+      ],
+      [
+        0.804288,
+        "game/assets/officers/san14-candidate-0272.webp"
+      ],
+      [
+        0.804191,
+        "game/assets/officers/san14-candidate-0431.webp"
+      ],
+      [
+        0.803152,
+        "game/assets/officers/san14-candidate-0410.webp"
+      ],
+      [
+        0.800929,
+        "game/assets/officers/historical-goguryeo-eumu.webp"
+      ],
+      [
+        0.800017,
+        "game/assets/officers/san14-candidate-0747.webp"
+      ]
+    ]
+  },
+  "D108": {
+    "before": {
+      "yaw": 17.92419,
+      "pitch": 13.322,
+      "roll": -8.317435,
+      "chin": -16.295912,
+      "sha": "be0125874b1ead84d38c3eb05a64dda9b234e76980b3b9a29acfbc86816371f0",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 17.24286,
+      "pitch": 0.307375,
+      "roll": -3.670615,
+      "chin": -5.289199,
+      "sha": "559f6044f0d9040d20651a66402634514e918b4c18e7e8aa9fad4bdcbfbd3931",
+      "passes": 2,
+      "likeness": 0.810751,
+      "gap": 20,
+      "source": "bfdfbd85ddfb6d798b8fd9767902b47e9e3895640431173db87efb008f68e123"
+    },
+    "option": "D108-71",
+    "nearest": [
+      [
+        0.773142,
+        "game/assets/frontier/kin-274.webp"
+      ],
+      [
+        0.763832,
+        "game/assets/frontier/bust/local-selenga-18.webp"
+      ],
+      [
+        0.744936,
+        "game/assets/frontier/bust/local-panpan-23.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C021": {
+    "before": {
+      "yaw": 13.38303,
+      "pitch": 11.183415,
+      "roll": -14.30994,
+      "chin": -20.314659,
+      "sha": "db83c7f67d683becdd14502528ca4dd2de3f6a35c5c91d0078b77dd66d9033b9",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 16.460005,
+      "pitch": 0.079085,
+      "roll": -2.45184,
+      "chin": -4.346607,
+      "sha": "95913d648c611f1cc77c90f80c2edce0bbc219884a208fba2e499f412ad50522",
+      "passes": 2,
+      "likeness": 0.685249,
+      "gap": 19,
+      "source": "bfdfbd85ddfb6d798b8fd9767902b47e9e3895640431173db87efb008f68e123"
+    },
+    "option": "C021-71",
+    "nearest": [
+      [
+        0.784151,
+        "game/assets/frontier/kin-36.webp"
+      ],
+      [
+        0.769562,
+        "game/assets/frontier/bust/local-yamatai-18.webp"
+      ],
+      [
+        0.767969,
+        "game/assets/frontier/bust/local-funan-24.webp"
+      ]
+    ],
+    "review": []
+  },
+  "D137": {
+    "before": {
+      "yaw": 20.815985,
+      "pitch": 14.667285,
+      "roll": -8.4513,
+      "chin": -17.409295,
+      "sha": "ed01297930f4728167071ce7c95c64301eff1f8cb7e9f7d24b284f51a4c54b1b",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 18.426765,
+      "pitch": 0.706415,
+      "roll": -1.487745,
+      "chin": -3.623583,
+      "sha": "98cdffea8f42114b4b64ed4cabc2ce802ca87fe6d7f6d72cb615e2b91eef91c0",
+      "passes": 2,
+      "likeness": 0.763447,
+      "gap": 20,
+      "source": "bfdfbd85ddfb6d798b8fd9767902b47e9e3895640431173db87efb008f68e123"
+    },
+    "option": "D137-71",
+    "nearest": [
+      [
+        0.773142,
+        "game/assets/frontier/kin-216.webp"
+      ],
+      [
+        0.743716,
+        "game/assets/frontier/kin-334.webp"
+      ],
+      [
+        0.736303,
+        "game/assets/frontier/bust/local-selenga-18.webp"
+      ]
+    ],
+    "review": []
+  },
+  "C734": {
+    "before": {
+      "yaw": 10.61201,
+      "pitch": 10.6609,
+      "roll": -13.733995,
+      "chin": -18.565155,
+      "sha": "0842a0ab111ccdb26bfde4be41518aca2d5d645c6015ac90ce1be39d8df70c6a",
+      "passes": 2
+    },
+    "after": {
+      "yaw": 11.587665,
+      "pitch": 0.60293,
+      "roll": -2.721825,
+      "chin": -5.025658,
+      "sha": "1eb9f2172d98a14ff1970828202ca2cf02bc5738436dc76ccd5a75f7557548cc",
+      "passes": 2,
+      "likeness": 0.826192,
+      "gap": 20,
+      "source": "bfdfbd85ddfb6d798b8fd9767902b47e9e3895640431173db87efb008f68e123"
+    },
+    "option": "C734-72",
+    "nearest": [
+      [
+        0.76453,
+        "game/assets/frontier/bust/local-anuradhapura-25.webp"
+      ],
+      [
+        0.764294,
+        "game/assets/frontier/bust/local-khwarazm-21.webp"
+      ],
+      [
+        0.75971,
+        "game/assets/frontier/bust/local-sasan-20.webp"
+      ]
+    ],
+    "review": []
+  }
+}

@@ -20,6 +20,7 @@ const prior=new Map(survey.map(row=>row.split(',').slice(3)));
 assert.equal(prior.size,3234);
 assert.equal(survey.filter(line=>line.startsWith('1,')).length,2946);
 const changes=new Map();
+const subsequent=require('../faces90/proof.cjs');
 const raw=new Map();
 const crops=fs.readFileSync(path.join(folder,'crops.csv'),'utf8').trim().split('\n').slice(1);
 assert.equal(Object.keys(delta).length,expected.size);
@@ -32,7 +33,8 @@ for(const line of crops){
  assert(x>=0&&y>=0&&x%2===0&&y%2===0&&side>=274);
  const kin=key.startsWith('kin-');
  const file='assets/'+(kin?'frontier/bust':'officers')+'/'+key+'.webp';
- assert.equal((kin?ClerkBusts:OfficerPaintings)[key],side);
+ const next=subsequent.get('/'+file);
+ assert.equal((kin?ClerkBusts:OfficerPaintings)[key],next?.side??side);
  if(!kin)assert.deepEqual(PortraitFraming[key].slice(0,3),[500,500,1000]);
  const pose=poses[key], item=delta[file];
  if(!raw.has(sheet)){
@@ -59,16 +61,22 @@ for(const line of crops){
  assert.equal(item.side,side);
  assert.equal(item.after,pose.sha);
  assert.notEqual(item.after,item.before);
- assert.equal(revisions[file].after,item.after);
+ if(next){
+  assert.equal(next.before,item.after,file);
+  assert.equal(next.priorSide,item.side,file);
+ }
+ const live=next||item;
+ assert.equal(revisions[file].after,live.after);
  const data=fs.readFileSync(path.join(root,'game',file));
- assert.equal(digest(data),item.after);
- for(const i of [26,28])assert.equal(data.readUInt16LE(i)&16383,side);
+ assert.equal(digest(data),live.after);
+ for(const i of [26,28])assert.equal(data.readUInt16LE(i)&16383,live.side);
  assert.equal(pose.nearest.length,3);
  assert.equal(pose.review.length>0,pose.nearest[0][0]>=.8);
- changes.set('/'+file,item);
+ changes.set('/'+file,{...item,after:live.after,side:live.side});
 }
 assert.equal(expected.size,0);
 assert.equal(new Set(pairs.map(p=>[p.a,p.b].sort().join('/'))).size,21);
 assert.equal(pairs.length,21);
 assert(pairs.every(p=>p.after<.8));
+for(const [file,edit] of subsequent)if(!changes.has(file))changes.set(file,edit);
 module.exports=changes;

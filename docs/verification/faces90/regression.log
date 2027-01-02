@@ -1,0 +1,17 @@
+30 campaigns, 1273 distinct officers, 5 views each, 4 enthroned variants, 69 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+1275 unique encodes, 95 daily and ceremonial pairs, grant cutoff and legacy keys passed.
+841 roster appearances, 143 later portraits.
+30 opening dates, 42 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+161 rulers, 195 native 1080 squares and 19 crowns with 456 strands at 4:3 verified
+31 ceremonial paintings, 54 installed files, 744 strands, 8928 pearls before occlusion and 4:3 lengths checked
+Passed 612 root traversals, 608 links, separate history and campaign records, cache and preview isolation.
+CDN map and character paths, bounded remote texture admission and local fallback OK
+Civil portraits: archival hashes, 3 legacy keys, 10 new portraits and 11 dialogue roles, failure, locale and snapshot checks passed
+13 formal paintings, material, dated full preview and 39 matching compact crops verified
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 160.978s
+
+OK

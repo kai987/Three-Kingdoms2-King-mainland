@@ -484,6 +484,9 @@ class FrontierIdentities(TestCase):
         poses = Counter(v[0] for v in roster.values())
         poses[4] += poses.pop(1)
         paintings = json.loads((folder.parent/'art31/selected.json').read_text())
+        # Keep the original slot and direction weights used by saved draws.
+        # Pose corrections replace the bitmap, without reassigning the slot.
+        changes = json.loads((folder.parent/'faces90/changes.json').read_text())
         hashes = set()
         seen = set()
         self.assertEqual(len(local_staff.NAMES),61)
@@ -505,7 +508,10 @@ class FrontierIdentities(TestCase):
                     path = ROOT/'game/assets/frontier/bust'/(face+'.webp')
                     sha = sha256(path.read_bytes()).hexdigest()
                     info = paintings[face]
-                    self.assertEqual(sha,info[4])
+                    edit = changes.get(path.relative_to(ROOT/'game').as_posix())
+                    if edit:
+                        self.assertEqual(edit['before'], info[4])
+                    self.assertEqual(sha, edit['after'] if edit else info[4])
                     self.assertNotIn(sha,hashes)
                     hashes.add(sha)
                     seen.add(face)

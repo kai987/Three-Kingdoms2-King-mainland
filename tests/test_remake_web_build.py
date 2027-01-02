@@ -381,14 +381,21 @@ class WebBuildBoundaries(unittest.TestCase):
                     f'assets/court/rulers/{invalid}.webp': rule})
         revisions[ruler] = rule
         child = 'assets/frontier/bust/kin-13.webp'
-        for invalid in ('kin-1', 'kin-13/other', 'local-zhouhu-1', '../kin-13'):
+        for invalid in ('kin-1', 'kin-13/other', 'local-zhouhu-1', '../kin-13',
+                        'local-dayuan-26', 'local-../dayuan-25', 'local-dayuan-25/other'):
             with self.assertRaisesRegex(ValueError, 'Invalid portrait revision'):
                 WEB.publish_art(original.copy(), delivery, revisions={
                     f'assets/frontier/bust/{invalid}.webp': rule})
         original[child] = b'new child'
         revisions[child] = dict(before=WEB.sha256(b'old child'), after=WEB.sha256(original[child]))
         child_row = f'{child} {revisions[child]["before"]}\n'
-        groups['frontier'] = WEB.sha256((child_row + old_row + f'{other} {WEB.sha256(original[other])}\n').encode())
+        clerk = 'assets/frontier/bust/local-dayuan-25.webp'
+        original[clerk] = b'new clerk'
+        revisions[clerk] = dict(before=WEB.sha256(b'old clerk'), after=WEB.sha256(original[clerk]))
+        clerk_row = f'{clerk} {revisions[clerk]["before"]}\n'
+        groups['frontier'] = WEB.sha256((child_row + clerk_row + old_row + f'{other} {WEB.sha256(original[other])}\n').encode())
+        with self.assertRaisesRegex(ValueError, 'replacement'):
+            WEB.publish_art({**original, clerk: b'wrong clerk'}, delivery, revisions=revisions)
         with self.assertRaisesRegex(ValueError, 'replacement'):
             WEB.publish_art({**original, child: b'wrong child'}, delivery, revisions=revisions)
         WEB.publish_art(original, delivery, revisions=revisions)
@@ -402,6 +409,9 @@ class WebBuildBoundaries(unittest.TestCase):
         self.assertEqual(original[child], b'new child')
         self.assertIn(child.encode(), original['index.html'])
         self.assertNotIn(child, files)
+        self.assertEqual(original[clerk], b'new clerk')
+        self.assertIn(clerk.encode(), original['index.html'])
+        self.assertNotIn(clerk, files)
         self.assertNotIn(image, files)
         self.assertNotIn(removed, files)
         self.assertNotIn(removed, original)

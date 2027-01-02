@@ -15,6 +15,46 @@
     "after": "8b606dbc82cad8641f3d768b8a810179ad8de30697abd6d04ec5739c6203a639",
     "before": "ce46daffc5c8440e10b5c378f651b1c1353f99d0e297f08d93e3cd462bfac634"
   },
+  "assets/frontier/bust/local-balkh-19.webp": {
+    "after": "18b9a83c9a308ceadc37f5943e08b33aefd234c2af30d70bce8748fcded50532",
+    "before": "e109b6de4544aa6d9f9d1f6cec58a238d1ff37787688f1210b175bdf4211f44e"
+  },
+  "assets/frontier/bust/local-dayuan-25.webp": {
+    "after": "a715d74c8fe05f19be8677707ef4ea215367e972bc45535fb1f639fa00c33338",
+    "before": "910099efc58a30aa4cfe05a72fdd5e0ccbc174fb73f059ea700f1fbf6a626416"
+  },
+  "assets/frontier/bust/local-liangshao-23.webp": {
+    "after": "d63ddad38779c5b4fcd389f57ade3200c57b6c41aef926950269481d8fc4a908",
+    "before": "9071de80af350c4f1ef4704c2d95c74e6c91ccc76c354bcba9764fbe6b8afb8f"
+  },
+  "assets/frontier/bust/local-paithan-18.webp": {
+    "after": "16bbaf5baf6c934bd06e344405039473156266ec44ad8cc9c632af45e8ff61d9",
+    "before": "29fcf3572dd25d2c3d28258ab106e9fcd2338bde8c52b973c6a8ee8567724a4d"
+  },
+  "assets/frontier/bust/local-sasan-12.webp": {
+    "after": "1eb9f2172d98a14ff1970828202ca2cf02bc5738436dc76ccd5a75f7557548cc",
+    "before": "0842a0ab111ccdb26bfde4be41518aca2d5d645c6015ac90ce1be39d8df70c6a"
+  },
+  "assets/frontier/bust/local-sasan-21.webp": {
+    "after": "45bec79ef066e50f8661ba126b253754c7acb1b541b897e4aa2f01b51a1af3c6",
+    "before": "bcdfbbc74375619421c8a43070bff91d2acf198a0baa61de6a33dd61217c3830"
+  },
+  "assets/frontier/bust/local-selenga-18.webp": {
+    "after": "95913d648c611f1cc77c90f80c2edce0bbc219884a208fba2e499f412ad50522",
+    "before": "db83c7f67d683becdd14502528ca4dd2de3f6a35c5c91d0078b77dd66d9033b9"
+  },
+  "assets/frontier/bust/local-vijayapuri-19.webp": {
+    "after": "f50cf0fd9607096c93565cfc17d7e6a30935569c5285528d0ff454930594fac8",
+    "before": "9b760950d56ce07d624135225d35d30aa347e8c6bdd5519f7f6974b13d7e9a35"
+  },
+  "assets/frontier/bust/local-yamatai-18.webp": {
+    "after": "f892c2d18c22e38cd29be0dfe767577bf37b8e582ca687e1458be49cacc142bc",
+    "before": "d789c90b9fcf54cc33e7549f714f9908f9290f951da3dfd19449eee0d2ca1c00"
+  },
+  "assets/frontier/bust/local-yueban-19.webp": {
+    "after": "d611de6c4a052b455413aa0ea18f3a5beb51b04abbf5e391c969b6eb28920914",
+    "before": "310b1d5e2cc242ae8d0acae0ac8847e2d4901fce98aaaf44bce3e3718a950272"
+  },
   "assets/frontier/kin-02.webp": {
     "after": "1587c741e6d3d368a0ad5831d185be3de9977ee616c895fdf438526854872e7c",
     "before": "57e71527f773bbc62b0d0e2bffdef85c12a5f00c67f84be40868ced46976bd68"
@@ -55,6 +95,10 @@
     "after": "5e0b88ac501c8718e2ed0bb249959145896475f4ae2daf34974d3db4ac8bb77a",
     "before": "1ebf8e233f18c7ceabe81ba159b452587f3e7c91f095ec6f4d070ff3b2d92a00"
   },
+  "assets/frontier/kin-216.webp": {
+    "after": "559f6044f0d9040d20651a66402634514e918b4c18e7e8aa9fad4bdcbfbd3931",
+    "before": "be0125874b1ead84d38c3eb05a64dda9b234e76980b3b9a29acfbc86816371f0"
+  },
   "assets/frontier/kin-22.webp": {
     "after": "1d35df111d8b7264c83e5cacfbb706e06af63b4a9dd128edfee9e2db11de8ce4",
     "before": "4735c28a83eb0980f6f3fc1ebf6d4572873625189f07b14b98d57cb86fd030ab"
@@ -67,6 +111,10 @@
     "after": "b0dae031316939596f16a9127cbd69f7ea1e29381180b1ae1e5ed805a42c03e6",
     "before": "8c44d17a77057f1049d71abc5ac3ac3fd7a827a142a1b477e3db52fbba768052"
   },
+  "assets/frontier/kin-274.webp": {
+    "after": "98cdffea8f42114b4b64ed4cabc2ce802ca87fe6d7f6d72cb615e2b91eef91c0",
+    "before": "ed01297930f4728167071ce7c95c64301eff1f8cb7e9f7d24b284f51a4c54b1b"
+  },
   "assets/frontier/kin-28.webp": {
     "after": "788843988a8b1e3ea6ce01339a7dee89ae465dfcd7d7516618bb76a355e27a5d",
     "before": "8931c898fe050b3d7b2932e09c17d52a03507f7842641da8c8a7547280bff8c9"
@@ -78,6 +126,10 @@
   "assets/frontier/kin-32.webp": {
     "after": "ec5e85d41d3a61597ff390543a489d568c7e40e3683e6f7657169be505706c6a",
     "before": "3da00ca79a037be41ae21dfaa7700fa9c4cc130c22a4528ee8d6e50917bf4e38"
+  },
+  "assets/frontier/kin-80.webp": {
+    "after": "e810216448e7cf987d1d1c15fc9d50a53bea1b57ce8653a0134a340d9ce0d7ca",
+    "before": "1e56367812950cc38430a6119371b81af5fde4f71c664e41ff0536c96444b417"
   },
   "assets/frontier/local-buyeo-5.webp": {
     "after": null,
@@ -320,8 +372,12 @@
     "before": "12fa3f5bb342cebe37074bd895b2f010aa35e843d60524c9b8644d771558c5d5"
   },
   "assets/officers/san14-candidate-0322.webp": {
-    "after": "a52662832f37c3a0f08fbaa2184cc443151d8f5ea1b912f62786d2a8fc56fbe4",
+    "after": "92d601b3150c0245400e3bf659305b39c444893413360189f5fa23ccb549b8c6",
     "before": "7de50f0d5c0b7018161170d7867dd3158d7d6ad18cda7aa0a44b46edabd0492a"
+  },
+  "assets/officers/san14-candidate-0323.webp": {
+    "after": "7d0c87d1d7ac4319a5c85203b580d554fe189816406e9dd1728460303961450a",
+    "before": "00e07b874f57cf2dd221db7e2a926144b468f49c5b0745aadb7ab1b0d2e7149a"
   },
   "assets/officers/san14-candidate-0361.webp": {
     "after": "bb461b9ee08fea17dcb5b60e7cefef84073b607fdd5a5bbbd7d813531aa3ea27",
@@ -330,6 +386,18 @@
   "assets/officers/san14-candidate-0383.webp": {
     "after": "fa241042adb155403e62303c97adcfc55f38b3a0ec954b27f8a9de8b58b7ec80",
     "before": "c3d796968bb9fb958b3eb1bef43376520804abf21ff7889db78162fe2d70d9a7"
+  },
+  "assets/officers/san14-candidate-0405.webp": {
+    "after": "5f4d1c1989e0373f6af71e9dc041bcc9cebaa53471176a696696e6628dfbc802",
+    "before": "539fd4d30efad5f8b0a8b9268269c8764ee6caffc87ae0791386e29b959b4ddd"
+  },
+  "assets/officers/san14-candidate-0454.webp": {
+    "after": "afb695b5e7207da4e812476c18975735ec515af1c1e795bc1a1385fba756bb7d",
+    "before": "0f01edc6673db8a9018618475ffc9be395e23f94aecc35e976d2479ee610c49b"
+  },
+  "assets/officers/san14-candidate-0513.webp": {
+    "after": "38e94ae5903690e0d30194ac9196e503e8632a097bc5c69568a2a0df7b742eb6",
+    "before": "93a435ee59b6027d8e10865dfe11dc9cf8eb630bc3aa4e36cf40ac2abd0dc326"
   },
   "assets/officers/san14-candidate-0516.webp": {
     "after": "c024a00a13d01cdbaf0c5742ab74406baa924815eb985b52fa6dc725a8f771c0",
@@ -350,6 +418,14 @@
   "assets/officers/san14-candidate-0649.webp": {
     "after": "cf296b20b9bf625e2cb388ef1233cecebb4ef652e69f4aa90ea1c3d4fddf21c7",
     "before": "8abb38a4f36f5c1f02f329f18ab0d77c1b0e39ad8c1686423b9e210d07af3552"
+  },
+  "assets/officers/san14-candidate-0741.webp": {
+    "after": "30a41ecf2e0bad911af798897c823678155996c0b0ed7597886628fd9547601d",
+    "before": "804ce7faa9dc979db7106860de7db1aaf10b6c66369b191b6f2d7cd65a675042"
+  },
+  "assets/officers/san14-candidate-0774.webp": {
+    "after": "2fc114c187d25e7bb19b8550e221368ef3bb60de856f648474c1f49caa511046",
+    "before": "1c0eae472f968fa715c13e8a37009213779212d4816c193f1f2e9368bd7ea84d"
   },
   "assets/officers/san14-candidate-0798.webp": {
     "after": "401fb7f14baf52e46578f8127058fa4bf2521e1fe30d66621edb76a10ed90ae3",
