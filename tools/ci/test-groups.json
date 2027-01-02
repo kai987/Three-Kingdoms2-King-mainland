@@ -43,6 +43,15 @@
         "save"
       ]
     },
+    "tests/test_remake_ai_decisions.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_ai_deployment.py": {
       "tier": "related",
       "groups": [

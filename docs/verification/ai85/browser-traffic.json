@@ -1,0 +1,197 @@
+{
+ "turns": 3,
+ "runs": [
+  {
+   "start": 99,
+   "build": "control",
+   "version": "156.0.8078.4",
+   "input": "bdfd4a42103fd7774b80a453792751e708ba8b7f0e3b11a4003351d3e464b7b2",
+   "hashes": [
+    "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3"
+   ],
+   "traffic": {
+    "city_grain_forecasts": {
+     "calls": 44,
+     "request": 165597,
+     "reply": 181993
+    },
+    "restore_route_legs": {
+     "calls": 181,
+     "request": 51701,
+     "reply": 2538140
+    },
+    "supply_fronts": {
+     "calls": 3,
+     "request": 49317,
+     "reply": 3228
+    },
+    "supply_forest": {
+     "calls": 23,
+     "request": 221057,
+     "reply": 613221
+    },
+    "supply_weather": {
+     "calls": 48,
+     "request": 161084,
+     "reply": 250696
+    }
+   }
+  },
+  {
+   "start": 99,
+   "build": "new",
+   "version": "156.0.8078.4",
+   "input": "bdfd4a42103fd7774b80a453792751e708ba8b7f0e3b11a4003351d3e464b7b2",
+   "hashes": [
+    "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3"
+   ],
+   "traffic": {
+    "council": {
+     "calls": 10,
+     "request": 13054,
+     "reply": 13341
+    },
+    "military_targets": {
+     "calls": 17,
+     "request": 8739,
+     "reply": 10164
+    },
+    "city_grain_forecasts": {
+     "calls": 44,
+     "request": 165597,
+     "reply": 181993
+    },
+    "restore_route_legs": {
+     "calls": 40,
+     "request": 61457,
+     "reply": 761123
+    },
+    "supply_fronts": {
+     "calls": 3,
+     "request": 49317,
+     "reply": 3228
+    },
+    "supply_forest": {
+     "calls": 23,
+     "request": 221402,
+     "reply": 565688
+    },
+    "supply_weather": {
+     "calls": 48,
+     "request": 161084,
+     "reply": 250696
+    },
+    "offices": {
+     "calls": 9,
+     "request": 60366,
+     "reply": 1529
+    },
+    "dispatch_offer": {
+     "calls": 15,
+     "request": 8540,
+     "reply": 315
+    }
+   }
+  },
+  {
+   "start": 180,
+   "build": "control",
+   "version": "156.0.8078.4",
+   "input": "3ec4ac35263d8da328e6e22f6a22a28edbcb1a996c031ad88e60dd869597b266",
+   "hashes": [
+    "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf"
+   ],
+   "traffic": {
+    "city_grain_forecasts": {
+     "calls": 46,
+     "request": 116725,
+     "reply": 126315
+    },
+    "restore_route_legs": {
+     "calls": 474,
+     "request": 87436,
+     "reply": 2992311
+    },
+    "supply_fronts": {
+     "calls": 3,
+     "request": 50403,
+     "reply": 3279
+    },
+    "supply_forest": {
+     "calls": 18,
+     "request": 139842,
+     "reply": 152987
+    },
+    "supply_weather": {
+     "calls": 16,
+     "request": 67906,
+     "reply": 107910
+    }
+   }
+  },
+  {
+   "start": 180,
+   "build": "new",
+   "version": "156.0.8078.4",
+   "input": "3ec4ac35263d8da328e6e22f6a22a28edbcb1a996c031ad88e60dd869597b266",
+   "hashes": [
+    "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf"
+   ],
+   "traffic": {
+    "council": {
+     "calls": 17,
+     "request": 22606,
+     "reply": 17720
+    },
+    "city_grain_forecasts": {
+     "calls": 46,
+     "request": 116725,
+     "reply": 126315
+    },
+    "military_targets": {
+     "calls": 28,
+     "request": 14939,
+     "reply": 17027
+    },
+    "restore_route_legs": {
+     "calls": 31,
+     "request": 34534,
+     "reply": 452020
+    },
+    "supply_fronts": {
+     "calls": 3,
+     "request": 50403,
+     "reply": 3279
+    },
+    "supply_forest": {
+     "calls": 18,
+     "request": 140112,
+     "reply": 118030
+    },
+    "supply_weather": {
+     "calls": 16,
+     "request": 67906,
+     "reply": 107910
+    },
+    "offices": {
+     "calls": 15,
+     "request": 71685,
+     "reply": 1737
+    },
+    "dispatch_offer": {
+     "calls": 8,
+     "request": 3569,
+     "reply": 168
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "mode": "iphone",
+ "save": "bdfd4a42103fd7774b80a453792751e708ba8b7f0e3b11a4003351d3e464b7b2",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 99,
+    "ms": 1971.5,
+    "drawMs": 140.2000000178814,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "77b5f369f927c6ed243d0745f9d542990bfacd9a99ce4a32f0ba83ea3c782a02",
+    "ai": 1249.0999999999985,
+    "viewMs": 179.60000000000065
+   },
+   "candidate": {
+    "turn": 99,
+    "ms": 1949.699999988079,
+    "drawMs": 141.40000000596046,
+    "save": "31e814e29d1390f38119f5630cb1877a9f647eb4bb629dec549e6ad4d03d3c9c",
+    "view": "77b5f369f927c6ed243d0745f9d542990bfacd9a99ce4a32f0ba83ea3c782a02",
+    "ai": 1194.700000000001,
+    "viewMs": 213.2000000000005
+   },
+   "batches": []
+  },
+  {
+   "index": 1,
+   "candidate": {
+    "turn": 100,
+    "ms": 1675.800000011921,
+    "drawMs": 127.89999997615814,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "0aef919adfa4fd0016482bc1c5d522822c9bee4b11b42bfe45d039604ff88667",
+    "ai": 946.0999999999995,
+    "viewMs": 194.2000000000004
+   },
+   "batches": [],
+   "control": {
+    "turn": 100,
+    "ms": 1772.9000000059605,
+    "drawMs": 145.09999999403954,
+    "save": "4e4694bc4128da909b11ccd1cb4be02bcab73ec6988baab5c5945585224fb1e6",
+    "view": "0aef919adfa4fd0016482bc1c5d522822c9bee4b11b42bfe45d039604ff88667",
+    "ai": 1044.699999999999,
+    "viewMs": 176.60000000000053
+   }
+  },
+  {
+   "index": 2,
+   "control": {
+    "turn": 101,
+    "ms": 1305.2000000178814,
+    "drawMs": 110.80000001192093,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "fa7d39cb470f8c41b3a3c7ff1832d5d14553ee3ded462122e64d18202ba19684",
+    "ai": 747.6999999999982,
+    "viewMs": 171.20000000000246
+   },
+   "candidate": {
+    "turn": 101,
+    "ms": 1404.1000000238419,
+    "drawMs": 110.09999999403954,
+    "save": "287f8d6a1f0a8ffaa54fb095db974dce3389d824d687c5454b24554d022550a3",
+    "view": "fa7d39cb470f8c41b3a3c7ff1832d5d14553ee3ded462122e64d18202ba19684",
+    "ai": 753.8000000000018,
+    "viewMs": 178.1000000000006
+   },
+   "batches": []
+  },
+  {
+   "index": 3,
+   "candidate": {
+    "turn": 102,
+    "ms": 1599.300000011921,
+    "drawMs": 196.40000000596046,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "98a7a786931b2ca7110cce1fece9f80cb4006d1fd63f15936026d2273c4c3f04",
+    "ai": 844.0000000000011,
+    "viewMs": 176.50000000000077
+   },
+   "batches": [],
+   "control": {
+    "turn": 102,
+    "ms": 1659,
+    "drawMs": 221.40000000596046,
+    "save": "ef96c12df7c1a94dea1199c62e3b62b972be2bf61b3a354f514fa32c55c3c2e3",
+    "view": "98a7a786931b2ca7110cce1fece9f80cb4006d1fd63f15936026d2273c4c3f04",
+    "ai": 883.4000000000017,
+    "viewMs": 173.4000000000009
+   }
+  },
+  {
+   "index": 4,
+   "control": {
+    "turn": 103,
+    "ms": 1473.300000011921,
+    "drawMs": 125.7999999821186,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "b92c9afed9da580ea85e20be6baae3bf27e96c99969131235e9fc2fd8777acbc",
+    "ai": 882.8999999999994,
+    "viewMs": 174.79999999999762
+   },
+   "candidate": {
+    "turn": 103,
+    "ms": 1465.5,
+    "drawMs": 123.5,
+    "save": "a46af217302429a538a4483b494a329f3d45e3b6b3c8a4a864b56499e2888b5a",
+    "view": "b92c9afed9da580ea85e20be6baae3bf27e96c99969131235e9fc2fd8777acbc",
+    "ai": 876.4000000000003,
+    "viewMs": 175.8999999999986
+   },
+   "batches": []
+  },
+  {
+   "index": 5,
+   "candidate": {
+    "turn": 104,
+    "ms": 1450.199999988079,
+    "drawMs": 173.80000001192093,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "4f4f41f880f8f675fc492cb733629476979dbadcb721c52dfc55d5ab68026d93",
+    "ai": 738.2999999999988,
+    "viewMs": 172.70000000000252
+   },
+   "batches": [],
+   "control": {
+    "turn": 104,
+    "ms": 1471.199999988079,
+    "drawMs": 153.40000000596046,
+    "save": "73eca2a37e24a867b38a397c4bdedd0e99ff43307f50bb906f7aeb956dbc810b",
+    "view": "4f4f41f880f8f675fc492cb733629476979dbadcb721c52dfc55d5ab68026d93",
+    "ai": 778.0999999999949,
+    "viewMs": 175.40000000000333
+   }
+  }
+ ],
+ "options": {
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "screen": {
+   "width": 390,
+   "height": 844
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "hasTouch": true
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}

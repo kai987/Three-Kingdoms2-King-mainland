@@ -1,0 +1,32 @@
+Apple M1 Pro
+Python 3.13.16
+v24.18.0
+rustc 1.93.0 (254b59607 2026-01-19)
+test registry 24832c0513e31189d024812977abb6e5c5a55af422efd7c01c062675a7409631
+
+Rust
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Python with native Rust
+Ran 293 tests in 181.173s
+OK
+test_council_alliance_truce_and_conquest_refresh (test_remake_ai_decisions.DecisionBatches.test_council_alliance_truce_and_conquest_refresh) ... ok
+test_offices_keep_manual_choices_and_reserve_the_sole_commander (test_remake_ai_decisions.DecisionBatches.test_offices_keep_manual_choices_and_reserve_the_sole_commander) ... ok
+test_route_delta_order_and_private_nested_geometry (test_remake_ai_decisions.DecisionBatches.test_route_delta_order_and_private_nested_geometry) ... ok
+test_target_shortlist_top_ten_ties_and_departures (test_remake_ai_decisions.DecisionBatches.test_target_shortlist_top_ten_ties_and_departures) ... ok
+test_transport_is_stable_and_matches_exact_fraction_order (test_remake_ai_decisions.DecisionBatches.test_transport_is_stable_and_matches_exact_fraction_order) ... ok
+
+Ran 5 tests in 0.764s
+
+OK
+
+Worker ABI
+Rust/WASM parity: 29045Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+
+Python fallback
+Ran 88 tests in 42.725s
+OK (skipped=5)

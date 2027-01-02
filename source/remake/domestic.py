@@ -156,7 +156,7 @@ def migrate_appointments(state):
     return True
 
 
-def _appoint(state, owner, post, residents, away):
+def _slate(state, owner, post, residents, away):
     manual = [field for field in post['manual_offices']
               if post[field] is None or _retained(state, owner, post[field], residents, away)]
     available = _available(state, owner, residents or (), away)
@@ -165,13 +165,16 @@ def _appoint(state, owner, post, residents, away):
     # When both offices are automatic, leave the only eligible commander
     # for military affairs if another resident can run civil affairs.
     qualified = None
-    reserve = None
     from . import realm_support
     guard_policy = realm_support.enabled(state, 3) and owner != state.player
     if 'military' not in manual and (operations.stage(state) >= 23 or guard_policy):
         qualified = {k for k in available if operations.command_id(state, k)}
-        if 'civil' not in manual and len(qualified) == 1 and len(available) > 1:
-            reserve = next(iter(qualified))
+    return manual, available, qualified
+
+
+def _appoint(state, owner, post, residents, away):
+    manual, available, qualified = _slate(state, owner, post, residents, away)
+    reserve = next(iter(qualified)) if qualified and len(qualified) == 1 and len(available) > 1 else None
     for field in _OFFICES:
         if field in manual:
             continue
@@ -188,6 +191,10 @@ def _appoint(state, owner, post, residents, away):
                 best, score = ident, rank
         post[field] = best
         available.discard(best)
+    _finish_appointment(state, owner, post, residents, away, manual)
+
+
+def _finish_appointment(state, owner, post, residents, away, manual):
     post['manual_offices'] = manual
     if 'specialists' in post:
         jobs = {job:key for job,key in post['specialists'].items()
@@ -202,29 +209,67 @@ def _refresh_faction_offices(game, state, owner):
     _appoint(state, owner, appointments(state, owner), _owned_ids(state, owner), _away_officers(game, state))
 
 
-def synchronize(game, state, *, owners=None):
+def _appoint_all(state, posts, residents, away, cache):
+    from . import ai_core
+    tasks, slates = [], []
+    for owner, post in posts:
+        group = residents.get(owner)
+        manual, available, qualified = _slate(state, owner, post, group, away)
+        ids = sorted(available, key=_ref_key)
+        people = []
+        for i in ids:
+            p = state.officers[i].profile
+            people.append((getattr(p, 'politics', p.intellect), p.intellect, p.virtue,
+                           p.martial_strength, qualified is None or i in qualified))
+        # Rebuild eligibility and order after every command. Only positions
+        # in an identical, ordered score vector may be reused.
+        slate = ('civil' not in manual, 'military' not in manual, people)
+        if owner in cache and cache[owner][0] == slate:
+            result = cache[owner][1]
+        elif not ids:
+            result = (None, None)
+        else:
+            slates.append(slate)
+            result = None
+        tasks.append((owner, post, group, manual, ids, slate, result))
+    answers = iter(ai_core.invoke('offices', slates=slates) if slates else ())
+    for owner, post, group, manual, ids, slate, result in tasks:
+        if result is None:
+            result = next(answers)
+            cache[owner] = slate, result
+        for field, index in zip(_OFFICES, result, strict=True):
+            if field not in manual:
+                post[field] = ids[index] if index is not None else None
+        _finish_appointment(state, owner, post, group, away, manual)
+
+
+def synchronize(game, state, *, owners=None, settled=False):
     """Reconcile faction appointments and city ledgers without work or RNG."""
+    from . import ai_core
     pool = _pool(state)
     residents, away = _office_rosters(state, owners), _away_officers(game, state)
+    posts = []
     for owner in game.catalog.factions:
         if owner == 'neutral' or (owners is not None and owner not in owners):
             continue
         if owner not in pool['factions']:
             pool['factions'][owner] = _new_faction()
-        post = pool['factions'][owner]
-        _appoint(state, owner, post, residents.get(owner), away)
+        posts.append((owner, pool['factions'][owner]))
+    phase = getattr(game, '_ai_routes', None)
+    if (owners is None and phase and phase[0] is game.catalog.data and len(posts) >= 4
+            and ai_core.enabled()):
+        _appoint_all(state, posts, residents, away, phase[1].setdefault('office_ranks', {}))
+    else:
+        for owner, post in posts:
+            _appoint(state, owner, post, residents.get(owner), away)
+    for owner, post in posts:
         envoy = post['policy']['envoy']
         if envoy is not None and not _retained(state, owner, envoy, residents.get(owner), away):
             post['policy']['envoy'] = None
-    for key, city in state.cities.items():
-        if key not in pool['cities']:
-            pool['cities'][key] = _new_city(state, city)
-        row = pool['cities'][key]
-        if row['owner'] != city.owner:
-            # The training degree stays with the garrison. Previous-owner
-            # earned income cannot be paid to a conquering faction.
-            row.update(owner=city.owner, last_income_month=_month(state), last_work_turn=0, last_auto_turn=0)
-            _reset_income(row, _month(state))
+    # The closing domestic loop reconciles every city on entry. Its orders
+    # can change incumbents and marches, but cannot found or capture cities.
+    if not settled:
+        _reconcile_cities(state, pool)
     travelling = {str(i) for i in away if i in state.officers and state.officers[i].alive}
     for ident in list(pool['unit_morale']):
         if ident not in travelling:
@@ -238,6 +283,18 @@ def synchronize(game, state, *, owners=None):
                 rows.pop(key)
         if not rows:
             pool['attempts'].pop(faction)
+
+
+def _reconcile_cities(state, pool):
+    for key, city in state.cities.items():
+        if key not in pool['cities']:
+            pool['cities'][key] = _new_city(state, city)
+        row = pool['cities'][key]
+        if row['owner'] != city.owner:
+            # The training degree stays with the garrison. Previous-owner
+            # earned income cannot be paid to a conquering faction.
+            row.update(owner=city.owner, last_income_month=_month(state), last_work_turn=0, last_auto_turn=0)
+            _reset_income(row, _month(state))
 
 
 def _validate_policy(game, state, policy):
@@ -985,7 +1042,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
     """Spend the faction's remaining orders under the shared policy, once per turn."""
     from . import faction_economy, grain_relief, logistics_strategy, military_budget
 
-    synchronize(game, state, owners=settlement_owners)
+    synchronize(game, state, owners=settlement_owners, settled=settlement_owners is not None)
     if owner not in game.catalog.factions or owner == 'neutral' or owner in state.extension.get('ended_factions', []):
         return
     if owner != state.player:
@@ -1160,7 +1217,8 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
                 regional_market.automatic_trade(game, state, owner, shortages)
     # Between these two passes only this owner can hire, train, study or
     # dispatch an escort. Re-read its roster and march eligibility after orders.
-    synchronize(game, state, owners=(owner,) if settlement_owners is not None else None)
+    synchronize(game, state, owners=(owner,) if settlement_owners is not None else None,
+                settled=settlement_owners is not None)
     summary = dict(gold=0, grain=0, reserves=0, morale=0, cities=0, reason='turn')
     first_city = None
     relief_needed=False

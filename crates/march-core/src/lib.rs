@@ -5,6 +5,9 @@
 //! call/result-length/free sequence. Pass only buffers from `march_alloc` to
 //! `march_call` and `march_free`, with their original lengths.
 
+mod appointments;
+mod council;
+mod dispatch;
 mod forecast;
 mod fronts;
 mod hazards;
@@ -163,13 +166,22 @@ fn restore_route_legs(request: &Value) -> Result<Value> {
         {
             return Err("Invalid bidirectional checks".into());
         }
+        let patches = request.get("patches") == Some(&Value::Bool(true));
         let mut legs = Vec::with_capacity(routes.len() * 2);
         for route in routes {
             let from = route["from"].as_str().ok_or("Missing road source")?;
             let to = route["to"].as_str().ok_or("Missing road destination")?;
             for (a, b) in [(from, to), (to, from)] {
                 legs.push(if hazards::allowed(&data, route, a, b)? {
-                    hazards::evaluate(&data, route, a, b, month)?
+                    let mut leg = hazards::evaluate(&data, route, a, b, month)?;
+                    if patches {
+                        // Evaluation only adds or replaces fields. Include normalized
+                        // numbers if the catalog and priced types differ.
+                        if let Some(obj) = leg.as_object_mut() {
+                            obj.retain(|key, v| route.get(key) != Some(v));
+                        }
+                    }
+                    leg
                 } else {
                     Value::Null
                 });
@@ -257,6 +269,10 @@ fn execute(request: &Value) -> Result<Value> {
         "survey_paths" => tactical::survey_paths(request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
+        "military_targets" => council::targets(request),
+        "council" => council::assess(request),
+        "offices" => appointments::choose(request),
+        "dispatch_offer" => dispatch::select(request),
         "supply_fronts" => fronts::batch(request),
         "supply_weather" => supply_weather::batch(request),
         "supply_forest" => supply_forest::batch(request),

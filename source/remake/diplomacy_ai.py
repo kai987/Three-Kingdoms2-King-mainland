@@ -1,7 +1,7 @@
 """Read-only strategy for the same diplomacy orders available to players."""
 from collections import defaultdict
 
-from . import command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy, grain_relief, grain_units, historical_campaigns, succession
+from . import ai_core, command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy, grain_relief, grain_units, historical_campaigns, succession
 from .officers import ref_sort_key
 
 TREATY_TURNS = 12
@@ -24,7 +24,7 @@ def _recent_orders(state, owner):
             and row['factions'][0] == owner}
 
 
-def _frontiers(ai):
+def _frontiers(ai, origins=None):
     holdings, borders = defaultdict(list), defaultdict(set)
     game, state = ai.game, ai.state
     # Resolve dated physical links once for this proposal. A preceding order
@@ -36,8 +36,12 @@ def _frontiers(ai):
         if city.owner == 'neutral':
             continue
         holdings[city.owner].append(city)
-        borders[city.owner].update(key for key in graph.get(city.id, ()) if key in state.cities
-                                  and state.cities[key].owner not in (city.owner, 'neutral'))
+        rivals = borders[city.owner]
+        for key in graph.get(city.id, ()):
+            if key in state.cities and state.cities[key].owner not in (city.owner, 'neutral'):
+                rivals.add(key)
+                if origins is not None:
+                    origins.setdefault((city.owner, key), []).append(city)
     return holdings, borders
 
 
@@ -78,26 +82,42 @@ def _gift(state, cities, target_cities, current, desired, *, game=None, multipli
     return None
 
 
-def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_targets):
+def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_targets, *, council=None):
     """Ask for an attack the ally can supply against one of our border rivals."""
     state = ai.state
     if (target['id'] == state.player or not ai.budget
             or not command_books.can_spend(state, target['id'], 'depart')):
         return None
-    eligible = [state.cities[key] for key in target['attack_cities']
+    eligible = [key for key in target['attack_cities']
                 if state.cities[key].owner in enemy_owners and (target['id'], key) not in marches
                 and (not historical_targets or key in historical_targets)]
     if not eligible or ai.grain_outlook(target['id'])[0] is not None:
         return None
-    ranked = sorted(((ai.attack_requirement(city), city.id, city) for city in eligible),
-                    key=lambda row: row[:2])
-    # Inspect the three easiest fronts. Route quotes are expensive in large campaigns.
-    for required, key, city in ranked[:3]:
-        for source in ally_cities:
-            if not any(neighbor.id == key for neighbor in ai.neighbors(source)):
-                continue
-            option = ai.attack_option(source, city)
-            if option and option['survivors'] >= required:
+    # Keep the original source order. A council expires after any accepted
+    # order, including one that changes stock but leaves the map untouched.
+    cache = council.survivors if council is not None else {}
+    if council is not None and council.attacks is not None:
+        if council.requirements is None:
+            # One army assessment for every ally on the same board.
+            fronts = {k for cities in council.attacks.values() for k in cities}
+            council.requirements = ai.target_strengths(fronts)
+        ranks = council.requirements
+        if not ranks.keys() >= set(eligible):
+            ranks.update(ai.target_strengths(set(eligible) - ranks.keys()))
+        selected = sorted(eligible, key=lambda k: (ranks[k][1], k))[:3]
+    else:
+        ranks = ai.target_strengths(eligible, shortlist=True)
+        selected = ranks
+    for key in selected:
+        required = ranks[key][1]
+        sources = (council.origins.get((target['id'], key), ()) if council is not None else
+                   (c for c in ally_cities if any(n.id == key for n in ai.neighbors(c))))
+        for source in sources:
+            edge = source.id, key
+            if edge not in cache:
+                option = ai.attack_option(source, state.cities[key])
+                cache[edge] = option['survivors'] if option else None
+            if cache[edge] is not None and cache[edge] >= required:
                 return key
     return None
 
@@ -114,6 +134,25 @@ def _truce_source(state, donors):
     return dict(city=payer['id'], envoy=envoy['id'])
 
 
+def _assessment(state, powers, borders, neighbors, alliances):
+    sides = list(powers)
+    index = {side: i for i, side in enumerate(sides)}
+
+    def pairs(rows):
+        return [(index[a], index[b]) for a, b in rows if a in index and b in index]
+
+    truces = (key.split('|') for key, end in diplomacy._section(state, 'truce').items() if end > state.turn)
+    partners, attacks = ai_core.invoke(
+        'council', powers=list(powers.values()), allies=pairs(alliances), truces=pairs(truces),
+        borders=[[index[o] for o in neighbors[side]] for side in sides])
+    common = {(sides[a], sides[b]) for a, b in partners}
+    options = {}
+    for a, b, rivals in attacks:
+        eligible = {sides[i] for i in rivals}
+        options[sides[a], sides[b]] = tuple(k for k in borders[sides[b]] if state.cities[k].owner in eligible)
+    return common, options
+
+
 class Council:
     """Read-only facts shared between proposals until an order changes the board."""
     def __init__(self, ai):
@@ -123,7 +162,8 @@ class Council:
         # even across a save or a diversion to a new capital.
         self.pending_gifts = {(row['owner'], row['target'])
                               for row in diplomacy_envoys._missions(state).values()}
-        self.holdings, borders = _frontiers(ai)
+        self.origins, self.survivors = {}, {}
+        self.holdings, borders = _frontiers(ai, self.origins)
         self.sorted_cities = {side: sorted(cities, key=lambda c: c.id)
                               for side, cities in self.holdings.items()}
         self.powers = {side: diplomacy.faction_power(state, cities)
@@ -135,7 +175,14 @@ class Council:
         self.candidates = defaultdict(set)
         for owner, neighbors in self.border_owners.items():
             self.candidates[owner].update(neighbors)
-        for a, b in historical_campaigns.alliances(state):
+        alliances = historical_campaigns.alliances(state)
+        self.marching = ai.game._march_ids(state)
+        self.strengths = self.requirements = None
+        self.common = self.attacks = None
+        phase = getattr(ai.game, '_ai_routes', None)
+        if phase and phase[0] is ai.game.catalog.data and ai_core.enabled():
+            self.common, self.attacks = _assessment(state, self.powers, borders, self.border_owners, alliances)
+        for a, b in alliances:
             self.candidates[a].add(b)
             self.candidates[b].add(a)
         for captive in diplomacy._section(state, 'prisoners').values():
@@ -204,8 +251,10 @@ def orders(ai, owner, *, council=None):
         proposals.append(((rank, -threat, target), dict(base, action=action, target=target) | fields))
 
     friendly = diplomacy.friendly(state)
-    strengths = (diplomacy.military_strengths(state)
-                 if diplomacy.modern(state) and any(row['score'] == 0 for row in options['targets']) else {})
+    if (council.strengths is None and diplomacy.modern(state)
+            and any(row['score'] == 0 for row in options['targets'])):
+        council.strengths = diplomacy.military_strengths(state)
+    strengths = council.strengths
     for option, protected_front, can_gift, request, surrender, peaceful in candidates:
         target, actions, score = option['id'], option['actions'], option['score']
         if target not in own_borders and recovering:
@@ -255,15 +304,16 @@ def orders(ai, owner, *, council=None):
             continue
         if request:
             attack_city = _request_target(ai, option, own_borders, active, holdings[target],
-                                          historical_fronts.get(target, set()))
+                                          historical_fronts.get(target, set()), council=council)
             if attack_city:
                 add(2, target, 'request_attack', attack_city=attack_city)
         if protected_front or target not in own_borders or not peaceful:
             continue
-        common_rivals = {rival for rival in own_borders & border_owners.get(target, set())
-                         if powers[rival] >= max(powers[owner], powers[target])
-                         and not historical_campaigns.allied(state, owner, rival)
-                         and not historical_campaigns.allied(state, target, rival)}
+        common_rivals = ((owner, target) in council.common if council.common is not None else
+                         any(powers[rival] >= max(powers[owner], powers[target])
+                             and not historical_campaigns.allied(state, owner, rival)
+                             and not historical_campaigns.allied(state, target, rival)
+                             for rival in own_borders & border_owners.get(target, set())))
         if not common_rivals:
             continue
         # A treaty needs a third enemy. Two remaining sides cannot renew it.

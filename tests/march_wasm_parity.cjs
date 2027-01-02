@@ -85,7 +85,28 @@ const {createJsonClient}=require('../game/march-worker.js');
  const forest={op:'supply_forest',nodes:4,sources:[0,3],
   edges:[[0,2,1,1,true],[0,1,1,1,true],[1,3,1,1,true],[2,3,1,1,true],[0,1,1,1,true],[3,0,1,1,false]]};
  assert.deepEqual(call(forest),[[[-1,1,0,2],[-1,1,0,2]],[[-1,-1,-1,-1],[5,1,0,-1]]]);
+ assert.deepEqual(call({...forest,compact:true}),[[[1,0,2]],[[],[5,1,0]]]);
  assert.throws(()=>call({...forest,sources:[4]}),/origin/);
+ // The first offer ties the second but prevents the other urgent shipment.
+ const dispatch={op:'dispatch_offer',books:2,reserve:1,efficient:true,rows:[
+  [1,4,80,80,80,80,1,1,80,0,2,0,0,[1],0],
+  [1,4,80,80,80,80,1,1,80,0,2,0,1,[2],1],
+  [2,4,50,50,50,50,1,1,50,0,2,1,0,[1],2],
+  [3,5,50,50,50,50,2,1,50,0,2,2,2,[3],3]
+ ]};
+ assert.equal(call(dispatch),1);
+ assert.equal(call({...dispatch,efficient:false}),0);
+ assert.equal(call({...dispatch,rows:dispatch.rows.slice(3)}),null);
+ const people=[[90,85,81,95,true],[64,71,70,42,false]];
+ assert.deepEqual(call({op:'offices',slates:[{civil:true,military:true,people},
+  {civil:true,military:false,people}]}),[[1,0],[0,null]]);
+ const council={op:'council',powers:[100,100,200],borders:[[1,2],[0,2],[]],allies:[[0,1]],truces:[]};
+ assert.deepEqual(call(council),[[[0,1],[1,0]],[[0,1,[2]],[1,0,[2]]]]);
+ assert.deepEqual(call({...council,truces:[[2,1]]})[1],[[0,1,[]],[1,0,[]]]);
+ const targets={op:'military_targets',minimum:20,ratio:125,shortlist:false,
+  garrisons:[[1,2,3,4,5,6,7,8,9,10,11],[17],[],[17]]};
+ assert.deepEqual(call(targets)[0],[0,65,82]);
+ assert.deepEqual(call({...targets,shortlist:true}),[[2,0,20],[1,17,22],[3,17,22]]);
  const before=instance.exports.memory.buffer.byteLength;
  for(let i=0;i<5000;i++)assert.deepEqual(call({op:'allocate',troops:[1,1,1],numerator:1,denominator:3}),[1,0,0]);
  const after=instance.exports.memory.buffer.byteLength;

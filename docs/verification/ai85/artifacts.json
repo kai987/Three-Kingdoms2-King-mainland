@@ -1,0 +1,54 @@
+{
+ "control": {
+  "schema": "tk2-static-build-v1",
+  "commit": "a6a705755190a8f33851c34fe10c88f10703182c",
+  "pyodide_version": "314.0.7",
+  "content_sha256": "81d7b40107ee097c47de6b727854a9eab76e7c9c72baa06fb8d42cbd2c7b6f14",
+  "art_count": 8736,
+  "art_sha256": "04843ed4e9b2daa5967ae708fc80532dec3643b7b9407702879a2fbeca167a45",
+  "files": {
+   "runtime/engine-manifest.json": {
+    "sha256": "c274ae410ec02f13889199d337c2164dc39fd220654b20f2b963cb864f0f21e7",
+    "bytes": 7033
+   },
+   "runtime/python.zip": {
+    "sha256": "593aedb6736e7ffb93cfd67fb86c293f2b17cd37e7eea950d72fac71233ef643",
+    "bytes": 1973089
+   },
+   "wasm/manifest.json": {
+    "sha256": "23fa561eec80a624f14dff322d817aabf20c4e975b2d11fe561c2b7c9afc6f47",
+    "bytes": 1641
+   },
+   "wasm/march_core.wasm": {
+    "sha256": "3c5b2f8a6a1c63945f69c393abf1f159821d898dc973bcc0f3a35dde1a6167d3",
+    "bytes": 511311
+   }
+  }
+ },
+ "new": {
+  "schema": "tk2-static-build-v1",
+  "commit": "a6a705755190a8f33851c34fe10c88f10703182c",
+  "pyodide_version": "314.0.7",
+  "content_sha256": "5ec82d5432ca666119e7338aed8c33e6d19fd6a4c85d8a2ff42c157c71ef4009",
+  "art_count": 8736,
+  "art_sha256": "04843ed4e9b2daa5967ae708fc80532dec3643b7b9407702879a2fbeca167a45",
+  "files": {
+   "runtime/engine-manifest.json": {
+    "sha256": "668f533172d9abaec2b60f200b16fc86f39cc50e5ac695fa05d3c656aabc7142",
+    "bytes": 7033
+   },
+   "runtime/python.zip": {
+    "sha256": "9ac0314a603849257b65b10e9e87cdb8f46d50d25948f78bedcdead868436359",
+    "bytes": 1976146
+   },
+   "wasm/manifest.json": {
+    "sha256": "6ed68f70e32d89f6c0366861e37fdeeaf0b5f2761cbf1fca0c98eb23a3ee8b20",
+    "bytes": 1917
+   },
+   "wasm/march_core.wasm": {
+    "sha256": "ff9cb56c502fed4468c62c4d354acf78aa1cfb6b29fb963e737b65aaaa49d566",
+    "bytes": 601517
+   }
+  }
+ }
+}

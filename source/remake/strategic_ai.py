@@ -11,7 +11,7 @@ from itertools import combinations
 
 from .difficulty import attack_budget, faction_attack_budget, get_settings
 from .errors import GameError
-from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, officer_relations
+from . import ai_core, command_books, diplomacy, diplomacy_ai, historical_campaigns, officer_relations
 from .officers import integer, recruitment_loyalty, ref_sort_key
 from . import civil_staff, defensive_coalitions
 from . import grain_relief, grain_units, han_court
@@ -594,17 +594,45 @@ class StrategicAI:
         reserved = historical_campaigns.reserved_sortie_targets(self.game, self.state, owner)
         if sources is None:
             sources = (city for city in self.state.cities.values() if city.owner == owner)
+        # Treaty and notice tests depend on the opponent, not the road.
+        # Limit reuse to this call; a later order can change both.
+        blocked = {}
         for source in sources:
             for target in self.neighbors(source):
-                if (not protected(owner,target.id) and target.id not in reserved and target.owner != owner
-                        and not historical_campaigns.attack_blocked(self.state, owner, target.owner)
-                        and (not respect_notice or not defensive_coalitions.waiting(self.state, owner, target.owner))):
+                other = target.owner
+                if other == owner or target.id in reserved or protected(owner, target.id):
+                    continue
+                if other not in blocked:
+                    blocked[other] = (historical_campaigns.attack_blocked(self.state, owner, other)
+                                      or respect_notice and defensive_coalitions.waiting(self.state, owner, other))
+                if not blocked[other]:
                     approaches[target.id].append(source)
         return approaches
 
     def attack_requirement(self, target):
         return max(self.settings['min_attack_troops'],
                    (self.strength(target)*self.settings['attack_ratio_percent']+99)//100)
+
+    def target_strengths(self, targets, *, shortlist=False):
+        """One live garrison read, before any order is committed."""
+        minimum, ratio = self.settings['min_attack_troops'], self.settings['attack_ratio_percent']
+        marching = self.game._march_ids(self.state)
+        if len(targets) >= 3 and ai_core.enabled():
+            keys = sorted(targets)
+            people = self.state.officers
+            rows = [[o.troops for i in self.state.cities[key].roster.officer_ids
+                     if i not in marching and (o := people[i]).alive and o.health > 0 and o.troops > 0]
+                    for key in keys]
+            result = ai_core.invoke('military_targets', garrisons=rows, minimum=minimum,
+                                    ratio=ratio, shortlist=shortlist)
+            return {keys[i]: (defend, needed) for i, defend, needed in result}
+        ranks = {}
+        for key in targets:
+            defend = self.strength(self.state.cities[key], marching=marching)
+            ranks[key] = defend, max(minimum, (defend * ratio + 99) // 100)
+        if shortlist:
+            return {key: ranks[key] for key in sorted(ranks, key=lambda k: (ranks[k][1], k))[:3]}
+        return ranks
 
     def priority_targets(self, owner, targets):
         requested = diplomacy.requested_target(self.state, owner)
@@ -659,9 +687,10 @@ class StrategicAI:
                         and not historical_campaigns.allied(self.state,owner,march['owner'])
                         and not march['supply']['retreat_requested']):
                     hostile_approaches[march['source']].add(march['target'])
+        defenses = self.target_strengths(targets)
         for key in targets:
             target = self.state.cities[key]
-            defend = self.strength(target)
+            defend, required = defenses[key]
             diplomacy_cost = 0 if priority else dynamic_diplomacy.attack_cost(self.state, owner, target.owner)
             joint = self.game._allied_attack_info(self.state, target, owner)
             potential.append((defend, -target.grain, target.id))
@@ -670,8 +699,6 @@ class StrategicAI:
             options.sort(key=lambda o: (-o['survivors'], o['quote']['days'], o['source']))
             # Limit enumeration to the six strongest approaches, then at most
             # three legal armies. This keeps a large campaign's plan bounded.
-            required = max(self.settings['min_attack_troops'],
-                           (defend*self.settings['attack_ratio_percent']+99)//100)
             if self.reserve_policy and not self.endgame and not priority and not joint and defend:
                 # Avoid costly consolidation wars against defended final seats.
                 # No immunity, extra troops or changes to battle resolution.
@@ -1258,6 +1285,7 @@ class StrategicAI:
 def _open_ai_queue(campaign, state):
     # Before opening any strategic caches. Resuming a suspended queue skips this pass.
     from . import disaster_response
+    from .travel import reading_marches
     if disaster_response.enabled(state):
         disaster_response.run_ai(campaign, state)
     if state.extension.get('public_granary', {}).get('version') == 2:
@@ -1274,7 +1302,9 @@ def _open_ai_queue(campaign, state):
     for owner in sorted(owners, key=order):
         if council is None:
             council = diplomacy_ai.Council(planner)
-        for payload in diplomacy_ai.orders(planner, owner, council=council):
+        with reading_marches(campaign, state):
+            proposals = diplomacy_ai.orders(planner, owner, council=council)
+        for payload in proposals:
             try:
                 # This private proposal already checked the ally's route, troops
                 # and provision. The command still rechecks the live diplomatic rules.

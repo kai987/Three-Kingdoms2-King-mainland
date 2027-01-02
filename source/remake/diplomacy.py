@@ -42,7 +42,7 @@ def _section(state, name):
 
 
 def _pair(first, second):
-    return '|'.join(sorted((first, second)))
+    return f'{first}|{second}' if first <= second else f'{second}|{first}'
 
 
 def modern(state):
@@ -284,7 +284,7 @@ def _can_surrender(state, score, cities, enemy, powers=None):
     return faction_power(state, cities) >= ratio * faction_power(state, enemy)
 
 
-def _options(game, state, owner, target, own, other, aid_cities=(), *, powers=None):
+def _options(game, state, owner, target, own, other, aid_cities=(), *, powers=None, attack_options=None):
     from . import historical_campaigns
     historical = historical_campaigns.historical_allied(state, owner, target)
     end = expiry(state, owner, target)
@@ -294,7 +294,9 @@ def _options(game, state, owner, target, own, other, aid_cities=(), *, powers=No
     score = max(historic_floor(state), relation(state, owner, target)) if historical else relation(state, owner, target)
     prisoners = _prisoners(game, state, owner, target)
     attacks = set()
-    if pact and score >= friendly(state):
+    if pact and score >= friendly(state) and attack_options is not None:
+        attacks.update(attack_options)
+    elif pact and score >= friendly(state):
         for city in other:
             for key in game._neighbors(city.id, state):
                 enemy = state.cities.get(key)
@@ -329,7 +331,7 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
     own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
         return result
-    travelling = game._march_ids(state)
+    travelling = council.marching if council is not None else game._march_ids(state)
     for city in own:
         envoys = [dict(id=o.runtime_id, name=game.person_name(state, o.runtime_id),
                        intellect=o.profile.intellect, politics=o.profile.politics, virtue=o.profile.virtue)
@@ -356,7 +358,9 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
     aid = grain_relief.aid_cities(game, state, owner) if owner == state.player else {}
     result['grain_relief'] = aid
     result['targets'] = [_options(game, state, owner, target, own, cities, aid.values(),
-                                  powers=council.powers if council is not None else None)
+                                  powers=council.powers if council is not None else None,
+                                  attack_options=council.attacks.get((owner, target))
+                                  if council is not None and council.attacks is not None else None)
                          for target, cities in sorted(by_owner.items()) if target != owner]
     if modern(state):
         if hostile is None:

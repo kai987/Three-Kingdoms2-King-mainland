@@ -1,0 +1,168 @@
+{
+ "mode": "touch",
+ "save": "3ec4ac35263d8da328e6e22f6a22a28edbcb1a996c031ad88e60dd869597b266",
+ "rows": [
+  {
+   "index": 0,
+   "control": {
+    "turn": 180,
+    "ms": 2192.699999988079,
+    "drawMs": 183.90000000596046,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "39e03efd34748821dde6ff5574fb5908d419888773075ed0e9168e60638f9ed8",
+    "ai": 1141.9000000000015,
+    "viewMs": 181.39999999999645
+   },
+   "candidate": {
+    "turn": 180,
+    "ms": 2073.600000023842,
+    "drawMs": 202.30000001192093,
+    "save": "e992c20af341dc59284f0603f621aa67bedeace83000b57a887cb4a93d12f5f6",
+    "view": "39e03efd34748821dde6ff5574fb5908d419888773075ed0e9168e60638f9ed8",
+    "ai": 1055.6000000000001,
+    "viewMs": 174.69999999999786
+   },
+   "batches": [
+    true
+   ]
+  },
+  {
+   "index": 1,
+   "candidate": {
+    "turn": 181,
+    "ms": 1439.2000000178814,
+    "drawMs": 122.30000001192093,
+    "save": "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "view": "53ff803b2258aa60b1c2ac89e0265c18c225953a68edf741fc68b0dbc5a7add6",
+    "ai": 795.2999999999993,
+    "viewMs": 174.09999999999926
+   },
+   "batches": [
+    true
+   ],
+   "control": {
+    "turn": 181,
+    "ms": 1474.2999999821186,
+    "drawMs": 128.80000001192093,
+    "save": "a41caab18ec61bf94464f15d909e518c471cae693f4eb45fcb5414e32e5176ff",
+    "view": "53ff803b2258aa60b1c2ac89e0265c18c225953a68edf741fc68b0dbc5a7add6",
+    "ai": 841.899999999999,
+    "viewMs": 176.50000000000077
+   }
+  },
+  {
+   "index": 2,
+   "control": {
+    "turn": 182,
+    "ms": 1492.4000000059605,
+    "drawMs": 167.90000000596046,
+    "save": "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf",
+    "view": "e89004ab21c5ad232a6d763e49bf51a1545ff25ed6d0c48d270d31f03cfe38a3",
+    "ai": 765.8999999999985,
+    "viewMs": 172.99999999999827
+   },
+   "candidate": {
+    "turn": 182,
+    "ms": 1554.7999999821186,
+    "drawMs": 185.90000000596046,
+    "save": "dcd2b35da13424b93d39ec8440bc98e9b12e7633ef60c1f6ca8438188cb96ccf",
+    "view": "e89004ab21c5ad232a6d763e49bf51a1545ff25ed6d0c48d270d31f03cfe38a3",
+    "ai": 731.8999999999995,
+    "viewMs": 252.30000000000175
+   },
+   "batches": [
+    true
+   ]
+  },
+  {
+   "index": 3,
+   "candidate": {
+    "turn": 183,
+    "ms": 1564,
+    "drawMs": 166.90000000596046,
+    "save": "bbce330e79d845ce9c931a8aea91693bf0481d8448e34d3adc2346e8df5dcfaf",
+    "view": "b498ef7c16f2be8da5173635be7d3b2977ab5e94544669926e263f15876c80ea",
+    "ai": 802.2999999999989,
+    "viewMs": 165.79999999999728
+   },
+   "batches": [
+    true
+   ],
+   "control": {
+    "turn": 183,
+    "ms": 1753.199999988079,
+    "drawMs": 197.5,
+    "save": "bbce330e79d845ce9c931a8aea91693bf0481d8448e34d3adc2346e8df5dcfaf",
+    "view": "b498ef7c16f2be8da5173635be7d3b2977ab5e94544669926e263f15876c80ea",
+    "ai": 934.5000000000034,
+    "viewMs": 172.8999999999985
+   }
+  },
+  {
+   "index": 4,
+   "control": {
+    "turn": 184,
+    "ms": 1386.0999999940395,
+    "drawMs": 113.30000001192093,
+    "save": "3a47e90b7747c6dcdce8854a68f925b3b7ebebd36cbb3aebef6d0144e85b0f8e",
+    "view": "b83af2d4f74b70fb0909abd0cef391d822cba9cb5a2a840d5b33df0e4609876b",
+    "ai": 788.2999999999995,
+    "viewMs": 172.69999999999897
+   },
+   "candidate": {
+    "turn": 184,
+    "ms": 1378.300000011921,
+    "drawMs": 149.10000002384186,
+    "save": "3a47e90b7747c6dcdce8854a68f925b3b7ebebd36cbb3aebef6d0144e85b0f8e",
+    "view": "b83af2d4f74b70fb0909abd0cef391d822cba9cb5a2a840d5b33df0e4609876b",
+    "ai": 748.2000000000006,
+    "viewMs": 170.40000000000077
+   },
+   "batches": [
+    true
+   ]
+  },
+  {
+   "index": 5,
+   "candidate": {
+    "turn": 185,
+    "ms": 1291,
+    "drawMs": 114.19999998807907,
+    "save": "7242d59e3bf0598d3a1641e5a13dc5f552035cd90e88c4bb49d46a710f7b0531",
+    "view": "e1ee654b3ad9e4eb9fbb47579325468f87a14b3db1accb3eccdef5dcfa6242c4",
+    "ai": 705.5000000000007,
+    "viewMs": 168.1999999999988
+   },
+   "batches": [
+    true
+   ],
+   "control": {
+    "turn": 185,
+    "ms": 1340.699999988079,
+    "drawMs": 143.30000001192093,
+    "save": "7242d59e3bf0598d3a1641e5a13dc5f552035cd90e88c4bb49d46a710f7b0531",
+    "view": "e1ee654b3ad9e4eb9fbb47579325468f87a14b3db1accb3eccdef5dcfa6242c4",
+    "ai": 721.4000000000027,
+    "viewMs": 171.1000000000027
+   }
+  }
+ ],
+ "options": {
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "isMobile": true,
+  "hasTouch": true,
+  "deviceScaleFactor": 2
+ },
+ "browser": "156.0.8078.4",
+ "control": {
+  "errors": [],
+  "helpers": 0
+ },
+ "candidate": {
+  "errors": [],
+  "helpers": 0
+ }
+}

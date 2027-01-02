@@ -229,9 +229,11 @@ class TravelCampaign:
                 # Reuse dated physical costs from a supply graph even
                 # across filters. Avoid pricing the whole atlas on sparse reads.
                 prices = dated
-                if prices is None and native_leg and profile is not None:
+                if prices is None and native_leg:
                     prices = batch['legs'].get(state.month)
-                    if len(directions) >= 48 and (prices is None or id(raw) not in prices):
+                    # Start sparse. After several distinct directed reads a
+                    # single batch amortizes the bridge over subsequent armies.
+                    if len(directions) >= 8 and (prices is None or id(raw) not in prices):
                         prices = dated = warm_graph()
                 if prices is not None and id(raw) in prices:
                     leg = prices[id(raw)][origin]
@@ -389,16 +391,18 @@ class TravelCampaign:
         if origins:
             if not parents:
                 origins = sorted(set(origins) | {src for src in access if state.cities[src].owner == owner})
-            rows = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges,
+            rows = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges, compact=True,
                                   sources=[indices[src] for src in origins])
-            parents.update(zip(origins, rows, strict=True))
+            for origin, modes in zip(origins, rows, strict=True):
+                trees_by_mode = [{edges[e][1]: e for e in row} for row in modes]
+                parents[origin] = trees_by_mode[0], trees_by_mode[-1]
         answers = {}
         for source, cities in targets.items():
             for index, mode in enumerate(('land', 'fastest')):
                 pred = parents[source][index]
                 selected = answers[source, mode] = {}
                 for city in cities:
-                    if pred[indices[city]] < 0:
+                    if indices[city] not in pred:
                         continue
                     key = source, city, mode
                     if key not in quotes:

@@ -77,7 +77,36 @@ def compatible(first, second, books):
             and first.command_books + second.command_books <= books)
 
 
+def _dispatch_rows(candidates):
+    # Local indices preserve the distinction between numeric and generated
+    # officer ids. The final key still follows Python's original string order.
+    demands, sources, officers = {}, {}, {}
+    ties = {key: i for i, key in enumerate(sorted({c.key for c in candidates}))}
+    rows = []
+    for c in candidates:
+        d = c.demand
+        at = c.conservative_arrival if d.priority <= 2 else c.arrival
+        delivered = min(c.net, d.after(at))
+        if d.kind == 'march' and not delivered:
+            delivered = min(c.net, d.remaining)
+        units = max(1, len(c.escorts) * (c.period + 10 if c.mode else 1))
+        rows.append((d.priority, d.original_deadline, d.remaining, delivered, c.original_effect,
+                     c.net, c.command_books, units, c.load + c.rations, c.gold, c.arrival,
+                     demands.setdefault(d.key, len(demands)), sources.setdefault(c.source, len(sources)),
+                     [officers.setdefault(i, len(officers)) for i in c.escorts], ties[c.key]))
+    return rows
+
+
 def select(candidates, books, *, efficient, reserve_for_orders=0):
+    from . import ai_core
+    if isinstance(candidates, (list, tuple)) and len(candidates) >= 4 and ai_core.enabled():
+        index = ai_core.invoke('dispatch_offer', rows=_dispatch_rows(candidates), books=books,
+                               reserve=reserve_for_orders, efficient=efficient)
+        return None if index is None else candidates[index]
+    return _select(candidates, books, efficient=efficient, reserve_for_orders=reserve_for_orders)
+
+
+def _select(candidates, books, *, efficient, reserve_for_orders=0):
     usable = [row for row in candidates if row.command_books <=
               books - (reserve_for_orders if row.demand.priority >= 3 else 0)]
     if not usable:

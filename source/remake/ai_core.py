@@ -99,6 +99,30 @@ def invoke(op, *, data=None, **payload):
     return _web_request(op=op, **payload)
 
 
+class _RoadPair:
+    """Private, directional lookup. Most pre-priced directions are never read."""
+    __slots__ = ('road', 'deltas', 'private')
+
+    def __init__(self, road, deltas):
+        self.road, self.deltas = road, deltas
+        self.private = {}
+
+    def __getitem__(self, source):
+        if source not in self.private:
+            delta = self.deltas[source]
+            # Rust serializes object keys in order, including nested drawing
+            # geometry. Order is significant for the compressed save checksum.
+            # Each caller owns its route, including both directions' lists.
+            if isinstance(delta, dict):
+                # Freeze only the first time this direction is used during
+                # the month. Further turns only decode a private result.
+                delta = self.deltas[source] = json.dumps(
+                    self.road | delta, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                    separators=(',', ':'))
+            self.private[source] = None if delta is None else json.loads(delta)
+        return self.private[source]
+
+
 def price_roads(batch, routes, month, dated):
     """Reuse only monthly directed physical costs across AI transactions.
 
@@ -120,30 +144,28 @@ def price_roads(batch, routes, month, dated):
             book.clear()
             book.update(month=month, catalog=data, rules=rules, backend=_web_call, rows={})
         prior = book['rows']
-        stamps, results, missing = {}, {}, []
+        stamps, missing = {}, []
         for raw in routes:
             key = id(raw)
             stamp = None if registered and key in _web_route_indices else pickle.dumps(raw, protocol=5)
             row = prior.get(key)
             if row is not None and row[0] is raw and row[1] == stamp:
-                results[key] = row[2]
+                dated[key] = _RoadPair(raw, row[2])
             else:
                 stamps[key] = stamp
                 missing.append(raw)
     if missing:
-        legs = invoke('restore_route_legs', data=data, routes=missing, both_directions_month=month)
+        # A single pair is cheaper to restore in full. Multi-road batches
+        # use field deltas, retaining the sorted Rust object order in saves.
+        compact = len(missing) > 1
+        legs = invoke('restore_route_legs', data=data, routes=missing, both_directions_month=month,
+                      **({'patches': True} if compact else {}))
         for i, raw in enumerate(missing):
-            pair = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
             key = id(raw)
-            if book is not None and len(prior) < 2048:
+            pair = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
+            if book is not None and (len(prior) < 2048 or key in prior):
                 prior[key] = raw, stamps[key], pair
-                results[key] = pair
-            else:
-                dated[key] = pair
-    if book is not None:
-        # As in fork_for_turn, clone only freshly produced in-memory
-        # results. No serialized cache, file or save is ever loaded here.
-        dated.update(pickle.loads(pickle.dumps(results, protocol=5)))
+            dated[key] = _RoadPair(raw, pair)
 
 
 def _filtered_engine(game, excluded, phase):

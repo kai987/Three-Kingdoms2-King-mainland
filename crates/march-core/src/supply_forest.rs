@@ -7,6 +7,8 @@ use std::collections::BinaryHeap;
 
 #[derive(Deserialize)]
 struct Input {
+    #[serde(default)]
+    compact: bool,
     nodes: usize,
     sources: Vec<usize>,
     // from, to, travel time, distance, land
@@ -70,6 +72,14 @@ pub(crate) fn batch(request: &Value) -> Result<Value> {
                         parent[dst] = idx as i32;
                         heap.push(Reverse(Score(next.0, next.1, dst)));
                     }
+                }
+            }
+            // The caller already knows the endpoint of each edge. Omit
+            // unreachable destinations and identical second-mode trees.
+            if input.compact {
+                parent.retain(|&edge| edge >= 0);
+                if modes.first() == Some(&parent) {
+                    continue;
                 }
             }
             modes.push(parent);

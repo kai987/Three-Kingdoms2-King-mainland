@@ -188,6 +188,14 @@ def invoke(operation, *, data=None, **payload):
             if operation in ('allowed', 'route_allowed'):
                 rules.pop('travel_rules', None)
                 rules.pop('city_coordinates', None)
+                # Direction checks use only these authored fields. Keep
+                # geometry, pricing and unrelated hazards out of the cache key.
+                road = payload.get('route')
+                if isinstance(road, dict):
+                    payload['route'] = {k: road[k] for k in ('from', 'to', 'mode', 'one_way') if k in road}
+                hazards = rules.get('travel_hazards')
+                if isinstance(hazards, dict):
+                    rules['travel_hazards'] = {'yinping': hazards.get('yinping', {})}
             elif (operation == 'evaluate_leg' or operation == 'restore_route_legs' and
                   len(payload.get('checks', ())) == 1) and isinstance(rules.get('city_coordinates'), dict):
                 endpoints = ((payload.get('source'), payload.get('target')) if operation == 'evaluate_leg'
