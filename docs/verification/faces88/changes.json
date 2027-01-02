@@ -1,0 +1,92 @@
+{
+  "assets/court/rulers/world-matsura-chief.webp": {
+    "after": "3bec27c9f13c0788b0e9def5b7f2a43b6370bdf6e9537f94c8549de256f63838",
+    "before": "43fb475aa5734e4af3d5864de4ea18a3697b62e5dfb68ee9fecf11251c02c1de",
+    "priorSide": 1080,
+    "side": 1080
+  },
+  "assets/court/rulers/world-okjeo-chief.webp": {
+    "after": "f38959948f6bed09de15b834157a44cc674d82708e4038b26c7cdfa3213db279",
+    "before": "ae24ecbcb39209b2cac7266a9949bdb29c5054e47d0ce090982001ca385a6c29",
+    "priorSide": 1080,
+    "side": 1080
+  },
+  "assets/officers/historical-lady-mu.webp": {
+    "after": "d75cdfa94a044c556d6b1aedbc46cbd15fe3347c5f90bf1a7ddea817ba8d18d9",
+    "before": "16fb6509d70c08ace45713a81c793ea0e340370fe8755d13c76775dc4f44a95b",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-nanyang.webp": {
+    "after": "c78615dfa6951f03f9126730bf97908472084f5cd85d277c2d703c94ba303fcf",
+    "before": "f3e3aa03854f30e38789cd48b544feb12707a77e6997dbd8d279276d3ac34112",
+    "priorSide": 508,
+    "side": 508
+  },
+  "assets/officers/historical-lady-qinghe.webp": {
+    "after": "636ec4e80e646017219121ca8fd714159ed91cba7666be5e1b645de89dc34c0b",
+    "before": "45929eacec4398ed09326cdba68628fa47fee8d2b2f816ddc040ecc7b737edcb",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-quan.webp": {
+    "after": "efae2ed6e37d1ef7e257bce3ebb1307722db7b9a32caf59c7997b439756f0686",
+    "before": "9f620227ab7ab68b529d1336f99dd1612135099a2b22dcc084885b9ba24535dc",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-teng.webp": {
+    "after": "63bacb3735e7689216d83bc4da4208a08372fc37bb86861b6030942ade60148d",
+    "before": "063f50146bf1952f88e51cc26c5372f9d52ad9f02100aa85507b2d02a8618189",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-xie.webp": {
+    "after": "2de303395c7ff0b73c45fccf3cc859c2eb3436112b825f84829252f8865a8e87",
+    "before": "d70e9abd83b3a82c7d372e838ec750456b0e64bfe3a5096a06af0c6c8c8673d1",
+    "priorSide": 274,
+    "side": 1080
+  },
+  "assets/officers/historical-lady-xu.webp": {
+    "after": "fa4d0467f14bc4b8adb4c21daceebb73d8997cda312c08f74e625acdeff8d0a7",
+    "before": "b3c7867d9710b89ae25c654f1f2971599882b43c9ce32e883ffcfaad72ee18b7",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-yan.webp": {
+    "after": "6c497017af7e8968274c1417622ae3ef4fd4f51fd3f67f4384c67df0bab7590e",
+    "before": "9423694d6bd90b4984900f71202eb057430071f69bea1f3476432b5a90a8f475",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-zhang.webp": {
+    "after": "2acf5434a40d8fcbc8385385966d2aec581b28c51b0be9392e4a1405c61101be",
+    "before": "cffc7e1ac3cb2ade21ab5cc1097e30bcebe9f029b88272be9015a920597893cc",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/historical-lady-zhu.webp": {
+    "after": "ec6a8dbf8dd8861618e0dfdba8dcedb5f4f5b3ad43d9865b2d4b5c3f4c84ff93",
+    "before": "df20fb3d5a59d2e3eb4bea88d66083c307ad41a8d26336b2c78a2bff6846e051",
+    "priorSide": 274,
+    "side": 508
+  },
+  "assets/officers/san14-candidate-0383.webp": {
+    "after": "2d33035a886a00edcad468cf0043f1129107168c9462be68cea587ea66e476dc",
+    "before": "c3d796968bb9fb958b3eb1bef43376520804abf21ff7889db78162fe2d70d9a7",
+    "priorSide": 388,
+    "side": 508
+  },
+  "assets/officers/san14-candidate-0825.webp": {
+    "after": "87e4c2ec9e5b6e56d8580b6796e946a3014fb0abc83011efc89e363a79115c4a",
+    "before": "087144d3dc93d848b7de8e1cb10f522fe707064cba5e453f1e6992c1bc3213b5",
+    "priorSide": 619,
+    "side": 800
+  },
+  "assets/officers/san14-candidate-0858.webp": {
+    "after": "b8d49adda3d4fd30bf7610aa5acaecad82b710f817206258dc6b640b084bb77b",
+    "before": "4d7293097f05d31a810b71fdb587ef7745b74330c7af532056289725077be1d4",
+    "priorSide": 282,
+    "side": 508
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "a": "mu",
+    "after": 0.501243,
+    "b": "teng",
+    "before": 0.844505
+  },
+  {
+    "a": "mu",
+    "after": 0.554924,
+    "b": "zhu",
+    "before": 0.803692
+  },
+  {
+    "a": "mu",
+    "after": 0.547445,
+    "b": "yan",
+    "before": 0.727314
+  },
+  {
+    "a": "mu",
+    "after": 0.439553,
+    "b": "zhang",
+    "before": 0.802497
+  },
+  {
+    "a": "mu",
+    "after": 0.326598,
+    "b": "xu",
+    "before": 0.68378
+  },
+  {
+    "a": "mu",
+    "after": 0.361432,
+    "b": "qinghe",
+    "before": 0.788996
+  },
+  {
+    "a": "teng",
+    "after": 0.469389,
+    "b": "zhu",
+    "before": 0.768574
+  },
+  {
+    "a": "teng",
+    "after": 0.594466,
+    "b": "yan",
+    "before": 0.821957
+  },
+  {
+    "a": "teng",
+    "after": 0.590019,
+    "b": "zhang",
+    "before": 0.773936
+  },
+  {
+    "a": "teng",
+    "after": 0.460335,
+    "b": "xu",
+    "before": 0.713806
+  },
+  {
+    "a": "teng",
+    "after": 0.563251,
+    "b": "qinghe",
+    "before": 0.860169
+  },
+  {
+    "a": "zhu",
+    "after": 0.554036,
+    "b": "yan",
+    "before": 0.655185
+  },
+  {
+    "a": "zhu",
+    "after": 0.559651,
+    "b": "zhang",
+    "before": 0.813399
+  },
+  {
+    "a": "zhu",
+    "after": 0.52617,
+    "b": "xu",
+    "before": 0.702855
+  },
+  {
+    "a": "zhu",
+    "after": 0.445974,
+    "b": "qinghe",
+    "before": 0.765496
+  },
+  {
+    "a": "yan",
+    "after": 0.599348,
+    "b": "zhang",
+    "before": 0.7177
+  },
+  {
+    "a": "yan",
+    "after": 0.600095,
+    "b": "xu",
+    "before": 0.766466
+  },
+  {
+    "a": "yan",
+    "after": 0.651935,
+    "b": "qinghe",
+    "before": 0.783725
+  },
+  {
+    "a": "zhang",
+    "after": 0.659716,
+    "b": "xu",
+    "before": 0.785551
+  },
+  {
+    "a": "zhang",
+    "after": 0.588512,
+    "b": "qinghe",
+    "before": 0.786675
+  },
+  {
+    "a": "xu",
+    "after": 0.673829,
+    "b": "qinghe",
+    "before": 0.709255
+  }
+]

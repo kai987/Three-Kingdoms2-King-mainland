@@ -369,7 +369,21 @@ class WebBuildBoundaries(unittest.TestCase):
             WEB.publish_art({**original, removed: b'retired'}, delivery, revisions=revisions)
         with self.assertRaisesRegex(ValueError, 'Upload'):
             WEB.publish_art(original.copy(), delivery, revisions={image: revisions[image]})
+        ruler = 'assets/court/rulers/world-okjeo-chief.webp'
+        retired_key = 'assets/court/rulers/world.webp'
+        old_ruler = original.pop(retired_key)
+        groups['court/rulers'] = WEB.sha256(f'{ruler} {WEB.sha256(old_ruler)}\n'.encode())
+        original[ruler] = b'repainted'
+        rule = dict(before=WEB.sha256(old_ruler), after=WEB.sha256(original[ruler]))
+        for invalid in ('thumb/world-okjeo-chief', '../world-okjeo-chief', 'other'):
+            with self.assertRaisesRegex(ValueError, 'Invalid portrait revision'):
+                WEB.publish_art(original.copy(), delivery, revisions={
+                    f'assets/court/rulers/{invalid}.webp': rule})
+        revisions[ruler] = rule
         WEB.publish_art(original, delivery, revisions=revisions)
+        self.assertIn(ruler.encode(), original['index.html'])
+        self.assertIn(ruler, original)
+        self.assertNotIn(ruler, json.loads(original['runtime/art.json'])['files'])
         self.assertEqual(original[image], b'new')
         self.assertIn(image.encode(), original['index.html'])
         files = json.loads(original['runtime/art.json'])['files']

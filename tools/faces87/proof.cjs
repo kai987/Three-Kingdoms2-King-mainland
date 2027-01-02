@@ -6,6 +6,7 @@ const revisions=require('../../game/config/portrait-revisions.json');
 const poses=require('../../docs/verification/faces87/angles.json');
 const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const root=path.resolve(__dirname,'../..');
+const current=require('../faces88/proof.cjs');
 const priorSides={'san14-candidate-0292':274,'san14-candidate-0636':410};
 const changes=new Map();
 const crops=fs.readFileSync(path.join(root,'docs/verification/faces87/crops.csv'),'utf8').trim().split('\n').slice(1);
@@ -31,14 +32,25 @@ for(const row of crops){
  assert(Math.abs(pose.yaw)>=10||pose.pitch<=0);
  assert.equal(pose.side,side);
  const bytes=fs.readFileSync(path.join(root,'game',file));
- assert.equal(digest(bytes),pose.sha);
- assert.equal(change.after,pose.sha);
+ const next=current.get('/'+file);
+ if(next){
+  assert.equal(next.before,pose.sha);
+  assert.equal(next.priorSide,pose.side);
+ }
+ assert.equal(digest(bytes),next?.after??pose.sha);
+ assert.equal(change.after,next?.after??pose.sha);
  assert.notEqual(change.before,change.after);
- assert.equal(bytes.readUInt16LE(26)&16383,pose.side);
- assert.equal(bytes.readUInt16LE(28)&16383,pose.side);
- changes.set('/'+file,{...change,side:pose.side,priorSide:priorSides[key]});
+ assert.equal(bytes.readUInt16LE(26)&16383,next?.side??pose.side);
+ assert.equal(bytes.readUInt16LE(28)&16383,next?.side??pose.side);
+ changes.set('/'+file,{...change,side:next?.side??pose.side,priorSide:priorSides[key]});
 }
 assert.equal(changes.size,23);
+for(const [file,edit] of current){
+ if(!changes.has(file)){
+  assert.equal(revisions[file.slice(1)].before,edit.before);
+  changes.set(file,edit);
+ }
+}
 function updated(file,previous){
  const item=revisions[file.replace(/^\//,'')];
  if(!item)return previous;

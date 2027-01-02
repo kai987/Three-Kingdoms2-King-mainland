@@ -1,0 +1,17 @@
+{
+"game/assets/court/rulers/world-matsura-chief.webp": {"score": 87, "peaks": [[21, 651, 539], [20, 623, 554], [19, 695, 540], [13, 569, 532], [12, 626, 523], [12, 624, 544], [11, 580, 541]]},
+"game/assets/court/rulers/world-okjeo-chief.webp": {"score": 50, "peaks": [[12, 514, 466], [11, 430, 482], [10, 563, 471], [10, 547, 446], [10, 417, 465], [9, 424, 477]]},
+"game/assets/officers/historical-lady-mu.webp": {"score": 86, "peaks": [[61, 231, 376], [23, 198, 362], [15, 246, 370], [15, 229, 360], [13, 245, 364], [10, 263, 343], [10, 201, 346]]},
+"game/assets/officers/historical-lady-nanyang.webp": {"score": 64, "peaks": [[58, 334, 285], [16, 321, 284], [14, 322, 274], [13, 332, 271], [12, 357, 269], [9, 295, 284]]},
+"game/assets/officers/historical-lady-qinghe.webp": {"score": 53, "peaks": [[37, 255, 351], [21, 255, 339], [17, 303, 344], [15, 301, 336]]},
+"game/assets/officers/historical-lady-quan.webp": {"score": 75, "peaks": [[51, 188, 347], [19, 160, 329], [13, 216, 323], [12, 158, 335], [11, 201, 335], [10, 163, 315], [10, 161, 323]]},
+"game/assets/officers/historical-lady-teng.webp": {"score": 11, "peaks": [[29, 334, 324], [11, 280, 338]]},
+"game/assets/officers/historical-lady-xie.webp": {"score": 107, "peaks": [[76, 469, 650], [22, 411, 624], [17, 492, 631], [16, 493, 648], [15, 460, 592], [10, 355, 648], [9, 542, 628], [9, 439, 607], [9, 355, 603]]},
+"game/assets/officers/historical-lady-xu.webp": {"score": 114, "peaks": [[35, 330, 344], [29, 320, 345], [21, 359, 327], [17, 320, 330], [14, 325, 348], [12, 331, 327], [11, 386, 315], [10, 350, 312]]},
+"game/assets/officers/historical-lady-yan.webp": {"score": 32, "peaks": [[24, 269, 393], [21, 250, 392], [11, 260, 379]]},
+"game/assets/officers/historical-lady-zhang.webp": {"score": 21, "peaks": [[16, 293, 331], [11, 297, 321], [10, 303, 319]]},
+"game/assets/officers/historical-lady-zhu.webp": {"score": 32, "peaks": [[22, 349, 341], [12, 343, 328], [10, 323, 340], [10, 284, 337]]},
+"game/assets/officers/san14-candidate-0383.webp": {"score": 56, "peaks": [[50, 333, 358], [39, 323, 360], [12, 355, 347], [12, 331, 344]]},
+"game/assets/officers/san14-candidate-0825.webp": {"score": 101, "peaks": [[34, 440, 469], [17, 440, 455], [15, 526, 443], [14, 423, 443], [14, 403, 443], [11, 487, 447], [11, 407, 454], [10, 412, 471], [9, 396, 448]]},
+"game/assets/officers/san14-candidate-0858.webp": {"score": 79, "peaks": [[25, 313, 344], [21, 359, 325], [14, 327, 324], [14, 317, 328], [10, 384, 315], [10, 304, 315], [10, 272, 342]]}
+}
