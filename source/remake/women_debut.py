@@ -8,6 +8,84 @@ FIELD = 'women_debut'
 DEBUT = 13
 SERVICE = 15
 
+# Game estimates only. Keep the transcribed scenarios (and their save hashes)
+# intact. The final column is a free residence for newly covered openings.
+LIFESPANS = {
+    'san14-candidate-0640': (198, 232, 'xiapi'),    # Diaochan
+    'san14-candidate-0584': (210, 237, 'lujiang'),  # Da Qiao
+    'san14-candidate-0411': (210, 239, 'lujiang'),  # Xiao Qiao
+}
+
+
+def apply_lifespans(data):
+    """Extend the calendar and opening plans without assigning a new employer."""
+    year = data['start_year']
+    for person in data['people']:
+        pid = person['person_id']
+        if pid not in LIFESPANS:
+            continue
+        old, end, city = LIFESPANS[pid]
+        if person['death_year'] != old:
+            continue
+        person.update(death_year=end, chronology_basis='game_lifespan_estimate',
+                      chronology_design=dict(historical_death_year=None, retirement_year=end))
+        era = data.get('era_assignments', {}).get(pid)
+        if not era:
+            continue
+        plan = era['appearance_plan']
+        if plan['status'] == 'future_free':
+            # The family register precedes the imported service window.
+            plan['start'] = [person['birth_year'] + DEBUT, 1]
+        if plan['end'] == [old, 12]:
+            plan['end'] = [end, 12]
+        for window in data.get('appearance_windows', {}).get(pid, ()):
+            if window['end'] == [old, 12]:
+                window['end'] = [end, 12]
+        if year == old:
+            era.update(year_state='available', death_year_resolved=False)
+        if not (old < year <= end and era['year_state'] == 'dead' and city in data['active_cities']):
+            continue
+        # Opening only. An empty arrival list prevents later spawns in saves
+        # that started without this person under the former lifespan.
+        data['appearance_locations'][pid] = city
+        data['appearance_windows'][pid] = []
+        data['initial_free_officers'].append(dict(person_id=pid, city=city, resolve_death_year=year == end))
+        data['coverage']['initial_free'] = len(data['initial_free_officers'])
+        basis = 'game_lifespan_estimate'
+        review = dict(basis=basis, historical_certainty='authorial_region_placement',
+                      note='退場年與在野地點均為本作推定。', source_urls=[])
+        for group, field in (('bases', 'basis'), ('reference_classes', 'historical_certainty')):
+            counts = data['placement_completion'][group]
+            previous = era['placement_review'][field]
+            counts[previous] -= 1
+            if not counts[previous]:
+                del counts[previous]
+            counts[review[field]] = counts.get(review[field], 0) + 1
+        era.pop('exclusion_kind', None)
+        era.update(status='free', city=city, faction=None, reason=None, placement_basis=basis,
+                   year_state='death_year_review' if year == end else 'available',
+                   death_year_resolved=year == end, posting_reference=None,
+                   appearance_plan=dict(start=[year, data['start_month']], end=[end, 12],
+                                        city=city, status='free', basis=basis),
+                   placement_review=review)
+
+
+def migrate_calendar(catalog, state):
+    """Move obsolete annual receipts, never revive a person who already died."""
+    if state.extension.get('lifespan') == 'none':
+        return
+    for pid, (old, end, _) in LIFESPANS.items():
+        if not catalog.data['start_year'] <= old < state.calendar_cursor:
+            continue
+        officer = state.officers.get(catalog.ids.get(pid))
+        if not officer or officer.alive or catalog.definitions[pid].death_year != end:
+            continue
+        previous = f'remove_after_death_year:{pid}:{old + 1}'
+        if previous in state.year_events:
+            state.year_events.remove(previous)
+            if state.calendar_cursor > end:
+                state.year_events.append(f'remove_after_death_year:{pid}:{end + 1}')
+
 
 def index(catalog):
     from .households import WOMEN

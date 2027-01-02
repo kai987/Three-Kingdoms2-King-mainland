@@ -1462,6 +1462,14 @@
         "save"
       ]
     },
+    "tests/test_remake_women_lifespans.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_family_ages.py": {
       "tier": "related",
       "groups": [

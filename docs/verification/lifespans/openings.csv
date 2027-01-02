@@ -1,0 +1,61 @@
+scenario,sha256,scope,diaochan,da_qiao,xiao_qiao
+184-02,4053c5b3f77201e7f20b262105836d3b1e9bd7ca1b1292a06e9ad5b01c9d4d27,core,-,-,-
+184-02,4053c5b3f77201e7f20b262105836d3b1e9bd7ca1b1292a06e9ad5b01c9d4d27,world,-,-,-
+188-06,2ddc522a223bbe061fed8511fd77d6ca9937e3a6c673a8c765f517dab4892f43,core,-,-,-
+188-06,2ddc522a223bbe061fed8511fd77d6ca9937e3a6c673a8c765f517dab4892f43,world,-,-,-
+190-01,60c5feffb787dea07f7b417272e7c23a098b50a80fd4bb61dcef8dd95bc1c1ee,core,uncommissioned/henan,uncommissioned/lujiang,-
+190-01,60c5feffb787dea07f7b417272e7c23a098b50a80fd4bb61dcef8dd95bc1c1ee,world,uncommissioned/henan,uncommissioned/lujiang,-
+191-10,f8011204fef9ef87dd4862bb7e5c8bb5bd448926503fb192dd853168ed3746fb,core,available/henan,uncommissioned/lujiang,uncommissioned/lujiang
+191-10,f8011204fef9ef87dd4862bb7e5c8bb5bd448926503fb192dd853168ed3746fb,world,available/henan,uncommissioned/lujiang,uncommissioned/lujiang
+194-06,a22a6dacb0811e0589f9b2beff24d2f98e1b6bf52c9fcca7c40fc4501747aec6,core,lubu/shanyang,available/lujiang,available/lujiang
+194-06,a22a6dacb0811e0589f9b2beff24d2f98e1b6bf52c9fcca7c40fc4501747aec6,world,lubu/shanyang,available/lujiang,available/lujiang
+196-06,bf674a9209e181845668b36eb54dd391baba3dabddb58819e634274d356009ad,core,lubu/qiao,available/lujiang,available/lujiang
+196-06,bf674a9209e181845668b36eb54dd391baba3dabddb58819e634274d356009ad,world,lubu/qiao,available/lujiang,available/lujiang
+197-07,0e3a8a4300b3fbf446e50c7c75783442ea4fb04b6a5675fa9180e4f6fc376cb2,core,lubu/dongping,available/lujiang,available/lujiang
+197-07,0e3a8a4300b3fbf446e50c7c75783442ea4fb04b6a5675fa9180e4f6fc376cb2,world,lubu/dongping,available/lujiang,available/lujiang
+198-03,91f95b2418bbdc2cba8d377e72b26e12dd2d277bc9bfd83808704f71f6d995a4,core,lubu/xiapi,available/lujiang,available/lujiang
+198-03,91f95b2418bbdc2cba8d377e72b26e12dd2d277bc9bfd83808704f71f6d995a4,world,lubu/xiapi,available/lujiang,available/lujiang
+200-01,29358089af85403075dce3022e13eabd842d74a0fc8a0a55110baaa4c95652bf,core,- -> available/xiapi,wu/wujun,wu/qichun
+200-01,29358089af85403075dce3022e13eabd842d74a0fc8a0a55110baaa4c95652bf,world,- -> available/xiapi,wu/wujun,wu/qichun
+201-05,1f01141bbef57c499cf2ec97d1a764fc738e4ec9838df614c50894abd8555e74,core,- -> available/xiapi,wu/danyang,wu/luling
+201-05,1f01141bbef57c499cf2ec97d1a764fc738e4ec9838df614c50894abd8555e74,world,- -> available/xiapi,wu/danyang,wu/luling
+202-06,cf136d710c4f8d737c6de5d5918ebc7b69bbcafa4c7909c35ca5262b0e96104b,core,- -> available/xiapi,wu/lujiang,wu/luling
+202-06,cf136d710c4f8d737c6de5d5918ebc7b69bbcafa4c7909c35ca5262b0e96104b,world,- -> available/xiapi,wu/lujiang,wu/luling
+207-09,fc6038853e405e55fa9d3403f47d0e4341a7de363f239d0e9eddf280142106a6,core,- -> available/xiapi,wu/lujiang,wu/lujiang
+207-09,fc6038853e405e55fa9d3403f47d0e4341a7de363f239d0e9eddf280142106a6,world,- -> available/xiapi,wu/lujiang,wu/lujiang
+208-10,720dc8b98933d057b49b2ffebc1966a6d35987995b8510d5b7b8e16a300733b4,core,- -> available/xiapi,wu/poyang,wu/wujun
+208-10,720dc8b98933d057b49b2ffebc1966a6d35987995b8510d5b7b8e16a300733b4,world,- -> available/xiapi,wu/poyang,wu/wujun
+209-06,7a44d02321b6bacf4bcfa3fe99aed87ef7eda241e071a664af7ce8e56c10c1d0,core,- -> available/xiapi,wu/qichun,wu/kuaiji
+209-06,7a44d02321b6bacf4bcfa3fe99aed87ef7eda241e071a664af7ce8e56c10c1d0,world,- -> available/xiapi,wu/qichun,wu/kuaiji
+210-11,b4c1d02f987ae234e20fe32055cf951e8f9671605f072d61f2955e288f7e876e,core,- -> available/xiapi,wu/yulin,wu/wenshan
+210-11,b4c1d02f987ae234e20fe32055cf951e8f9671605f072d61f2955e288f7e876e,world,- -> available/xiapi,wu/yulin,wu/wenshan
+211-07-tongguan,d00088109ab2137c86f5ed131441829d198f80c7558a22213b0f86dafc811264,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+211-07-tongguan,d00088109ab2137c86f5ed131441829d198f80c7558a22213b0f86dafc811264,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+212-06,d601fe5af22554ef0ad67d90fc79579eb0058e22190724b4428392e59015d7a4,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+212-06,d601fe5af22554ef0ad67d90fc79579eb0058e22190724b4428392e59015d7a4,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+212-12,d51c90dd811f5550c1d8e72088f7d29dc65fb92774df6af34d223e9b943bb946,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+212-12,d51c90dd811f5550c1d8e72088f7d29dc65fb92774df6af34d223e9b943bb946,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+215-08,972c7638e8ef39f3c319138e011698cb206cbc509ea40a4d6b18366e7e4a4d19,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+215-08,972c7638e8ef39f3c319138e011698cb206cbc509ea40a4d6b18366e7e4a4d19,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+217-07,fa033f8132ca2c0074d0d4937b7f1e8b66a653cee5982abd1c277ada3bb25a41,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+217-07,fa033f8132ca2c0074d0d4937b7f1e8b66a653cee5982abd1c277ada3bb25a41,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+219-07,618a944f95ff32ef5e40b7ab82f42ad57829571afef3c7a51fdbedb39698c5d2,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+219-07,618a944f95ff32ef5e40b7ab82f42ad57829571afef3c7a51fdbedb39698c5d2,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+221-07,2e0805fe394ec1bd8fe3de65778101f66b24e76363e50744468e613da15a4424,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+221-07,2e0805fe394ec1bd8fe3de65778101f66b24e76363e50744468e613da15a4424,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+225-07,f906420ca72d8ce432a07f2a54a6b45e46e90df31731988a05c2acb9a178a90f,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+225-07,f906420ca72d8ce432a07f2a54a6b45e46e90df31731988a05c2acb9a178a90f,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+227-02,58ab4233a70f97499842c7220d85df46c8016f638c81ed38b6705fe9097dfa9f,core,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+227-02,58ab4233a70f97499842c7220d85df46c8016f638c81ed38b6705fe9097dfa9f,world,- -> available/xiapi,- -> available/lujiang,- -> available/lujiang
+234-02,5f1b5559550736db864be014a29dbf27c643b6df1fdad216076365d6a770c2d0,core,-,- -> available/lujiang,- -> available/lujiang
+234-02,5f1b5559550736db864be014a29dbf27c643b6df1fdad216076365d6a770c2d0,world,-,- -> available/lujiang,- -> available/lujiang
+235-01,c5a6f3b5be266cfe0ee39fb0808451b493a00b09d1c76626f6adef7065335ef5,core,-,- -> available/lujiang,- -> available/lujiang
+235-01,c5a6f3b5be266cfe0ee39fb0808451b493a00b09d1c76626f6adef7065335ef5,world,-,- -> available/lujiang,- -> available/lujiang
+238-01,64253d3186f659da9432041b50fe9db37825b616a29561352e8969ce704a63a5,core,-,-,- -> available/lujiang
+238-01,64253d3186f659da9432041b50fe9db37825b616a29561352e8969ce704a63a5,world,-,-,- -> available/lujiang
+249-01,8090bf3d279219f8603741e96d99d8f76916d7d1905f7feb84d4836b71bae8f6,core,-,-,-
+249-01,8090bf3d279219f8603741e96d99d8f76916d7d1905f7feb84d4836b71bae8f6,world,-,-,-
+263-05,ca29dba7855e5e140dac042387dea9d03d6de49100bf8f00aa2faed5bd049c84,core,-,-,-
+263-05,ca29dba7855e5e140dac042387dea9d03d6de49100bf8f00aa2faed5bd049c84,world,-,-,-
+279-11,1c1c55f5d1988dd0c5caa70ca83e32bb1206c9b0d5d56aff3f34dd9a85a75d64,core,-,-,-
+279-11,1c1c55f5d1988dd0c5caa70ca83e32bb1206c9b0d5d56aff3f34dd9a85a75d64,world,-,-,-

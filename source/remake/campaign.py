@@ -206,6 +206,7 @@ class Catalog:
         self.appearance_year_corrections = san14_appearance_reference.apply(self.data)
         self.appearance_year_corrections.update(succession.apply_appearance_corrections(self.data))
         san14_opening_posts.apply(self.data)
+        women_debut.apply_lifespans(self.data)
         from . import youzhou
         youzhou.annotate(self.data)
         if playable:
@@ -1645,6 +1646,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 from .succession import migrate_appearance_receipts
                 migrate_appearance_receipts(self.catalog, candidate)
                 runan_campaign.migrate_calendar(self.catalog, candidate)
+                women_debut.migrate_calendar(self.catalog, candidate)
                 if legacy:
                     command_books.initialize(self, candidate, legacy=True)
                 # Existing current-catalog battles had presentation-only flags.
