@@ -1,7 +1,7 @@
 """Historical women enter the family register at 13, outside the service roster."""
 from dataclasses import replace
 
-from . import officer_relations, scholarship
+from . import marriage_register, officer_relations, scholarship
 from .officers import appearance_values, initialize_officer
 
 FIELD = 'women_debut'
@@ -9,7 +9,7 @@ DEBUT = 13
 SERVICE = 15
 
 # Game estimates only. Keep the transcribed scenarios (and their save hashes)
-# intact. The final column is a free residence for newly covered openings.
+# intact. The final column gives the residence in newly covered openings.
 LIFESPANS = {
     'san14-candidate-0640': (198, 232, 'xiapi'),    # Diaochan
     'san14-candidate-0584': (210, 237, 'lujiang'),  # Da Qiao
@@ -18,8 +18,9 @@ LIFESPANS = {
 
 
 def apply_lifespans(data):
-    """Extend the calendar and opening plans without assigning a new employer."""
+    """Extend the calendar and place the Qiao sisters at the Wu court."""
     year = data['start_year']
+    court = []
     for person in data['people']:
         pid = person['person_id']
         if pid not in LIFESPANS:
@@ -49,11 +50,20 @@ def apply_lifespans(data):
         # that started without this person under the former lifespan.
         data['appearance_locations'][pid] = city
         data['appearance_windows'][pid] = []
-        data['initial_free_officers'].append(dict(person_id=pid, city=city, resolve_death_year=year == end))
-        data['coverage']['initial_free'] = len(data['initial_free_officers'])
+        post = dict(person_id=pid, city=city, resolve_death_year=year == end)
+        serving = pid in marriage_register.WU_WIDOWS
+        if serving:
+            if data['initial_owners'][city] != 'wu':
+                raise ValueError('The Qiao sisters require a Wu residence')
+            court.append(dict(post, court_only=True, troops=0, ruler=False))
+        else:
+            data['initial_free_officers'].append(post)
+            data['coverage']['initial_free'] = len(data['initial_free_officers'])
         basis = 'game_lifespan_estimate'
+        status = 'serving' if serving else 'free'
         review = dict(basis=basis, historical_certainty='authorial_region_placement',
-                      note='退場年與在野地點均為本作推定。', source_urls=[])
+                      note=('喪偶後仍居孫吳廬江，居城與退場年為本作推定。' if serving else
+                            '退場年與在野地點均為本作推定。'), source_urls=[])
         for group, field in (('bases', 'basis'), ('reference_classes', 'historical_certainty')):
             counts = data['placement_completion'][group]
             previous = era['placement_review'][field]
@@ -62,12 +72,21 @@ def apply_lifespans(data):
                 del counts[previous]
             counts[review[field]] = counts.get(review[field], 0) + 1
         era.pop('exclusion_kind', None)
-        era.update(status='free', city=city, faction=None, reason=None, placement_basis=basis,
+        era.update(status=status, city=city, faction='wu' if serving else None, reason=None, placement_basis=basis,
                    year_state='death_year_review' if year == end else 'available',
                    death_year_resolved=year == end, posting_reference=None,
                    appearance_plan=dict(start=[year, data['start_month']], end=[end, 12],
-                                        city=city, status='free', basis=basis),
+                                        city=city, status=status, basis=basis),
                    placement_review=review)
+    if court:
+        data['initial_officers'].extend(court)
+        wu = next(f for f in data['factions'] if f['id'] == 'wu')
+        wu['initial_officers'] += len(court)
+        coverage = data['coverage']
+        for field in ('initial_serving', 'planned_serving'):
+            coverage[field] += len(court)
+        count = sum(row['city'] == court[0]['city'] for row in data['initial_officers'])
+        coverage['planned_max_city_roster'] = max(coverage['planned_max_city_roster'], count)
 
 
 def migrate_calendar(catalog, state):

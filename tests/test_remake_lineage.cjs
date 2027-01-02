@@ -50,6 +50,33 @@ assert.equal(get(521).mates.get(pid(816))[0].rank,'promoted');
 assert.equal(get(952).mates.get(pid(163))[0].rank,'side');
 assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
 {
+ const ids=[557,584,379,411,176];
+ const library=ids.map(n=>({id:n-1,person_id:pid(n),name:get(n).name}));
+ const opening_widows=[[556,583,20004],[378,410,21012]].map(([a,b,end])=>({
+  parents:[a,b],opening_date:19912,widowed_date:end,secondary:false
+ }));
+ const book={opening_version:1,couples:[]};
+ const game={extension:{households:book},officers:Object.fromEntries([584,411,176].map(n=>
+  [n-1,{person_id:pid(n),runtime_id:n-1,alive:true}]))};
+ const build=()=>graph(data,{library,opening_widows},game);
+ const g=build();
+ for(const [a,b] of [[557,584],[379,411]]){
+  const husband=g.people.get(pid(a)),wife=g.people.get(pid(b));
+  assert.equal(husband.alive,false);
+  assert(!g.slots.has(String(a-1)));
+  assert.equal(wife.mates.get(pid(a)).length,1);
+  assert.equal(husband.mates.get(pid(b)).length,1);
+  assert.equal(role({group:'mates',ties:wife.mates.get(pid(a))},husband,wife),'已故丈夫');
+  assert.equal(layout(g,wife.key).nodes.filter(n=>n.id===husband.key).length,1);
+ }
+ assert(g.sides(g.people.get(pid(411))).siblings.has(pid(584)));
+ book.couples.push({parents:[175,583],start:211*12+6});
+ assert.deepEqual([...build().people.get(pid(584)).mates.keys()],[pid(557),pid(176)]);
+ delete game.officers[583];
+ assert(!build().people.has(pid(557)));
+ assert.equal(get(584).mates.get(pid(557))[0].row,null);
+}
+{
  const ding='historical-lady-ding';
  const spouses=[...get(521).mates.values()].map(ties=>ties.at(-1).start??Infinity);
  assert(spouses.every((date,i)=>!i||spouses[i-1]<=date));

@@ -1113,6 +1113,18 @@ def view(game, state):
     expecting = {r['parents'][1] for r in pool['couples'] if 'due' in r}
     homes, locations, _ = registry
     previous, births = {}, Counter()
+    # Read-only records precede live unions. A subsequent divorce or loss
+    # supersedes the previous status without erasing the original marriage.
+    for record in marriage_register.opening_widows(game.catalog, state):
+        husband, wife = record['parents']
+        previous[wife] = 'widowed'
+        if state.player not in ('wu', state.officers[wife].faction_id):
+            continue
+        members[husband] = dict(name=game.catalog.name(husband), serving=False, alive=False)
+        members[wife] = dict(name=_name(game, state, wife), age=_age(game, state, wife),
+                             serving=_alive(state, wife), alive=_alive(state, wife))
+        families.append(dict(record, pair=f'prior-{wife}', opening=True, widowed=True,
+                             changes={}, children=[]))
     for index,row in enumerate(pool['couples']):
         mother = row['parents'][1]
         if 'ended' in row or not _alive(state, row['parents'][0]):

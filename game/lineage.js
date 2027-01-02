@@ -28,7 +28,8 @@
   };
   const ext=game?.extension,book=ext?.households;
   // A catalogue slot may be unborn, never deployed or already dead at scenario start.
-  // Index the active roster first. Only histories may create people from the reference book.
+  // Index the active roster first. Pre-campaign widows can also reference
+  // a deceased husband, without giving him a slot in the live roster.
   const roster=new Map();
   for(const p of catalog.library||[]){
    if(game){roster.set(String(p.id),p);continue;}
@@ -48,6 +49,13 @@
    for(const [id,p] of Object.entries(pending)){
     if(!own(book?.children,id)&&!own(book?.matches,id))continue;
     if(!slots.has(id))slots.set(id,person(id,{...p,stats:ratingsFor(p.stats),pending:true}));
+   }
+   if(book?.opening_version)for(const row of catalog.opening_widows||[]){
+    const [a,b]=row.parents.map(String),record=roster.get(a),wife=slots.get(b);
+    if(!record||!wife||slots.has(a))continue;
+    const husband=person(record.person_id,{slot:record.id,record,name:record.name,alive:false,
+     birth:record.birth,stats:stats(record)});
+    link(husband,wife,'w','R',row,row.secondary?'side':'wife',row.opening_date);
    }
   }
   const fixed=data.people.map(([key,name,gender,raw,birth])=>{
@@ -473,7 +481,9 @@
    const other=people.get(key);
    for(const tie of [...ties].reverse()){
     const r=tie.row;
-    const desc=r?[marriage(r,p,other),r.opening?t('開局已有','開始時から'):when(r.start),r.promoted?when(r.promoted)+' '+t('扶正','正室昇格'):'',
+    const desc=r?.widowed_date?[historicalRank(tie,other),Math.floor(r.opening_date/100)+t(' 年成婚',' 年婚姻'),
+     Math.floor(r.widowed_date/100)+t(' 年喪偶',' 年死別')].join(' · '):
+     r?[marriage(r,p,other),r.opening?t('開局已有','開始時から'):when(r.start),r.promoted?when(r.promoted)+' '+t('扶正','正室昇格'):'',
      r.ended?when(r.ended.month)+' '+t('解除','解消'):''].filter(Boolean).join(' · '):historicalRank(tie,other,true);
     pairs.push('<li><button data-person-key="'+escape(key)+'">'+label(other)+'</button><small>'+source(tie.source)+' · '+desc+'</small></li>');
    }
@@ -504,7 +514,7 @@
    (side.length?'<h4>'+t('旁系親屬','傍系親族')+'</h4><ul>'+side.join('')+'</ul>':'')+
    '<p class="kin-note">'+(opt.mode==='history'?
     t('史實家譜含未登場人物，妻妾按生前最終名分顯示，部分名分為推定。','史実では未登場の人物を含み、生前の最終的な続柄を表示します。一部は推定です。'):
-    t('只列本局已有的人物，保留已故親屬。婚姻與新生子女依本局紀錄。','今戦役に登場した人物のみを表示します。故人を含み、婚姻・出生は戦役の記録に従います。'))+
+    t('保留開局前已故配偶的家錄。開局後的婚姻與子女依本局紀錄。','開始前に死別した配偶者の記録を含みます。開始後の婚姻・出生は戦役の記録に従います。'))+
     t('紅線表示婚配，虛線表示收養或撫養。','赤線は婚姻、破線は養子・養育です。')+'</p>';
  }
  function draw(host,index,focus,opt,steps,scale){

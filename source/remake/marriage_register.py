@@ -107,3 +107,22 @@ DATED = (
 )
 
 BY_PAIR = {(u.husband, u.wife): u for u in DATED}
+
+# These two pre-campaign marriages remain visible when the wives return
+# to the Wu roster. They are not active couples, even with unlimited life.
+WU_WIDOWS = {_pid(w): BY_PAIR[_pid(h), _pid(w)] for h, w in ((557, 584), (379, 411))}
+
+
+def opening_widows(catalog, state):
+    """Read only the two dated records. Do not add dead officers to a save."""
+    if (not state or catalog.data['start_year'] < 211
+            or 'opening_version' not in state.extension.get('households', {})):
+        return []
+    records = []
+    for union in WU_WIDOWS.values():
+        husband, wife = catalog.ids.get(union.husband), catalog.ids.get(union.wife)
+        if husband is None or husband in state.officers or wife not in state.officers:
+            continue
+        records.append(dict(parents=[husband, wife], opening_date=union.start,
+                            widowed_date=union.end, secondary=union.secondary(union.end - 1)))
+    return records

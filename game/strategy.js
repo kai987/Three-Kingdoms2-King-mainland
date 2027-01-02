@@ -572,6 +572,12 @@
   const yearMonth=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
   return book.families.map(row=>{
    const [a,b]=row.parents;
+   if(row.widowed_date){
+    const year=date=>Math.floor(date/100)+'年';
+    return '<div data-family="'+row.pair+'">'+parent(a)+'　×　'+parent(b)+' · '+
+     t('正妻','正妻')+' · '+year(row.opening_date)+t('成婚','婚姻')+' · '+
+     year(row.widowed_date)+t('喪偶','死別')+'</div>';
+   }
    const generated=row.parents.map(key=>{
     const p=book.members[key];
     if(!p.stats)return '';

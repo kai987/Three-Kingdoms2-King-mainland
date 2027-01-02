@@ -187,6 +187,14 @@ class HistoricalScenarioTests(unittest.TestCase):
                     self.assertEqual(before_rosters[city], 1)
                     self.assertGreater(after_rosters[city], 1)
                 old = {row['person_id']: row for row in before['initial_officers']}
+                if scenario in ('mainland211-07-tongguan', 'mainland212-06'):
+                    # These two court posts are additions, not transfers from the frontier.
+                    for pid in ('san14-candidate-0584', 'san14-candidate-0411'):
+                        self.assertNotIn(pid, old)
+                        post = dict(person_id=pid, city='lujiang', troops=0, ruler=False,
+                                    court_only=True, resolve_death_year=False)
+                        self.assertIn(post, after['initial_officers'])
+                        old[pid] = post
                 for row in after['initial_officers']:
                     previous = old.pop(row['person_id'])
                     expected_owner = before['initial_owners'][previous['city']]

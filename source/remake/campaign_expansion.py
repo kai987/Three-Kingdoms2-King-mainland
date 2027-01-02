@@ -1452,7 +1452,7 @@ class ExpandedCampaign:
             return run(self,state,payload)
 
     def _expanded_catalog_view(self,state):
-        from . import runan_campaign, troop_types, view_transport
+        from . import marriage_register, runan_campaign, troop_types, view_transport
         library=[]
         # Only the locked wire serializer may borrow catalog-owned nested data.
         templates = self.catalog.__dict__.setdefault('_wire_person_templates', {}) if view_transport.encoding() else {}
@@ -1519,7 +1519,9 @@ class ExpandedCampaign:
             if str(ident) in prisoners:
                 entry['prisoner'] = dict(prisoners[str(ident)])
             library.append(entry)
+        widows = marriage_register.opening_widows(self.catalog, state)
         return {'coverage':self.catalog.data['coverage'],'library':library,
+                **({'opening_widows': widows} if widows else {}),
                 'tactics':[{'id':i,'name':t[0],'cost':t[1],'effect':t[2],'description':t[3]} for i,t in enumerate(TACTICS)],
                 'persuadable':{c.id:self._persuadable(state,c) for c in state.cities.values() if c.owner==state.player} if state else {},
                 'recruitable':{c.id:self._free_candidates(state,c) for c in state.cities.values() if c.owner==state.player} if state else {}}

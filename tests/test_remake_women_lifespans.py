@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
-from remake import observer, women_debut
+from remake import households, marriage_register, observer, women_debut
 from remake.campaign import Campaign, Catalog
 from campaign_fixtures import advance_month
 
@@ -31,6 +31,52 @@ def advance_to(game, year):
 
 
 class WomenLifespans(unittest.TestCase):
+    def test_wu_widows_keep_read_only_records_after_remarriage_and_reload(self):
+        catalog = Catalog(ROOT / 'game/data/campaigns/211-07-tongguan.json', playable=True)
+        game = Campaign(catalog)
+        view = game.command('new', dict(faction='wu', seed=2026, households=True,
+                                         opening_marriages=1, officer_bonds=True), 0)
+        state = game.state
+        self.assertEqual(state.extension['free_locations'][str(catalog.ids['san14-candidate-0640'])], 'xiapi')
+        self.assertEqual(len(view['catalog']['opening_widows']), 2)
+        before = game.export_save()
+        for _ in range(2):
+            book = households.view(game, state)
+            candidates = {p['key']: p for p in book['candidates']}
+            records = [r for r in book['families'] if 'widowed_date' in r]
+            self.assertEqual(len(records), 2)
+            for husband, wife, end in ((556, 583, 20004), (378, 410, 21012)):
+                self.assertNotIn(husband, state.officers)
+                self.assertNotIn(wife, households._busy(state))
+                self.assertIn(wife, state.cities['lujiang'].roster.officer_ids)
+                self.assertEqual((state.officers[wife].faction_id, state.officers[wife].troops), ('wu', 0))
+                self.assertEqual(candidates[wife]['previous'], 'widowed')
+                record, = [r for r in records if r['parents'] == [husband, wife]]
+                self.assertEqual((record['opening_date'], record['widowed_date']), (19912, end))
+                self.assertTrue(record['widowed'])
+                self.assertEqual(record['changes'], {})
+        self.assertEqual(before, game.export_save())
+        game.command('strategy', dict(action='marry', first=175, second=583, city='lujiang'), game.revision)
+        loaded = Campaign(catalog)
+        loaded.load_save(game.export_save(compact=True), 0)
+        rows = households.view(loaded, loaded.state)['families']
+        self.assertEqual([(r['parents'], r['widowed']) for r in rows if r['parents'][1] == 583],
+                         [([556, 583], True), ([175, 583], False)])
+        self.assertEqual(len(marriage_register.opening_widows(catalog, loaded.state)), 2)
+
+    def test_widow_records_depend_on_opening_not_current_year_or_player(self):
+        for scenario, expected in [('210-11', 0), ('211-07-tongguan', 2), ('238-01', 1), ('249-01', 0)]:
+            game = start(scenario)
+            households.configure(game, game.state)
+            self.assertEqual(marriage_register.opening_widows(game.catalog, game.state), [])
+            households.seed_opening(game, game.state)
+            if scenario == '210-11':
+                advance_to(game, 211)
+            records = game._expanded_catalog_view(game.state).get('opening_widows', [])
+            self.assertEqual(len(records), expected)
+            if expected == 1:
+                self.assertEqual(records[0]['parents'], [378, 410])
+
     def test_register_at_thirteen_then_become_available_at_fifteen(self):
         game = start('188-06')
         state = game.state

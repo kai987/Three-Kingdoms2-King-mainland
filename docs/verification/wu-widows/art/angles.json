@@ -1,0 +1,152 @@
+{
+  "diaochan.png": {
+    "previous": {
+      "yaw": 22.7668,
+      "pitch": 5.4621,
+      "roll": -2.584165,
+      "chin": -8.289723,
+      "sha": "1772b4667b38415c0c1d9dd01f8fe508a507511159b7efd60f73acfafcc6946a",
+      "passes": 2
+    },
+    "current": {
+      "yaw": 8.034115,
+      "pitch": -4.46593,
+      "roll": -3.8641,
+      "chin": -4.584958,
+      "sha": "a4c5670b84c14a5b347ed84bc2027b132904689708fb41e87c3f5e516fd70515",
+      "passes": 2
+    },
+    "change": {
+      "yaw": -14.733,
+      "pitch": -9.928,
+      "roll": -1.28,
+      "chin": 3.705
+    },
+    "similarity": 0.63698
+  },
+  "diaochan.webp": {
+    "previous": {
+      "yaw": 22.75427,
+      "pitch": 6.089925,
+      "roll": -2.483415,
+      "chin": -8.250416,
+      "sha": "5befc817f262e50c0448172d0bfbb81c4048ea2a790bfa22342d56068da33c72",
+      "passes": 2
+    },
+    "current": {
+      "yaw": 7.99256,
+      "pitch": -3.33924,
+      "roll": -3.360985,
+      "chin": -4.382256,
+      "sha": "91b04033f307d0bb0d6c7332674c0227556d6e7db82f2da96f57bf84da4c7f0f",
+      "passes": 2
+    },
+    "change": {
+      "yaw": -14.762,
+      "pitch": -9.429,
+      "roll": -0.878,
+      "chin": 3.868
+    },
+    "similarity": 0.6402
+  },
+  "daqiao.png": {
+    "previous": {
+      "yaw": 18.84579,
+      "pitch": -0.60109,
+      "roll": 1.38997,
+      "chin": -0.777332,
+      "sha": "433cdec4210ff81c998f72f4bb90f8fabeca0aa2986fe06bf124e433f0a3583e",
+      "passes": 2
+    },
+    "current": {
+      "yaw": 21.874365,
+      "pitch": -0.48944,
+      "roll": 1.01522,
+      "chin": -1.405245,
+      "sha": "f0475c7cbc69008826f8a1a483dc65742d2ba7f088bd40e720c8c606c28a97df",
+      "passes": 2
+    },
+    "change": {
+      "yaw": 3.029,
+      "pitch": 0.112,
+      "roll": -0.375,
+      "chin": -0.628
+    },
+    "similarity": 0.76167
+  },
+  "daqiao.webp": {
+    "previous": {
+      "yaw": 18.85143,
+      "pitch": -0.63463,
+      "roll": 1.389675,
+      "chin": -0.681951,
+      "sha": "2df5d080deefebe51d8e7e9f430a3c1c140e60756faf34b7471e2512e2664a91",
+      "passes": 2
+    },
+    "current": {
+      "yaw": 22.71729,
+      "pitch": -0.64632,
+      "roll": 1.13837,
+      "chin": -1.583361,
+      "sha": "1aefabb5f6001f81402f7b6d92b0bb6234ae75d08d038e116ffea4fb13439b05",
+      "passes": 2
+    },
+    "change": {
+      "yaw": 3.866,
+      "pitch": -0.012,
+      "roll": -0.251,
+      "chin": -0.901
+    },
+    "similarity": 0.76112
+  },
+  "xiaoqiao.png": {
+    "previous": {
+      "yaw": -9.046315,
+      "pitch": -8.45064,
+      "roll": -0.900295,
+      "chin": -3.118783,
+      "sha": "67ce66ce5669f6aef4c32ef29f78e623b0c98940636b61c48f2da3691fb3edcb",
+      "passes": 2
+    },
+    "current": {
+      "yaw": -15.18171,
+      "pitch": -6.073425,
+      "roll": -0.34739,
+      "chin": -2.3209,
+      "sha": "c58949cff29eb0615a445729b49c59f57933d78cebf435058b58d1447be27bf7",
+      "passes": 2
+    },
+    "change": {
+      "yaw": -6.135,
+      "pitch": 2.377,
+      "roll": 0.553,
+      "chin": 0.798
+    },
+    "similarity": 0.76965
+  },
+  "xiaoqiao.webp": {
+    "previous": {
+      "yaw": -8.823965,
+      "pitch": -8.30168,
+      "roll": -0.8679,
+      "chin": -3.238152,
+      "sha": "f8ced847451ba90dfbb69b0e4ff95d0a1785ea40a967ce9acfc35a82989a97e0",
+      "passes": 2
+    },
+    "current": {
+      "yaw": -15.10359,
+      "pitch": -6.349795,
+      "roll": -0.38232,
+      "chin": -2.158719,
+      "sha": "19dbcd93247e532b2037a3e2e14dbea4123aee026dbd376d647c961353917f1d",
+      "passes": 2
+    },
+    "change": {
+      "yaw": -6.28,
+      "pitch": 1.952,
+      "roll": 0.486,
+      "chin": 1.079
+    },
+    "similarity": 0.76056
+  }
+}
