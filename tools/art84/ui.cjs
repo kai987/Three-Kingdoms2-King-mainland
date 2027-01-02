@@ -1,0 +1,98 @@
+'use strict';
+const pw=require('../browser-tests/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const dest='docs/verification/art84/',host='http://127.0.0.1:19285/Three-Kingdoms2-King-mainland/';
+const names=['qiu','liu','cai','yuan','zhou','donggui'].map(n=>'historical-lady-'+n);
+const inventory=require('../../build/art84/site/runtime/art.json');
+async function check(engine){
+ const phone=engine==='webkit';
+ const b=await pw[engine].launch(phone?{}:{channel:engine});
+ const report={engine,version:b.version(),viewport:phone?{width:430,height:932}:{width:1600,height:944},
+  errors:[],views:[],responses:{}};
+ try{
+  const p=await b.newPage({viewport:report.viewport,isMobile:phone,hasTouch:phone,deviceScaleFactor:phone?3:1});
+  p.setDefaultTimeout(45000);
+  // Serve only previously published CDN artwork from its matching local source.
+  await p.route(inventory.origin+'/**',async route=>{
+   const url=new URL(route.request().url());
+   const key=url.pathname.split('/').slice(3).join('/');
+   if(!Object.hasOwn(inventory.files,key))return route.abort();
+   return route.fulfill({path:'game/'+key,contentType:'image/webp',headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  p.on('pageerror',e=>report.errors.push(e.message.slice(0,180)));
+  p.on('response',r=>{
+   const key=r.url().split('/').pop().split('.')[0];
+   if(names.includes(key))report.responses[key]=[r.url(),r.status()];
+  });
+  await p.goto(host);
+  await p.locator('#game-loading-start:enabled').click();
+  await p.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy&&setupPreview);
+  console.log(engine,'ready');
+  await p.locator('#scenario').selectOption('mainland227-02');
+  await p.waitForFunction(()=>setupPreview?.id==='mainland227-02'&&!document.querySelector('#chapter-loading'));
+  async function open(key){
+   await p.evaluate(key=>{
+    if(dialog.open)dialog.close();
+    GameLineage.open({view,preview:setupPreview,key,dialog,openDialog,current:()=>view,faction,mode:'history',profile:()=>{},restore:()=>{}});
+   },key);
+   await p.locator('[data-person-key="'+key+'"][aria-current]').waitFor();
+  }
+  async function verify(loc,key){
+   await loc.scrollIntoViewIfNeeded();
+   const m=await loc.evaluate(async img=>{
+    await img.decode();
+    const r=img.getBoundingClientRect();
+    return [img.naturalWidth,img.naturalHeight,r.width,r.height,img.src];
+   });
+   assert.deepEqual(m.slice(0,2),[1024,1024]);
+   assert(m[2]>0&&Math.abs(m[2]-m[3])<1,JSON.stringify(m));
+   assert.equal(m[4],host+'assets/officers/'+key+'.webp');
+   return m;
+  }
+  await open('san14-candidate-0501');
+  const qiu=p.locator('[data-kin-mother="'+names[0]+'"]');
+  report.mother=await verify(qiu.locator('img'),names[0]);
+  await qiu.screenshot({path:dest+engine+'-mother.png'});
+  assert.equal(await p.locator('[data-person-key="@虞氏"] .kin-monogram').count(),1);
+  await qiu.click();
+  for(const key of names){
+   if(key!==names[0])await open(key);
+   const card=p.locator('[data-person-key="'+key+'"][aria-current]');
+   report.views.push(await verify(card.locator('img'),key));
+   await card.screenshot({path:dest+engine+'-'+key.slice('historical-lady-'.length)+'.png'});
+  }
+  report.list=await p.evaluate(async keys=>{
+   dialog.close();
+   const holder=document.createElement('section');
+   holder.id='audit-portraits';
+   document.body.append(holder);
+   holder.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#092521';
+   const rows=[];
+   for(const key of keys){
+    const [,name]=GameLineageData.people.find(row=>row[0]===key);
+    const row=document.createElement('div');
+    row.innerHTML=['roster','library','battle','duel','detail'].map(size=>GamePortraits.html(key,name,{size})).join('');
+    holder.append(row);
+    for(const img of row.querySelectorAll('img')){
+     img.loading='eager';
+     await img.decode();
+     const r=img.getBoundingClientRect();
+     rows.push([key,img.closest('[data-portrait-size]').dataset.portraitSize,img.naturalWidth,r.width,r.height]);
+    }
+   }
+   return rows;
+  },names);
+  assert.equal(report.list.length,30);
+  for(const [key,size,n,w,h] of report.list)assert(n===1024&&w>0&&Math.abs(w-h)<1,JSON.stringify([key,size,n,w,h]));
+  assert.deepEqual(Object.keys(report.responses).sort(),[...names].sort());
+  for(const [key,[url,status]] of Object.entries(report.responses)){
+   assert.equal(status,200);assert.equal(url,host+'assets/officers/'+key+'.webp');
+  }
+  assert.deepEqual(report.errors,[]);
+  console.log(engine,'verified',report.views.length,'family cards and',report.list.length,'render sizes');
+ }finally{
+  fs.writeFileSync(dest+engine+'.json',JSON.stringify(report,null,2)+'\n');
+  await b.close();
+ }
+}
+check(process.argv[2]||'chromium').catch(e=>{console.error(e);process.exitCode=1;});

@@ -3,10 +3,11 @@
 (function(root){
  const entry=root.document?.currentScript,script=entry?.src;
  const base=script?new URL('.',script):null;
- const origins=new Map();
+ const origins=new Map(),local=new Set();
  if(entry?.dataset?.art){
-  const {origin,groups}=JSON.parse(entry.dataset.art);
+  const {origin,groups,local:shipped=[]}=JSON.parse(entry.dataset.art);
   if(origin==='https://tk2-art-cdn-v1.kai987.workers.dev'){
+   for(const key of shipped)local.add('/'+key);
    for(const [group,stamp] of Object.entries(groups)){
     if(/^[0-9a-f]{64}$/.test(stamp))origins.set(group,origin+'/v1/'+stamp);
    }
@@ -22,6 +23,7 @@
  function asset(value){
   if(!base||typeof value!=='string')return value;
   const name=value.startsWith('assets/')?'/'+value:value;
+  if(local.has(name))return new URL('.'+name,base).pathname;
   const host=remote(name);
   if(host)return host+name;
   if(!['/config/duel-appearances.json','/config/battlefield-city-bindings.json'].includes(value)&&!/^\/(?:assets|locales|wasm|vendor)\//.test(value)&&!/^\/[A-Za-z0-9-]+\.js$/.test(value))return value;

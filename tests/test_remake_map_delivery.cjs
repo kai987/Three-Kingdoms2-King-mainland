@@ -27,4 +27,11 @@ for(const group of ['event-scenes','officers','court/rulers','frontier','loading
  assert.equal(paths.asset(name),config.origin+'/v1/'+config.groups[group]+'/'+name);
  assert.equal(paths.asset('/'+name),paths.asset(name));
 }
+const portrait='assets/officers/historical-lady-qiu.webp';
+const split=router({...config,local:[portrait]});
+for(const prefix of ['', '/']){
+ assert.equal(split.asset(prefix+portrait),'/strategy/'+portrait);
+ const existing=prefix+'assets/officers/historical-lady-ding.webp';
+ assert.equal(split.asset(existing),paths.asset(existing));
+}
 console.log('CDN map and character paths, bounded remote texture admission and local fallback OK');
