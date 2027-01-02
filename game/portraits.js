@@ -49,7 +49,9 @@
   if(root.ClerkBusts&&Object.hasOwn(root.ClerkBusts,key)){
    if(key.startsWith('clerk-'))return {kind:'generated',fictional:true,original_id:null,
     path:'/assets/court/people/bust/'+key+'.webp',width:274,height:274};
-   return frontier('bust/'+key,key.startsWith('local-')?274:224);
+   // Legacy entries mark presence with 1. New busts store the native square size.
+   const side=root.ClerkBusts[key];
+   return frontier('bust/'+key,side>1?side:key.startsWith('local-')?274:224);
   }
   if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key)){
    const n=Number(key.slice(4));

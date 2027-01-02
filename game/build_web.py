@@ -355,7 +355,7 @@ def publish_art(assets, delivery, *, revisions=None):
     # Removed files participate in the old digest but never enter the download list.
     previous = {}
     for key, row in (revisions or {}).items():
-        if not re.fullmatch(r'assets/(?:(?:officers|frontier)/[a-z0-9_-]+|court/rulers/world-[a-z_]+-chief)\.webp', key):
+        if not re.fullmatch(r'assets/(?:(?:officers|frontier)/[a-z0-9_-]+|frontier/bust/kin-[0-9]{2,3}|court/rulers/world-[a-z_]+-chief)\.webp', key):
             raise ValueError('Invalid portrait revision: ' + key)
         if row['after'] is None:
             if key in assets or not key.startswith('assets/frontier/local-'):

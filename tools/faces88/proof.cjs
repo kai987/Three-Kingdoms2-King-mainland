@@ -14,6 +14,7 @@ const expected=new Set([
  ...['0383','0825','0858'].map(n=>'san14-candidate-'+n),
  'world-okjeo-chief','world-matsura-chief',
 ]);
+const subsequent=require('../faces89/proof.cjs');
 const changes=new Map();
 const raw=new Map();
 const crops=fs.readFileSync(path.join(folder,'crops.csv'),'utf8').trim().split('\n').slice(1);
@@ -48,12 +49,18 @@ for(const line of crops){
  assert.equal(item.side,side);
  assert.equal(item.after,pose.sha);
  assert.notEqual(item.after,item.before);
- assert.equal(revisions[file].after,item.after);
+ const next=subsequent.get('/'+file);
+ if(next){
+  assert.equal(next.before,item.after,file);
+  assert.equal(next.priorSide,item.side,file);
+ }
+ const live=next||item;
+ assert.equal(revisions[file].after,live.after);
  const data=fs.readFileSync(path.join(root,'game',file));
- assert.equal(digest(data),item.after);
- for(const i of [26,28])assert.equal(data.readUInt16LE(i)&16383,side);
+ assert.equal(digest(data),live.after);
+ for(const i of [26,28])assert.equal(data.readUInt16LE(i)&16383,live.side);
  assert(pose.nearest.length>=1&&pose.nearest[0][0]<(ruler ? .85 : .80),key);
- changes.set('/'+file,item);
+ changes.set('/'+file,{...item,after:live.after,side:live.side});
 }
 assert.equal(expected.size,0);
 const bao=poses['san14-candidate-0825'];
@@ -61,4 +68,5 @@ assert(bao.eyeSpan>bao.oldSpan);
 assert.equal(new Set(pairs.map(p=>[p.a,p.b].sort().join('/'))).size,21);
 assert.equal(pairs.length,21);
 assert(pairs.every(p=>p.after<p.before));
+for(const [file,edit] of subsequent)if(!changes.has(file))changes.set(file,edit);
 module.exports=changes;

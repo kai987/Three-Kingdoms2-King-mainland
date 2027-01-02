@@ -380,6 +380,17 @@ class WebBuildBoundaries(unittest.TestCase):
                 WEB.publish_art(original.copy(), delivery, revisions={
                     f'assets/court/rulers/{invalid}.webp': rule})
         revisions[ruler] = rule
+        child = 'assets/frontier/bust/kin-13.webp'
+        for invalid in ('kin-1', 'kin-13/other', 'local-zhouhu-1', '../kin-13'):
+            with self.assertRaisesRegex(ValueError, 'Invalid portrait revision'):
+                WEB.publish_art(original.copy(), delivery, revisions={
+                    f'assets/frontier/bust/{invalid}.webp': rule})
+        original[child] = b'new child'
+        revisions[child] = dict(before=WEB.sha256(b'old child'), after=WEB.sha256(original[child]))
+        child_row = f'{child} {revisions[child]["before"]}\n'
+        groups['frontier'] = WEB.sha256((child_row + old_row + f'{other} {WEB.sha256(original[other])}\n').encode())
+        with self.assertRaisesRegex(ValueError, 'replacement'):
+            WEB.publish_art({**original, child: b'wrong child'}, delivery, revisions=revisions)
         WEB.publish_art(original, delivery, revisions=revisions)
         self.assertIn(ruler.encode(), original['index.html'])
         self.assertIn(ruler, original)
@@ -388,6 +399,9 @@ class WebBuildBoundaries(unittest.TestCase):
         self.assertIn(image.encode(), original['index.html'])
         files = json.loads(original['runtime/art.json'])['files']
         self.assertIn(other, files)
+        self.assertEqual(original[child], b'new child')
+        self.assertIn(child.encode(), original['index.html'])
+        self.assertNotIn(child, files)
         self.assertNotIn(image, files)
         self.assertNotIn(removed, files)
         self.assertNotIn(removed, original)

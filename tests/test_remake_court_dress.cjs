@@ -21,11 +21,13 @@ for(const [hash,[path,k,x,y,sheet,index,left,top,side,out,material]] of Object.e
  if(material)assert.equal(material,path.includes('0503')?'coral':'jade');
  digest.set('/assets/'+path,latest);
 }
+const revisedSons=new Map([['kin-13',494],['kin-15',494]]);
+for(const [key,side] of revisedSons)assert.equal(ClerkBusts[key],side);
 const count=prefix=>Object.keys(ClerkBusts).filter(k=>k.startsWith(prefix)).length;
 assert.deepEqual([count('clerk-'),count('local-'),count('kin-')],[20,1220,10]);
 for(const key of Object.keys(ClerkBusts)){
  const a=faces.civilAsset(key);
- assert.equal(a.width,key.startsWith('kin-')?224:274,key);
+ assert.equal(a.width,revisedSons.get(key)??(key.startsWith('kin-')?224:274),key);
  assert.equal(a.height,a.width,key);
  assert.equal(digest.get(a.path),a.width);
  assert(faces.civilHtml(key,'文吏').includes(a.path));
@@ -71,7 +73,7 @@ console.log(digest.size+' unique encodes, '+looks+' daily and ceremonial pairs, 
 {
  const members=[], unique=new Set();
  for(let n=1;n<=360;n++){
-  const portrait='kin-'+String(n).padStart(2,'0'),side=n<=32&&n%2===1?224:274;
+  const portrait='kin-'+String(n).padStart(2,'0'),side=revisedSons.get(portrait)??(n<=32&&n%2===1?224:274);
   const id='clerk-'+String(n).padStart(6,'0'), a=faces.civilAsset(portrait);
   const dir=Object.hasOwn(ClerkBusts,portrait)?'bust/':'';
   assert.equal(a.path,'/assets/frontier/'+dir+portrait+'.webp');

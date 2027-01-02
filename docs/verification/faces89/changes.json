@@ -1,0 +1,134 @@
+{
+  "assets/frontier/bust/kin-13.webp": {
+    "after": "deaade83fadf56ff9b7fe49d2d8ff894e1a0ea572ead1056196e41b8d54d76bc",
+    "before": "8d95480e180903a74dda1ab4f1f1acc4361380f4400a341a2b56dcb8fd990331",
+    "priorSide": 224,
+    "side": 494
+  },
+  "assets/frontier/bust/kin-15.webp": {
+    "after": "8b606dbc82cad8641f3d768b8a810179ad8de30697abd6d04ec5739c6203a639",
+    "before": "ce46daffc5c8440e10b5c378f651b1c1353f99d0e297f08d93e3cd462bfac634",
+    "priorSide": 224,
+    "side": 494
+  },
+  "assets/officers/historical-expansion-0024.webp": {
+    "after": "10d354e9e1fd9d52e60790a9125e662d8a1ca009800d0a711c14d157674ed20a",
+    "before": "5096f73a41dc503ab28e92b6ae4be5279b46d98ca85e3d56d639e16cab37f675",
+    "priorSide": 274,
+    "side": 480
+  },
+  "assets/officers/historical-lady-mu.webp": {
+    "after": "159b99f795604b2824e16c55ab7cfc382d80c6778adb3d296ec2947b658e9740",
+    "before": "d75cdfa94a044c556d6b1aedbc46cbd15fe3347c5f90bf1a7ddea817ba8d18d9",
+    "priorSide": 508,
+    "side": 508
+  },
+  "assets/officers/historical-lady-qinghe.webp": {
+    "after": "dd91e0fb3be9c58ea2e051def242f95ac4e7b998d2842cbc694b273f0c343af6",
+    "before": "636ec4e80e646017219121ca8fd714159ed91cba7666be5e1b645de89dc34c0b",
+    "priorSide": 508,
+    "side": 524
+  },
+  "assets/officers/historical-lady-quan.webp": {
+    "after": "eb109435025b972899683e641f76aca2923622fa766f5e096267ac6db5cd0c4e",
+    "before": "efae2ed6e37d1ef7e257bce3ebb1307722db7b9a32caf59c7997b439756f0686",
+    "priorSide": 508,
+    "side": 524
+  },
+  "assets/officers/historical-lady-teng.webp": {
+    "after": "bf209eb418d2f85eac3a2516cc5d367e492bebf9c2addaa79965029c8f3111ce",
+    "before": "63bacb3735e7689216d83bc4da4208a08372fc37bb86861b6030942ade60148d",
+    "priorSide": 508,
+    "side": 508
+  },
+  "assets/officers/historical-lady-xu.webp": {
+    "after": "26000c132b9eb62096499ef9b71f12576eae84ae95e0ab4582930877d5335e88",
+    "before": "fa4d0467f14bc4b8adb4c21daceebb73d8997cda312c08f74e625acdeff8d0a7",
+    "priorSide": 508,
+    "side": 508
+  },
+  "assets/officers/historical-lady-yan.webp": {
+    "after": "f40746b22e4030a24e5ca0552e96a92bfccd51294cd5bfbcf7772d584f51b939",
+    "before": "6c497017af7e8968274c1417622ae3ef4fd4f51fd3f67f4384c67df0bab7590e",
+    "priorSide": 508,
+    "side": 1080
+  },
+  "assets/officers/historical-lady-zhu.webp": {
+    "after": "44f9ebaaeec33ac93881fb7018a19a24874c7cfcdc6a64c93cf9f316401fd77e",
+    "before": "ec6a8dbf8dd8861618e0dfdba8dcedb5f4f5b3ad43d9865b2d4b5c3f4c84ff93",
+    "priorSide": 508,
+    "side": 1070
+  },
+  "assets/officers/san14-candidate-0322.webp": {
+    "after": "a52662832f37c3a0f08fbaa2184cc443151d8f5ea1b912f62786d2a8fc56fbe4",
+    "before": "7de50f0d5c0b7018161170d7867dd3158d7d6ad18cda7aa0a44b46edabd0492a",
+    "priorSide": 305,
+    "side": 274
+  },
+  "assets/officers/san14-candidate-0361.webp": {
+    "after": "bb461b9ee08fea17dcb5b60e7cefef84073b607fdd5a5bbbd7d813531aa3ea27",
+    "before": "a2fdeba9fe6a03e2908ef9dda87c5cadbf77749066e4dffbeff8781b78fcab84",
+    "priorSide": 274,
+    "side": 468
+  },
+  "assets/officers/san14-candidate-0383.webp": {
+    "after": "fa241042adb155403e62303c97adcfc55f38b3a0ec954b27f8a9de8b58b7ec80",
+    "before": "2d33035a886a00edcad468cf0043f1129107168c9462be68cea587ea66e476dc",
+    "priorSide": 508,
+    "side": 940
+  },
+  "assets/officers/san14-candidate-0516.webp": {
+    "after": "c024a00a13d01cdbaf0c5742ab74406baa924815eb985b52fa6dc725a8f771c0",
+    "before": "7f46f9304ad4de9ebcace5c58755ffafd1b29d3f61b3044f55becdea28975a2e",
+    "priorSide": 274,
+    "side": 480
+  },
+  "assets/officers/san14-candidate-0595.webp": {
+    "after": "eacebcc3473b83f10db255411b8cc98c442d359180aecc2cc4b7444643b8f88f",
+    "before": "5b968829e1be9ffd40c4ed1f1857c3351fb4b06ae9f9b86745dad6d0bc94ecad",
+    "priorSide": 333,
+    "side": 464
+  },
+  "assets/officers/san14-candidate-0617.webp": {
+    "after": "d3fcd398487f91c08f89f1b6439f7c5e0947bcd5e649a9e375254c857380a709",
+    "before": "b338f99f610360c508d99768dec041fe4e799829ea5081b906886497c1152863",
+    "priorSide": 274,
+    "side": 470
+  },
+  "assets/officers/san14-candidate-0649.webp": {
+    "after": "cf296b20b9bf625e2cb388ef1233cecebb4ef652e69f4aa90ea1c3d4fddf21c7",
+    "before": "8abb38a4f36f5c1f02f329f18ab0d77c1b0e39ad8c1686423b9e210d07af3552",
+    "priorSide": 352,
+    "side": 474
+  },
+  "assets/officers/san14-candidate-0798.webp": {
+    "after": "401fb7f14baf52e46578f8127058fa4bf2521e1fe30d66621edb76a10ed90ae3",
+    "before": "6207db9f3834f80b5230283161ae15df112ee830a5b0b1776023b809a9227608",
+    "priorSide": 333,
+    "side": 464
+  },
+  "assets/officers/san14-candidate-0858.webp": {
+    "after": "f26072005d22a38eb270ab1a8bfbe3270e989d31c2fa3ed3c587933441cc1ffb",
+    "before": "b8d49adda3d4fd30bf7610aa5acaecad82b710f817206258dc6b640b084bb77b",
+    "priorSide": 508,
+    "side": 1020
+  },
+  "assets/officers/san14-candidate-0884.webp": {
+    "after": "d45611339c4a52aabdcb38b162e2eb34f3da9ea35a7d369f96d853a9efbd4c40",
+    "before": "70af9ecaa2243eb7c05f2020c976812d424b35d6d4ce952bf6f0df1c8a0e79bf",
+    "priorSide": 274,
+    "side": 446
+  },
+  "assets/officers/san14-candidate-0962.webp": {
+    "after": "e39715e64b2a220ba4b27d63632f7074638a529d30525b6fd4322f26f5fbf513",
+    "before": "fc589ee6125a6b48c72b0417d1da5a00b7a84d1418c6ef6803619fecdae54b1e",
+    "priorSide": 274,
+    "side": 488
+  },
+  "assets/officers/san14-candidate-0980.webp": {
+    "after": "244dc23b9f9bd5cd8300bd715a34c31a1284033a25112a4116b187f4d0fa83dc",
+    "before": "ab83f610c046b8510f08cba0a0f826a6c97316fde34eaad90197f7892e0ff09a",
+    "priorSide": 274,
+    "side": 466
+  }
+}

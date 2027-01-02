@@ -155,7 +155,12 @@ for(const [p,row] of Object.entries(likeness.installed)){
  installed[p]={...installed[p],...row,old:base[row.id].sha}
 }
 for(const [p,edit] of edition87.changes){
- if(!installed[p])continue
+ if(!installed[p]){
+  if(p.startsWith('/assets/frontier/bust/kin-')){
+   installed[p]={old:edit.before,sha:edit.after,side:edit.side}
+  }
+  continue
+ }
  assert.equal(installed[p].sha,edit.before,p)
  assert.equal(installed[p].side,edit.priorSide,p)
  installed[p]={...installed[p],side:edit.side,sha:edit.after}
