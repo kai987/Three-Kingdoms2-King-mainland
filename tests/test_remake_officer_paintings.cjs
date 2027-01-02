@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const game=path.resolve(__dirname,'../game');
+const {updated}=require('../tools/faces87/proof.cjs');
 const officers=require('../tools/art39/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
@@ -92,7 +93,7 @@ for(const row of ladies){
  assert(accepted(pose.yaw,pose.pitch)&&(Math.abs(pose.yaw)>=10||pose.pitch<=0),id);
  assert.equal(pose.sha256,webp);
  const file='game/assets/officers/'+id+'.webp';
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',file))).digest('hex'),webp);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',file))).digest('hex'),updated(file.slice(4),webp));
  extra[file]=true;
 }
 for(const [id,audit] of Object.entries(additions)){
@@ -102,7 +103,7 @@ for(const [id,audit] of Object.entries(additions)){
  assert.deepEqual([source.readUInt32BE(16),source.readUInt32BE(20)],[1024,1536]);
  const file='game/assets/officers/'+id+'.webp';
  const raw=fs.readFileSync(path.resolve(__dirname,'..',file));
- assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),audit.sha256);
+ assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),updated(file.slice(4),audit.sha256));
  assert(accepted(audit.yaw,audit.pitch)&&(Math.abs(audit.yaw)>=10||audit.pitch<=0),id);
  assert.equal(OfficerPaintings[id],1024);
  assert.deepEqual(PortraitFraming[id],[500,500,1000,0]);
@@ -124,8 +125,14 @@ for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){
  assert.deepEqual([group,side,flip],[prior,oldSide,oldFlip],file);
  assert(accepted(yaw,pitch),file);
  assert.equal(hash===prevHash,accepted(oldYaw,oldPitch),file);
+ const expected=group==='kin'||group==='local'?updated(file.slice(4),family.get(file)??hash):officers.hash(file.slice(4),hash);
+ if(expected===null){
+  assert(file.startsWith('game/assets/frontier/local-'));
+  assert(!fs.existsSync(path.resolve(__dirname,'..',file)));
+  continue;
+ }
  const bytes=fs.readFileSync(path.resolve(__dirname,'..',file));
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),family.get(file)??officers.hash(file.slice(4),hash),file);
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),expected,file);
 }
 const digests=new Set();
 function verify(file,expected){

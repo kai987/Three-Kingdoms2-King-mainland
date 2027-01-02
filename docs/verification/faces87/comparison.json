@@ -1,0 +1,32 @@
+[
+  {
+    "a": "he",
+    "b": "nanyang",
+    "before": 0.825934,
+    "after": 0.613348
+  },
+  {
+    "a": "mu",
+    "b": "huangfu",
+    "before": 0.804589,
+    "after": 0.645052
+  },
+  {
+    "a": "qiu",
+    "b": "cai",
+    "before": 0.767057,
+    "after": 0.706818
+  },
+  {
+    "a": "qiu",
+    "b": "yuan",
+    "before": 0.677785,
+    "after": 0.638191
+  },
+  {
+    "a": "cai",
+    "b": "yuan",
+    "before": 0.722092,
+    "after": 0.637962
+  }
+]

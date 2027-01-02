@@ -52,8 +52,15 @@
    return frontier('bust/'+key,key.startsWith('local-')?274:224);
   }
   if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key)){
-   // Single-region save slots retain their original 224 px portraits.
-   return frontier(key,Number(key.slice(4))>=33?274:224);
+   const n=Number(key.slice(4));
+   return frontier(key,n<=32&&n%2===1?224:274);
+  }
+  // Retired v1 templates have a same-region, same-gender successor in slots
+  // 13..17. Only redirect when that exact replacement is registered.
+  const legacy=/^(local-[a-z_]{2,24}-)([1-5])$/.exec(key);
+  if(legacy){
+   const current=legacy[1]+(Number(legacy[2])+12);
+   if(root.ClerkBusts&&Object.hasOwn(root.ClerkBusts,current))return frontier('bust/'+current,274);
   }
   if(/^local-[a-z_]{2,24}-(?:[1-9]|1[0-7])$/.test(key))return frontier(key);
   // Existing saves and expired candidate snapshots keep their original keys.

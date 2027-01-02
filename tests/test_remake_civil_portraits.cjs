@@ -31,7 +31,7 @@ for(const img of [image(painted),image(painted)]){
  assert(!fallback.civilHtml(key,'文吏').includes('<img'),'Failed paintings never revert to archived images');
 }
 assert(fallback.civilHtml('clerk-1','文吏').includes('/people/clerk-01.webp'),'One missing template cannot poison another');
-for(const key of ['local-zhouhu-1','local-zhouhu-12','local-zhouhu-17']){
+for(const key of ['local-xiongnu-1','local-zhouhu-12','local-zhouhu-17']){
  const path='/assets/frontier/'+key+'.webp';
  assert.equal(fallback.civilAsset(key).path,path);
  assert(fs.existsSync('game'+path));
@@ -70,3 +70,18 @@ for(const role of 'ruler officer messenger clerk merchant doctor teacher recruit
 for(const person of fresh.people)digests.add(sha(fs.readFileSync('game'+staff.portrait(person).match(/src="([^"]+)"/)[1])));
 assert.equal(digests.size,20);
 console.log('Civil portraits: archival hashes, 3 legacy keys, 10 new portraits and 11 dialogue roles, failure, locale and snapshot checks passed');
+
+// Resolve every retired v1 template through the same regional and gender slot.
+require('../game/officer-paintings.js');
+const revisions=require('../game/config/portrait-revisions.json');
+const retired=Object.keys(revisions).filter(k=>revisions[k].after===null);
+assert.equal(retired.length,44);
+for(const file of retired){
+ const [,prefix,n]=file.match(/^assets\/frontier\/(local-[a-z_]+-)([1-5])\.webp$/);
+ const old=prefix+n,next=prefix+(Number(n)+12);
+ assert(!Object.hasOwn(ClerkBusts,old)&&Object.hasOwn(ClerkBusts,next));
+ const asset=portraits.civilAsset(old);
+ assert.equal(asset.path,'/assets/frontier/bust/'+next+'.webp');
+ assert(fs.existsSync('game'+asset.path));
+ assert(portraits.civilHtml(old,'文吏').includes(asset.path));
+}

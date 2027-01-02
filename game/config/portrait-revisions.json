@@ -1,0 +1,270 @@
+{
+  "assets/frontier/kin-02.webp": {
+    "after": "1587c741e6d3d368a0ad5831d185be3de9977ee616c895fdf438526854872e7c",
+    "before": "57e71527f773bbc62b0d0e2bffdef85c12a5f00c67f84be40868ced46976bd68"
+  },
+  "assets/frontier/kin-04.webp": {
+    "after": "ee0d8714b94fe26a2803bc095dbd787f04e635141af48ae519335f76cc6134f4",
+    "before": "01c029e9cbc384ba0991bb15984c6efccda8c1c9d0e543869dcac10f559a6734"
+  },
+  "assets/frontier/kin-06.webp": {
+    "after": "799cb7531f2235b0531c4cb33d083b8ea02f58f5bcd1ec55641fb30ee47b385b",
+    "before": "63ccb2b2831d89200fa1a365ed21de7a9442049572fb51bf6d866b429d1bdf7c"
+  },
+  "assets/frontier/kin-08.webp": {
+    "after": "b63678d36ebdb517f53de6567f055a72f58a0fa212b666d9354689940397292c",
+    "before": "383b598e5d2f1217335cf10c676f5d8a6e96bb5fed0908f10587d43c3edc0d0f"
+  },
+  "assets/frontier/kin-10.webp": {
+    "after": "3c2f6a685aef9044306f79c9cca0ad5f0fb90298b76bba1ea45b4ff984e449ab",
+    "before": "b9540aded6785d283a7e01499f6647f4b577ef30a3a056fbaf4ec3cfad043fc1"
+  },
+  "assets/frontier/kin-12.webp": {
+    "after": "e63d6f3874f29ffeee24935e50cbba6ce4d5b988bde7fc3cdca4cf6e1c648e53",
+    "before": "b2daf55e53387d6e2eb9e168cda2ca267dd1f6756bfdea9abf04cabc0238034f"
+  },
+  "assets/frontier/kin-14.webp": {
+    "after": "f6e4c74f9aea2d672e08f24e066d37da3f5a7a9f1fc46ab3f43f0f78465cdc4b",
+    "before": "2b7d0cde2bb17447878881638eede6eff7f12b5212149f27416917988a7f3d5b"
+  },
+  "assets/frontier/kin-16.webp": {
+    "after": "1fefbc9bc1f7ec52cd27e5e141d8bf40a0fb5a93c5d6763ae2d3d0a0d5478ae2",
+    "before": "68bde703d7ed806f6408c61b623b27226f876b721f3621b64e413e57b9312471"
+  },
+  "assets/frontier/kin-18.webp": {
+    "after": "0d2cc11fddad8727e2364a39c696d4e91d018e0dfc1ea383903ece5ab17bb49e",
+    "before": "e78a3f1cbe45b5085fe41bd96e365d3031a1b750d0f2ff1789c92a5a92f361c7"
+  },
+  "assets/frontier/kin-20.webp": {
+    "after": "5e0b88ac501c8718e2ed0bb249959145896475f4ae2daf34974d3db4ac8bb77a",
+    "before": "1ebf8e233f18c7ceabe81ba159b452587f3e7c91f095ec6f4d070ff3b2d92a00"
+  },
+  "assets/frontier/kin-22.webp": {
+    "after": "1d35df111d8b7264c83e5cacfbb706e06af63b4a9dd128edfee9e2db11de8ce4",
+    "before": "4735c28a83eb0980f6f3fc1ebf6d4572873625189f07b14b98d57cb86fd030ab"
+  },
+  "assets/frontier/kin-24.webp": {
+    "after": "b7be9ffff4fcda8f8eb795c6609eb5354a7e5af42c94ab072efc73cf625ab8f1",
+    "before": "f658172afcce7d7a80eedc0a01f51115224465b6014f93738a15925547203ac0"
+  },
+  "assets/frontier/kin-26.webp": {
+    "after": "b0dae031316939596f16a9127cbd69f7ea1e29381180b1ae1e5ed805a42c03e6",
+    "before": "8c44d17a77057f1049d71abc5ac3ac3fd7a827a142a1b477e3db52fbba768052"
+  },
+  "assets/frontier/kin-28.webp": {
+    "after": "788843988a8b1e3ea6ce01339a7dee89ae465dfcd7d7516618bb76a355e27a5d",
+    "before": "8931c898fe050b3d7b2932e09c17d52a03507f7842641da8c8a7547280bff8c9"
+  },
+  "assets/frontier/kin-30.webp": {
+    "after": "f4dec8db30ac1b091d180e1eea1dd24b91841d687fdbd45b16b5b1a69c2fc06c",
+    "before": "f7d7a4d2cd8a35d43ea8c006bf5afcee2ce3fca5aa49c5f925a637bc67c3b9c9"
+  },
+  "assets/frontier/kin-32.webp": {
+    "after": "ec5e85d41d3a61597ff390543a489d568c7e40e3683e6f7657169be505706c6a",
+    "before": "3da00ca79a037be41ae21dfaa7700fa9c4cc130c22a4528ee8d6e50917bf4e38"
+  },
+  "assets/frontier/local-buyeo-5.webp": {
+    "after": null,
+    "before": "3b94855abb922e4e4241da087853b8fdc63fa5421f31da10162da040d54e214f"
+  },
+  "assets/frontier/local-cheshi-5.webp": {
+    "after": null,
+    "before": "99e1c46dc3d241b05ae24e5d93fdb3ec8bdd23176f1cf2b0374b1558df2fac5f"
+  },
+  "assets/frontier/local-danhan-5.webp": {
+    "after": null,
+    "before": "5b1510bf1f3327e7ea2bb4400936c4a094ceff7a6f3691593820632595902ff2"
+  },
+  "assets/frontier/local-dongye-2.webp": {
+    "after": null,
+    "before": "875d971f7eec8a155bfb99007c5eaa5181d458b1f85a5c9361aa584b194de399"
+  },
+  "assets/frontier/local-dongye-5.webp": {
+    "after": null,
+    "before": "8a0c0060159df26c67c580f870998e37a4b9e1ff2a48a385f09211c40131c8ee"
+  },
+  "assets/frontier/local-dunxun-5.webp": {
+    "after": null,
+    "before": "be18a6bb60e2be4f8b464988788178797f3c6362d9b8cba9031427f38fc1b855"
+  },
+  "assets/frontier/local-funan-5.webp": {
+    "after": null,
+    "before": "596da8a967d68d17ada3b9102dcfec267e2e74ccb1622141eddcb43c99608c4a"
+  },
+  "assets/frontier/local-goguryeo-5.webp": {
+    "after": null,
+    "before": "c0be745f39f1e8b1a08905d16af8355f8931fcc209f3543d379eae2f47e5750f"
+  },
+  "assets/frontier/local-huangzhong-2.webp": {
+    "after": null,
+    "before": "b432debbd90eb1e0979d2828376177c780205216775b9714b57585e40bb2a309"
+  },
+  "assets/frontier/local-iki-4.webp": {
+    "after": null,
+    "before": "a9436e8961e527e4395ae4fdb8b87f2e6a092949061d6ce6774f7bb3b631d8a6"
+  },
+  "assets/frontier/local-jinlin-5.webp": {
+    "after": null,
+    "before": "70a403327f6a1de9f8287ecdb6f9f24994384fd71f97705907c87ebaf2956fa7"
+  },
+  "assets/frontier/local-kuna-1.webp": {
+    "after": null,
+    "before": "a40e3fffa1ff4cd735ca03330fac16d093b659b1f8c3bf33f20ff61586935214"
+  },
+  "assets/frontier/local-kuna-4.webp": {
+    "after": null,
+    "before": "013b8f26986451845451c16aa68ed89e8d8492b4ff32b8f7e01a936780ba9bb8"
+  },
+  "assets/frontier/local-kuna-5.webp": {
+    "after": null,
+    "before": "584379606bfd7cbd40a246759f93da0c52ee7bfc2343185c1e4e97016a9128b4"
+  },
+  "assets/frontier/local-matsura-2.webp": {
+    "after": null,
+    "before": "34de18c5cd3461ffb07f7aa244066830056bd8bbcfc28c2be41ada480687cf8e"
+  },
+  "assets/frontier/local-mokji-3.webp": {
+    "after": null,
+    "before": "fcc0f9f4b3a05941696ba47efcc3876487a0f8981840198a3915b8ac6085e1cc"
+  },
+  "assets/frontier/local-pyu-1.webp": {
+    "after": null,
+    "before": "64db374b44ae9b582909c790a8498a8452f39e0225c082187eb9f4b49bae08c5"
+  },
+  "assets/frontier/local-qiuci-5.webp": {
+    "after": null,
+    "before": "a252a39c08bbfa89c9eff1ca87b6c4bb35b25426343a7d21610e48fdeca4c4c5"
+  },
+  "assets/frontier/local-saro-5.webp": {
+    "after": null,
+    "before": "71dd21be06053a112595853813e4e42dde781cdbc3b2354f4c6b81974a44e9f9"
+  },
+  "assets/frontier/local-shan-5.webp": {
+    "after": null,
+    "before": "c0b62df5e034ccf0613e9b40d3d3d75ea627f92218f028f742fd1380be5d458f"
+  },
+  "assets/frontier/local-shanshan-2.webp": {
+    "after": null,
+    "before": "f6ecfc139605f0ec32ec75c2112d22943f177324bdabebc069955bf526c31686"
+  },
+  "assets/frontier/local-shanshan-5.webp": {
+    "after": null,
+    "before": "928c113f6166039e730d086ae0294b8a3766951e39760fc7d10c87d158262e36"
+  },
+  "assets/frontier/local-shule-2.webp": {
+    "after": null,
+    "before": "11af520a51c63c5bbdd8aae2df5d506d9242b54cfdce8f530b2d3a04be7e09c4"
+  },
+  "assets/frontier/local-shule-5.webp": {
+    "after": null,
+    "before": "da6424b613b1f96d8f121dfc5193ae406f37bd4130218981154a359a1a07057a"
+  },
+  "assets/frontier/local-sidiao-5.webp": {
+    "after": null,
+    "before": "8f8a3aeab8ca9c19ef26ce1f8e6e34ef36b4dab38f1428ac060d9d8af8db6e8b"
+  },
+  "assets/frontier/local-sogd-4.webp": {
+    "after": null,
+    "before": "9e6c97bd40bfd02c2fa3f0a506783eb0e0f791f3d57ef4489b32219d201abc9a"
+  },
+  "assets/frontier/local-tamralipti-3.webp": {
+    "after": null,
+    "before": "3bbc7421cf80cb54afacabf99903e76e049bd78047311752cc5f58c074bb9534"
+  },
+  "assets/frontier/local-toma-5.webp": {
+    "after": null,
+    "before": "ee460a34b43eda9362f2c3fe1db55b29722b85e2826b606b8308a00ce54d97e8"
+  },
+  "assets/frontier/local-wucha-5.webp": {
+    "after": null,
+    "before": "af36d4f7e26392572ebf6f4f98fe5540721e21bc4051485e52e36414e13364f0"
+  },
+  "assets/frontier/local-wusun-4.webp": {
+    "after": null,
+    "before": "f2835a5096cc096c00da7b3b91fa8dfc7b044e3063c8a76f3906a9a81ef6e2d0"
+  },
+  "assets/frontier/local-wusun-5.webp": {
+    "after": null,
+    "before": "4af4e994ed9e09f2c4e1aa077e0a54cdbdec9ddf60f124693ea22b9e36b721a7"
+  },
+  "assets/frontier/local-xiongnu-4.webp": {
+    "after": null,
+    "before": "63f2c4116b5bf1a9946649a79389f1786c2fbaf1841822db801b961c7838bf63"
+  },
+  "assets/frontier/local-xiyu-5.webp": {
+    "after": null,
+    "before": "27779d5dc5022ee5a87e8d5f42abdd02744d1c0e577a9849dd03b42df38cece8"
+  },
+  "assets/frontier/local-yanqi-1.webp": {
+    "after": null,
+    "before": "4a6d143294ee74ded802df09ac6c4c91e1f4f797f793be4d9fc2a20fa6ae75e9"
+  },
+  "assets/frontier/local-yanqi-5.webp": {
+    "after": null,
+    "before": "609b2432db1974444c4a9424bc5b3c78c3d8a629f9b19ec0ba951bc72d6b7966"
+  },
+  "assets/frontier/local-yediao-5.webp": {
+    "after": null,
+    "before": "d9a8a4771a1d3a3ad4445c501f350dfe38ebdc4e9aafd150515d256f0fd15c7f"
+  },
+  "assets/frontier/local-yilou-5.webp": {
+    "after": null,
+    "before": "c6461f1fa95073d59d3ece21c2aaf3bcc76474689a7a4b6b91795f20a4fd0cec"
+  },
+  "assets/frontier/local-yueban-5.webp": {
+    "after": null,
+    "before": "b972b4d8d113605084c4956a54b7315c5cdd9f6424ac03a3c8adc1e4a1e52b75"
+  },
+  "assets/frontier/local-yutian-5.webp": {
+    "after": null,
+    "before": "b412796a0d0e0a2247b58227285644ef3ea4ad2c87ae8ce52b213cc91cf14549"
+  },
+  "assets/frontier/local-zhouhu-1.webp": {
+    "after": null,
+    "before": "1ab1190850c9821b2184760f8604355b7566819474a948b99c64d644c3c9cc4a"
+  },
+  "assets/frontier/local-zhouhu-2.webp": {
+    "after": null,
+    "before": "7f126405dd4fdf8743a6ee041a79abcc7aa690b75471796648de0e36fe319048"
+  },
+  "assets/frontier/local-zhouhu-3.webp": {
+    "after": null,
+    "before": "0e38ba005cb06c8f798c070dc1436bc6c89e0e2eba9948b47adc80e019d39a1b"
+  },
+  "assets/frontier/local-zhouhu-4.webp": {
+    "after": null,
+    "before": "1a48e51a01e7e17b5e951da8ac7bc6a32779e82983166da363a13ddb10828ae8"
+  },
+  "assets/frontier/local-zhouhu-5.webp": {
+    "after": null,
+    "before": "4855f95a5db380910235d4513d546698b73a1b53b5152d43438dbf739ef3b263"
+  },
+  "assets/officers/historical-lady-cai.webp": {
+    "after": "547958d585a3b76ec41c4c9c804480f30faebf60a66aa641761657a88a58d101",
+    "before": "9cc598257f49b7328577413b52481f19fc40415bd4098d5387995246520b444d"
+  },
+  "assets/officers/historical-lady-huangfu.webp": {
+    "after": "246bccd911b58c6d927d950682154d3ff8e11c2849f15a0234a50bb15fc4f93f",
+    "before": "6e3e4332a815a1a8097c3a2cee0d1bea4c32ecfa1757dd04f5289cc91eb5ad19"
+  },
+  "assets/officers/historical-lady-nanyang.webp": {
+    "after": "f3e3aa03854f30e38789cd48b544feb12707a77e6997dbd8d279276d3ac34112",
+    "before": "a4d38c21e689e65ac22a2bec1dfda8d24140e8ff3d1a1e9d1aca8490aac6426c"
+  },
+  "assets/officers/historical-lady-wang.webp": {
+    "after": "2574f89e32f26e38c85682f6f9481dce1d1f610cf1286327c387d2e1d7811b8b",
+    "before": "fea1d4346f95f25d86522a66ea5bdf9cb75edc51b65d13ad25cc14250d7e4d87"
+  },
+  "assets/officers/historical-lady-yuan.webp": {
+    "after": "214d0237613f41e65f1f77054a4f2fdcb7f43d5b25ff14d705f865e957bdbfc0",
+    "before": "237c7e2b1291a2597ce2a22fd7ecc070001616afc7039aa5f9b8e294210f1d55"
+  },
+  "assets/officers/san14-candidate-0292.webp": {
+    "after": "beb81d066f6e9ebda3fe63e142a5b9434bd3655e232f2aa4759383a1b85fcd2c",
+    "before": "12fa3f5bb342cebe37074bd895b2f010aa35e843d60524c9b8644d771558c5d5"
+  },
+  "assets/officers/san14-candidate-0636.webp": {
+    "after": "f7ea04cd50da0eae383d348c15b7e0089aee77ab88dfb051d74879d316947075",
+    "before": "3c8feda25bf7922e4b07341e10204c9da333ffebf63a15646a29537b081f8c34"
+  }
+}

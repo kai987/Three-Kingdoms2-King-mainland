@@ -71,7 +71,7 @@ console.log(digest.size+' unique encodes, '+looks+' daily and ceremonial pairs, 
 {
  const members=[], unique=new Set();
  for(let n=1;n<=360;n++){
-  const portrait='kin-'+String(n).padStart(2,'0'),side=n<=32?224:274;
+  const portrait='kin-'+String(n).padStart(2,'0'),side=n<=32&&n%2===1?224:274;
   const id='clerk-'+String(n).padStart(6,'0'), a=faces.civilAsset(portrait);
   const dir=Object.hasOwn(ClerkBusts,portrait)?'bust/':'';
   assert.equal(a.path,'/assets/frontier/'+dir+portrait+'.webp');

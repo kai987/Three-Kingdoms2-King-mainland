@@ -346,6 +346,38 @@ class SoldierCombatStaticBoundaries(unittest.TestCase):
 
 
 class WebBuildBoundaries(unittest.TestCase):
+    def test_portrait_revisions_keep_the_published_inventory_immutable(self):
+        original = {'index.html': b'<head>  <link rel="stylesheet"><script src="paths.js?v=x" defer></script>'
+                                  b'<script src="browser-engine.js?v=y" defer></script></head>'}
+        groups = {}
+        for group in WEB.ART_GROUPS:
+            key = f'assets/{group}/world.webp'
+            original[key] = group.encode()
+            groups[group] = WEB.sha256(f'{key} {WEB.sha256(original[key])}\n'.encode())
+        delivery = dict(origin='https://tk2-art-cdn-v1.kai987.workers.dev', groups=groups)
+        image = 'assets/officers/world.webp'
+        removed = 'assets/frontier/local-zhouhu-1.webp'
+        old_row = f'{removed} {WEB.sha256(b"retired")}\n'
+        other = 'assets/frontier/world.webp'
+        groups['frontier'] = WEB.sha256((old_row + f'{other} {WEB.sha256(original[other])}\n').encode())
+        revisions = {image: dict(before=WEB.sha256(original[image]), after=WEB.sha256(b'new')),
+                     removed: dict(before=WEB.sha256(b'retired'), after=None)}
+        with self.assertRaisesRegex(ValueError, 'replacement'):
+            WEB.publish_art(original.copy(), delivery, revisions=revisions)
+        original[image] = b'new'
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            WEB.publish_art({**original, removed: b'retired'}, delivery, revisions=revisions)
+        with self.assertRaisesRegex(ValueError, 'Upload'):
+            WEB.publish_art(original.copy(), delivery, revisions={image: revisions[image]})
+        WEB.publish_art(original, delivery, revisions=revisions)
+        self.assertEqual(original[image], b'new')
+        self.assertIn(image.encode(), original['index.html'])
+        files = json.loads(original['runtime/art.json'])['files']
+        self.assertIn(other, files)
+        self.assertNotIn(image, files)
+        self.assertNotIn(removed, files)
+        self.assertNotIn(removed, original)
+
     def test_independent_art_inventory_is_closed_and_reproducible(self):
         origin = 'https://tk2-art-cdn-v1.kai987.workers.dev'
         delivery = dict(origin=origin, groups={})

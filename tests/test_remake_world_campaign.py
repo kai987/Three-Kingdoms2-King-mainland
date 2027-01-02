@@ -441,24 +441,32 @@ class FrontierIdentities(TestCase):
                 index=pool.index(record['name'])+1
                 self.assertEqual(record['portrait'],f'local-{culture}-{index}')
                 seen.add(index)
-                self.assertTrue((files/(record['portrait']+'.webp')).is_file())
+                slots = dict(local_staff.WEIGHTS[culture][index >= 4])
+                slot = index if index in slots else index+12
+                self.assertIn(slot, slots)
+                self.assertTrue((files/'bust'/f'local-{culture}-{slot}.webp').is_file())
             self.assertEqual(seen,{1,2,3,4,5})
         self.assertEqual(len(names),280)
         old_keys = {f'local-{c}-{i}' for c in local_staff.LEGACY_NAMES for i in range(1,6)}
         original = {sha256(p.read_bytes()).digest() for p in files.glob('*.webp')
                     if p.stem in old_keys or not p.name.startswith(('local-', 'kin-'))}
         families = {sha256(p.read_bytes()).digest() for p in files.glob('kin-*.webp')}
-        # The old Zhouhu and Dongye second slots now have distinct commissioned portraits.
-        self.assertNotEqual((files/'local-zhouhu-2.webp').read_bytes(),
-                            (files/'local-dongye-2.webp').read_bytes())
-        # Art37 replaced both Zhouhu commanders. Only four legacy clerk aliases remain.
-        for slot,source in ((1,'mokji'),(3,'gaya'),(4,'okjeo'),(5,'baekje')):
-            self.assertEqual((files/f'local-zhouhu-{slot}.webp').read_bytes(),
-                             (files/f'local-{source}-{slot}.webp').read_bytes())
+        # Keep the 280 legacy keys, but ship no v1-only portrait files.
+        retired = set()
+        for culture in local_staff.LEGACY_NAMES:
+            for slot in range(1, 6):
+                key = f'local-{culture}-{slot}'
+                group = slot >= 4
+                pools = (local_staff.WEIGHTS, local_staff.PREVIOUS_WEIGHTS)
+                if not any(slot in dict(table[culture][group]) for table in pools):
+                    retired.add(key)
+                    self.assertTrue(all(slot+12 in dict(table[culture][group]) for table in pools))
+        self.assertEqual(len(retired), 44)
+        self.assertEqual(old_keys - {p.stem for p in files.glob('local-*.webp')}, retired)
         for title,source in (('chief','gaya-1'),('guard','saro-2')):
             self.assertNotEqual((files/f'world-zhouhu-{title}.webp').read_bytes(),
-                                (files/f'local-{source}.webp').read_bytes())
-        self.assertEqual(len(original),450)
+                                (files/'bust'/f'local-{source}.webp').read_bytes())
+        self.assertEqual(len(original),410)
         self.assertEqual(len(families),360)
         self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:

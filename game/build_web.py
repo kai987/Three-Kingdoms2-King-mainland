@@ -343,16 +343,32 @@ LOCAL_PORTRAITS = frozenset(f'assets/officers/historical-lady-{name}.webp'
                             for name in ('cai', 'donggui', 'liu', 'qiu', 'yuan', 'zhou'))
 
 
-def publish_art(assets, delivery):
+def publish_art(assets, delivery, *, revisions=None):
     """Fail closed if an asset group differs from the reviewed R2 publication."""
     origin = delivery['origin']
     if origin != 'https://tk2-art-cdn-v1.kai987.workers.dev' or set(delivery['groups']) != set(ART_GROUPS):
         raise ValueError('Unexpected artwork endpoint or collection')
     files = {}
-    local = LOCAL_PORTRAITS.intersection(assets)
+    local = set(LOCAL_PORTRAITS.intersection(assets))
+    # Verify the immutable CDN collection against its original inventory. A
+    # replacement is delivered locally only if its own reviewed digest matches.
+    # Removed files participate in the old digest but never enter the download list.
+    previous = {}
+    for key, row in (revisions or {}).items():
+        if not re.fullmatch(r'assets/(officers|frontier)/[a-z0-9_-]+\.webp', key):
+            raise ValueError('Invalid portrait revision: ' + key)
+        if row['after'] is None:
+            if key in assets or not key.startswith('assets/frontier/local-'):
+                raise ValueError('Unexpected retired portrait: ' + key)
+        else:
+            if key not in assets or sha256(assets[key]) != row['after']:
+                raise ValueError('Unverified portrait replacement: ' + key)
+            local.add(key)
+        if key not in LOCAL_PORTRAITS:
+            previous[key] = row['before']
     for group in ART_GROUPS:
         prefix = 'assets/' + group + '/'
-        rows = []
+        rows = [f'{key} {digest}\n' for key, digest in previous.items() if key.startswith(prefix)]
         for key in sorted(name for name in assets if name.startswith(prefix) and name not in local):
             if group == 'map-426' and not re.fullmatch(
                     r'(?:d4/|d6/|mid/|d12/)?(?:spring/|summer/|winter/)?(?:eqc--?\d+--?\d+|world|expanded)\.webp',
@@ -364,7 +380,7 @@ def publish_art(assets, delivery):
             digest = sha256(raw)
             files[key] = dict(sha256=digest, bytes=len(raw))
             rows.append(f'{key} {digest}\n')
-        if not rows or sha256(''.join(rows).encode()) != delivery['groups'][group]:
+        if not rows or sha256(''.join(sorted(rows)).encode()) != delivery['groups'][group]:
             raise ValueError('Upload and verify updated CDN artwork before publishing: ' + group)
     routing = dict(delivery, local=sorted(local)) if local else delivery
     data = escape(json_bytes(routing).decode().strip(), quote=True)
@@ -554,7 +570,8 @@ def build(output, *, cdn=False):
         delivery = json.loads(safe_read(HERE, 'config/art-delivery.json')) if cdn else None
         publish_map_tiles(assets, delivery)
         if delivery:
-            publish_art(assets, delivery)
+            revisions = json.loads(safe_read(HERE, 'config/portrait-revisions.json'))
+            publish_art(assets, delivery, revisions=revisions)
         for name, raw in assets.items():
             put(staging, name, raw)
         commit = os.environ.get('GITHUB_SHA') or subprocess.check_output(
